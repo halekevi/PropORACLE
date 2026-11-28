@@ -56,4 +56,5 @@ This file defines the primary scripts to run and maintain. Prefer these over mac
 
 ## Related
 
+- Step uniformity / no-sabotage contract: [../pipeline_contract.md](../pipeline_contract.md)
 - Operator cadence / audiences: [../guides/DAILY_OPS_OVERVIEW.md](../guides/DAILY_OPS_OVERVIEW.md)

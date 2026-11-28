@@ -288,6 +288,10 @@ $NFLDir    = Join-Path $SportsRoot "NFL"
 # WNBA regular season: include in full parallel runs on/after this date (ISO yyyy-MM-dd).
 # 2026 opener starts May 1, so keep WNBA active for same-day fresh slates.
 $WNBA_SEASON_START = "2026-05-01"
+# After finals / board teardown — keep in sync with run_nba_late_fetch (MM-DD > 11-05).
+$WNBA_SEASON_END = "2026-11-06"
+if ($env:WNBA_SEASON_END) { $WNBA_SEASON_END = $env:WNBA_SEASON_END.Trim() }
+elseif ($env:PROPORACLE_WNBA_SEASON_END) { $WNBA_SEASON_END = $env:PROPORACLE_WNBA_SEASON_END.Trim() }
 # WNBA All-Star mid-season pause: skip [PAUSE_START, RESUME). Resume on/after RESUME.
 # Override: $env:WNBA_RESUME_DATE / $env:WNBA_PAUSE_START (or PROPORACLE_WNBA_*).
 $WNBA_SEASON_RESUME = "2026-07-28"
@@ -296,7 +300,12 @@ elseif ($env:PROPORACLE_WNBA_RESUME) { $WNBA_SEASON_RESUME = $env:PROPORACLE_WNB
 $WNBA_ALLSTAR_PAUSE_START = "2026-07-19"
 if ($env:WNBA_PAUSE_START) { $WNBA_ALLSTAR_PAUSE_START = $env:WNBA_PAUSE_START.Trim() }
 elseif ($env:PROPORACLE_WNBA_PAUSE_START) { $WNBA_ALLSTAR_PAUSE_START = $env:PROPORACLE_WNBA_PAUSE_START.Trim() }
-$WNBAOffSeason = ($Date -ge $WNBA_ALLSTAR_PAUSE_START) -and ($Date -lt $WNBA_SEASON_RESUME)
+# Off before opener, after season end, or during All-Star pause. -ForceWNBA still runs.
+$WNBAOffSeason = (
+    ($Date -lt $WNBA_SEASON_START) -or
+    ($Date -ge $WNBA_SEASON_END) -or
+    (($Date -ge $WNBA_ALLSTAR_PAUSE_START) -and ($Date -lt $WNBA_SEASON_RESUME))
+)
 
 # NBA off-season: pause NBA / NBA1H / NBA1Q until this date (summer ops).
 $NBA_SEASON_RESUME = "2026-10-01"
@@ -809,7 +818,8 @@ function Invoke-WcbbPipeline {
         Copy-DatedSlateOutput `
             -SourcePath (Join-Path $OutDir "step8_wcbb_direction_clean.xlsx") `
             -DatedFileName "step8_wcbb_direction_clean_$Date.xlsx" `
-            -Label "WCBB"
+            -Label "WCBB" `
+            -SportFolder "wcbb"
     }
     return $ok
 }
@@ -1063,11 +1073,16 @@ function Run-NBAPeriodPipeline {
 }
 
 # -- Helper: copy a clean slate output into dated outputs\<date>\ --------------
+# Always writes flat dated: outputs\<date>\<DatedFileName>
+# Optional -SportFolder also ensures contract paths (legacy undated sport-root untouched):
+#   outputs\<date>\<sport>\<canonical undated step8>
+#   outputs\<date>\<sport>\<DatedFileName>
 function Copy-DatedSlateOutput {
     param(
         [string]$SourcePath,
         [string]$DatedFileName,
-        [string]$Label
+        [string]$Label,
+        [string]$SportFolder = ""
     )
     if (-not (Test-Path $SourcePath)) { return }
     try {
@@ -1077,6 +1092,27 @@ function Copy-DatedSlateOutput {
         $datedPath = Join-Path $OutDir $DatedFileName
         Copy-Item -LiteralPath $SourcePath -Destination $datedPath -Force -ErrorAction Stop
         Write-Host "  [$Label] Dated copy -> $datedPath" -ForegroundColor DarkGray
+
+        if ($SportFolder) {
+            $sportDir = Join-Path $OutDir $SportFolder
+            if (-not (Test-Path -LiteralPath $sportDir)) {
+                New-Item -ItemType Directory -Force -Path $sportDir | Out-Null
+            }
+            $canonicalName = $DatedFileName -replace '_\d{4}-\d{2}-\d{2}(\.[^.]+)$', '$1'
+            if (-not $canonicalName) { $canonicalName = $DatedFileName }
+            $sportCanonical = Join-Path $sportDir $canonicalName
+            $sportDated = Join-Path $sportDir $DatedFileName
+            # Skip rewrite when source already is the sport-folder canonical file.
+            $srcFull = [System.IO.Path]::GetFullPath($SourcePath)
+            $canonFull = [System.IO.Path]::GetFullPath($sportCanonical)
+            if ($srcFull -ne $canonFull) {
+                Copy-Item -LiteralPath $SourcePath -Destination $sportCanonical -Force -ErrorAction Stop
+            }
+            if ($sportDated -ne $sportCanonical) {
+                Copy-Item -LiteralPath $SourcePath -Destination $sportDated -Force -ErrorAction Stop
+            }
+            Write-Host "  [$Label] Sport-folder mirror -> $sportDir" -ForegroundColor DarkGray
+        }
     }
     catch {
         Write-Host "  [$Label] WARN: failed dated copy from $SourcePath" -ForegroundColor Yellow
@@ -1150,7 +1186,7 @@ function Publish-MlbStep8Artifacts {
     } else {
         Write-Host "  [MLB publish] skip undated sport-root mirror (day-ahead Date=$Date ET today=$EasternToday)" -ForegroundColor DarkGray
     }
-    Copy-DatedSlateOutput -SourcePath $step8Clean -DatedFileName "step8_mlb_direction_clean_$Date.xlsx" -Label "MLB"
+    Copy-DatedSlateOutput -SourcePath $step8Clean -DatedFileName "step8_mlb_direction_clean_$Date.xlsx" -Label "MLB" -SportFolder "mlb"
     $pubScript = Join-Path $Root "scripts\_publish_mlb_slate_only.py"
     if (Test-Path -LiteralPath $pubScript) {
         $tag = if ($Reason) { " ($Reason)" } else { "" }
@@ -1195,7 +1231,7 @@ function Publish-SoccerStep8Artifacts {
     } else {
         Write-Host "  [Soccer publish] skip undated sport-root mirror (day-ahead Date=$Date ET today=$EasternToday)" -ForegroundColor DarkGray
     }
-    Copy-DatedSlateOutput -SourcePath $step8Clean -DatedFileName "step8_soccer_direction_clean_$Date.xlsx" -Label "Soccer"
+    Copy-DatedSlateOutput -SourcePath $step8Clean -DatedFileName "step8_soccer_direction_clean_$Date.xlsx" -Label "Soccer" -SportFolder "soccer"
 }
 
 function Publish-TennisStep8Artifacts {
@@ -1235,7 +1271,7 @@ function Publish-TennisStep8Artifacts {
     } catch {
         Write-Host "  [Tennis publish] WARN: could not mirror tennis step8: $_" -ForegroundColor Yellow
     }
-    Copy-DatedSlateOutput -SourcePath $step8Clean -DatedFileName $tennisDatedName -Label "Tennis"
+    Copy-DatedSlateOutput -SourcePath $step8Clean -DatedFileName $tennisDatedName -Label "Tennis" -SportFolder "tennis"
     $pubScript = Join-Path $Root "scripts\_publish_tennis_slate_only.py"
     if (Test-Path -LiteralPath $pubScript) {
         $tag = if ($Reason) { " ($Reason)" } else { "" }
@@ -1250,6 +1286,35 @@ function Publish-TennisStep8Artifacts {
             Pop-Location
         }
     }
+}
+
+function Publish-NhlStep8Artifacts {
+    param([string]$Reason = "")
+    $step8Clean = Join-Path $NHLRunOutDir "step8_nhl_direction_clean.xlsx"
+    if (-not (Test-Path -LiteralPath $step8Clean)) {
+        Write-Host "  [NHL publish] skip - no step8_nhl_direction_clean.xlsx" -ForegroundColor DarkGray
+        return
+    }
+    if (-not (Test-ValidXlsx -Path $step8Clean)) {
+        Write-Host "  [NHL publish] skip - corrupt step8 xlsx" -ForegroundColor Yellow
+        return
+    }
+    $sportOutDir = Join-Path $NHLDir "outputs"
+    $sportOut = Join-Path $sportOutDir "step8_nhl_direction_clean.xlsx"
+    if ($script:MirrorUndatedSportStep8) {
+        try {
+            if (-not (Test-Path -LiteralPath $sportOutDir)) {
+                New-Item -ItemType Directory -Force -Path $sportOutDir | Out-Null
+            }
+            Copy-ItemForceRetry -Source $step8Clean -Destination $sportOut
+            Write-Host "  [NHL publish] sport outputs (canonical dated copy next) -> $sportOut" -ForegroundColor DarkGray
+        } catch {
+            Write-Host "  [NHL publish] WARN: could not copy to sport outputs: $_" -ForegroundColor Yellow
+        }
+    } else {
+        Write-Host "  [NHL publish] skip undated sport-root mirror (day-ahead Date=$Date ET today=$EasternToday)" -ForegroundColor DarkGray
+    }
+    Copy-DatedSlateOutput -SourcePath $step8Clean -DatedFileName "step8_nhl_direction_clean_$Date.xlsx" -Label "NHL" -SportFolder "nhl"
 }
 
 # -- NHL step4b-pre: slate D-pairs (pairings.php) then step4b attach --
@@ -2151,6 +2216,7 @@ if ($NHLOnly) {
             } finally { Pop-Location }
         }
     }
+    if ($ok) { Publish-NhlStep8Artifacts -Reason "NHL-only" }
     Write-Host ""
     if ($ok) { Write-Host "  NHL complete." -ForegroundColor Green } else { Write-Host "  NHL FAILED." -ForegroundColor Red }
     if ($ok) { Run-Combined "after NHL" }
@@ -2459,7 +2525,8 @@ if ($GolfOnly) {
         Copy-DatedSlateOutput `
             -SourcePath (Join-Path $GolfRunOutDir "step8_golf_direction_clean.xlsx") `
             -DatedFileName "step8_golf_direction_clean_$Date.xlsx" `
-            -Label "Golf"
+            -Label "Golf" `
+            -SportFolder "golf"
     }
     Write-Host ""
     if ($ok) { Write-Host "  Golf complete." -ForegroundColor Green } else { Write-Host "  Golf FAILED." -ForegroundColor Red }
@@ -2553,12 +2620,14 @@ if ($CFBOnly) {
     if ($ok) { $ok = Run-Step "CFB Step 5 - Boxscore Stats"          $CFBDir ".\scripts\pipeline\step5b_attach_boxscore_stats.py"               "--input `"$CFBRunOutDir\step3_cfb.csv`" --output `"$CFBRunOutDir\step5b_cfb.csv`" --date $Date --days 200 --cache data\cache\cfb_boxscore_cache.csv" }
     if ($ok) { $ok = Run-Step "CFB Step 6 - Rank Props"              $CFBDir ".\scripts\pipeline\step6_rank_props_cfb.py"                       "--input `"$CFBRunOutDir\step5b_cfb.csv`" --output `"$CFBRunOutDir\step6_ranked_cfb.xlsx`" --cache data\cache\cfb_boxscore_cache.csv --date $Date" }
     if ($ok) { $ok = Invoke-PropOracleStep7b "CFB" "$CFBRunOutDir\step6_ranked_cfb.xlsx" }
+    if ($ok) { $ok = Run-Step "CFB Step 4c - Weather"            $CFBDir ".\scripts\pipeline\step4c_attach_weather.py"                     "--input `"$CFBRunOutDir\step6_ranked_cfb.xlsx`" --output `"$CFBRunOutDir\step6_ranked_cfb.xlsx`" --date $Date" }
     if ($ok) { $ok = Run-Step "CFB Step 8 - Direction Context"       $CFBDir ".\scripts\pipeline\step8_add_direction_context_cfb.py"          "--input `"$CFBRunOutDir\step6_ranked_cfb.xlsx`" --output `"$CFBRunOutDir\step8_cfb_direction_clean.xlsx`" --date $Date" }
     if ($ok) {
         Copy-DatedSlateOutput `
             -SourcePath (Join-Path $CFBRunOutDir "step8_cfb_direction_clean.xlsx") `
             -DatedFileName "step8_cfb_direction_clean_$Date.xlsx" `
-            -Label "CFB"
+            -Label "CFB" `
+            -SportFolder "cfb"
     }
     Write-Host ""
     Write-Host "[ CFB1H PIPELINE ]" -ForegroundColor Magenta
@@ -2581,12 +2650,14 @@ if ($CFBOnly) {
         if ($ok1h) { $ok1h = Run-Step "CFB1H Step 5 - First-half PBP" $CFBDir ".\scripts\pipeline\step5b_attach_boxscore_stats.py" "--input `"$CFB1HRunOutDir\step3_cfb1h.csv`" --output `"$CFB1HRunOutDir\step5b_cfb1h.csv`" --date $Date --days 200 --segment 1H --cache data\cache\cfb1h_boxscore_cache.csv --full-game-cache data\cache\cfb_boxscore_cache.csv --workers 8" }
         if ($ok1h) { $ok1h = Run-Step "CFB1H Step 6 - Rank Props" $CFBDir ".\scripts\pipeline\step6_rank_props_cfb.py" "--input `"$CFB1HRunOutDir\step5b_cfb1h.csv`" --output `"$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx`" --cache data\cache\cfb1h_boxscore_cache.csv --date $Date" }
         if ($ok1h) { $ok1h = Invoke-PropOracleStep7b "CFB1H" "$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx" }
+        if ($ok1h) { $ok1h = Run-Step "CFB1H Step 4c - Weather" $CFBDir ".\scripts\pipeline\step4c_attach_weather.py" "--input `"$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx`" --output `"$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx`" --date $Date" }
         if ($ok1h) { $ok1h = Run-Step "CFB1H Step 8 - Direction Context" $CFBDir ".\scripts\pipeline\step8_add_direction_context_cfb.py" "--input `"$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx`" --output `"$CFB1HRunOutDir\step8_cfb1h_direction_clean.xlsx`" --date $Date" }
         if ($ok1h) {
             Copy-DatedSlateOutput `
                 -SourcePath (Join-Path $CFB1HRunOutDir "step8_cfb1h_direction_clean.xlsx") `
                 -DatedFileName "step8_cfb1h_direction_clean_$Date.xlsx" `
-                -Label "CFB1H"
+                -Label "CFB1H" `
+                -SportFolder "cfb1h"
         }
     }
     Write-Host ""
@@ -2635,7 +2706,8 @@ if ($CBBOnly) {
             Copy-DatedSlateOutput `
                 -SourcePath (Join-Path $CBBRunOutDir "step8_cbb_direction_clean.xlsx") `
                 -DatedFileName "step8_cbb_direction_clean_$Date.xlsx" `
-                -Label "CBB"
+                -Label "CBB" `
+                -SportFolder "cbb"
         }
     }
     $wcbbOk = Invoke-WcbbPipeline -OutDir $WCBBRunOutDir -SkipFetch:$SkipFetch
@@ -2776,7 +2848,7 @@ if ($NBAOnly) {
     if ($ok) {
         $nbaMainStep8 = Join-Path $NBARunOutDir "step8_all_direction_clean.xlsx"
         if (Test-Path $nbaMainStep8) {
-            Copy-DatedSlateOutput -SourcePath $nbaMainStep8 -DatedFileName "step8_nba_direction_clean_$Date.xlsx" -Label "NBA"
+            Copy-DatedSlateOutput -SourcePath $nbaMainStep8 -DatedFileName "step8_nba_direction_clean_$Date.xlsx" -Label "NBA" -SportFolder "nba"
         }
     }
     # Matchup edge JSON — dedicated NBA builder (top/bottom-3, UNDER edges). Run after step8.
@@ -2865,11 +2937,15 @@ Write-Host ""
 }
 
 if (Test-Path (Join-Path $NBADir "RUN_COMPLETE.flag")) { Remove-Item (Join-Path $NBADir "RUN_COMPLETE.flag") -Force }
-$wnbaParallel = ($ForceWNBA.IsPresent -or (($Date -ge $WNBA_SEASON_START) -and -not $WNBAOffSeason))
+$wnbaParallel = ($ForceWNBA.IsPresent -or -not $WNBAOffSeason)
 if ($WNBAOffSeason -and -not $ForceWNBA.IsPresent) {
-    Write-Host "  [WNBA] All-Star pause — skipped until $WNBA_SEASON_RESUME (pause start $WNBA_ALLSTAR_PAUSE_START; use -ForceWNBA)." -ForegroundColor DarkGray
-} elseif (-not $wnbaParallel) {
-    Write-Host "  [WNBA] Parallel job skipped until $WNBA_SEASON_START (use -ForceWNBA to run early)." -ForegroundColor DarkGray
+    if ($Date -ge $WNBA_SEASON_END) {
+        Write-Host "  [WNBA] Off-season — skipped until next opener (season ended $WNBA_SEASON_END; use -ForceWNBA)." -ForegroundColor DarkGray
+    } elseif ($Date -lt $WNBA_SEASON_START) {
+        Write-Host "  [WNBA] Parallel job skipped until $WNBA_SEASON_START (use -ForceWNBA to run early)." -ForegroundColor DarkGray
+    } else {
+        Write-Host "  [WNBA] All-Star pause — skipped until $WNBA_SEASON_RESUME (pause start $WNBA_ALLSTAR_PAUSE_START; use -ForceWNBA)." -ForegroundColor DarkGray
+    }
 }
 
 # Men's + women's CBB: skip Apr 7 through day before resume. Resume 2026-10-20 (use -ForceCBB).
@@ -3268,6 +3344,7 @@ $CFBJob = Start-Job -ScriptBlock {
     if ($ok) { $ok = Run-Step-Job "CFB Step 5 - Boxscore Stats"          $CFBDir ".\scripts\pipeline\step5b_attach_boxscore_stats.py"               "--input `"$CFBRunOutDir\step3_cfb.csv`" --output `"$CFBRunOutDir\step5b_cfb.csv`" --date $Date --days 200 --cache data\cache\cfb_boxscore_cache.csv" }
     if ($ok) { $ok = Run-Step-Job "CFB Step 6 - Rank Props"              $CFBDir ".\scripts\pipeline\step6_rank_props_cfb.py"                       "--input `"$CFBRunOutDir\step5b_cfb.csv`" --output `"$CFBRunOutDir\step6_ranked_cfb.xlsx`" --cache data\cache\cfb_boxscore_cache.csv --date $Date" }
     if ($ok) { $ok = Invoke-Step7b-Job "CFB" $RepoRoot "$CFBRunOutDir\step6_ranked_cfb.xlsx" }
+    if ($ok) { $ok = Run-Step-Job "CFB Step 4c - Weather"            $CFBDir ".\scripts\pipeline\step4c_attach_weather.py"                     "--input `"$CFBRunOutDir\step6_ranked_cfb.xlsx`" --output `"$CFBRunOutDir\step6_ranked_cfb.xlsx`" --date $Date" }
     if ($ok) { $ok = Run-Step-Job "CFB Step 8 - Direction Context"       $CFBDir ".\scripts\pipeline\step8_add_direction_context_cfb.py"          "--input `"$CFBRunOutDir\step6_ranked_cfb.xlsx`" --output `"$CFBRunOutDir\step8_cfb_direction_clean.xlsx`" --date $Date" }
     }
     if (-not (Test-Path $CFB1HRunOutDir)) { New-Item -ItemType Directory -Force -Path $CFB1HRunOutDir | Out-Null }
@@ -3289,6 +3366,7 @@ $CFBJob = Start-Job -ScriptBlock {
         if ($ok1h) { $ok1h = Run-Step-Job "CFB1H Step 5 - First-half PBP" $CFBDir ".\scripts\pipeline\step5b_attach_boxscore_stats.py" "--input `"$CFB1HRunOutDir\step3_cfb1h.csv`" --output `"$CFB1HRunOutDir\step5b_cfb1h.csv`" --date $Date --days 200 --segment 1H --cache data\cache\cfb1h_boxscore_cache.csv --full-game-cache data\cache\cfb_boxscore_cache.csv --workers 8" }
         if ($ok1h) { $ok1h = Run-Step-Job "CFB1H Step 6 - Rank Props" $CFBDir ".\scripts\pipeline\step6_rank_props_cfb.py" "--input `"$CFB1HRunOutDir\step5b_cfb1h.csv`" --output `"$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx`" --cache data\cache\cfb1h_boxscore_cache.csv --date $Date" }
         if ($ok1h) { $ok1h = Invoke-Step7b-Job "CFB1H" $RepoRoot "$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx" }
+        if ($ok1h) { $ok1h = Run-Step-Job "CFB1H Step 4c - Weather" $CFBDir ".\scripts\pipeline\step4c_attach_weather.py" "--input `"$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx`" --output `"$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx`" --date $Date" }
         if ($ok1h) { $ok1h = Run-Step-Job "CFB1H Step 8 - Direction Context" $CFBDir ".\scripts\pipeline\step8_add_direction_context_cfb.py" "--input `"$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx`" --output `"$CFB1HRunOutDir\step8_cfb1h_direction_clean.xlsx`" --date $Date" }
         if ($ok1h) { Write-Output "[CFB1H] OK" } else { Write-Output "[CFB1H] FAILED (full-game CFB still used)" }
     }
@@ -3718,7 +3796,18 @@ $GolfJob = Start-Job -ScriptBlock {
 } # end GOLF_PARALLEL_ACTIVE
 
 # -- MLB Job ------------------------------------------------------------------
-# MLB activated April 2026
+# MLB regular season roughly Apr–early Nov (same window as late_fetch WNBAMLBOffSeason).
+$MLB_SEASON_START = "2026-03-15"
+$MLB_SEASON_END = "2026-11-06"
+if ($env:PROPORACLE_MLB_SEASON_START) { $MLB_SEASON_START = $env:PROPORACLE_MLB_SEASON_START.Trim() }
+if ($env:PROPORACLE_MLB_SEASON_END) { $MLB_SEASON_END = $env:PROPORACLE_MLB_SEASON_END.Trim() }
+$MLBOffSeason = ($Date -lt $MLB_SEASON_START) -or ($Date -ge $MLB_SEASON_END)
+# Do not let daily -ForceAll re-enable MLB PP pulls in winter; use PROPORACLE_FORCE_ALL_SPORTS=1.
+$MLBForceFetch = ("$($env:PROPORACLE_FORCE_ALL_SPORTS)" -eq "1")
+$MLBJob = $null
+if ($MLBOffSeason -and -not $MLBForceFetch) {
+    Write-Host "  [MLB] Off-season — skipped PrizePicks fetch ($MLB_SEASON_START .. $MLB_SEASON_END; set PROPORACLE_FORCE_ALL_SPORTS=1 to force)." -ForegroundColor DarkGray
+} else {
 Wait-FetchStagger
 $MLBJob = Start-Job -ScriptBlock {
     param($MLBDir, $Date, $SkipFetch, $RepoRoot, $MLBRunOutDir, $MlbSeasonYear)
@@ -4028,6 +4117,7 @@ $MLBJob = Start-Job -ScriptBlock {
     if ($ok) { $ok = Run-Step-Job "MLB Step 8 - Direction Context"  $MLBDir (Join-Path $RepoRoot "Sports\MLB\scripts\step8_add_direction_context_mlb.py")  "--input `"$MLBRunOutDir\step7_mlb_ranked.xlsx`" --output `"$MLBRunOutDir\step8_mlb_direction.csv`" --xlsx `"$MLBRunOutDir\step8_mlb_direction_clean.xlsx`" --date $Date" }
     return $ok
 } -ArgumentList $MLBDir, $Date, $SkipFetch, $Root, $MLBRunOutDir, $MLBSeasonYear
+} # end MLB in-season / -ForceAll
 
 # -- WNBA Job (parallel full run from $WNBA_SEASON_START; optional -ForceWNBA) ---
 $WNBAJob = $null
@@ -4184,8 +4274,12 @@ if (-not $GolfSuccess -and (Test-Step1NoSlate -CsvPath (Join-Path $GolfRunOutDir
     Clear-GolfGeneratedOutputs -BaseDir $GolfRunOutDir
     $GolfSuccess = $true
 }
-$MLBSuccess    = Test-Path (Join-Path $MLBRunOutDir "step8_mlb_direction_clean.xlsx")
 $mlbStep1Path = Join-Path $MLBRunOutDir "step1_mlb_props.csv"
+if ($MLBOffSeason -and -not $MLBForceFetch) {
+    Write-Host "  [MLB] off-season for $Date — not a failure." -ForegroundColor DarkGray
+    $MLBSuccess = $true
+} else {
+$MLBSuccess    = Test-Path (Join-Path $MLBRunOutDir "step8_mlb_direction_clean.xlsx")
 if (-not $MLBSuccess -and (Test-Step1NoSlate -CsvPath $mlbStep1Path -TargetDate $Date)) {
     Write-Host "  [MLB] no slate for $Date — not a failure." -ForegroundColor DarkGray
     Clear-MLBGeneratedOutputs -BaseDir $MLBRunOutDir
@@ -4199,6 +4293,7 @@ if (-not $MLBSuccess -and (Test-Step1NoSlate -CsvPath $mlbStep1Path -TargetDate 
     } else {
         $MLBSuccess = $MLBSuccess -and $true
     }
+}
 }
 $TennisSuccess = Test-Path (Join-Path $TennisRunOutDir "step8_tennis_direction_clean.xlsx")
 $NFLSuccess    = if (-not $NFL_PARALLEL_ACTIVE) { $true } else { Test-Path (Join-Path $NFLRunOutDir "step8_nfl_direction_clean.xlsx") }
@@ -4247,7 +4342,7 @@ if ($NBAOffSeason) {
     # Dated NBA main step8 for run_grader (avoids empty grades after the live workbook rolls to the next slate day).
     $nbaMainStep8Parallel = Join-Path $NBARunOutDir "step8_all_direction_clean.xlsx"
     if (Test-Path $nbaMainStep8Parallel) {
-        Copy-DatedSlateOutput -SourcePath $nbaMainStep8Parallel -DatedFileName "step8_nba_direction_clean_$Date.xlsx" -Label "NBA"
+        Copy-DatedSlateOutput -SourcePath $nbaMainStep8Parallel -DatedFileName "step8_nba_direction_clean_$Date.xlsx" -Label "NBA" -SportFolder "nba"
     }
 
     # NBA period sub-slates (soft-fail): full-game NBASuccess stays true if 1H/1Q die.
@@ -4262,6 +4357,9 @@ if ($NBAOffSeason) {
     $nba1qNoSlate = $NBA1QSuccess -and -not (Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx"))
 }
 
+if ($NHLSuccess -and -not $NHLOffSeason -and -not (Test-Step1NoSlate -CsvPath (Join-Path $NHLRunOutDir "step1_nhl_props.csv") -TargetDate $Date)) {
+    Publish-NhlStep8Artifacts -Reason "parallel"
+}
 if ($TennisSuccess -and -not (Test-Step1NoSlate -CsvPath (Join-Path $TennisRunOutDir "step1_tennis_props.csv") -SkipDateMatch)) {
     Publish-TennisStep8Artifacts -Reason "parallel"
 }
@@ -4272,19 +4370,22 @@ if ($GolfSuccess) {
     Copy-DatedSlateOutput `
         -SourcePath (Join-Path $GolfRunOutDir "step8_golf_direction_clean.xlsx") `
         -DatedFileName "step8_golf_direction_clean_$Date.xlsx" `
-        -Label "Golf"
+        -Label "Golf" `
+        -SportFolder "golf"
 }
 if ($CFBSuccess -and (Test-Path (Join-Path $CFBRunOutDir "step8_cfb_direction_clean.xlsx"))) {
     Copy-DatedSlateOutput `
         -SourcePath (Join-Path $CFBRunOutDir "step8_cfb_direction_clean.xlsx") `
         -DatedFileName "step8_cfb_direction_clean_$Date.xlsx" `
-        -Label "CFB"
+        -Label "CFB" `
+        -SportFolder "cfb"
 }
 if ((Test-Path (Join-Path $CFB1HRunOutDir "step8_cfb1h_direction_clean.xlsx"))) {
     Copy-DatedSlateOutput `
         -SourcePath (Join-Path $CFB1HRunOutDir "step8_cfb1h_direction_clean.xlsx") `
         -DatedFileName "step8_cfb1h_direction_clean_$Date.xlsx" `
-        -Label "CFB1H"
+        -Label "CFB1H" `
+        -SportFolder "cfb1h"
 }
 # WNBA dated step8 mirror: scripts/run_wnba_pipeline.ps1 Publish-WnbaStep8CleanArtifacts (clean only).
 
@@ -4308,7 +4409,7 @@ $slateStatusSports = @{
     nba1q  = if ($NBAOffSeason) { "off_season" } elseif ($nba1qNoSlate) { "no_slate" } elseif ($NBA1QSuccess) { "complete" } else { "failed" }
     nhl    = if ($NHLOffSeason) { "off_season" } elseif ($nhlNoSlate) { "no_slate" } elseif ($NHLSuccess) { "complete" } else { "failed" }
     soccer = if ($soccerNoSlate) { "no_slate" } elseif ($SoccerSuccess) { "complete" } else { "failed" }
-    mlb    = if ($mlbNoSlate) { "no_slate" } elseif ($MLBSuccess) { "complete" } else { "failed" }
+    mlb    = if ($MLBOffSeason -and -not $MLBForceFetch) { "off_season" } elseif ($mlbNoSlate) { "no_slate" } elseif ($MLBSuccess) { "complete" } else { "failed" }
     tennis = if ($tennisNoSlate) { "no_slate" } elseif ($TennisSuccess) { "complete" } else { "failed" }
     golf   = if (-not $GOLF_PARALLEL_ACTIVE) { "off_season" } elseif ($golfNoSlate) { "no_slate" } elseif ($GolfSuccess) { "complete" } else { "failed" }
     cbb    = if (-not $CBB_PARALLEL_ACTIVE) { "off_season" } elseif ($cbbNoSlate) { "no_slate" } elseif ($CBBSuccess) { "complete" } else { "failed" }
@@ -4337,7 +4438,7 @@ Write-PipelineSlateStatusJson -RunDate $Date -Sports $slateStatusSports
     @{ Name="CFB";    Ok=$CFBSuccess; Skip=(-not $CFB_PARALLEL_ACTIVE); NoSlate=$cfbNoSlate },
     @{ Name="NHL";    Ok=$NHLSuccess; Skip=$NHLOffSeason; NoSlate=$nhlNoSlate },
     @{ Name="Soccer"; Ok=$SoccerSuccess; Skip=$false; NoSlate=$soccerNoSlate },
-    @{ Name="MLB";    Ok=$MLBSuccess; Skip=$false; NoSlate=$mlbNoSlate },
+    @{ Name="MLB";    Ok=$MLBSuccess; Skip=($MLBOffSeason -and -not $MLBForceFetch); NoSlate=$mlbNoSlate },
     @{ Name="Tennis"; Ok=$TennisSuccess; Skip=$false },
     @{ Name="Golf";   Ok=$GolfSuccess; Skip=(-not $GOLF_PARALLEL_ACTIVE); NoSlate=$golfNoSlate },
     @{ Name="NFL";    Ok=$NFLSuccess; Skip=(-not $NFL_PARALLEL_ACTIVE); NoSlate=$nflNoSlate }

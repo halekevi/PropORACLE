@@ -319,9 +319,13 @@ function Publish-WnbaStep8CleanArtifacts {
         Write-Host "  [WNBA publish] skip - no step8_wnba_direction_clean.xlsx" -ForegroundColor DarkGray
         return
     }
+    # Flat dated under outputs\<date>\ (legacy combined consumers)
     $step8Dst = Join-Path $DateDir ("step8_wnba_direction_clean_" + $Date + ".xlsx")
     Copy-Item $step8Clean $step8Dst -Force
-    Write-Host "  [WNBA publish] Combined dated input -> $(Split-Path -Leaf $step8Dst)" -ForegroundColor DarkGray
+    # Contract: also keep dated name inside sport folder (canonical undated already at WnbaRunOutDir)
+    $sportDated = Join-Path $WnbaRunOutDir ("step8_wnba_direction_clean_" + $Date + ".xlsx")
+    Copy-Item $step8Clean $sportDated -Force
+    Write-Host "  [WNBA publish] Combined dated input -> $(Split-Path -Leaf $step8Dst) (+ sport-folder dated)" -ForegroundColor DarkGray
 }
 
 # -- Cache management ---------------------------------------------------------
