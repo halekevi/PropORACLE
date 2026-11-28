@@ -457,12 +457,19 @@ def rows_to_pp_frame(rows: List[dict]) -> pd.DataFrame:
     df = pd.DataFrame(rows)
     if df.empty:
         return pd.DataFrame(columns=OUTPUT_COLUMNS)
-    df["line"] = pd.to_numeric(df["line"], errors="coerce")
-    df = df.drop_duplicates(subset=["projection_id"], keep="first").reset_index(drop=True)
+    if "line" in df.columns:
+        df["line"] = pd.to_numeric(df["line"], errors="coerce")
+    if "projection_id" in df.columns:
+        df = df.drop_duplicates(subset=["projection_id"], keep="first").reset_index(drop=True)
     for c in OUTPUT_COLUMNS:
         if c not in df.columns:
             df[c] = ""
-    return df[OUTPUT_COLUMNS]
+    # Keep provider extras even if OUTPUT_COLUMNS drifts older on a live tree.
+    keep = list(OUTPUT_COLUMNS)
+    for extra in ("ud_line_type", "ud_line_id", "ud_stat_key", "ud_sport_id", "source_book"):
+        if extra in df.columns and extra not in keep:
+            keep.append(extra)
+    return df[keep]
 
 
 def rows_to_ladder(
@@ -545,11 +552,20 @@ def main() -> None:
     if df.empty:
         print("[warn] No rows after filter - writing empty CSV")
     else:
-        n_alt = int((df["ud_line_type"].astype(str).str.lower() == "alternate").sum())
+        # Prefer frame column; fall back to raw rows so a schema drift never KeyErrors.
+        if "ud_line_type" in df.columns:
+            n_alt = int((df["ud_line_type"].astype(str).str.lower() == "alternate").sum())
+        else:
+            n_alt = sum(
+                1
+                for r in rows
+                if str((r or {}).get("ud_line_type") or "").strip().lower() == "alternate"
+            )
+        n_gob = int((df["pick_type"] == "Goblin").sum()) if "pick_type" in df.columns else 0
+        n_dem = int((df["pick_type"] == "Demon").sum()) if "pick_type" in df.columns else 0
         print(
             f"[underdog] {len(df)} rows ({n_alt} alternate rungs, "
-            f"{int((df['pick_type'] == 'Goblin').sum())} Goblin, "
-            f"{int((df['pick_type'] == 'Demon').sum())} Demon)"
+            f"{n_gob} Goblin, {n_dem} Demon)"
         )
 
     out_dir = os.path.dirname(os.path.abspath(args.output))

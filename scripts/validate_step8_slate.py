@@ -151,7 +151,19 @@ def validate_one(
         elif path.suffix.lower() == ".parquet":
             df = pd.read_parquet(path)
         else:
-            df = pd.read_excel(path)
+            # NBA clean xlsx leads with a _META freshness sheet — read ALL/data.
+            xl = pd.ExcelFile(path)
+            sheets = list(xl.sheet_names or [])
+            prefer = [
+                s
+                for s in sheets
+                if str(s).strip().upper() in {"ALL", "DATA", "SHEET1", "PROPS"}
+                or str(s).strip().lower().startswith("tier")
+            ]
+            prefer = [s for s in prefer if not str(s).strip().upper().startswith("_META")]
+            skip_meta = [s for s in sheets if not str(s).strip().upper().startswith("_META")]
+            sheet = (prefer[0] if prefer else (skip_meta[0] if skip_meta else (sheets[0] if sheets else 0)))
+            df = pd.read_excel(xl, sheet_name=sheet)
     except Exception as exc:
         result["ok"] = False
         result["failures"].append(f"read failed: {exc}")

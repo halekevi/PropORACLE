@@ -1,0 +1,15 @@
+# Live main workspace (single folder)
+
+Cursor and scheduled jobs share **`H:\PropORACLE_main_cp`** on branch **`main`**.
+
+## Hard rules
+
+1. **Always on `main`** — Do not `checkout` / switch branches in this folder. Experiments use a **second worktree**; merge only after it passes.
+2. **Edit between runs** — Quiet stretches ≈ **11:30 AM–2 PM** and **7–8:30 PM** ET. Avoid **9 PM–midnight** and **5–7 AM**. Also avoid mid-run during **10:30 AM** / **4:30 PM** refreshes.
+3. **Small commits** — Tested, small changes only. After a change, check the **next** scheduled run log and `logs/pipeline_alerts.log` for new missing-board / step8 warnings.
+4. **Do not retarget Task Scheduler** to `H:\PropORACLE`. That tree is the old feature/work copy; live tasks stay on this folder.
+5. **Claude scripts live here** — `scripts/claude_*.py` and `scripts/claude_<sport>/` (e.g. `claude_nfl/`). Do not scatter into sport roots.
+
+## Why one folder
+
+Fixes land once. Double-patching `PropORACLE` + `PropORACLE_main_cp` is retired.

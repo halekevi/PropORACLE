@@ -62,6 +62,17 @@ EVENT_GROUP_IDS: Dict[str, str] = {
     "mlb": "84240",
     "epl": "40253",
     "wnba": "94682",
+    # Soccer clubs with player-shot / player-prop categories.
+    "laliga": "40031",
+    "seriea": "40030",
+    "ligue1": "40032",
+    "brazil": "38529",
+    "efl": "40817",
+}
+
+# --league aliases that fetch several event groups into one CSV.
+LEAGUE_BUNDLES: Dict[str, List[str]] = {
+    "soccer": ["epl", "laliga", "seriea", "ligue1", "brazil", "efl"],
 }
 
 # Matches combined_slate_tickets.py sport labels for cross-book joins.
@@ -69,11 +80,17 @@ LEAGUE_KEY_TO_BOARD_SPORT: Dict[str, str] = {
     "nba": "NBA",
     "nhl": "NHL",
     "nfl": "NFL",
-    "cfb": "CBB",
+    "cfb": "CFB",
     "cbb": "CBB",
     "mlb": "MLB",
     "epl": "Soccer",
     "wnba": "WNBA",
+    "soccer": "Soccer",
+    "laliga": "Soccer",
+    "seriea": "Soccer",
+    "ligue1": "Soccer",
+    "brazil": "Soccer",
+    "efl": "Soccer",
 }
 
 # If --auto-categories, keep categories whose names match any of these substrings.
@@ -548,9 +565,28 @@ def run_fetch(
     return all_rows, len(targets)
 
 
+def _resolve_event_groups(league_key: str, eg_override: str) -> List[Tuple[str, str]]:
+    """Return [(label, event_group_id), ...] to fetch for this --league."""
+    ov = (eg_override or "").strip()
+    if ov:
+        return [(league_key, ov)]
+    if league_key in LEAGUE_BUNDLES:
+        out: List[Tuple[str, str]] = []
+        for k in LEAGUE_BUNDLES[league_key]:
+            gid = str(EVENT_GROUP_IDS.get(k) or "").strip()
+            if gid:
+                out.append((k, gid))
+        return out
+    gid = str(EVENT_GROUP_IDS.get(league_key) or "").strip()
+    if gid:
+        return [(league_key, gid)]
+    return []
+
+
 def main() -> None:
+    presets = sorted(set(EVENT_GROUP_IDS) | set(LEAGUE_BUNDLES))
     ap = argparse.ArgumentParser(description="DraftKings sportsbook player props -> PP-shaped CSV")
-    ap.add_argument("--league", default="nba", help=f"Preset: {', '.join(sorted(EVENT_GROUP_IDS))} or use --event-group-id")
+    ap.add_argument("--league", default="nba", help=f"Preset: {', '.join(presets)} or use --event-group-id")
     ap.add_argument("--event-group-id", default="", help="Override numeric event group id (from DK league URL)")
     ap.add_argument("--site-code", default="US-SB", help="DraftKings site fragment, e.g. US-SB, US-NJ-SB")
     ap.add_argument(
@@ -576,10 +612,8 @@ def main() -> None:
     args = ap.parse_args()
 
     league_key = args.league.strip().lower()
-    eg_id = (args.event_group_id or "").strip()
-    if not eg_id:
-        eg_id = EVENT_GROUP_IDS.get(league_key, "")
-    if not eg_id:
+    groups = _resolve_event_groups(league_key, args.event_group_id)
+    if not groups:
         print(
             f"[err] Unknown league {args.league!r} - set --event-group-id from the DK league URL.",
             file=sys.stderr,
@@ -591,15 +625,17 @@ def main() -> None:
     )
 
     if args.list_categories:
-        run_fetch(
-            event_group_id=eg_id,
-            site_code=args.site_code,
-            categories=None,
-            auto_categories=False,
-            list_only=True,
-            retries=args.retries,
-            board_sport=board_sport,
-        )
+        for label, eg_id in groups:
+            print(f"[dk] league {label} eventGroup={eg_id}")
+            run_fetch(
+                event_group_id=eg_id,
+                site_code=args.site_code,
+                categories=None,
+                auto_categories=False,
+                list_only=True,
+                retries=args.retries,
+                board_sport=board_sport,
+            )
         sys.exit(0)
 
     if args.all_categories:
@@ -622,27 +658,32 @@ def main() -> None:
         pd.DataFrame(columns=DK_OUTPUT_COLUMNS).to_csv(args.output, index=False, encoding="utf-8-sig")
         sys.exit(3)
 
+    rows: List[dict] = []
     try:
-        if all_cats:
-            rows, _ncat = run_fetch(
-                event_group_id=eg_id,
-                site_code=args.site_code,
-                categories=None,
-                auto_categories=False,
-                list_only=False,
-                retries=args.retries,
-                board_sport=board_sport,
-            )
-        else:
-            rows, _ncat = run_fetch(
-                event_group_id=eg_id,
-                site_code=args.site_code,
-                categories=cat_mode,
-                auto_categories=auto,
-                list_only=False,
-                retries=args.retries,
-                board_sport=board_sport,
-            )
+        for label, eg_id in groups:
+            if len(groups) > 1:
+                print(f"[dk] bundle {league_key}: fetching {label} eventGroup={eg_id}")
+            if all_cats:
+                part, _ncat = run_fetch(
+                    event_group_id=eg_id,
+                    site_code=args.site_code,
+                    categories=None,
+                    auto_categories=False,
+                    list_only=False,
+                    retries=args.retries,
+                    board_sport=board_sport,
+                )
+            else:
+                part, _ncat = run_fetch(
+                    event_group_id=eg_id,
+                    site_code=args.site_code,
+                    categories=cat_mode,
+                    auto_categories=auto,
+                    list_only=False,
+                    retries=args.retries,
+                    board_sport=board_sport,
+                )
+            rows.extend(part or [])
     except DkBlocked as e:
         _mark_blocked(str(e))
         print(f"[err] {e} — skipping DraftKings for {_BLOCK_HOURS:g}h", file=sys.stderr)
@@ -656,7 +697,8 @@ def main() -> None:
     if args.raw_json:
         try:
             session = _session(args.site_code)
-            root = _get_json(session, f"{_base_url(args.site_code, eg_id)}?format=json", retries=args.retries)
+            raw_eg = groups[0][1]
+            root = _get_json(session, f"{_base_url(args.site_code, raw_eg)}?format=json", retries=args.retries)
             with open(args.raw_json, "w", encoding="utf-8") as f:
                 json.dump(root, f, ensure_ascii=False)
             print(f"[dk] Wrote root JSON -> {args.raw_json}")

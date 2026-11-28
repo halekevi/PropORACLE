@@ -420,12 +420,8 @@ function Get-MissingTodaySlateOutputs {
             (Join-Path $SportsRoot "NBA\data\outputs\step8_all_direction_clean.xlsx"),
             (Join-Path $SportsRoot "NBA\step8_all_direction_clean.xlsx")
         )
-        "step8_nba1h_direction_clean_$RunDate.xlsx" = @(
-            (Join-Path $SportsRoot "NBA\step8_nba1h_direction_clean.xlsx")
-        )
-        "step8_nba1q_direction_clean_$RunDate.xlsx" = @(
-            (Join-Path $SportsRoot "NBA\step8_nba1q_direction_clean.xlsx")
-        )
+        # Period boards: never repair date-root from undated Sports/NBA copies
+        # (those create stale-date-root alerts and fake boards after BOARD_TOO_SMALL).
         "step8_nhl_direction_clean_$RunDate.xlsx" = @(
             (Join-Path $SportsRoot "NHL\outputs\step8_nhl_direction_clean.xlsx"),
             (Join-Path $SportsRoot "NHL\step8_nhl_direction_clean.xlsx")
@@ -491,7 +487,8 @@ function Get-MissingTodaySlateOutputs {
             $ex = $noSlateExempt[$name]
             $sportKey = $ex.key
             $status = if ($slateStatus -and $slateStatus.sports.ContainsKey($sportKey)) { $slateStatus.sports[$sportKey] } else { "" }
-            if ($status -in @("no_slate", "off_season")) { continue }
+            # failed / no_slate / off_season: never invent a dated root from undated Sports/*
+            if ($status -in @("no_slate", "off_season", "failed")) { continue }
             if (-not $status -and (Test-SportStep1NoSlate -CsvPath $ex.step1)) { continue }
         }
         $p = Join-Path $outDir $name

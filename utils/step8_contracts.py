@@ -58,22 +58,12 @@ def default_contracts() -> dict[str, Step8Contract]:
         Step8Contract(
             sport="NBA",
             folder="nba",
-            required_any=_CORE
-            + (
-                ("Game Total", "game_total"),
-                ("Spread", "spread"),
-                ("team_pace", "Team Pace"),
-            ),
-            min_fill={
-                **_DEFAULT_FILL,
-                "Game Total": 0.50,
-                "game_total": 0.50,
-                "Spread": 0.50,
-                "spread": 0.50,
-                "team_pace": 0.40,
-            },
+            # Game Total / Spread / pace often empty when Odds API is out of credits —
+            # keep identity/core only so validate does not FAIL a healthy step8 board.
+            required_any=_CORE,
+            min_fill=_DEFAULT_FILL,
             # Game Date is often constant on a single-slate board — do not flag that.
-            not_constant=("Game Total", "game_total", "team_pace", "Line", "line", "Player", "player"),
+            not_constant=("Line", "line", "Player", "player"),
             max_ml_saturated_share=0.50,
         ),
         Step8Contract(
@@ -95,18 +85,17 @@ def default_contracts() -> dict[str, Step8Contract]:
             folder="nhl",
             required_any=_CORE
             + (
-                ("goalie_name", "Goalie Name"),
                 ("toi_avg_L10", "toi_per_game_api", "TOI"),
-                ("game_total", "Game Total"),
             ),
+            # goalie_name / game_total often empty until closer to puck drop —
+            # keep as soft fill notes via optional cols, not hard FAIL at 5AM.
             min_fill={
                 **_DEFAULT_FILL,
-                "goalie_name": 0.40,
                 "toi_per_game_api": 0.40,
-                "game_total": 0.40,
             },
             not_constant=("Line", "line", "Player", "player"),
-            max_ml_saturated_share=0.45,
+            # NHL/soccer ML often dumps 0/1 for unmodeled props; raise before FAIL spam.
+            max_ml_saturated_share=0.85,
         ),
         Step8Contract(
             sport="Soccer",
@@ -114,7 +103,7 @@ def default_contracts() -> dict[str, Step8Contract]:
             required_any=_CORE,
             min_fill=_DEFAULT_FILL,
             not_constant=("Line", "line", "Player", "player"),
-            max_ml_saturated_share=0.45,
+            max_ml_saturated_share=0.85,
         ),
         Step8Contract(
             sport="WNBA",

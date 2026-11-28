@@ -789,14 +789,24 @@ OUTPUT_COLS = [
 
 
 def _board_size_ok(df: pd.DataFrame, min_rows: int, min_teams: int) -> bool:
-    """Regular NBA still needs min_rows. NBAP-only (or NBA+NBAP) may be thinner."""
+    """Regular NBA still needs min_rows. NBAP / period boards may be thinner."""
     n = len(df)
     n_teams = df["team"].astype(str).replace("", pd.NA).dropna().nunique()
-    n_nbap = 0
+    leagues = set()
     if "league" in df.columns:
-        n_nbap = int(df["league"].astype(str).str.upper().eq("NBAP").sum())
+        leagues = {
+            str(x).strip().upper()
+            for x in df["league"].tolist()
+            if str(x).strip() and str(x).strip().lower() != "nan"
+        }
+    n_nbap = int(df["league"].astype(str).str.upper().eq("NBAP").sum()) if "league" in df.columns else 0
     if n_nbap >= 5:
         return n >= 5 and n_teams >= min(int(min_teams), 2)
+    # NBA1H / NBA1Q often post only early games at 5AM / day-ahead — keep a real
+    # thin board (e.g. 46 props / 2 teams) instead of hard-failing at full-game 50.
+    if leagues and leagues <= {"NBA1H", "NBA1Q"}:
+        period_floor = min(int(min_rows), 15)
+        return n >= period_floor and n_teams >= min(int(min_teams), 2)
     return n >= int(min_rows) and n_teams >= int(min_teams)
 
 
@@ -978,20 +988,6 @@ def main() -> None:
         include_preseason=not bool(args.no_preseason),
         league_id=str(args.league_id or "").strip(),
     )
-    try:
-        from utils.active_sports import inactive_fetch_block
-
-        for _lid in list(boards):
-            _blocked = inactive_fetch_block(league_id=_lid)
-            if _blocked:
-                print(f"  [inactive] {_blocked} (league_id={_lid}) is inactive in config/active_sports.json — no PrizePicks call")
-                boards.pop(_lid)
-    except Exception:
-        pass
-    if not boards:
-        if not (args.append and out_path.is_file()):
-            pd.DataFrame(columns=EMPTY_COLS).to_csv(args.output, index=False, encoding="utf-8-sig")
-        sys.exit(0)
     if use_browser:
         via = f"CDP {cdp_url}" if cdp_url else "playwright"
         print(f"📡 PrizePicks fetch | boards={boards} | in-page ({via})")
