@@ -867,8 +867,8 @@
    "season_avg": 8.6,
    "l5": 2,
    "l5_vals": "4/12/6/1/10",
-   "own_off_rank": 21,
-   "opp_def_rank": 15
+   "own_off_rank": 20,
+   "opp_def_rank": 16
   },
   {
    "sport": "NFL",
@@ -884,7 +884,7 @@
    "season_avg": 6.125,
    "l5": 3,
    "l5_vals": "9/4/10/1/6",
-   "own_off_rank": 16,
+   "own_off_rank": 19,
    "opp_def_rank": 30
   },
   {
@@ -906,74 +906,6 @@
   },
   {
    "sport": "NFL",
-   "date": "2026-11-27",
-   "player": "Wil Lutz",
-   "prop": "kicking_points",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 6.5,
-   "hold_hit": 76.3,
-   "hold_n": 59,
-   "gate": "season avg 5%+ past line",
-   "season_avg": 7.2,
-   "l5": 4,
-   "l5_vals": "8/8/8/12/5",
-   "own_off_rank": 25,
-   "opp_def_rank": 20
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-27",
-   "player": "Chris Boswell",
-   "prop": "kicking_points",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 3.5,
-   "hold_hit": 76.3,
-   "hold_n": 59,
-   "gate": "season avg 5%+ past line",
-   "season_avg": 8.4,
-   "l5": 5,
-   "l5_vals": "10/4/9/10/14",
-   "own_off_rank": 29,
-   "opp_def_rank": 14
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-27",
-   "player": "Wil Lutz",
-   "prop": "kicking_points",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 3.5,
-   "hold_hit": 76.3,
-   "hold_n": 59,
-   "gate": "season avg 5%+ past line",
-   "season_avg": 7.2,
-   "l5": 5,
-   "l5_vals": "8/8/8/12/5",
-   "own_off_rank": 25,
-   "opp_def_rank": 20
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "Cam Little",
-   "prop": "kicking_points",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 5.5,
-   "hold_hit": 76.3,
-   "hold_n": 59,
-   "gate": "season avg 5%+ past line",
-   "season_avg": 9.5,
-   "l5": 5,
-   "l5_vals": "12/16/15/6/7",
-   "own_off_rank": 1,
-   "opp_def_rank": 32
-  },
-  {
-   "sport": "NFL",
    "date": "2026-11-29",
    "player": "Jason Myers",
    "prop": "kicking_points",
@@ -986,8 +918,8 @@
    "season_avg": 6.9,
    "l5": 2,
    "l5_vals": "3/5/3/8/6",
-   "own_off_rank": 19,
-   "opp_def_rank": 10
+   "own_off_rank": 21,
+   "opp_def_rank": 6
   },
   {
    "sport": "NFL",
@@ -1003,7 +935,7 @@
    "season_avg": 6.0,
    "l5": 2,
    "l5_vals": "5/8/8/2/5",
-   "own_off_rank": 10,
+   "own_off_rank": 15,
    "opp_def_rank": 1
   },
   {
@@ -1020,8 +952,25 @@
    "season_avg": 6.9,
    "l5": 3,
    "l5_vals": "3/5/3/8/6",
-   "own_off_rank": 19,
-   "opp_def_rank": 10
+   "own_off_rank": 21,
+   "opp_def_rank": 6
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Cam Little",
+   "prop": "kicking_points",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 6.5,
+   "hold_hit": 76.3,
+   "hold_n": 59,
+   "gate": "season avg 5%+ past line",
+   "season_avg": 9.5,
+   "l5": 4,
+   "l5_vals": "12/16/15/6/7",
+   "own_off_rank": 1,
+   "opp_def_rank": 32
   },
   {
    "sport": "NFL",
@@ -1037,8 +986,8 @@
    "season_avg": 8.6,
    "l5": 2,
    "l5_vals": "4/12/6/1/10",
-   "own_off_rank": 21,
-   "opp_def_rank": 15
+   "own_off_rank": 20,
+   "opp_def_rank": 16
   },
   {
    "sport": "NFL",
@@ -1054,8 +1003,8 @@
    "season_avg": 8.6,
    "l5": 3,
    "l5_vals": "4/12/6/1/10",
-   "own_off_rank": 21,
-   "opp_def_rank": 15
+   "own_off_rank": 20,
+   "opp_def_rank": 16
   },
   {
    "sport": "NFL",
@@ -1115,12 +1064,12 @@
    "prop": "kicking_points",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 6.5,
+   "line": 5.5,
    "hold_hit": 76.3,
    "hold_n": 59,
    "gate": "season avg 5%+ past line",
    "season_avg": 9.5,
-   "l5": 4,
+   "l5": 5,
    "l5_vals": "12/16/15/6/7",
    "own_off_rank": 1,
    "opp_def_rank": 32
@@ -1139,8 +1088,8 @@
    "season_avg": 8.818,
    "l5": 4,
    "l5_vals": "9/12/12/15/5",
-   "own_off_rank": 4,
-   "opp_def_rank": 26
+   "own_off_rank": 6,
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -1156,8 +1105,8 @@
    "season_avg": 8.818,
    "l5": 4,
    "l5_vals": "9/12/12/15/5",
-   "own_off_rank": 4,
-   "opp_def_rank": 26
+   "own_off_rank": 6,
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -1173,7 +1122,7 @@
    "season_avg": 6.125,
    "l5": 4,
    "l5_vals": "9/4/10/1/6",
-   "own_off_rank": 16,
+   "own_off_rank": 19,
    "opp_def_rank": 30
   },
   {
@@ -1224,8 +1173,8 @@
    "season_avg": 5.714,
    "l5": 5,
    "l5_vals": "6/8/4/4/4",
-   "own_off_rank": 23,
-   "opp_def_rank": 2
+   "own_off_rank": 26,
+   "opp_def_rank": 3
   },
   {
    "sport": "NFL",
@@ -1241,8 +1190,8 @@
    "season_avg": 7.667,
    "l5": 3,
    "l5_vals": "7/5/11/1/2",
-   "own_off_rank": 9,
-   "opp_def_rank": 18
+   "own_off_rank": 8,
+   "opp_def_rank": 17
   },
   {
    "sport": "NFL",
@@ -1258,7 +1207,7 @@
    "season_avg": 7.1,
    "l5": 4,
    "l5_vals": "5/11/10/9/6",
-   "own_off_rank": 6,
+   "own_off_rank": 12,
    "opp_def_rank": 12
   },
   {
@@ -1275,7 +1224,7 @@
    "season_avg": 7.1,
    "l5": 5,
    "l5_vals": "5/11/10/9/6",
-   "own_off_rank": 6,
+   "own_off_rank": 12,
    "opp_def_rank": 12
   },
   {
@@ -1292,8 +1241,8 @@
    "season_avg": 5.7,
    "l5": 4,
    "l5_vals": "4/3/6/6/8",
-   "own_off_rank": 12,
-   "opp_def_rank": 21
+   "own_off_rank": 16,
+   "opp_def_rank": 22
   },
   {
    "sport": "NFL",
@@ -1309,8 +1258,8 @@
    "season_avg": 6.9,
    "l5": 1,
    "l5_vals": "3/5/3/8/6",
-   "own_off_rank": 19,
-   "opp_def_rank": 10
+   "own_off_rank": 21,
+   "opp_def_rank": 6
   },
   {
    "sport": "NFL",
@@ -1326,7 +1275,7 @@
    "season_avg": 6.0,
    "l5": 4,
    "l5_vals": "5/8/8/2/5",
-   "own_off_rank": 10,
+   "own_off_rank": 15,
    "opp_def_rank": 1
   },
   {
@@ -1377,7 +1326,7 @@
    "season_avg": 8.7,
    "l5": 4,
    "l5_vals": "3/10/10/11/13",
-   "own_off_rank": 17,
+   "own_off_rank": 14,
    "opp_def_rank": 27
   },
   {
@@ -1394,8 +1343,8 @@
    "season_avg": 13.091,
    "l5": 5,
    "l5_vals": "16/8/8/21/17",
-   "own_off_rank": 5,
-   "opp_def_rank": 28
+   "own_off_rank": 4,
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -1411,8 +1360,8 @@
    "season_avg": 13.091,
    "l5": 5,
    "l5_vals": "16/8/8/21/17",
-   "own_off_rank": 5,
-   "opp_def_rank": 28
+   "own_off_rank": 4,
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -1428,8 +1377,8 @@
    "season_avg": 11.889,
    "l5": 5,
    "l5_vals": "12/18/19/15/15",
-   "own_off_rank": 11,
-   "opp_def_rank": 2
+   "own_off_rank": 8,
+   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -1445,7 +1394,7 @@
    "season_avg": 3.3,
    "l5": 5,
    "l5_vals": "2/2/3/7/2",
-   "own_off_rank": 15,
+   "own_off_rank": 17,
    "opp_def_rank": 15
   },
   {
@@ -1462,7 +1411,7 @@
    "season_avg": 10.4,
    "l5": 5,
    "l5_vals": "14/8/13/8/9",
-   "own_off_rank": 14,
+   "own_off_rank": 13,
    "opp_def_rank": 7
   },
   {
@@ -1496,8 +1445,8 @@
    "season_avg": 13.091,
    "l5": 5,
    "l5_vals": "16/8/8/21/17",
-   "own_off_rank": 5,
-   "opp_def_rank": 28
+   "own_off_rank": 4,
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -1513,8 +1462,8 @@
    "season_avg": 11.889,
    "l5": 5,
    "l5_vals": "12/18/19/15/15",
-   "own_off_rank": 11,
-   "opp_def_rank": 2
+   "own_off_rank": 8,
+   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -1530,8 +1479,8 @@
    "season_avg": 11.889,
    "l5": 5,
    "l5_vals": "12/18/19/15/15",
-   "own_off_rank": 11,
-   "opp_def_rank": 2
+   "own_off_rank": 8,
+   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -1547,8 +1496,8 @@
    "season_avg": 8.5,
    "l5": 5,
    "l5_vals": "6/11/11/12/8",
-   "own_off_rank": 7,
-   "opp_def_rank": 17
+   "own_off_rank": 12,
+   "opp_def_rank": 12
   },
   {
    "sport": "NFL",
@@ -1564,8 +1513,8 @@
    "season_avg": 8.5,
    "l5": 5,
    "l5_vals": "6/11/11/12/8",
-   "own_off_rank": 7,
-   "opp_def_rank": 17
+   "own_off_rank": 12,
+   "opp_def_rank": 12
   },
   {
    "sport": "NFL",
@@ -1581,8 +1530,8 @@
    "season_avg": 2.0,
    "l5": 5,
    "l5_vals": "2/3/2/3/2",
-   "own_off_rank": 7,
-   "opp_def_rank": 17
+   "own_off_rank": 12,
+   "opp_def_rank": 12
   },
   {
    "sport": "NFL",
@@ -1666,8 +1615,42 @@
    "season_avg": 1.727,
    "l5": 3,
    "l5_vals": "0/3/0/1/2",
-   "own_off_rank": 17,
-   "opp_def_rank": 7
+   "own_off_rank": 16,
+   "opp_def_rank": 9
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Mike Evans",
+   "prop": "receptions",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 4.5,
+   "hold_hit": 60.5,
+   "hold_n": 38,
+   "gate": "opp weak vs stat",
+   "season_avg": 4.714,
+   "l5": 2,
+   "l5_vals": "6/3/7/5/3",
+   "own_off_rank": 14,
+   "opp_def_rank": 13
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Kaelon Black",
+   "prop": "receptions",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 0.5,
+   "hold_hit": 60.5,
+   "hold_n": 38,
+   "gate": "opp weak vs stat",
+   "season_avg": 0.6,
+   "l5": 1,
+   "l5_vals": "1/2/0/1/1",
+   "own_off_rank": 14,
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -1683,41 +1666,24 @@
    "season_avg": 1.727,
    "l5": 3,
    "l5_vals": "0/3/0/1/2",
-   "own_off_rank": 17,
-   "opp_def_rank": 7
+   "own_off_rank": 16,
+   "opp_def_rank": 9
   },
   {
    "sport": "NFL",
    "date": "2026-11-29",
-   "player": "Hunter Henry",
+   "player": "Keenan Allen",
    "prop": "receptions",
    "pick_type": "Standard",
    "side": "UNDER",
-   "line": 2.5,
+   "line": 3.0,
    "hold_hit": 60.5,
    "hold_n": 38,
    "gate": "opp weak vs stat",
-   "season_avg": 3.4,
-   "l5": 1,
-   "l5_vals": "2/3/3/7/4",
-   "own_off_rank": 6,
-   "opp_def_rank": 3
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "Aaron Jones Sr.",
-   "prop": "receptions",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 1.5,
-   "hold_hit": 60.5,
-   "hold_n": 38,
-   "gate": "opp weak vs stat",
-   "season_avg": 1.8,
-   "l5": 4,
-   "l5_vals": "1/1/1/2/1",
-   "own_off_rank": 31,
+   "season_avg": 4.8,
+   "l5": 0,
+   "l5_vals": "3/5/4/7/3",
+   "own_off_rank": 14,
    "opp_def_rank": 13
   },
   {
@@ -1734,59 +1700,8 @@
    "season_avg": 0.625,
    "l5": 3,
    "l5_vals": "2/2/1/0/0",
-   "own_off_rank": 17,
-   "opp_def_rank": 7
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "Deion Burks",
-   "prop": "receptions",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 1.5,
-   "hold_hit": 60.5,
-   "hold_n": 38,
-   "gate": "opp weak vs stat",
-   "season_avg": 0.545,
-   "l5": 5,
-   "l5_vals": "0/0/1/1/1",
-   "own_off_rank": 17,
-   "opp_def_rank": 7
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "Mack Hollins",
-   "prop": "receptions",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 2.5,
-   "hold_hit": 60.5,
-   "hold_n": 38,
-   "gate": "opp weak vs stat",
-   "season_avg": 3.833,
-   "l5": 1,
-   "l5_vals": "5/3/3/6/2",
-   "own_off_rank": 6,
-   "opp_def_rank": 3
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "DeMario Douglas",
-   "prop": "receptions",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 2.5,
-   "hold_hit": 60.5,
-   "hold_n": 38,
-   "gate": "opp weak vs stat",
-   "season_avg": 3.2,
-   "l5": 1,
-   "l5_vals": "1/5/3/3/7",
-   "own_off_rank": 6,
-   "opp_def_rank": 3
+   "own_off_rank": 16,
+   "opp_def_rank": 9
   },
   {
    "sport": "NFL",
@@ -1802,42 +1717,110 @@
    "season_avg": 2.7,
    "l5": 2,
    "l5_vals": "1/3/3/5/0",
-   "own_off_rank": 6,
-   "opp_def_rank": 3
+   "own_off_rank": 11,
+   "opp_def_rank": 5
   },
   {
    "sport": "NFL",
-   "date": "2026-11-27",
-   "player": "Jonah Coleman",
-   "prop": "rec_targets",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 4.5,
-   "hold_hit": 72.0,
-   "hold_n": 25,
-   "gate": "season avg 10%+ past line",
-   "season_avg": 3.8,
-   "l5": 3,
-   "l5_vals": "5/4/5/2/3",
-   "own_off_rank": 19,
-   "opp_def_rank": 17
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-27",
-   "player": "Adam Trautman",
-   "prop": "rec_targets",
+   "date": "2026-11-29",
+   "player": "Deion Burks",
+   "prop": "receptions",
    "pick_type": "Standard",
    "side": "UNDER",
    "line": 1.5,
-   "hold_hit": 72.0,
-   "hold_n": 25,
-   "gate": "season avg 10%+ past line",
-   "season_avg": 1.1,
-   "l5": 3,
-   "l5_vals": "1/3/2/1/0",
-   "own_off_rank": 19,
-   "opp_def_rank": 17
+   "hold_hit": 60.5,
+   "hold_n": 38,
+   "gate": "opp weak vs stat",
+   "season_avg": 0.545,
+   "l5": 5,
+   "l5_vals": "0/0/1/1/1",
+   "own_off_rank": 16,
+   "opp_def_rank": 9
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Hunter Henry",
+   "prop": "receptions",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 2.5,
+   "hold_hit": 60.5,
+   "hold_n": 38,
+   "gate": "opp weak vs stat",
+   "season_avg": 3.4,
+   "l5": 1,
+   "l5_vals": "2/3/3/7/4",
+   "own_off_rank": 11,
+   "opp_def_rank": 5
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Mack Hollins",
+   "prop": "receptions",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 2.5,
+   "hold_hit": 60.5,
+   "hold_n": 38,
+   "gate": "opp weak vs stat",
+   "season_avg": 3.833,
+   "l5": 1,
+   "l5_vals": "5/3/3/6/2",
+   "own_off_rank": 11,
+   "opp_def_rank": 5
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "DeMario Douglas",
+   "prop": "receptions",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 2.5,
+   "hold_hit": 60.5,
+   "hold_n": 38,
+   "gate": "opp weak vs stat",
+   "season_avg": 3.2,
+   "l5": 1,
+   "l5_vals": "1/5/3/3/7",
+   "own_off_rank": 11,
+   "opp_def_rank": 5
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "George Kittle",
+   "prop": "receptions",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 4.0,
+   "hold_hit": 60.5,
+   "hold_n": 38,
+   "gate": "opp weak vs stat",
+   "season_avg": 4.7,
+   "l5": 1,
+   "l5_vals": "3/6/4/8/5",
+   "own_off_rank": 14,
+   "opp_def_rank": 13
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Deebo Samuel Sr.",
+   "prop": "receptions",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 2.5,
+   "hold_hit": 60.5,
+   "hold_n": 38,
+   "gate": "opp weak vs stat",
+   "season_avg": 3.143,
+   "l5": 2,
+   "l5_vals": "3/3/2/5/0",
+   "own_off_rank": 14,
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -1853,8 +1836,8 @@
    "season_avg": 2.286,
    "l5": 4,
    "l5_vals": "6/2/3/1/1",
-   "own_off_rank": 28,
-   "opp_def_rank": 24
+   "own_off_rank": 27,
+   "opp_def_rank": 27
   },
   {
    "sport": "NFL",
@@ -1870,8 +1853,8 @@
    "season_avg": 2.4,
    "l5": 3,
    "l5_vals": "12/5/0/0/1",
-   "own_off_rank": 28,
-   "opp_def_rank": 24
+   "own_off_rank": 27,
+   "opp_def_rank": 27
   },
   {
    "sport": "NFL",
@@ -1887,7 +1870,7 @@
    "season_avg": 2.0,
    "l5": 2,
    "l5_vals": "3/4/1/0/8",
-   "own_off_rank": 17,
+   "own_off_rank": 16,
    "opp_def_rank": 3
   },
   {
@@ -1904,7 +1887,7 @@
    "season_avg": 1.4,
    "l5": 4,
    "l5_vals": "3/2/1/1/1",
-   "own_off_rank": 17,
+   "own_off_rank": 16,
    "opp_def_rank": 3
   },
   {
@@ -1921,7 +1904,7 @@
    "season_avg": 5.3,
    "l5": 3,
    "l5_vals": "10/6/6/3/10",
-   "own_off_rank": 14,
+   "own_off_rank": 12,
    "opp_def_rank": 32
   },
   {
@@ -1938,7 +1921,7 @@
    "season_avg": 3.0,
    "l5": 3,
    "l5_vals": "7/3/1/1/6",
-   "own_off_rank": 14,
+   "own_off_rank": 12,
    "opp_def_rank": 32
   },
   {
@@ -1955,7 +1938,7 @@
    "season_avg": 4.3,
    "l5": 4,
    "l5_vals": "3/3/2/2/7",
-   "own_off_rank": 14,
+   "own_off_rank": 12,
    "opp_def_rank": 32
   },
   {
@@ -1972,8 +1955,8 @@
    "season_avg": 4.0,
    "l5": 2,
    "l5_vals": "5/7/3/8/4",
-   "own_off_rank": 31,
-   "opp_def_rank": 17
+   "own_off_rank": 32,
+   "opp_def_rank": 20
   },
   {
    "sport": "NFL",
@@ -1989,8 +1972,8 @@
    "season_avg": 3.818,
    "l5": 3,
    "l5_vals": "6/5/2/3/4",
-   "own_off_rank": 31,
-   "opp_def_rank": 17
+   "own_off_rank": 32,
+   "opp_def_rank": 20
   },
   {
    "sport": "NFL",
@@ -2007,7 +1990,7 @@
    "l5": 1,
    "l5_vals": "3/4/4/4/5",
    "own_off_rank": 6,
-   "opp_def_rank": 7
+   "opp_def_rank": 15
   },
   {
    "sport": "NFL",
@@ -2023,8 +2006,8 @@
    "season_avg": 5.2,
    "l5": 2,
    "l5_vals": "11/2/6/7/4",
-   "own_off_rank": 32,
-   "opp_def_rank": 21
+   "own_off_rank": 30,
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -2040,25 +2023,8 @@
    "season_avg": 6.3,
    "l5": 3,
    "l5_vals": "8/6/4/10/6",
-   "own_off_rank": 16,
-   "opp_def_rank": 15
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-27",
-   "player": "Jonah Coleman",
-   "prop": "rush_attempts",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 18.0,
-   "hold_hit": 65.4,
-   "hold_n": 26,
-   "gate": "opp weak vs stat",
-   "season_avg": 14.2,
-   "l5": 4,
-   "l5_vals": "24/17/11/9/10",
-   "own_off_rank": 22,
-   "opp_def_rank": 12
+   "own_off_rank": 15,
+   "opp_def_rank": 16
   },
   {
    "sport": "NFL",
@@ -2074,7 +2040,7 @@
    "season_avg": 4.778,
    "l5": 3,
    "l5_vals": "3/6/10/3/5",
-   "own_off_rank": 14,
+   "own_off_rank": 13,
    "opp_def_rank": 7
   },
   {
@@ -2091,8 +2057,25 @@
    "season_avg": 14.0,
    "l5": 2,
    "l5_vals": "20/16/6/5/17",
-   "own_off_rank": 20,
-   "opp_def_rank": 4
+   "own_off_rank": 22,
+   "opp_def_rank": 1
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Kaelon Black",
+   "prop": "rush_attempts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 7.5,
+   "hold_hit": 65.4,
+   "hold_n": 26,
+   "gate": "opp weak vs stat",
+   "season_avg": 8.5,
+   "l5": 1,
+   "l5_vals": "6/11/11/12/8",
+   "own_off_rank": 12,
+   "opp_def_rank": 12
   },
   {
    "sport": "NFL",
@@ -2108,8 +2091,8 @@
    "season_avg": 8.0,
    "l5": 2,
    "l5_vals": "9/9/10/0/5",
-   "own_off_rank": 20,
-   "opp_def_rank": 4
+   "own_off_rank": 22,
+   "opp_def_rank": 1
   },
   {
    "sport": "NFL",
@@ -2142,8 +2125,8 @@
    "season_avg": 13.0,
    "l5": 4,
    "l5_vals": "26/5/10/11/6",
-   "own_off_rank": 11,
-   "opp_def_rank": 2
+   "own_off_rank": 8,
+   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -2159,8 +2142,8 @@
    "season_avg": 14.0,
    "l5": 2,
    "l5_vals": "20/16/6/5/17",
-   "own_off_rank": 20,
-   "opp_def_rank": 4
+   "own_off_rank": 22,
+   "opp_def_rank": 1
   },
   {
    "sport": "NFL",
@@ -2176,25 +2159,8 @@
    "season_avg": 8.0,
    "l5": 2,
    "l5_vals": "9/9/10/0/5",
-   "own_off_rank": 20,
-   "opp_def_rank": 4
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-27",
-   "player": "Jonah Coleman",
-   "prop": "rush_attempts",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 19.5,
-   "hold_hit": 65.4,
-   "hold_n": 26,
-   "gate": "opp weak vs stat",
-   "season_avg": 14.2,
-   "l5": 4,
-   "l5_vals": "24/17/11/9/10",
    "own_off_rank": 22,
-   "opp_def_rank": 12
+   "opp_def_rank": 1
   },
   {
    "sport": "NFL",
@@ -2210,25 +2176,8 @@
    "season_avg": 11.889,
    "l5": 0,
    "l5_vals": "12/18/19/15/15",
-   "own_off_rank": 11,
-   "opp_def_rank": 2
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "Woody Marks",
-   "prop": "rush_attempts",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 8.5,
-   "hold_hit": 65.4,
-   "hold_n": 26,
-   "gate": "opp weak vs stat",
-   "season_avg": 11.889,
-   "l5": 0,
-   "l5_vals": "12/18/19/15/15",
-   "own_off_rank": 11,
-   "opp_def_rank": 2
+   "own_off_rank": 8,
+   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -2244,7 +2193,7 @@
    "season_avg": 10.4,
    "l5": 3,
    "l5_vals": "14/8/13/8/9",
-   "own_off_rank": 14,
+   "own_off_rank": 13,
    "opp_def_rank": 7
   },
   {
@@ -2261,8 +2210,25 @@
    "season_avg": 4.778,
    "l5": 2,
    "l5_vals": "3/6/10/3/5",
-   "own_off_rank": 14,
+   "own_off_rank": 13,
    "opp_def_rank": 7
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Woody Marks",
+   "prop": "rush_attempts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 8.5,
+   "hold_hit": 65.4,
+   "hold_n": 26,
+   "gate": "opp weak vs stat",
+   "season_avg": 11.889,
+   "l5": 0,
+   "l5_vals": "12/18/19/15/15",
+   "own_off_rank": 8,
+   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -2278,8 +2244,8 @@
    "season_avg": 14.0,
    "l5": 2,
    "l5_vals": "20/16/6/5/17",
-   "own_off_rank": 20,
-   "opp_def_rank": 4
+   "own_off_rank": 22,
+   "opp_def_rank": 1
   },
   {
    "sport": "NFL",
@@ -2295,8 +2261,25 @@
    "season_avg": 8.0,
    "l5": 2,
    "l5_vals": "9/9/10/0/5",
-   "own_off_rank": 20,
-   "opp_def_rank": 4
+   "own_off_rank": 22,
+   "opp_def_rank": 1
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Kaelon Black",
+   "prop": "rush_attempts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 6.5,
+   "hold_hit": 65.4,
+   "hold_n": 26,
+   "gate": "opp weak vs stat",
+   "season_avg": 8.5,
+   "l5": 1,
+   "l5_vals": "6/11/11/12/8",
+   "own_off_rank": 12,
+   "opp_def_rank": 12
   },
   {
    "sport": "NFL",
@@ -2312,7 +2295,7 @@
    "season_avg": 58.889,
    "l5": 2,
    "l5_vals": "34/78/124/0/59",
-   "own_off_rank": 19,
+   "own_off_rank": 18,
    "opp_def_rank": 23
   },
   {
@@ -2329,7 +2312,7 @@
    "season_avg": 19.667,
    "l5": 3,
    "l5_vals": "33/34/22/1/26",
-   "own_off_rank": 19,
+   "own_off_rank": 18,
    "opp_def_rank": 23
   },
   {
@@ -2346,7 +2329,7 @@
    "season_avg": 17.0,
    "l5": 2,
    "l5_vals": "5/3/31/41/14",
-   "own_off_rank": 19,
+   "own_off_rank": 18,
    "opp_def_rank": 23
   },
   {
@@ -2364,7 +2347,7 @@
    "l5": 3,
    "l5_vals": "75/40/33/147/104",
    "own_off_rank": 2,
-   "opp_def_rank": 28
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -2380,7 +2363,7 @@
    "season_avg": 6.125,
    "l5": 0,
    "l5_vals": "10/-2/5/8/11",
-   "own_off_rank": 3,
+   "own_off_rank": 6,
    "opp_def_rank": 32
   },
   {
@@ -2398,7 +2381,7 @@
    "l5": 3,
    "l5_vals": "4/0/8/4/0",
    "own_off_rank": 2,
-   "opp_def_rank": 28
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -2414,8 +2397,8 @@
    "season_avg": 43.6,
    "l5": 2,
    "l5_vals": "76/14/57/25/46",
-   "own_off_rank": 15,
-   "opp_def_rank": 25
+   "own_off_rank": 14,
+   "opp_def_rank": 24
   },
   {
    "sport": "NFL",
@@ -2431,7 +2414,7 @@
    "season_avg": 21.9,
    "l5": 1,
    "l5_vals": "26/14/43/10/16",
-   "own_off_rank": 28,
+   "own_off_rank": 27,
    "opp_def_rank": 30
   },
   {
@@ -2449,7 +2432,7 @@
    "l5": 2,
    "l5_vals": "22/22/3/0/0",
    "own_off_rank": 32,
-   "opp_def_rank": 24
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -2465,7 +2448,7 @@
    "season_avg": 58.889,
    "l5": 2,
    "l5_vals": "34/78/124/0/59",
-   "own_off_rank": 19,
+   "own_off_rank": 18,
    "opp_def_rank": 23
   },
   {
@@ -2483,7 +2466,7 @@
    "l5": 4,
    "l5_vals": "75/40/33/147/104",
    "own_off_rank": 2,
-   "opp_def_rank": 28
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -2499,7 +2482,7 @@
    "season_avg": 6.125,
    "l5": 0,
    "l5_vals": "10/-2/5/8/11",
-   "own_off_rank": 3,
+   "own_off_rank": 6,
    "opp_def_rank": 32
   },
   {
@@ -2516,8 +2499,8 @@
    "season_avg": 48.833,
    "l5": 2,
    "l5_vals": "54/82/15/36/43",
-   "own_off_rank": 23,
-   "opp_def_rank": 27
+   "own_off_rank": 22,
+   "opp_def_rank": 28
   },
   {
    "sport": "NFL",
@@ -2533,8 +2516,8 @@
    "season_avg": 41.875,
    "l5": 1,
    "l5_vals": "55/28/16/23/10",
-   "own_off_rank": 23,
-   "opp_def_rank": 27
+   "own_off_rank": 22,
+   "opp_def_rank": 28
   },
   {
    "sport": "NFL",
@@ -2550,8 +2533,8 @@
    "season_avg": 21.429,
    "l5": 3,
    "l5_vals": "41/26/16/36/3",
-   "own_off_rank": 23,
-   "opp_def_rank": 27
+   "own_off_rank": 22,
+   "opp_def_rank": 28
   },
   {
    "sport": "NFL",
@@ -2567,8 +2550,8 @@
    "season_avg": 4.3,
    "l5": 4,
    "l5_vals": "6/3/0/23/2",
-   "own_off_rank": 16,
-   "opp_def_rank": 26
+   "own_off_rank": 15,
+   "opp_def_rank": 27
   },
   {
    "sport": "NFL",
@@ -2584,8 +2567,8 @@
    "season_avg": 30.556,
    "l5": 4,
    "l5_vals": "0/47/28/55/27",
-   "own_off_rank": 23,
-   "opp_def_rank": 27
+   "own_off_rank": 22,
+   "opp_def_rank": 28
   },
   {
    "sport": "NFL",
@@ -2602,7 +2585,7 @@
    "l5": 2,
    "l5_vals": "42/23/-3/83/27",
    "own_off_rank": 32,
-   "opp_def_rank": 24
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -2618,76 +2601,8 @@
    "season_avg": 4.3,
    "l5": 2,
    "l5_vals": "6/3/0/23/2",
-   "own_off_rank": 16,
-   "opp_def_rank": 26
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "Devin Singletary",
-   "prop": "rushing_yards",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 12.5,
-   "hold_hit": 63.3,
-   "hold_n": 30,
-   "gate": "opp weak vs stat",
-   "season_avg": 17.0,
-   "l5": 3,
-   "l5_vals": "5/3/31/41/14",
-   "own_off_rank": 19,
-   "opp_def_rank": 23
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "Chris Rodriguez Jr.",
-   "prop": "rushing_yards",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 86.5,
-   "hold_hit": 63.3,
-   "hold_n": 30,
-   "gate": "opp weak vs stat",
-   "season_avg": 26.1,
-   "l5": 0,
-   "l5_vals": "28/5/19/41/55",
-   "own_off_rank": 11,
-   "opp_def_rank": 29
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "Fernando Mendoza",
-   "prop": "rushing_yards",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 14.5,
-   "hold_hit": 63.3,
-   "hold_n": 30,
-   "gate": "opp weak vs stat",
-   "season_avg": 9.4,
-   "l5": 2,
-   "l5_vals": "22/22/3/0/0",
-   "own_off_rank": 32,
-   "opp_def_rank": 24
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "Khalil Herbert",
-   "prop": "rushing_yards",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 8.5,
-   "hold_hit": 63.3,
-   "hold_n": 30,
-   "gate": "opp weak vs stat",
-   "season_avg": 7.0,
-   "l5": 3,
-   "l5_vals": "0/7/12/9/39",
-   "own_off_rank": 14,
-   "opp_def_rank": 21
+   "own_off_rank": 15,
+   "opp_def_rank": 27
   },
   {
    "sport": "NFL",
@@ -2703,24 +2618,7 @@
    "season_avg": 58.889,
    "l5": 2,
    "l5_vals": "34/78/124/0/59",
-   "own_off_rank": 19,
-   "opp_def_rank": 23
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "J.J. McCarthy",
-   "prop": "rushing_yards",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 18.5,
-   "hold_hit": 63.3,
-   "hold_n": 30,
-   "gate": "opp weak vs stat",
-   "season_avg": 19.667,
-   "l5": 4,
-   "l5_vals": "33/34/22/1/26",
-   "own_off_rank": 19,
+   "own_off_rank": 18,
    "opp_def_rank": 23
   },
   {
@@ -2730,14 +2628,14 @@
    "prop": "rushing_yards",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 11.5,
+   "line": 12.5,
    "hold_hit": 63.3,
    "hold_n": 30,
    "gate": "opp weak vs stat",
    "season_avg": 17.0,
    "l5": 3,
    "l5_vals": "5/3/31/41/14",
-   "own_off_rank": 19,
+   "own_off_rank": 18,
    "opp_def_rank": 23
   },
   {
@@ -2754,7 +2652,7 @@
    "season_avg": 7.444,
    "l5": 4,
    "l5_vals": "5/1/11/4/4",
-   "own_off_rank": 19,
+   "own_off_rank": 18,
    "opp_def_rank": 23
   },
   {
@@ -2764,14 +2662,14 @@
    "prop": "rushing_yards",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 80.5,
+   "line": 86.5,
    "hold_hit": 63.3,
    "hold_n": 30,
    "gate": "opp weak vs stat",
    "season_avg": 26.1,
    "l5": 0,
    "l5_vals": "28/5/19/41/55",
-   "own_off_rank": 11,
+   "own_off_rank": 10,
    "opp_def_rank": 29
   },
   {
@@ -2788,7 +2686,194 @@
    "season_avg": 8.8,
    "l5": 1,
    "l5_vals": "0/0/30/13/0",
-   "own_off_rank": 11,
+   "own_off_rank": 10,
+   "opp_def_rank": 29
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Samaje Perine",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 27.5,
+   "hold_hit": 63.3,
+   "hold_n": 30,
+   "gate": "opp weak vs stat",
+   "season_avg": 21.9,
+   "l5": 1,
+   "l5_vals": "26/14/43/10/16",
+   "own_off_rank": 27,
+   "opp_def_rank": 30
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Austin Ekeler",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 23.5,
+   "hold_hit": 63.3,
+   "hold_n": 30,
+   "gate": "opp weak vs stat",
+   "season_avg": 21.429,
+   "l5": 3,
+   "l5_vals": "41/26/16/36/3",
+   "own_off_rank": 22,
+   "opp_def_rank": 28
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Ashton Jeanty",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 40.5,
+   "hold_hit": 63.3,
+   "hold_n": 30,
+   "gate": "opp weak vs stat",
+   "season_avg": 41.727,
+   "l5": 1,
+   "l5_vals": "79/18/25/9/15",
+   "own_off_rank": 32,
+   "opp_def_rank": 25
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Fernando Mendoza",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 14.5,
+   "hold_hit": 63.3,
+   "hold_n": 30,
+   "gate": "opp weak vs stat",
+   "season_avg": 9.4,
+   "l5": 2,
+   "l5_vals": "22/22/3/0/0",
+   "own_off_rank": 32,
+   "opp_def_rank": 25
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-30",
+   "player": "Kenny Gainwell",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 22.5,
+   "hold_hit": 63.3,
+   "hold_n": 30,
+   "gate": "opp weak vs stat",
+   "season_avg": 32.1,
+   "l5": 2,
+   "l5_vals": "16/16/140/88/17",
+   "own_off_rank": 3,
+   "opp_def_rank": 31
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Khalil Herbert",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 8.5,
+   "hold_hit": 63.3,
+   "hold_n": 30,
+   "gate": "opp weak vs stat",
+   "season_avg": 7.0,
+   "l5": 3,
+   "l5_vals": "0/7/12/9/39",
+   "own_off_rank": 12,
+   "opp_def_rank": 21
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Cam Skattebo",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 73.5,
+   "hold_hit": 63.3,
+   "hold_n": 30,
+   "gate": "opp weak vs stat",
+   "season_avg": 58.889,
+   "l5": 2,
+   "l5_vals": "34/78/124/0/59",
+   "own_off_rank": 18,
+   "opp_def_rank": 23
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "J.J. McCarthy",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 18.5,
+   "hold_hit": 63.3,
+   "hold_n": 30,
+   "gate": "opp weak vs stat",
+   "season_avg": 19.667,
+   "l5": 4,
+   "l5_vals": "33/34/22/1/26",
+   "own_off_rank": 18,
+   "opp_def_rank": 23
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Devin Singletary",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 11.5,
+   "hold_hit": 63.3,
+   "hold_n": 30,
+   "gate": "opp weak vs stat",
+   "season_avg": 17.0,
+   "l5": 3,
+   "l5_vals": "5/3/31/41/14",
+   "own_off_rank": 18,
+   "opp_def_rank": 23
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Chris Rodriguez Jr.",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 76.5,
+   "hold_hit": 63.3,
+   "hold_n": 30,
+   "gate": "opp weak vs stat",
+   "season_avg": 26.1,
+   "l5": 0,
+   "l5_vals": "28/5/19/41/55",
+   "own_off_rank": 10,
+   "opp_def_rank": 29
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Ameer Abdullah",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 19.5,
+   "hold_hit": 63.3,
+   "hold_n": 30,
+   "gate": "opp weak vs stat",
+   "season_avg": 8.8,
+   "l5": 1,
+   "l5_vals": "0/0/30/13/0",
+   "own_off_rank": 10,
    "opp_def_rank": 29
   },
   {
@@ -2805,7 +2890,7 @@
    "season_avg": 0.1,
    "l5": 0,
    "l5_vals": "0/0/0/0/1",
-   "own_off_rank": 11,
+   "own_off_rank": 10,
    "opp_def_rank": 29
   },
   {
@@ -2823,7 +2908,7 @@
    "l5": 3,
    "l5_vals": "75/40/33/147/104",
    "own_off_rank": 2,
-   "opp_def_rank": 28
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -2839,7 +2924,7 @@
    "season_avg": 6.125,
    "l5": 1,
    "l5_vals": "10/-2/5/8/11",
-   "own_off_rank": 3,
+   "own_off_rank": 6,
    "opp_def_rank": 32
   },
   {
@@ -2857,7 +2942,7 @@
    "l5": 3,
    "l5_vals": "4/0/8/4/0",
    "own_off_rank": 2,
-   "opp_def_rank": 28
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -2873,8 +2958,8 @@
    "season_avg": 43.6,
    "l5": 2,
    "l5_vals": "76/14/57/25/46",
-   "own_off_rank": 15,
-   "opp_def_rank": 25
+   "own_off_rank": 14,
+   "opp_def_rank": 24
   },
   {
    "sport": "NFL",
@@ -2883,14 +2968,14 @@
    "prop": "rushing_yards",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 27.5,
+   "line": 28.5,
    "hold_hit": 63.3,
    "hold_n": 30,
    "gate": "opp weak vs stat",
    "season_avg": 21.9,
    "l5": 1,
    "l5_vals": "26/14/43/10/16",
-   "own_off_rank": 28,
+   "own_off_rank": 27,
    "opp_def_rank": 30
   },
   {
@@ -2907,8 +2992,8 @@
    "season_avg": 22.1,
    "l5": 4,
    "l5_vals": "34/25/51/7/32",
-   "own_off_rank": 15,
-   "opp_def_rank": 25
+   "own_off_rank": 14,
+   "opp_def_rank": 24
   },
   {
    "sport": "NFL",
@@ -2924,7 +3009,7 @@
    "season_avg": 8.4,
    "l5": 4,
    "l5_vals": "-1/8/7/10/12",
-   "own_off_rank": 28,
+   "own_off_rank": 27,
    "opp_def_rank": 30
   },
   {
@@ -2941,8 +3026,8 @@
    "season_avg": 48.833,
    "l5": 1,
    "l5_vals": "54/82/15/36/43",
-   "own_off_rank": 23,
-   "opp_def_rank": 27
+   "own_off_rank": 22,
+   "opp_def_rank": 28
   },
   {
    "sport": "NFL",
@@ -2958,8 +3043,8 @@
    "season_avg": 41.875,
    "l5": 1,
    "l5_vals": "55/28/16/23/10",
-   "own_off_rank": 23,
-   "opp_def_rank": 27
+   "own_off_rank": 22,
+   "opp_def_rank": 28
   },
   {
    "sport": "NFL",
@@ -2968,15 +3053,15 @@
    "prop": "rushing_yards",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 23.5,
+   "line": 22.5,
    "hold_hit": 63.3,
    "hold_n": 30,
    "gate": "opp weak vs stat",
    "season_avg": 21.429,
    "l5": 3,
    "l5_vals": "41/26/16/36/3",
-   "own_off_rank": 23,
-   "opp_def_rank": 27
+   "own_off_rank": 22,
+   "opp_def_rank": 28
   },
   {
    "sport": "NFL",
@@ -2985,7 +3070,7 @@
    "prop": "rushing_yards",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 40.5,
+   "line": 43.5,
    "hold_hit": 63.3,
    "hold_n": 30,
    "gate": "opp weak vs stat",
@@ -2993,7 +3078,7 @@
    "l5": 1,
    "l5_vals": "79/18/25/9/15",
    "own_off_rank": 32,
-   "opp_def_rank": 24
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -3010,7 +3095,7 @@
    "l5": 2,
    "l5_vals": "42/23/-3/83/27",
    "own_off_rank": 32,
-   "opp_def_rank": 24
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -3026,8 +3111,8 @@
    "season_avg": 29.556,
    "l5": 3,
    "l5_vals": "49/2/19/29/40",
-   "own_off_rank": 16,
-   "opp_def_rank": 26
+   "own_off_rank": 15,
+   "opp_def_rank": 27
   },
   {
    "sport": "NFL",
@@ -3036,7 +3121,7 @@
    "prop": "rushing_yards",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 15.5,
+   "line": 16.5,
    "hold_hit": 63.3,
    "hold_n": 30,
    "gate": "opp weak vs stat",
@@ -3044,7 +3129,7 @@
    "l5": 2,
    "l5_vals": "22/22/3/0/0",
    "own_off_rank": 32,
-   "opp_def_rank": 24
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -3060,8 +3145,8 @@
    "season_avg": 4.3,
    "l5": 3,
    "l5_vals": "6/3/0/23/2",
-   "own_off_rank": 16,
-   "opp_def_rank": 26
+   "own_off_rank": 15,
+   "opp_def_rank": 27
   },
   {
    "sport": "NFL",
@@ -3077,7 +3162,7 @@
    "season_avg": 89.3,
    "l5": 3,
    "l5_vals": "68/97/170/106/46",
-   "own_off_rank": 6,
+   "own_off_rank": 3,
    "opp_def_rank": 31
   },
   {
@@ -3087,14 +3172,14 @@
    "prop": "rushing_yards",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 22.5,
+   "line": 21.5,
    "hold_hit": 63.3,
    "hold_n": 30,
    "gate": "opp weak vs stat",
    "season_avg": 32.1,
    "l5": 2,
    "l5_vals": "16/16/140/88/17",
-   "own_off_rank": 6,
+   "own_off_rank": 3,
    "opp_def_rank": 31
   },
   {
@@ -3111,7 +3196,7 @@
    "season_avg": 16.571,
    "l5": 1,
    "l5_vals": "36/0/14/1/6",
-   "own_off_rank": 6,
+   "own_off_rank": 3,
    "opp_def_rank": 31
   },
   {
@@ -3128,7 +3213,7 @@
    "season_avg": 62.857,
    "l5": 4,
    "l5_vals": "47/109/25/70/94",
-   "own_off_rank": 9,
+   "own_off_rank": 15,
    "opp_def_rank": 2
   },
   {
@@ -3145,7 +3230,7 @@
    "season_avg": 48.5,
    "l5": 4,
    "l5_vals": "59/76/140/88/24",
-   "own_off_rank": 20,
+   "own_off_rank": 19,
    "opp_def_rank": 30
   },
   {
@@ -3162,8 +3247,8 @@
    "season_avg": 54.833,
    "l5": 1,
    "l5_vals": "124/11/43/48/24",
-   "own_off_rank": 15,
-   "opp_def_rank": 12
+   "own_off_rank": 13,
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -3179,8 +3264,25 @@
    "season_avg": 56.0,
    "l5": 5,
    "l5_vals": "65/74/81/81/85",
+   "own_off_rank": 13,
+   "opp_def_rank": 13
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Deebo Samuel Sr.",
+   "prop": "rush_rec_yds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 32.5,
+   "hold_hit": 58.3,
+   "hold_n": 36,
+   "gate": "season avg on side \u00b7 team not weak at stat",
+   "season_avg": 62.857,
+   "l5": 4,
+   "l5_vals": "47/109/25/70/94",
    "own_off_rank": 15,
-   "opp_def_rank": 12
+   "opp_def_rank": 2
   },
   {
    "sport": "NFL",
@@ -3196,7 +3298,7 @@
    "season_avg": 103.1,
    "l5": 3,
    "l5_vals": "100/125/170/110/49",
-   "own_off_rank": 20,
+   "own_off_rank": 19,
    "opp_def_rank": 30
   },
   {
@@ -3213,8 +3315,25 @@
    "season_avg": 56.0,
    "l5": 5,
    "l5_vals": "65/74/81/81/85",
-   "own_off_rank": 15,
-   "opp_def_rank": 12
+   "own_off_rank": 13,
+   "opp_def_rank": 13
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Woody Marks",
+   "prop": "rush_rec_yds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 42.5,
+   "hold_hit": 58.3,
+   "hold_n": 36,
+   "gate": "season avg on side \u00b7 team not weak at stat",
+   "season_avg": 56.0,
+   "l5": 5,
+   "l5_vals": "65/74/81/81/85",
+   "own_off_rank": 13,
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -3223,14 +3342,14 @@
    "prop": "rush_rec_yds",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 32.5,
+   "line": 31.5,
    "hold_hit": 58.3,
    "hold_n": 36,
    "gate": "season avg on side \u00b7 team not weak at stat",
    "season_avg": 62.857,
    "l5": 4,
    "l5_vals": "47/109/25/70/94",
-   "own_off_rank": 9,
+   "own_off_rank": 15,
    "opp_def_rank": 2
   },
   {
@@ -3247,9 +3366,9 @@
    "season_avg": 48.5,
    "l5": 4,
    "l5_vals": "59/76/140/88/24",
-   "own_off_rank": 20,
+   "own_off_rank": 19,
    "opp_def_rank": 30
   }
  ],
- "team_map_size": 33
+ "team_map_size": 32
 }

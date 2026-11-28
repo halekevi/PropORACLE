@@ -1,0 +1,183 @@
+{
+  "slate": "2026-11-25",
+  "n_blocked": 11,
+  "by_sport": {
+    "CFB": {
+      "n": 6,
+      "reasons": {
+        "empty_scoreboard": 6
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-25|CFB Goblin-70 Mix Power 2|1",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Anthony Colandrea",
+          "team": "NEB",
+          "opp": "IOWA",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-25"
+        },
+        {
+          "ticket_id": "2026-11-25|CFB Goblin-70 Mix Power 2|2",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Kari Ashley",
+          "team": "TCU",
+          "opp": "TTU",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-25"
+        },
+        {
+          "ticket_id": "2026-11-25|X-Sport Goblin-70 Mix Power 2|1",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Aaron Philo",
+          "team": "FLA",
+          "opp": "FSU",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-25"
+        },
+        {
+          "ticket_id": "2026-11-25|X-Sport Goblin-70 Mix Power 2|2",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Keveun Mason",
+          "team": "TEM",
+          "opp": "MEM",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-25"
+        },
+        {
+          "ticket_id": "2026-11-25|X-Sport Goblin-70 Mix Power 2|4",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Raleek Brown",
+          "team": "TEX",
+          "opp": "TXAM",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-25"
+        },
+        {
+          "ticket_id": "2026-11-25|YOLO Standard Power 5|1",
+          "group": "YOLO Standard Power 5",
+          "sport": "CFB",
+          "player": "Zay Parks",
+          "team": "FSU",
+          "opp": "FLA",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-25"
+        }
+      ]
+    },
+    "NFL": {
+      "n": 4,
+      "reasons": {
+        "team_not_on_scoreboard": 4
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-25|X-Sport Goblin-70 Mix Power 2|3",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "NFL",
+          "player": "Konata Mumpfield",
+          "team": "LA",
+          "opp": "GB",
+          "reason": "team_not_on_scoreboard:LA",
+          "slate": "2026-11-25"
+        },
+        {
+          "ticket_id": "2026-11-25|NFL Core Flex 3 #1|1",
+          "group": "NFL Core Flex 3 #1",
+          "sport": "NFL",
+          "player": "Brock Purdy",
+          "team": "SF",
+          "opp": "SEA",
+          "reason": "team_not_on_scoreboard:SF",
+          "slate": "2026-11-25"
+        },
+        {
+          "ticket_id": "2026-11-25|NFL Core Power 2 #1|1",
+          "group": "NFL Core Power 2 #1",
+          "sport": "NFL",
+          "player": "Mike Evans",
+          "team": "SF",
+          "opp": "SEA",
+          "reason": "team_not_on_scoreboard:SF",
+          "slate": "2026-11-25"
+        },
+        {
+          "ticket_id": "2026-11-25|NFL Core Power 2 #2|1",
+          "group": "NFL Core Power 2 #2",
+          "sport": "NFL",
+          "player": "Caleb Downs",
+          "team": "DAL",
+          "opp": "PHI",
+          "reason": "team_not_on_scoreboard:DAL",
+          "slate": "2026-11-25"
+        }
+      ]
+    },
+    "SOCCER": {
+      "n": 1,
+      "reasons": {
+        "matchup_not_on_scoreboard": 1
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-25|X-Sport Goblin-70 Power 3|1",
+          "group": "X-Sport Goblin-70 Power 3",
+          "sport": "SOCCER",
+          "player": "Miguel Merentiel",
+          "team": "BOCA",
+          "opp": "INDEPENDIENTE",
+          "reason": "matchup_not_on_scoreboard:BOCA@INDEPENDIENTE",
+          "slate": "2026-11-25"
+        }
+      ]
+    }
+  },
+  "espn_games": {
+    "CFB": [],
+    "NBA": [
+      "76E@HEA",
+      "BKN@BRO",
+      "BUL@CHA",
+      "CAV@CLE",
+      "CLI@GRI",
+      "GOL@GSW",
+      "HOU@PHO",
+      "MIN@OKC",
+      "POR@SAN"
+    ],
+    "NFL": [
+      "GB@GRE"
+    ],
+    "SOCCER": [
+      "AME@MTY",
+      "ARE@MAN",
+      "ATM@VFK",
+      "ATS@TOL",
+      "AVE@CRE",
+      "BAR@IDV",
+      "BAR@SAB",
+      "BIR@BUR",
+      "BLK@WAT",
+      "BOCA@CABJ",
+      "BOL@WBA",
+      "BRU@LIV",
+      "CAL@SFE",
+      "CAM@COR",
+      "DIM@NAL",
+      "FEN@SHK",
+      "INT@VFB",
+      "LILL@MUN",
+      "MAN@SCP",
+      "MIL@STK",
+      "MOD@PIS",
+      "PAD@SAM",
+      "PSG@ROMA",
+      "SLP@VIL"
+    ]
+  }
+}

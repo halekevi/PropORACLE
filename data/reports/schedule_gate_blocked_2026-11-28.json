@@ -1,0 +1,329 @@
+{
+  "slate": "2026-11-28",
+  "n_blocked": 15,
+  "by_sport": {
+    "CFB": {
+      "n": 1,
+      "reasons": {
+        "matchup_not_on_scoreboard": 1
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-28|CFB Goblin-70 Mix Power 2|2",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Maddux Madsen",
+          "team": "BSU",
+          "opp": "PEAY",
+          "reason": "matchup_not_on_scoreboard:BOI@PEA",
+          "slate": "2026-11-28"
+        }
+      ]
+    },
+    "NFL": {
+      "n": 10,
+      "reasons": {
+        "empty_scoreboard": 10
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-28|X-Sport Goblin-70 Mix Power 2|1",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "NFL",
+          "player": "Deion Burks",
+          "team": "IND",
+          "opp": "NYG",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-28"
+        },
+        {
+          "ticket_id": "2026-11-28|X-Sport Goblin-70 Mix Power 2|2",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "NFL",
+          "player": "Deion Burks",
+          "team": "IND",
+          "opp": "NYG",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-28"
+        },
+        {
+          "ticket_id": "2026-11-28|YOLO Standard Power 6|1",
+          "group": "YOLO Standard Power 6",
+          "sport": "NFL",
+          "player": "Deion Burks",
+          "team": "IND",
+          "opp": "NYG",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-28"
+        },
+        {
+          "ticket_id": "2026-11-28|NFL Core Flex 3 #1|1",
+          "group": "NFL Core Flex 3 #1",
+          "sport": "NFL",
+          "player": "Joe Burrow",
+          "team": "CIN",
+          "opp": "NO",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-28"
+        },
+        {
+          "ticket_id": "2026-11-28|NFL Core Power 2 #1|1",
+          "group": "NFL Core Power 2 #1",
+          "sport": "NFL",
+          "player": "Kirk Cousins",
+          "team": "MIN",
+          "opp": "ATL",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-28"
+        },
+        {
+          "ticket_id": "2026-11-28|NFL Standard 3-Leg #1|1",
+          "group": "NFL Standard 3-Leg #1",
+          "sport": "NFL",
+          "player": "Deshaun Watson",
+          "team": "CLE",
+          "opp": "LV",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-28"
+        },
+        {
+          "ticket_id": "2026-11-28|NFL Standard 2-Leg #5|1",
+          "group": "NFL Standard 2-Leg #5",
+          "sport": "NFL",
+          "player": "Jameis Winston",
+          "team": "NYG",
+          "opp": "IND",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-28"
+        },
+        {
+          "ticket_id": "2026-11-28|NFL Standard 2-Leg #6|1",
+          "group": "NFL Standard 2-Leg #6",
+          "sport": "NFL",
+          "player": "Jayden Daniels",
+          "team": "WAS",
+          "opp": "ARI",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-28"
+        },
+        {
+          "ticket_id": "2026-11-28|NFL Core Power 2 #2|1",
+          "group": "NFL Core Power 2 #2",
+          "sport": "NFL",
+          "player": "Jeremy Chinn",
+          "team": "LV",
+          "opp": "CLE",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-28"
+        },
+        {
+          "ticket_id": "2026-11-28|NFL Standard 3-Leg #3|1",
+          "group": "NFL Standard 3-Leg #3",
+          "sport": "NFL",
+          "player": "Woody Marks",
+          "team": "HOU",
+          "opp": "BAL",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-28"
+        }
+      ]
+    },
+    "SOCCER": {
+      "n": 2,
+      "reasons": {
+        "team_not_on_scoreboard": 2
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-28|SOCCER Goblin-70 Power 3|1",
+          "group": "SOCCER Goblin-70 Power 3",
+          "sport": "SOCCER",
+          "player": "Rayane Messi",
+          "team": "ETTIFAQ",
+          "opp": "HILAL",
+          "reason": "team_not_on_scoreboard:ETTIFAQ",
+          "slate": "2026-11-28"
+        },
+        {
+          "ticket_id": "2026-11-28|X-Sport Goblin-70 Power 3|2",
+          "group": "X-Sport Goblin-70 Power 3",
+          "sport": "SOCCER",
+          "player": "Gabriel Martinelli",
+          "team": "HILAL",
+          "opp": "ETTIFAQ",
+          "reason": "team_not_on_scoreboard:HILAL",
+          "slate": "2026-11-28"
+        }
+      ]
+    },
+    "NBA": {
+      "n": 2,
+      "reasons": {
+        "matchup_not_on_scoreboard": 2
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-28|Probability Ladder \u00b7 Cross-Pipeline \u00b7 Stack70|1",
+          "group": "Probability Ladder \u00b7 Cross-Pipeline \u00b7 Stack70",
+          "sport": "NBA",
+          "player": "Buddy Hield",
+          "team": "CHI",
+          "opp": "UNKNOWN_OPP",
+          "reason": "matchup_not_on_scoreboard:CHI@UNK",
+          "slate": "2026-11-28"
+        },
+        {
+          "ticket_id": "2026-11-28|Probability Ladder \u00b7 Cross-Pipeline \u00b7 Stack70|2",
+          "group": "Probability Ladder \u00b7 Cross-Pipeline \u00b7 Stack70",
+          "sport": "NBA",
+          "player": "Matas Buzelis",
+          "team": "CHI",
+          "opp": "UNKNOWN_OPP",
+          "reason": "matchup_not_on_scoreboard:CHI@UNK",
+          "slate": "2026-11-28"
+        }
+      ]
+    }
+  },
+  "espn_games": {
+    "CFB": [
+      "49E@CHA",
+      "AGG@BLU",
+      "AGG@BOB",
+      "ALA@AUB",
+      "ARI@ASU",
+      "ARK@ARS",
+      "ARK@LSU",
+      "ARM@BLA",
+      "AZT@COU",
+      "BAL@C M",
+      "BAY@BEA",
+      "BC@BOS",
+      "BEA@BUL",
+      "BEA@BYU",
+      "BEA@FIU",
+      "BEA@FLA",
+      "BGS@BOW",
+      "BLA@MEA",
+      "BLU@DEL",
+      "BLU@DEM",
+      "BOI@BRO",
+      "BOI@HOO",
+      "BRU@TRO",
+      "BUC@MIC",
+      "BUF@COL",
+      "BUL@EAG",
+      "BUL@GEO",
+      "BUL@GRE",
+      "CAL@GOL",
+      "CAR@KEN",
+      "CAR@MUS",
+      "CAV@HOK",
+      "CCU@CHA",
+      "CLE@GAM",
+      "COM@TEN",
+      "CON@COW",
+      "COW@JAY",
+      "CYC@IOW",
+      "DUC@HUS",
+      "EAS@ECU",
+      "FIG@ILL",
+      "FIG@ND",
+      "GAS@GEO",
+      "GOL@MON",
+      "HAW@HOR",
+      "HIL@KEN",
+      "HUS@MIN",
+      "MAR@MD",
+      "MAR@MRS",
+      "MIC@MSU",
+      "MIS@MIZ",
+      "NC @NCS",
+      "NEV@REB"
+    ],
+    "NBA": [
+      "76E@HOU",
+      "BKN@BRO",
+      "BUC@MIL",
+      "BUL@CHI",
+      "MAG@ORL"
+    ],
+    "NBA1Q": [
+      "76E@HOU",
+      "BKN@BRO",
+      "BUC@MIL",
+      "BUL@CHI",
+      "MAG@ORL"
+    ],
+    "NFL": [],
+    "SOCCER": [
+      "ABE@DUN",
+      "ACV@ALV",
+      "AHL@TAA",
+      "ALA@RMA",
+      "AME@MTY",
+      "ANG@LENS",
+      "ASC@ENT",
+      "ATH@MCF",
+      "ATM@ELC",
+      "ATS@TOL",
+      "AUC@BAR",
+      "AUC@CCM",
+      "AVL@IPS",
+      "BAH@BOT",
+      "BEN@PAL",
+      "BET@RAY",
+      "BIR@BOL",
+      "BLK@CHA",
+      "BRC@WBA",
+      "BRE@MAN",
+      "BUR@MIL",
+      "CAM@SPA",
+      "CAR@JVS",
+      "CDSC@MFC",
+      "CES@VIC",
+      "CHI@CLT",
+      "CIN@NSH",
+      "COV@LEE",
+      "DAL@POR",
+      "DER@WAT",
+      "DUN@STJ",
+      "ELV@KOE",
+      "EMP@VER",
+      "EST@PAL",
+      "EST@VSC",
+      "ETT@HIL",
+      "EXC@TEL",
+      "FALK@RAN",
+      "FCA@RAFC",
+      "FCU@M05",
+      "FRO@PAR",
+      "GAE@PSV",
+      "GEN@INT",
+      "HAC@STR",
+      "HAZ@NSR",
+      "HIBS@MOT",
+      "HOU@SJ",
+      "HSV@MUN",
+      "IACC@RIV",
+      "IDV@UCA",
+      "IND@VEL",
+      "KIL@STM",
+      "LAFC@STL",
+      "LAZ@TOR",
+      "LCN@WOL",
+      "LDU@MAC",
+      "LILL@MNS",
+      "LOR@PSG",
+      "NAL@SFE",
+      "NE@PHI",
+      "NICE@TRY",
+      "NOR@PNE",
+      "POR@WXM",
+      "QPR@SHU",
+      "S04@SCP",
+      "SGE@VFB",
+      "STK@WHU"
+    ]
+  }
+}

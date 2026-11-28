@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-23",
+  "alerts": [
+    "CFB 2026-11-23: VOID/PENDING share 100% (59/59) exceeds 50%",
+    "MLB 2026-11-23: VOID/PENDING share 100% (477/477) exceeds 50%"
+  ],
+  "n_alerts": 2
+}

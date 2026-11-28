@@ -184,15 +184,15 @@
   "adrian mannarino_Hard": {
     "player": "Adrian Mannarino",
     "surface": "Hard",
-    "aces_per_match_mean": 5.794871794871795,
-    "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.5966149771240112,
-    "first_serve_won_pct": 0.7319540799758242,
+    "aces_per_match_mean": 5.828571428571428,
+    "df_per_match_mean": 2.0285714285714285,
+    "first_serve_pct": 0.5962203772178738,
+    "first_serve_won_pct": 0.7331291108899256,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4358974358974359,
-    "n_matches_on_surface": 39
+    "win_rate_on_surface": 0.42857142857142855,
+    "n_matches_on_surface": 35
   },
   "adriana reami_Clay": {
     "player": "Adriana Reami",
@@ -262,15 +262,15 @@
   "ajla tomljanovic_Hard": {
     "player": "Ajla Tomljanovic",
     "surface": "Hard",
-    "aces_per_match_mean": 2.525,
-    "df_per_match_mean": 6.45,
-    "first_serve_pct": 0.6710073996539049,
-    "first_serve_won_pct": 0.6518152147093794,
+    "aces_per_match_mean": 2.58974358974359,
+    "df_per_match_mean": 6.3076923076923075,
+    "first_serve_pct": 0.6708967002777314,
+    "first_serve_won_pct": 0.6497907527591267,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.47619047619047616,
-    "n_matches_on_surface": 42
+    "win_rate_on_surface": 0.48717948717948717,
+    "n_matches_on_surface": 39
   },
   "akasha urhobo_Clay": {
     "player": "Akasha Urhobo",
@@ -284,19 +284,6 @@
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.3333333333333333,
     "n_matches_on_surface": 3
-  },
-  "akasha urhobo_Hard": {
-    "player": "Akasha Urhobo",
-    "surface": "Hard",
-    "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 3.0,
-    "first_serve_pct": 0.7666666666666667,
-    "first_serve_won_pct": 0.4782608695652174,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
   },
   "akram el sallaly_Hard": {
     "player": "Akram El Sallaly",
@@ -444,15 +431,15 @@
   "alejandro tabilo_Hard": {
     "player": "Alejandro Tabilo",
     "surface": "Hard",
-    "aces_per_match_mean": 7.612903225806452,
-    "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.671044108444721,
-    "first_serve_won_pct": 0.731815219921304,
+    "aces_per_match_mean": 7.689655172413793,
+    "df_per_match_mean": 1.8275862068965518,
+    "first_serve_pct": 0.6758893374210264,
+    "first_serve_won_pct": 0.7322852350882907,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.45161290322580644,
-    "n_matches_on_surface": 31
+    "win_rate_on_surface": 0.4482758620689655,
+    "n_matches_on_surface": 29
   },
   "aleksa krivokapic_Hard": {
     "player": "Aleksa Krivokapic",
@@ -496,15 +483,15 @@
   "aleksandar kovacevic_Hard": {
     "player": "Aleksandar Kovacevic",
     "surface": "Hard",
-    "aces_per_match_mean": 10.869565217391305,
-    "df_per_match_mean": 3.239130434782609,
-    "first_serve_pct": 0.606264182112374,
-    "first_serve_won_pct": 0.7838361188639524,
+    "aces_per_match_mean": 10.75,
+    "df_per_match_mean": 3.3181818181818183,
+    "first_serve_pct": 0.6011436059647186,
+    "first_serve_won_pct": 0.7827517466444818,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.43478260869565216,
-    "n_matches_on_surface": 46
+    "win_rate_on_surface": 0.4318181818181818,
+    "n_matches_on_surface": 44
   },
   "aleksandar vukic_Clay": {
     "player": "Aleksandar Vukic",
@@ -665,15 +652,15 @@
   "alex de minaur_Hard": {
     "player": "Alex De Minaur",
     "surface": "Hard",
-    "aces_per_match_mean": 4.698795180722891,
-    "df_per_match_mean": 2.433734939759036,
-    "first_serve_pct": 0.5773560262322517,
-    "first_serve_won_pct": 0.7385398112990867,
+    "aces_per_match_mean": 4.608108108108108,
+    "df_per_match_mean": 2.4324324324324325,
+    "first_serve_pct": 0.57932848404654,
+    "first_serve_won_pct": 0.7405278952551092,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6781609195402298,
-    "n_matches_on_surface": 87
+    "win_rate_on_surface": 0.717948717948718,
+    "n_matches_on_surface": 78
   },
   "alex knaff_Clay": {
     "player": "Alex Knaff",
@@ -730,15 +717,15 @@
   "alex michelsen_Hard": {
     "player": "Alex Michelsen",
     "surface": "Hard",
-    "aces_per_match_mean": 5.890625,
-    "df_per_match_mean": 2.421875,
-    "first_serve_pct": 0.6655605769167283,
-    "first_serve_won_pct": 0.70981271446246,
+    "aces_per_match_mean": 5.827586206896552,
+    "df_per_match_mean": 2.4310344827586206,
+    "first_serve_pct": 0.6630380266032285,
+    "first_serve_won_pct": 0.7084587503703723,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5692307692307692,
-    "n_matches_on_surface": 65
+    "win_rate_on_surface": 0.559322033898305,
+    "n_matches_on_surface": 59
   },
   "alex molcan_Clay": {
     "player": "Alex Molcan",
@@ -847,15 +834,15 @@
   "alexander bublik_Hard": {
     "player": "Alexander Bublik",
     "surface": "Hard",
-    "aces_per_match_mean": 11.86,
-    "df_per_match_mean": 4.72,
-    "first_serve_pct": 0.6264306025533295,
-    "first_serve_won_pct": 0.7893488565684618,
+    "aces_per_match_mean": 11.854166666666666,
+    "df_per_match_mean": 4.5625,
+    "first_serve_pct": 0.6268403510490738,
+    "first_serve_won_pct": 0.7891944107773327,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5660377358490566,
-    "n_matches_on_surface": 53
+    "win_rate_on_surface": 0.5686274509803921,
+    "n_matches_on_surface": 51
   },
   "alexander ritschard_Clay": {
     "player": "Alexander Ritschard",
@@ -899,15 +886,15 @@
   "alexander shevchenko_Hard": {
     "player": "Alexander Shevchenko",
     "surface": "Hard",
-    "aces_per_match_mean": 5.962962962962963,
-    "df_per_match_mean": 2.4444444444444446,
-    "first_serve_pct": 0.6282386498126216,
-    "first_serve_won_pct": 0.6782470724869477,
+    "aces_per_match_mean": 5.884615384615385,
+    "df_per_match_mean": 2.269230769230769,
+    "first_serve_pct": 0.632808060872178,
+    "first_serve_won_pct": 0.6779802219985539,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.43333333333333335,
-    "n_matches_on_surface": 30
+    "win_rate_on_surface": 0.4482758620689655,
+    "n_matches_on_surface": 29
   },
   "alexander vasilev_Clay": {
     "player": "Alexander Vasilev",
@@ -951,15 +938,15 @@
   "alexander zverev_Hard": {
     "player": "Alexander Zverev",
     "surface": "Hard",
-    "aces_per_match_mean": 8.868421052631579,
-    "df_per_match_mean": 1.5526315789473684,
-    "first_serve_pct": 0.7264381079044552,
-    "first_serve_won_pct": 0.7653431905456173,
+    "aces_per_match_mean": 8.776119402985074,
+    "df_per_match_mean": 1.5671641791044777,
+    "first_serve_pct": 0.7296761684414457,
+    "first_serve_won_pct": 0.7587369787231405,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.7307692307692307,
-    "n_matches_on_surface": 78
+    "win_rate_on_surface": 0.7101449275362319,
+    "n_matches_on_surface": 69
   },
   "alexandra eala_Clay": {
     "player": "Alexandra Eala",
@@ -990,15 +977,15 @@
   "alexandra eala_Hard": {
     "player": "Alexandra Eala",
     "surface": "Hard",
-    "aces_per_match_mean": 0.8,
-    "df_per_match_mean": 3.0,
-    "first_serve_pct": 0.6564089542531203,
-    "first_serve_won_pct": 0.5986297454748152,
+    "aces_per_match_mean": 0.8235294117647058,
+    "df_per_match_mean": 2.9411764705882355,
+    "first_serve_pct": 0.6543247256348965,
+    "first_serve_won_pct": 0.59837935983752,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5833333333333334,
-    "n_matches_on_surface": 36
+    "win_rate_on_surface": 0.6,
+    "n_matches_on_surface": 35
   },
   "alexandra irina anghel_Clay": {
     "player": "Alexandra Irina Anghel",
@@ -1042,15 +1029,15 @@
   "alexandre muller_Hard": {
     "player": "Alexandre Muller",
     "surface": "Hard",
-    "aces_per_match_mean": 4.285714285714286,
-    "df_per_match_mean": 2.657142857142857,
-    "first_serve_pct": 0.6613646433996347,
-    "first_serve_won_pct": 0.6735073633366494,
+    "aces_per_match_mean": 4.382352941176471,
+    "df_per_match_mean": 2.676470588235294,
+    "first_serve_pct": 0.6610686455164307,
+    "first_serve_won_pct": 0.6739171543734596,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4166666666666667,
-    "n_matches_on_surface": 36
+    "win_rate_on_surface": 0.42857142857142855,
+    "n_matches_on_surface": 35
   },
   "alexei popyrin_Clay": {
     "player": "Alexei Popyrin",
@@ -1081,15 +1068,15 @@
   "alexei popyrin_Hard": {
     "player": "Alexei Popyrin",
     "surface": "Hard",
-    "aces_per_match_mean": 10.285714285714286,
-    "df_per_match_mean": 2.5714285714285716,
-    "first_serve_pct": 0.6334220765018255,
-    "first_serve_won_pct": 0.7505614422944796,
+    "aces_per_match_mean": 10.4375,
+    "df_per_match_mean": 2.625,
+    "first_serve_pct": 0.6345447137945881,
+    "first_serve_won_pct": 0.7514103036890678,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3142857142857143,
-    "n_matches_on_surface": 35
+    "win_rate_on_surface": 0.28125,
+    "n_matches_on_surface": 32
   },
   "alexis galarneau_Hard": {
     "player": "Alexis Galarneau",
@@ -1237,15 +1224,15 @@
   "alina korneeva_Hard": {
     "player": "Alina Korneeva",
     "surface": "Hard",
-    "aces_per_match_mean": 3.5,
-    "df_per_match_mean": 6.666666666666667,
-    "first_serve_pct": 0.5428549879251369,
-    "first_serve_won_pct": 0.6784075012412254,
+    "aces_per_match_mean": 4.5,
+    "df_per_match_mean": 9.0,
+    "first_serve_pct": 0.6467336173666058,
+    "first_serve_won_pct": 0.6773919378339,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 6
+    "win_rate_on_surface": 0.0,
+    "n_matches_on_surface": 2
   },
   "alina yuneva_Clay": {
     "player": "Alina Yuneva",
@@ -1367,15 +1354,15 @@
   "alycia parks_Hard": {
     "player": "Alycia Parks",
     "surface": "Hard",
-    "aces_per_match_mean": 6.75,
-    "df_per_match_mean": 7.204545454545454,
-    "first_serve_pct": 0.5680074880625988,
-    "first_serve_won_pct": 0.6868220547392828,
+    "aces_per_match_mean": 6.883720930232558,
+    "df_per_match_mean": 7.116279069767442,
+    "first_serve_pct": 0.5695890575524267,
+    "first_serve_won_pct": 0.6885410972726045,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4318181818181818,
-    "n_matches_on_surface": 44
+    "win_rate_on_surface": 0.4418604651162791,
+    "n_matches_on_surface": 43
   },
   "alyssa ahn_Hard": {
     "player": "Alyssa Ahn",
@@ -1575,15 +1562,15 @@
   "ana bogdan_Hard": {
     "player": "Ana Bogdan",
     "surface": "Hard",
-    "aces_per_match_mean": 1.4,
-    "df_per_match_mean": 1.2,
-    "first_serve_pct": 0.6546100098731678,
-    "first_serve_won_pct": 0.5820771228545618,
+    "aces_per_match_mean": 1.25,
+    "df_per_match_mean": 1.25,
+    "first_serve_pct": 0.6555640996430471,
+    "first_serve_won_pct": 0.5751573791779584,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3333333333333333,
-    "n_matches_on_surface": 6
+    "win_rate_on_surface": 0.25,
+    "n_matches_on_surface": 4
   },
   "ana candiotto_Hard": {
     "player": "Ana Candiotto",
@@ -1641,14 +1628,14 @@
     "player": "Ana Sofia Sanchez",
     "surface": "Hard",
     "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 2.5,
-    "first_serve_pct": 0.6810099573257469,
-    "first_serve_won_pct": 0.4298654244306418,
+    "df_per_match_mean": 2.0,
+    "first_serve_pct": 0.7567567567567568,
+    "first_serve_won_pct": 0.5119047619047619,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
+    "n_matches_on_surface": 1
   },
   "anastasia abbagnato_Clay": {
     "player": "Anastasia Abbagnato",
@@ -1780,19 +1767,6 @@
     "win_rate_on_surface": 0.0,
     "n_matches_on_surface": 2
   },
-  "anastasia tikhonova_Hard": {
-    "player": "Anastasia Tikhonova",
-    "surface": "Hard",
-    "aces_per_match_mean": 1.0,
-    "df_per_match_mean": 8.0,
-    "first_serve_pct": 0.5789473684210527,
-    "first_serve_won_pct": 0.45454545454545453,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
   "anastasia zakharova_Clay": {
     "player": "Anastasia Zakharova",
     "surface": "Clay",
@@ -1822,15 +1796,15 @@
   "anastasia zakharova_Hard": {
     "player": "Anastasia Zakharova",
     "surface": "Hard",
-    "aces_per_match_mean": 1.4137931034482758,
-    "df_per_match_mean": 2.9655172413793105,
-    "first_serve_pct": 0.6407609790067326,
-    "first_serve_won_pct": 0.6181663066314596,
+    "aces_per_match_mean": 1.5384615384615385,
+    "df_per_match_mean": 3.269230769230769,
+    "first_serve_pct": 0.6508411302392354,
+    "first_serve_won_pct": 0.6085198137142235,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.43333333333333335,
-    "n_matches_on_surface": 30
+    "win_rate_on_surface": 0.4074074074074074,
+    "n_matches_on_surface": 27
   },
   "anastasija sevastova_Clay": {
     "player": "Anastasija Sevastova",
@@ -2095,15 +2069,15 @@
   "andrey rublev_Hard": {
     "player": "Andrey Rublev",
     "surface": "Hard",
-    "aces_per_match_mean": 8.066666666666666,
-    "df_per_match_mean": 2.816666666666667,
-    "first_serve_pct": 0.6149216984183739,
-    "first_serve_won_pct": 0.7751184706446373,
+    "aces_per_match_mean": 8.254545454545454,
+    "df_per_match_mean": 2.909090909090909,
+    "first_serve_pct": 0.6124664221623102,
+    "first_serve_won_pct": 0.7785700841061675,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5409836065573771,
-    "n_matches_on_surface": 61
+    "win_rate_on_surface": 0.5818181818181818,
+    "n_matches_on_surface": 55
   },
   "andzhelina kostova_Clay": {
     "player": "Andzhelina Kostova",
@@ -2134,15 +2108,15 @@
   "angela fita boluda_Clay": {
     "player": "Angela Fita Boluda",
     "surface": "Clay",
-    "aces_per_match_mean": 1.75,
-    "df_per_match_mean": 4.25,
-    "first_serve_pct": 0.6778317606775054,
-    "first_serve_won_pct": 0.5865768968710146,
+    "aces_per_match_mean": 2.0,
+    "df_per_match_mean": 5.5,
+    "first_serve_pct": 0.6291564291564291,
+    "first_serve_won_pct": 0.6357588357588357,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.25,
-    "n_matches_on_surface": 4
+    "win_rate_on_surface": 0.0,
+    "n_matches_on_surface": 2
   },
   "anhelina kalinina_Clay": {
     "player": "Anhelina Kalinina",
@@ -2225,15 +2199,15 @@
   "ann li_Hard": {
     "player": "Ann Li",
     "surface": "Hard",
-    "aces_per_match_mean": 4.254545454545455,
-    "df_per_match_mean": 2.036363636363636,
-    "first_serve_pct": 0.5919216503411274,
-    "first_serve_won_pct": 0.6888400745864519,
+    "aces_per_match_mean": 4.54,
+    "df_per_match_mean": 2.06,
+    "first_serve_pct": 0.584228650589101,
+    "first_serve_won_pct": 0.6927829055745091,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5636363636363636,
-    "n_matches_on_surface": 55
+    "win_rate_on_surface": 0.54,
+    "n_matches_on_surface": 50
   },
   "anna blinkova_Clay": {
     "player": "Anna Blinkova",
@@ -2264,15 +2238,15 @@
   "anna blinkova_Hard": {
     "player": "Anna Blinkova",
     "surface": "Hard",
-    "aces_per_match_mean": 1.35,
-    "df_per_match_mean": 3.525,
-    "first_serve_pct": 0.6042580688726835,
-    "first_serve_won_pct": 0.586782504207208,
+    "aces_per_match_mean": 1.394736842105263,
+    "df_per_match_mean": 3.4473684210526314,
+    "first_serve_pct": 0.605692181088823,
+    "first_serve_won_pct": 0.5946259782208496,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 40
+    "n_matches_on_surface": 38
   },
   "anna bondar_Clay": {
     "player": "Anna Bondar",
@@ -2303,15 +2277,15 @@
   "anna bondar_Hard": {
     "player": "Anna Bondar",
     "surface": "Hard",
-    "aces_per_match_mean": 4.933333333333334,
-    "df_per_match_mean": 2.2333333333333334,
-    "first_serve_pct": 0.6060797681105646,
-    "first_serve_won_pct": 0.6575830908704053,
+    "aces_per_match_mean": 4.964285714285714,
+    "df_per_match_mean": 2.0714285714285716,
+    "first_serve_pct": 0.6062110954407484,
+    "first_serve_won_pct": 0.6567562013497527,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.36666666666666664,
-    "n_matches_on_surface": 30
+    "win_rate_on_surface": 0.35714285714285715,
+    "n_matches_on_surface": 28
   },
   "anna kalinskaya_Clay": {
     "player": "Anna Kalinskaya",
@@ -2550,15 +2524,15 @@
   "antonia ruzic_Hard": {
     "player": "Antonia Ruzic",
     "surface": "Hard",
-    "aces_per_match_mean": 1.8333333333333333,
-    "df_per_match_mean": 3.1,
-    "first_serve_pct": 0.6309492521628065,
-    "first_serve_won_pct": 0.6174345170840413,
+    "aces_per_match_mean": 1.9285714285714286,
+    "df_per_match_mean": 3.0,
+    "first_serve_pct": 0.6327270125986778,
+    "first_serve_won_pct": 0.6180532733168612,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 30
+    "n_matches_on_surface": 28
   },
   "antonia schmidt_Clay": {
     "player": "Antonia Schmidt",
@@ -2589,15 +2563,15 @@
   "aoi ito_Hard": {
     "player": "Aoi Ito",
     "surface": "Hard",
-    "aces_per_match_mean": 1.2727272727272727,
-    "df_per_match_mean": 3.3636363636363638,
-    "first_serve_pct": 0.6926301736625721,
-    "first_serve_won_pct": 0.5299999931905564,
+    "aces_per_match_mean": 1.1,
+    "df_per_match_mean": 3.6,
+    "first_serve_pct": 0.6824060115416499,
+    "first_serve_won_pct": 0.5233225731547733,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.36363636363636365,
-    "n_matches_on_surface": 11
+    "win_rate_on_surface": 0.4,
+    "n_matches_on_surface": 10
   },
   "aqeel khan_Grass": {
     "player": "Aqeel Khan",
@@ -2641,15 +2615,15 @@
   "arantxa rus_Hard": {
     "player": "Arantxa Rus",
     "surface": "Hard",
-    "aces_per_match_mean": 3.125,
-    "df_per_match_mean": 4.875,
-    "first_serve_pct": 0.6990074189696522,
-    "first_serve_won_pct": 0.6231633138421049,
+    "aces_per_match_mean": 2.6,
+    "df_per_match_mean": 4.8,
+    "first_serve_pct": 0.7145518859422603,
+    "first_serve_won_pct": 0.6275299227799228,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.25,
-    "n_matches_on_surface": 8
+    "win_rate_on_surface": 0.0,
+    "n_matches_on_surface": 5
   },
   "arda azkara_Hard": {
     "player": "Arda Azkara",
@@ -2719,15 +2693,15 @@
   "arianne hartono_Hard": {
     "player": "Arianne Hartono",
     "surface": "Hard",
-    "aces_per_match_mean": 1.3333333333333333,
-    "df_per_match_mean": 6.666666666666667,
-    "first_serve_pct": 0.6109494109494109,
-    "first_serve_won_pct": 0.6032828282828282,
+    "aces_per_match_mean": 1.5,
+    "df_per_match_mean": 8.5,
+    "first_serve_pct": 0.6164241164241164,
+    "first_serve_won_pct": 0.5791666666666666,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 3
+    "n_matches_on_surface": 2
   },
   "arina arifullina_Hard": {
     "player": "Arina Arifullina",
@@ -2797,15 +2771,15 @@
   "arthur cazaux_Hard": {
     "player": "Arthur Cazaux",
     "surface": "Hard",
-    "aces_per_match_mean": 8.91304347826087,
-    "df_per_match_mean": 2.130434782608696,
-    "first_serve_pct": 0.6057661355546333,
-    "first_serve_won_pct": 0.7551742715323423,
+    "aces_per_match_mean": 8.904761904761905,
+    "df_per_match_mean": 2.2857142857142856,
+    "first_serve_pct": 0.601304773058211,
+    "first_serve_won_pct": 0.750995001795081,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.43478260869565216,
-    "n_matches_on_surface": 23
+    "win_rate_on_surface": 0.42857142857142855,
+    "n_matches_on_surface": 21
   },
   "arthur fery_Grass": {
     "player": "Arthur Fery",
@@ -2849,15 +2823,15 @@
   "arthur fils_Hard": {
     "player": "Arthur Fils",
     "surface": "Hard",
-    "aces_per_match_mean": 6.357142857142857,
-    "df_per_match_mean": 2.6666666666666665,
-    "first_serve_pct": 0.6259202465933665,
-    "first_serve_won_pct": 0.7367080789200526,
+    "aces_per_match_mean": 6.128205128205129,
+    "df_per_match_mean": 2.5641025641025643,
+    "first_serve_pct": 0.629104321145843,
+    "first_serve_won_pct": 0.7277090600459366,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6511627906976745,
-    "n_matches_on_surface": 43
+    "win_rate_on_surface": 0.65,
+    "n_matches_on_surface": 40
   },
   "arthur gea_Clay": {
     "player": "Arthur Gea",
@@ -2914,15 +2888,15 @@
   "arthur rinderknech_Hard": {
     "player": "Arthur Rinderknech",
     "surface": "Hard",
-    "aces_per_match_mean": 10.173913043478262,
-    "df_per_match_mean": 2.9130434782608696,
-    "first_serve_pct": 0.641749911792898,
-    "first_serve_won_pct": 0.7457303804278457,
+    "aces_per_match_mean": 10.232558139534884,
+    "df_per_match_mean": 3.0232558139534884,
+    "first_serve_pct": 0.6415169892124355,
+    "first_serve_won_pct": 0.7458393166636705,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.46938775510204084,
-    "n_matches_on_surface": 49
+    "win_rate_on_surface": 0.45652173913043476,
+    "n_matches_on_surface": 46
   },
   "aryna sabalenka_Clay": {
     "player": "Aryna Sabalenka",
@@ -2953,15 +2927,15 @@
   "aryna sabalenka_Hard": {
     "player": "Aryna Sabalenka",
     "surface": "Hard",
-    "aces_per_match_mean": 4.351351351351352,
-    "df_per_match_mean": 1.8108108108108107,
-    "first_serve_pct": 0.6469368829417524,
-    "first_serve_won_pct": 0.7144983974109089,
+    "aces_per_match_mean": 4.428571428571429,
+    "df_per_match_mean": 1.7142857142857142,
+    "first_serve_pct": 0.6470032556599977,
+    "first_serve_won_pct": 0.7157078296439133,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.8666666666666667,
-    "n_matches_on_surface": 75
+    "win_rate_on_surface": 0.8873239436619719,
+    "n_matches_on_surface": 71
   },
   "ashlyn krueger_Clay": {
     "player": "Ashlyn Krueger",
@@ -3161,15 +3135,15 @@
   "barbora krejcikova_Hard": {
     "player": "Barbora Krejcikova",
     "surface": "Hard",
-    "aces_per_match_mean": 4.0,
-    "df_per_match_mean": 5.391304347826087,
-    "first_serve_pct": 0.599219833100921,
-    "first_serve_won_pct": 0.6817155293495487,
+    "aces_per_match_mean": 3.8421052631578947,
+    "df_per_match_mean": 5.7368421052631575,
+    "first_serve_pct": 0.5941985374054684,
+    "first_serve_won_pct": 0.6862872197389274,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5925925925925926,
-    "n_matches_on_surface": 27
+    "win_rate_on_surface": 0.6086956521739131,
+    "n_matches_on_surface": 23
   },
   "barbora palicova_Hard": {
     "player": "Barbora Palicova",
@@ -3343,15 +3317,15 @@
   "ben shelton_Hard": {
     "player": "Ben Shelton",
     "surface": "Hard",
-    "aces_per_match_mean": 10.416666666666666,
-    "df_per_match_mean": 2.65,
-    "first_serve_pct": 0.6633295382684566,
-    "first_serve_won_pct": 0.7675068408316268,
+    "aces_per_match_mean": 10.43859649122807,
+    "df_per_match_mean": 2.7017543859649122,
+    "first_serve_pct": 0.6578877885252465,
+    "first_serve_won_pct": 0.7680368324723779,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.65,
-    "n_matches_on_surface": 60
+    "win_rate_on_surface": 0.6666666666666666,
+    "n_matches_on_surface": 57
   },
   "benjamin balleret_Clay": {
     "player": "Benjamin Balleret",
@@ -3395,15 +3369,15 @@
   "benjamin bonzi_Hard": {
     "player": "Benjamin Bonzi",
     "surface": "Hard",
-    "aces_per_match_mean": 5.852941176470588,
-    "df_per_match_mean": 2.264705882352941,
-    "first_serve_pct": 0.6326450583436669,
-    "first_serve_won_pct": 0.7188463013533796,
+    "aces_per_match_mean": 5.655172413793103,
+    "df_per_match_mean": 2.5172413793103448,
+    "first_serve_pct": 0.6260090858613506,
+    "first_serve_won_pct": 0.7077379740458127,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5294117647058824,
-    "n_matches_on_surface": 34
+    "win_rate_on_surface": 0.4482758620689655,
+    "n_matches_on_surface": 29
   },
   "benjamin hassan_Clay": {
     "player": "Benjamin Hassan",
@@ -3512,15 +3486,15 @@
   "bernarda pera_Hard": {
     "player": "Bernarda Pera",
     "surface": "Hard",
-    "aces_per_match_mean": 5.266666666666667,
-    "df_per_match_mean": 4.666666666666667,
-    "first_serve_pct": 0.6212962663849265,
-    "first_serve_won_pct": 0.671654724318794,
+    "aces_per_match_mean": 4.666666666666667,
+    "df_per_match_mean": 5.25,
+    "first_serve_pct": 0.6150567607356378,
+    "first_serve_won_pct": 0.6454967873613573,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3333333333333333,
-    "n_matches_on_surface": 15
+    "win_rate_on_surface": 0.25,
+    "n_matches_on_surface": 12
   },
   "bianca andreescu_Clay": {
     "player": "Bianca Andreescu",
@@ -3720,15 +3694,15 @@
   "botic van de zandschulp_Hard": {
     "player": "Botic Van De Zandschulp",
     "surface": "Hard",
-    "aces_per_match_mean": 6.973684210526316,
-    "df_per_match_mean": 5.0,
-    "first_serve_pct": 0.611596816622368,
-    "first_serve_won_pct": 0.7467441913464793,
+    "aces_per_match_mean": 7.142857142857143,
+    "df_per_match_mean": 5.0285714285714285,
+    "first_serve_pct": 0.6063558662822252,
+    "first_serve_won_pct": 0.7494182412655094,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.46153846153846156,
-    "n_matches_on_surface": 39
+    "win_rate_on_surface": 0.4444444444444444,
+    "n_matches_on_surface": 36
   },
   "brandon holt_Clay": {
     "player": "Brandon Holt",
@@ -3798,15 +3772,15 @@
   "brandon nakashima_Hard": {
     "player": "Brandon Nakashima",
     "surface": "Hard",
-    "aces_per_match_mean": 9.491525423728813,
-    "df_per_match_mean": 0.9322033898305084,
-    "first_serve_pct": 0.6620544148381085,
-    "first_serve_won_pct": 0.7678530218027981,
+    "aces_per_match_mean": 9.491228070175438,
+    "df_per_match_mean": 0.9473684210526315,
+    "first_serve_pct": 0.6619984059284018,
+    "first_serve_won_pct": 0.7695441524940736,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5254237288135594,
-    "n_matches_on_surface": 59
+    "win_rate_on_surface": 0.543859649122807,
+    "n_matches_on_surface": 57
   },
   "branko djuric_Clay": {
     "player": "Branko Djuric",
@@ -3824,15 +3798,15 @@
   "branko djuric_Hard": {
     "player": "Branko Djuric",
     "surface": "Hard",
-    "aces_per_match_mean": 9.0,
-    "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.6037735849056604,
-    "first_serve_won_pct": 0.625,
+    "aces_per_match_mean": null,
+    "df_per_match_mean": null,
+    "first_serve_pct": null,
+    "first_serve_won_pct": null,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
+    "n_matches_on_surface": 1
   },
   "brenda fruhvirtova_Hard": {
     "player": "Brenda Fruhvirtova",
@@ -3876,15 +3850,15 @@
   "bu yunchaokete_Hard": {
     "player": "Bu Yunchaokete",
     "surface": "Hard",
-    "aces_per_match_mean": 6.705882352941177,
-    "df_per_match_mean": 1.7352941176470589,
-    "first_serve_pct": 0.5716671557294442,
-    "first_serve_won_pct": 0.7392662773809014,
+    "aces_per_match_mean": 6.612903225806452,
+    "df_per_match_mean": 1.7741935483870968,
+    "first_serve_pct": 0.5628262018241851,
+    "first_serve_won_pct": 0.7402967973474953,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4166666666666667,
-    "n_matches_on_surface": 36
+    "win_rate_on_surface": 0.3939393939393939,
+    "n_matches_on_surface": 33
   },
   "cadence brace_Hard": {
     "player": "Cadence Brace",
@@ -3967,15 +3941,15 @@
   "cameron norrie_Hard": {
     "player": "Cameron Norrie",
     "surface": "Hard",
-    "aces_per_match_mean": 5.771929824561403,
-    "df_per_match_mean": 2.1403508771929824,
-    "first_serve_pct": 0.6588678965826327,
-    "first_serve_won_pct": 0.7137417780636498,
+    "aces_per_match_mean": 5.846153846153846,
+    "df_per_match_mean": 2.2115384615384617,
+    "first_serve_pct": 0.6534724332383599,
+    "first_serve_won_pct": 0.7165540985021008,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5666666666666667,
-    "n_matches_on_surface": 60
+    "win_rate_on_surface": 0.5454545454545454,
+    "n_matches_on_surface": 55
   },
   "camila osorio_Clay": {
     "player": "Camila Osorio",
@@ -4123,15 +4097,15 @@
   "carlos alcaraz_Hard": {
     "player": "Carlos Alcaraz",
     "surface": "Hard",
-    "aces_per_match_mean": 5.8428571428571425,
-    "df_per_match_mean": 2.2857142857142856,
-    "first_serve_pct": 0.6564438778242664,
-    "first_serve_won_pct": 0.7643283283915694,
+    "aces_per_match_mean": 5.65625,
+    "df_per_match_mean": 2.328125,
+    "first_serve_pct": 0.6569521935814788,
+    "first_serve_won_pct": 0.7632803788599964,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.8285714285714286,
-    "n_matches_on_surface": 70
+    "win_rate_on_surface": 0.859375,
+    "n_matches_on_surface": 64
   },
   "carlos taberner_Clay": {
     "player": "Carlos Taberner",
@@ -4202,14 +4176,14 @@
     "player": "Carolina Alves",
     "surface": "Clay",
     "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.7161764705882353,
-    "first_serve_won_pct": 0.44347545219638246,
+    "df_per_match_mean": 1.0,
+    "first_serve_pct": 0.8,
+    "first_serve_won_pct": 0.3055555555555556,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
+    "n_matches_on_surface": 1
   },
   "carolina alves_Hard": {
     "player": "Carolina Alves",
@@ -4370,15 +4344,15 @@
   "casper ruud_Hard": {
     "player": "Casper Ruud",
     "surface": "Hard",
-    "aces_per_match_mean": 7.1454545454545455,
-    "df_per_match_mean": 1.8727272727272728,
-    "first_serve_pct": 0.6810746209636055,
-    "first_serve_won_pct": 0.7390999010457152,
+    "aces_per_match_mean": 7.26530612244898,
+    "df_per_match_mean": 1.8979591836734695,
+    "first_serve_pct": 0.6812977880416486,
+    "first_serve_won_pct": 0.7426731380708848,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5964912280701754,
-    "n_matches_on_surface": 57
+    "win_rate_on_surface": 0.6274509803921569,
+    "n_matches_on_surface": 51
   },
   "caty mcnally_Clay": {
     "player": "Caty Mcnally",
@@ -4604,15 +4578,15 @@
   "christopher oconnell_Hard": {
     "player": "Christopher Oconnell",
     "surface": "Hard",
-    "aces_per_match_mean": 7.96969696969697,
-    "df_per_match_mean": 1.606060606060606,
-    "first_serve_pct": 0.5957328826699713,
-    "first_serve_won_pct": 0.7033418528736802,
+    "aces_per_match_mean": 8.068965517241379,
+    "df_per_match_mean": 1.6896551724137931,
+    "first_serve_pct": 0.5920344764077081,
+    "first_serve_won_pct": 0.69641363553606,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4117647058823529,
-    "n_matches_on_surface": 34
+    "win_rate_on_surface": 0.4,
+    "n_matches_on_surface": 30
   },
   "christos antonopoulos_Clay": {
     "player": "Christos Antonopoulos",
@@ -4890,15 +4864,15 @@
   "coco gauff_Hard": {
     "player": "Coco Gauff",
     "surface": "Hard",
-    "aces_per_match_mean": 3.1587301587301586,
-    "df_per_match_mean": 7.142857142857143,
-    "first_serve_pct": 0.6329936106699782,
-    "first_serve_won_pct": 0.6865257577666319,
+    "aces_per_match_mean": 3.0517241379310347,
+    "df_per_match_mean": 7.362068965517241,
+    "first_serve_pct": 0.6349774506990332,
+    "first_serve_won_pct": 0.6888974475988555,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.7391304347826086,
-    "n_matches_on_surface": 69
+    "win_rate_on_surface": 0.734375,
+    "n_matches_on_surface": 64
   },
   "codie schalk van schalkwyk_Hard": {
     "player": "Codie Schalk Van Schalkwyk",
@@ -5059,15 +5033,15 @@
   "corentin moutet_Hard": {
     "player": "Corentin Moutet",
     "surface": "Hard",
-    "aces_per_match_mean": 3.6444444444444444,
-    "df_per_match_mean": 2.6222222222222222,
-    "first_serve_pct": 0.6304524848046857,
-    "first_serve_won_pct": 0.6706380594299515,
+    "aces_per_match_mean": 3.8780487804878048,
+    "df_per_match_mean": 2.707317073170732,
+    "first_serve_pct": 0.6228726429738851,
+    "first_serve_won_pct": 0.6720295467083838,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5319148936170213,
-    "n_matches_on_surface": 47
+    "win_rate_on_surface": 0.5238095238095238,
+    "n_matches_on_surface": 42
   },
   "courtney john lock_Hard": {
     "player": "Courtney John Lock",
@@ -5150,15 +5124,15 @@
   "cristina bucsa_Hard": {
     "player": "Cristina Bucsa",
     "surface": "Hard",
-    "aces_per_match_mean": 1.0769230769230769,
-    "df_per_match_mean": 3.1538461538461537,
-    "first_serve_pct": 0.6458784281422515,
-    "first_serve_won_pct": 0.6349574286361458,
+    "aces_per_match_mean": 1.0810810810810811,
+    "df_per_match_mean": 3.054054054054054,
+    "first_serve_pct": 0.6467297915484164,
+    "first_serve_won_pct": 0.6361658503993829,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4878048780487805,
-    "n_matches_on_surface": 41
+    "win_rate_on_surface": 0.48717948717948717,
+    "n_matches_on_surface": 39
   },
   "cristina diaz adrover_Clay": {
     "player": "Cristina Diaz Adrover",
@@ -5358,15 +5332,15 @@
   "daniel altmaier_Hard": {
     "player": "Daniel Altmaier",
     "surface": "Hard",
-    "aces_per_match_mean": 8.279069767441861,
-    "df_per_match_mean": 2.302325581395349,
-    "first_serve_pct": 0.6111430793410726,
-    "first_serve_won_pct": 0.7199257570468315,
+    "aces_per_match_mean": 8.076923076923077,
+    "df_per_match_mean": 2.3846153846153846,
+    "first_serve_pct": 0.6088161365728983,
+    "first_serve_won_pct": 0.7190778983460964,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3953488372093023,
-    "n_matches_on_surface": 43
+    "win_rate_on_surface": 0.38461538461538464,
+    "n_matches_on_surface": 39
   },
   "daniel antonio nunez_Clay": {
     "player": "Daniel Antonio Nunez",
@@ -5547,8 +5521,8 @@
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4,
-    "n_matches_on_surface": 15
+    "win_rate_on_surface": 0.42857142857142855,
+    "n_matches_on_surface": 14
   },
   "daniels tens_Hard": {
     "player": "Daniels Tens",
@@ -5605,15 +5579,15 @@
   "daniil medvedev_Hard": {
     "player": "Daniil Medvedev",
     "surface": "Hard",
-    "aces_per_match_mean": 8.32,
-    "df_per_match_mean": 4.133333333333334,
-    "first_serve_pct": 0.6445214953133653,
-    "first_serve_won_pct": 0.7637830898478801,
+    "aces_per_match_mean": 8.394366197183098,
+    "df_per_match_mean": 4.014084507042254,
+    "first_serve_pct": 0.6453076206523995,
+    "first_serve_won_pct": 0.7628690221086385,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6842105263157895,
-    "n_matches_on_surface": 76
+    "win_rate_on_surface": 0.7083333333333334,
+    "n_matches_on_surface": 72
   },
   "danka kovinic_Clay": {
     "player": "Danka Kovinic",
@@ -5670,15 +5644,15 @@
   "daria kasatkina_Hard": {
     "player": "Daria Kasatkina",
     "surface": "Hard",
-    "aces_per_match_mean": 1.8571428571428572,
-    "df_per_match_mean": 5.942857142857143,
-    "first_serve_pct": 0.6632511305549563,
-    "first_serve_won_pct": 0.5909474659802718,
+    "aces_per_match_mean": 1.911764705882353,
+    "df_per_match_mean": 6.029411764705882,
+    "first_serve_pct": 0.6693131385964887,
+    "first_serve_won_pct": 0.5991370973326328,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4444444444444444,
-    "n_matches_on_surface": 36
+    "win_rate_on_surface": 0.45714285714285713,
+    "n_matches_on_surface": 35
   },
   "daria lodikova_Clay": {
     "player": "Daria Lodikova",
@@ -5774,15 +5748,15 @@
   "darja semenistaja_Clay": {
     "player": "Darja Semenistaja",
     "surface": "Clay",
-    "aces_per_match_mean": 1.0,
-    "df_per_match_mean": 1.0,
-    "first_serve_pct": 0.6945646945646945,
-    "first_serve_won_pct": 0.5893502384337214,
+    "aces_per_match_mean": 1.6666666666666667,
+    "df_per_match_mean": 0.6666666666666666,
+    "first_serve_pct": 0.6873496873496873,
+    "first_serve_won_pct": 0.6057180500658762,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.6666666666666666,
-    "n_matches_on_surface": 6
+    "n_matches_on_surface": 3
   },
   "darja semenistaja_Hard": {
     "player": "Darja Semenistaja",
@@ -6008,15 +5982,15 @@
   "denis shapovalov_Hard": {
     "player": "Denis Shapovalov",
     "surface": "Hard",
-    "aces_per_match_mean": 8.927272727272728,
-    "df_per_match_mean": 5.636363636363637,
-    "first_serve_pct": 0.5966787392529317,
-    "first_serve_won_pct": 0.7440244433127805,
+    "aces_per_match_mean": 8.53061224489796,
+    "df_per_match_mean": 5.612244897959184,
+    "first_serve_pct": 0.5891436884620793,
+    "first_serve_won_pct": 0.7285609766664745,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6181818181818182,
-    "n_matches_on_surface": 55
+    "win_rate_on_surface": 0.5918367346938775,
+    "n_matches_on_surface": 49
   },
   "denis yevseyev_Hard": {
     "player": "Denis Yevseyev",
@@ -6151,15 +6125,15 @@
   "diana shnaider_Hard": {
     "player": "Diana Shnaider",
     "surface": "Hard",
-    "aces_per_match_mean": 2.076923076923077,
-    "df_per_match_mean": 3.519230769230769,
-    "first_serve_pct": 0.6494724098617548,
-    "first_serve_won_pct": 0.6494809700576814,
+    "aces_per_match_mean": 1.9361702127659575,
+    "df_per_match_mean": 3.702127659574468,
+    "first_serve_pct": 0.6461614684087992,
+    "first_serve_won_pct": 0.6450229387433092,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5576923076923077,
-    "n_matches_on_surface": 52
+    "win_rate_on_surface": 0.5106382978723404,
+    "n_matches_on_surface": 47
   },
   "diane parry_Clay": {
     "player": "Diane Parry",
@@ -6411,15 +6385,15 @@
   "duje ajdukovic_Hard": {
     "player": "Duje Ajdukovic",
     "surface": "Hard",
-    "aces_per_match_mean": 5.0,
-    "df_per_match_mean": 0.0,
-    "first_serve_pct": 0.6610169491525424,
-    "first_serve_won_pct": 0.6666666666666666,
+    "aces_per_match_mean": null,
+    "df_per_match_mean": null,
+    "first_serve_pct": null,
+    "first_serve_won_pct": null,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 2
+    "win_rate_on_surface": 1.0,
+    "n_matches_on_surface": 1
   },
   "dusan lajovic_Clay": {
     "player": "Dusan Lajovic",
@@ -6450,15 +6424,15 @@
   "dusan lajovic_Hard": {
     "player": "Dusan Lajovic",
     "surface": "Hard",
-    "aces_per_match_mean": 5.857142857142857,
-    "df_per_match_mean": 1.2857142857142858,
-    "first_serve_pct": 0.6938767142336347,
-    "first_serve_won_pct": 0.683509297224352,
+    "aces_per_match_mean": 5.4,
+    "df_per_match_mean": 1.4,
+    "first_serve_pct": 0.6939915024911911,
+    "first_serve_won_pct": 0.6614242943095818,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.42857142857142855,
-    "n_matches_on_surface": 7
+    "win_rate_on_surface": 0.4,
+    "n_matches_on_surface": 5
   },
   "edas butvilas_Clay": {
     "player": "Edas Butvilas",
@@ -6563,19 +6537,6 @@
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
     "n_matches_on_surface": 1
-  },
-  "ekaterina makarova_Clay": {
-    "player": "Ekaterina Makarova",
-    "surface": "Clay",
-    "aces_per_match_mean": 1.0,
-    "df_per_match_mean": 6.5,
-    "first_serve_pct": 0.5895054822107855,
-    "first_serve_won_pct": 0.5199055330634278,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 2
   },
   "ekaterina yashina_Hard": {
     "player": "Ekaterina Yashina",
@@ -6710,15 +6671,15 @@
   "elena pridankina_Hard": {
     "player": "Elena Pridankina",
     "surface": "Hard",
-    "aces_per_match_mean": 3.0,
-    "df_per_match_mean": 8.6,
-    "first_serve_pct": 0.6580608735158786,
-    "first_serve_won_pct": 0.5966599647853811,
+    "aces_per_match_mean": 2.0,
+    "df_per_match_mean": 8.0,
+    "first_serve_pct": 0.6627734135317552,
+    "first_serve_won_pct": 0.5696794068504595,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4,
-    "n_matches_on_surface": 5
+    "win_rate_on_surface": 0.3333333333333333,
+    "n_matches_on_surface": 3
   },
   "elena ruxandra bertea_Clay": {
     "player": "Elena Ruxandra Bertea",
@@ -6775,15 +6736,15 @@
   "elena rybakina_Hard": {
     "player": "Elena Rybakina",
     "surface": "Hard",
-    "aces_per_match_mean": 7.0476190476190474,
-    "df_per_match_mean": 2.761904761904762,
-    "first_serve_pct": 0.5809079606016793,
-    "first_serve_won_pct": 0.7537278614823415,
+    "aces_per_match_mean": 7.037037037037037,
+    "df_per_match_mean": 2.7901234567901234,
+    "first_serve_pct": 0.5820884424593932,
+    "first_serve_won_pct": 0.7548092258138717,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.7558139534883721,
-    "n_matches_on_surface": 86
+    "win_rate_on_surface": 0.7710843373493976,
+    "n_matches_on_surface": 83
   },
   "elias ymer_Clay": {
     "player": "Elias Ymer",
@@ -6951,8 +6912,8 @@
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5128205128205128,
-    "n_matches_on_surface": 39
+    "win_rate_on_surface": 0.5263157894736842,
+    "n_matches_on_surface": 38
   },
   "elise mertens_Clay": {
     "player": "Elise Mertens",
@@ -7009,15 +6970,15 @@
   "elizabeth mandlik_Hard": {
     "player": "Elizabeth Mandlik",
     "surface": "Hard",
-    "aces_per_match_mean": 0.8,
-    "df_per_match_mean": 5.0,
-    "first_serve_pct": 0.6197888049870866,
-    "first_serve_won_pct": 0.6150186495517929,
+    "aces_per_match_mean": 0.75,
+    "df_per_match_mean": 6.0,
+    "first_serve_pct": 0.6309860062338581,
+    "first_serve_won_pct": 0.6111646162875671,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 5
+    "n_matches_on_surface": 4
   },
   "elizara yaneva_Clay": {
     "player": "Elizara Yaneva",
@@ -7061,15 +7022,15 @@
   "ella seidel_Hard": {
     "player": "Ella Seidel",
     "surface": "Hard",
-    "aces_per_match_mean": 2.925925925925926,
-    "df_per_match_mean": 4.222222222222222,
-    "first_serve_pct": 0.5693159618666133,
-    "first_serve_won_pct": 0.6324368656820318,
+    "aces_per_match_mean": 2.9615384615384617,
+    "df_per_match_mean": 4.269230769230769,
+    "first_serve_pct": 0.5691677014881247,
+    "first_serve_won_pct": 0.6363030953768398,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.48148148148148145,
-    "n_matches_on_surface": 27
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 26
   },
   "elliot benchetrit_Clay": {
     "player": "Elliot Benchetrit",
@@ -7165,15 +7126,15 @@
   "elsa jacquemot_Hard": {
     "player": "Elsa Jacquemot",
     "surface": "Hard",
-    "aces_per_match_mean": 4.0476190476190474,
-    "df_per_match_mean": 7.142857142857143,
-    "first_serve_pct": 0.6149614681833632,
-    "first_serve_won_pct": 0.6401306153614394,
+    "aces_per_match_mean": 4.105263157894737,
+    "df_per_match_mean": 7.052631578947368,
+    "first_serve_pct": 0.6237598530874854,
+    "first_serve_won_pct": 0.6420899403611934,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.42857142857142855,
-    "n_matches_on_surface": 21
+    "win_rate_on_surface": 0.42105263157894735,
+    "n_matches_on_surface": 19
   },
   "elvina kalieva_Clay": {
     "player": "Elvina Kalieva",
@@ -7269,15 +7230,15 @@
   "emiliana arango_Clay": {
     "player": "Emiliana Arango",
     "surface": "Clay",
-    "aces_per_match_mean": 0.8125,
-    "df_per_match_mean": 3.4375,
-    "first_serve_pct": 0.7125697273091414,
-    "first_serve_won_pct": 0.591632296798306,
+    "aces_per_match_mean": 0.8571428571428571,
+    "df_per_match_mean": 2.5714285714285716,
+    "first_serve_pct": 0.7246483564002334,
+    "first_serve_won_pct": 0.5763343465240712,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.47058823529411764,
-    "n_matches_on_surface": 17
+    "win_rate_on_surface": 0.4666666666666667,
+    "n_matches_on_surface": 15
   },
   "emiliana arango_Grass": {
     "player": "Emiliana Arango",
@@ -7441,12 +7402,12 @@
     "aces_per_match_mean": 3.2222222222222223,
     "df_per_match_mean": 3.3555555555555556,
     "first_serve_pct": 0.6630629905108579,
-    "first_serve_won_pct": 0.6350810163051316,
+    "first_serve_won_pct": 0.6350810163051317,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.56,
-    "n_matches_on_surface": 50
+    "win_rate_on_surface": 0.5319148936170213,
+    "n_matches_on_surface": 47
   },
   "en shuo liang_Hard": {
     "player": "En Shuo Liang",
@@ -7471,8 +7432,8 @@
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4444444444444444,
-    "n_matches_on_surface": 9
+    "win_rate_on_surface": 0.2857142857142857,
+    "n_matches_on_surface": 7
   },
   "enmanuel munoz_Clay": {
     "player": "Enmanuel Munoz",
@@ -7607,15 +7568,15 @@
   "eudice wong chong_Hard": {
     "player": "Eudice Wong Chong",
     "surface": "Hard",
-    "aces_per_match_mean": 0.6666666666666666,
-    "df_per_match_mean": 2.3333333333333335,
-    "first_serve_pct": 0.6686431623931623,
-    "first_serve_won_pct": 0.4884057971014492,
+    "aces_per_match_mean": 1.0,
+    "df_per_match_mean": 3.0,
+    "first_serve_pct": 0.6798878205128205,
+    "first_serve_won_pct": 0.4826086956521739,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3333333333333333,
-    "n_matches_on_surface": 3
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 2
   },
   "eugenie bouchard_Hard": {
     "player": "Eugenie Bouchard",
@@ -7750,15 +7711,15 @@
   "fabian marozsan_Hard": {
     "player": "Fabian Marozsan",
     "surface": "Hard",
-    "aces_per_match_mean": 5.76595744680851,
-    "df_per_match_mean": 2.2127659574468086,
-    "first_serve_pct": 0.6567063459608866,
-    "first_serve_won_pct": 0.7196782927224261,
+    "aces_per_match_mean": 5.840909090909091,
+    "df_per_match_mean": 2.3181818181818183,
+    "first_serve_pct": 0.6480726877309472,
+    "first_serve_won_pct": 0.721361803834277,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 50
+    "win_rate_on_surface": 0.48936170212765956,
+    "n_matches_on_surface": 47
   },
   "fabio fognini_Clay": {
     "player": "Fabio Fognini",
@@ -7785,19 +7746,6 @@
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
     "n_matches_on_surface": 3
-  },
-  "fabio fognini_Hard": {
-    "player": "Fabio Fognini",
-    "surface": "Hard",
-    "aces_per_match_mean": 2.5,
-    "df_per_match_mean": 1.5,
-    "first_serve_pct": 0.5833748753738783,
-    "first_serve_won_pct": 0.6205128205128205,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
   },
   "facundo bagnis_Clay": {
     "player": "Facundo Bagnis",
@@ -7876,19 +7824,6 @@
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.3333333333333333,
     "n_matches_on_surface": 3
-  },
-  "fangzhou liu_Hard": {
-    "player": "Fangzhou Liu",
-    "surface": "Hard",
-    "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 1.0,
-    "first_serve_pct": 0.6197183098591549,
-    "first_serve_won_pct": 0.5227272727272727,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
   },
   "faris zakaryia_Clay": {
     "player": "Faris Zakaryia",
@@ -8309,15 +8244,15 @@
   "frances tiafoe_Hard": {
     "player": "Frances Tiafoe",
     "surface": "Hard",
-    "aces_per_match_mean": 8.346938775510203,
-    "df_per_match_mean": 2.3877551020408165,
-    "first_serve_pct": 0.5889639799491941,
-    "first_serve_won_pct": 0.7476353242754968,
+    "aces_per_match_mean": 8.3125,
+    "df_per_match_mean": 2.4166666666666665,
+    "first_serve_pct": 0.587584637577446,
+    "first_serve_won_pct": 0.7467636917768505,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5686274509803921,
-    "n_matches_on_surface": 51
+    "win_rate_on_surface": 0.58,
+    "n_matches_on_surface": 50
   },
   "francesca curmi_Clay": {
     "player": "Francesca Curmi",
@@ -8423,19 +8358,6 @@
     "win_rate_on_surface": 0.2,
     "n_matches_on_surface": 5
   },
-  "francisca jorge_Clay": {
-    "player": "Francisca Jorge",
-    "surface": "Clay",
-    "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 4.0,
-    "first_serve_pct": 0.45161290322580644,
-    "first_serve_won_pct": 0.5357142857142857,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
   "francisca jorge_Hard": {
     "player": "Francisca Jorge",
     "surface": "Hard",
@@ -8478,15 +8400,15 @@
   "francisco cerundolo_Hard": {
     "player": "Francisco Cerundolo",
     "surface": "Hard",
-    "aces_per_match_mean": 4.0,
-    "df_per_match_mean": 2.659090909090909,
-    "first_serve_pct": 0.6094922864404974,
-    "first_serve_won_pct": 0.6883585109344285,
+    "aces_per_match_mean": 3.973684210526316,
+    "df_per_match_mean": 2.6578947368421053,
+    "first_serve_pct": 0.6180768798326755,
+    "first_serve_won_pct": 0.6824553105722309,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6086956521739131,
-    "n_matches_on_surface": 46
+    "win_rate_on_surface": 0.6,
+    "n_matches_on_surface": 40
   },
   "francisco comesana_Clay": {
     "player": "Francisco Comesana",
@@ -8608,15 +8530,15 @@
   "gabriel diallo_Hard": {
     "player": "Gabriel Diallo",
     "surface": "Hard",
-    "aces_per_match_mean": 8.414634146341463,
-    "df_per_match_mean": 2.951219512195122,
-    "first_serve_pct": 0.676697175809468,
-    "first_serve_won_pct": 0.7371483071995769,
+    "aces_per_match_mean": 8.4,
+    "df_per_match_mean": 2.875,
+    "first_serve_pct": 0.6763845677817906,
+    "first_serve_won_pct": 0.7399205135876554,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.43478260869565216,
-    "n_matches_on_surface": 46
+    "win_rate_on_surface": 0.4444444444444444,
+    "n_matches_on_surface": 45
   },
   "gabriel ghetu_Clay": {
     "player": "Gabriel Ghetu",
@@ -8842,15 +8764,15 @@
   "giovanni mpetshi perricard_Hard": {
     "player": "Giovanni Mpetshi Perricard",
     "surface": "Hard",
-    "aces_per_match_mean": 15.25,
-    "df_per_match_mean": 3.7916666666666665,
-    "first_serve_pct": 0.6858655795701076,
-    "first_serve_won_pct": 0.7919144362465569,
+    "aces_per_match_mean": 14.869565217391305,
+    "df_per_match_mean": 3.5,
+    "first_serve_pct": 0.6913431515981602,
+    "first_serve_won_pct": 0.7875755551644537,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4489795918367347,
-    "n_matches_on_surface": 49
+    "win_rate_on_surface": 0.44680851063829785,
+    "n_matches_on_surface": 47
   },
   "giulia safina popa_Clay": {
     "player": "Giulia Safina Popa",
@@ -8985,15 +8907,15 @@
   "gregoire barrere_Hard": {
     "player": "Gregoire Barrere",
     "surface": "Hard",
-    "aces_per_match_mean": 2.5,
-    "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.6623019366197183,
-    "first_serve_won_pct": 0.630290668026517,
+    "aces_per_match_mean": 2.0,
+    "df_per_match_mean": 4.0,
+    "first_serve_pct": 0.578125,
+    "first_serve_won_pct": 0.6756756756756757,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
+    "n_matches_on_surface": 1
   },
   "grigor dimitrov_Clay": {
     "player": "Grigor Dimitrov",
@@ -9024,28 +8946,28 @@
   "grigor dimitrov_Hard": {
     "player": "Grigor Dimitrov",
     "surface": "Hard",
-    "aces_per_match_mean": 7.518518518518518,
-    "df_per_match_mean": 3.185185185185185,
-    "first_serve_pct": 0.6067417971792137,
-    "first_serve_won_pct": 0.7696152236596261,
+    "aces_per_match_mean": 7.166666666666667,
+    "df_per_match_mean": 3.25,
+    "first_serve_pct": 0.6081700643789599,
+    "first_serve_won_pct": 0.7582220052351932,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 28
+    "win_rate_on_surface": 0.48,
+    "n_matches_on_surface": 25
   },
   "guiomar maristany zuleta de reales_Clay": {
     "player": "Guiomar Maristany Zuleta De Reales",
     "surface": "Clay",
-    "aces_per_match_mean": 0.6,
-    "df_per_match_mean": 4.4,
-    "first_serve_pct": 0.695826330532213,
-    "first_serve_won_pct": 0.5657566441210631,
+    "aces_per_match_mean": 0.6666666666666666,
+    "df_per_match_mean": 4.666666666666667,
+    "first_serve_pct": 0.715266106442577,
+    "first_serve_won_pct": 0.5713124274099884,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4,
-    "n_matches_on_surface": 5
+    "win_rate_on_surface": 0.3333333333333333,
+    "n_matches_on_surface": 3
   },
   "guiomar maristany zuleta de reales_Hard": {
     "player": "Guiomar Maristany Zuleta De Reales",
@@ -9206,28 +9128,28 @@
   "hamad medjedovic_Hard": {
     "player": "Hamad Medjedovic",
     "surface": "Hard",
-    "aces_per_match_mean": 9.4375,
-    "df_per_match_mean": 3.0625,
-    "first_serve_pct": 0.6574935440546011,
-    "first_serve_won_pct": 0.7396570672884144,
+    "aces_per_match_mean": 9.592592592592593,
+    "df_per_match_mean": 3.2962962962962963,
+    "first_serve_pct": 0.6434895266664705,
+    "first_serve_won_pct": 0.7360882600600346,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5428571428571428,
-    "n_matches_on_surface": 35
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 30
   },
   "han shi_Hard": {
     "player": "Han Shi",
     "surface": "Hard",
-    "aces_per_match_mean": 1.0,
-    "df_per_match_mean": 2.6666666666666665,
-    "first_serve_pct": 0.5910497770962887,
-    "first_serve_won_pct": 0.6258599124452783,
+    "aces_per_match_mean": 2.0,
+    "df_per_match_mean": 5.0,
+    "first_serve_pct": 0.5256410256410257,
+    "first_serve_won_pct": 0.5121951219512195,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3333333333333333,
-    "n_matches_on_surface": 3
+    "win_rate_on_surface": 0.0,
+    "n_matches_on_surface": 1
   },
   "hanna chang_Clay": {
     "player": "Hanna Chang",
@@ -9336,15 +9258,15 @@
   "harold mayot_Hard": {
     "player": "Harold Mayot",
     "surface": "Hard",
-    "aces_per_match_mean": 3.5,
-    "df_per_match_mean": 1.25,
-    "first_serve_pct": 0.5838115852401566,
-    "first_serve_won_pct": 0.6339850436772565,
+    "aces_per_match_mean": 4.0,
+    "df_per_match_mean": 1.3333333333333333,
+    "first_serve_pct": 0.6219528619528619,
+    "first_serve_won_pct": 0.6858931017146027,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 4
+    "n_matches_on_surface": 3
   },
   "harriet dart_Clay": {
     "player": "Harriet Dart",
@@ -9428,14 +9350,14 @@
     "player": "Heather Watson",
     "surface": "Hard",
     "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 5.5,
-    "first_serve_pct": 0.5396153846153846,
-    "first_serve_won_pct": 0.6183862433862434,
+    "df_per_match_mean": 4.0,
+    "first_serve_pct": 0.56,
+    "first_serve_won_pct": 0.6071428571428571,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
+    "n_matches_on_surface": 1
   },
   "henrique rocha_Clay": {
     "player": "Henrique Rocha",
@@ -9505,15 +9427,15 @@
   "hina inoue_Hard": {
     "player": "Hina Inoue",
     "surface": "Hard",
-    "aces_per_match_mean": 4.5,
+    "aces_per_match_mean": 3.0,
     "df_per_match_mean": 3.0,
-    "first_serve_pct": 0.5405405405405406,
-    "first_serve_won_pct": 0.6970099667774087,
+    "first_serve_pct": 0.5,
+    "first_serve_won_pct": 0.7428571428571429,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
+    "n_matches_on_surface": 1
   },
   "hiromi abe_Hard": {
     "player": "Hiromi Abe",
@@ -9570,28 +9492,28 @@
   "holger rune_Hard": {
     "player": "Holger Rune",
     "surface": "Hard",
-    "aces_per_match_mean": 6.097560975609756,
-    "df_per_match_mean": 2.8292682926829267,
-    "first_serve_pct": 0.624568027876663,
-    "first_serve_won_pct": 0.7233171372340746,
+    "aces_per_match_mean": 5.888888888888889,
+    "df_per_match_mean": 2.888888888888889,
+    "first_serve_pct": 0.6219103682309468,
+    "first_serve_won_pct": 0.7189258440221079,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6511627906976745,
-    "n_matches_on_surface": 43
+    "win_rate_on_surface": 0.631578947368421,
+    "n_matches_on_surface": 38
   },
   "hong yi cody wong_Hard": {
     "player": "Hong Yi Cody Wong",
     "surface": "Hard",
-    "aces_per_match_mean": 2.0,
-    "df_per_match_mean": 5.5,
-    "first_serve_pct": 0.5564586357039187,
-    "first_serve_won_pct": 0.5394736842105263,
+    "aces_per_match_mean": 3.0,
+    "df_per_match_mean": 7.0,
+    "first_serve_pct": 0.5283018867924528,
+    "first_serve_won_pct": 0.5,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
+    "n_matches_on_surface": 1
   },
   "hubert hurkacz_Clay": {
     "player": "Hubert Hurkacz",
@@ -9622,15 +9544,15 @@
   "hubert hurkacz_Hard": {
     "player": "Hubert Hurkacz",
     "surface": "Hard",
-    "aces_per_match_mean": 13.37037037037037,
-    "df_per_match_mean": 1.5555555555555556,
-    "first_serve_pct": 0.6586374941448574,
-    "first_serve_won_pct": 0.7771555355672923,
+    "aces_per_match_mean": 13.653846153846153,
+    "df_per_match_mean": 1.5384615384615385,
+    "first_serve_pct": 0.6585705762854072,
+    "first_serve_won_pct": 0.7839692100121881,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4444444444444444,
-    "n_matches_on_surface": 27
+    "win_rate_on_surface": 0.46153846153846156,
+    "n_matches_on_surface": 26
   },
   "hugo dellien_Clay": {
     "player": "Hugo Dellien",
@@ -9700,15 +9622,15 @@
   "hugo gaston_Hard": {
     "player": "Hugo Gaston",
     "surface": "Hard",
-    "aces_per_match_mean": 2.8823529411764706,
-    "df_per_match_mean": 2.176470588235294,
-    "first_serve_pct": 0.578855438019307,
-    "first_serve_won_pct": 0.701649682385054,
+    "aces_per_match_mean": 2.933333333333333,
+    "df_per_match_mean": 2.2666666666666666,
+    "first_serve_pct": 0.5782762833634618,
+    "first_serve_won_pct": 0.6980564724929543,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.35294117647058826,
-    "n_matches_on_surface": 17
+    "win_rate_on_surface": 0.3333333333333333,
+    "n_matches_on_surface": 15
   },
   "hugo grenier_Hard": {
     "player": "Hugo Grenier",
@@ -9817,15 +9739,15 @@
   "iga swiatek_Hard": {
     "player": "Iga Swiatek",
     "surface": "Hard",
-    "aces_per_match_mean": 3.0972222222222223,
-    "df_per_match_mean": 3.0,
-    "first_serve_pct": 0.62441740145485,
-    "first_serve_won_pct": 0.7012601401790609,
+    "aces_per_match_mean": 2.9545454545454546,
+    "df_per_match_mean": 2.984848484848485,
+    "first_serve_pct": 0.622006714507516,
+    "first_serve_won_pct": 0.703622173124632,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.7564102564102564,
-    "n_matches_on_surface": 78
+    "win_rate_on_surface": 0.75,
+    "n_matches_on_surface": 72
   },
   "ignacio buse_Clay": {
     "player": "Ignacio Buse",
@@ -10051,15 +9973,15 @@
   "iryna shymanovich_Clay": {
     "player": "Iryna Shymanovich",
     "surface": "Clay",
-    "aces_per_match_mean": 0.42857142857142855,
-    "df_per_match_mean": 2.7142857142857144,
-    "first_serve_pct": 0.6151600742608178,
-    "first_serve_won_pct": 0.5894807495136442,
+    "aces_per_match_mean": 0.5,
+    "df_per_match_mean": 2.5,
+    "first_serve_pct": 0.615725968990562,
+    "first_serve_won_pct": 0.5979839513556618,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.42857142857142855,
-    "n_matches_on_surface": 7
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 6
   },
   "isaac becroft_Hard": {
     "player": "Isaac Becroft",
@@ -10272,15 +10194,15 @@
   "jack draper_Hard": {
     "player": "Jack Draper",
     "surface": "Hard",
-    "aces_per_match_mean": 9.518518518518519,
-    "df_per_match_mean": 2.5925925925925926,
-    "first_serve_pct": 0.6180967066024083,
-    "first_serve_won_pct": 0.7736107713152344,
+    "aces_per_match_mean": 9.458333333333334,
+    "df_per_match_mean": 2.4166666666666665,
+    "first_serve_pct": 0.6266268577083773,
+    "first_serve_won_pct": 0.7701170229693264,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.7241379310344828,
-    "n_matches_on_surface": 29
+    "win_rate_on_surface": 0.7307692307692307,
+    "n_matches_on_surface": 26
   },
   "jack loutit_Hard": {
     "player": "Jack Loutit",
@@ -10480,15 +10402,15 @@
   "james duckworth_Hard": {
     "player": "James Duckworth",
     "surface": "Hard",
-    "aces_per_match_mean": 7.826086956521739,
-    "df_per_match_mean": 3.1739130434782608,
-    "first_serve_pct": 0.56339687070244,
-    "first_serve_won_pct": 0.7223092400087822,
+    "aces_per_match_mean": 8.0,
+    "df_per_match_mean": 3.1818181818181817,
+    "first_serve_pct": 0.5616085590967602,
+    "first_serve_won_pct": 0.7272489162075286,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.34782608695652173,
-    "n_matches_on_surface": 23
+    "win_rate_on_surface": 0.36363636363636365,
+    "n_matches_on_surface": 22
   },
   "james mccabe_Grass": {
     "player": "James Mccabe",
@@ -10610,15 +10532,15 @@
   "jan lennard struff_Hard": {
     "player": "Jan Lennard Struff",
     "surface": "Hard",
-    "aces_per_match_mean": 10.15625,
-    "df_per_match_mean": 3.59375,
-    "first_serve_pct": 0.6086656745568924,
-    "first_serve_won_pct": 0.7477977867433974,
+    "aces_per_match_mean": 10.23076923076923,
+    "df_per_match_mean": 3.6538461538461537,
+    "first_serve_pct": 0.6076144014454352,
+    "first_serve_won_pct": 0.7419367493839787,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3888888888888889,
-    "n_matches_on_surface": 36
+    "win_rate_on_surface": 0.36666666666666664,
+    "n_matches_on_surface": 30
   },
   "jana fett_Clay": {
     "player": "Jana Fett",
@@ -10636,15 +10558,15 @@
   "jana fett_Hard": {
     "player": "Jana Fett",
     "surface": "Hard",
-    "aces_per_match_mean": 1.5,
-    "df_per_match_mean": 10.5,
-    "first_serve_pct": 0.5958283552369574,
-    "first_serve_won_pct": 0.6418938307030129,
+    "aces_per_match_mean": 1.0,
+    "df_per_match_mean": 9.0,
+    "first_serve_pct": 0.6854838709677419,
+    "first_serve_won_pct": 0.5764705882352941,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
+    "n_matches_on_surface": 1
   },
   "jana otzipka_Clay": {
     "player": "Jana Otzipka",
@@ -10714,15 +10636,15 @@
   "jannik sinner_Hard": {
     "player": "Jannik Sinner",
     "surface": "Hard",
-    "aces_per_match_mean": 8.098591549295774,
-    "df_per_match_mean": 1.352112676056338,
-    "first_serve_pct": 0.6399674273999553,
-    "first_serve_won_pct": 0.8162522265740173,
+    "aces_per_match_mean": 8.063492063492063,
+    "df_per_match_mean": 1.4603174603174602,
+    "first_serve_pct": 0.6413350368821105,
+    "first_serve_won_pct": 0.8189681135819186,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.9295774647887324,
-    "n_matches_on_surface": 71
+    "win_rate_on_surface": 0.9206349206349206,
+    "n_matches_on_surface": 63
   },
   "jaqueline cristian_Clay": {
     "player": "Jaqueline Cristian",
@@ -10755,13 +10677,13 @@
     "surface": "Hard",
     "aces_per_match_mean": 2.977777777777778,
     "df_per_match_mean": 3.6,
-    "first_serve_pct": 0.601669897151276,
-    "first_serve_won_pct": 0.6348345779678555,
+    "first_serve_pct": 0.6016698971512758,
+    "first_serve_won_pct": 0.6348345779678554,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5106382978723404,
-    "n_matches_on_surface": 47
+    "win_rate_on_surface": 0.5217391304347826,
+    "n_matches_on_surface": 46
   },
   "jasmijn gimbrere_Clay": {
     "player": "Jasmijn Gimbrere",
@@ -10805,15 +10727,15 @@
   "jasmine paolini_Hard": {
     "player": "Jasmine Paolini",
     "surface": "Hard",
-    "aces_per_match_mean": 1.5737704918032787,
-    "df_per_match_mean": 1.6885245901639345,
-    "first_serve_pct": 0.6606347293823908,
-    "first_serve_won_pct": 0.6243829704372356,
+    "aces_per_match_mean": 1.5636363636363637,
+    "df_per_match_mean": 1.6727272727272726,
+    "first_serve_pct": 0.6665515001027154,
+    "first_serve_won_pct": 0.6206604960790386,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6212121212121212,
-    "n_matches_on_surface": 66
+    "win_rate_on_surface": 0.6333333333333333,
+    "n_matches_on_surface": 60
   },
   "jason kubler_Clay": {
     "player": "Jason Kubler",
@@ -10896,15 +10818,15 @@
   "jazmin ortenzi_Clay": {
     "player": "Jazmin Ortenzi",
     "surface": "Clay",
-    "aces_per_match_mean": 1.5714285714285714,
-    "df_per_match_mean": 2.857142857142857,
-    "first_serve_pct": 0.6462490162112026,
-    "first_serve_won_pct": 0.6344863655746974,
+    "aces_per_match_mean": 1.75,
+    "df_per_match_mean": 3.5,
+    "first_serve_pct": 0.6886330524011683,
+    "first_serve_won_pct": 0.5843192824125027,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.7142857142857143,
-    "n_matches_on_surface": 7
+    "win_rate_on_surface": 0.75,
+    "n_matches_on_surface": 4
   },
   "jazmin ortenzi_Hard": {
     "player": "Jazmin Ortenzi",
@@ -11130,15 +11052,15 @@
   "jesper de jong_Hard": {
     "player": "Jesper De Jong",
     "surface": "Hard",
-    "aces_per_match_mean": 8.142857142857142,
-    "df_per_match_mean": 2.857142857142857,
-    "first_serve_pct": 0.5987903147698328,
-    "first_serve_won_pct": 0.7305686755797869,
+    "aces_per_match_mean": 7.923076923076923,
+    "df_per_match_mean": 2.923076923076923,
+    "first_serve_pct": 0.5980735614361194,
+    "first_serve_won_pct": 0.7286466078893432,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3888888888888889,
-    "n_matches_on_surface": 18
+    "win_rate_on_surface": 0.4117647058823529,
+    "n_matches_on_surface": 17
   },
   "jessica bouzas maneiro_Clay": {
     "player": "Jessica Bouzas Maneiro",
@@ -11169,15 +11091,15 @@
   "jessica bouzas maneiro_Hard": {
     "player": "Jessica Bouzas Maneiro",
     "surface": "Hard",
-    "aces_per_match_mean": 2.175,
-    "df_per_match_mean": 5.675,
-    "first_serve_pct": 0.5896985266156555,
-    "first_serve_won_pct": 0.6110202803569521,
+    "aces_per_match_mean": 2.263157894736842,
+    "df_per_match_mean": 5.894736842105263,
+    "first_serve_pct": 0.5825529653332463,
+    "first_serve_won_pct": 0.6172090138791946,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4090909090909091,
-    "n_matches_on_surface": 44
+    "win_rate_on_surface": 0.40476190476190477,
+    "n_matches_on_surface": 42
   },
   "jessica pegula_Clay": {
     "player": "Jessica Pegula",
@@ -11208,15 +11130,15 @@
   "jessica pegula_Hard": {
     "player": "Jessica Pegula",
     "surface": "Hard",
-    "aces_per_match_mean": 3.3552631578947367,
-    "df_per_match_mean": 1.9605263157894737,
-    "first_serve_pct": 0.6277725718045213,
-    "first_serve_won_pct": 0.6971766842040424,
+    "aces_per_match_mean": 3.4324324324324325,
+    "df_per_match_mean": 1.9189189189189189,
+    "first_serve_pct": 0.6293802889603992,
+    "first_serve_won_pct": 0.699970990919751,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.7215189873417721,
-    "n_matches_on_surface": 79
+    "win_rate_on_surface": 0.7402597402597403,
+    "n_matches_on_surface": 77
   },
   "jessica pieri_Clay": {
     "player": "Jessica Pieri",
@@ -11247,28 +11169,15 @@
   "jessika ponchet_Hard": {
     "player": "Jessika Ponchet",
     "surface": "Hard",
-    "aces_per_match_mean": 6.0,
-    "df_per_match_mean": 3.3333333333333335,
-    "first_serve_pct": 0.5451115457277343,
-    "first_serve_won_pct": 0.6993112159778826,
+    "aces_per_match_mean": 5.0,
+    "df_per_match_mean": 3.0,
+    "first_serve_pct": 0.5501346151032294,
+    "first_serve_won_pct": 0.6656334906334906,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 6
-  },
-  "jia jing lu_Hard": {
-    "player": "Jia Jing Lu",
-    "surface": "Hard",
-    "aces_per_match_mean": 6.0,
-    "df_per_match_mean": 7.0,
-    "first_serve_pct": 0.6767676767676768,
-    "first_serve_won_pct": 0.6865671641791045,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
+    "n_matches_on_surface": 4
   },
   "jie cui_Hard": {
     "player": "Jie Cui",
@@ -11312,15 +11221,15 @@
   "jil teichmann_Hard": {
     "player": "Jil Teichmann",
     "surface": "Hard",
-    "aces_per_match_mean": 2.625,
-    "df_per_match_mean": 3.125,
-    "first_serve_pct": 0.6523780316158015,
-    "first_serve_won_pct": 0.5827601774561979,
+    "aces_per_match_mean": 3.5,
+    "df_per_match_mean": 3.1666666666666665,
+    "first_serve_pct": 0.6347183278686879,
+    "first_serve_won_pct": 0.6153974083254357,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5555555555555556,
-    "n_matches_on_surface": 9
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 6
   },
   "jiri lehecka_Clay": {
     "player": "Jiri Lehecka",
@@ -11351,15 +11260,15 @@
   "jiri lehecka_Hard": {
     "player": "Jiri Lehecka",
     "surface": "Hard",
-    "aces_per_match_mean": 7.616666666666666,
-    "df_per_match_mean": 1.9333333333333333,
-    "first_serve_pct": 0.6317804309610058,
-    "first_serve_won_pct": 0.7669936082134506,
+    "aces_per_match_mean": 7.732142857142857,
+    "df_per_match_mean": 1.9285714285714286,
+    "first_serve_pct": 0.6342112078605631,
+    "first_serve_won_pct": 0.7665905607546778,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6461538461538462,
-    "n_matches_on_surface": 65
+    "win_rate_on_surface": 0.6557377049180327,
+    "n_matches_on_surface": 61
   },
   "joanna garland_Clay": {
     "player": "Joanna Garland",
@@ -11585,15 +11494,15 @@
   "jordan thompson_Hard": {
     "player": "Jordan Thompson",
     "surface": "Hard",
-    "aces_per_match_mean": 8.272727272727273,
-    "df_per_match_mean": 1.6363636363636365,
-    "first_serve_pct": 0.5873054324049691,
-    "first_serve_won_pct": 0.7243914486441533,
+    "aces_per_match_mean": 8.444444444444445,
+    "df_per_match_mean": 1.8333333333333333,
+    "first_serve_pct": 0.6011893758991546,
+    "first_serve_won_pct": 0.7084291436985785,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4782608695652174,
-    "n_matches_on_surface": 23
+    "win_rate_on_surface": 0.42105263157894735,
+    "n_matches_on_surface": 19
   },
   "jozef kovalik_Hard": {
     "player": "Jozef Kovalik",
@@ -11741,15 +11650,15 @@
   "jule niemeier_Hard": {
     "player": "Jule Niemeier",
     "surface": "Hard",
-    "aces_per_match_mean": 2.4,
-    "df_per_match_mean": 5.8,
-    "first_serve_pct": 0.5596656217345872,
-    "first_serve_won_pct": 0.6196579237755708,
+    "aces_per_match_mean": 2.0,
+    "df_per_match_mean": 5.0,
+    "first_serve_pct": 0.553030303030303,
+    "first_serve_won_pct": 0.6348665223665224,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.16666666666666666,
-    "n_matches_on_surface": 6
+    "win_rate_on_surface": 0.25,
+    "n_matches_on_surface": 4
   },
   "julia avdeeva_Clay": {
     "player": "Julia Avdeeva",
@@ -11763,19 +11672,6 @@
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.75,
     "n_matches_on_surface": 4
-  },
-  "julia caffarena_Clay": {
-    "player": "Julia Caffarena",
-    "surface": "Clay",
-    "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 4.0,
-    "first_serve_pct": 0.6,
-    "first_serve_won_pct": 0.3333333333333333,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
   },
   "julia grabher_Clay": {
     "player": "Julia Grabher",
@@ -11806,15 +11702,15 @@
   "julia riera_Clay": {
     "player": "Julia Riera",
     "surface": "Clay",
-    "aces_per_match_mean": 2.272727272727273,
-    "df_per_match_mean": 6.2727272727272725,
-    "first_serve_pct": 0.5251507253138059,
-    "first_serve_won_pct": 0.6219825282128041,
+    "aces_per_match_mean": 2.75,
+    "df_per_match_mean": 6.875,
+    "first_serve_pct": 0.5454253272285106,
+    "first_serve_won_pct": 0.6474878810545104,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6363636363636364,
-    "n_matches_on_surface": 11
+    "win_rate_on_surface": 0.625,
+    "n_matches_on_surface": 8
   },
   "julia riera_Hard": {
     "player": "Julia Riera",
@@ -11897,15 +11793,15 @@
   "juncheng shang_Hard": {
     "player": "Juncheng Shang",
     "surface": "Hard",
-    "aces_per_match_mean": 4.923076923076923,
-    "df_per_match_mean": 2.230769230769231,
-    "first_serve_pct": 0.6560013893896957,
-    "first_serve_won_pct": 0.7230134810679077,
+    "aces_per_match_mean": 4.875,
+    "df_per_match_mean": 2.25,
+    "first_serve_pct": 0.6609504663284484,
+    "first_serve_won_pct": 0.717092829266734,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.34615384615384615,
-    "n_matches_on_surface": 26
+    "win_rate_on_surface": 0.375,
+    "n_matches_on_surface": 24
   },
   "jurij rodionov_Clay": {
     "player": "Jurij Rodionov",
@@ -12170,15 +12066,15 @@
   "kamilla rakhimova_Hard": {
     "player": "Kamilla Rakhimova",
     "surface": "Hard",
-    "aces_per_match_mean": 1.6,
-    "df_per_match_mean": 4.066666666666666,
-    "first_serve_pct": 0.5746207619540074,
-    "first_serve_won_pct": 0.6071670831198769,
+    "aces_per_match_mean": 1.6666666666666667,
+    "df_per_match_mean": 4.37037037037037,
+    "first_serve_pct": 0.5696870966321395,
+    "first_serve_won_pct": 0.6101561101765185,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3,
-    "n_matches_on_surface": 30
+    "win_rate_on_surface": 0.25925925925925924,
+    "n_matches_on_surface": 27
   },
   "karan singh_Hard": {
     "player": "Karan Singh",
@@ -12222,15 +12118,15 @@
   "karen khachanov_Hard": {
     "player": "Karen Khachanov",
     "surface": "Hard",
-    "aces_per_match_mean": 8.326530612244898,
-    "df_per_match_mean": 2.2653061224489797,
-    "first_serve_pct": 0.6427013353132692,
-    "first_serve_won_pct": 0.7652065024635443,
+    "aces_per_match_mean": 8.295454545454545,
+    "df_per_match_mean": 2.3863636363636362,
+    "first_serve_pct": 0.6371183398214567,
+    "first_serve_won_pct": 0.7625092824760149,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5306122448979592,
-    "n_matches_on_surface": 49
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 44
   },
   "karim bennani_Clay": {
     "player": "Karim Bennani",
@@ -12417,15 +12313,15 @@
   "katarzyna kawa_Clay": {
     "player": "Katarzyna Kawa",
     "surface": "Clay",
-    "aces_per_match_mean": 1.2857142857142858,
-    "df_per_match_mean": 3.642857142857143,
-    "first_serve_pct": 0.5818853832803877,
-    "first_serve_won_pct": 0.6155864744405602,
+    "aces_per_match_mean": 1.2222222222222223,
+    "df_per_match_mean": 3.4444444444444446,
+    "first_serve_pct": 0.5851117480998583,
+    "first_serve_won_pct": 0.6349297680697124,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.7142857142857143,
-    "n_matches_on_surface": 14
+    "win_rate_on_surface": 0.6666666666666666,
+    "n_matches_on_surface": 9
   },
   "katarzyna kawa_Hard": {
     "player": "Katarzyna Kawa",
@@ -12518,19 +12414,6 @@
     "win_rate_on_surface": 0.0,
     "n_matches_on_surface": 2
   },
-  "kathinka von deichmann_Hard": {
-    "player": "Kathinka Von Deichmann",
-    "surface": "Hard",
-    "aces_per_match_mean": 2.0,
-    "df_per_match_mean": 3.0,
-    "first_serve_pct": 0.7457627118644068,
-    "first_serve_won_pct": 0.5454545454545454,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
   "katie boulter_Clay": {
     "player": "Katie Boulter",
     "surface": "Clay",
@@ -12560,15 +12443,15 @@
   "katie boulter_Hard": {
     "player": "Katie Boulter",
     "surface": "Hard",
-    "aces_per_match_mean": 2.6216216216216215,
-    "df_per_match_mean": 4.648648648648648,
-    "first_serve_pct": 0.5720359888820687,
-    "first_serve_won_pct": 0.6583659498683786,
+    "aces_per_match_mean": 2.375,
+    "df_per_match_mean": 4.75,
+    "first_serve_pct": 0.5676035821271771,
+    "first_serve_won_pct": 0.6487407244259679,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5454545454545454,
-    "n_matches_on_surface": 44
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 36
   },
   "katie swan_Hard": {
     "player": "Katie Swan",
@@ -12742,15 +12625,15 @@
   "kimberly birrell_Hard": {
     "player": "Kimberly Birrell",
     "surface": "Hard",
-    "aces_per_match_mean": 1.9285714285714286,
-    "df_per_match_mean": 5.785714285714286,
-    "first_serve_pct": 0.6163229889778977,
-    "first_serve_won_pct": 0.64714129141661,
+    "aces_per_match_mean": 1.975,
+    "df_per_match_mean": 5.975,
+    "first_serve_pct": 0.6174368201970771,
+    "first_serve_won_pct": 0.6483143439210755,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5227272727272727,
-    "n_matches_on_surface": 44
+    "win_rate_on_surface": 0.5365853658536586,
+    "n_matches_on_surface": 41
   },
   "kiranpal pannu_Hard": {
     "player": "Kiranpal Pannu",
@@ -12830,19 +12713,6 @@
     "win_rate_on_surface": 0.0,
     "n_matches_on_surface": 1
   },
-  "kristina mladenovic_Clay": {
-    "player": "Kristina Mladenovic",
-    "surface": "Clay",
-    "aces_per_match_mean": 1.5,
-    "df_per_match_mean": 3.0,
-    "first_serve_pct": 0.5972430326640695,
-    "first_serve_won_pct": 0.5706476030277544,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 2
-  },
   "ksenia efremova_Clay": {
     "player": "Ksenia Efremova",
     "surface": "Clay",
@@ -12889,19 +12759,6 @@
     "df_per_match_mean": 4.0,
     "first_serve_pct": 0.654320987654321,
     "first_serve_won_pct": 0.4716981132075472,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
-  "kyoka okamura_Hard": {
-    "player": "Kyoka Okamura",
-    "surface": "Hard",
-    "aces_per_match_mean": 2.0,
-    "df_per_match_mean": 0.0,
-    "first_serve_pct": 0.6779661016949152,
-    "first_serve_won_pct": 0.6,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
@@ -12989,28 +12846,28 @@
   "laslo djere_Hard": {
     "player": "Laslo Djere",
     "surface": "Hard",
-    "aces_per_match_mean": 8.444444444444445,
-    "df_per_match_mean": 1.7777777777777777,
-    "first_serve_pct": 0.6694013535195652,
-    "first_serve_won_pct": 0.7118632274133181,
+    "aces_per_match_mean": 5.6,
+    "df_per_match_mean": 2.0,
+    "first_serve_pct": 0.6580177686758326,
+    "first_serve_won_pct": 0.673801000939176,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3333333333333333,
-    "n_matches_on_surface": 9
+    "win_rate_on_surface": 0.0,
+    "n_matches_on_surface": 5
   },
   "laura pigossi_Clay": {
     "player": "Laura Pigossi",
     "surface": "Clay",
     "aces_per_match_mean": 0.5,
     "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.7345254248239323,
-    "first_serve_won_pct": 0.5320999367488931,
+    "first_serve_pct": 0.8073593073593074,
+    "first_serve_won_pct": 0.5975332068311195,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 4
+    "n_matches_on_surface": 2
   },
   "laura pigossi_Hard": {
     "player": "Laura Pigossi",
@@ -13042,14 +12899,14 @@
     "player": "Laura Samson",
     "surface": "Hard",
     "aces_per_match_mean": 1.0,
-    "df_per_match_mean": 5.5,
-    "first_serve_pct": 0.6473214285714286,
-    "first_serve_won_pct": 0.5060975609756098,
+    "df_per_match_mean": 4.0,
+    "first_serve_pct": 0.7321428571428571,
+    "first_serve_won_pct": 0.5121951219512195,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
+    "n_matches_on_surface": 1
   },
   "laura siegemund_Clay": {
     "player": "Laura Siegemund",
@@ -13080,15 +12937,15 @@
   "laura siegemund_Hard": {
     "player": "Laura Siegemund",
     "surface": "Hard",
-    "aces_per_match_mean": 1.2413793103448276,
-    "df_per_match_mean": 3.8275862068965516,
-    "first_serve_pct": 0.7246090888487382,
-    "first_serve_won_pct": 0.5753752018620911,
+    "aces_per_match_mean": 1.4,
+    "df_per_match_mean": 3.88,
+    "first_serve_pct": 0.7290220672809814,
+    "first_serve_won_pct": 0.5740809394107115,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.46875,
-    "n_matches_on_surface": 32
+    "win_rate_on_surface": 0.4444444444444444,
+    "n_matches_on_surface": 27
   },
   "lauren davis_Clay": {
     "player": "Lauren Davis",
@@ -13236,15 +13093,15 @@
   "leolia jeanjean_Clay": {
     "player": "Leolia Jeanjean",
     "surface": "Clay",
-    "aces_per_match_mean": 1.3846153846153846,
-    "df_per_match_mean": 4.615384615384615,
-    "first_serve_pct": 0.5928929524991202,
-    "first_serve_won_pct": 0.6107073396739449,
+    "aces_per_match_mean": 1.4,
+    "df_per_match_mean": 4.9,
+    "first_serve_pct": 0.5784828591302367,
+    "first_serve_won_pct": 0.6129368942799218,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 14
+    "win_rate_on_surface": 0.45454545454545453,
+    "n_matches_on_surface": 11
   },
   "leolia jeanjean_Grass": {
     "player": "Leolia Jeanjean",
@@ -13285,19 +13142,6 @@
     "win_rate_on_surface": 0.0,
     "n_matches_on_surface": 1
   },
-  "lesia tsurenko_Hard": {
-    "player": "Lesia Tsurenko",
-    "surface": "Hard",
-    "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 3.0,
-    "first_serve_pct": 0.5789473684210527,
-    "first_serve_won_pct": 0.6363636363636364,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
   "leylah fernandez_Clay": {
     "player": "Leylah Fernandez",
     "surface": "Clay",
@@ -13327,15 +13171,15 @@
   "leylah fernandez_Hard": {
     "player": "Leylah Fernandez",
     "surface": "Hard",
-    "aces_per_match_mean": 2.5892857142857144,
-    "df_per_match_mean": 3.642857142857143,
-    "first_serve_pct": 0.6253766230429906,
-    "first_serve_won_pct": 0.670810961823799,
+    "aces_per_match_mean": 2.480769230769231,
+    "df_per_match_mean": 3.6538461538461537,
+    "first_serve_pct": 0.6233616311990537,
+    "first_serve_won_pct": 0.6704688204893341,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5517241379310345,
-    "n_matches_on_surface": 58
+    "win_rate_on_surface": 0.5471698113207547,
+    "n_matches_on_surface": 53
   },
   "leyre romero gormaz_Clay": {
     "player": "Leyre Romero Gormaz",
@@ -13548,15 +13392,15 @@
   "linda fruhvirtova_Hard": {
     "player": "Linda Fruhvirtova",
     "surface": "Hard",
-    "aces_per_match_mean": 3.066666666666667,
-    "df_per_match_mean": 4.8,
-    "first_serve_pct": 0.5855347022450867,
-    "first_serve_won_pct": 0.6779809960715383,
+    "aces_per_match_mean": 3.3846153846153846,
+    "df_per_match_mean": 4.923076923076923,
+    "first_serve_pct": 0.5876682461802283,
+    "first_serve_won_pct": 0.6692559373823872,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4666666666666667,
-    "n_matches_on_surface": 15
+    "win_rate_on_surface": 0.46153846153846156,
+    "n_matches_on_surface": 13
   },
   "linda klimovicova_Hard": {
     "player": "Linda Klimovicova",
@@ -13600,15 +13444,15 @@
   "linda noskova_Hard": {
     "player": "Linda Noskova",
     "surface": "Hard",
-    "aces_per_match_mean": 6.237288135593221,
-    "df_per_match_mean": 4.830508474576271,
-    "first_serve_pct": 0.583190861066086,
-    "first_serve_won_pct": 0.7051565636952298,
+    "aces_per_match_mean": 6.172413793103448,
+    "df_per_match_mean": 4.810344827586207,
+    "first_serve_pct": 0.5829986410389235,
+    "first_serve_won_pct": 0.7052728372345838,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6,
-    "n_matches_on_surface": 60
+    "win_rate_on_surface": 0.6101694915254238,
+    "n_matches_on_surface": 59
   },
   "liova ayite ajavon_Hard": {
     "player": "Liova Ayite Ajavon",
@@ -13808,15 +13652,15 @@
   "lorenzo musetti_Hard": {
     "player": "Lorenzo Musetti",
     "surface": "Hard",
-    "aces_per_match_mean": 5.472727272727273,
-    "df_per_match_mean": 2.4,
-    "first_serve_pct": 0.6409946063631183,
-    "first_serve_won_pct": 0.7253584650239615,
+    "aces_per_match_mean": 5.584905660377358,
+    "df_per_match_mean": 2.4150943396226414,
+    "first_serve_pct": 0.6429815218427135,
+    "first_serve_won_pct": 0.7319859096363488,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6,
-    "n_matches_on_surface": 55
+    "win_rate_on_surface": 0.6226415094339622,
+    "n_matches_on_surface": 53
   },
   "lorenzo sonego_Clay": {
     "player": "Lorenzo Sonego",
@@ -13847,15 +13691,15 @@
   "lorenzo sonego_Hard": {
     "player": "Lorenzo Sonego",
     "surface": "Hard",
-    "aces_per_match_mean": 6.829787234042553,
-    "df_per_match_mean": 2.148936170212766,
-    "first_serve_pct": 0.657507687476662,
-    "first_serve_won_pct": 0.7398995579620368,
+    "aces_per_match_mean": 6.659090909090909,
+    "df_per_match_mean": 2.272727272727273,
+    "first_serve_pct": 0.6534249150558861,
+    "first_serve_won_pct": 0.7394717308874057,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.48936170212765956,
-    "n_matches_on_surface": 47
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 44
   },
   "louis van herck_Clay": {
     "player": "Louis Van Herck",
@@ -13951,15 +13795,15 @@
   "luca van assche_Hard": {
     "player": "Luca Van Assche",
     "surface": "Hard",
-    "aces_per_match_mean": 6.5,
-    "df_per_match_mean": 2.5,
-    "first_serve_pct": 0.6603913599136231,
-    "first_serve_won_pct": 0.7070519503347897,
+    "aces_per_match_mean": 6.571428571428571,
+    "df_per_match_mean": 2.4285714285714284,
+    "first_serve_pct": 0.6600669761762831,
+    "first_serve_won_pct": 0.7072468832337253,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.375,
-    "n_matches_on_surface": 8
+    "win_rate_on_surface": 0.42857142857142855,
+    "n_matches_on_surface": 7
   },
   "lucas pouille_Hard": {
     "player": "Lucas Pouille",
@@ -14003,15 +13847,15 @@
   "lucia bronzetti_Hard": {
     "player": "Lucia Bronzetti",
     "surface": "Hard",
-    "aces_per_match_mean": 2.933333333333333,
-    "df_per_match_mean": 2.466666666666667,
-    "first_serve_pct": 0.601991021261785,
-    "first_serve_won_pct": 0.62442807143437,
+    "aces_per_match_mean": 2.9285714285714284,
+    "df_per_match_mean": 2.5357142857142856,
+    "first_serve_pct": 0.6016879071704994,
+    "first_serve_won_pct": 0.630764770414376,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.45161290322580644,
-    "n_matches_on_surface": 31
+    "win_rate_on_surface": 0.42857142857142855,
+    "n_matches_on_surface": 28
   },
   "lucia cortez llorca_Hard": {
     "player": "Lucia Cortez Llorca",
@@ -14081,15 +13925,15 @@
   "luciano darderi_Hard": {
     "player": "Luciano Darderi",
     "surface": "Hard",
-    "aces_per_match_mean": 7.838709677419355,
-    "df_per_match_mean": 3.193548387096774,
-    "first_serve_pct": 0.5958335405491428,
-    "first_serve_won_pct": 0.7227275947752678,
+    "aces_per_match_mean": 8.137931034482758,
+    "df_per_match_mean": 3.3448275862068964,
+    "first_serve_pct": 0.6021436916266985,
+    "first_serve_won_pct": 0.7176155961933627,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3225806451612903,
-    "n_matches_on_surface": 31
+    "win_rate_on_surface": 0.3448275862068966,
+    "n_matches_on_surface": 29
   },
   "lucie havlickova_Hard": {
     "player": "Lucie Havlickova",
@@ -14172,15 +14016,15 @@
   "lucrezia stefanini_Hard": {
     "player": "Lucrezia Stefanini",
     "surface": "Hard",
-    "aces_per_match_mean": 0.16666666666666666,
-    "df_per_match_mean": 3.9166666666666665,
-    "first_serve_pct": 0.716953343430235,
-    "first_serve_won_pct": 0.5740406366862892,
+    "aces_per_match_mean": 0.2,
+    "df_per_match_mean": 4.0,
+    "first_serve_pct": 0.7091684635269403,
+    "first_serve_won_pct": 0.5625026101773931,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4166666666666667,
-    "n_matches_on_surface": 12
+    "win_rate_on_surface": 0.4,
+    "n_matches_on_surface": 10
   },
   "luis carlos alvarez_Hard": {
     "player": "Luis Carlos Alvarez",
@@ -14215,19 +14059,6 @@
     "df_per_match_mean": 1.0,
     "first_serve_pct": 0.7023809523809523,
     "first_serve_won_pct": 0.7288135593220338,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
-  "luisina giovannini_Clay": {
-    "player": "Luisina Giovannini",
-    "surface": "Clay",
-    "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.7608695652173914,
-    "first_serve_won_pct": 0.6,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
@@ -14276,15 +14107,15 @@
   "lukas klein_Hard": {
     "player": "Lukas Klein",
     "surface": "Hard",
-    "aces_per_match_mean": 8.75,
-    "df_per_match_mean": 2.25,
-    "first_serve_pct": 0.6584701178451178,
-    "first_serve_won_pct": 0.7093059601204548,
+    "aces_per_match_mean": 11.0,
+    "df_per_match_mean": 4.0,
+    "first_serve_pct": 0.5925925925925926,
+    "first_serve_won_pct": 0.703125,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3333333333333333,
-    "n_matches_on_surface": 6
+    "win_rate_on_surface": 0.0,
+    "n_matches_on_surface": 3
   },
   "lukas neumayer_Clay": {
     "player": "Lukas Neumayer",
@@ -14504,8 +14335,8 @@
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5094339622641509,
-    "n_matches_on_surface": 53
+    "win_rate_on_surface": 0.5098039215686274,
+    "n_matches_on_surface": 51
   },
   "magdalena frech_Clay": {
     "player": "Magdalena Frech",
@@ -14539,51 +14370,51 @@
     "aces_per_match_mean": 2.3902439024390243,
     "df_per_match_mean": 2.1463414634146343,
     "first_serve_pct": 0.6172054971984434,
-    "first_serve_won_pct": 0.6162550671063415,
+    "first_serve_won_pct": 0.6162550671063414,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4186046511627907,
-    "n_matches_on_surface": 43
+    "win_rate_on_surface": 0.42857142857142855,
+    "n_matches_on_surface": 42
   },
   "mai hontama_Hard": {
     "player": "Mai Hontama",
     "surface": "Hard",
-    "aces_per_match_mean": 1.75,
-    "df_per_match_mean": 6.75,
-    "first_serve_pct": 0.6627613761816822,
-    "first_serve_won_pct": 0.5703835979710704,
+    "aces_per_match_mean": 2.0,
+    "df_per_match_mean": 6.333333333333333,
+    "first_serve_pct": 0.6578753832960064,
+    "first_serve_won_pct": 0.5964902999402633,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 4
+    "n_matches_on_surface": 3
   },
   "maja chwalinska_Clay": {
     "player": "Maja Chwalinska",
     "surface": "Clay",
-    "aces_per_match_mean": 1.3333333333333333,
-    "df_per_match_mean": 2.6666666666666665,
-    "first_serve_pct": 0.7081037352734368,
-    "first_serve_won_pct": 0.5690349588967101,
+    "aces_per_match_mean": 2.0,
+    "df_per_match_mean": 2.0,
+    "first_serve_pct": 0.7138409961685823,
+    "first_serve_won_pct": 0.6116169544740974,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.7,
-    "n_matches_on_surface": 10
+    "win_rate_on_surface": 0.7777777777777778,
+    "n_matches_on_surface": 9
   },
   "maja chwalinska_Hard": {
     "player": "Maja Chwalinska",
     "surface": "Hard",
-    "aces_per_match_mean": 1.1666666666666667,
-    "df_per_match_mean": 3.1666666666666665,
-    "first_serve_pct": 0.6785637465505209,
-    "first_serve_won_pct": 0.5424506268333668,
+    "aces_per_match_mean": 1.75,
+    "df_per_match_mean": 2.5,
+    "first_serve_pct": 0.6638591099676006,
+    "first_serve_won_pct": 0.5292556503949778,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 6
+    "n_matches_on_surface": 4
   },
   "maks kasnikowski_Clay": {
     "player": "Maks Kasnikowski",
@@ -14653,15 +14484,15 @@
   "mananchaya sawangkaew_Hard": {
     "player": "Mananchaya Sawangkaew",
     "surface": "Hard",
-    "aces_per_match_mean": 1.5714285714285714,
+    "aces_per_match_mean": 2.0,
     "df_per_match_mean": 4.0,
-    "first_serve_pct": 0.6272103395126711,
-    "first_serve_won_pct": 0.6257191598443889,
+    "first_serve_pct": 0.6742731317310218,
+    "first_serve_won_pct": 0.6319132916324425,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5714285714285714,
-    "n_matches_on_surface": 7
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 4
   },
   "manon leonard_Hard": {
     "player": "Manon Leonard",
@@ -14679,15 +14510,15 @@
   "manuel guinard_Hard": {
     "player": "Manuel Guinard",
     "surface": "Hard",
-    "aces_per_match_mean": 6.75,
-    "df_per_match_mean": 6.25,
-    "first_serve_pct": 0.5793964922738855,
-    "first_serve_won_pct": 0.7242411041819515,
+    "aces_per_match_mean": 7.333333333333333,
+    "df_per_match_mean": 8.0,
+    "first_serve_pct": 0.5549360637725881,
+    "first_serve_won_pct": 0.7174278552213256,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.25,
-    "n_matches_on_surface": 4
+    "win_rate_on_surface": 0.3333333333333333,
+    "n_matches_on_surface": 3
   },
   "mara guth_Clay": {
     "player": "Mara Guth",
@@ -14809,28 +14640,15 @@
   "marcos giron_Hard": {
     "player": "Marcos Giron",
     "surface": "Hard",
-    "aces_per_match_mean": 5.490196078431373,
-    "df_per_match_mean": 1.7450980392156863,
-    "first_serve_pct": 0.6125358562356034,
-    "first_serve_won_pct": 0.722780229939367,
+    "aces_per_match_mean": 5.469387755102041,
+    "df_per_match_mean": 1.6938775510204083,
+    "first_serve_pct": 0.6152717252454202,
+    "first_serve_won_pct": 0.7234573347757379,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 52
-  },
-  "margarita gasparyan_Hard": {
-    "player": "Margarita Gasparyan",
-    "surface": "Hard",
-    "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 4.0,
-    "first_serve_pct": 0.7096774193548387,
-    "first_serve_won_pct": 0.6136363636363636,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
+    "n_matches_on_surface": 50
   },
   "margaux rouvroy_Clay": {
     "player": "Margaux Rouvroy",
@@ -14887,28 +14705,28 @@
   "maria lourdes carle_Clay": {
     "player": "Maria Lourdes Carle",
     "surface": "Clay",
-    "aces_per_match_mean": 0.18181818181818182,
-    "df_per_match_mean": 5.363636363636363,
-    "first_serve_pct": 0.6752744610619117,
-    "first_serve_won_pct": 0.5961776607912829,
+    "aces_per_match_mean": 0.2857142857142857,
+    "df_per_match_mean": 5.285714285714286,
+    "first_serve_pct": 0.6843335305766277,
+    "first_serve_won_pct": 0.5786216048250709,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5454545454545454,
-    "n_matches_on_surface": 11
+    "win_rate_on_surface": 0.42857142857142855,
+    "n_matches_on_surface": 7
   },
   "maria lourdes carle_Hard": {
     "player": "Maria Lourdes Carle",
     "surface": "Hard",
-    "aces_per_match_mean": 0.5,
-    "df_per_match_mean": 4.666666666666667,
-    "first_serve_pct": 0.7076096929345314,
-    "first_serve_won_pct": 0.4966860226498158,
+    "aces_per_match_mean": 0.4,
+    "df_per_match_mean": 4.6,
+    "first_serve_pct": 0.7167372653242545,
+    "first_serve_won_pct": 0.4726189718606301,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.16666666666666666,
-    "n_matches_on_surface": 6
+    "win_rate_on_surface": 0.2,
+    "n_matches_on_surface": 5
   },
   "maria martinez vaquero_Hard": {
     "player": "Maria Martinez Vaquero",
@@ -15069,15 +14887,15 @@
   "mariano navone_Hard": {
     "player": "Mariano Navone",
     "surface": "Hard",
-    "aces_per_match_mean": 4.0,
-    "df_per_match_mean": 3.6363636363636362,
-    "first_serve_pct": 0.6223769483750355,
-    "first_serve_won_pct": 0.6818316879042231,
+    "aces_per_match_mean": 4.1,
+    "df_per_match_mean": 3.75,
+    "first_serve_pct": 0.6280313647398597,
+    "first_serve_won_pct": 0.6828852270650158,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.25,
-    "n_matches_on_surface": 24
+    "win_rate_on_surface": 0.2727272727272727,
+    "n_matches_on_surface": 22
   },
   "marie bouzkova_Clay": {
     "player": "Marie Bouzkova",
@@ -15108,15 +14926,15 @@
   "marie bouzkova_Hard": {
     "player": "Marie Bouzkova",
     "surface": "Hard",
-    "aces_per_match_mean": 2.217391304347826,
-    "df_per_match_mean": 3.9130434782608696,
-    "first_serve_pct": 0.632868216017626,
-    "first_serve_won_pct": 0.6299529952008194,
+    "aces_per_match_mean": 2.1666666666666665,
+    "df_per_match_mean": 4.119047619047619,
+    "first_serve_pct": 0.6305601380899516,
+    "first_serve_won_pct": 0.6237290439075656,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.574468085106383,
-    "n_matches_on_surface": 47
+    "win_rate_on_surface": 0.5476190476190477,
+    "n_matches_on_surface": 42
   },
   "marin cilic_Clay": {
     "player": "Marin Cilic",
@@ -15147,15 +14965,15 @@
   "marin cilic_Hard": {
     "player": "Marin Cilic",
     "surface": "Hard",
-    "aces_per_match_mean": 10.233333333333333,
-    "df_per_match_mean": 3.033333333333333,
-    "first_serve_pct": 0.5810480607761039,
-    "first_serve_won_pct": 0.799179217347626,
+    "aces_per_match_mean": 10.148148148148149,
+    "df_per_match_mean": 3.1481481481481484,
+    "first_serve_pct": 0.5805339850929219,
+    "first_serve_won_pct": 0.8037871802634123,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4666666666666667,
-    "n_matches_on_surface": 30
+    "win_rate_on_surface": 0.48148148148148145,
+    "n_matches_on_surface": 27
   },
   "marina bassols ribera_Clay": {
     "player": "Marina Bassols Ribera",
@@ -15186,15 +15004,15 @@
   "marina stakusic_Hard": {
     "player": "Marina Stakusic",
     "surface": "Hard",
-    "aces_per_match_mean": 1.6666666666666667,
-    "df_per_match_mean": 6.25,
-    "first_serve_pct": 0.587430115011025,
-    "first_serve_won_pct": 0.5882331977903493,
+    "aces_per_match_mean": 1.8,
+    "df_per_match_mean": 5.9,
+    "first_serve_pct": 0.5836886783485669,
+    "first_serve_won_pct": 0.583657615126197,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4166666666666667,
-    "n_matches_on_surface": 12
+    "win_rate_on_surface": 0.4,
+    "n_matches_on_surface": 10
   },
   "mark lajal_Grass": {
     "player": "Mark Lajal",
@@ -15456,19 +15274,6 @@
     "win_rate_on_surface": 0.4166666666666667,
     "n_matches_on_surface": 12
   },
-  "martina capurro taborda_Clay": {
-    "player": "Martina Capurro Taborda",
-    "surface": "Clay",
-    "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.6842105263157895,
-    "first_serve_won_pct": 0.5,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
   "martina okalova_Hard": {
     "player": "Martina Okalova",
     "surface": "Hard",
@@ -15498,15 +15303,15 @@
   "martina trevisan_Hard": {
     "player": "Martina Trevisan",
     "surface": "Hard",
-    "aces_per_match_mean": 0.75,
-    "df_per_match_mean": 2.75,
-    "first_serve_pct": 0.6663435828877006,
-    "first_serve_won_pct": 0.6295612839730487,
+    "aces_per_match_mean": 1.0,
+    "df_per_match_mean": 4.0,
+    "first_serve_pct": 0.6666666666666666,
+    "first_serve_won_pct": 0.47058823529411764,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 4
+    "win_rate_on_surface": 0.0,
+    "n_matches_on_surface": 1
   },
   "marton fucsovics_Clay": {
     "player": "Marton Fucsovics",
@@ -15537,15 +15342,15 @@
   "marton fucsovics_Hard": {
     "player": "Marton Fucsovics",
     "surface": "Hard",
-    "aces_per_match_mean": 3.8518518518518516,
-    "df_per_match_mean": 2.814814814814815,
-    "first_serve_pct": 0.6130348137212983,
-    "first_serve_won_pct": 0.7189179675806887,
+    "aces_per_match_mean": 3.8461538461538463,
+    "df_per_match_mean": 2.8846153846153846,
+    "first_serve_pct": 0.609273377987322,
+    "first_serve_won_pct": 0.7219604005696304,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5161290322580645,
-    "n_matches_on_surface": 31
+    "win_rate_on_surface": 0.5333333333333333,
+    "n_matches_on_surface": 30
   },
   "martyn pawelski_Hard": {
     "player": "Martyn Pawelski",
@@ -15693,15 +15498,15 @@
   "matteo arnaldi_Hard": {
     "player": "Matteo Arnaldi",
     "surface": "Hard",
-    "aces_per_match_mean": 6.878787878787879,
-    "df_per_match_mean": 3.5757575757575757,
-    "first_serve_pct": 0.5586472410262711,
-    "first_serve_won_pct": 0.7252286684708851,
+    "aces_per_match_mean": 6.96875,
+    "df_per_match_mean": 3.53125,
+    "first_serve_pct": 0.5623988269574649,
+    "first_serve_won_pct": 0.7203920643606001,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3939393939393939,
-    "n_matches_on_surface": 33
+    "win_rate_on_surface": 0.40625,
+    "n_matches_on_surface": 32
   },
   "matteo berrettini_Clay": {
     "player": "Matteo Berrettini",
@@ -15732,15 +15537,15 @@
   "matteo berrettini_Hard": {
     "player": "Matteo Berrettini",
     "surface": "Hard",
-    "aces_per_match_mean": 11.305555555555555,
-    "df_per_match_mean": 1.4722222222222223,
-    "first_serve_pct": 0.6783007087292428,
-    "first_serve_won_pct": 0.7722240057904617,
+    "aces_per_match_mean": 11.212121212121213,
+    "df_per_match_mean": 1.5454545454545454,
+    "first_serve_pct": 0.6771117250539067,
+    "first_serve_won_pct": 0.771334998622807,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5897435897435898,
-    "n_matches_on_surface": 39
+    "win_rate_on_surface": 0.5833333333333334,
+    "n_matches_on_surface": 36
   },
   "matteo gigante_Clay": {
     "player": "Matteo Gigante",
@@ -15927,28 +15732,28 @@
   "maya joint_Hard": {
     "player": "Maya Joint",
     "surface": "Hard",
-    "aces_per_match_mean": 1.326086956521739,
-    "df_per_match_mean": 3.217391304347826,
-    "first_serve_pct": 0.64055722948866,
-    "first_serve_won_pct": 0.5900164161317925,
+    "aces_per_match_mean": 1.2666666666666666,
+    "df_per_match_mean": 3.2222222222222223,
+    "first_serve_pct": 0.6408170350465983,
+    "first_serve_won_pct": 0.5914703328472893,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4791666666666667,
-    "n_matches_on_surface": 48
+    "win_rate_on_surface": 0.48936170212765956,
+    "n_matches_on_surface": 47
   },
   "mayar sherif_Clay": {
     "player": "Mayar Sherif",
     "surface": "Clay",
-    "aces_per_match_mean": 2.5,
-    "df_per_match_mean": 2.1,
-    "first_serve_pct": 0.7013432389960296,
-    "first_serve_won_pct": 0.6156945274883008,
+    "aces_per_match_mean": 0.8,
+    "df_per_match_mean": 1.2,
+    "first_serve_pct": 0.7566871805468718,
+    "first_serve_won_pct": 0.5746769400366583,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 12
+    "win_rate_on_surface": 0.14285714285714285,
+    "n_matches_on_surface": 7
   },
   "mayar sherif_Grass": {
     "player": "Mayar Sherif",
@@ -16044,15 +15849,15 @@
   "mei yamaguchi_Hard": {
     "player": "Mei Yamaguchi",
     "surface": "Hard",
-    "aces_per_match_mean": 5.0,
-    "df_per_match_mean": 1.6666666666666667,
-    "first_serve_pct": 0.6200372224561622,
-    "first_serve_won_pct": 0.6230538823606859,
+    "aces_per_match_mean": 4.0,
+    "df_per_match_mean": 1.0,
+    "first_serve_pct": 0.624085684430512,
+    "first_serve_won_pct": 0.5931174089068826,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3333333333333333,
-    "n_matches_on_surface": 3
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 2
   },
   "melios efstathiou_Clay": {
     "player": "Melios Efstathiou",
@@ -16382,28 +16187,28 @@
   "miomir kecmanovic_Hard": {
     "player": "Miomir Kecmanovic",
     "surface": "Hard",
-    "aces_per_match_mean": 5.892857142857143,
-    "df_per_match_mean": 2.375,
-    "first_serve_pct": 0.6169909147665211,
-    "first_serve_won_pct": 0.7481142895515563,
+    "aces_per_match_mean": 5.981132075471698,
+    "df_per_match_mean": 2.4150943396226414,
+    "first_serve_pct": 0.6217103757715196,
+    "first_serve_won_pct": 0.7532684348615651,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4915254237288136,
-    "n_matches_on_surface": 59
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 56
   },
   "miriam bianca bulgaru_Clay": {
     "player": "Miriam Bianca Bulgaru",
     "surface": "Clay",
-    "aces_per_match_mean": 1.3333333333333333,
-    "df_per_match_mean": 4.666666666666667,
-    "first_serve_pct": 0.5633237941188669,
-    "first_serve_won_pct": 0.607404181184669,
+    "aces_per_match_mean": 1.5,
+    "df_per_match_mean": 6.5,
+    "first_serve_pct": 0.5291962174940898,
+    "first_serve_won_pct": 0.6361062717770035,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 3
+    "n_matches_on_surface": 2
   },
   "miriam bianca bulgaru_Hard": {
     "player": "Miriam Bianca Bulgaru",
@@ -16629,15 +16434,15 @@
   "moyuka uchijima_Hard": {
     "player": "Moyuka Uchijima",
     "surface": "Hard",
-    "aces_per_match_mean": 2.21875,
-    "df_per_match_mean": 5.15625,
-    "first_serve_pct": 0.5605431511820719,
-    "first_serve_won_pct": 0.6183579873665441,
+    "aces_per_match_mean": 2.2666666666666666,
+    "df_per_match_mean": 5.066666666666666,
+    "first_serve_pct": 0.5616507410422975,
+    "first_serve_won_pct": 0.6184274520365792,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.21212121212121213,
-    "n_matches_on_surface": 33
+    "win_rate_on_surface": 0.22580645161290322,
+    "n_matches_on_surface": 31
   },
   "mubarak shannan zayid_Hard": {
     "player": "Mubarak Shannan Zayid",
@@ -16733,15 +16538,15 @@
   "nadia podoroska_Hard": {
     "player": "Nadia Podoroska",
     "surface": "Hard",
-    "aces_per_match_mean": 2.0,
-    "df_per_match_mean": 5.0,
-    "first_serve_pct": 0.6047794117647058,
-    "first_serve_won_pct": 0.5286195286195287,
+    "aces_per_match_mean": 1.0,
+    "df_per_match_mean": 3.0,
+    "first_serve_pct": 0.5625,
+    "first_serve_won_pct": 0.48148148148148145,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.25,
-    "n_matches_on_surface": 4
+    "win_rate_on_surface": 0.3333333333333333,
+    "n_matches_on_surface": 3
   },
   "nagi hanatani_Clay": {
     "player": "Nagi Hanatani",
@@ -16785,15 +16590,15 @@
   "nao hibino_Hard": {
     "player": "Nao Hibino",
     "surface": "Hard",
-    "aces_per_match_mean": 2.142857142857143,
-    "df_per_match_mean": 3.4285714285714284,
-    "first_serve_pct": 0.6615421934956424,
-    "first_serve_won_pct": 0.5601169415134474,
+    "aces_per_match_mean": 2.0,
+    "df_per_match_mean": 3.2,
+    "first_serve_pct": 0.6349338563333784,
+    "first_serve_won_pct": 0.5594298245614036,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.25,
-    "n_matches_on_surface": 8
+    "win_rate_on_surface": 0.2,
+    "n_matches_on_surface": 5
   },
   "naomi osaka_Clay": {
     "player": "Naomi Osaka",
@@ -16993,15 +16798,15 @@
   "nicolas jarry_Hard": {
     "player": "Nicolas Jarry",
     "surface": "Hard",
-    "aces_per_match_mean": 10.11111111111111,
-    "df_per_match_mean": 2.3333333333333335,
-    "first_serve_pct": 0.6394101504147337,
-    "first_serve_won_pct": 0.7619316115218517,
+    "aces_per_match_mean": 11.142857142857142,
+    "df_per_match_mean": 2.5714285714285716,
+    "first_serve_pct": 0.6483353529827871,
+    "first_serve_won_pct": 0.7784937307071231,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3333333333333333,
-    "n_matches_on_surface": 9
+    "win_rate_on_surface": 0.2857142857142857,
+    "n_matches_on_surface": 7
   },
   "nicolas mejia_Clay": {
     "player": "Nicolas Mejia",
@@ -17045,15 +16850,15 @@
   "nicole fossa huergo_Clay": {
     "player": "Nicole Fossa Huergo",
     "surface": "Clay",
-    "aces_per_match_mean": 0.75,
-    "df_per_match_mean": 4.75,
-    "first_serve_pct": 0.6191935107376284,
-    "first_serve_won_pct": 0.40361283643892343,
+    "aces_per_match_mean": 1.0,
+    "df_per_match_mean": 4.666666666666667,
+    "first_serve_pct": 0.6197089947089948,
+    "first_serve_won_pct": 0.3794202898550725,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 4
+    "n_matches_on_surface": 3
   },
   "nicole fossa huergo_Hard": {
     "player": "Nicole Fossa Huergo",
@@ -17150,14 +16955,14 @@
     "player": "Nina Stojanovic",
     "surface": "Clay",
     "aces_per_match_mean": 1.0,
-    "df_per_match_mean": 3.5,
-    "first_serve_pct": 0.6061553653719551,
-    "first_serve_won_pct": 0.5460704607046071,
+    "df_per_match_mean": 4.0,
+    "first_serve_pct": 0.5510204081632653,
+    "first_serve_won_pct": 0.5555555555555556,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
+    "n_matches_on_surface": 1
   },
   "nina stojanovic_Grass": {
     "player": "Nina Stojanovic",
@@ -17175,15 +16980,15 @@
   "nina stojanovic_Hard": {
     "player": "Nina Stojanovic",
     "surface": "Hard",
-    "aces_per_match_mean": 3.2,
-    "df_per_match_mean": 5.2,
-    "first_serve_pct": 0.6056617572207803,
-    "first_serve_won_pct": 0.5965800865800865,
+    "aces_per_match_mean": 1.5,
+    "df_per_match_mean": 7.5,
+    "first_serve_pct": 0.6078465869106263,
+    "first_serve_won_pct": 0.5964285714285714,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4,
-    "n_matches_on_surface": 5
+    "win_rate_on_surface": 0.0,
+    "n_matches_on_surface": 2
   },
   "nishesh basavareddy_Clay": {
     "player": "Nishesh Basavareddy",
@@ -17370,15 +17175,15 @@
   "nuno borges_Hard": {
     "player": "Nuno Borges",
     "surface": "Hard",
-    "aces_per_match_mean": 5.82,
-    "df_per_match_mean": 2.34,
-    "first_serve_pct": 0.6657435194757497,
-    "first_serve_won_pct": 0.7166788002955845,
+    "aces_per_match_mean": 5.854166666666667,
+    "df_per_match_mean": 2.3541666666666665,
+    "first_serve_pct": 0.6654422689603852,
+    "first_serve_won_pct": 0.7184731547971355,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.46153846153846156,
-    "n_matches_on_surface": 52
+    "win_rate_on_surface": 0.48,
+    "n_matches_on_surface": 50
   },
   "nuria brancaccio_Clay": {
     "player": "Nuria Brancaccio",
@@ -17409,15 +17214,15 @@
   "nuria parrizas diaz_Hard": {
     "player": "Nuria Parrizas Diaz",
     "surface": "Hard",
-    "aces_per_match_mean": 0.2857142857142857,
-    "df_per_match_mean": 2.2857142857142856,
-    "first_serve_pct": 0.6033894935696468,
-    "first_serve_won_pct": 0.5424426868035891,
+    "aces_per_match_mean": 0.3333333333333333,
+    "df_per_match_mean": 2.3333333333333335,
+    "first_serve_pct": 0.5692026361149426,
+    "first_serve_won_pct": 0.5626743626743627,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.14285714285714285,
-    "n_matches_on_surface": 7
+    "win_rate_on_surface": 0.16666666666666666,
+    "n_matches_on_surface": 6
   },
   "oceane dodin_Hard": {
     "player": "Oceane Dodin",
@@ -17864,15 +17669,15 @@
   "panna udvardy_Clay": {
     "player": "Panna Udvardy",
     "surface": "Clay",
-    "aces_per_match_mean": 1.95,
-    "df_per_match_mean": 2.7,
-    "first_serve_pct": 0.5744349788003744,
-    "first_serve_won_pct": 0.6384459250465857,
+    "aces_per_match_mean": 1.7777777777777777,
+    "df_per_match_mean": 2.388888888888889,
+    "first_serve_pct": 0.5825864843813684,
+    "first_serve_won_pct": 0.6262884447336232,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5714285714285714,
-    "n_matches_on_surface": 21
+    "win_rate_on_surface": 0.5789473684210527,
+    "n_matches_on_surface": 19
   },
   "panna udvardy_Hard": {
     "player": "Panna Udvardy",
@@ -17981,15 +17786,15 @@
   "paula badosa_Hard": {
     "player": "Paula Badosa",
     "surface": "Hard",
-    "aces_per_match_mean": 4.9393939393939394,
-    "df_per_match_mean": 5.363636363636363,
-    "first_serve_pct": 0.5760228046164264,
-    "first_serve_won_pct": 0.7125141700673124,
+    "aces_per_match_mean": 5.0,
+    "df_per_match_mean": 5.375,
+    "first_serve_pct": 0.5774793996136309,
+    "first_serve_won_pct": 0.7162617193633973,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4857142857142857,
-    "n_matches_on_surface": 35
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 34
   },
   "pavel kotov_Clay": {
     "player": "Pavel Kotov",
@@ -18007,15 +17812,15 @@
   "pavel kotov_Hard": {
     "player": "Pavel Kotov",
     "surface": "Hard",
-    "aces_per_match_mean": 6.0,
-    "df_per_match_mean": 5.0,
-    "first_serve_pct": 0.6071428571428572,
-    "first_serve_won_pct": 0.6702380952380953,
+    "aces_per_match_mean": 9.0,
+    "df_per_match_mean": 7.0,
+    "first_serve_pct": 0.5,
+    "first_serve_won_pct": 0.6904761904761905,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
+    "n_matches_on_surface": 1
   },
   "pawit sornlaksup_Hard": {
     "player": "Pawit Sornlaksup",
@@ -18059,15 +17864,15 @@
   "pedro martinez_Hard": {
     "player": "Pedro Martinez",
     "surface": "Hard",
-    "aces_per_match_mean": 1.7826086956521738,
-    "df_per_match_mean": 3.5652173913043477,
-    "first_serve_pct": 0.6404915832607053,
-    "first_serve_won_pct": 0.6537758621029215,
+    "aces_per_match_mean": 1.4285714285714286,
+    "df_per_match_mean": 3.4761904761904763,
+    "first_serve_pct": 0.6393077830866531,
+    "first_serve_won_pct": 0.6503484691085352,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.2916666666666667,
-    "n_matches_on_surface": 24
+    "win_rate_on_surface": 0.3181818181818182,
+    "n_matches_on_surface": 22
   },
   "petar jovanovic_Hard": {
     "player": "Petar Jovanovic",
@@ -18215,15 +18020,15 @@
   "petra martic_Hard": {
     "player": "Petra Martic",
     "surface": "Hard",
-    "aces_per_match_mean": 4.0,
-    "df_per_match_mean": 3.7142857142857144,
-    "first_serve_pct": 0.6119309484064646,
-    "first_serve_won_pct": 0.6092012800263173,
+    "aces_per_match_mean": 3.8333333333333335,
+    "df_per_match_mean": 3.8333333333333335,
+    "first_serve_pct": 0.6033931240180684,
+    "first_serve_won_pct": 0.6260787420412856,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.42857142857142855,
-    "n_matches_on_surface": 7
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 6
   },
   "peyton stearns_Clay": {
     "player": "Peyton Stearns",
@@ -18319,15 +18124,15 @@
   "pierre hugues herbert_Hard": {
     "player": "Pierre Hugues Herbert",
     "surface": "Hard",
-    "aces_per_match_mean": 9.666666666666666,
-    "df_per_match_mean": 7.333333333333333,
-    "first_serve_pct": 0.5996096331573981,
-    "first_serve_won_pct": 0.7173689650674647,
+    "aces_per_match_mean": 8.75,
+    "df_per_match_mean": 9.0,
+    "first_serve_pct": 0.570154944138048,
+    "first_serve_won_pct": 0.7117476074372626,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3333333333333333,
-    "n_matches_on_surface": 6
+    "win_rate_on_surface": 0.25,
+    "n_matches_on_surface": 4
   },
   "pijus vaitiekunas_Hard": {
     "player": "Pijus Vaitiekunas",
@@ -18384,15 +18189,15 @@
   "polina kudermetova_Hard": {
     "player": "Polina Kudermetova",
     "surface": "Hard",
-    "aces_per_match_mean": 3.3225806451612905,
-    "df_per_match_mean": 5.096774193548387,
-    "first_serve_pct": 0.5566863424690653,
-    "first_serve_won_pct": 0.6388386783544472,
+    "aces_per_match_mean": 3.4444444444444446,
+    "df_per_match_mean": 5.185185185185185,
+    "first_serve_pct": 0.5602581588081764,
+    "first_serve_won_pct": 0.6346902021087174,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.45161290322580644,
-    "n_matches_on_surface": 31
+    "win_rate_on_surface": 0.4074074074074074,
+    "n_matches_on_surface": 27
   },
   "polona hercog_Clay": {
     "player": "Polona Hercog",
@@ -18423,15 +18228,15 @@
   "priscilla hon_Hard": {
     "player": "Priscilla Hon",
     "surface": "Hard",
-    "aces_per_match_mean": 5.357142857142857,
-    "df_per_match_mean": 3.7142857142857144,
-    "first_serve_pct": 0.5814933917662263,
-    "first_serve_won_pct": 0.6269997213452897,
+    "aces_per_match_mean": 5.583333333333333,
+    "df_per_match_mean": 4.083333333333333,
+    "first_serve_pct": 0.5636502589685659,
+    "first_serve_won_pct": 0.6207853891885523,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 14
+    "n_matches_on_surface": 12
   },
   "priska madelyn nugroho_Clay": {
     "player": "Priska Madelyn Nugroho",
@@ -18450,14 +18255,14 @@
     "player": "Priska Madelyn Nugroho",
     "surface": "Hard",
     "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 3.0,
-    "first_serve_pct": 0.5632624113475178,
-    "first_serve_won_pct": 0.49821109123434704,
+    "df_per_match_mean": 4.0,
+    "first_serve_pct": 0.5733333333333334,
+    "first_serve_won_pct": 0.5348837209302325,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
+    "n_matches_on_surface": 1
   },
   "qinwen zheng_Clay": {
     "player": "Qinwen Zheng",
@@ -18488,15 +18293,15 @@
   "qinwen zheng_Hard": {
     "player": "Qinwen Zheng",
     "surface": "Hard",
-    "aces_per_match_mean": 7.115384615384615,
-    "df_per_match_mean": 3.576923076923077,
-    "first_serve_pct": 0.5618344650149167,
-    "first_serve_won_pct": 0.7287221491553856,
+    "aces_per_match_mean": 6.9523809523809526,
+    "df_per_match_mean": 3.761904761904762,
+    "first_serve_pct": 0.5580274151218627,
+    "first_serve_won_pct": 0.721841935235466,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5769230769230769,
-    "n_matches_on_surface": 26
+    "win_rate_on_surface": 0.5714285714285714,
+    "n_matches_on_surface": 21
   },
   "quentin halys_Clay": {
     "player": "Quentin Halys",
@@ -18527,15 +18332,15 @@
   "quentin halys_Hard": {
     "player": "Quentin Halys",
     "surface": "Hard",
-    "aces_per_match_mean": 11.395348837209303,
-    "df_per_match_mean": 3.4186046511627906,
-    "first_serve_pct": 0.6062153329554089,
-    "first_serve_won_pct": 0.7738271151669598,
+    "aces_per_match_mean": 11.743589743589743,
+    "df_per_match_mean": 3.58974358974359,
+    "first_serve_pct": 0.6103852131923525,
+    "first_serve_won_pct": 0.7669236471783987,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3953488372093023,
-    "n_matches_on_surface": 43
+    "win_rate_on_surface": 0.38461538461538464,
+    "n_matches_on_surface": 39
   },
   "radu albot_Clay": {
     "player": "Radu Albot",
@@ -18615,31 +18420,18 @@
     "win_rate_on_surface": 0.5,
     "n_matches_on_surface": 14
   },
-  "rafael nadal_Hard": {
-    "player": "Rafael Nadal",
-    "surface": "Hard",
-    "aces_per_match_mean": 2.0,
-    "df_per_match_mean": 3.0,
-    "first_serve_pct": 0.5833333333333334,
-    "first_serve_won_pct": 0.6666666666666666,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
   "raluka serban_Clay": {
     "player": "Raluka Serban",
     "surface": "Clay",
-    "aces_per_match_mean": 1.0,
-    "df_per_match_mean": 11.5,
-    "first_serve_pct": 0.5783697027197976,
-    "first_serve_won_pct": 0.597216962076453,
+    "aces_per_match_mean": 0.6666666666666666,
+    "df_per_match_mean": 11.666666666666666,
+    "first_serve_pct": 0.570179211469534,
+    "first_serve_won_pct": 0.5767770876466528,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.25,
-    "n_matches_on_surface": 4
+    "win_rate_on_surface": 0.3333333333333333,
+    "n_matches_on_surface": 3
   },
   "raluka serban_Hard": {
     "player": "Raluka Serban",
@@ -18774,15 +18566,15 @@
   "rebecca marino_Hard": {
     "player": "Rebecca Marino",
     "surface": "Hard",
-    "aces_per_match_mean": 7.7,
-    "df_per_match_mean": 3.6,
-    "first_serve_pct": 0.5771161826724266,
-    "first_serve_won_pct": 0.6646927462946571,
+    "aces_per_match_mean": 8.11111111111111,
+    "df_per_match_mean": 3.7777777777777777,
+    "first_serve_pct": 0.5765937383228983,
+    "first_serve_won_pct": 0.6638947181051748,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.2727272727272727,
-    "n_matches_on_surface": 11
+    "win_rate_on_surface": 0.3333333333333333,
+    "n_matches_on_surface": 9
   },
   "rebecca sramkova_Clay": {
     "player": "Rebecca Sramkova",
@@ -18813,15 +18605,15 @@
   "rebecca sramkova_Hard": {
     "player": "Rebecca Sramkova",
     "surface": "Hard",
-    "aces_per_match_mean": 4.0212765957446805,
-    "df_per_match_mean": 3.1914893617021276,
-    "first_serve_pct": 0.6150531041043698,
-    "first_serve_won_pct": 0.6272906205672082,
+    "aces_per_match_mean": 3.926829268292683,
+    "df_per_match_mean": 3.341463414634146,
+    "first_serve_pct": 0.6146383498261055,
+    "first_serve_won_pct": 0.6230856674720033,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.46,
-    "n_matches_on_surface": 50
+    "win_rate_on_surface": 0.3902439024390244,
+    "n_matches_on_surface": 41
   },
   "rebeka masarova_Clay": {
     "player": "Rebeka Masarova",
@@ -18951,7 +18743,7 @@
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 3
+    "n_matches_on_surface": 2
   },
   "renata zarazua_Clay": {
     "player": "Renata Zarazua",
@@ -18982,15 +18774,15 @@
   "renata zarazua_Hard": {
     "player": "Renata Zarazua",
     "surface": "Hard",
-    "aces_per_match_mean": 0.90625,
-    "df_per_match_mean": 1.84375,
-    "first_serve_pct": 0.741976707234215,
-    "first_serve_won_pct": 0.5765621580429381,
+    "aces_per_match_mean": 0.896551724137931,
+    "df_per_match_mean": 1.896551724137931,
+    "first_serve_pct": 0.7365549852919933,
+    "first_serve_won_pct": 0.5757094306320516,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.40625,
-    "n_matches_on_surface": 32
+    "win_rate_on_surface": 0.3793103448275862,
+    "n_matches_on_surface": 29
   },
   "ricardo rodriguez_Hard": {
     "player": "Ricardo Rodriguez",
@@ -19021,15 +18813,15 @@
   "richard gasquet_Hard": {
     "player": "Richard Gasquet",
     "surface": "Hard",
-    "aces_per_match_mean": 5.833333333333333,
-    "df_per_match_mean": 3.5,
-    "first_serve_pct": 0.548798134245127,
-    "first_serve_won_pct": 0.8063159170302027,
+    "aces_per_match_mean": 5.666666666666667,
+    "df_per_match_mean": 3.6666666666666665,
+    "first_serve_pct": 0.5371389415981446,
+    "first_serve_won_pct": 0.8316326530612246,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.3333333333333333,
-    "n_matches_on_surface": 6
+    "n_matches_on_surface": 3
   },
   "rina saigo_Hard": {
     "player": "Rina Saigo",
@@ -19125,15 +18917,15 @@
   "roberto bautista agut_Hard": {
     "player": "Roberto Bautista Agut",
     "surface": "Hard",
-    "aces_per_match_mean": 3.6666666666666665,
-    "df_per_match_mean": 2.3333333333333335,
-    "first_serve_pct": 0.6798954789959555,
-    "first_serve_won_pct": 0.6737855688428951,
+    "aces_per_match_mean": 3.6956521739130435,
+    "df_per_match_mean": 2.347826086956522,
+    "first_serve_pct": 0.6777287724423131,
+    "first_serve_won_pct": 0.6757053922869499,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.2916666666666667,
-    "n_matches_on_surface": 24
+    "win_rate_on_surface": 0.30434782608695654,
+    "n_matches_on_surface": 23
   },
   "roberto carballes baena_Clay": {
     "player": "Roberto Carballes Baena",
@@ -19164,15 +18956,15 @@
   "roberto carballes baena_Hard": {
     "player": "Roberto Carballes Baena",
     "surface": "Hard",
-    "aces_per_match_mean": 4.35,
-    "df_per_match_mean": 2.85,
-    "first_serve_pct": 0.625827003534589,
-    "first_serve_won_pct": 0.6952369447649083,
+    "aces_per_match_mean": 4.388888888888889,
+    "df_per_match_mean": 3.0,
+    "first_serve_pct": 0.6180075004111465,
+    "first_serve_won_pct": 0.698693864357119,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.38095238095238093,
-    "n_matches_on_surface": 21
+    "win_rate_on_surface": 0.42105263157894735,
+    "n_matches_on_surface": 19
   },
   "roberto cid_Clay": {
     "player": "Roberto Cid",
@@ -19200,44 +18992,31 @@
     "win_rate_on_surface": 1.0,
     "n_matches_on_surface": 3
   },
-  "robin anderson_Clay": {
-    "player": "Robin Anderson",
-    "surface": "Clay",
-    "aces_per_match_mean": 3.0,
-    "df_per_match_mean": 5.0,
-    "first_serve_pct": 0.5660377358490566,
-    "first_serve_won_pct": 0.6,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
   "robin montgomery_Clay": {
     "player": "Robin Montgomery",
     "surface": "Clay",
-    "aces_per_match_mean": 3.75,
-    "df_per_match_mean": 5.75,
-    "first_serve_pct": 0.6677070063992192,
-    "first_serve_won_pct": 0.6148208089394294,
+    "aces_per_match_mean": 3.857142857142857,
+    "df_per_match_mean": 4.714285714285714,
+    "first_serve_pct": 0.6805044358848219,
+    "first_serve_won_pct": 0.6254322758535563,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.25,
-    "n_matches_on_surface": 8
+    "win_rate_on_surface": 0.2857142857142857,
+    "n_matches_on_surface": 7
   },
   "robin montgomery_Hard": {
     "player": "Robin Montgomery",
     "surface": "Hard",
     "aces_per_match_mean": 5.0,
-    "df_per_match_mean": 6.0,
-    "first_serve_pct": 0.6024972913866048,
-    "first_serve_won_pct": 0.6973788835748967,
+    "df_per_match_mean": 4.666666666666667,
+    "first_serve_pct": 0.5980445927600276,
+    "first_serve_won_pct": 0.6975372689326177,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5714285714285714,
-    "n_matches_on_surface": 7
+    "win_rate_on_surface": 0.6666666666666666,
+    "n_matches_on_surface": 6
   },
   "rodrigo pacheco mendez_Hard": {
     "player": "Rodrigo Pacheco Mendez",
@@ -19320,15 +19099,15 @@
   "roman safiullin_Hard": {
     "player": "Roman Safiullin",
     "surface": "Hard",
-    "aces_per_match_mean": 6.894736842105263,
-    "df_per_match_mean": 3.789473684210526,
-    "first_serve_pct": 0.6397189743789978,
-    "first_serve_won_pct": 0.7166020094960972,
+    "aces_per_match_mean": 6.9411764705882355,
+    "df_per_match_mean": 4.0588235294117645,
+    "first_serve_pct": 0.6394689747022674,
+    "first_serve_won_pct": 0.7034967499159028,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3684210526315789,
-    "n_matches_on_surface": 19
+    "win_rate_on_surface": 0.35294117647058826,
+    "n_matches_on_surface": 17
   },
   "ronan tashinga mtisi_Hard": {
     "player": "Ronan Tashinga Mtisi",
@@ -19437,15 +19216,15 @@
   "saisai zheng_Hard": {
     "player": "Saisai Zheng",
     "surface": "Hard",
-    "aces_per_match_mean": 0.75,
-    "df_per_match_mean": 3.5,
-    "first_serve_pct": 0.6642808474767598,
-    "first_serve_won_pct": 0.5772390037095919,
+    "aces_per_match_mean": 0.5,
+    "df_per_match_mean": 2.5,
+    "first_serve_pct": 0.615485780042742,
+    "first_serve_won_pct": 0.5833333333333333,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.25,
-    "n_matches_on_surface": 4
+    "win_rate_on_surface": 0.0,
+    "n_matches_on_surface": 2
   },
   "samira de stefano_Clay": {
     "player": "Samira De Stefano",
@@ -19502,15 +19281,15 @@
   "sara bejlek_Clay": {
     "player": "Sara Bejlek",
     "surface": "Clay",
-    "aces_per_match_mean": 0.2,
-    "df_per_match_mean": 2.3,
-    "first_serve_pct": 0.707836659467331,
-    "first_serve_won_pct": 0.5654390904461915,
+    "aces_per_match_mean": 0.3333333333333333,
+    "df_per_match_mean": 3.0,
+    "first_serve_pct": 0.6720544026978525,
+    "first_serve_won_pct": 0.555946898547549,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 12
+    "win_rate_on_surface": 0.375,
+    "n_matches_on_surface": 8
   },
   "sara bejlek_Hard": {
     "player": "Sara Bejlek",
@@ -19551,19 +19330,6 @@
     "win_rate_on_surface": 0.6666666666666666,
     "n_matches_on_surface": 3
   },
-  "sara saito_Hard": {
-    "player": "Sara Saito",
-    "surface": "Hard",
-    "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 3.0,
-    "first_serve_pct": 0.8166666666666667,
-    "first_serve_won_pct": 0.673469387755102,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
   "sara sorribes tormo_Clay": {
     "player": "Sara Sorribes Tormo",
     "surface": "Clay",
@@ -19580,15 +19346,15 @@
   "sara sorribes tormo_Hard": {
     "player": "Sara Sorribes Tormo",
     "surface": "Hard",
-    "aces_per_match_mean": 0.625,
-    "df_per_match_mean": 1.875,
-    "first_serve_pct": 0.7119223078096867,
-    "first_serve_won_pct": 0.561224868696805,
+    "aces_per_match_mean": 1.0,
+    "df_per_match_mean": 1.6,
+    "first_serve_pct": 0.7142547253489504,
+    "first_serve_won_pct": 0.5865950256468979,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4444444444444444,
-    "n_matches_on_surface": 9
+    "win_rate_on_surface": 0.4,
+    "n_matches_on_surface": 5
   },
   "sarah van emst_Clay": {
     "player": "Sarah Van Emst",
@@ -19671,15 +19437,15 @@
   "sebastian baez_Hard": {
     "player": "Sebastian Baez",
     "surface": "Hard",
-    "aces_per_match_mean": 1.903225806451613,
-    "df_per_match_mean": 1.7419354838709677,
-    "first_serve_pct": 0.734860970775303,
-    "first_serve_won_pct": 0.6345761826593087,
+    "aces_per_match_mean": 1.9655172413793103,
+    "df_per_match_mean": 1.8275862068965518,
+    "first_serve_pct": 0.7391319114613885,
+    "first_serve_won_pct": 0.6372891542055993,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.41935483870967744,
-    "n_matches_on_surface": 31
+    "win_rate_on_surface": 0.4482758620689655,
+    "n_matches_on_surface": 29
   },
   "sebastian dominko_Clay": {
     "player": "Sebastian Dominko",
@@ -19879,41 +19645,41 @@
   "shuai zhang_Hard": {
     "player": "Shuai Zhang",
     "surface": "Hard",
-    "aces_per_match_mean": 1.92,
-    "df_per_match_mean": 2.36,
-    "first_serve_pct": 0.6619986478922019,
-    "first_serve_won_pct": 0.6032027723227693,
+    "aces_per_match_mean": 1.9583333333333333,
+    "df_per_match_mean": 2.2083333333333335,
+    "first_serve_pct": 0.6633138089456813,
+    "first_serve_won_pct": 0.6067844970316203,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 26
+    "win_rate_on_surface": 0.52,
+    "n_matches_on_surface": 25
   },
   "sijia wei_Hard": {
     "player": "Sijia Wei",
     "surface": "Hard",
-    "aces_per_match_mean": 0.8571428571428571,
-    "df_per_match_mean": 4.857142857142857,
-    "first_serve_pct": 0.5903726939625316,
-    "first_serve_won_pct": 0.5361789891395154,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.14285714285714285,
-    "n_matches_on_surface": 7
-  },
-  "simona halep_Hard": {
-    "player": "Simona Halep",
-    "surface": "Hard",
-    "aces_per_match_mean": 1.5,
-    "df_per_match_mean": 1.0,
-    "first_serve_pct": 0.6888045540796963,
-    "first_serve_won_pct": 0.4817813765182186,
+    "aces_per_match_mean": 0.8,
+    "df_per_match_mean": 4.4,
+    "first_serve_pct": 0.6116379212206559,
+    "first_serve_won_pct": 0.5126388888888889,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 2
+    "n_matches_on_surface": 5
+  },
+  "simona halep_Hard": {
+    "player": "Simona Halep",
+    "surface": "Hard",
+    "aces_per_match_mean": 1.0,
+    "df_per_match_mean": 1.0,
+    "first_serve_pct": 0.7647058823529411,
+    "first_serve_won_pct": 0.38461538461538464,
+    "games_won_per_match": null,
+    "games_lost_per_match": null,
+    "sets_played_per_match": null,
+    "win_rate_on_surface": 0.0,
+    "n_matches_on_surface": 1
   },
   "simona waltert_Clay": {
     "player": "Simona Waltert",
@@ -20061,15 +19827,15 @@
   "sofia kenin_Hard": {
     "player": "Sofia Kenin",
     "surface": "Hard",
-    "aces_per_match_mean": 1.6595744680851063,
-    "df_per_match_mean": 4.085106382978723,
-    "first_serve_pct": 0.6741237016679419,
-    "first_serve_won_pct": 0.6268187846143299,
+    "aces_per_match_mean": 1.5909090909090908,
+    "df_per_match_mean": 4.204545454545454,
+    "first_serve_pct": 0.671204004246445,
+    "first_serve_won_pct": 0.6191047665174501,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.425531914893617,
-    "n_matches_on_surface": 47
+    "win_rate_on_surface": 0.4090909090909091,
+    "n_matches_on_surface": 44
   },
   "sofya lansere_Clay": {
     "player": "Sofya Lansere",
@@ -20256,15 +20022,15 @@
   "stan wawrinka_Hard": {
     "player": "Stan Wawrinka",
     "surface": "Hard",
-    "aces_per_match_mean": 8.916666666666666,
-    "df_per_match_mean": 2.3333333333333335,
-    "first_serve_pct": 0.5509219710415888,
-    "first_serve_won_pct": 0.7544181087123029,
+    "aces_per_match_mean": 8.869565217391305,
+    "df_per_match_mean": 2.4347826086956523,
+    "first_serve_pct": 0.5472605291244781,
+    "first_serve_won_pct": 0.755766537120701,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3333333333333333,
-    "n_matches_on_surface": 24
+    "win_rate_on_surface": 0.34782608695652173,
+    "n_matches_on_surface": 23
   },
   "stefan dostanic_Hard": {
     "player": "Stefan Dostanic",
@@ -20360,15 +20126,15 @@
   "stefanos tsitsipas_Hard": {
     "player": "Stefanos Tsitsipas",
     "surface": "Hard",
-    "aces_per_match_mean": 7.627906976744186,
-    "df_per_match_mean": 2.9302325581395348,
-    "first_serve_pct": 0.6170650154722901,
-    "first_serve_won_pct": 0.7791584382011506,
+    "aces_per_match_mean": 7.641025641025641,
+    "df_per_match_mean": 2.871794871794872,
+    "first_serve_pct": 0.6219964720357617,
+    "first_serve_won_pct": 0.7795667411154203,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5957446808510638,
-    "n_matches_on_surface": 47
+    "win_rate_on_surface": 0.5813953488372093,
+    "n_matches_on_surface": 43
   },
   "sten hiiesalu_Hard": {
     "player": "Sten Hiiesalu",
@@ -20461,19 +20227,6 @@
     "win_rate_on_surface": 0.0,
     "n_matches_on_surface": 1
   },
-  "su jeong jang_Hard": {
-    "player": "Su Jeong Jang",
-    "surface": "Hard",
-    "aces_per_match_mean": 3.0,
-    "df_per_match_mean": 1.0,
-    "first_serve_pct": 0.7088607594936709,
-    "first_serve_won_pct": 0.5892857142857143,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
   "sumit nagal_Clay": {
     "player": "Sumit Nagal",
     "surface": "Clay",
@@ -20490,15 +20243,15 @@
   "sumit nagal_Hard": {
     "player": "Sumit Nagal",
     "surface": "Hard",
-    "aces_per_match_mean": 1.0,
-    "df_per_match_mean": 3.3333333333333335,
-    "first_serve_pct": 0.6788569317981082,
-    "first_serve_won_pct": 0.5383278843583574,
+    "aces_per_match_mean": 0.0,
+    "df_per_match_mean": 4.0,
+    "first_serve_pct": 0.6925278219395867,
+    "first_serve_won_pct": 0.5749336870026525,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.2857142857142857,
-    "n_matches_on_surface": 7
+    "win_rate_on_surface": 0.3333333333333333,
+    "n_matches_on_surface": 6
   },
   "susan bandecchi_Clay": {
     "player": "Susan Bandecchi",
@@ -20529,15 +20282,15 @@
   "suzan lamens_Clay": {
     "player": "Suzan Lamens",
     "surface": "Clay",
-    "aces_per_match_mean": 1.9,
-    "df_per_match_mean": 4.8,
-    "first_serve_pct": 0.5985030990344027,
-    "first_serve_won_pct": 0.6460918829782754,
+    "aces_per_match_mean": 1.75,
+    "df_per_match_mean": 4.875,
+    "first_serve_pct": 0.6058128564769861,
+    "first_serve_won_pct": 0.6209509741241819,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 10
+    "n_matches_on_surface": 8
   },
   "suzan lamens_Grass": {
     "player": "Suzan Lamens",
@@ -20555,15 +20308,15 @@
   "suzan lamens_Hard": {
     "player": "Suzan Lamens",
     "surface": "Hard",
-    "aces_per_match_mean": 1.878787878787879,
-    "df_per_match_mean": 4.96969696969697,
-    "first_serve_pct": 0.6013918476838989,
-    "first_serve_won_pct": 0.5974289753191829,
+    "aces_per_match_mean": 1.7333333333333334,
+    "df_per_match_mean": 4.933333333333334,
+    "first_serve_pct": 0.6007867922687962,
+    "first_serve_won_pct": 0.603355346240457,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4,
-    "n_matches_on_surface": 35
+    "win_rate_on_surface": 0.375,
+    "n_matches_on_surface": 32
   },
   "sylvestre monnou_Hard": {
     "player": "Sylvestre Monnou",
@@ -20672,15 +20425,15 @@
   "tallon griekspoor_Hard": {
     "player": "Tallon Griekspoor",
     "surface": "Hard",
-    "aces_per_match_mean": 9.44,
-    "df_per_match_mean": 2.86,
-    "first_serve_pct": 0.6554709673412054,
-    "first_serve_won_pct": 0.756416683306386,
+    "aces_per_match_mean": 8.955555555555556,
+    "df_per_match_mean": 2.8444444444444446,
+    "first_serve_pct": 0.6534162509078122,
+    "first_serve_won_pct": 0.7495431002486789,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.48,
-    "n_matches_on_surface": 50
+    "win_rate_on_surface": 0.4888888888888889,
+    "n_matches_on_surface": 45
   },
   "tamara korpatsch_Clay": {
     "player": "Tamara Korpatsch",
@@ -20698,28 +20451,28 @@
   "tamara korpatsch_Hard": {
     "player": "Tamara Korpatsch",
     "surface": "Hard",
-    "aces_per_match_mean": 2.0,
-    "df_per_match_mean": 3.2,
-    "first_serve_pct": 0.5893353206650143,
-    "first_serve_won_pct": 0.6214855528462687,
+    "aces_per_match_mean": 2.125,
+    "df_per_match_mean": 3.0,
+    "first_serve_pct": 0.6181626573247743,
+    "first_serve_won_pct": 0.5990972007980956,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.7,
-    "n_matches_on_surface": 10
+    "win_rate_on_surface": 0.75,
+    "n_matches_on_surface": 8
   },
   "tamara zidansek_Hard": {
     "player": "Tamara Zidansek",
     "surface": "Hard",
-    "aces_per_match_mean": 0.25,
-    "df_per_match_mean": 0.75,
-    "first_serve_pct": 0.6748604244442202,
-    "first_serve_won_pct": 0.5661356075611023,
+    "aces_per_match_mean": 0.3333333333333333,
+    "df_per_match_mean": 1.0,
+    "first_serve_pct": 0.6514478861870648,
+    "first_serve_won_pct": 0.5706369504323469,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.25,
-    "n_matches_on_surface": 4
+    "win_rate_on_surface": 0.3333333333333333,
+    "n_matches_on_surface": 3
   },
   "tara wurth_Clay": {
     "player": "Tara Wurth",
@@ -20776,15 +20529,15 @@
   "tatiana prozorova_Hard": {
     "player": "Tatiana Prozorova",
     "surface": "Hard",
-    "aces_per_match_mean": 1.25,
-    "df_per_match_mean": 2.25,
-    "first_serve_pct": 0.6643338393002536,
-    "first_serve_won_pct": 0.5786128661128661,
+    "aces_per_match_mean": 0.6666666666666666,
+    "df_per_match_mean": 2.3333333333333335,
+    "first_serve_pct": 0.6575175828351206,
+    "first_serve_won_pct": 0.5757166257166256,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 4
+    "n_matches_on_surface": 3
   },
   "tatjana maria_Clay": {
     "player": "Tatjana Maria",
@@ -20815,15 +20568,15 @@
   "tatjana maria_Hard": {
     "player": "Tatjana Maria",
     "surface": "Hard",
-    "aces_per_match_mean": 3.806451612903226,
-    "df_per_match_mean": 2.5806451612903225,
-    "first_serve_pct": 0.5701921889933612,
-    "first_serve_won_pct": 0.6023476777909713,
+    "aces_per_match_mean": 3.8333333333333335,
+    "df_per_match_mean": 2.6,
+    "first_serve_pct": 0.5722903827327535,
+    "first_serve_won_pct": 0.6052830765744799,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.25806451612903225,
-    "n_matches_on_surface": 31
+    "win_rate_on_surface": 0.26666666666666666,
+    "n_matches_on_surface": 30
   },
   "taylah preston_Hard": {
     "player": "Taylah Preston",
@@ -20867,15 +20620,15 @@
   "taylor fritz_Hard": {
     "player": "Taylor Fritz",
     "surface": "Hard",
-    "aces_per_match_mean": 12.265822784810126,
-    "df_per_match_mean": 1.9113924050632911,
-    "first_serve_pct": 0.6510188421441793,
-    "first_serve_won_pct": 0.7963850382121026,
+    "aces_per_match_mean": 12.583333333333334,
+    "df_per_match_mean": 1.9861111111111112,
+    "first_serve_pct": 0.6519583345917991,
+    "first_serve_won_pct": 0.7973968583647684,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.654320987654321,
-    "n_matches_on_surface": 81
+    "win_rate_on_surface": 0.6621621621621622,
+    "n_matches_on_surface": 74
   },
   "taylor townsend_Clay": {
     "player": "Taylor Townsend",
@@ -20909,12 +20662,12 @@
     "aces_per_match_mean": 5.0,
     "df_per_match_mean": 2.92,
     "first_serve_pct": 0.686664468708086,
-    "first_serve_won_pct": 0.6682444598710887,
+    "first_serve_won_pct": 0.6682444598710888,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6153846153846154,
-    "n_matches_on_surface": 26
+    "win_rate_on_surface": 0.6,
+    "n_matches_on_surface": 25
   },
   "taym al azmeh_Hard": {
     "player": "Taym Al Azmeh",
@@ -21075,15 +20828,15 @@
   "thanasi kokkinakis_Hard": {
     "player": "Thanasi Kokkinakis",
     "surface": "Hard",
-    "aces_per_match_mean": 13.0,
-    "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.6636592733536012,
-    "first_serve_won_pct": 0.7519468129776098,
+    "aces_per_match_mean": 12.428571428571429,
+    "df_per_match_mean": 1.8571428571428572,
+    "first_serve_pct": 0.675393449644708,
+    "first_serve_won_pct": 0.7293922048353204,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5555555555555556,
-    "n_matches_on_surface": 9
+    "win_rate_on_surface": 0.5714285714285714,
+    "n_matches_on_surface": 7
   },
   "thasaporn naklo_Hard": {
     "player": "Thasaporn Naklo",
@@ -21092,19 +20845,6 @@
     "df_per_match_mean": 4.0,
     "first_serve_pct": 0.5625,
     "first_serve_won_pct": 0.4074074074074074,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
-  "theo papamalamis_Hard": {
-    "player": "Theo Papamalamis",
-    "surface": "Hard",
-    "aces_per_match_mean": 1.0,
-    "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.46551724137931033,
-    "first_serve_won_pct": 0.48148148148148145,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
@@ -21153,15 +20893,15 @@
   "thiago monteiro_Hard": {
     "player": "Thiago Monteiro",
     "surface": "Hard",
-    "aces_per_match_mean": 9.75,
-    "df_per_match_mean": 2.5,
-    "first_serve_pct": 0.6302207009993582,
-    "first_serve_won_pct": 0.7267616642616643,
+    "aces_per_match_mean": 9.666666666666666,
+    "df_per_match_mean": 2.6666666666666665,
+    "first_serve_pct": 0.6237994226383196,
+    "first_serve_won_pct": 0.6938832772166105,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 4
+    "n_matches_on_surface": 3
   },
   "thiago seyboth wild_Clay": {
     "player": "Thiago Seyboth Wild",
@@ -21322,15 +21062,15 @@
   "titouan droguet_Hard": {
     "player": "Titouan Droguet",
     "surface": "Hard",
-    "aces_per_match_mean": 18.0,
-    "df_per_match_mean": 2.2,
-    "first_serve_pct": 0.6304047246958955,
-    "first_serve_won_pct": 0.794519726246742,
+    "aces_per_match_mean": 18.5,
+    "df_per_match_mean": 2.0,
+    "first_serve_pct": 0.622189579339257,
+    "first_serve_won_pct": 0.8200727347315044,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6,
-    "n_matches_on_surface": 5
+    "win_rate_on_surface": 0.75,
+    "n_matches_on_surface": 4
   },
   "toby samuel_Clay": {
     "player": "Toby Samuel",
@@ -21400,15 +21140,15 @@
   "tomas machac_Hard": {
     "player": "Tomas Machac",
     "surface": "Hard",
-    "aces_per_match_mean": 6.25,
-    "df_per_match_mean": 2.909090909090909,
-    "first_serve_pct": 0.6230543947763008,
-    "first_serve_won_pct": 0.7266414494080987,
+    "aces_per_match_mean": 6.348837209302325,
+    "df_per_match_mean": 2.9302325581395348,
+    "first_serve_pct": 0.6225596037843472,
+    "first_serve_won_pct": 0.7277316966837728,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5777777777777777,
-    "n_matches_on_surface": 45
+    "win_rate_on_surface": 0.5909090909090909,
+    "n_matches_on_surface": 44
   },
   "tomas martin etcheverry_Clay": {
     "player": "Tomas Martin Etcheverry",
@@ -21439,15 +21179,15 @@
   "tomas martin etcheverry_Hard": {
     "player": "Tomas Martin Etcheverry",
     "surface": "Hard",
-    "aces_per_match_mean": 8.975,
-    "df_per_match_mean": 1.55,
-    "first_serve_pct": 0.6560144218661437,
-    "first_serve_won_pct": 0.7319580407877384,
+    "aces_per_match_mean": 8.75,
+    "df_per_match_mean": 1.5555555555555556,
+    "first_serve_pct": 0.6509171942247617,
+    "first_serve_won_pct": 0.729443361295199,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5227272727272727,
-    "n_matches_on_surface": 44
+    "win_rate_on_surface": 0.525,
+    "n_matches_on_surface": 40
   },
   "tomasz berkieta_Hard": {
     "player": "Tomasz Berkieta",
@@ -21491,15 +21231,15 @@
   "tommy paul_Hard": {
     "player": "Tommy Paul",
     "surface": "Hard",
-    "aces_per_match_mean": 7.065217391304348,
-    "df_per_match_mean": 1.934782608695652,
-    "first_serve_pct": 0.6073184513145752,
-    "first_serve_won_pct": 0.7573305377261631,
+    "aces_per_match_mean": 7.111111111111111,
+    "df_per_match_mean": 1.9555555555555555,
+    "first_serve_pct": 0.6082752935875351,
+    "first_serve_won_pct": 0.7593910802502427,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6521739130434783,
-    "n_matches_on_surface": 46
+    "win_rate_on_surface": 0.6666666666666666,
+    "n_matches_on_surface": 45
   },
   "trevor svajda_Hard": {
     "player": "Trevor Svajda",
@@ -21686,15 +21426,15 @@
   "ugo humbert_Hard": {
     "player": "Ugo Humbert",
     "surface": "Hard",
-    "aces_per_match_mean": 7.8,
-    "df_per_match_mean": 2.2363636363636363,
-    "first_serve_pct": 0.6221392402062885,
-    "first_serve_won_pct": 0.7698398411401273,
+    "aces_per_match_mean": 7.816326530612245,
+    "df_per_match_mean": 2.2244897959183674,
+    "first_serve_pct": 0.6227503655659098,
+    "first_serve_won_pct": 0.7732449640987715,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.625,
-    "n_matches_on_surface": 56
+    "win_rate_on_surface": 0.6,
+    "n_matches_on_surface": 50
   },
   "urszula radwanska_Hard": {
     "player": "Urszula Radwanska",
@@ -21826,19 +21566,6 @@
     "win_rate_on_surface": 0.0,
     "n_matches_on_surface": 1
   },
-  "valeriya strakhova_Clay": {
-    "player": "Valeriya Strakhova",
-    "surface": "Clay",
-    "aces_per_match_mean": 0.0,
-    "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.651685393258427,
-    "first_serve_won_pct": 0.5,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
   "valeriya strakhova_Hard": {
     "player": "Valeriya Strakhova",
     "surface": "Hard",
@@ -21894,41 +21621,41 @@
   "varvara gracheva_Hard": {
     "player": "Varvara Gracheva",
     "surface": "Hard",
-    "aces_per_match_mean": 2.59375,
-    "df_per_match_mean": 4.625,
-    "first_serve_pct": 0.597345270928532,
-    "first_serve_won_pct": 0.6089325859002841,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.40625,
-    "n_matches_on_surface": 32
-  },
-  "varvara lepchenko_Clay": {
-    "player": "Varvara Lepchenko",
-    "surface": "Clay",
-    "aces_per_match_mean": 1.8,
-    "df_per_match_mean": 2.8,
-    "first_serve_pct": 0.6430875265085791,
-    "first_serve_won_pct": 0.6383371352210662,
+    "aces_per_match_mean": 2.6333333333333333,
+    "df_per_match_mean": 4.7,
+    "first_serve_pct": 0.5930677598899049,
+    "first_serve_won_pct": 0.6054466235890589,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
     "win_rate_on_surface": 0.4,
-    "n_matches_on_surface": 5
+    "n_matches_on_surface": 30
+  },
+  "varvara lepchenko_Clay": {
+    "player": "Varvara Lepchenko",
+    "surface": "Clay",
+    "aces_per_match_mean": 2.0,
+    "df_per_match_mean": 3.0,
+    "first_serve_pct": 0.6282641700404858,
+    "first_serve_won_pct": 0.6750400630941294,
+    "games_won_per_match": null,
+    "games_lost_per_match": null,
+    "sets_played_per_match": null,
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 4
   },
   "varvara lepchenko_Hard": {
     "player": "Varvara Lepchenko",
     "surface": "Hard",
-    "aces_per_match_mean": 2.25,
-    "df_per_match_mean": 1.25,
-    "first_serve_pct": 0.665940170940171,
-    "first_serve_won_pct": 0.6406124699278268,
+    "aces_per_match_mean": 1.0,
+    "df_per_match_mean": 1.5,
+    "first_serve_pct": 0.6788888888888889,
+    "first_serve_won_pct": 0.6056034482758621,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.25,
-    "n_matches_on_surface": 4
+    "win_rate_on_surface": 0.0,
+    "n_matches_on_surface": 2
   },
   "vasek pospisil_Hard": {
     "player": "Vasek Pospisil",
@@ -22151,19 +21878,6 @@
     "win_rate_on_surface": 0.46153846153846156,
     "n_matches_on_surface": 13
   },
-  "victoria bosio_Clay": {
-    "player": "Victoria Bosio",
-    "surface": "Clay",
-    "aces_per_match_mean": 1.0,
-    "df_per_match_mean": 4.0,
-    "first_serve_pct": 0.7115384615384616,
-    "first_serve_won_pct": 0.35135135135135137,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
   "victoria jimenez kasintseva_Clay": {
     "player": "Victoria Jimenez Kasintseva",
     "surface": "Clay",
@@ -22271,15 +21985,15 @@
   "viktoria hruncakova_Hard": {
     "player": "Viktoria Hruncakova",
     "surface": "Hard",
-    "aces_per_match_mean": 4.5,
-    "df_per_match_mean": 6.0,
-    "first_serve_pct": 0.5370092254880927,
-    "first_serve_won_pct": 0.5721726190476191,
+    "aces_per_match_mean": 4.0,
+    "df_per_match_mean": 8.0,
+    "first_serve_pct": 0.5316455696202531,
+    "first_serve_won_pct": 0.7380952380952381,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.25,
-    "n_matches_on_surface": 4
+    "win_rate_on_surface": 0.0,
+    "n_matches_on_surface": 1
   },
   "viktoria morvayova_Hard": {
     "player": "Viktoria Morvayova",
@@ -22323,15 +22037,15 @@
   "viktorija golubic_Hard": {
     "player": "Viktorija Golubic",
     "surface": "Hard",
-    "aces_per_match_mean": 0.5517241379310345,
-    "df_per_match_mean": 2.7586206896551726,
-    "first_serve_pct": 0.6981061215305118,
-    "first_serve_won_pct": 0.6005890801538186,
+    "aces_per_match_mean": 0.6666666666666666,
+    "df_per_match_mean": 2.875,
+    "first_serve_pct": 0.6958113319646406,
+    "first_serve_won_pct": 0.597366632708949,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5172413793103449,
-    "n_matches_on_surface": 29
+    "win_rate_on_surface": 0.4166666666666667,
+    "n_matches_on_surface": 24
   },
   "viktoriya tomova_Clay": {
     "player": "Viktoriya Tomova",
@@ -22596,15 +22310,15 @@
   "wushuang zheng_Hard": {
     "player": "Wushuang Zheng",
     "surface": "Hard",
-    "aces_per_match_mean": 0.3333333333333333,
-    "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.6452158952158952,
-    "first_serve_won_pct": 0.5566179031696273,
+    "aces_per_match_mean": 0.5,
+    "df_per_match_mean": 1.5,
+    "first_serve_pct": 0.6821095571095571,
+    "first_serve_won_pct": 0.5432601880877743,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3333333333333333,
-    "n_matches_on_surface": 3
+    "win_rate_on_surface": 0.5,
+    "n_matches_on_surface": 2
   },
   "xavier lawrence_Clay": {
     "player": "Xavier Lawrence",
@@ -22613,19 +22327,6 @@
     "df_per_match_mean": null,
     "first_serve_pct": null,
     "first_serve_won_pct": null,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.0,
-    "n_matches_on_surface": 1
-  },
-  "xiaodi you_Hard": {
-    "player": "Xiaodi You",
-    "surface": "Hard",
-    "aces_per_match_mean": 4.0,
-    "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.5714285714285714,
-    "first_serve_won_pct": 0.475,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
@@ -22661,41 +22362,28 @@
   "xin yu wang_Hard": {
     "player": "Xin Yu Wang",
     "surface": "Hard",
-    "aces_per_match_mean": 3.4285714285714284,
-    "df_per_match_mean": 3.2653061224489797,
-    "first_serve_pct": 0.6376669899356733,
-    "first_serve_won_pct": 0.6554516533796658,
+    "aces_per_match_mean": 3.4583333333333335,
+    "df_per_match_mean": 3.2916666666666665,
+    "first_serve_pct": 0.6364700115755932,
+    "first_serve_won_pct": 0.6552180072695201,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.48,
-    "n_matches_on_surface": 50
-  },
-  "xinxin yao_Hard": {
-    "player": "Xinxin Yao",
-    "surface": "Hard",
-    "aces_per_match_mean": 1.0,
-    "df_per_match_mean": 2.0,
-    "first_serve_pct": 0.6778975741239892,
-    "first_serve_won_pct": 0.6279411764705882,
-    "games_won_per_match": null,
-    "games_lost_per_match": null,
-    "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 2
+    "win_rate_on_surface": 0.4897959183673469,
+    "n_matches_on_surface": 49
   },
   "xinyu gao_Hard": {
     "player": "Xinyu Gao",
     "surface": "Hard",
-    "aces_per_match_mean": 0.5,
-    "df_per_match_mean": 1.5,
-    "first_serve_pct": 0.7566915313734094,
-    "first_serve_won_pct": 0.37557603686635943,
+    "aces_per_match_mean": 0.0,
+    "df_per_match_mean": 1.0,
+    "first_serve_pct": 0.7924528301886793,
+    "first_serve_won_pct": 0.42857142857142855,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5,
-    "n_matches_on_surface": 4
+    "win_rate_on_surface": 0.6666666666666666,
+    "n_matches_on_surface": 3
   },
   "xiyu wang_Clay": {
     "player": "Xiyu Wang",
@@ -22713,15 +22401,15 @@
   "xiyu wang_Hard": {
     "player": "Xiyu Wang",
     "surface": "Hard",
-    "aces_per_match_mean": 2.142857142857143,
-    "df_per_match_mean": 3.0,
-    "first_serve_pct": 0.6563859202070007,
-    "first_serve_won_pct": 0.6467854205907002,
+    "aces_per_match_mean": 1.75,
+    "df_per_match_mean": 3.3333333333333335,
+    "first_serve_pct": 0.6506512984425591,
+    "first_serve_won_pct": 0.6367258478320074,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.2857142857142857,
-    "n_matches_on_surface": 14
+    "win_rate_on_surface": 0.25,
+    "n_matches_on_surface": 12
   },
   "yacoub makzoume_Hard": {
     "player": "Yacoub Makzoume",
@@ -23142,15 +22830,15 @@
   "yue yuan_Hard": {
     "player": "Yue Yuan",
     "surface": "Hard",
-    "aces_per_match_mean": 3.03125,
-    "df_per_match_mean": 1.8125,
-    "first_serve_pct": 0.6187546187468762,
-    "first_serve_won_pct": 0.6495451289891504,
+    "aces_per_match_mean": 3.0,
+    "df_per_match_mean": 1.8214285714285714,
+    "first_serve_pct": 0.6158149504998801,
+    "first_serve_won_pct": 0.6424222042308301,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.4117647058823529,
-    "n_matches_on_surface": 34
+    "win_rate_on_surface": 0.36666666666666664,
+    "n_matches_on_surface": 30
   },
   "yulia putintseva_Clay": {
     "player": "Yulia Putintseva",
@@ -23220,15 +22908,15 @@
   "yuliia starodubtseva_Hard": {
     "player": "Yuliia Starodubtseva",
     "surface": "Hard",
-    "aces_per_match_mean": 1.2727272727272727,
-    "df_per_match_mean": 2.5454545454545454,
-    "first_serve_pct": 0.6111463671090893,
-    "first_serve_won_pct": 0.584496886519666,
+    "aces_per_match_mean": 1.3333333333333333,
+    "df_per_match_mean": 2.5238095238095237,
+    "first_serve_pct": 0.6127571661319571,
+    "first_serve_won_pct": 0.5851191872382896,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.22727272727272727,
-    "n_matches_on_surface": 22
+    "win_rate_on_surface": 0.23809523809523808,
+    "n_matches_on_surface": 21
   },
   "yuliya hatouka_Hard": {
     "player": "Yuliya Hatouka",
@@ -23285,15 +22973,15 @@
   "zarina diyas_Hard": {
     "player": "Zarina Diyas",
     "surface": "Hard",
-    "aces_per_match_mean": 1.375,
-    "df_per_match_mean": 2.375,
-    "first_serve_pct": 0.6995634516434163,
-    "first_serve_won_pct": 0.5947882082474829,
+    "aces_per_match_mean": 1.5714285714285714,
+    "df_per_match_mean": 2.4285714285714284,
+    "first_serve_pct": 0.6894624775538656,
+    "first_serve_won_pct": 0.6070762480221861,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.6666666666666666,
-    "n_matches_on_surface": 9
+    "win_rate_on_surface": 0.75,
+    "n_matches_on_surface": 8
   },
   "zeynep sonmez_Clay": {
     "player": "Zeynep Sonmez",
@@ -23324,15 +23012,15 @@
   "zeynep sonmez_Hard": {
     "player": "Zeynep Sonmez",
     "surface": "Hard",
-    "aces_per_match_mean": 0.9705882352941176,
-    "df_per_match_mean": 3.9705882352941178,
-    "first_serve_pct": 0.5695520162052485,
-    "first_serve_won_pct": 0.6189359315459502,
+    "aces_per_match_mean": 0.9310344827586207,
+    "df_per_match_mean": 3.7241379310344827,
+    "first_serve_pct": 0.5581713557863449,
+    "first_serve_won_pct": 0.6160734439787333,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5294117647058824,
-    "n_matches_on_surface": 34
+    "win_rate_on_surface": 0.4482758620689655,
+    "n_matches_on_surface": 29
   },
   "zhizhen zhang_Clay": {
     "player": "Zhizhen Zhang",
@@ -23350,15 +23038,15 @@
   "zhizhen zhang_Hard": {
     "player": "Zhizhen Zhang",
     "surface": "Hard",
-    "aces_per_match_mean": 7.791666666666667,
-    "df_per_match_mean": 1.9583333333333333,
-    "first_serve_pct": 0.6465090431119725,
-    "first_serve_won_pct": 0.7183365336874531,
+    "aces_per_match_mean": 7.739130434782608,
+    "df_per_match_mean": 1.9565217391304348,
+    "first_serve_pct": 0.6484032981833372,
+    "first_serve_won_pct": 0.7177551952793785,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.3076923076923077,
-    "n_matches_on_surface": 26
+    "win_rate_on_surface": 0.32,
+    "n_matches_on_surface": 25
   },
   "zhuoxuan bai_Hard": {
     "player": "Zhuoxuan Bai",
@@ -23415,15 +23103,15 @@
   "zizou bergs_Hard": {
     "player": "Zizou Bergs",
     "surface": "Hard",
-    "aces_per_match_mean": 6.892857142857143,
-    "df_per_match_mean": 3.5357142857142856,
-    "first_serve_pct": 0.5811565540004445,
-    "first_serve_won_pct": 0.7284188856367149,
+    "aces_per_match_mean": 7.078431372549019,
+    "df_per_match_mean": 3.607843137254902,
+    "first_serve_pct": 0.5782292766460523,
+    "first_serve_won_pct": 0.7276540382150722,
     "games_won_per_match": null,
     "games_lost_per_match": null,
     "sets_played_per_match": null,
-    "win_rate_on_surface": 0.5555555555555556,
-    "n_matches_on_surface": 63
+    "win_rate_on_surface": 0.5517241379310345,
+    "n_matches_on_surface": 58
   },
   "zsombor piros_Clay": {
     "player": "Zsombor Piros",

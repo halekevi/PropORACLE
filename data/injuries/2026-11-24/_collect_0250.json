@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-24",
+  "captured_at": "2026-11-24T07:50:17Z",
+  "hhmm": "0250",
+  "sports": {
+    "NBA": {
+      "n": 118,
+      "path": "data\\injuries\\2026-11-24\\nba_0250.json",
+      "meta": {
+        "sport": "NBA",
+        "sources": {
+          "nba_official_pdf": {
+            "ok": true,
+            "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-24_12_45AM.pdf",
+            "slot": "12_45AM",
+            "n": 26,
+            "pdf": "H:\\PropORACLE_main_cp\\data\\injuries\\2026-11-24\\raw\\nba_official_2026-11-24_12_45AM.pdf"
+          },
+          "espn": {
+            "n": 92
+          }
+        },
+        "n": 118
+      }
+    },
+    "NFL": {
+      "n": 800,
+      "path": "data\\injuries\\2026-11-24\\nfl_0250.json",
+      "meta": {
+        "sport": "NFL",
+        "sources": {
+          "nflverse": {
+            "n": 0
+          },
+          "espn": {
+            "n": 800
+          }
+        },
+        "n": 800
+      }
+    },
+    "NHL": {
+      "n": 117,
+      "path": "data\\injuries\\2026-11-24\\nhl_0250.json",
+      "meta": {
+        "sport": "NHL",
+        "sources": {
+          "espn": {
+            "n": 117
+          }
+        },
+        "n": 117
+      }
+    },
+    "CFB": {
+      "n": 3,
+      "path": "data\\injuries\\2026-11-24\\cfb_0250.json",
+      "meta": {
+        "sport": "CFB",
+        "sources": {
+          "espn": {
+            "n": 3
+          }
+        },
+        "n": 3
+      }
+    },
+    "CBB": {
+      "n": 0,
+      "path": "data\\injuries\\2026-11-24\\cbb_0250.json",
+      "meta": {
+        "sport": "CBB",
+        "sources": {
+          "espn": {
+            "n": 0
+          }
+        },
+        "n": 0
+      }
+    },
+    "SOCCER": {
+      "n": 0,
+      "path": "data\\injuries\\2026-11-24\\soccer_0250.json",
+      "meta": {
+        "sport": "SOCCER",
+        "sources": {
+          "espn": {
+            "n": 0
+          }
+        },
+        "n": 0
+      }
+    },
+    "TENNIS": {
+      "n": 0,
+      "path": "data\\injuries\\2026-11-24\\tennis_0250.json",
+      "meta": {
+        "sport": "TENNIS",
+        "sources": {
+          "espn_draw": {
+            "n": 0
+          }
+        },
+        "n": 0
+      }
+    },
+    "WNBA": {
+      "n": 44,
+      "path": "data\\injuries\\2026-11-24\\wnba_0250.json",
+      "meta": {
+        "sport": "WNBA",
+        "sources": {
+          "espn": {
+            "n": 44
+          }
+        },
+        "n": 44
+      }
+    },
+    "MLB": {
+      "n": 144,
+      "path": "data\\injuries\\2026-11-24\\mlb_0250.json",
+      "meta": {
+        "sport": "MLB",
+        "sources": {
+          "espn": {
+            "n": 144
+          }
+        },
+        "n": 144
+      }
+    }
+  },
+  "latest_csv": "data\\injuries\\injuries_latest.csv",
+  "n_total": 1226
+}

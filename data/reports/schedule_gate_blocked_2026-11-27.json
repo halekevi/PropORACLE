@@ -1,0 +1,384 @@
+{
+  "slate": "2026-11-27",
+  "n_blocked": 28,
+  "by_sport": {
+    "CFB": {
+      "n": 22,
+      "reasons": {
+        "team_not_on_scoreboard": 22
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Mix Power 2|1",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "DJ Lagway",
+          "team": "BAY",
+          "opp": "HOU",
+          "reason": "team_not_on_scoreboard:BAY",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Mix Power 2|2",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Chris Lawson",
+          "team": "WASH",
+          "opp": "ORE",
+          "reason": "team_not_on_scoreboard:WAS",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Mix Power 2|3",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Jahiem White",
+          "team": "UNT",
+          "opp": "UAB",
+          "reason": "team_not_on_scoreboard:UNT",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Mix Power 2|4",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Joseph Williams",
+          "team": "COLO",
+          "opp": "UCF",
+          "reason": "team_not_on_scoreboard:COL",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Mix Power 2|5",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "DJ Lagway",
+          "team": "BAY",
+          "opp": "HOU",
+          "reason": "team_not_on_scoreboard:BAY",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Mix Power 2|6",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Byrum Brown",
+          "team": "AUB",
+          "opp": "ALA",
+          "reason": "team_not_on_scoreboard:AUB",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Mix Power 2|7",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Semaj Morgan",
+          "team": "UCLA",
+          "opp": "USC",
+          "reason": "team_not_on_scoreboard:UCL",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Mix Power 2|8",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Waymond Jordan",
+          "team": "USC",
+          "opp": "UCLA",
+          "reason": "team_not_on_scoreboard:USC",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Mix Power 2|9",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Nate Frazier",
+          "team": "UGA",
+          "opp": "GT",
+          "reason": "team_not_on_scoreboard:UGA",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Mix Power 2|10",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Byrum Brown",
+          "team": "AUB",
+          "opp": "ALA",
+          "reason": "team_not_on_scoreboard:AUB",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Mix Power 2|11",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Jake Johnson",
+          "team": "AUB",
+          "opp": "ALA",
+          "reason": "team_not_on_scoreboard:AUB",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Mix Power 2|12",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Hayden Eligon II",
+          "team": "NW",
+          "opp": "ILL",
+          "reason": "team_not_on_scoreboard:NW",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Mix Power 2|13",
+          "group": "CFB Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Kevin Jennings",
+          "team": "SMU",
+          "opp": "STAN",
+          "reason": "team_not_on_scoreboard:SMU",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|X-Sport Goblin-70 Mix Power 2|1",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Jared Curtis",
+          "team": "VAN",
+          "opp": "TENN",
+          "reason": "team_not_on_scoreboard:VAN",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|X-Sport Goblin-70 Mix Power 2|2",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Ian Strong",
+          "team": "CAL",
+          "opp": "PITT",
+          "reason": "team_not_on_scoreboard:CAL",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|X-Sport Goblin-70 Mix Power 2|4",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Xavier Brown",
+          "team": "UVA",
+          "opp": "VT",
+          "reason": "team_not_on_scoreboard:UVA",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Power 3|1",
+          "group": "CFB Goblin-70 Power 3",
+          "sport": "CFB",
+          "player": "Jayden Maiava",
+          "team": "USC",
+          "opp": "UCLA",
+          "reason": "team_not_on_scoreboard:USC",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Power 3|2",
+          "group": "CFB Goblin-70 Power 3",
+          "sport": "CFB",
+          "player": "Brad Jackson",
+          "team": "TXST",
+          "opp": "USU",
+          "reason": "team_not_on_scoreboard:TXS",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Goblin-70 Power 3|3",
+          "group": "CFB Goblin-70 Power 3",
+          "sport": "CFB",
+          "player": "Byrum Brown",
+          "team": "AUB",
+          "opp": "ALA",
+          "reason": "team_not_on_scoreboard:AUB",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|X-Sport Goblin-70 Power 3|1",
+          "group": "X-Sport Goblin-70 Power 3",
+          "sport": "CFB",
+          "player": "Joseph Williams",
+          "team": "COLO",
+          "opp": "UCF",
+          "reason": "team_not_on_scoreboard:COL",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|YOLO Standard Power 6|1",
+          "group": "YOLO Standard Power 6",
+          "sport": "CFB",
+          "player": "Chris Lawson",
+          "team": "WASH",
+          "opp": "ORE",
+          "reason": "team_not_on_scoreboard:WAS",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|CFB Standard Power 3|1",
+          "group": "CFB Standard Power 3",
+          "sport": "CFB",
+          "player": "Chris Lawson",
+          "team": "WASH",
+          "opp": "ORE",
+          "reason": "team_not_on_scoreboard:WAS",
+          "slate": "2026-11-27"
+        }
+      ]
+    },
+    "CBB": {
+      "n": 3,
+      "reasons": {
+        "team_not_on_scoreboard": 3
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-27|X-Sport Goblin-70 Mix Power 2|3",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "CBB",
+          "player": "Dasonte Bowen",
+          "team": "PSU",
+          "opp": "MSST",
+          "reason": "team_not_on_scoreboard:PSU",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|X-Sport Goblin-70 Mix Power 2|5",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "CBB",
+          "player": "Blue Cain",
+          "team": "UGA",
+          "opp": "UCF",
+          "reason": "team_not_on_scoreboard:UGA",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|X-Sport Goblin-70 Power 3|2",
+          "group": "X-Sport Goblin-70 Power 3",
+          "sport": "CBB",
+          "player": "Marcus Millender",
+          "team": "UGA",
+          "opp": "UCF",
+          "reason": "team_not_on_scoreboard:UGA",
+          "slate": "2026-11-27"
+        }
+      ]
+    },
+    "NFL": {
+      "n": 3,
+      "reasons": {
+        "team_not_on_scoreboard": 3
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-27|NFL Core Flex 3 #1|1",
+          "group": "NFL Core Flex 3 #1",
+          "sport": "NFL",
+          "player": "Joe Burrow",
+          "team": "CIN",
+          "opp": "NO",
+          "reason": "team_not_on_scoreboard:CIN",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|NFL Core Power 2 #1|1",
+          "group": "NFL Core Power 2 #1",
+          "sport": "NFL",
+          "player": "Mike Evans",
+          "team": "SF",
+          "opp": "SEA",
+          "reason": "team_not_on_scoreboard:SF",
+          "slate": "2026-11-27"
+        },
+        {
+          "ticket_id": "2026-11-27|NFL Core Power 2 #2|1",
+          "group": "NFL Core Power 2 #2",
+          "sport": "NFL",
+          "player": "George Kittle",
+          "team": "SF",
+          "opp": "SEA",
+          "reason": "team_not_on_scoreboard:SF",
+          "slate": "2026-11-27"
+        }
+      ]
+    }
+  },
+  "espn_games": {
+    "CBB": [
+      "ALA@MIA",
+      "BGSU@IU",
+      "CREI@GONZ",
+      "GTWN@UCLA",
+      "HOU@OAK",
+      "ILL@WKU",
+      "ISU@SJU",
+      "KU@VILL",
+      "LOU@TENN",
+      "MEM@WAKE",
+      "SDSU@TTU",
+      "SMC@TEX",
+      "SOU@VAN",
+      "UVA@XAV"
+    ],
+    "CFB": [
+      "AFA@AIR",
+      "AGG@LON",
+      "AKR@BUF",
+      "APP@JAG",
+      "BAD@GOL",
+      "BIS@N D",
+      "BOB@OHI",
+      "BUL@MIS",
+      "COR@HAW",
+      "FLA@FLO",
+      "GOL@ROA",
+      "MEM@OWL",
+      "MOU@UTA"
+    ],
+    "NBA": [
+      "76E@IND",
+      "ATL@BOS",
+      "BKN@BRO",
+      "BUC@DET",
+      "CLI@LA",
+      "DAL@MAV",
+      "DEN@JAZ",
+      "GOL@GSW",
+      "GRI@MEM",
+      "HEA@MIA",
+      "LAK@LAL"
+    ],
+    "NBA1Q": [
+      "76E@IND",
+      "ATL@BOS",
+      "BKN@BRO",
+      "BUC@DET",
+      "CLI@LA",
+      "DAL@MAV",
+      "DEN@JAZ",
+      "GOL@GSW",
+      "GRI@MEM",
+      "HEA@MIA",
+      "LAK@LAL"
+    ],
+    "NFL": [
+      "BRO@DEN"
+    ],
+    "WCBB": [
+      "AKR@LOU",
+      "ARMY@UNC",
+      "BAY@PSU",
+      "CIN@MINN",
+      "GT@TCU",
+      "ILL@MARQ",
+      "JOES@USC",
+      "LSU@VILL",
+      "ME@UK",
+      "OKST@WASH"
+    ]
+  }
+}

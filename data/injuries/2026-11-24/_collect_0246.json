@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-24",
+  "captured_at": "2026-11-24T07:46:36Z",
+  "hhmm": "0246",
+  "sports": {
+    "NBA": {
+      "n": 118,
+      "path": "data\\injuries\\2026-11-24\\nba_0246.json",
+      "meta": {
+        "sport": "NBA",
+        "sources": {
+          "nba_official_pdf": {
+            "ok": true,
+            "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-24_12_45AM.pdf",
+            "slot": "12_45AM",
+            "n": 26,
+            "pdf": "H:\\PropORACLE_main_cp\\data\\injuries\\2026-11-24\\raw\\nba_official_2026-11-24_12_45AM.pdf"
+          },
+          "espn": {
+            "n": 92
+          }
+        },
+        "n": 118
+      }
+    },
+    "NHL": {
+      "n": 117,
+      "path": "data\\injuries\\2026-11-24\\nhl_0246.json",
+      "meta": {
+        "sport": "NHL",
+        "sources": {
+          "espn": {
+            "n": 117
+          }
+        },
+        "n": 117
+      }
+    },
+    "WNBA": {
+      "n": 44,
+      "path": "data\\injuries\\2026-11-24\\wnba_0246.json",
+      "meta": {
+        "sport": "WNBA",
+        "sources": {
+          "espn": {
+            "n": 44
+          }
+        },
+        "n": 44
+      }
+    }
+  },
+  "latest_csv": "data\\injuries\\injuries_latest.csv",
+  "n_total": 279
+}

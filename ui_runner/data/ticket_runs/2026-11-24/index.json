@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-24",
+  "runs": [
+    {
+      "run_id": "20261124_071622_231502",
+      "generated_at": "2026-11-24 07:16:20 UTC",
+      "archived_at": "2026-11-24T07:17:51.383321+00:00",
+      "source": "pipeline_live_snapshot",
+      "n_slips": 0,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-24/20261124_071622_231502/tickets.json"
+    },
+    {
+      "run_id": "20261124_105949_297460",
+      "generated_at": "2026-11-24 10:59:47 UTC",
+      "archived_at": "2026-11-24T11:01:16.900921+00:00",
+      "source": "pipeline_live_snapshot",
+      "n_slips": 0,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-24/20261124_105949_297460/tickets.json"
+    },
+    {
+      "run_id": "20261124_141718_493725",
+      "generated_at": "2026-11-24 14:17:15 UTC",
+      "archived_at": "2026-11-24T14:18:24.610484+00:00",
+      "source": "pipeline_live_snapshot",
+      "n_slips": 0,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-24/20261124_141718_493725/tickets.json"
+    }
+  ],
+  "latest_run_id": "20261124_141718_493725",
+  "updated_at": "2026-11-24T14:18:24.611281+00:00"
+}

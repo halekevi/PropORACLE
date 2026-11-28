@@ -1,0 +1,170 @@
+{
+  "slate": "2026-11-24",
+  "n_blocked": 8,
+  "by_sport": {
+    "NFL": {
+      "n": 4,
+      "reasons": {
+        "empty_scoreboard": 4
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-24|X-Sport Goblin-70 Mix Power 2|1",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "NFL",
+          "player": "Konata Mumpfield",
+          "team": "LA",
+          "opp": "GB",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-24"
+        },
+        {
+          "ticket_id": "2026-11-24|NFL Core Flex 3 #1|1",
+          "group": "NFL Core Flex 3 #1",
+          "sport": "NFL",
+          "player": "Rashee Rice",
+          "team": "KC",
+          "opp": "BUF",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-24"
+        },
+        {
+          "ticket_id": "2026-11-24|NFL Core Power 2 #2|1",
+          "group": "NFL Core Power 2 #2",
+          "sport": "NFL",
+          "player": "Drue Tranquill",
+          "team": "KC",
+          "opp": "BUF",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-24"
+        },
+        {
+          "ticket_id": "2026-11-24|NFL Core Power 2 #1|1",
+          "group": "NFL Core Power 2 #1",
+          "sport": "NFL",
+          "player": "Kirk Cousins",
+          "team": "MIN",
+          "opp": "ATL",
+          "reason": "empty_scoreboard",
+          "slate": "2026-11-24"
+        }
+      ]
+    },
+    "CFB": {
+      "n": 2,
+      "reasons": {
+        "team_not_on_scoreboard": 2
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-24|X-Sport Goblin-70 Mix Power 2|2",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "CFB",
+          "player": "Kari Ashley",
+          "team": "TCU",
+          "opp": "TTU",
+          "reason": "team_not_on_scoreboard:TCU",
+          "slate": "2026-11-24"
+        },
+        {
+          "ticket_id": "2026-11-24|X-Sport Goblin-70 Mix Power 3|1",
+          "group": "X-Sport Goblin-70 Mix Power 3",
+          "sport": "CFB",
+          "player": "J'Koby Williams",
+          "team": "TTU",
+          "opp": "TCU",
+          "reason": "team_not_on_scoreboard:TTU",
+          "slate": "2026-11-24"
+        }
+      ]
+    },
+    "SOCCER": {
+      "n": 2,
+      "reasons": {
+        "matchup_not_on_scoreboard": 2
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-24|SOCCER Goblin-70 Power 3|1",
+          "group": "SOCCER Goblin-70 Power 3",
+          "sport": "SOCCER",
+          "player": "Jonathan Varane",
+          "team": "QPR",
+          "opp": "NORWICH",
+          "reason": "matchup_not_on_scoreboard:QPR@NORWICH",
+          "slate": "2026-11-24"
+        },
+        {
+          "ticket_id": "2026-11-24|SOCCER Core Power 2 #2|1",
+          "group": "SOCCER Core Power 2 #2",
+          "sport": "SOCCER",
+          "player": "Jonathan Varane",
+          "team": "QPR",
+          "opp": "NORWICH",
+          "reason": "matchup_not_on_scoreboard:QPR@NORWICH",
+          "slate": "2026-11-24"
+        }
+      ]
+    }
+  },
+  "espn_games": {
+    "CBB": [
+      "ALA@BAY",
+      "ARIZ@PROV",
+      "BYU@MISS",
+      "FLA@MILW",
+      "IU@JAX",
+      "LOU@TTU",
+      "MD@TENN",
+      "MIA@TCU",
+      "ORE@SJU",
+      "OSU@VAN"
+    ],
+    "CFB": [
+      "BRO@M-O",
+      "E M@EAG"
+    ],
+    "NBA": [
+      "BOS@CEL",
+      "DAL@DEN",
+      "DET@MAG"
+    ],
+    "NBA1Q": [
+      "BOS@CEL",
+      "DAL@DEN",
+      "DET@MAG"
+    ],
+    "NFL": [],
+    "SOCCER": [
+      "ABE@RAN",
+      "AEK@COMO",
+      "AME@CALI",
+      "ARS@DOR",
+      "ASC@CES",
+      "AVL@GAL",
+      "BEN@EMP",
+      "BET@SLB",
+      "BODO@LAS",
+      "BORO@MID",
+      "BRC@WXM",
+      "BUC@MIL",
+      "CAR@PNE",
+      "CAR@VIC",
+      "CAT@CATANZARO",
+      "CHA@LCN",
+      "CHA@PAL",
+      "DER@WOL",
+      "DUN@HIBS",
+      "ENT@VER",
+      "FCP@FEY",
+      "HOU@SJ",
+      "LENS@RBL",
+      "MNC@NAP",
+      "NOR@QPR",
+      "PAL@SUD",
+      "POR@WHU",
+      "PSV@RMA",
+      "SHU@SOU"
+    ]
+  }
+}

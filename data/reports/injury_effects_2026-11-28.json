@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-28",
+  "prereg": "ml/prereg/injury_effects_2026-10-27.md",
+  "promote": false,
+  "n_snapshots": 6106,
+  "n_out_keys": 447,
+  "n_graded_legs": 0,
+  "cells": [],
+  "notes": [
+    "No graded legs found for this date \u2014 hit-rate cells empty."
+  ],
+  "generated_at": "2026-11-28T10:43:25Z"
+}

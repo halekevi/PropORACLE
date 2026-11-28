@@ -1,6 +1,6 @@
-PropOracle 5AM health — 2026-11-19 05:26:22
-BAD: expect 2026-11-19 got slate_display='2026-11-17'; tickets_bytes=136426; mobile_tickets_missing=True
+PropOracle 5AM health — 2026-11-28 07:21:49
+OK: board date 2026-11-28; tickets=198016 bytes; complete=[cfb1h,cbb,nhl,soccer,tennis,nba,nfl,cfb,nba1q]
 repo: H:\PropORACLE_main_cp
-complete: nfl, soccer
-failed: 
-tickets: H:\PropORACLE_main_cp\ui_runner\data\tickets_latest.json (136426 bytes)
+complete: cfb1h, cbb, nhl, soccer, tennis, nba, nfl, cfb, nba1q
+failed: nba1h
+tickets: H:\PropORACLE_main_cp\ui_runner\templates\tickets_latest.json (198016 bytes)

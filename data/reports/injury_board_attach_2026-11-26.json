@@ -1,0 +1,260 @@
+{
+  "n_board": 22442,
+  "n_matched": 4549,
+  "n_unmatched_log": 17893,
+  "n_out": 2,
+  "n_soft_flag": 422,
+  "n_stale": 17893,
+  "n_minutes_opp": 1345,
+  "injuries_csv": "H:\\PropORACLE_main_cp\\data\\injuries\\injuries_latest.csv",
+  "unmatched_sample": [
+    {
+      "sport": "NFL",
+      "player": "Cairo Santos + Jake Bates",
+      "team": "CHI/DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Cairo Santos + Jake Bates",
+      "team": "CHI/DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Cairo Santos + Jake Bates",
+      "team": "CHI/DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Cairo Santos + Jake Bates",
+      "team": "CHI/DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Javonte Williams + Jahmyr Gibbs",
+      "team": "DAL/DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Javonte Williams + Jahmyr Gibbs",
+      "team": "DAL/DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "CeeDee Lamb + Amon-Ra St. Brown",
+      "team": "DAL/DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Jahmyr Gibbs + Josh Allen",
+      "team": "DET/BUF",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Jahmyr Gibbs + James Cook III",
+      "team": "DET/BUF",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Rome Odunze + Ryan Flournoy",
+      "team": "CHI/DAL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Colston Loveland + Makai Lemon",
+      "team": "CHI/PHI",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Jahmyr Gibbs + Josh Allen + CeeDee Lamb",
+      "team": "DET/BUF/DAL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Jahmyr Gibbs + James Cook III + CeeDee Lamb",
+      "team": "DET/BUF/DAL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Jahmyr Gibbs + James Cook III + Javonte Williams",
+      "team": "DET/BUF/DAL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Jahmyr Gibbs + Josh Allen + Javonte Williams",
+      "team": "DET/BUF/DAL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Amon-Ra St. Brown + Josh Allen",
+      "team": "DET/BUF",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Javonte Williams + Amon-Ra St. Brown",
+      "team": "DAL/DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Sam LaPorta + Dallas Goedert",
+      "team": "DET/PHI",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Jared Goff + Caleb Williams",
+      "team": "DET/CHI",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Amon-Ra St. Brown + Luther Burden III",
+      "team": "DET/CHI",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Jahmyr Gibbs + D'Andre Swift",
+      "team": "DET/CHI",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Cairo Santos + Jake Bates",
+      "team": "CHI/DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Colston Loveland + Jameson Williams",
+      "team": "CHI/DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Cairo Santos + Jake Bates",
+      "team": "CHI/DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Tyler Conklin",
+      "team": "DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Cairo Santos + Jake Bates",
+      "team": "CHI/DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Tyler Conklin",
+      "team": "DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Tyler Conklin",
+      "team": "DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Devin Bush",
+      "team": "CHI",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Malcolm Rodriguez",
+      "team": "DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Derrick Barnes",
+      "team": "DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Devin Bush",
+      "team": "CHI",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "T.J. Edwards",
+      "team": "CHI",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Derrick Barnes",
+      "team": "DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Roger McCreary",
+      "team": "DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Malcolm Rodriguez",
+      "team": "DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Jaylon Johnson",
+      "team": "CHI",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Devin Bush",
+      "team": "CHI",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Devin Bush",
+      "team": "CHI",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NFL",
+      "player": "Austin Booker",
+      "team": "CHI",
+      "reason": "no_injury_row"
+    }
+  ],
+  "sources": {
+    "NFL": "outputs\\2026-11-26\\nfl\\step8_nfl_direction_clean.xlsx",
+    "CFB": "outputs\\2026-11-26\\cfb\\step8_cfb_direction_clean.xlsx",
+    "CBB": "outputs\\2026-11-26\\cbb\\step8_cbb_direction_clean.xlsx",
+    "SOCCER": "outputs\\2026-11-26\\soccer\\step8_soccer_direction_clean.xlsx",
+    "TENNIS": "outputs\\2026-11-26\\tennis\\step8_tennis_direction_clean.xlsx"
+  },
+  "date": "2026-11-26"
+}

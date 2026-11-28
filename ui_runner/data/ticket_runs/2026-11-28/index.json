@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-28",
+  "runs": [
+    {
+      "run_id": "20261128_031803_597552",
+      "generated_at": "2026-11-28 03:18:01 UTC",
+      "archived_at": "2026-11-28T03:19:06.934876+00:00",
+      "source": "pipeline_live_snapshot",
+      "n_slips": 0,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-28/20261128_031803_597552/tickets.json"
+    },
+    {
+      "run_id": "20261128_040921_155615",
+      "generated_at": "2026-11-28 04:09:35 UTC",
+      "archived_at": "2026-11-28T04:09:46.264489+00:00",
+      "source": "pipeline_live_snapshot",
+      "n_slips": 0,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-28/20261128_040921_155615/tickets.json"
+    },
+    {
+      "run_id": "20261128_050758_269759",
+      "generated_at": "2026-11-28 05:08:10 UTC",
+      "archived_at": "2026-11-28T05:09:17.365593+00:00",
+      "source": "pipeline_live_snapshot",
+      "n_slips": 0,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-28/20261128_050758_269759/tickets.json"
+    },
+    {
+      "run_id": "20261128_081036_682694",
+      "generated_at": "2026-11-28 08:10:32 UTC",
+      "archived_at": "2026-11-28T08:11:56.000488+00:00",
+      "source": "pipeline_live_snapshot",
+      "n_slips": 0,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-28/20261128_081036_682694/tickets.json"
+    },
+    {
+      "run_id": "20261128_112857_861351",
+      "generated_at": "2026-11-28 11:28:55 UTC",
+      "archived_at": "2026-11-28T11:33:54.251167+00:00",
+      "source": "pipeline_live_snapshot",
+      "n_slips": 0,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-28/20261128_112857_861351/tickets.json"
+    }
+  ],
+  "latest_run_id": "20261128_112857_861351",
+  "updated_at": "2026-11-28T11:33:54.259217+00:00"
+}

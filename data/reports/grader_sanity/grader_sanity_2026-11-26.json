@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-26",
+  "alerts": [
+    "CFB 2026-11-26: VOID/PENDING share 97% (3092/3195) exceeds 50%",
+    "NFL 2026-11-26: VOID/PENDING share 67% (588/877) exceeds 50%",
+    "MLB 2026-11-26: VOID/PENDING share 100% (477/477) exceeds 50%"
+  ],
+  "n_alerts": 3
+}

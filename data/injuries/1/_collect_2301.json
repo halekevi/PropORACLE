@@ -1,0 +1,135 @@
+{
+  "date": "1",
+  "captured_at": "2026-11-28T04:01:23Z",
+  "hhmm": "2301",
+  "sports": {
+    "NBA": {
+      "n": 95,
+      "path": "data\\injuries\\1\\nba_2301_4.json",
+      "meta": {
+        "sport": "NBA",
+        "sources": {
+          "nba_official_pdf": {
+            "ok": false,
+            "url": "",
+            "slot": "",
+            "n": 0
+          },
+          "espn": {
+            "n": 95
+          }
+        },
+        "n": 95
+      }
+    },
+    "NFL": {
+      "n": 800,
+      "path": "data\\injuries\\1\\nfl_2301_4.json",
+      "meta": {
+        "sport": "NFL",
+        "sources": {
+          "nflverse": {
+            "n": 0
+          },
+          "espn": {
+            "n": 800
+          }
+        },
+        "n": 800
+      }
+    },
+    "NHL": {
+      "n": 120,
+      "path": "data\\injuries\\1\\nhl_2301_4.json",
+      "meta": {
+        "sport": "NHL",
+        "sources": {
+          "espn": {
+            "n": 120
+          }
+        },
+        "n": 120
+      }
+    },
+    "CFB": {
+      "n": 3,
+      "path": "data\\injuries\\1\\cfb_2301_4.json",
+      "meta": {
+        "sport": "CFB",
+        "sources": {
+          "espn": {
+            "n": 3
+          }
+        },
+        "n": 3
+      }
+    },
+    "CBB": {
+      "n": 0,
+      "path": "data\\injuries\\1\\cbb_2301_4.json",
+      "meta": {
+        "sport": "CBB",
+        "sources": {
+          "espn": {
+            "n": 0
+          }
+        },
+        "n": 0
+      }
+    },
+    "SOCCER": {
+      "n": 0,
+      "path": "data\\injuries\\1\\soccer_2301_4.json",
+      "meta": {
+        "sport": "SOCCER",
+        "sources": {
+          "espn": {
+            "n": 0
+          }
+        },
+        "n": 0
+      }
+    },
+    "TENNIS": {
+      "n": 0,
+      "path": "data\\injuries\\1\\tennis_2301_4.json",
+      "meta": {
+        "sport": "TENNIS",
+        "sources": {
+          "espn_draw": {
+            "n": 0
+          }
+        },
+        "n": 0
+      }
+    },
+    "WNBA": {
+      "n": 44,
+      "path": "data\\injuries\\1\\wnba_2301_4.json",
+      "meta": {
+        "sport": "WNBA",
+        "sources": {
+          "espn": {
+            "n": 44
+          }
+        },
+        "n": 44
+      }
+    },
+    "MLB": {
+      "n": 144,
+      "path": "data\\injuries\\1\\mlb_2301_4.json",
+      "meta": {
+        "sport": "MLB",
+        "sources": {
+          "espn": {
+            "n": 144
+          }
+        },
+        "n": 144
+      }
+    }
+  },
+  "latest_csv": "data\\injuries\\injuries_latest.csv",
+  "n_total": 1206
+}

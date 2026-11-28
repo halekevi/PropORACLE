@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-24",
+  "generated_at": "2026-11-24T22:21:18.025300Z",
+  "tickets_path": "H:\\PropORACLE_main_cp\\ui_runner\\templates\\tickets_latest.json",
+  "by_ticket_id": {
+    "2026-11-24|STRONG 3-Leg|1": {
+      "power_min_x": 1.7,
+      "power_first_x": 6.0,
+      "display_min_x": 1.7,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-24|STRONG 3-Leg|1",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-24T10:06:14-05:00"
+    },
+    "2026-11-24|STRONG 3-Leg|2": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-24|STRONG 3-Leg|2",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-24T10:07:12-05:00"
+    },
+    "2026-11-24|STRONG 3-Leg|3": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-24|STRONG 3-Leg|3",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-24T10:08:30-05:00"
+    },
+    "2026-11-24|STRONG 3-Leg|6": {
+      "power_min_x": 1.5,
+      "power_first_x": 6.0,
+      "display_min_x": 1.5,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-24|STRONG 3-Leg|6",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-24T10:12:24-05:00"
+    },
+    "2026-11-24|STRONG 3-Leg|5": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-24|STRONG 3-Leg|5",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-24T10:11:10-05:00"
+    }
+  },
+  "by_leg_sig": {
+    "derrick white|rebounds|over|1.500||jalen suggs|pts+rebs|over|9.500||p.j. washington|points|over|9.500": {
+      "power_min_x": 1.7,
+      "power_first_x": 6.0,
+      "display_min_x": 1.7,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-24|STRONG 3-Leg|1",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-24T10:06:14-05:00"
+    },
+    "ausar thompson|points|over|6.500||jayson tatum|points|over|19.500||tristan da silva|points|over|5.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-24|STRONG 3-Leg|2",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-24T10:07:12-05:00"
+    },
+    "daniss jenkins|points|over|9.500||desmond bane|pts+rebs|over|14.500||neemias queta|rebounds|over|5.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-24|STRONG 3-Leg|3",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-24T10:08:30-05:00"
+    },
+    "franz wagner|pts+rebs+asts|over|29.500||kyshawn george|points|over|9.500||paul reed|points|over|5.500": {
+      "power_min_x": 1.5,
+      "power_first_x": 6.0,
+      "display_min_x": 1.5,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-24|STRONG 3-Leg|6",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-24T10:12:24-05:00"
+    },
+    "anthony davis|points|over|14.500||john collins|points|over|5.500||wendell carter jr.|points|over|6.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-24|STRONG 3-Leg|5",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-24T10:11:10-05:00"
+    }
+  }
+}

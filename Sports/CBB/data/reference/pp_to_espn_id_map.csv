@@ -11,6 +11,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 179402,5107273,2449,damari wheeler thomas,NDSU,name_team,2026-03-16
 180310,5107887,2460,trey campbell,UNI,name_team,2026-03-16
 181135,5107864,328,mason falslev,USU,name_team,2026-03-16
+181231,4895740,344,josh hubbard,MSST,name_team,2026-11-27
 181307,5103630,275,john blackwell,WIS,name_team,2026-03-16
 182692,5178207,2856,dominique daniels,CBU,name_team,2026-03-16
 182904,5106058,248,emanuel sharp,HOU,name_team,2026-03-16
@@ -40,6 +41,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 219209,5177736,356,ben humrichous,ILL,name_team,2026-03-16
 219212,5214642,356,tomislav ivisic,ILL,name_team,2026-03-20
 219387,4432737,12,jaden bradley,ARIZ,name_team,2026-03-20
+219629,4894445,2250,braden huff,GONZ,name_team,2026-11-27
 219722,5060708,194,john mobley,OSU,name_team,2026-03-16
 219869,4684269,356,kylan boswell,ILL,name_team,2026-03-16
 219930,5105624,251,jordan pope,TEX,name_team,2026-03-20
@@ -53,6 +55,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 220744,5105494,328,drake allen,USU,name_team,2026-03-16
 220747,4838704,2460,leon bond,UNI,name_team,2026-03-16
 220749,5241069,2541,elijah mahi,SCU,name_team,2026-03-16
+220821,5061591,156,jackson mcandrew,CREI,name_team,2026-11-27
 220987,4610012,26,eric dailey,UCLA,name_team,2026-03-16
 221498,5061585,150,isaiah evans,DUKE,name_team,2026-03-20
 221781,4870564,66,joshua jefferson,ISU,name_team,2026-03-16
@@ -198,6 +201,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 280136,5176232,258,sam lewis,UVA,name_team,2026-03-16
 280140,4565698,2599,bryce hopkins,SJU,name_team,2026-03-16
 280157,4858604,158,pryce sandfort,NEB,name_team,2026-03-20
+280317,4838723,213,josh reed,PSU,name_team,2026-11-27
 280337,5176359,2541,christian hammond,SCU,name_team,2026-03-16
 280352,5254338,167,jake hall,UNM,name_team,2026-03-21
 280353,5315585,167,tomislav buljan,UNM,name_team,2026-03-21
@@ -239,6 +243,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 282694,5242130,2335,brett decker,LIB,name_team,2026-03-21
 282698,5313012,2250,mario saint supery,GONZ,name_team,2026-03-16
 282970,5248302,66,killyan toure,ISU,name_team,2026-03-16
+283074,4873181,153,jarin stevenson,UNC,name_team,2026-11-27
 283244,5177690,2440,corey camper,NEV,name_team,2026-03-21
 283245,5176317,2440,elijah price,NEV,name_team,2026-03-21
 283248,5106706,2440,tayshawn comer,NEV,name_team,2026-03-21
@@ -251,10 +256,12 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 285201,4702158,2856,martel williams,CBU,name_team,2026-03-16
 285361,5176361,2541,bukky oboye,SCU,name_team,2026-03-20
 286389,5101833,333,amari allen,ALA,name_team,2026-03-16
+286413,5144086,269,nigel james,MARQ,name_team,2026-11-27
 286474,4869770,2599,ian jackson,SJU,name_team,2026-03-16
 286880,5101648,2633,bishop boswell,TENN,name_team,2026-03-20
 286915,5196916,41,braylon mullins,CONN,name_team,2026-03-16
 287004,5174954,12,motiejus krivas,ARIZ,name_team,2026-03-16
+287582,5313924,21,elzie harrington,SDSU,name_team,2026-11-27
 287583,5311896,12,ivan kharchenkov,ARIZ,name_team,2026-03-20
 289283,5195079,328,adlan elamin,USU,name_team,2026-03-16
 289373,5188026,167,luke haupt,UNM,name_team,2026-03-21
@@ -266,10 +273,12 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 289992,5243130,239,isaac williams,BAY,name_team,2026-04-01
 290164,5311842,2294,tate sage,IOWA,name_team,2026-03-27
 290206,5313031,2608,dillan shaw,SMC,name_team,2026-03-16
+290225,5144380,156,austin swartz,CREI,name_team,2026-11-27
 290367,5196946,194,amare bynum,OSU,name_team,2026-03-16
 290562,5037876,2628,micah robinson,TCU,name_team,2026-03-16
 290735,5236223,2439,tyrin jones,UNLV,name_team,2026-03-22
 290740,5176681,61,marcus millender,UGA,name_team,2026-03-16
+290764,5101676,269,royce parham,MARQ,name_team,2026-11-27
 290929,5107242,139,dion brown,SLU,name_team,2026-03-20
 290932,4711258,139,trey green,SLU,name_team,2026-03-20
 290951,4895755,231,asa thomas,FUR,name_team,2026-03-16
@@ -290,6 +299,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 292402,5221321,2641,jaylen petty,TTU,name_team,2026-03-16
 292417,4432196,142,jayden stone,MIZZ,name_only,2026-03-20
 294185,5105855,251,camden heide,TEX,name_team,2026-03-24
+294719,5196920,269,adrien stevens,MARQ,name_team,2026-11-27
 295086,5313914,2440,vaughn weems,NEV,name_team,2026-03-21
 295291,5119063,2440,kaleb lowery,NEV,name_team,2026-03-24
 295348,5176787,2250,emmanuel innocenti,GONZ,name_team,2026-03-16
@@ -370,6 +380,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 307351,4684843,219,tj power,PENN,name_team,2026-03-15
 307368,5240539,2599,ruben prey,SJU,name_team,2026-03-20
 307385,5105840,2006,bowen hardman,AKR,name_team,2026-03-16
+307464,5313925,21,tae simmons,SDSU,name_team,2026-11-27
 307589,307589,2724,tj williams,WICH,name_team,2026-03-15
 307705,5314506,2329,jalen vazquez,LEH,name_team,2026-03-16
 307706,5105827,158,cale jacobsen,NEB,name_team,2026-03-16
@@ -408,12 +419,14 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 360290,4873093,99,dedan thomas,HOU,name_only,2026-11-19
 360293,5108093,2309,delrecco gillespie,HOU,name_only,2026-11-19
 360315,5101660,248,chase mccarty,HOU,name_team,2026-11-19
+360769,5144153,61,kareem stagg,UGA,name_team,2026-11-27
 360838,4873184,84,aiden sherrell,IU,map_transfer,2026-11-20
 360839,5060730,84,jaeden mustaf,IU,map_transfer,2026-11-20
 361542,5313054,265,ace glass,VAN,name_only,2026-11-19
 361543,5174982,158,berke buyuktuncel,VAN,name_only,2026-11-19
 361544,5095154,2,sebastian williams adams,VAN,name_only,2026-11-19
 361731,5144111,2509,antione west,PUR,name_team,2026-11-20
+362364,5176251,21,latrell davis,SDSU,name_team,2026-11-27
 362477,5101664,221,nojus indrusaitis,CAL,name_only,2026-11-19
 362667,4873107,84,darren harris,IU,map_transfer,2026-11-20
 362668,5101623,84,markus burton,IU,map_transfer,2026-11-20

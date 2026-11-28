@@ -2,6 +2,7 @@ player_name,nhl_player_id
 a.j. greer,8478421
 aaron ekblad,8477932
 aatu raty,8482691
+adam beckman,8481550
 adam boqvist,8480871
 adam edstrom,8481726
 adam engstrom,8483686
@@ -22,6 +23,7 @@ adrian kempe,8477960
 akira schmid,8481033
 albert johansson,8481607
 alberts smits,8485957
+aleksander barkov,8477493
 aleksanteri kaskimaki,8483463
 alex bump,8483731
 alex debrincat,8479337
@@ -69,6 +71,7 @@ anthony stolarz,8476932
 anton frondell,8485391
 anton johansson,8483679
 anton lundell,8482113
+anton silaev,8484987
 anze kopitar,8471685
 arber xhekaj,8482964
 arseny gritsyuk,8481721
@@ -80,6 +83,7 @@ artturi lehkonen,8477476
 arturs silovs,8481668
 artyom levshunov,8484783
 arvid soderblom,8482821
+atley calvert,8483833
 auston matthews,8479318
 avery hayes,8482993
 axel sandin-pellikka,8484223
@@ -132,6 +136,7 @@ brent burns,8470613
 brett berard,8482132
 brett howden,8479353
 brett kulak,8476967
+brett leason,8481517
 brett pesce,8477488
 brian dumoulin,8475208
 brock boeser,8478444
@@ -145,6 +150,7 @@ calum ritchie,8484221
 cam fowler,8475764
 cam talbot,8475660
 cam york,8481546
+cameron berg,8482932
 cameron crotty,8480075
 carl grundstrom,8479336
 carson soucy,8477369
@@ -280,6 +286,7 @@ emil andrae,8482126
 emil heineman,8482476
 emil lilleberg,8482929
 emmitt finnie,8484471
+eric pohlkamp,8484421
 eric robinson,8478384
 erik cernak,8478416
 erik gudbranson,8475790
@@ -319,6 +326,8 @@ garnet hathaway,8477903
 garrett wilson,8475253
 gavin brindley,8484149
 gavin mckenna,8486067
+glenn gawdin,8478446
+gregor biber,8485010
 guillaume brisebois,8478465
 gustav forsling,8478055
 gustav nyquist,8474679
@@ -344,6 +353,7 @@ ilya solovyov,8482470
 ilya sorokin,8478009
 isaac howard,8483455
 isac lundestrom,8480806
+isac lundeström,8480806
 isak rosen,8482765
 ivan barbashev,8477964
 ivan demidov,8484984
@@ -446,6 +456,7 @@ john marino,8478507
 john tavares,8475166
 johnathan kovacevic,8480192
 jonas brodin,8476463
+jonas rondbjerg,8480007
 jonas siegenthaler,8478399
 jonatan berggren,8481013
 jonathan aspirot,8481219
@@ -496,6 +507,7 @@ kaiden guhle,8482087
 kailer yamamoto,8479977
 karel vejmelka,8478872
 kasperi kapanen,8477953
+keaton middleton,8479387
 keegan kolesar,8478434
 kent johnson,8482660
 kevin bahl,8480860
@@ -519,6 +531,7 @@ kyle palmieri,8475151
 landon slaggert,8482172
 lane hutson,8483457
 lars eller,8474189
+laurent brossoit,8476316
 lawson crouse,8478474
 leevi meriläinen,8482447
 lenni hameenaho,8484177
@@ -616,6 +629,7 @@ michael rasmussen,8479992
 mika zibanejad,8476459
 mikael backlund,8474150
 mikael granlund,8475798
+mikael pyyhtia,8482451
 mike matheson,8476875
 mike reilly,8476422
 mikey anderson,8479998
@@ -655,6 +669,7 @@ nick seeler,8476372
 nick suzuki,8480018
 nico daws,8482076
 nico hischier,8480002
+nico myatovic,8484201
 nico sturm,8481477
 nicolas deslauriers,8475235
 nicolas hague,8479980
@@ -782,6 +797,7 @@ samuel honzek,8484180
 sandis vilmanis,8483771
 scott laughton,8476872
 scott mayfield,8476429
+scott morrow,8457436
 scott sabourin,8477149
 scott wedgewood,8475809
 sean couturier,8476461
@@ -814,6 +830,7 @@ stefan noesen,8476474
 stephen halliday,8483676
 steven lorentz,8478904
 steven stamkos,8474564
+stian solberg,8484859
 stuart skinner,8479973
 t.j. hughes,8486171
 tage thompson,8479420
@@ -821,6 +838,7 @@ tage thompson + rasmus dahlin,8479420|8480839
 tanner jeannot,8479661
 tanner pearson,8476871
 taylor hall,8447463
+taylor makar,8482953
 taylor raddysh,8479390
 taylor ward,8483406
 teddy blueger,8476927
@@ -854,6 +872,7 @@ troy stecher,8479442
 troy terry,8478873
 ty dellandrea,8480848
 ty emberson,8480834
+ty mueller,8484406
 ty nelson,8483494
 tye kartye,8481789
 tyler bertuzzi,8477479
@@ -894,6 +913,7 @@ vitali pinchuk,8486189
 vitek vanecek,8477970
 vladimir tarasenko,8475765
 vladislav gavrikov,8478882
+vladislav kolyachonok,8481609
 vladislav namestnikov,8476480
 walker duehr,8482652
 warren foegele,8477998
@@ -915,6 +935,7 @@ yanni gourde,8476826
 yaroslav askarov,8482137
 yegor chinakhov,8480271
 yegor sharangovich,8481068
+zac jones,8481708
 zach benson,8484145
 zach bogosian,8474567
 zach dean,8482784

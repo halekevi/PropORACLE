@@ -1,0 +1,357 @@
+{
+  "generated_at": "2026-11-28 05:08:10 UTC",
+  "date": "2026-11-28",
+  "tennis_date": "2026-11-28",
+  "filters": {
+    "tiers": "A,B",
+    "min_hit_rate": 0.72,
+    "min_edge": -0.25,
+    "min_rank": null,
+    "pick_types": "Goblin,Standard",
+    "context_filter": true,
+    "context_min_score": 2,
+    "context_min_l5_sample": 5,
+    "high_conviction": false,
+    "prioritize_ticket_hit": true,
+    "ticket_candidate_sort": "l5_gap",
+    "ticket_gen_starts": 64,
+    "nba_structured_variants": 8,
+    "min_leg_hit_rate": null,
+    "structured_min_leg_hit_rate": null,
+    "tennis_structured_min_leg_hit_rate": 0.72,
+    "max_ticket_legs": 4,
+    "leg_min_hit_by_n": {
+      "2": 0.75,
+      "3": 0.77,
+      "4": 0.79,
+      "5": 0.81,
+      "6": 0.83
+    }
+  },
+  "bankroll": null,
+  "ticket_track": "graded_main",
+  "mode": "main",
+  "groups": [],
+  "hot_legs": 4,
+  "cold_legs": 0,
+  "tier_ev_thresholds": {
+    "strong": 0.068,
+    "ok": 0.068,
+    "marginal": 0.068
+  },
+  "tier_ev_thresholds_by_legs": {
+    "2": {
+      "strong": 0.068,
+      "ok": 0.068,
+      "marginal": 0.068
+    },
+    "3": {
+      "strong": 0.068,
+      "ok": 0.068,
+      "marginal": 0.068
+    }
+  },
+  "tier_ev_percentiles": {
+    "strong": 85.0,
+    "ok": 60.0,
+    "marginal": 35.0
+  },
+  "strong_tier_gates": {
+    "max_legs": 3,
+    "min_p_win_2leg": 0.45,
+    "min_p_win_3leg": 0.35,
+    "min_p_win_4leg": 0.28,
+    "min_p_win_5leg": 0.18,
+    "min_p_win_6leg": 0.12,
+    "max_leg_prob_for_p_win": 0.76,
+    "allow_cross_sport": false,
+    "require_goblin": true,
+    "allow_standard_hot_on_mix": true,
+    "require_tier_ab": true,
+    "require_hot_streak": true
+  },
+  "strong_gate_stats": {
+    "legs_checked": 0,
+    "failed_goblin": 0,
+    "failed_tier": 0,
+    "failed_streak": 0
+  },
+  "main_min_p_win_floor": 0.33,
+  "main_max_slips": 15,
+  "main_exclude_sports": [],
+  "main_rank_mode": "floor_ev",
+  "strong_builder_count": 15,
+  "core_build_count": 8,
+  "slate_exposure_dropped": 27,
+  "slate_exposure_reasons": [
+    "2026-11-28|STRONG 2-Leg|1:nonanchor_cap:desmond bane:1>=1",
+    "2026-11-28|STRONG 2-Leg|2:anchor_cap:bilal coulibaly:1>=1",
+    "2026-11-28|STRONG 2-Leg|3:nonanchor_cap:jalen smith:1>=1",
+    "2026-11-28|STRONG 2-Leg|4:anchor_cap:wendell carter:1>=1",
+    "2026-11-28|STRONG 2-Leg|5:nonanchor_cap:josh giddey:1>=1",
+    "2026-11-28|STRONG 2-Leg|6:nonanchor_cap:alex caruso:1>=1",
+    "2026-11-28|STRONG 2-Leg|7:nonanchor_cap:aj dybantsa:1>=1",
+    "2026-11-28|STRONG 2-Leg|8:nonanchor_cap:ajay mitchell:1>=1",
+    "2026-11-28|STRONG 2-Leg|9:anchor_cap:tristan da silva:1>=1",
+    "2026-11-28|NBA Core Flex 3 #1|1:nonanchor_cap:tre jones:1>=1",
+    "2026-11-28|NFL Core Power 2 #1|1:nonanchor_cap:dane belton:1>=1",
+    "2026-11-28|NBA Core Flex 3 #2|1:same_prop:franz wagner::rebounds::OVER",
+    "2026-11-28|NBA Core Power 2 #2|1:anchor_cap:kyshawn george:1>=1",
+    "2026-11-28|NFL Core Flex 3 #2|1:nonanchor_cap:joe burrow:1>=1",
+    "2026-11-28|NFL Standard 3-Leg #1|1:anchor_cap:deshaun watson:1>=1",
+    "2026-11-28|NFL Standard 3-Leg #1|2:anchor_cap:deshaun watson:1>=1",
+    "2026-11-28|NFL Standard 3-Leg #3|2:nonanchor_cap:woody marks:1>=1",
+    "2026-11-28|NFL Standard 3-Leg #4|1:nonanchor_cap:woody marks:1>=1",
+    "2026-11-28|NFL Standard 3-Leg #4|2:nonanchor_cap:woody marks:1>=1",
+    "2026-11-28|NFL Standard 2-Leg #1|1:anchor_cap:deshaun watson:1>=1",
+    "2026-11-28|NFL Standard 2-Leg #1|2:anchor_cap:deshaun watson:1>=1",
+    "2026-11-28|NFL Standard 2-Leg #2|1:nonanchor_cap:woody marks:1>=1",
+    "2026-11-28|NFL Standard 2-Leg #2|2:nonanchor_cap:woody marks:1>=1",
+    "2026-11-28|NFL Standard 2-Leg #4|1:nonanchor_cap:woody marks:1>=1",
+    "2026-11-28|NFL Standard 2-Leg #4|2:nonanchor_cap:woody marks:1>=1",
+    "2026-11-28|NFL Standard 2-Leg #5|1:same_prop:jameis winston::rush_attempts::OVER",
+    "2026-11-28|NFL Standard 2-Leg #5|2:same_prop:jameis winston::rush_attempts::OVER"
+  ],
+  "player_slip_cap_dropped": 27,
+  "slate_exposure_snapshot": {
+    "aj dybantsa": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "aj dybantsa::pts+rebs::OVER"
+      ]
+    },
+    "ajay mitchell": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "ajay mitchell::assists::OVER"
+      ]
+    },
+    "alex caruso": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "alex caruso::points::OVER"
+      ]
+    },
+    "anthony black": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
+    },
+    "anthony davis": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
+    },
+    "bennett stirtz": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "bennett stirtz::points::OVER"
+      ]
+    },
+    "bilal coulibaly": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "bilal coulibaly::rebounds::OVER"
+      ]
+    },
+    "dane belton": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "dane belton::tackles_ast::OVER"
+      ]
+    },
+    "deshaun watson": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "deshaun watson::pass_rush_yds::OVER"
+      ]
+    },
+    "desmond bane": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "desmond bane::pts+rebs+asts::OVER"
+      ]
+    },
+    "franz wagner": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "franz wagner::rebounds::OVER"
+      ]
+    },
+    "george kittle": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
+    },
+    "isaac okoro": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "isaac okoro::pts+rebs::OVER"
+      ]
+    },
+    "isaiah hartenstein": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "isaiah hartenstein::assists::OVER"
+      ]
+    },
+    "jacoby brissett": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
+    },
+    "jalen smith": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "jalen smith::points::OVER"
+      ]
+    },
+    "jalen suggs": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "jalen suggs::rebounds::OVER"
+      ]
+    },
+    "jameis winston": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "jameis winston::rush_attempts::OVER"
+      ]
+    },
+    "jared mccain": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "jared mccain::points::OVER"
+      ]
+    },
+    "jayden daniels": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 1,
+      "props": [
+        "jayden daniels::pass_attempts::OVER",
+        "jayden daniels::passing_yards::OVER"
+      ]
+    },
+    "jeremy chinn": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "jeremy chinn::tackles_ast::OVER"
+      ]
+    },
+    "joe burrow": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "joe burrow::pass_rush_yds::OVER"
+      ]
+    },
+    "josh giddey": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "josh giddey::assists::OVER"
+      ]
+    },
+    "kenrich williams": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "kenrich williams::points::OVER"
+      ]
+    },
+    "kyshawn george": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "kyshawn george::points::OVER"
+      ]
+    },
+    "matas buzelis": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
+    },
+    "nic claxton": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "nic claxton::points::OVER"
+      ]
+    },
+    "rachaad white": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "rachaad white::rush_attempts::OVER"
+      ]
+    },
+    "shai gilgeous-alexander": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
+    },
+    "trae young": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "trae young::pts+rebs+asts::OVER"
+      ]
+    },
+    "tre jones": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "tre jones::assists::OVER"
+      ]
+    },
+    "tristan da silva": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "tristan da silva::pts+rebs::OVER"
+      ]
+    },
+    "wendell carter": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "wendell carter::assists::OVER"
+      ]
+    },
+    "woody marks": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 1,
+      "props": [
+        "woody marks::longest_rush::OVER",
+        "woody marks::rush_rec_yds::OVER"
+      ]
+    }
+  },
+  "player_slip_cap": 2,
+  "probability_ladder_group_count": 1,
+  "probability_ladder_slip_count": 3,
+  "pool_mode": "high_prob_std_gob",
+  "run_id": "20261128_050758_269759",
+  "schedule_gate_blocked": 12,
+  "preferred_min_payout_x": 1.5,
+  "short_floor_hard_x": 1.5,
+  "short_floor_high_p_win": 0.7,
+  "run_source": "pipeline_live_snapshot",
+  "run_archived_at": "2026-11-28T05:09:17.365593+00:00"
+}

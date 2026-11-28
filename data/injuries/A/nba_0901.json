@@ -1,0 +1,860 @@
+{
+  "sport": "NBA",
+  "date": "A",
+  "captured_at": "2026-11-25T14:01:23Z",
+  "n": 93,
+  "meta": {
+    "sport": "NBA",
+    "sources": {
+      "nba_official_pdf": {
+        "ok": false,
+        "url": "",
+        "slot": "",
+        "n": 0
+      },
+      "espn": {
+        "n": 93
+      }
+    },
+    "n": 93
+  },
+  "rows": [
+    {
+      "player": "Jock Landale",
+      "team": "Atlanta Hawks",
+      "status": "OUT",
+      "injury": "Landale (hip) won't play Sunday against the Pistons.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Asa Newell",
+      "team": "Atlanta Hawks",
+      "status": "OUT",
+      "injury": "Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "CJ McCollum",
+      "team": "Atlanta Hawks",
+      "status": "OUT",
+      "injury": "McCollum (calf) will miss at least four weeks, per Brad Rowland of the Locked On Podcast Network.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Mouhamed Gueye",
+      "team": "Atlanta Hawks",
+      "status": "OUT",
+      "injury": "Gueye (foot) is ready to begin on-court activities and will be re-evaluated in four weeks, Brad Rowland of the Locked On Podcast Network reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Henri Veesaar",
+      "team": "Atlanta Hawks",
+      "status": "OUT",
+      "injury": "Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Mitchell Robinson",
+      "team": "Boston Celtics",
+      "status": "OUT",
+      "injury": "Robinson (illness) is out for Tuesday's game against Washington, Taylor Snow of the Celtics' official site reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Nolan Traore",
+      "team": "Brooklyn Nets",
+      "status": "OUT",
+      "injury": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Ryan Kalkbrenner",
+      "team": "Charlotte Hornets",
+      "status": "GTD",
+      "injury": "Kalkbrenner (hip) is doubtful to play Wednesday against the Bulls.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Dennis Schroder",
+      "team": "Charlotte Hornets",
+      "status": "OUT",
+      "injury": "Schroder (hamstring) is out for Wednesday's game the Bulls.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Sion James",
+      "team": "Charlotte Hornets",
+      "status": "GTD",
+      "injury": "James is probable for Wednesday's game against the Bulls due to general soreness.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Grayson Allen",
+      "team": "Charlotte Hornets",
+      "status": "OUT",
+      "injury": "Allen (concussion) is listed as questionable for Wednesday's game versus Chicago.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Kon Knueppel",
+      "team": "Charlotte Hornets",
+      "status": "OUT",
+      "injury": "Knueppel (hamstring) was diagnosed with a left hamstring strain Sunday and will be re-evaluated in four weeks.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jalen Smith",
+      "team": "Chicago Bulls",
+      "status": "GTD",
+      "injury": "Smith (illness) is listed as questionable for Wednesday's game against the Hornets.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Norman Powell",
+      "team": "Chicago Bulls",
+      "status": "OUT",
+      "injury": "Powell has been diagnosed with a mild right hamstring strain and will be re-evaluated later this week.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Caleb Wilson",
+      "team": "Chicago Bulls",
+      "status": "OUT",
+      "injury": "Wilson (hand) is expected to miss four to six weeks, Shams Charania of ESPN reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Nae'Qwan Tomlin",
+      "team": "Cleveland Cavaliers",
+      "status": "OUT",
+      "injury": "Tomlin (back) will remain on the inactive list for Wednesday's game against the Grizzlies.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Evan Mobley",
+      "team": "Cleveland Cavaliers",
+      "status": "OUT",
+      "injury": "Mobley will receive treatment and participate in rehab after the team confirmed a diagnosis of a right great toe sprain, and he'll be re-evaluated in the next 7-to-10 days.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Tobi Lawal",
+      "team": "Dallas Mavericks",
+      "status": "OUT",
+      "injury": "Lawal (groin) is out for Tuesday's game against Denver.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Dereck Lively II",
+      "team": "Dallas Mavericks",
+      "status": "OUT",
+      "injury": "Head coach Dusty May said Friday that Lively (foot) is moving well and progressing in his recovery, and the big man told May he's \"close\" to returning, Mike Curtis of The Dallas Morning News reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Sergio de Larrea",
+      "team": "Dallas Mavericks",
+      "status": "OUT",
+      "injury": "De Larrea (knee) is listed as out for Wednesday's game against the Warriors.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Tarik Biberovic",
+      "team": "Dallas Mavericks",
+      "status": "OUT",
+      "injury": "Biberovic (heel) is out for Wednesday's game against the Warriors.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Cade Cunningham",
+      "team": "Detroit Pistons",
+      "status": "OUT",
+      "injury": "Cunningham (knee) is listed as out for Tuesday's game against Orlando.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Ebuka Okorie",
+      "team": "Detroit Pistons",
+      "status": "OUT",
+      "injury": "The Pistons announced Tuesday that Okorie (oblique) will miss at least two weeks, per Eric Vincent of ClutchPoints.com.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Taurean Prince",
+      "team": "Detroit Pistons",
+      "status": "OUT",
+      "injury": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Duncan Robinson",
+      "team": "Detroit Pistons",
+      "status": "OUT",
+      "injury": "Robinson (quadriceps) is considered day-to-day as he progresses in his rehab, Eric Vincent of ClutchPoints.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jalen Duren",
+      "team": "Detroit Pistons",
+      "status": "OUT",
+      "injury": "Duren (hamstring) is being assigned to the Motor City Cruise on Wednesday for practice as he ramps up for a return, Eric Vincent of ClutchPoints.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Yaxel Lendeborg",
+      "team": "Golden State Warriors",
+      "status": "GTD",
+      "injury": "Lendeborg is questionable for Wednesday's game against the Kings with an illness.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Brandon Williams",
+      "team": "Golden State Warriors",
+      "status": "OUT",
+      "injury": "Head coach Steve Kerr said Tuesday that Williams (hamstring) is questionable to play Wednesday against the Kings, per Dalton Johnson of NBC Sports Bay Area.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Stephen Curry",
+      "team": "Golden State Warriors",
+      "status": "OUT",
+      "injury": "Curry has been diagnosed with an oblique abdominal tear and will be re-evaluated in two weeks, Shams Charania of ESPN reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Kristaps Porzingis",
+      "team": "Golden State Warriors",
+      "status": "OUT",
+      "injury": "Porzingis announced on his social media that he's stepping away from basketball.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Moses Moody",
+      "team": "Golden State Warriors",
+      "status": "OUT",
+      "injury": "Moody (knee) is progressing toward a potential return between December and January after rupturing his left patellar tendon in March, Anthony Slater of ESPN reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jimmy Butler III",
+      "team": "Golden State Warriors",
+      "status": "OUT",
+      "injury": "Butler (knee) could return sometime between January and February as he continues recovering from a torn right ACL, Anthony Slater of ESPN reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "T.J. McConnell",
+      "team": "Indiana Pacers",
+      "status": "GTD",
+      "injury": "McConnell (hamstring) was recalled from the G League's Noblesville Boom on Tuesday, Shams Charania of ESPN reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Tyrese Haliburton",
+      "team": "Indiana Pacers",
+      "status": "OUT",
+      "injury": "Haliburton (hamstring) was recalled from the G League's Noblesville Boom on Tuesday, Tony East of Forbes.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Aaron Nesmith",
+      "team": "Indiana Pacers",
+      "status": "GTD",
+      "injury": "Nesmith is out for Monday's game against the Thunder due to right foot soreness.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Larry Nance Jr.",
+      "team": "Indiana Pacers",
+      "status": "GTD",
+      "injury": "Nance exited Monday's game against the Thunder due to a sore right ankle and he will not return, Tony East of Forbes.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Ben Sheppard",
+      "team": "Indiana Pacers",
+      "status": "OUT",
+      "injury": "Head coach Rick Carlise confirmed Sheppard will miss \"months\" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Bradley Beal",
+      "team": "LA Clippers",
+      "status": "OUT",
+      "injury": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jordan Miller",
+      "team": "LA Clippers",
+      "status": "OUT",
+      "injury": "Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Austin Reaves",
+      "team": "Los Angeles Lakers",
+      "status": "OUT",
+      "injury": "Coach JJ Redick stated Monday that the team is optimistic Reaves (heel) will return for Friday's game against San Antonio, Daniel Starkand of LakersNation.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Scotty Pippen Jr.",
+      "team": "Memphis Grizzlies",
+      "status": "OUT",
+      "injury": "Pippen (back) is out for Wednesday's game against the Clippers.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Cameron Boozer",
+      "team": "Memphis Grizzlies",
+      "status": "OUT",
+      "injury": "Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jerami Grant",
+      "team": "Memphis Grizzlies",
+      "status": "OUT",
+      "injury": "Grant was diagnosed with a grade 1 left calf strain and will be re-evaluated in two weeks.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "GG Jackson",
+      "team": "Memphis Grizzlies",
+      "status": "OUT",
+      "injury": "Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Richie Saunders",
+      "team": "Memphis Grizzlies",
+      "status": "OUT",
+      "injury": "Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Giannis Antetokounmpo",
+      "team": "Miami Heat",
+      "status": "GTD",
+      "injury": "Antetokounmpo (groin) is questionable for Wednesday's game in Philadelphia.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Donte DiVincenzo",
+      "team": "Minnesota Timberwolves",
+      "status": "OUT",
+      "injury": "DiVincenzo (Achilles) has been cleared for team basketball activities and is targeting a return to game action in January, Jon Krawczynski of The Athletic reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jaylen Clark",
+      "team": "Minnesota Timberwolves",
+      "status": "OUT",
+      "injury": "Clark (hamstring) has been ruled out for the next two weeks.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Anthony Edwards",
+      "team": "Minnesota Timberwolves",
+      "status": "OUT",
+      "injury": "Edwards underwent a successful arthroscopic procedure on his right knee Thursday, the Timberwolves announced.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Trendon Watford",
+      "team": "New Orleans Pelicans",
+      "status": "OUT",
+      "injury": "Watford (ankle) is out for Saturday's game against the Spurs.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Bennedict Mathurin",
+      "team": "New Orleans Pelicans",
+      "status": "OUT",
+      "injury": "Mathurin (foot) has been ruled out for Friday's game against the Thunder.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Dejounte Murray",
+      "team": "New Orleans Pelicans",
+      "status": "OUT",
+      "injury": "Murray (ankle) is out for Friday's game against Memphis.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Miles McBride",
+      "team": "New York Knicks",
+      "status": "GTD",
+      "injury": "McBride (adductor) is listed as questionable for Wednesday's game versus Cleveland.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jordan Clarkson",
+      "team": "New York Knicks",
+      "status": "OUT",
+      "injury": "Clarkson (foot) is out for Wednesday's game against Cleveland.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Josh Hart",
+      "team": "New York Knicks",
+      "status": "GTD",
+      "injury": "Hart (shoulder) is listed as questionable for Wednesday's game against Cleveland.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "OG Anunoby",
+      "team": "New York Knicks",
+      "status": "OUT",
+      "injury": "Anunoby (calf) is out for Wednesday's game against Cleveland.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Karl-Anthony Towns",
+      "team": "New York Knicks",
+      "status": "GTD",
+      "injury": "Towns (knee) is questionable for Wednesday's game against Cleveland.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Nikola Topic",
+      "team": "Oklahoma City Thunder",
+      "status": "OUT",
+      "injury": "Topic (hip) is listed as out for Wednesday's game versus Minnesota.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jaylin Williams",
+      "team": "Oklahoma City Thunder",
+      "status": "OUT",
+      "injury": "Williams (back) is listed as out for Wednesday's game against Minnesota.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Aday Mara",
+      "team": "Oklahoma City Thunder",
+      "status": "OUT",
+      "injury": "Mara (leg) is out for Wednesday's game versus the Timberwolves.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jalen Williams",
+      "team": "Oklahoma City Thunder",
+      "status": "OUT",
+      "injury": "Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Thomas Sorber",
+      "team": "Oklahoma City Thunder",
+      "status": "OUT",
+      "injury": "Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right knee, and he's expected to return to on-court activities in 6-8 weeks, Steve McGehee of News 9 Oklahoma City reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Cason Wallace",
+      "team": "Oklahoma City Thunder",
+      "status": "OUT",
+      "injury": "Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season, Clemente Almanza of USA Today reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Chet Holmgren",
+      "team": "Oklahoma City Thunder",
+      "status": "OUT",
+      "injury": "Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Slam reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jonathan Isaac",
+      "team": "Orlando Magic",
+      "status": "OUT",
+      "injury": "Isaac (knee) is out for Sunday's game against the Wizards.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Izaiyah Nelson",
+      "team": "Orlando Magic",
+      "status": "OUT",
+      "injury": "Head coach Sean Sweeney said Wednesday that Nelson (ankle) has been doing \"some on-court stuff,\" though Sweeney added that the work has been \"minimal,\" Jason Beede of the Orlando Sentinel reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Noah Penda",
+      "team": "Orlando Magic",
+      "status": "OUT",
+      "injury": "Penda (hamstring) is making progress but remains without a timetable to return to game action, Jason Beede of the Orlando Sentinel reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Paolo Banchero",
+      "team": "Orlando Magic",
+      "status": "OUT",
+      "injury": "Banchero is expected to be sidelined for the next four-to-six weeks due to a right high-ankle sprain, Shams Charania of ESPN reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Joel Embiid",
+      "team": "Philadelphia 76ers",
+      "status": "GTD",
+      "injury": "Embiid (illness) is listed as doubtful for Wednesday's game versus Miami.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Ariel Hukporti",
+      "team": "Philadelphia 76ers",
+      "status": "OUT",
+      "injury": "Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Mark Williams",
+      "team": "Phoenix Suns",
+      "status": "OUT",
+      "injury": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Chris Youngblood",
+      "team": "Portland Trail Blazers",
+      "status": "OUT",
+      "injury": "Youngblood (heel) has been ruled out for Saturday's game against the Knicks.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Vit Krejci",
+      "team": "Portland Trail Blazers",
+      "status": "OUT",
+      "injury": "Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Ja Morant",
+      "team": "Portland Trail Blazers",
+      "status": "OUT",
+      "injury": "Head coach Micah Nori said Morant met with a doctor in Los Angeles, who gave him a positive outlook on his recovery from the hamstring injury. While Nori declined to update Morant's timetable, he added Morant \"may not be out for as long as we thought,\" Trail Blazers Insider Sean Highkin reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Shaedon Sharpe",
+      "team": "Portland Trail Blazers",
+      "status": "OUT",
+      "injury": "Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Maxime Raynaud",
+      "team": "Sacramento Kings",
+      "status": "OUT",
+      "injury": "Raynaud (knee) is out for Wednesday's game against the Warriors.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Ben Simmons",
+      "team": "Sacramento Kings",
+      "status": "OUT",
+      "injury": "Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "De'Aaron Fox",
+      "team": "San Antonio Spurs",
+      "status": "GTD",
+      "injury": "Fox (shin) is questionable to play Wednesday's game against the Trail Blazers.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Victor Wembanyama",
+      "team": "San Antonio Spurs",
+      "status": "GTD",
+      "injury": "Wembanyama (back) is questionable for Wednesday's game in Portland.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Dylan Harper",
+      "team": "San Antonio Spurs",
+      "status": "OUT",
+      "injury": "Harper (hip) is expected to miss two to three weeks, Brett Siegel of ClutchPoints.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Tobias Harris",
+      "team": "San Antonio Spurs",
+      "status": "OUT",
+      "injury": "Harris (calf) is likely to be sidelined until early December, per Jeff Garcia of KENS 5 San Antonio.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jayden Quaintance",
+      "team": "San Antonio Spurs",
+      "status": "OUT",
+      "injury": "Quaintance has been around the team but has not yet been cleared for basketball activities, Matt Guzman of SI.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Kawhi Leonard",
+      "team": "Toronto Raptors",
+      "status": "OUT",
+      "injury": "Leonard has begun individual on-court workouts following treatment to address swelling in his left knee, and he will be re-evaluated in one week, Marc J. Spears of ESPN.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Nate Bittle",
+      "team": "Toronto Raptors",
+      "status": "OUT",
+      "injury": "Bittle (foot) has been ruled out for Monday's game against the Bucks, Blake Murphy of Sportsnet.ca reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "RJ Barrett",
+      "team": "Toronto Raptors",
+      "status": "OUT",
+      "injury": "Barrett has been diagnosed with a right hamstring strain and will be re-evaluated in two weeks, Brett Siegel of ClutchPoints.com reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jaxson Hayes",
+      "team": "Utah Jazz",
+      "status": "GTD",
+      "injury": "Hayes (knee) has been ruled out for Monday's game against the Lakers.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jusuf Nurkic",
+      "team": "Utah Jazz",
+      "status": "OUT",
+      "injury": "Nurkic (foot) has been cleared for on-court work and will be re-evaluated in one week.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Lauri Markkanen",
+      "team": "Utah Jazz",
+      "status": "OUT",
+      "injury": "Markkanen has been diagnosed with a non-displaced fracture in his right hand and will be sidelined for at least one month, Shams Charania of ESPN reports.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jaren Jackson Jr.",
+      "team": "Utah Jazz",
+      "status": "OUT",
+      "injury": "Jackson has been diagnosed with a torn MCL in his right knee and will be sidelined for 6-to-8 weeks, per Shams Charania of ESPN.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Tristan Vukcevic",
+      "team": "Washington Wizards",
+      "status": "OUT",
+      "injury": "Vukcevic (hip) has been ruled out for Tuesday's game against Boston.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Reece Beekman",
+      "team": "Washington Wizards",
+      "status": "OUT",
+      "injury": "The Wizards announced Monday that Beekman sustained a right acromioclavicular joint injury and will be re-evaluated in approximately three weeks.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Justin Champagnie",
+      "team": "Washington Wizards",
+      "status": "OUT",
+      "injury": "Champagnie (foot) is expected to miss several months, per Josh Robbins of The Athletic.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    },
+    {
+      "player": "Jamir Watkins",
+      "team": "Washington Wizards",
+      "status": "OUT",
+      "injury": "The Wizards announced Thursday that Watkins has undergone surgery for a torn ACL.",
+      "source": "espn_nba",
+      "captured_at": "2026-11-25T14:01:23Z",
+      "sport": "NBA"
+    }
+  ]
+}

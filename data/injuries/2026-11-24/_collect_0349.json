@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-24",
+  "captured_at": "2026-11-24T08:49:59Z",
+  "hhmm": "0349",
+  "sports": {
+    "NFL": {
+      "n": 800,
+      "path": "data\\injuries\\2026-11-24\\nfl_0349.json",
+      "meta": {
+        "sport": "NFL",
+        "sources": {
+          "nflverse": {
+            "n": 0
+          },
+          "espn": {
+            "n": 800
+          }
+        },
+        "n": 800
+      }
+    },
+    "CFB": {
+      "n": 3,
+      "path": "data\\injuries\\2026-11-24\\cfb_0349.json",
+      "meta": {
+        "sport": "CFB",
+        "sources": {
+          "espn": {
+            "n": 3
+          }
+        },
+        "n": 3
+      }
+    }
+  },
+  "latest_csv": "data\\injuries\\injuries_latest.csv",
+  "n_total": 803
+}

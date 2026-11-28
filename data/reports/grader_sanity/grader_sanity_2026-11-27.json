@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-27",
+  "alerts": [
+    "CFB 2026-11-27: VOID/PENDING share 90% (2382/2636) exceeds 50%",
+    "CFB 2026-11-27: Goblin OVER decided HR 46.3% (81/175) under 50%",
+    "MLB 2026-11-27: VOID/PENDING share 100% (477/477) exceeds 50%"
+  ],
+  "n_alerts": 3
+}
