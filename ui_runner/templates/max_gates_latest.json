@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T17:43:12.243059-05:00",
+ "generated_at": "2026-11-28T20:47:10.327521-05:00",
  "legs": [
   {
    "sport": "NHL",
@@ -240,6 +240,40 @@
    "opp_def_rank": 26
   },
   {
+   "sport": "NHL",
+   "date": "2026-11-29",
+   "player": "Joel Eriksson Ek",
+   "prop": "Shots On Goal",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 1.5,
+   "hold_hit": 78.4,
+   "hold_n": 125,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp not strong vs stat",
+   "season_avg": 3.286,
+   "l5": 5,
+   "l5_vals": "5/5/4/3/2",
+   "own_off_rank": 5,
+   "opp_def_rank": 30
+  },
+  {
+   "sport": "NHL",
+   "date": "2026-11-29",
+   "player": "Sam Rinzel",
+   "prop": "Shots On Goal",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 78.4,
+   "hold_n": 125,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp not strong vs stat",
+   "season_avg": 1.583,
+   "l5": 5,
+   "l5_vals": "1/3/2/6/2",
+   "own_off_rank": 31,
+   "opp_def_rank": 22
+  },
+  {
    "sport": "CBB",
    "date": "2026-11-28",
    "player": "Wes Enis",
@@ -287,7 +321,7 @@
    "season_avg": 13.091,
    "l5": 5,
    "l5_vals": "16/8/8/21/17",
-   "own_off_rank": 3,
+   "own_off_rank": 6,
    "opp_def_rank": 26
   },
   {
@@ -304,7 +338,7 @@
    "season_avg": 13.091,
    "l5": 5,
    "l5_vals": "16/8/8/21/17",
-   "own_off_rank": 3,
+   "own_off_rank": 6,
    "opp_def_rank": 26
   },
   {
@@ -322,7 +356,7 @@
    "l5": 5,
    "l5_vals": "12/18/19/15/15",
    "own_off_rank": 8,
-   "opp_def_rank": 7
+   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -339,7 +373,7 @@
    "l5": 5,
    "l5_vals": "14/8/13/8/9",
    "own_off_rank": 12,
-   "opp_def_rank": 8
+   "opp_def_rank": 7
   },
   {
    "sport": "NFL",
@@ -356,7 +390,7 @@
    "l5": 5,
    "l5_vals": "6/11/11/12/8",
    "own_off_rank": 14,
-   "opp_def_rank": 12
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -373,7 +407,7 @@
    "l5": 5,
    "l5_vals": "2/3/2/3/2",
    "own_off_rank": 14,
-   "opp_def_rank": 12
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -395,6 +429,23 @@
   {
    "sport": "NFL",
    "date": "2026-11-29",
+   "player": "Woody Marks",
+   "prop": "rush_attempts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 6.5,
+   "hold_hit": 83.3,
+   "hold_n": 30,
+   "gate": "L5 4+ \u00b7 season avg 5%+ past line \u00b7 team not weak at stat",
+   "season_avg": 11.889,
+   "l5": 5,
+   "l5_vals": "12/18/19/15/15",
+   "own_off_rank": 8,
+   "opp_def_rank": 8
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
    "player": "Braelon Allen",
    "prop": "rush_attempts",
    "pick_type": "Goblin",
@@ -406,7 +457,7 @@
    "season_avg": 13.091,
    "l5": 5,
    "l5_vals": "16/8/8/21/17",
-   "own_off_rank": 3,
+   "own_off_rank": 6,
    "opp_def_rank": 26
   },
   {
@@ -424,7 +475,7 @@
    "l5": 5,
    "l5_vals": "12/18/19/15/15",
    "own_off_rank": 8,
-   "opp_def_rank": 7
+   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -433,7 +484,7 @@
    "prop": "rush_attempts",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 6.5,
+   "line": 5.5,
    "hold_hit": 83.3,
    "hold_n": 30,
    "gate": "L5 4+ \u00b7 season avg 5%+ past line \u00b7 team not weak at stat",
@@ -441,7 +492,7 @@
    "l5": 5,
    "l5_vals": "12/18/19/15/15",
    "own_off_rank": 8,
-   "opp_def_rank": 7
+   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -463,6 +514,23 @@
   {
    "sport": "NFL",
    "date": "2026-11-29",
+   "player": "Corey Kiner",
+   "prop": "rush_attempts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 5.5,
+   "hold_hit": 83.3,
+   "hold_n": 30,
+   "gate": "L5 4+ \u00b7 season avg 5%+ past line \u00b7 team not weak at stat",
+   "season_avg": 6.667,
+   "l5": 4,
+   "l5_vals": "10/8/7/4/11",
+   "own_off_rank": 2,
+   "opp_def_rank": 15
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
    "player": "Kaelon Black",
    "prop": "rush_attempts",
    "pick_type": "Goblin",
@@ -475,7 +543,7 @@
    "l5": 5,
    "l5_vals": "6/11/11/12/8",
    "own_off_rank": 14,
-   "opp_def_rank": 12
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -667,6 +735,23 @@
   {
    "sport": "NFL",
    "date": "2026-11-29",
+   "player": "Drew Ogletree",
+   "prop": "receptions",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 0.5,
+   "hold_hit": 60.5,
+   "hold_n": 38,
+   "gate": "opp weak vs stat",
+   "season_avg": 0.364,
+   "l5": 3,
+   "l5_vals": "0/1/0/0/2",
+   "own_off_rank": 15,
+   "opp_def_rank": 9
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
    "player": "Ja'Kobi Lane",
    "prop": "receptions",
    "pick_type": "Standard",
@@ -678,8 +763,8 @@
    "season_avg": 1.714,
    "l5": 3,
    "l5_vals": "0/3/0/1/3",
-   "own_off_rank": 32,
-   "opp_def_rank": 12
+   "own_off_rank": 31,
+   "opp_def_rank": 11
   },
   {
    "sport": "NFL",
@@ -751,6 +836,23 @@
   },
   {
    "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Efton Chism III",
+   "prop": "receptions",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 1.5,
+   "hold_hit": 60.5,
+   "hold_n": 38,
+   "gate": "opp weak vs stat",
+   "season_avg": 2.222,
+   "l5": 3,
+   "l5_vals": "0/5/5/1/0",
+   "own_off_rank": 11,
+   "opp_def_rank": 5
+  },
+  {
+   "sport": "NFL",
    "date": "2026-12-03",
    "player": "Blake Corum",
    "prop": "receptions",
@@ -781,7 +883,7 @@
    "l5": 4,
    "l5_vals": "6/2/3/1/1",
    "own_off_rank": 27,
-   "opp_def_rank": 18
+   "opp_def_rank": 19
   },
   {
    "sport": "NFL",
@@ -798,7 +900,7 @@
    "l5": 3,
    "l5_vals": "12/5/0/0/1",
    "own_off_rank": 27,
-   "opp_def_rank": 18
+   "opp_def_rank": 19
   },
   {
    "sport": "NFL",
@@ -900,7 +1002,7 @@
    "l5": 2,
    "l5_vals": "5/7/3/8/4",
    "own_off_rank": 32,
-   "opp_def_rank": 21
+   "opp_def_rank": 22
   },
   {
    "sport": "NFL",
@@ -917,7 +1019,7 @@
    "l5": 3,
    "l5_vals": "6/5/2/3/4",
    "own_off_rank": 32,
-   "opp_def_rank": 21
+   "opp_def_rank": 22
   },
   {
    "sport": "NFL",
@@ -1035,7 +1137,7 @@
    "season_avg": 13.091,
    "l5": 3,
    "l5_vals": "16/8/8/21/17",
-   "own_off_rank": 3,
+   "own_off_rank": 6,
    "opp_def_rank": 26
   },
   {
@@ -1086,7 +1188,7 @@
    "season_avg": 13.091,
    "l5": 3,
    "l5_vals": "16/8/8/21/17",
-   "own_off_rank": 3,
+   "own_off_rank": 6,
    "opp_def_rank": 26
   },
   {
@@ -1171,7 +1273,7 @@
    "season_avg": 6.3,
    "l5": 0,
    "l5_vals": "4/4/10/6/11",
-   "own_off_rank": 5,
+   "own_off_rank": 4,
    "opp_def_rank": 27
   },
   {
@@ -1188,7 +1290,7 @@
    "season_avg": 2.778,
    "l5": 2,
    "l5_vals": "1/1/1/2/2",
-   "own_off_rank": 3,
+   "own_off_rank": 6,
    "opp_def_rank": 26
   },
   {
@@ -1239,7 +1341,7 @@
    "season_avg": 5.714,
    "l5": 4,
    "l5_vals": "7/9/8/8/1",
-   "own_off_rank": 24,
+   "own_off_rank": 27,
    "opp_def_rank": 28
   },
   {
@@ -1256,8 +1358,42 @@
    "season_avg": 8.125,
    "l5": 5,
    "l5_vals": "11/7/11/7/7",
-   "own_off_rank": 24,
+   "own_off_rank": 27,
    "opp_def_rank": 28
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Jaylen Wright",
+   "prop": "rush_attempts",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 3.5,
+   "hold_hit": 60.0,
+   "hold_n": 30,
+   "gate": "opp not strong vs stat",
+   "season_avg": 3.75,
+   "l5": 3,
+   "l5_vals": "5/3/2/6/6",
+   "own_off_rank": 5,
+   "opp_def_rank": 32
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Fernando Mendoza",
+   "prop": "rush_attempts",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 4.5,
+   "hold_hit": 60.0,
+   "hold_n": 30,
+   "gate": "opp not strong vs stat",
+   "season_avg": 2.2,
+   "l5": 1,
+   "l5_vals": "4/6/1/0/0",
+   "own_off_rank": 31,
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -1341,7 +1477,7 @@
    "season_avg": 6.3,
    "l5": 0,
    "l5_vals": "4/4/10/6/11",
-   "own_off_rank": 5,
+   "own_off_rank": 4,
    "opp_def_rank": 27
   },
   {
@@ -1358,25 +1494,8 @@
    "season_avg": 13.091,
    "l5": 3,
    "l5_vals": "16/8/8/21/17",
-   "own_off_rank": 3,
-   "opp_def_rank": 26
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "Jaylen Wright",
-   "prop": "rush_attempts",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 3.5,
-   "hold_hit": 60.0,
-   "hold_n": 30,
-   "gate": "opp not strong vs stat",
-   "season_avg": 3.75,
-   "l5": 3,
-   "l5_vals": "5/3/2/6/6",
    "own_off_rank": 6,
-   "opp_def_rank": 32
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -1477,7 +1596,7 @@
    "season_avg": 13.333,
    "l5": 1,
    "l5_vals": "13/11/9/19/12",
-   "own_off_rank": 24,
+   "own_off_rank": 27,
    "opp_def_rank": 28
   },
   {
@@ -1533,23 +1652,6 @@
   },
   {
    "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "Fernando Mendoza",
-   "prop": "rush_attempts",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 4.5,
-   "hold_hit": 60.0,
-   "hold_n": 30,
-   "gate": "opp not strong vs stat",
-   "season_avg": 2.2,
-   "l5": 1,
-   "l5_vals": "4/6/1/0/0",
-   "own_off_rank": 31,
-   "opp_def_rank": 25
-  },
-  {
-   "sport": "NFL",
    "date": "2026-11-30",
    "player": "Bucky Irving",
    "prop": "rush_attempts",
@@ -1597,7 +1699,7 @@
    "l5": 3,
    "l5_vals": "3/6/10/3/5",
    "own_off_rank": 12,
-   "opp_def_rank": 8
+   "opp_def_rank": 7
   },
   {
    "sport": "NFL",
@@ -1631,7 +1733,7 @@
    "l5": 1,
    "l5_vals": "6/11/11/12/8",
    "own_off_rank": 14,
-   "opp_def_rank": 12
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -1648,7 +1750,7 @@
    "l5": 5,
    "l5_vals": "1/2/0/1/3",
    "own_off_rank": 23,
-   "opp_def_rank": 11
+   "opp_def_rank": 12
   },
   {
    "sport": "NFL",
@@ -1665,7 +1767,7 @@
    "l5": 4,
    "l5_vals": "26/5/10/11/6",
    "own_off_rank": 8,
-   "opp_def_rank": 7
+   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -1716,7 +1818,7 @@
    "l5": 0,
    "l5_vals": "12/18/19/15/15",
    "own_off_rank": 8,
-   "opp_def_rank": 7
+   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -1733,7 +1835,7 @@
    "l5": 1,
    "l5_vals": "6/11/11/12/8",
    "own_off_rank": 14,
-   "opp_def_rank": 12
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -1750,7 +1852,7 @@
    "l5": 3,
    "l5_vals": "14/8/13/8/9",
    "own_off_rank": 12,
-   "opp_def_rank": 8
+   "opp_def_rank": 7
   },
   {
    "sport": "NFL",
@@ -1767,7 +1869,7 @@
    "l5": 2,
    "l5_vals": "3/6/10/3/5",
    "own_off_rank": 12,
-   "opp_def_rank": 8
+   "opp_def_rank": 7
   },
   {
    "sport": "NFL",
@@ -1801,7 +1903,7 @@
    "l5": 5,
    "l5_vals": "1/2/0/1/3",
    "own_off_rank": 23,
-   "opp_def_rank": 11
+   "opp_def_rank": 12
   },
   {
    "sport": "NFL",
@@ -1818,7 +1920,7 @@
    "l5": 4,
    "l5_vals": "26/5/10/11/6",
    "own_off_rank": 8,
-   "opp_def_rank": 7
+   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -1835,7 +1937,7 @@
    "l5": 0,
    "l5_vals": "12/18/19/15/15",
    "own_off_rank": 8,
-   "opp_def_rank": 7
+   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -1852,7 +1954,7 @@
    "l5": 3,
    "l5_vals": "14/8/13/8/9",
    "own_off_rank": 12,
-   "opp_def_rank": 8
+   "opp_def_rank": 7
   },
   {
    "sport": "NFL",
@@ -1903,7 +2005,7 @@
    "l5": 1,
    "l5_vals": "6/11/11/12/8",
    "own_off_rank": 14,
-   "opp_def_rank": 12
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -1988,7 +2090,7 @@
    "l5": 3,
    "l5_vals": "75/40/33/147/104",
    "own_off_rank": 2,
-   "opp_def_rank": 25
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -2022,7 +2124,7 @@
    "l5": 3,
    "l5_vals": "4/0/8/4/0",
    "own_off_rank": 2,
-   "opp_def_rank": 25
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -2039,7 +2141,7 @@
    "l5": 2,
    "l5_vals": "76/14/57/25/46",
    "own_off_rank": 14,
-   "opp_def_rank": 26
+   "opp_def_rank": 24
   },
   {
    "sport": "NFL",
@@ -2073,7 +2175,7 @@
    "l5": 2,
    "l5_vals": "22/22/3/0/0",
    "own_off_rank": 32,
-   "opp_def_rank": 24
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -2107,7 +2209,7 @@
    "l5": 4,
    "l5_vals": "75/40/33/147/104",
    "own_off_rank": 2,
-   "opp_def_rank": 25
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -2277,7 +2379,7 @@
    "l5": 2,
    "l5_vals": "42/23/-3/83/27",
    "own_off_rank": 32,
-   "opp_def_rank": 24
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -2464,7 +2566,7 @@
    "l5": 1,
    "l5_vals": "79/18/25/9/15",
    "own_off_rank": 32,
-   "opp_def_rank": 24
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -2481,7 +2583,7 @@
    "l5": 2,
    "l5_vals": "42/23/-3/83/27",
    "own_off_rank": 32,
-   "opp_def_rank": 24
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -2498,7 +2600,7 @@
    "l5": 2,
    "l5_vals": "22/22/3/0/0",
    "own_off_rank": 32,
-   "opp_def_rank": 24
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -2516,6 +2618,91 @@
    "l5_vals": "6/3/0/23/2",
    "own_off_rank": 15,
    "opp_def_rank": 27
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Devin Singletary",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 11.5,
+   "hold_hit": 58.3,
+   "hold_n": 48,
+   "gate": "opp not strong vs stat",
+   "season_avg": 17.0,
+   "l5": 3,
+   "l5_vals": "5/3/31/41/14",
+   "own_off_rank": 17,
+   "opp_def_rank": 23
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Ameer Abdullah",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 18.5,
+   "hold_hit": 58.3,
+   "hold_n": 48,
+   "gate": "opp not strong vs stat",
+   "season_avg": 8.8,
+   "l5": 1,
+   "l5_vals": "0/0/30/13/0",
+   "own_off_rank": 10,
+   "opp_def_rank": 29
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Tyler Shough",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 18.5,
+   "hold_hit": 58.3,
+   "hold_n": 48,
+   "gate": "opp not strong vs stat",
+   "season_avg": 22.1,
+   "l5": 4,
+   "l5_vals": "34/25/51/7/32",
+   "own_off_rank": 14,
+   "opp_def_rank": 24
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Jacory Croskey-Merritt",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 54.5,
+   "hold_hit": 58.3,
+   "hold_n": 48,
+   "gate": "opp not strong vs stat",
+   "season_avg": 48.833,
+   "l5": 1,
+   "l5_vals": "54/82/15/36/43",
+   "own_off_rank": 22,
+   "opp_def_rank": 28
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Austin Ekeler",
+   "prop": "rushing_yards",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 21.5,
+   "hold_hit": 58.3,
+   "hold_n": 48,
+   "gate": "opp not strong vs stat",
+   "season_avg": 21.429,
+   "l5": 3,
+   "l5_vals": "41/26/16/36/3",
+   "own_off_rank": 22,
+   "opp_def_rank": 28
   },
   {
    "sport": "NFL",
@@ -2643,7 +2830,7 @@
    "prop": "rushing_yards",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 11.5,
+   "line": 10.5,
    "hold_hit": 58.3,
    "hold_n": 48,
    "gate": "opp not strong vs stat",
@@ -2694,7 +2881,7 @@
    "prop": "rushing_yards",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 18.5,
+   "line": 19.5,
    "hold_hit": 58.3,
    "hold_n": 48,
    "gate": "opp not strong vs stat",
@@ -2736,7 +2923,7 @@
    "l5": 3,
    "l5_vals": "75/40/33/147/104",
    "own_off_rank": 2,
-   "opp_def_rank": 25
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -2770,7 +2957,7 @@
    "l5": 3,
    "l5_vals": "4/0/8/4/0",
    "own_off_rank": 2,
-   "opp_def_rank": 25
+   "opp_def_rank": 26
   },
   {
    "sport": "NFL",
@@ -2787,7 +2974,7 @@
    "l5": 2,
    "l5_vals": "76/14/57/25/46",
    "own_off_rank": 14,
-   "opp_def_rank": 26
+   "opp_def_rank": 24
   },
   {
    "sport": "NFL",
@@ -2813,7 +3000,7 @@
    "prop": "rushing_yards",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 18.5,
+   "line": 19.5,
    "hold_hit": 58.3,
    "hold_n": 48,
    "gate": "opp not strong vs stat",
@@ -2821,7 +3008,7 @@
    "l5": 4,
    "l5_vals": "34/25/51/7/32",
    "own_off_rank": 14,
-   "opp_def_rank": 26
+   "opp_def_rank": 24
   },
   {
    "sport": "NFL",
@@ -2881,12 +3068,12 @@
    "prop": "rushing_yards",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 54.5,
+   "line": 53.5,
    "hold_hit": 58.3,
    "hold_n": 48,
    "gate": "opp not strong vs stat",
    "season_avg": 48.833,
-   "l5": 1,
+   "l5": 2,
    "l5_vals": "54/82/15/36/43",
    "own_off_rank": 22,
    "opp_def_rank": 28
@@ -2915,7 +3102,7 @@
    "prop": "rushing_yards",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 21.5,
+   "line": 22.5,
    "hold_hit": 58.3,
    "hold_n": 48,
    "gate": "opp not strong vs stat",
@@ -2957,7 +3144,7 @@
    "l5": 1,
    "l5_vals": "79/18/25/9/15",
    "own_off_rank": 32,
-   "opp_def_rank": 24
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -2974,7 +3161,7 @@
    "l5": 2,
    "l5_vals": "42/23/-3/83/27",
    "own_off_rank": 32,
-   "opp_def_rank": 24
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -3008,7 +3195,7 @@
    "l5": 2,
    "l5_vals": "22/22/3/0/0",
    "own_off_rank": 32,
-   "opp_def_rank": 24
+   "opp_def_rank": 25
   },
   {
    "sport": "NFL",
@@ -3195,23 +3382,6 @@
    "l5": 3,
    "l5_vals": "76/34/70/31/78",
    "own_off_rank": 1,
-   "opp_def_rank": 24
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
-   "player": "Ashton Jeanty",
-   "prop": "rush_rec_yds",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 76.5,
-   "hold_hit": 59.1,
-   "hold_n": 22,
-   "gate": "opp weak vs stat",
-   "season_avg": 87.818,
-   "l5": 1,
-   "l5_vals": "169/64/20/73/76",
-   "own_off_rank": 21,
    "opp_def_rank": 23
   },
   {
@@ -3268,23 +3438,6 @@
   {
    "sport": "NFL",
    "date": "2026-11-29",
-   "player": "Travis Etienne Jr.",
-   "prop": "rush_rec_yds",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 66.5,
-   "hold_hit": 59.1,
-   "hold_n": 22,
-   "gate": "opp weak vs stat",
-   "season_avg": 57.8,
-   "l5": 3,
-   "l5_vals": "76/34/70/31/78",
-   "own_off_rank": 1,
-   "opp_def_rank": 24
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-11-29",
    "player": "Samaje Perine",
    "prop": "rush_rec_yds",
    "pick_type": "Standard",
@@ -3313,7 +3466,7 @@
    "season_avg": 59.333,
    "l5": 2,
    "l5_vals": "77/82/50/43/48",
-   "own_off_rank": 29,
+   "own_off_rank": 30,
    "opp_def_rank": 29
   },
   {
@@ -3330,7 +3483,7 @@
    "season_avg": 32.429,
    "l5": 3,
    "l5_vals": "44/52/34/36/7",
-   "own_off_rank": 29,
+   "own_off_rank": 30,
    "opp_def_rank": 29
   },
   {
@@ -3348,7 +3501,126 @@
    "l5": 1,
    "l5_vals": "169/64/20/73/76",
    "own_off_rank": 21,
+   "opp_def_rank": 24
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Cam Skattebo",
+   "prop": "rush_rec_yds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 97.5,
+   "hold_hit": 59.1,
+   "hold_n": 22,
+   "gate": "opp weak vs stat",
+   "season_avg": 73.778,
+   "l5": 2,
+   "l5_vals": "48/122/121/0/71",
+   "own_off_rank": 24,
+   "opp_def_rank": 27
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Chris Rodriguez Jr.",
+   "prop": "rush_rec_yds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 90.5,
+   "hold_hit": 59.1,
+   "hold_n": 22,
+   "gate": "opp weak vs stat",
+   "season_avg": 31.0,
+   "l5": 0,
+   "l5_vals": "41/5/32/58/55",
+   "own_off_rank": 5,
+   "opp_def_rank": 32
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Travis Etienne Jr.",
+   "prop": "rush_rec_yds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 66.5,
+   "hold_hit": 59.1,
+   "hold_n": 22,
+   "gate": "opp weak vs stat",
+   "season_avg": 57.8,
+   "l5": 3,
+   "l5_vals": "76/34/70/31/78",
+   "own_off_rank": 1,
    "opp_def_rank": 23
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Samaje Perine",
+   "prop": "rush_rec_yds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 40.5,
+   "hold_hit": 59.1,
+   "hold_n": 22,
+   "gate": "opp weak vs stat",
+   "season_avg": 38.5,
+   "l5": 2,
+   "l5_vals": "97/39/43/19/16",
+   "own_off_rank": 7,
+   "opp_def_rank": 28
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Jacory Croskey-Merritt",
+   "prop": "rush_rec_yds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 62.5,
+   "hold_hit": 59.1,
+   "hold_n": 22,
+   "gate": "opp weak vs stat",
+   "season_avg": 59.333,
+   "l5": 2,
+   "l5_vals": "77/82/50/43/48",
+   "own_off_rank": 30,
+   "opp_def_rank": 29
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Austin Ekeler",
+   "prop": "rush_rec_yds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 33.5,
+   "hold_hit": 59.1,
+   "hold_n": 22,
+   "gate": "opp weak vs stat",
+   "season_avg": 32.429,
+   "l5": 4,
+   "l5_vals": "44/52/34/36/7",
+   "own_off_rank": 30,
+   "opp_def_rank": 29
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "Ashton Jeanty",
+   "prop": "rush_rec_yds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 76.5,
+   "hold_hit": 59.1,
+   "hold_n": 22,
+   "gate": "opp weak vs stat",
+   "season_avg": 87.818,
+   "l5": 1,
+   "l5_vals": "169/64/20/73/76",
+   "own_off_rank": 21,
+   "opp_def_rank": 24
   },
   {
    "sport": "NFL",
@@ -3382,7 +3654,7 @@
    "l5": 2,
    "l5_vals": "0/6/0/0/13",
    "own_off_rank": 21,
-   "opp_def_rank": 23
+   "opp_def_rank": 24
   },
   {
    "sport": "NFL",
