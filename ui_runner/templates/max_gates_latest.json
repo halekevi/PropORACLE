@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T22:18:20.563633-05:00",
+ "generated_at": "2026-11-28T23:17:29.474863-05:00",
  "legs": [
   {
    "sport": "NHL",
@@ -254,7 +254,7 @@
    "l5": 5,
    "l5_vals": "5/5/4/3/2",
    "own_off_rank": 5,
-   "opp_def_rank": 30
+   "opp_def_rank": 31
   },
   {
    "sport": "NHL",

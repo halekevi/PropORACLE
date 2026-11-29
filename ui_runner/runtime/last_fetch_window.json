@@ -1,19 +1,31 @@
 {
-  "date": "2026-11-28",
-  "window": "other",
-  "generated_at": "2026-11-28T17:00:22-05:00",
-  "n_pulls_this_window": 1,
-  "n_moved_this_window": 0,
-  "n_moved_from_initial": 1773,
+  "date": "2026-11-29",
+  "window": "9PM",
+  "generated_at": "2026-11-28T23:16:30-05:00",
+  "n_pulls_this_window": 7,
+  "n_moved_this_window": 753,
+  "n_moved_from_initial": 3954,
   "is_initial_stamp": false,
-  "force_payout": false,
-  "rebuild_tickets": false,
-  "new_by_sport": {},
-  "sport_rebuild_triggered": [],
+  "force_payout": true,
+  "rebuild_tickets": true,
+  "new_by_sport": {
+    "NBA": {
+      "new_rows": 1664,
+      "new_prop_types": []
+    },
+    "NFL": {
+      "new_rows": 51,
+      "new_prop_types": []
+    }
+  },
+  "sport_rebuild_triggered": [
+    "NBA",
+    "NFL"
+  ],
   "sport_rebuild_enabled": [
     "TENNIS"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-11-28T16:56:21-05:00",
-  "initial_fetched_at": "2026-11-27T10:35:09-05:00"
+  "latest_fetched_at": "2026-11-28T20:55:17-05:00",
+  "initial_fetched_at": "2026-11-24T01:28:08-05:00"
 }
