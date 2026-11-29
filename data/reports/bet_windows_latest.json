@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T11:37:15-05:00",
+  "generated_at": "2026-11-29T16:40:04-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-11-24T01:28:08-05:00",
@@ -481,8 +481,111 @@
       "window": "10:30",
       "n_props": 27,
       "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-11-29T14:00:11-05:00",
+      "window": "14:00",
+      "n_props": 8988,
+      "n_moved": 468
+    },
+    {
+      "fetched_at": "2026-11-29T16:30:48-05:00",
+      "window": "4:30",
+      "n_props": 6357,
+      "n_moved": 722
+    },
+    {
+      "fetched_at": "2026-11-29T16:31:46-05:00",
+      "window": "4:30",
+      "n_props": 609,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-11-29T16:31:54-05:00",
+      "window": "4:30",
+      "n_props": 298,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-11-29T16:32:02-05:00",
+      "window": "4:30",
+      "n_props": 74,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-11-29T16:32:10-05:00",
+      "window": "4:30",
+      "n_props": 513,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-11-29T16:32:18-05:00",
+      "window": "4:30",
+      "n_props": 136,
+      "n_moved": 3
+    },
+    {
+      "fetched_at": "2026-11-29T16:32:32-05:00",
+      "window": "4:30",
+      "n_props": 1771,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-11-29T16:33:30-05:00",
+      "window": "4:30",
+      "n_props": 267,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-11-29T16:34:19-05:00",
+      "window": "4:30",
+      "n_props": 263,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-11-29T16:34:57-05:00",
+      "window": "4:30",
+      "n_props": 356,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-11-29T16:35:04-05:00",
+      "window": "4:30",
+      "n_props": 3,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-11-29T16:38:48-05:00",
+      "window": "4:30",
+      "n_props": 356,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-11-29T16:40:00-05:00",
+      "window": "4:30",
+      "n_props": 3,
+      "n_moved": 0
     }
   ],
-  "payout_scrapes": [],
+  "payout_scrapes": [
+    {
+      "window": "14:13",
+      "n_scrapes": 1,
+      "median_power_x": 3.25,
+      "min_power_x": 3.25,
+      "max_power_x": 3.25,
+      "first_captured_at": "2026-11-29T14:13:48-05:00",
+      "last_captured_at": "2026-11-29T14:13:48-05:00"
+    },
+    {
+      "window": "14:17",
+      "n_scrapes": 1,
+      "median_power_x": 5.5,
+      "min_power_x": 5.5,
+      "max_power_x": 5.5,
+      "first_captured_at": "2026-11-29T14:17:09-05:00",
+      "last_captured_at": "2026-11-29T14:17:09-05:00"
+    }
+  ],
   "note": "N-correct / To Win only. Line pulls from line_history.db; payouts from CDP jsonl."
 }
