@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29 11:40:23 UTC",
+  "generated_at": "2026-11-29 11:41:55 UTC",
   "date": "2026-11-29",
   "tennis_date": "2026-11-29",
   "filters": {
@@ -8133,14 +8133,11 @@
   "main_rank_mode": "floor_ev",
   "strong_builder_count": 8,
   "core_build_count": 6,
-  "slate_exposure_dropped": 4,
+  "slate_exposure_dropped": 1,
   "slate_exposure_reasons": [
-    "2026-11-29|STRONG 3-Leg|4:nonanchor_cap:ryan conwell:1>=1",
-    "2026-11-29|STRONG 3-Leg|8:nonanchor_cap:victor wembanyama:1>=1",
-    "2026-11-29|STRONG 2-Leg|2:nonanchor_cap:davion mitchell:1>=1",
     "2026-11-29|NFL Standard 3-Leg #1|1:anchor_cap:deshaun watson:1>=1"
   ],
-  "player_slip_cap_dropped": 4,
+  "player_slip_cap_dropped": 1,
   "slate_exposure_snapshot": {
     "andrew wiggins": {
       "anchor_tickets": 1,
@@ -8418,11 +8415,6 @@
         "peyton watson::pts+rebs+asts::OVER",
         "peyton watson::rebounds::OVER"
       ]
-    },
-    "rui hachimura": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
     },
     "ryan conwell": {
       "anchor_tickets": 1,
