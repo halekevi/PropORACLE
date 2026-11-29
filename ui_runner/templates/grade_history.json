@@ -9648,21 +9648,21 @@
   {
     "date": "2026-11-28",
     "track": "strong_standard_shadow",
-    "n_tickets": 10,
+    "n_tickets": 14,
     "wins": 1,
     "guarantees": 0,
-    "losses": 9,
-    "void_loss_ct": 2,
-    "win_rate": 0.1,
-    "avg_ev_predicted": 1.545,
-    "net_per_10": -7.0,
-    "roi_pct": -70.0,
+    "losses": 13,
+    "void_loss_ct": 0,
+    "win_rate": 0.0714,
+    "avg_ev_predicted": 1.5334,
+    "net_per_10": -7.86,
+    "roi_pct": -78.57,
     "strong_tickets": {
       "count": 0,
       "wins": 0
     },
     "ok_tickets": {
-      "count": 10,
+      "count": 14,
       "wins": 1
     },
     "marginal_tickets": {
