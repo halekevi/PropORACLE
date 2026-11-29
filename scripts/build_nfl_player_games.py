@@ -56,7 +56,9 @@ def main() -> int:
     c = c[c["game_date"].notna()]
     c = c.drop_duplicates(["espn_athlete_id", "event_id"], keep="last")
     for s in STATS:
-        c[s] = pd.to_numeric(c[s], errors="coerce") if s in c.columns else float("nan")
+        # Appearance rows only: missing attempt/long cols are 0 on the PP card, not null.
+        series = pd.to_numeric(c[s], errors="coerce") if s in c.columns else pd.Series(float("nan"), index=c.index)
+        c[s] = series.fillna(0.0)
 
     out = pd.DataFrame({
         "team_id": c["team_id"],

@@ -400,10 +400,10 @@ def parse_players(
         "KICK_PTS", "KICK_FG", "KICK_XP", "DEF_INT",
         "PASS_LONG", "RUSH_LONG", "REC_LONG", "REC_TGT", "RUSH_ATT", "RET_APPEAR",
     )
-    _optional_absent = {
-        "PASS_LONG", "RUSH_LONG", "REC_LONG", "REC_TGT", "RUSH_ATT",
-        "PASS_ATT", "PASS_CMP", "PASS_SACKS", "KICK_FG", "KICK_XP", "RET_APPEAR",
-    }
+    # Counting props missing from an ESPN category are 0 on the PP card (not null).
+    # Leaving them absent made L5 skip the game and pull an older non-null instead.
+    # RET_APPEAR is a presence flag only — do not invent it.
+    _optional_absent = {"RET_APPEAR"}
     rows: List[dict] = []
     for row in by_ath.values():
         if not any(row.get(k) not in (None, "") for k in _stat_keys):
@@ -420,6 +420,16 @@ def parse_players(
 def game_played_for_prop(g: dict, prop: str) -> bool:
     """True when this cached game should count toward L5/L10 (prop stat exists or any CFB stat)."""
     if prop and prop_value(prop, g) is not None:
+        return True
+    # ESPN game-log zero fills and returner-only boxes are real appearances with all 0s.
+    try:
+        if float(g.get("MIN", 0) or 0) > 0:
+            return True
+    except (TypeError, ValueError):
+        pass
+    if str(g.get("SOURCE", "")).strip().lower() == "espn_gamelog":
+        return True
+    if float(g.get("RET_APPEAR", 0) or 0) != 0:
         return True
     return any(
         float(g.get(k, 0) or 0) != 0
@@ -518,32 +528,33 @@ def prop_value(prop_norm: str, r: dict) -> Optional[float]:
         "completions": _pass_count(r, "PASS_CMP"),
         "pass_att": _pass_count(r, "PASS_ATT"),
         "pass_attempts": _pass_count(r, "PASS_ATT"),
-        "rush_att": r.get("RUSH_ATT"),
-        "rush_attempts": r.get("RUSH_ATT"),
+        # Missing attempt/long cols on an appearance row are 0 (PP card), not null.
+        "rush_att": _stat_num(r, "RUSH_ATT"),
+        "rush_attempts": _stat_num(r, "RUSH_ATT"),
         "interceptions_thrown": r.get("PASS_INT"),
         "interceptions": r.get("PASS_INT") or r.get("DEF_INT"),
         "sacks": r.get("SACK"),
-        "sacks_taken": r.get("PASS_SACKS"),
+        "sacks_taken": _stat_num(r, "PASS_SACKS"),
         "tackles": r.get("TACK_TOT"),
         "tackles_assists": r.get("TACK_TOT"),
         "tackles_ast": r.get("TACK_TOT"),
         "kicking_points": r.get("KICK_PTS"),
         "kick_pts": r.get("KICK_PTS"),
-        "pat_made": r.get("KICK_XP"),
-        "fg_made": r.get("KICK_FG"),
-        "extra_points": r.get("KICK_XP"),
-        "field_goals": r.get("KICK_FG"),
+        "pat_made": _stat_num(r, "KICK_XP"),
+        "fg_made": _stat_num(r, "KICK_FG"),
+        "extra_points": _stat_num(r, "KICK_XP"),
+        "field_goals": _stat_num(r, "KICK_FG"),
         "player_td": _stat_num(r, "PASS_TD") + _stat_num(r, "RUSH_TD") + _stat_num(r, "REC_TD"),
         "player_tds": _stat_num(r, "PASS_TD") + _stat_num(r, "RUSH_TD") + _stat_num(r, "REC_TD"),
         "pass_rush_yds": _stat_num(r, "PASS_YDS") + _stat_num(r, "RUSH_YDS"),
         "rush_rec_yds": _stat_num(r, "RUSH_YDS") + _stat_num(r, "REC_YDS"),
-        "pass_long": r.get("PASS_LONG"),
-        "rush_long": r.get("RUSH_LONG"),
-        "rec_long": r.get("REC_LONG"),
-        "longest_reception": r.get("REC_LONG"),
-        "longest_completion": r.get("PASS_LONG"),
-        "longest_rush": r.get("RUSH_LONG"),
-        "rec_tgt": r.get("REC_TGT"),
+        "pass_long": _stat_num(r, "PASS_LONG"),
+        "rush_long": _stat_num(r, "RUSH_LONG"),
+        "rec_long": _stat_num(r, "REC_LONG"),
+        "longest_reception": _stat_num(r, "REC_LONG"),
+        "longest_completion": _stat_num(r, "PASS_LONG"),
+        "longest_rush": _stat_num(r, "RUSH_LONG"),
+        "rec_tgt": _stat_num(r, "REC_TGT"),
         "fantasy": fantasy(r),
         "rush_yards_per_carry": _rush_yards_per_carry(r),
         "yards_per_carry": _rush_yards_per_carry(r),
@@ -557,15 +568,15 @@ def prop_value(prop_norm: str, r: dict) -> Optional[float]:
     if "fantasy" in p:
         return fantasy(r)
     if "longest" in p and "completion" in p:
-        return r.get("PASS_LONG")
+        return _stat_num(r, "PASS_LONG")
     if "longest" in p and "rush" in p:
-        return r.get("RUSH_LONG")
+        return _stat_num(r, "RUSH_LONG")
     if "longest" in p and ("rec" in p or "reception" in p):
-        return r.get("REC_LONG")
+        return _stat_num(r, "REC_LONG")
     if "target" in p:
-        return r.get("REC_TGT")
+        return _stat_num(r, "REC_TGT")
     if "rush" in p and ("att" in p or "attempt" in p):
-        return r.get("RUSH_ATT")
+        return _stat_num(r, "RUSH_ATT")
     if "pass" in p and ("att" in p or "attempt" in p) and "td" not in p:
         return _pass_count(r, "PASS_ATT")
     if "rush" in p and "rec" in p and "yd" in p:
@@ -1005,6 +1016,15 @@ def build_player_histories(
             print(f"  [CACHE] Save failed: {e}")
 
     # Phase 4: build sorted, deduplicated histories (newest-first)
+    # Old cache rows left attempt/long cols blank; PP cards count those as 0.
+    _zero_if_blank = (
+        "PASS_LONG", "RUSH_LONG", "REC_LONG", "REC_TGT", "RUSH_ATT",
+        "PASS_ATT", "PASS_CMP", "PASS_SACKS", "KICK_FG", "KICK_XP",
+    )
+    for rr in all_rows:
+        for k in _zero_if_blank:
+            if rr.get(k) in (None, "", "nan", "NaN", "None"):
+                rr[k] = 0.0
     raw_by_aid:  Dict[Tuple[str,str], List[dict]] = {}
     raw_by_name: Dict[Tuple[str,str], List[dict]] = {}
     for rr in all_rows:
