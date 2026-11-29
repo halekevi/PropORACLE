@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date": "2026-11-28",
-  "generated_at": "2026-11-28T13:09:37.966561Z",
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T19:41:37.717805Z",
   "rows": [
     {
       "date": "2026-11-24",
@@ -4433,6 +4433,83 @@
       "_dedupe_key": "2026-08-25|george kirby|hits allowed|over|3.500||taj bradley|earned runs allowed|over|0.500||will warren|hits allowed|over|2.500|1.4"
     },
     {
+      "date": "2026-11-29",
+      "n_legs": "3",
+      "leg_composition": "0S+3G+0D",
+      "goblin_deltas": [
+        "2",
+        "2",
+        "2"
+      ],
+      "demon_deltas": [],
+      "power_payout_x": "3.25",
+      "flex_payout_x": "2.25",
+      "flex_n_correct": {
+        "3": 2.25,
+        "2": 0.75
+      },
+      "legs": [
+        {
+          "player": "Brandon Ingram",
+          "prop": "Points",
+          "sport": "NBA",
+          "pick_type": "Goblin",
+          "direction": "OVER",
+          "line": 17.5,
+          "standard_line": 19.5,
+          "gap": 2.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        },
+        {
+          "player": "Aaron Gordon",
+          "prop": "Pts+Rebs+Asts",
+          "sport": "NBA",
+          "pick_type": "Goblin",
+          "direction": "OVER",
+          "line": 17.5,
+          "standard_line": 19.5,
+          "gap": 2.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        },
+        {
+          "player": "Christian Braun",
+          "prop": "Pts+Rebs",
+          "sport": "NBA",
+          "pick_type": "Goblin",
+          "direction": "OVER",
+          "line": 14.5,
+          "standard_line": 16.5,
+          "gap": 2.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        }
+      ],
+      "source": "live_cdp",
+      "notes": "ladder_fill probe (never submitted); ticket_id=LF-2026-11-29-10; sports=NBA; CDP power_min_x Min Guarantee",
+      "ticket_id": "LF-2026-11-29-10",
+      "captured_at": "2026-11-29T14:13:48-05:00",
+      "first_captured_at": "2026-11-29T14:13:48-05:00",
+      "last_captured_at": "2026-11-29T14:13:48-05:00",
+      "window": "14:13",
+      "_dedupe_key": "2026-11-29|aaron gordon|pts+rebs+asts|over|17.500||brandon ingram|points|over|17.500||christian braun|pts+rebs|over|14.500|3.25",
+      "probe": "ladder_fill",
+      "standard_line_source": "sibling"
+    },
+    {
       "date": "2026-07-12",
       "n_legs": "3",
       "leg_composition": "0S+3G+0D",
@@ -4908,6 +4985,83 @@
       "notes": "ticket_id=2026-07-13|LADDER_VAL|discover|40; sports=WNBA; CDP power_min_x Min Guarantee",
       "ticket_id": "2026-07-13|LADDER_VAL|discover|40",
       "_dedupe_key": "2026-07-13|allisha gray|points|over|14.500||alyssa thomas|points|over|13.500|1.9"
+    },
+    {
+      "date": "2026-11-29",
+      "n_legs": "3",
+      "leg_composition": "1S+1G+1D",
+      "goblin_deltas": [
+        "1"
+      ],
+      "demon_deltas": [
+        "1"
+      ],
+      "power_payout_x": "5.5",
+      "flex_payout_x": "3.6",
+      "flex_n_correct": {
+        "3": 3.6,
+        "2": 1.0
+      },
+      "legs": [
+        {
+          "player": "John Collins",
+          "prop": "Points",
+          "sport": "NBA",
+          "pick_type": "Demon",
+          "direction": "OVER",
+          "line": 12.5,
+          "standard_line": 11.5,
+          "gap": 1.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        },
+        {
+          "player": "Dylan Harper",
+          "prop": "Pts+Rebs+Asts",
+          "sport": "NBA",
+          "pick_type": "Goblin",
+          "direction": "OVER",
+          "line": 21.5,
+          "standard_line": 22.5,
+          "gap": 1.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        },
+        {
+          "player": "Daniss Jenkins",
+          "prop": "3-PT Attempted",
+          "sport": "NBA",
+          "pick_type": "Standard",
+          "direction": "OVER",
+          "line": 6.0,
+          "standard_line": 6.0,
+          "gap": 0.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        }
+      ],
+      "source": "live_cdp",
+      "notes": "ladder_fill probe (never submitted); ticket_id=LF-2026-11-29-12; sports=NBA; CDP power_min_x Min Guarantee",
+      "ticket_id": "LF-2026-11-29-12",
+      "captured_at": "2026-11-29T14:17:09-05:00",
+      "first_captured_at": "2026-11-29T14:17:09-05:00",
+      "last_captured_at": "2026-11-29T14:17:09-05:00",
+      "window": "14:17",
+      "_dedupe_key": "2026-11-29|daniss jenkins|3-pt attempted|over|6.000||dylan harper|pts+rebs+asts|over|21.500||john collins|points|over|12.500|5.5",
+      "probe": "ladder_fill",
+      "standard_line_source": "sibling"
     },
     {
       "date": "2026-11-24",
