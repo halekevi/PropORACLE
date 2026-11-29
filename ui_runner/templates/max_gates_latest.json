@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T07:29:04.390645-05:00",
+ "generated_at": "2026-11-29T09:44:08.196752-05:00",
  "legs": [
   {
    "sport": "NHL",
@@ -1151,9 +1151,9 @@
    "hold_hit": 60.0,
    "hold_n": 30,
    "gate": "opp not strong vs stat",
-   "season_avg": 8.125,
-   "l5": 5,
-   "l5_vals": "11/7/11/7/7",
+   "season_avg": 7.222,
+   "l5": 4,
+   "l5_vals": "0/11/7/11/7",
    "own_off_rank": 27,
    "opp_def_rank": 28
   },
@@ -1338,9 +1338,26 @@
    "hold_hit": 60.0,
    "hold_n": 30,
    "gate": "opp not strong vs stat",
-   "season_avg": 3.833,
+   "season_avg": 3.286,
    "l5": 2,
-   "l5_vals": "0/7/6/3/3",
+   "l5_vals": "0/0/7/6/3",
+   "own_off_rank": 4,
+   "opp_def_rank": 27
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-11-29",
+   "player": "LeQuint Allen Jr.",
+   "prop": "rush_attempts",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 1.5,
+   "hold_hit": 60.0,
+   "hold_n": 30,
+   "gate": "opp not strong vs stat",
+   "season_avg": 0.333,
+   "l5": 0,
+   "l5_vals": "0/1/0/1/0",
    "own_off_rank": 4,
    "opp_def_rank": 27
   },
