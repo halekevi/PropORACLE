@@ -16,9 +16,7 @@ DEFAULT_THRESHOLD = 40
 # ESPN box parse does not emit these; they stay NO_ACTUAL by design and must not
 # trip the 5AM regrade loop.
 _EXPECTED_NO_ACTUAL_PROPS = {
-    "longestreception",
-    "longestrush",
-    "longestcompletion",
+    # ESPN / drive parse still does not cover these.
     "fantasyscore",
     "fantasy",
     "consecutivepasscompletions",

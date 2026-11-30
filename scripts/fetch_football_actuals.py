@@ -51,13 +51,16 @@ _STAT_ROWS: list[tuple[str, str, str]] = [
     ("passing", "C", "completions"),
     ("passing", "CMP", "completions"),
     ("passing", "INT", "interceptions"),
+    ("passing", "LONG", "longest_completion"),  # rare; usually missing on NFL/CFB box
     ("rushing", "YDS", "rushing_yards"),
     ("rushing", "TD", "rushing_tds"),
     ("rushing", "CAR", "rushing_attempts"),
+    ("rushing", "LONG", "longest_rush"),
     ("receiving", "YDS", "receiving_yards"),
     ("receiving", "REC", "receptions"),
     ("receiving", "TD", "receiving_tds"),
     ("receiving", "TGTS", "targets"),
+    ("receiving", "LONG", "longest_reception"),
     ("defensive", "TOT", "tackles_assists"),
     ("defensive", "SACK", "sacks"),
     ("defensive", "SACKS", "sacks"),
@@ -65,7 +68,14 @@ _STAT_ROWS: list[tuple[str, str, str]] = [
     ("kicking", "PTS", "kicking_points"),
     ("kicking", "FG", "fg_made"),
     ("kicking", "XP", "pat_made"),
+    ("kicking", "LONG", "longest_fg_made"),
 ]
+
+# Pass-reception play text: "F.Mendoza pass ... for 23 yards"
+_PASS_LONG_RE = re.compile(
+    r"([A-Z])\.([A-Za-z][A-Za-z'\-]+).*?\bpass\b.*?for (-?\d+) yards",
+    re.IGNORECASE,
+)
 
 # Categories whose TD count toward anytime / player_touchdowns (not passing TDs).
 _SCORING_TD_CATS = frozenset(
@@ -143,6 +153,52 @@ def _espn_get_json(urls: list[str]) -> dict | None:
     return None
 
 
+def _abbr_key(full_name: str) -> str:
+    """Map 'Deshaun Watson' -> 'd.watson' for drive-play matching."""
+    parts = re.sub(r"[^A-Za-z0-9 ]", " ", str(full_name or "")).split()
+    if len(parts) < 2:
+        return ""
+    return f"{parts[0][0].lower()}.{parts[-1].lower()}"
+
+
+def _parse_longest_completions(summary: dict, passers: dict[str, tuple[str, str]]) -> list[dict]:
+    """ESPN pass box usually has no LONG column — take max completed pass yards from drives.
+
+    Uses box-score passer full names (keyed by F.Last) so board matching stays on display names.
+    Skips penalty plays; when play-by-play and box disagree, box still wins for rush/rec LONG.
+    """
+    if not passers:
+        return []
+    best: dict[str, float] = {}
+    for drive in (summary.get("drives") or {}).get("previous") or []:
+        if not isinstance(drive, dict):
+            continue
+        for play in drive.get("plays") or []:
+            if not isinstance(play, dict) or play.get("isPenalty"):
+                continue
+            text = str(play.get("text") or "")
+            m = _PASS_LONG_RE.search(text)
+            if not m:
+                continue
+            key = f"{m.group(1).lower()}.{m.group(2).lower()}"
+            if key not in passers:
+                continue
+            try:
+                yds = float(m.group(3))
+            except ValueError:
+                continue
+            if yds < 0:
+                continue
+            best[key] = max(best.get(key, 0.0), yds)
+    rows = []
+    for key, yds in best.items():
+        name, team = passers[key]
+        rows.append(
+            {"player": name, "team": team, "prop_type": "longest_completion", "actual": yds}
+        )
+    return rows
+
+
 def _parse_box(summary: dict) -> list[dict]:
     rows: list[dict] = []
     # Scoring TDs (rush/rec/return/def) for player_touchdowns / anytime_td.
@@ -150,6 +206,8 @@ def _parse_box(summary: dict) -> list[dict]:
     # props grade as MISS instead of NO_ACTUAL when the player played but did not score.
     td_totals: dict[tuple[str, str], float] = {}
     seen_athletes: set[tuple[str, str]] = set()
+    passers: dict[str, tuple[str, str]] = {}
+    has_box_pass_long = False
 
     box = summary.get("boxscore") or {}
     for team_block in box.get("players") or []:
@@ -194,6 +252,9 @@ def _parse_box(summary: dict) -> list[dict]:
                                 "actual": att,
                             }
                         )
+                    ak = _abbr_key(name)
+                    if ak:
+                        passers[ak] = (name, team)
 
                 for gcat, label, prop_type in _STAT_ROWS:
                     if gcat not in cat:
@@ -201,6 +262,13 @@ def _parse_box(summary: dict) -> list[dict]:
                     val = _num(stat_map.get(label.upper()))
                     if val is None:
                         continue
+                    # Longest FG is undefined with zero makes — never emit 0.
+                    if prop_type == "longest_fg_made":
+                        fg_made = _num(stat_map.get("FG"))
+                        if fg_made is None or fg_made <= 0:
+                            continue
+                    if prop_type == "longest_completion":
+                        has_box_pass_long = True
                     rows.append(
                         {
                             "player": name,
@@ -234,6 +302,9 @@ def _parse_box(summary: dict) -> list[dict]:
                 "actual": 1.0 if td >= 1 else 0.0,
             }
         )
+    # Prefer box LONG when present; otherwise max completed pass from drive text.
+    if not has_box_pass_long:
+        rows.extend(_parse_longest_completions(summary, passers))
     return rows
 
 
