@@ -2,73 +2,106 @@
   "nba": {
     "slate": {
       "exists": true,
-      "modified": "2026-11-29 11:41:55"
+      "modified": "2026-11-30 05:31:15",
+      "no_slate": false
     }
   },
   "nba1h": {
     "slate": {
-      "exists": true,
-      "modified": "2026-11-29 11:41:55"
+      "exists": false,
+      "modified": "",
+      "no_slate": true
     }
   },
   "nba1q": {
     "slate": {
-      "exists": true,
-      "modified": "2026-11-29 11:41:55"
+      "exists": false,
+      "modified": "",
+      "no_slate": true
     }
   },
   "cbb": {
     "slate": {
       "exists": true,
-      "modified": "2026-11-29 11:41:55"
+      "modified": "2026-11-30 05:31:15",
+      "no_slate": false
     }
   },
   "cfb": {
     "slate": {
       "exists": false,
-      "modified": ""
+      "modified": "",
+      "no_slate": true
     }
   },
   "nhl": {
     "slate": {
       "exists": true,
-      "modified": "2026-11-29 11:41:55"
+      "modified": "2026-11-30 05:31:15",
+      "no_slate": false
     }
   },
   "soccer": {
     "slate": {
-      "exists": true,
-      "modified": "2026-11-29 11:41:55"
+      "exists": false,
+      "modified": "",
+      "no_slate": true
     }
   },
   "mlb": {
     "slate": {
-      "exists": true,
-      "modified": "2026-11-29 11:41:55"
+      "exists": false,
+      "modified": "",
+      "no_slate": true
     }
   },
   "nfl": {
     "slate": {
       "exists": true,
-      "modified": "2026-11-29 11:41:55"
+      "modified": "2026-11-30 05:31:15",
+      "no_slate": false
     }
   },
   "tennis": {
     "slate": {
       "exists": true,
-      "modified": "2026-11-29 11:41:55"
+      "modified": "2026-11-30 05:31:15",
+      "no_slate": false
+    }
+  },
+  "golf": {
+    "slate": {
+      "exists": false,
+      "modified": "",
+      "no_slate": true
     }
   },
   "wnba": {
     "slate": {
-      "exists": true,
-      "modified": "2026-11-29 11:41:55"
+      "exists": false,
+      "modified": "",
+      "no_slate": true
+    }
+  },
+  "wnba1h": {
+    "slate": {
+      "exists": false,
+      "modified": "",
+      "no_slate": true
+    }
+  },
+  "wnba1q": {
+    "slate": {
+      "exists": false,
+      "modified": "",
+      "no_slate": true
     }
   },
   "combined": {
     "slate": {
       "exists": true,
-      "modified": "2026-11-29 11:41:55"
+      "modified": "2026-11-30 05:31:15",
+      "no_slate": false
     }
   }
 }
