@@ -2350,6 +2350,29 @@ body > nav.snav.glass-card {
         #props-board table.pb-table tr.pb-max-gate > td:first-child{box-shadow:inset 3px 0 0 var(--green);}
         #props-board table.pb-table tr.pb-flag-multi td.pb-player::after{content:" · multi";opacity:.55;font-size:9px;}
         #props-board .pb-na{opacity:.45;font-style:italic;}
+        #props-board .pb-grades-ledger{
+          margin:0 0 10px;padding:8px 10px;border:1px solid rgba(212,175,55,.18);
+          background:rgba(0,0,0,.22);font-size:11px;line-height:1.45;color:var(--muted);
+        }
+        #props-board .pb-ledger-title{color:var(--text);font-size:11px;margin:0 0 4px;letter-spacing:.04em;}
+        #props-board .pb-ledger-note{opacity:.55;font-size:10px;margin-left:4px;}
+        #props-board .pb-ledger-line{margin:2px 0;}
+        #props-board .pb-ledger-k{
+          display:inline-block;min-width:3.4em;font-weight:600;letter-spacing:.06em;font-size:10px;
+        }
+        #props-board .pb-ledger-line.pb-keep .pb-ledger-k{color:#9fd8a7;}
+        #props-board .pb-ledger-line.pb-fade .pb-ledger-k{color:#f0a070;}
+        #props-board .pb-ledger-line.pb-watch .pb-ledger-k{color:#c8c0a0;}
+        #props-board .pb-badge{
+          display:inline-block;font-size:9px;letter-spacing:.04em;padding:1px 5px;
+          border:1px solid rgba(255,255,255,.12);white-space:nowrap;
+        }
+        #props-board .pb-badge-keep{color:#9fd8a7;border-color:rgba(125,255,203,.35);}
+        #props-board .pb-badge-fade{color:#f0a070;border-color:rgba(240,160,112,.35);}
+        #props-board .pb-badge-watch{color:#c8c0a0;border-color:rgba(200,192,160,.28);}
+        #props-board table.pb-table tr.pb-tag-keep > td:first-child{box-shadow:inset 3px 0 0 rgba(125,255,203,.55);}
+        #props-board table.pb-table tr.pb-tag-fade > td:first-child{box-shadow:inset 3px 0 0 rgba(240,160,112,.45);}
+        #props-board table.pb-table td.pb-tag-cell{width:52px;padding:4px 3px;}
         #props-board .pb-player-link{
           -webkit-appearance:none;appearance:none;background:none;border:0;padding:0;margin:0;
           font:inherit;color:var(--accent);cursor:pointer;text-align:left;
@@ -2443,15 +2466,18 @@ body > nav.snav.glass-card {
       <div class="pb-groups" id="pb-groups"></div>
       <div class="pb-filters">
         <div class="pb-filters-row">
-          <label><input type="checkbox" id="pb-l5-5" checked> L5 = 5/5</label>
+          <label><input type="checkbox" id="pb-l5-5"> L5 = 5/5</label>
           <label><input type="checkbox" id="pb-l5-4"> L5 = 4/5</label>
           <label><input type="checkbox" id="pb-l10-8"> L10 ≥ 8</label>
         </div>
         <div class="pb-filters-row">
+          <label><input type="checkbox" id="pb-grades-keep"> Grades KEEP only</label>
+          <label><input type="checkbox" id="pb-grades-hide-fade"> Hide FADE</label>
           <label><input type="checkbox" id="pb-flag-thin"> Flag &lt;15 games</label>
           <label><input type="checkbox" id="pb-flag-multi"> Flag multi-line</label>
         </div>
       </div>
+      <div class="pb-grades-ledger" id="pb-grades-ledger" hidden></div>
       <div class="pb-actions">
         <div class="pb-actions-row">
           <button type="button" class="hero-btn hero-btn-ghost pb-btn-ghost" id="pb-add-slip" disabled>Add selected to My slip</button>
@@ -2469,6 +2495,7 @@ body > nav.snav.glass-card {
           <thead>
             <tr>
               <th class="pb-check-col"><input type="checkbox" id="pb-check-all" title="Select all visible" aria-label="Select all visible"></th>
+              <th data-sort="grades_tag" title="Grades Keep / Fade / Watch">Grades</th>
               <th data-sort="side">Side</th>
               <th data-sort="player">Player</th>
               <th data-sort="team">Team</th>
@@ -2477,6 +2504,7 @@ body > nav.snav.glass-card {
               <th data-sort="proj" title="Model projected stat for this prop">Proj</th>
               <th data-sort="l5_avg">L5 avg</th>
               <th data-sort="gap">Gap</th>
+              <th data-sort="grades_edge" title="Grades cell hit% × L5/5 (observe-only)">G-edge</th>
               <th data-sort="sd">SD</th>
               <th data-sort="l10">L10</th>
               <th data-sort="l20">L20</th>
@@ -6654,7 +6682,7 @@ function sortSlateDynamic(sport, key) {
 })();
 </script>
 
-<script src="static/props-board.js?v=20261129proj4"></script>
+<script src="static/props-board.js?v=20261130grades1"></script>
 
 <script>
 (function initHomeDeepLink() {

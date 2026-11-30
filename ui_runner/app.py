@@ -4386,6 +4386,27 @@ def api_props_board_config():
     return jsonify(payload)
 
 
+@app.get("/api/grades/keep-fade")
+def api_grades_keep_fade():
+    """Compact Grades Keep/Fade/Watch ledger for Props Board (observe-only)."""
+    candidates = [
+        TEMPLATES_DIR / "grades_keep_fade_latest.json",
+        BASE_DIR / "data" / "grades_keep_fade_latest.json",
+    ]
+    for path in candidates:
+        if not path.is_file():
+            continue
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            return jsonify({"error": str(exc)}), 500
+        r = jsonify(payload)
+        r.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        r.headers["Pragma"] = "no-cache"
+        return r
+    return jsonify({"error": "grades_keep_fade_latest.json missing", "lookups": {}}), 404
+
+
 # ──────────────────────────────────────────────────────────────────────────────
 # NEW: Pipeline Status API
 # Returns health of all pipeline outputs so UI can show green/red indicators

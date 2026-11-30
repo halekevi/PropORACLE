@@ -985,6 +985,13 @@ def main() -> int:
         date_min=date_min,
         date_max=date_max,
     )
+    # Props Board Keep/Fade/Watch ledger (observe-only).
+    try:
+        from build_grades_keep_fade import main as _build_kf
+
+        _build_kf()
+    except Exception as exc:
+        print(f"(keep/fade ledger skipped: {exc})")
     return 0
 
 
