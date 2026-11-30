@@ -1,65 +1,81 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-ui-build="">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"/>
+  <script>(function(){try{var t=localStorage.getItem('proporacle-theme')||localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');document.documentElement.classList.add('light-theme');}}catch(e){}})();</script>
+  <meta name="theme-color" content="#050505"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="proporacle-build" content=""/>
-  <title>PropORACLE - P&L Log</title>
-  <link rel="stylesheet" href="static/global-scrollbar.css?v=20260517platform"/>
+  <meta property="og:title" content="PropOracle — Income"/>
+  <title>PropOracle — Income</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="static/proporacle-page-shell.css?v=20261124navlock"/>
-  <link rel="stylesheet" href="static/light-theme-dim-overrides.css?v=20260416perf"/>
+  <link rel="stylesheet" href="static/light-theme-dim-overrides.css?v=20260419perf2"/>
   <link rel="stylesheet" href="static/site-nav-unified.css?v=20261124navlock"/>
   <link rel="stylesheet" href="static/site-nav-datetime.css?v=20261124navlock"/>
   <link rel="stylesheet" href="static/nav-mobile-shared.css?v=20260418nav"/>
   <link rel="stylesheet" href="static/mobile-content-width.css?v=20260924phone1"/>
   <link rel="stylesheet" href="static/proporacle-glass-minimal.css?v=20261121herotitle1"/>
   <style>
+    /* Match Home / Tickets shell: same bg tokens, content band, Georgia hero. */
     body.page-income {
-      font-family: "Inter", sans-serif;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
       color: var(--text, rgba(255, 255, 255, 0.92));
+      background: #050505;
     }
+    #app.income-app,
     .income-wrap {
-      max-width: min(1920px, 98vw);
       width: 100%;
-      margin: 0 auto;
-      padding: 12px clamp(12px, 2.2vw, 24px) 28px;
+      max-width: none;
+      margin: 0;
+      padding: 8px 0 28px;
       position: relative;
       z-index: 1;
       box-sizing: border-box;
     }
-    .hero {
-      margin: 4px 0 12px;
-      padding: 14px clamp(12px, 2vw, 20px);
-      border: 1px solid rgba(212, 175, 55, 0.18);
-      border-radius: 14px;
-      background:
-        linear-gradient(135deg, rgba(212, 175, 55, 0.07), transparent 42%),
-        rgba(255, 255, 255, 0.03);
+    .hero.income-hero {
+      margin: 4px 0 16px;
+      padding: 8px 0 4px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
     }
-    .hero h1 {
+    .hero.income-hero .hero-title {
       margin: 0;
-      font-size: clamp(28px, 3.8vw, 40px);
-      letter-spacing: 0.04em;
-      color: var(--accent, #d4af37);
-      font-family: "Bebas Neue", sans-serif;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 4.5vw + 0.6rem, 3.6rem);
+      letter-spacing: 0.08em;
+      font-weight: 400;
+      line-height: 1.02;
+      color: var(--text, rgba(255, 255, 255, 0.92));
+      text-transform: none;
     }
-    .hero p {
-      margin: 4px 0 0;
+    .hero.income-hero .hero-title .ht2 {
+      color: var(--accent, #d4af37);
+    }
+    .hero.income-hero p,
+    .hero.income-hero .panel-note {
+      margin: 8px 0 0;
       color: var(--muted, rgba(255, 255, 255, 0.72));
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.45;
       max-width: 72ch;
+      font-family: "Inter", system-ui, sans-serif;
     }
     .summary-grid {
       display: flex;
       flex-wrap: nowrap;
       align-items: baseline;
       gap: 0;
-      margin-bottom: 12px;
-      padding: 10px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
+      margin-bottom: 14px;
+      padding: 12px 16px;
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      border-radius: 16px;
       background: rgba(255, 255, 255, 0.035);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.04);
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
     }
@@ -108,14 +124,17 @@
     .sum-sub {
       display: none;
     }
-    .sum-pos { color: #45d388; }
-    .sum-neg { color: #ff7f7f; }
+    .sum-pos { color: var(--green, #9fd8a7); }
+    .sum-neg { color: var(--red, #d07a78); }
     .panel {
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      padding: 12px 14px 14px;
-      margin-bottom: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      padding: 14px 16px 16px;
+      margin-bottom: 14px;
     }
     .panel-head {
       display: flex;
@@ -127,9 +146,12 @@
     }
     .panel h2 {
       margin: 0;
-      font-size: 15px;
-      color: var(--text, rgba(255, 255, 255, 0.9));
-      letter-spacing: 0.02em;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 400;
+      color: var(--text, rgba(255, 255, 255, 0.92));
+      letter-spacing: 0.06em;
+      text-transform: none;
     }
     .panel-note {
       margin: 0;
@@ -481,13 +503,14 @@
   <a href="/account" class="">👤 Account</a>
 </div>
 
+  <div id="app" class="income-app">
   <main class="income-wrap">
     <div id="income-stale-banner" style="display:none" class="stale-banner">
       ⚠ Data may be outdated — last updated <span id="stale-ts"></span>
     </div>
-    <section class="hero">
-      <h1>P&L Log</h1>
-      <p class="panel-note" id="income-range-note" style="margin-top:8px">
+    <section class="hero income-hero">
+      <h1 class="hero-title">P&amp;L <span class="ht2">Log</span></h1>
+      <p class="panel-note" id="income-range-note">
         
         Log  → 
         
@@ -628,6 +651,7 @@
       </section>
     </div>
   </main>
+  </div>
 
   <script id="income-daily-data" type="application/json">[]</script>
   <script id="income-monthly-data" type="application/json">[]</script>
