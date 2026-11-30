@@ -1286,6 +1286,8 @@ _SLATE_SPORT_UI_KEYS = frozenset(
         "edge",
         "abs_edge",
         "projection",
+        "proj_mu",
+        "proj_minutes",
         "projection_with_matchup",
         "proj_matchup_mult",
         "hit_rate",

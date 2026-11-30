@@ -119,8 +119,9 @@
       if (pj === 0 && line != null && line >= 2) return null;
       return pj;
     };
-    // Prefer observe matchup-adjusted proj when the slate carries it.
+    // Prefer matchup-adjusted µ, then rate×minutes, then blend projection.
     let pj = tryProj(r.projection_with_matchup);
+    if (pj == null) pj = tryProj(r.proj_mu);
     if (pj == null && typeof window.projectedStatForPick === "function") {
       pj = tryProj(window.projectedStatForPick(r));
     }

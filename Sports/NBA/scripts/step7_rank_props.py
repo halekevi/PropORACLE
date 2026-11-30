@@ -1264,7 +1264,21 @@ def main() -> None:
     if "usage_boost_proj" in out.columns:
         out["projection"] = _to_num(out["projection"]).fillna(0.0) + _to_num(out["usage_boost_proj"]).fillna(0.0)
 
-    # Observe-only matchup layer (opp stat-def tier + pace). Does not replace projection.
+    # Observe-only: shrunk rate × minutes, then matchup adj. Ticket edge stays on blend.
+    try:
+        from utils.nba_rate_minutes_proj import attach_rate_minutes_projection
+
+        slate_for_proj = (
+            str(out["game_date"].dropna().iloc[0])[:10]
+            if "game_date" in out.columns and not out["game_date"].dropna().empty
+            else ""
+        )
+        out = attach_rate_minutes_projection(out, slate_date=slate_for_proj or None)
+        rm_hit = int(out.attrs.get("rate_min_proj_hit") or 0)
+        print(f"  rate×minutes proj_mu: {rm_hit}/{len(out)} (observe-only)")
+    except Exception as e:
+        print(f"⚠️  rate×minutes projection skipped: {e}")
+
     try:
         from utils.nba_proj_matchup_adj import attach_matchup_adjusted_projection
 

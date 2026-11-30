@@ -237,13 +237,27 @@ def adjust_projection(base_proj: float | None, row: dict[str, Any] | pd.Series) 
     }
 
 
+def _base_proj_for_row(row: pd.Series) -> float | None:
+    """Prefer rate×minutes µ when present; else step7 blend projection."""
+    for key in ("proj_mu", "projection"):
+        if key not in row.index:
+            continue
+        try:
+            v = float(row.get(key))
+        except (TypeError, ValueError):
+            continue
+        if v == v:
+            return v
+    return None
+
+
 def attach_matchup_adjusted_projection(df: pd.DataFrame) -> pd.DataFrame:
     """Add observe matchup-adjusted projection columns. Does not overwrite projection."""
     out = df.copy()
     for c in MATCHUP_PROJ_COLS:
         if c not in out.columns:
             out[c] = np.nan
-    if out.empty or "projection" not in out.columns:
+    if out.empty:
         return out
 
     mults = []
@@ -251,7 +265,7 @@ def attach_matchup_adjusted_projection(df: pd.DataFrame) -> pd.DataFrame:
     paces = []
     adj = []
     for idx, row in out.iterrows():
-        rec = adjust_projection(row.get("projection"), row)
+        rec = adjust_projection(_base_proj_for_row(row), row)
         mults.append(rec["proj_matchup_mult"])
         tiers.append(rec["proj_matchup_tier"])
         paces.append(rec["proj_matchup_pace"])

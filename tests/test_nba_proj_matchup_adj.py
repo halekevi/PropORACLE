@@ -93,3 +93,22 @@ def test_attach_keeps_base_projection():
     assert out.loc[0, "projection_with_matchup"] < 22.0
     assert out.loc[1, "projection_with_matchup"] == 1.5
     assert out["proj_matchup_observe"].eq(1.0).all()
+
+
+def test_matchup_prefers_proj_mu_base():
+    df = pd.DataFrame(
+        [
+            {
+                "prop": "Points",
+                "projection": 20.0,
+                "proj_mu": 28.0,
+                "stat_def_tier": "Weak",
+                "team_pace": 100.0,
+                "opp_pace": 100.0,
+            }
+        ]
+    )
+    out = attach_matchup_adjusted_projection(df).iloc[0]
+    # Weak D lifts base; if base were 20, adj stays near 20s; 28-base clears 24.
+    assert float(out["projection_with_matchup"]) > 24.0
+    assert float(out["projection"]) == 20.0
