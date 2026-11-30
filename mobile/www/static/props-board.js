@@ -10,15 +10,13 @@
     side: "", // "" | OVER | UNDER
     groupIdx: 0,
     rows: [],
-    sortKey: "grades_edge",
+    sortKey: "gap",
     sortDir: "desc",
     selected: new Set(),
     rowByKey: {},
-    ledger: null,
   };
 
   const SORT_LABELS = {
-    grades_tag: "Grades",
     side: "Side",
     player: "Player",
     team: "Team",
@@ -27,7 +25,6 @@
     proj: "Proj",
     l5_avg: "L5 avg",
     gap: "Gap",
-    grades_edge: "G-edge",
     sd: "SD",
     l10: "L10",
     l20: "L20",
@@ -122,9 +119,8 @@
       if (pj === 0 && line != null && line >= 2) return null;
       return pj;
     };
-    // Prefer matchup-adjusted µ, then rate×minutes, then blend projection.
+    // Prefer observe matchup-adjusted proj when the slate carries it.
     let pj = tryProj(r.projection_with_matchup);
-    if (pj == null) pj = tryProj(r.proj_mu);
     if (pj == null && typeof window.projectedStatForPick === "function") {
       pj = tryProj(window.projectedStatForPick(r));
     }
@@ -136,97 +132,6 @@
     return null;
   }
 
-  function sliceKeyOf(r) {
-    const sport = String(r.sport || state.sport || "").trim().toUpperCase();
-    const pick = pickTypeOf(r);
-    const direction = sideOf(r);
-    const tier = String(r.tier || "").trim().toUpperCase();
-    return `${sport}|${pick}|${direction}|${tier}`;
-  }
-
-  function propKeyOf(r) {
-    const prop = String(r.prop || r.prop_type || "").trim().toLowerCase();
-    return `${prop}|${sideOf(r)}`;
-  }
-
-  function playerKeyOf(r) {
-    const name = String(r.player || "").trim().toLowerCase();
-    const sport = String(r.sport || state.sport || "").trim().toUpperCase();
-    return `${name}|${sport}`;
-  }
-
-  /** Grades Matrix cell hit% for this row (slice → prop → overall fallback). */
-  function cellHitRate(r) {
-    const lookups = (state.ledger && state.ledger.lookups) || {};
-    const sk = sliceKeyOf(r);
-    const slice = lookups.slices && lookups.slices[sk];
-    if (slice && num(slice.hit_rate) != null) return num(slice.hit_rate);
-    const pk = propKeyOf(r);
-    const prop = lookups.props && lookups.props[pk];
-    if (prop && num(prop.hit_rate) != null) return num(prop.hit_rate);
-    return null;
-  }
-
-  /**
-   * KEEP / FADE / WATCH from Grades ledger (observe-only).
-   * Demons always FADE. Weak/Below Def boosts Goblin OVER KEEP; Elite softens KEEP→WATCH.
-   */
-  function gradesTag(r) {
-    const pick = pickTypeOf(r);
-    if (pick === "demon") return "FADE";
-    const lookups = (state.ledger && state.ledger.lookups) || {};
-    const sk = sliceKeyOf(r);
-    const slice = lookups.slices && lookups.slices[sk];
-    let tag = slice && slice.tag ? String(slice.tag).toUpperCase() : "";
-    const pk = propKeyOf(r);
-    const prop = lookups.props && lookups.props[pk];
-    if (!tag && prop) {
-      const hr = num(prop.hit_rate);
-      if (hr != null && hr >= 0.6) tag = "KEEP";
-      else if (hr != null && hr < 0.5) tag = "FADE";
-    }
-    if (!tag) tag = "WATCH";
-    const def = String(r.def_tier || r.opp_def_tier || "").trim().toLowerCase();
-    const side = sideOf(r);
-    if (pick === "goblin" && side === "OVER") {
-      if (def === "weak" || def === "below avg" || def === "below average") {
-        if (tag === "WATCH") tag = "KEEP";
-      } else if (def === "elite" || def === "above avg" || def === "above average") {
-        if (tag === "KEEP") tag = "WATCH";
-      }
-    }
-    const pl = lookups.players && lookups.players[playerKeyOf(r)];
-    if (pl && String(pl.tag).toUpperCase() === "COLD" && tag === "KEEP") tag = "WATCH";
-    return tag;
-  }
-
-  /** grades_edge = cell_hr × (L5/5); soft player boost. Higher = better board rank. */
-  function gradesEdge(r) {
-    const hr = cellHitRate(r);
-    const l5 = l5Hits(r);
-    const l5Frac = l5 == null ? 0.5 : Math.max(0, Math.min(1, Number(l5) / 5));
-    let edge = (hr == null ? 0.5 : hr) * l5Frac;
-    const lookups = (state.ledger && state.ledger.lookups) || {};
-    const pl = lookups.players && lookups.players[playerKeyOf(r)];
-    if (pl) {
-      const pt = String(pl.tag || "").toUpperCase();
-      if (pt === "HOT") edge += 0.03;
-      if (pt === "COLD") edge -= 0.04;
-    }
-    const tag = gradesTag(r);
-    if (tag === "KEEP") edge += 0.05;
-    if (tag === "FADE") edge -= 0.08;
-    return edge;
-  }
-
-  function tagRank(tag) {
-    const t = String(tag || "").toUpperCase();
-    if (t === "KEEP") return 3;
-    if (t === "WATCH") return 2;
-    if (t === "FADE") return 1;
-    return 0;
-  }
-
   function propAllowed(prop, group) {
     if (!group || !Array.isArray(group.props) || !group.props.length) return true;
     const want = new Set(group.props.map((p) => String(p).toLowerCase()));
@@ -235,8 +140,6 @@
 
   function sortValue(r, key) {
     switch (key) {
-      case "grades_tag":
-        return tagRank(gradesTag(r));
       case "side":
         return sideOf(r);
       case "player":
@@ -253,8 +156,6 @@
         return num(r.l5_avg);
       case "gap":
         return gapOf(r);
-      case "grades_edge":
-        return gradesEdge(r);
       case "sd":
         return num(r.sd);
       case "l10": {
@@ -273,7 +174,7 @@
   }
 
   function cmpSort(a, b) {
-    const key = state.sortKey || "grades_edge";
+    const key = state.sortKey || "gap";
     const va = sortValue(a, key);
     const vb = sortValue(b, key);
     const aMiss = va == null || va === "";
@@ -288,12 +189,7 @@
     if (primary !== 0) {
       return state.sortDir === "asc" ? primary : -primary;
     }
-    // Tie-break: grades_edge, then Gap, then SD, then player.
-    if (key !== "grades_edge") {
-      const ea = gradesEdge(a);
-      const eb = gradesEdge(b);
-      if (ea != null && eb != null && ea !== eb) return eb - ea;
-    }
+    // Tie-break: Gap desc magnitude, then SD asc, then player.
     if (key !== "gap") {
       const ga = gapOf(a);
       const gb = gapOf(b);
@@ -305,34 +201,6 @@
       if (sa != null && sb != null && sa !== sb) return sa - sb;
     }
     return String(a.player || "").localeCompare(String(b.player || ""));
-  }
-
-  function renderLedgerStrip() {
-    const host = document.getElementById("pb-grades-ledger");
-    if (!host) return;
-    const led = state.ledger;
-    if (!led || !led.summary) {
-      host.innerHTML = "";
-      host.hidden = true;
-      return;
-    }
-    const sum = led.summary;
-    const line = (label, items, cls) => {
-      const bits = (items || []).slice(0, 3);
-      if (!bits.length) return "";
-      return `<div class="pb-ledger-line ${cls}"><span class="pb-ledger-k">${label}</span> ${bits
-        .map((t) => `<span class="pb-ledger-item">${String(t).replace(/</g, "&lt;")}</span>`)
-        .join(" · ")}</div>`;
-    };
-    host.hidden = false;
-    const dr = led.date_range || {};
-    host.innerHTML =
-      `<div class="pb-ledger-title">Grades ledger` +
-      (dr.max ? ` · through ${String(dr.max).replace(/</g, "&lt;")}` : "") +
-      ` <span class="pb-ledger-note">observe-only</span></div>` +
-      line("Keep", sum.keep, "pb-keep") +
-      line("Fade", sum.fade, "pb-fade") +
-      line("Watch", sum.watch, "pb-watch");
   }
 
   function fillSportSelect() {
@@ -454,8 +322,6 @@
     const want5 = document.getElementById("pb-l5-5")?.checked;
     const want4 = document.getElementById("pb-l5-4")?.checked;
     const wantL10_8 = document.getElementById("pb-l10-8")?.checked;
-    const wantKeep = document.getElementById("pb-grades-keep")?.checked;
-    const hideFade = document.getElementById("pb-grades-hide-fade")?.checked;
     const out = [];
     for (const r of state.rows) {
       if (pickTypeOf(r) !== tab) continue;
@@ -473,9 +339,6 @@
         if (!l10 || l10.hits == null || Math.round(l10.hits) < 8) continue;
       }
       const keyed = { ...r, sport: r.sport || state.sport };
-      const tag = gradesTag(keyed);
-      if (wantKeep && tag !== "KEEP") continue;
-      if (hideFade && tag === "FADE") continue;
       out.push(keyed);
     }
     const multi = new Set();
@@ -690,17 +553,7 @@
         const l10 = hitsFrac(r, "l10");
         const l20 = hitsFrac(r, "l20");
         const proj = projOf(r);
-        const tag = gradesTag(r);
-        const gEdge = gradesEdge(r);
-        const cls = [
-          r.max_gate ? "pb-max-gate" : "",
-          thin ? "pb-flag-thin" : "",
-          isMulti ? "pb-flag-multi" : "",
-          state.selected.has(key) ? "pb-selected" : "",
-          tag === "KEEP" ? "pb-tag-keep" : "",
-          tag === "FADE" ? "pb-tag-fade" : "",
-          tag === "WATCH" ? "pb-tag-watch" : "",
-        ]
+        const cls = [r.max_gate ? "pb-max-gate" : "", thin ? "pb-flag-thin" : "", isMulti ? "pb-flag-multi" : "", state.selected.has(key) ? "pb-selected" : ""]
           .filter(Boolean)
           .join(" ");
         const cell = (txt, missing) => (missing ? `<span class="pb-na">${NA}</span>` : txt);
@@ -711,16 +564,8 @@
         const playerBtn = r.player
           ? `<button type="button" class="pb-player-link" data-pb-key="${key.replace(/"/g, "&quot;")}" data-pb-team="${teamAttr}" data-pb-prop="${propAttr}" data-pb-player="${playerName}" data-pb-sport="${String(state.sport || "").replace(/"/g, "&quot;")}" title="Load Matchup Edge for this player">${playerName}</button>`
           : NA;
-        const tagCls =
-          tag === "KEEP" ? "pb-badge-keep" : tag === "FADE" ? "pb-badge-fade" : "pb-badge-watch";
-        const hr = cellHitRate(r);
-        const tagTitle =
-          hr != null
-            ? `Grades cell ${Math.round(hr * 100)}% · edge ${gEdge.toFixed(2)}`
-            : `Grades ${tag} · edge ${gEdge.toFixed(2)}`;
         return `<tr class="${cls}" data-pb-key="${key.replace(/"/g, "&quot;")}" data-pb-team="${teamAttr}" data-pb-prop="${propAttr}" data-pb-player="${playerName}">
         <td class="pb-check-cell"><input type="checkbox" class="pb-row-check" data-key="${key.replace(/"/g, "&quot;")}"${checked} aria-label="Select ${String(r.player || "prop").replace(/"/g, "&quot;")}"></td>
-        <td class="pb-tag-cell"><span class="pb-badge ${tagCls}" title="${tagTitle}">${tag}</span></td>
         <td class="pb-side-cell">${sideOf(r)}</td>
         <td class="pb-player">${playerBtn}${typeof window.maxGateChipHtml === "function" ? window.maxGateChipHtml(r) : ""}</td>
         <td class="pb-team">${r.team || NA}</td>
@@ -729,7 +574,6 @@
         <td class="pb-num">${cell(fmt2(proj), proj == null)}</td>
         <td class="pb-num">${cell(fmt2(r.l5_avg), num(r.l5_avg) == null)}</td>
         <td class="pb-num">${cell(fmt2(gapOf(r)), gapOf(r) == null)}</td>
-        <td class="pb-num" title="${tagTitle}">${fmt2(gEdge)}</td>
         <td class="pb-num">${cell(fmt2(r.sd), num(r.sd) == null)}</td>
         <td class="pb-num">${l10 ? l10.text : cell(NA, true)}</td>
         <td class="pb-num">${l20 ? l20.text : cell(NA, true)}</td>
@@ -750,7 +594,6 @@
       });
     });
     updateActionBar(rows);
-    renderLedgerStrip();
   }
 
   async function openMatchupFromRow(payload) {
@@ -814,28 +657,12 @@
 
   function exportCsv() {
     const { rows } = filtered();
-    const headers = [
-      "grades",
-      "side",
-      "player",
-      "team",
-      "prop",
-      "line",
-      "proj",
-      "l5_avg",
-      "gap",
-      "grades_edge",
-      "sd",
-      "l10",
-      "l20",
-      "games_played",
-    ];
+    const headers = ["side", "player", "team", "prop", "line", "proj", "l5_avg", "gap", "sd", "l10", "l20", "games_played"];
     const lines = [headers.join(",")];
     for (const r of rows) {
       const l10 = hitsFrac(r, "l10");
       const l20 = hitsFrac(r, "l20");
       const vals = [
-        gradesTag(r),
         sideOf(r),
         r.player || "",
         r.team || "",
@@ -844,7 +671,6 @@
         fmt2(projOf(r)),
         fmt2(r.l5_avg),
         fmt2(gapOf(r)),
-        fmt2(gradesEdge(r)),
         fmt2(r.sd),
         l10 ? l10.text : NA,
         l20 ? l20.text : NA,
@@ -879,22 +705,6 @@
         render();
       });
     });
-  }
-
-  async function loadLedger() {
-    const urls = ["/api/grades/keep-fade", "/grades_keep_fade_latest.json", "grades_keep_fade_latest.json"];
-    for (const url of urls) {
-      try {
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) continue;
-        const payload = await res.json();
-        if (payload && payload.lookups) {
-          state.ledger = payload;
-          return;
-        }
-      } catch (_e) {}
-    }
-    state.ledger = null;
   }
 
   async function setSport(sport, opts) {
@@ -937,8 +747,6 @@
     bindSortHeaders();
     bindPlayerClicks();
     syncSideButtons();
-    await loadLedger();
-    renderLedgerStrip();
     document.getElementById("pb-sport")?.addEventListener("change", async (ev) => {
       await setSport(String(ev.target.value || "").toLowerCase(), { silent: true });
       const sport = state.sport;
@@ -969,7 +777,7 @@
         render();
       });
     });
-    ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-flag-thin", "pb-flag-multi", "pb-grades-keep", "pb-grades-hide-fade"].forEach((id) => {
+    ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-flag-thin", "pb-flag-multi"].forEach((id) => {
       document.getElementById(id)?.addEventListener("change", render);
     });
     document.getElementById("pb-export")?.addEventListener("click", exportCsv);
