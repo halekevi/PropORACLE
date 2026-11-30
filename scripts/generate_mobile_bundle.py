@@ -666,6 +666,9 @@ def generate_bundle():
     if (path.includes('/api/grades/report_dates')) {
       return _origFetch('grades_report_dates.json', init);
     }
+    if (path.includes('/api/grades/keep-fade')) {
+      return _origFetch('grades_keep_fade_latest.json', init);
+    }
     if (path.includes('/api/grades/insights')) {
       return _jsonResp({ calibration: [], clv_by_sport: [], edge_bucket_hit_rate: [], clv_by_prop_type: [], clv_by_tier: [] });
     }
