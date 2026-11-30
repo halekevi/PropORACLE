@@ -37,7 +37,7 @@ def test_elite_d_cuts_scoring_projection():
         "opp_pace": 100.0,
         "usage_pct": 0.20,
     }
-    mult, tier, _pace = matchup_multiplier(row)
+    mult, tier, _off, _pace = matchup_multiplier(row)
     assert tier == "elite"
     assert mult < 1.0
     out = adjust_projection(20.0, row)
@@ -65,7 +65,7 @@ def test_steals_skip_full_matchup_bump():
         "team_pace": 104.0,
         "opp_pace": 104.0,
     }
-    mult, _tier, _pace = matchup_multiplier(row)
+    mult, _tier, _off, _pace = matchup_multiplier(row)
     assert mult == 1.0
 
 

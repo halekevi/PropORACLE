@@ -189,6 +189,8 @@ def main() -> None:
         "game_pace",
         "pace_delta",
         "opp_def_rating",
+        "off_rating",
+        "own_off_rank",
         "opp_pts_allowed_vs_position",
         "opp_reb_allowed_vs_position",
         "opp_ast_allowed_vs_position",
@@ -196,6 +198,10 @@ def main() -> None:
     for c in num_cols:
         if c not in df.columns:
             df[c] = np.nan
+    for c in ("team_off_tier", "stat_off_tier"):
+        if c not in df.columns:
+            df[c] = ""
+        df[c] = df[c].astype(object)
 
     df["usage_role_type"] = "role_player"
     df["positional_matchup_tier"] = "neutral"
@@ -249,6 +255,7 @@ def main() -> None:
         tpace = (pace_teams.get(team) or {}).get("pace")
         opace = (pace_teams.get(opp) or {}).get("pace")
         odef = (pace_teams.get(opp) or {}).get("def_rating")
+        ooff = (pace_teams.get(team) or {}).get("off_rating")
         if tpace is not None:
             df.at[idx, "team_pace"] = float(tpace)
             pace_hit += 1
@@ -256,6 +263,8 @@ def main() -> None:
             df.at[idx, "opp_pace"] = float(opace)
         if odef is not None:
             df.at[idx, "opp_def_rating"] = float(odef)
+        if ooff is not None:
+            df.at[idx, "off_rating"] = float(ooff)
         if tpace is not None or opace is not None:
             tp = float(tpace) if tpace is not None else None
             op = float(opace) if opace is not None else None
@@ -294,6 +303,46 @@ def main() -> None:
             sources.append("nba_api_pos_def")
 
         df.at[idx, "nba_context_source"] = ";".join(sources) if sources else ""
+
+    # Own offense rank/tier from pace-cache off_rating (1 = best).
+    ortg = pd.to_numeric(df.get("off_rating"), errors="coerce")
+    if ortg.notna().any():
+        # Unique team ratings → league rank among teams present in cache.
+        team_ortg = {}
+        for abbr, rec in (pace_teams or {}).items():
+            v = rec.get("off_rating") if isinstance(rec, dict) else None
+            if v is not None:
+                try:
+                    team_ortg[str(abbr).upper()] = float(v)
+                except (TypeError, ValueError):
+                    pass
+        if team_ortg:
+            ranked = sorted(team_ortg.items(), key=lambda kv: kv[1], reverse=True)
+            rank_map = {abbr: i + 1 for i, (abbr, _) in enumerate(ranked)}
+
+            def _off_tier(rank: float) -> str:
+                if rank != rank or rank <= 0:
+                    return ""
+                if rank <= 6:
+                    return "Elite"
+                if rank <= 12:
+                    return "Above Avg"
+                if rank <= 18:
+                    return "Avg"
+                if rank <= 24:
+                    return "Below Avg"
+                return "Weak"
+
+            for idx, row in df.iterrows():
+                team = str(row.get("team") or row.get("Team") or "").strip().upper()
+                # normalize common aliases lightly
+                rnk = rank_map.get(team)
+                if rnk is None:
+                    continue
+                df.at[idx, "own_off_rank"] = float(rnk)
+                tier = _off_tier(float(rnk))
+                df.at[idx, "team_off_tier"] = tier
+                df.at[idx, "stat_off_tier"] = tier
 
     # Observe-only: team FG / 2pt / 3pt possessions × player share → proj attempts/makes.
     poss_hit = 0

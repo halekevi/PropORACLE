@@ -513,6 +513,19 @@ def build_clean_xlsx(
     for c in _POSS_SHARE_COLS:
         if c not in keep:
             keep.append(c)
+    for c in (
+        "off_rating",
+        "own_off_rank",
+        "team_off_tier",
+        "stat_off_tier",
+        "proj_mu",
+        "proj_minutes",
+        "projection_with_matchup",
+        "proj_matchup_mult",
+        "proj_matchup_off_tier",
+    ):
+        if c not in keep:
+            keep.append(c)
 
     # Remaining carry cols (pace, intel carry, etc.) — period slates only
     if is_period_slate:

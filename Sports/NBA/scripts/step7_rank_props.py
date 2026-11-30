@@ -1264,20 +1264,45 @@ def main() -> None:
     if "usage_boost_proj" in out.columns:
         out["projection"] = _to_num(out["projection"]).fillna(0.0) + _to_num(out["usage_boost_proj"]).fillna(0.0)
 
-    # Observe-only: shrunk rate × minutes, then matchup adj. Ticket edge stays on blend.
+    # Observe-only: rate×min → possession-share blend → offense/D matchup.
+    # Ticket edge stays on the L5/L10/season blend in ``projection``.
+    slate_for_proj = (
+        str(out["game_date"].dropna().iloc[0])[:10]
+        if "game_date" in out.columns and not out["game_date"].dropna().empty
+        else ""
+    )
     try:
         from utils.nba_rate_minutes_proj import attach_rate_minutes_projection
 
-        slate_for_proj = (
-            str(out["game_date"].dropna().iloc[0])[:10]
-            if "game_date" in out.columns and not out["game_date"].dropna().empty
-            else ""
-        )
         out = attach_rate_minutes_projection(out, slate_date=slate_for_proj or None)
         rm_hit = int(out.attrs.get("rate_min_proj_hit") or 0)
         print(f"  rate×minutes proj_mu: {rm_hit}/{len(out)} (observe-only)")
     except Exception as e:
         print(f"⚠️  rate×minutes projection skipped: {e}")
+
+    # Fill possession-share if step4b did not already.
+    try:
+        if "proj_player_fga" not in out.columns or pd.to_numeric(
+            out.get("proj_player_fga"), errors="coerce"
+        ).isna().all():
+            from utils.nba_possession_share import attach_possession_share_columns
+
+            out = attach_possession_share_columns(out, slate_date=slate_for_proj or None)
+            print(
+                f"  possession-share: {int(out.attrs.get('poss_share_hit') or 0)}/{len(out)}"
+            )
+    except Exception as e:
+        print(f"⚠️  possession-share attach skipped: {e}")
+
+    try:
+        from utils.nba_proj_poss_blend import attach_poss_blend_to_proj_mu
+
+        out = attach_poss_blend_to_proj_mu(out)
+        print(
+            f"  poss blend into proj_mu: {int(out.attrs.get('poss_blend_hit') or 0)}/{len(out)}"
+        )
+    except Exception as e:
+        print(f"⚠️  possession blend skipped: {e}")
 
     try:
         from utils.nba_proj_matchup_adj import attach_matchup_adjusted_projection
