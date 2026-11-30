@@ -974,7 +974,133 @@ def _build_actuals_lookup(act: pd.DataFrame, actuals_path: str = "") -> ActualsL
     for k in lookup.ambiguous_player_prop:
         lookup.by_player_prop.pop(k, None)
 
+    # NFL/CFB box dumps emit atomic ESPN props only. PrizePicks board props like
+    # Pass+Rush Yds / Rush YPC / Rush+Rec Yds must be derived or they stay NO_ACTUAL
+    # and get mislabeled NOT_ON_GAME_ROSTER when the team box otherwise exists.
+    _enrich_football_derived_actuals(lookup, act, actuals_path)
+
     return lookup
+
+
+def _lookup_get_actual(
+    lookup: ActualsLookup,
+    player: str,
+    prop: str,
+    *,
+    team: str = "",
+    game_date: str = "",
+) -> float:
+    """Return a stored actual for player/prop, or NaN when missing/ambiguous."""
+    team_keys, player_keys = _expand_lookup_keys(
+        player, prop, team=team, game_date=game_date
+    )
+    for k in team_keys:
+        a = lookup.by_player_team_prop.get(k, np.nan)
+        if pd.notna(a):
+            return float(a)
+    for k in player_keys:
+        if k in lookup.ambiguous_player_prop:
+            continue
+        a = lookup.by_player_prop.get(k, np.nan)
+        if pd.notna(a):
+            return float(a)
+    return np.nan
+
+
+def _lookup_put_actual(
+    lookup: ActualsLookup,
+    player: str,
+    prop: str,
+    value: float,
+    *,
+    team: str = "",
+    game_date: str = "",
+) -> None:
+    """Register a derived actual under the same key variants as source rows."""
+    team_keys, player_keys = _expand_lookup_keys(
+        player, prop, team=team, game_date=game_date
+    )
+    fval = float(value)
+    for k in team_keys:
+        lookup.by_player_team_prop[k] = fval
+    for k in player_keys:
+        if k in lookup.by_player_prop and lookup.by_player_prop[k] != fval:
+            lookup.ambiguous_player_prop.add(k)
+            lookup.by_player_prop.pop(k, None)
+        elif k not in lookup.ambiguous_player_prop:
+            lookup.by_player_prop[k] = fval
+
+
+def _enrich_football_derived_actuals(
+    lookup: ActualsLookup, act: pd.DataFrame, actuals_path: str = ""
+) -> None:
+    """Synthesize Pass+Rush / Rush+Rec / YPC actuals from atomic ESPN box rows."""
+    ap_l = str(actuals_path or "").lower()
+    if not any(tok in ap_l for tok in ("nfl", "cfb", "football")):
+        return
+    if act is None or act.empty:
+        return
+    if "player" not in act.columns or "actual" not in act.columns:
+        return
+
+    # Unique player/team/date keys present in the box dump.
+    seen: set[tuple[str, str, str]] = set()
+    for _, arow in act.iterrows():
+        p0 = norm_player_key(str(arow.get("player", "") or ""))
+        if not p0:
+            continue
+        t0 = norm_team_key(arow.get("team", ""))
+        d0 = _actuals_row_game_date(arow, lookup.actuals_date)
+        seen.add((p0, t0, d0))
+
+    for p0, t0, d0 in seen:
+        pass_yds = _lookup_get_actual(
+            lookup, p0, "passing yards", team=t0, game_date=d0
+        )
+        rush_yds = _lookup_get_actual(
+            lookup, p0, "rushing yards", team=t0, game_date=d0
+        )
+        rec_yds = _lookup_get_actual(
+            lookup, p0, "receiving yards", team=t0, game_date=d0
+        )
+        rush_att = _lookup_get_actual(
+            lookup, p0, "rushing attempts", team=t0, game_date=d0
+        )
+
+        # Pass+Rush: need at least one component; missing arm counts as 0 when the
+        # other arm is present (QB with no rush row, RB with no pass row).
+        if pd.notna(pass_yds) or pd.notna(rush_yds):
+            pr = float(pass_yds if pd.notna(pass_yds) else 0.0) + float(
+                rush_yds if pd.notna(rush_yds) else 0.0
+            )
+            if pd.isna(
+                _lookup_get_actual(lookup, p0, "pass rush yds", team=t0, game_date=d0)
+            ):
+                _lookup_put_actual(
+                    lookup, p0, "pass rush yds", pr, team=t0, game_date=d0
+                )
+
+        if pd.notna(rush_yds) or pd.notna(rec_yds):
+            rr = float(rush_yds if pd.notna(rush_yds) else 0.0) + float(
+                rec_yds if pd.notna(rec_yds) else 0.0
+            )
+            if pd.isna(
+                _lookup_get_actual(lookup, p0, "rush rec yds", team=t0, game_date=d0)
+            ):
+                _lookup_put_actual(
+                    lookup, p0, "rush rec yds", rr, team=t0, game_date=d0
+                )
+
+        if pd.notna(rush_yds) and pd.notna(rush_att) and float(rush_att) > 0:
+            ypc = float(rush_yds) / float(rush_att)
+            if pd.isna(
+                _lookup_get_actual(
+                    lookup, p0, "rush yards per carry", team=t0, game_date=d0
+                )
+            ):
+                _lookup_put_actual(
+                    lookup, p0, "rush yards per carry", ypc, team=t0, game_date=d0
+                )
 
 
 def _props_from_row(row) -> list[str]:
@@ -1280,6 +1406,28 @@ def _football_team_has_box_actuals(act: pd.DataFrame, team_u: str) -> bool:
     return bool((mask & ~props.isin(("dnp", "inactive", "did_not_play"))).any())
 
 
+def _football_player_has_box_actuals(
+    act: pd.DataFrame, player: object, team_u: str
+) -> bool:
+    """True when this player has at least one non-DNP box row (optionally team-scoped)."""
+    if act is None or act.empty or "player" not in act.columns:
+        return False
+    pl = norm_player_key(player)
+    if not pl:
+        return False
+    mask = act["player"].map(norm_player_key).eq(pl)
+    if team_u and "/" not in team_u and "team" in act.columns:
+        mask = mask & act["team"].astype(str).str.upper().str.strip().eq(
+            team_u.strip().upper()
+        )
+    if not mask.any():
+        return False
+    if "prop_type" not in act.columns:
+        return True
+    props = act.loc[mask, "prop_type"].astype(str).str.lower().str.strip()
+    return bool((~props.isin(("dnp", "inactive", "did_not_play"))).any())
+
+
 def _is_fg_distance_prop(prop: object) -> bool:
     """Shortest/longest FG yard props — undefined when the kicker made zero FGs."""
     p = norm_prop_key(prop)
@@ -1552,8 +1700,13 @@ def apply_actuals(df, actuals_path):
                 and any(tok in apath.lower() for tok in ("nfl", "cfb", "football"))
                 and _football_team_has_box_actuals(act, team_u)
                 and "+" not in str(row.get("player", "") or "")
+                and not _football_player_has_box_actuals(
+                    act, row.get("player", ""), team_u
+                )
             ):
                 # Team game scraped; player absent from box + game roster (cut/PS).
+                # Do not use this label when the player has other box stats but this
+                # prop has no source row (e.g. consecutive_pass_completions).
                 tail = "NOT_ON_GAME_ROSTER"
             if upstream and tail:
                 void_reasons.append(f"{upstream}; {tail}")
