@@ -375,7 +375,7 @@ def api_custom_slip():
     if stake < 0 or stake > 10000:
         return jsonify({"error": "Stake must be between 0 and 10000."}), 400
     snap = pnl.snapshot_from_custom(
-        legs, product=product, n_correct=table, stake=stake, group_name="My slip"
+        legs, product=product, n_correct=table, stake=stake, group_name="MANUAL"
     )
     fp = str(snap.get("fingerprint") or "")
     if not fp:
@@ -384,7 +384,64 @@ def api_custom_slip():
         _store().set_placed(int(user["id"]), slate, fp, True, stake=stake, snapshot=snap)
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
-    return jsonify({"ok": True, "fingerprint": fp, "placed": _store().list_placed(int(user["id"]), slate)})
+    return jsonify(
+        {
+            "ok": True,
+            "fingerprint": fp,
+            "group_name": "MANUAL",
+            "placed": _store().list_placed(int(user["id"]), slate),
+        }
+    )
+
+
+def _is_manual_snapshot(snap: dict | None) -> bool:
+    g = str((snap or {}).get("group_name") or "").strip().upper()
+    return g.startswith("MANUAL") or g.startswith("MY SLIP")
+
+
+@account_bp.get("/api/account/manual-tickets")
+def api_manual_tickets():
+    """Logged-in user's manually built slips for a slate (Tickets MANUAL row + Grades)."""
+    if not accounts_enabled():
+        return jsonify({"ok": False, "error": "accounts_disabled", "tickets": []}), 503
+    user = _load_user()
+    if not user:
+        return jsonify({"ok": False, "error": "login_required", "tickets": [], "login_url": "/account"}), 401
+    slate = str(request.args.get("date") or request.args.get("slate") or "").strip()[:10]
+    if len(slate) != 10:
+        return jsonify({"ok": False, "error": "Missing slate date.", "tickets": []}), 400
+    pnl = _pnl_mod()
+    rows = _store().list_placed_rows(int(user["id"]), limit=200)
+    settled = []
+    for r in rows:
+        if str(r.get("slate_date") or "")[:10] != slate:
+            continue
+        snap = r.get("snapshot") if isinstance(r.get("snapshot"), dict) else None
+        if not _is_manual_snapshot(snap):
+            continue
+        settled.append(
+            pnl.settle_snapshot(
+                snap,
+                fingerprint=str(r.get("fingerprint") or ""),
+                slate_date=slate,
+                stake=r.get("stake") if r.get("stake") is not None else user.get("default_stake"),
+            )
+        )
+    summary = pnl.summarize(settled) if settled else {
+        "placed": 0,
+        "pending": 0,
+        "decided": 0,
+        "wins": 0,
+        "cash": 0,
+        "losses": 0,
+        "refunds": 0,
+        "staked": 0,
+        "returned": 0,
+        "net": 0,
+        "roi_pct": None,
+        "rows": [],
+    }
+    return jsonify({"ok": True, "date": slate, "tickets": settled, "summary": summary})
 
 
 @account_bp.post("/api/account/placed-fix")
@@ -438,7 +495,7 @@ def api_placed_fix():
         product=product,
         n_correct=table,
         stake=stake,
-        group_name=str(snap.get("group_name") or "My slip").replace(" Power", "").replace(" Flex", ""),
+        group_name="MANUAL",
     )
     new_fp = str(new_snap.get("fingerprint") or "")
     try:

@@ -2322,7 +2322,7 @@ body > nav.snav.glass-card {
       </div>
       <div class="pb-actions">
         <div class="pb-actions-row">
-          <button type="button" class="hero-btn hero-btn-ghost pb-btn-ghost" id="pb-add-slip" disabled>Add selected to My slip</button>
+          <button type="button" class="hero-btn hero-btn-ghost pb-btn-ghost" id="pb-add-slip" disabled title="Add checked legs to the Manual slip dock, then Log Manual ticket with N-correct">Add selected to Manual slip</button>
           <button type="button" class="hero-btn hero-btn-ghost pb-btn-ghost" id="pb-open-pp-board">Empty PP board</button>
         </div>
         <div class="pb-actions-row">
@@ -2499,12 +2499,12 @@ body > nav.snav.glass-card {
 
 <div id="my-slip-dock" class="my-slip-dock" aria-live="polite">
   <div class="my-slip-dock-hd" id="my-slip-hd">
-    <h2>My slip</h2>
+    <h2>Manual slip</h2>
     <span class="my-slip-count" id="my-slip-count">0 / 6</span>
-    <button type="button" class="my-slip-close" id="my-slip-close" aria-label="Close My slip" title="Close">×</button>
+    <button type="button" class="my-slip-close" id="my-slip-close" aria-label="Close Manual slip" title="Close">×</button>
   </div>
   <div class="my-slip-body">
-    <p class="my-slip-note">Tap + on a slate row. Copy into PrizePicks yourself — this only tracks P&amp;L. Use N-correct / To Win, never 1st place.</p>
+    <p class="my-slip-note">From Props Board: Add selected → enter N-correct / To Win (never 1st place) → Log Manual ticket. Shows under MANUAL on Tickets and Grades.</p>
     <ul class="my-slip-legs" id="my-slip-legs"></ul>
     <div class="my-slip-row">
       <label>Product
@@ -2520,7 +2520,7 @@ body > nav.snav.glass-card {
     </div>
     <p class="my-slip-note" id="my-slip-hint">N-correct from PrizePicks. A lookup may prefill — confirm on the slip.</p>
     <p class="my-slip-msg" id="my-slip-msg"></p>
-    <button type="button" class="my-slip-save" id="my-slip-save">I placed this</button>
+    <button type="button" class="my-slip-save" id="my-slip-save">Log Manual ticket</button>
   </div>
 </div>
 
@@ -6593,7 +6593,7 @@ function sortSlateDynamic(sport, key) {
 </script>
 
 <script src="/static/game-lines-board.js?v=20261130home1"></script>
-<script src="/static/props-board.js?v=20261129proj4"></script>
+<script src="/static/props-board.js?v=20261130manual1"></script>
 
 <script>
 (function initHomeDeepLink() {
@@ -6615,7 +6615,7 @@ function sortSlateDynamic(sport, key) {
 })();
 </script>
 
-<script src="/static/my-slip.js?v=20261121myslip2"></script>
+<script src="/static/my-slip.js?v=20261130manual1"></script>
 
 </body>
 </html>

@@ -446,7 +446,7 @@
       return;
     }
     if (!window.MySlip || typeof MySlip.addPick !== "function") {
-      setActionMsg("My slip is not loaded on this page.", false);
+      setActionMsg("Manual slip is not loaded on this page.", false);
       return;
     }
     for (const r of rows) {
@@ -464,7 +464,7 @@
       });
     }
     setActionMsg(
-      `Sent ${rows.length} leg${rows.length === 1 ? "" : "s"} to My slip. Enter them on PrizePicks yourself — PP has no public auto-fill link.`,
+      `Sent ${rows.length} leg${rows.length === 1 ? "" : "s"} to Manual slip — confirm N-correct, then Log Manual ticket (Tickets + Grades).`,
       true
     );
     if (typeof MySlip.render === "function") MySlip.render();

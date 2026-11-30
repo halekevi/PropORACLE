@@ -2302,8 +2302,163 @@ var TICKET_EVAL_SPORT_ORDER = [
 
 function ticketEvalSportRank(label) {
   const sk = String(label || '').trim().toUpperCase();
+  if (sk === 'MANUAL' || sk === 'MY SLIP') return -1; // above model sports for compare
   const i = TICKET_EVAL_SPORT_ORDER.indexOf(sk);
   return i >= 0 ? i : 999;
+}
+
+function _gradesEsc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/** Inject MANUAL bucket into ticket_eval so user-built slips compare vs model. */
+async function injectManualTicketGrades(frame, dateStr) {
+  const doc = frame && frame.contentDocument;
+  if (!doc || !dateStr) return;
+  const wrap =
+    doc.querySelector('.ticket-sections-wrap') ||
+    doc.querySelector('.wrap.ticket-eval-main') ||
+    doc.querySelector('.wrap');
+  if (!wrap) return;
+  wrap.querySelectorAll('details.ticket-bucket[data-manual-inject="1"]').forEach((n) => n.remove());
+  let pack = null;
+  try {
+    const res = await fetch('/api/account/manual-tickets?date=' + encodeURIComponent(dateStr), {
+      credentials: 'same-origin',
+      cache: 'no-store',
+    });
+    if (res.status === 401) return;
+    pack = res.ok ? await res.json() : null;
+  } catch (_e) {
+    return;
+  }
+  const tickets = pack && pack.ok && Array.isArray(pack.tickets) ? pack.tickets : [];
+  if (!tickets.length) return;
+  const sum = pack.summary || {};
+  const det = doc.createElement('details');
+  det.className = 'ticket-bucket sb-manual';
+  det.setAttribute('data-manual-inject', '1');
+  det.open = true;
+  const wins = Number(sum.wins || 0) + Number(sum.cash || 0);
+  const losses = Number(sum.losses || 0);
+  const decided = Number(sum.decided || 0);
+  const wr = decided > 0 ? Math.round((wins / decided) * 100) : null;
+  const net = sum.net != null ? Number(sum.net) : null;
+  let articles = '';
+  tickets.forEach((t, i) => {
+    const picks = Array.isArray(t.picks) ? t.picks : [];
+    const marks = Array.isArray(t.legs) ? t.legs : [];
+    const hits = marks.filter((m) => m === 'HIT').length;
+    const misses = marks.filter((m) => m === 'MISS').length;
+    const result = String(t.result || t.status || 'PENDING').toUpperCase();
+    const cardCls =
+      result === 'WIN' || result === 'CASH'
+        ? 'all-hit'
+        : result === 'LOSS'
+          ? 'card-missed'
+          : 'card-pending';
+    const resultCls =
+      result === 'WIN' || result === 'CASH' ? 'won' : result === 'LOSS' ? 'lost' : 'pending';
+    const resultIcon = result === 'WIN' || result === 'CASH' ? '✅' : result === 'LOSS' ? '❌' : '⏳';
+    const legsHtml = picks
+      .map((p, j) => {
+        const mark = marks[j] || 'PENDING';
+        const legCls =
+          mark === 'HIT' ? 'leg-hit' : mark === 'MISS' ? 'leg-miss' : 'leg-void';
+        const badge = mark === 'HIT' ? '✓' : mark === 'MISS' ? '✗' : '–';
+        const badgeCls = mark === 'HIT' ? 'hit' : mark === 'MISS' ? 'miss' : 'void';
+        const plCls = mark === 'HIT' ? 'pl-hit' : mark === 'MISS' ? 'pl-miss' : '';
+        return (
+          '<div class="legrow ' +
+          legCls +
+          '"><div class="badge ' +
+          badgeCls +
+          '">' +
+          badge +
+          '</div><div><span class="pill">' +
+          _gradesEsc(p.sport) +
+          '</span></div><div class="' +
+          plCls +
+          '">' +
+          _gradesEsc(p.player) +
+          '</div><div class="tier">' +
+          _gradesEsc((p.pick_type || 'S').charAt(0).toUpperCase()) +
+          '</div><div class="leg-prop-col"><div>' +
+          _gradesEsc(p.prop_type) +
+          '</div></div><div class="leg-extra">' +
+          _gradesEsc(p.line == null ? '' : p.line) +
+          ' <span class="' +
+          (String(p.direction || '').toUpperCase() === 'OVER' ? 'dir-over' : 'dir-under') +
+          '">' +
+          _gradesEsc(p.direction || '') +
+          '</span></div><div class="leg-extra">' +
+          _gradesEsc(mark) +
+          '</div><div class="leg-extra"></div></div>'
+        );
+      })
+      .join('');
+    const payX =
+      t.quoted_x != null
+        ? Number(t.quoted_x).toFixed(2) + 'x'
+        : _gradesEsc(t.payout_text || '—');
+    const netLine =
+      t.net != null && t.status !== 'pending'
+        ? (Number(t.net) >= 0 ? '+' : '') + '$' + Number(t.net).toFixed(2) + ' on $' + _gradesEsc(t.stake)
+        : 'Pending grades';
+    articles +=
+      '<section class="sec"><h2 class="sec-head bebas">MANUAL ' +
+      _gradesEsc(t.product || 'Power') +
+      ' #' +
+      (i + 1) +
+      '</h2><article class="ticket-card ' +
+      cardCls +
+      '"><div class="thdr"><span class="tn bebas">#' +
+      (i + 1) +
+      '</span><span class="tg">MANUAL ' +
+      _gradesEsc(t.product || '') +
+      '</span><span class="tg">' +
+      hits +
+      '✓ ' +
+      misses +
+      '✗ / ' +
+      picks.length +
+      '</span><span class="payout">' +
+      payX +
+      '</span><span class="tg grade-ticket-result ' +
+      resultCls +
+      '">RESULT: ' +
+      resultIcon +
+      ' ' +
+      _gradesEsc(result) +
+      '</span></div>' +
+      legsHtml +
+      '<div class="ticket-grade-payout"><div class="grade-result">' +
+      resultIcon +
+      ' ' +
+      _gradesEsc(result) +
+      '</div><div class="grade-result-sub">' +
+      netLine +
+      ' — compare vs model rows below</div></div></article></section>';
+  });
+  det.innerHTML =
+    '<summary><span class="ticket-bucket-title">MANUAL</span><span class="ticket-bucket-meta">' +
+    tickets.length +
+    ' tickets · ' +
+    (wr != null ? wr + '% win' : 'pending') +
+    (net != null && decided > 0 ? ' · net $' + net.toFixed(2) : '') +
+    '</span></summary><div class="ticket-bucket-body">' +
+    articles +
+    '</div>';
+  const firstBucket = wrap.querySelector(':scope > details.ticket-bucket, :scope > details.grades-sport-bucket');
+  if (firstBucket) wrap.insertBefore(det, firstBucket);
+  else wrap.appendChild(det);
+  try {
+    syncTicketFrameHeight(frame);
+  } catch (_h) {}
 }
 
 /** Insert missing pipeline win-rate columns on older baked ticket_eval HTML. */
@@ -2471,6 +2626,7 @@ function scheduleTicketFrameBucketDefaults(frame) {
         const doc = frame.contentDocument;
         if (!doc || !ticketIframeDocLooksReady(doc)) return;
         collapseSportsInTicketFrame(frame);
+        injectManualTicketGrades(frame, currentDateStr).catch(function () {});
         requestAnimationFrame(function () {
           syncTicketFrameHeight(frame);
         });

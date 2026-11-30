@@ -446,6 +446,8 @@ _SPORT_ACCENT: dict[str, str] = {
     "MIX":    "#C77DFF",
     # STRONG builder boards (not a sport) — gold, distinct from WNBA pink.
     "STRONG": "#D4AF37",
+    # User-built slips from Props Board Manual slip dock.
+    "MANUAL": "#A78BFA",
 }
 
 _PICK_COLOR: dict[str, str] = {
@@ -948,6 +950,8 @@ def _group_sport(group_name: str, tickets: list | None = None) -> str:
     # STRONG builder buckets first (else WNBA/SOCCER leg sport paints them pink/green).
     if name.startswith("STRONG") or " STRONG " in f" {name} ":
         return "STRONG"
+    if name.startswith("MANUAL") or name.startswith("MY SLIP"):
+        return "MANUAL"
     if "NBA/CBB" in name or "NBA+CBB" in name or "NBA-CBB" in name:
         return "CROSS"
     if name.startswith("CROSS") or name.startswith("MIX"):
@@ -2461,12 +2465,13 @@ def render_tickets_body_html(
     if(filter === 'top-payout') return true;
     if(filter === 'mine'){
       if(isGoblin70(group)) return true;
+      var mineName = (group.getAttribute('data-group-name') || '').toLowerCase();
+      if(mineName.indexOf('manual') >= 0 || mineName.indexOf('my slip') >= 0) return true;
       var prefs = (window.__ACCOUNT_PREFERRED_GROUPS || []);
       if(!prefs.length) return true;
-      var name = (group.getAttribute('data-group-name') || '').toLowerCase();
       for(var i=0;i<prefs.length;i++){
         var tok = String(prefs[i] || '').toLowerCase();
-        if(tok && name.indexOf(tok) >= 0) return true;
+        if(tok && mineName.indexOf(tok) >= 0) return true;
       }
       return false;
     }

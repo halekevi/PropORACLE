@@ -4,11 +4,13 @@
   var SPORT_COLORS = {
     NBA: '#3B82F6', WNBA: '#FF8AC6', MLB: '#EF4444',
     NHL: '#06B6D4', Tennis: '#22C55E', Soccer: '#7DFF6B',
-    CBB: '#F59E0B', NFL: '#6366F1', STRONG: '#D4AF37'
+    CBB: '#F59E0B', NFL: '#6366F1', STRONG: '#D4AF37',
+    MANUAL: '#A78BFA'
   };
 
   function sportFromTitle(title) {
     var t = (title || '').toUpperCase();
+    if (t.indexOf('MANUAL') !== -1 || t.indexOf('MY SLIP') !== -1) return 'MANUAL';
     if (t.indexOf('STRONG') !== -1) return 'STRONG';
     if (t.indexOf('WNBA') !== -1) return 'WNBA';
     if (t.indexOf('NBA') !== -1) return 'NBA';
@@ -283,6 +285,93 @@
         window.__ticketsSetFilter('mine');
       }
     }
+    function injectManualGroup(tickets) {
+      if (!tickets || !tickets.length) return;
+      var old = built.querySelector('.ticket-group-section[data-sport="MANUAL"][data-manual-inject="1"]');
+      if (old) old.remove();
+      var accent = SPORT_COLORS.MANUAL;
+      var bodyHtml = tickets.map(function (t, i) {
+        var picks = Array.isArray(t.picks) ? t.picks : [];
+        var marks = Array.isArray(t.legs) ? t.legs : [];
+        var fp = escHtml(t.fingerprint || '');
+        var product = escHtml(t.product || 'Power');
+        var status = String(t.result || t.status || 'PENDING').toUpperCase();
+        var pay = t.quoted_x != null ? (Number(t.quoted_x).toFixed(2) + 'x') : (t.payout_text || '—');
+        var legsRows = picks.map(function (p, j) {
+          var mark = marks[j] || 'PENDING';
+          var markCls = mark === 'HIT' ? 'dir-over' : (mark === 'MISS' ? 'dir-under' : '');
+          return '<tr><td>' + escHtml(p.player) + '</td><td>' + escHtml(p.sport) + '</td><td>' +
+            escHtml(p.prop_type) + '</td><td>' + escHtml(p.line == null ? '' : p.line) + '</td><td><span class="' +
+            (String(p.direction || '').toUpperCase() === 'OVER' ? 'dir-over' : 'dir-under') + '">' +
+            escHtml(p.direction || '') + '</span></td><td>' + escHtml(p.pick_type || '') +
+            '</td><td class="' + markCls + '">' + escHtml(mark) + '</td></tr>';
+        }).join('');
+        return (
+          '<div class="ticket" style="border-left:4px solid ' + accent + ';" data-group-name="MANUAL" data-ticket-no="' +
+          (i + 1) + '" data-fp="' + fp + '">' +
+          '<div class="ticket-body"><div class="ticket-hdr">' +
+          '<span class="ticket-no">#' + (i + 1) + '</span>' +
+          '<span class="ticket-hdr-bracket">[MANUAL ' + product + ']</span>' +
+          '<span class="rd-rec-badge">' + escHtml(status) + '</span>' +
+          '<span class="ticket-hdr-actions"><label class="ticket-placed">' +
+          '<input type="checkbox" class="ticket-placed-cb" data-fp="' + fp + '" checked disabled />' +
+          '<span>Logged</span></label></span></div>' +
+          '<div class="kpi-row">' +
+          '<div class="kpi"><div class="kpi-label">Legs</div><div class="kpi-val">' + picks.length + '</div></div>' +
+          '<div class="kpi"><div class="kpi-label">Stake</div><div class="kpi-val">$' + escHtml(t.stake == null ? '' : t.stake) + '</div></div>' +
+          '<div class="kpi"><div class="kpi-label">N-correct</div><div class="kpi-val">' + escHtml(pay) + '</div></div>' +
+          '<div class="kpi"><div class="kpi-label">Result</div><div class="kpi-val">' + escHtml(status) + '</div></div>' +
+          '</div>' +
+          '<div class="ticket-legs-table-wrapper"><table class="ticket-legs-table"><thead><tr>' +
+          '<th>Player</th><th>Sport</th><th>Prop</th><th>Line</th><th>Dir</th><th>Pick</th><th>Grade</th>' +
+          '</tr></thead><tbody>' + legsRows + '</tbody></table></div></div></div>'
+        );
+      }).join('');
+      var sec = document.createElement('div');
+      sec.className = 'ticket-group-section group-rec-ok';
+      sec.setAttribute('data-sport', 'MANUAL');
+      sec.setAttribute('data-type', 'manual');
+      sec.setAttribute('data-pick', 'manual');
+      sec.setAttribute('data-ev', 'ok');
+      sec.setAttribute('data-group-name', 'MANUAL');
+      sec.setAttribute('data-manual-inject', '1');
+      sec.setAttribute('data-n-legs', String((tickets[0] && tickets[0].n_legs) || 0));
+      sec.style.setProperty('--rd-sport-color', accent);
+      sec.innerHTML =
+        '<div class="ticket-group-header collapsible-header" role="button" tabindex="0" aria-expanded="true">' +
+        '<span class="group-title" style="color:' + accent + ';">MANUAL</span>' +
+        '<span class="group-meta">' + tickets.length + ' ticket' + (tickets.length === 1 ? '' : 's') +
+        ' · you built these</span>' +
+        '<span class="rd-group-count">' + tickets.length + ' ticket' + (tickets.length === 1 ? '' : 's') + '</span>' +
+        '<span class="collapse-icon" aria-hidden="true">▼</span></div>' +
+        '<div class="ticket-group-body">' + bodyHtml + '</div>';
+      var filterBar = built.querySelector('.ticket-filter-bar');
+      if (filterBar && filterBar.nextSibling) built.insertBefore(sec, filterBar.nextSibling);
+      else built.insertBefore(sec, built.firstChild);
+      var hdr = sec.querySelector('.ticket-group-header');
+      if (hdr) {
+        hdr.addEventListener('click', function (ev) {
+          if (ev.target.closest('button, a, input, select, textarea, label')) return;
+          sec.classList.toggle('collapsed');
+          hdr.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
+        });
+      }
+      var bar = built.querySelector('.ticket-filter-bar');
+      if (bar && !bar.querySelector('[data-filter="manual"]')) {
+        var pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'ticket-filter-pill';
+        pill.setAttribute('data-filter', 'manual');
+        pill.textContent = 'MANUAL';
+        var strong = bar.querySelector('[data-filter="strong"]');
+        if (strong) bar.insertBefore(pill, strong);
+        else bar.appendChild(pill);
+      }
+      if (typeof window.__ticketsApplyGroupView === 'function') {
+        try { window.__ticketsApplyGroupView(); } catch (_e) {}
+      }
+    }
+
     fetch('/api/account/me?slate=' + encodeURIComponent(slateDate()), { credentials: 'same-origin', cache: 'no-store' })
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (me) {
@@ -290,7 +379,15 @@
         if (me.logged_in) {
           applyPlacedSet(me.placed || []);
           ensureMinePill(me.preferred_groups || []);
+          return fetch('/api/account/manual-tickets?date=' + encodeURIComponent(slateDate()), {
+            credentials: 'same-origin',
+            cache: 'no-store'
+          }).then(function (res) { return res.ok ? res.json() : null; });
         }
+        return null;
+      })
+      .then(function (pack) {
+        if (pack && pack.ok && pack.tickets && pack.tickets.length) injectManualGroup(pack.tickets);
       })
       .catch(function () {});
 
