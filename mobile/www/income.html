@@ -528,6 +528,7 @@
         <div class="toolbar" role="group" aria-label="Track scope">
           <button type="button" class="chip active" data-scope="card">Card</button>
           <button type="button" class="chip" data-scope="g70">G70 era</button>
+          <button type="button" class="chip" data-scope="manual">Manual</button>
           <button type="button" class="chip" data-scope="all">All tracks</button>
         </div>
         <div class="toolbar" role="group" aria-label="Date range">
@@ -640,6 +641,8 @@
       const TRACK_LABEL = {
         graded_main: 'MAIN',
         high_prob_std_gob: 'MAIN',
+        MANUAL: 'Manual',
+        manual: 'Manual',
         goblin70: 'G70',
         goblin_only: 'Goblin',
         goblin_only_3leg: 'Goblin',
@@ -654,6 +657,8 @@
       const TRACK_CLASS = {
         graded_main: 'main',
         high_prob_std_gob: 'main',
+        MANUAL: 'main',
+        manual: 'main',
         goblin70: 'goblin',
         goblin_only: 'goblin',
         goblin_only_3leg: 'goblin',
@@ -674,6 +679,8 @@
       let trackScope = 'card';
       let dailyShown = PAGE;
       let chartSeries = [];
+      let manualDailyRows = null; // loaded on demand from /api/account/manual-tickets?all=1
+      let manualLoadPromise = null;
 
       function money(n) {
         const v = Number(n) || 0;
@@ -702,6 +709,9 @@
       }
 
       function scopedRaw() {
+        if (trackScope === 'manual') {
+          return Array.isArray(manualDailyRows) ? manualDailyRows.slice() : [];
+        }
         let rows = dailyRaw;
         if (trackScope === 'card' || trackScope === 'g70') {
           rows = rows.filter((r) => isCardTrack(r.track));
@@ -710,6 +720,35 @@
           rows = rows.filter((r) => String(r.date || '') >= G70_START);
         }
         return rows;
+      }
+
+      function ensureManualRows() {
+        if (Array.isArray(manualDailyRows)) return Promise.resolve(manualDailyRows);
+        if (manualLoadPromise) return manualLoadPromise;
+        manualLoadPromise = fetch('/api/account/manual-tickets?all=1', {
+          credentials: 'same-origin',
+          cache: 'no-store',
+        })
+          .then(function (res) {
+            if (res.status === 401) {
+              manualDailyRows = [];
+              window.location.href = '/account?next=' + encodeURIComponent('/income');
+              return [];
+            }
+            return res.ok ? res.json() : null;
+          })
+          .then(function (pack) {
+            manualDailyRows = pack && pack.ok && Array.isArray(pack.daily_rows) ? pack.daily_rows : [];
+            return manualDailyRows;
+          })
+          .catch(function () {
+            manualDailyRows = [];
+            return manualDailyRows;
+          })
+          .finally(function () {
+            manualLoadPromise = null;
+          });
+        return manualLoadPromise;
       }
 
       function activeRows() {
@@ -833,7 +872,9 @@
         if (note) {
           const scopeLabel = trackScope === 'g70'
             ? 'G70 era (Aug 26+)'
-            : (trackScope === 'all' ? 'all tracks' : 'playable card');
+            : (trackScope === 'manual'
+              ? 'your Manual slips'
+              : (trackScope === 'all' ? 'all tracks' : 'playable card'));
           note.textContent = rangeDays === 'all'
             ? `Day rollup · ${scopeLabel}`
             : `Last ${rangeDays} days · ${scopeLabel}`;
@@ -1020,7 +1061,11 @@
         btn.addEventListener('click', () => {
           trackScope = btn.getAttribute('data-scope') || 'card';
           document.querySelectorAll('[data-scope]').forEach((b) => b.classList.toggle('active', b === btn));
-          refreshView();
+          if (trackScope === 'manual') {
+            ensureManualRows().then(function () { refreshView(); });
+          } else {
+            refreshView();
+          }
         });
       });
       document.querySelectorAll('[data-range]').forEach((btn) => {

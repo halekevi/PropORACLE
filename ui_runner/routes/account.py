@@ -399,22 +399,13 @@ def _is_manual_snapshot(snap: dict | None) -> bool:
     return g.startswith("MANUAL") or g.startswith("MY SLIP")
 
 
-@account_bp.get("/api/account/manual-tickets")
-def api_manual_tickets():
-    """Logged-in user's manually built slips for a slate (Tickets MANUAL row + Grades)."""
-    if not accounts_enabled():
-        return jsonify({"ok": False, "error": "accounts_disabled", "tickets": []}), 503
-    user = _load_user()
-    if not user:
-        return jsonify({"ok": False, "error": "login_required", "tickets": [], "login_url": "/account"}), 401
-    slate = str(request.args.get("date") or request.args.get("slate") or "").strip()[:10]
-    if len(slate) != 10:
-        return jsonify({"ok": False, "error": "Missing slate date.", "tickets": []}), 400
+def _settle_manual_tickets(user: dict, *, slate: str | None = None) -> list[dict]:
     pnl = _pnl_mod()
-    rows = _store().list_placed_rows(int(user["id"]), limit=200)
-    settled = []
-    for r in rows:
-        if str(r.get("slate_date") or "")[:10] != slate:
+    day = str(slate or "").strip()[:10]
+    settled: list[dict] = []
+    for r in _store().list_placed_rows(int(user["id"]), limit=500):
+        sd = str(r.get("slate_date") or "")[:10]
+        if day and sd != day:
             continue
         snap = r.get("snapshot") if isinstance(r.get("snapshot"), dict) else None
         if not _is_manual_snapshot(snap):
@@ -423,25 +414,136 @@ def api_manual_tickets():
             pnl.settle_snapshot(
                 snap,
                 fingerprint=str(r.get("fingerprint") or ""),
-                slate_date=slate,
+                slate_date=sd,
                 stake=r.get("stake") if r.get("stake") is not None else user.get("default_stake"),
             )
         )
-    summary = pnl.summarize(settled) if settled else {
-        "placed": 0,
-        "pending": 0,
-        "decided": 0,
-        "wins": 0,
-        "cash": 0,
-        "losses": 0,
-        "refunds": 0,
-        "staked": 0,
-        "returned": 0,
-        "net": 0,
-        "roi_pct": None,
-        "rows": [],
-    }
-    return jsonify({"ok": True, "date": slate, "tickets": settled, "summary": summary})
+    return settled
+
+
+def _manual_income_daily_rows(settled: list[dict]) -> list[dict]:
+    """Roll settled MANUAL slips into Income daily_rows shape ($10-flat net equiv)."""
+    by: dict[str, dict] = {}
+    for t in settled:
+        if not isinstance(t, dict):
+            continue
+        d = str(t.get("slate_date") or "")[:10]
+        if len(d) != 10:
+            continue
+        agg = by.get(d)
+        if agg is None:
+            agg = {
+                "date": d,
+                "track": "MANUAL",
+                "tickets": 0,
+                "wins": 0,
+                "losses": 0,
+                "void_loss_ct": 0,
+                "guarantees": 0,
+                "decided": 0,
+                "paid": 0,
+                "net_dollars": 0.0,
+                "roi_pct": 0.0,
+                "win_rate": None,
+            }
+            by[d] = agg
+        agg["tickets"] += 1
+        result = str(t.get("result") or "").upper()
+        status = str(t.get("status") or "").lower()
+        if status == "pending" or result == "PENDING":
+            continue
+        try:
+            stake = float(t.get("stake") if t.get("stake") is not None else 10)
+        except (TypeError, ValueError):
+            stake = 10.0
+        if stake <= 0:
+            stake = 10.0
+        try:
+            net = float(t.get("net") if t.get("net") is not None else 0)
+        except (TypeError, ValueError):
+            net = 0.0
+        # Normalize to $10 flat so Income ROI matches Card math.
+        net_10 = net * (10.0 / stake)
+        agg["net_dollars"] += net_10
+        if result == "WIN":
+            agg["wins"] += 1
+            agg["decided"] += 1
+            agg["paid"] += 1
+        elif result == "CASH":
+            agg["guarantees"] += 1
+            agg["decided"] += 1
+            agg["paid"] += 1
+        elif result == "LOSS":
+            agg["losses"] += 1
+            agg["decided"] += 1
+        elif result == "REFUND" or status == "void":
+            agg["void_loss_ct"] += 1
+    out: list[dict] = []
+    for agg in by.values():
+        tickets = int(agg["tickets"] or 0)
+        decided = int(agg["decided"] or 0)
+        paid = int(agg["paid"] or 0)
+        net = round(float(agg["net_dollars"] or 0), 2)
+        agg["net_dollars"] = net
+        agg["roi_pct"] = round((net / (tickets * 10.0)) * 100.0, 2) if tickets else 0.0
+        agg["win_rate"] = (paid / decided) if decided else None
+        out.append(agg)
+    out.sort(key=lambda r: str(r.get("date") or ""))
+    return out
+
+
+@account_bp.get("/api/account/manual-tickets")
+def api_manual_tickets():
+    """Logged-in user's manually built slips (Tickets / Grades / Income Manual scope)."""
+    if not accounts_enabled():
+        return jsonify({"ok": False, "error": "accounts_disabled", "tickets": [], "daily_rows": []}), 503
+    user = _load_user()
+    if not user:
+        return (
+            jsonify(
+                {
+                    "ok": False,
+                    "error": "login_required",
+                    "tickets": [],
+                    "daily_rows": [],
+                    "login_url": "/account?next=/income",
+                }
+            ),
+            401,
+        )
+    slate = str(request.args.get("date") or request.args.get("slate") or "").strip()[:10]
+    want_all = str(request.args.get("all") or "").strip().lower() in {"1", "true", "yes"}
+    if len(slate) != 10 and not want_all:
+        return jsonify({"ok": False, "error": "Missing slate date.", "tickets": [], "daily_rows": []}), 400
+    settled = _settle_manual_tickets(user, slate=None if want_all else slate)
+    pnl = _pnl_mod()
+    summary = (
+        pnl.summarize(settled)
+        if settled
+        else {
+            "placed": 0,
+            "pending": 0,
+            "decided": 0,
+            "wins": 0,
+            "cash": 0,
+            "losses": 0,
+            "refunds": 0,
+            "staked": 0,
+            "returned": 0,
+            "net": 0,
+            "roi_pct": None,
+            "rows": [],
+        }
+    )
+    return jsonify(
+        {
+            "ok": True,
+            "date": slate or None,
+            "tickets": settled,
+            "daily_rows": _manual_income_daily_rows(settled),
+            "summary": summary,
+        }
+    )
 
 
 @account_bp.post("/api/account/placed-fix")
