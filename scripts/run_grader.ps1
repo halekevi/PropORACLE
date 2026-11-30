@@ -1098,22 +1098,13 @@ if ($NFLSlateFile) {
     Write-Host "[GRADER] NFL slate: $(Split-Path $NFLSlateFile -Leaf)" -ForegroundColor Cyan
     Warn-IfSlateFilenameMissingGradeDate -ResolvedPath $NFLSlateFile -GradeDate $Date -SportLabel "NFL"
 }
-# Re-fetch when missing OR empty stub (header-only). Empty stubs from mid-game / ESPN 403
-# previously blocked later grader runs from pulling final box scores.
-$NFLActualsNeedFetch = $true
-if (Test-Path -LiteralPath $NFLActuals) {
-    try {
-        $nflActRows = @(Import-Csv -LiteralPath $NFLActuals -ErrorAction Stop)
-        if ($nflActRows.Count -gt 0) { $NFLActualsNeedFetch = $false }
-        else {
-            Write-Host "[GRADER] NFL actuals stub empty — re-fetching" -ForegroundColor Yellow
-        }
-    } catch {
-        Write-Host "[GRADER] NFL actuals unreadable — re-fetching" -ForegroundColor Yellow
-    }
-}
-if ($NFLActualsNeedFetch -and (Test-Path $FetchFootballActualsScript)) {
-    Run-Py "Fetch NFL Actuals" $Root $FetchFootballActualsScript @("--league", "nfl", "--date", $Date, "--output", $NFLActuals)
+# Always re-fetch NFL actuals. Skipping when the file already has afternoon games left
+# Sunday Night Football as NO_ACTUAL forever (SNF tips ~8:20pm ET / often ESPN date+1 UTC).
+if (Test-Path $FetchFootballActualsScript) {
+    Write-Host "[GRADER] NFL actuals — force refresh (includes ESPN day+1 for SNF)" -ForegroundColor Cyan
+    Run-Py "Fetch NFL Actuals" $Root $FetchFootballActualsScript @(
+        "--league", "nfl", "--date", $Date, "--days-back", "0", "--days-forward", "1", "--output", $NFLActuals
+    )
 }
 if ((Test-Path $NFLActuals) -and $NFLSlateFile -and (Test-Path $NFLSlateFile) -and (Test-Path $SlateGraderScript)) {
     Run-Py "Grade NFL Slate" $Root $SlateGraderScript @(
@@ -1136,20 +1127,13 @@ $CFBSlateFile = Resolve-FirstExisting @($CFBStep8Dated, $CFBStep8Bundle, $CFBSte
 if ($CFBSlateFile) {
     Write-Host "[GRADER] CFB slate: $(Split-Path $CFBSlateFile -Leaf)" -ForegroundColor Cyan
 }
-$CFBActualsNeedFetch = $true
-if (Test-Path -LiteralPath $CFBActuals) {
-    try {
-        $cfbActRows = @(Import-Csv -LiteralPath $CFBActuals -ErrorAction Stop)
-        if ($cfbActRows.Count -gt 0) { $CFBActualsNeedFetch = $false }
-        else {
-            Write-Host "[GRADER] CFB actuals stub empty — re-fetching" -ForegroundColor Yellow
-        }
-    } catch {
-        Write-Host "[GRADER] CFB actuals unreadable — re-fetching" -ForegroundColor Yellow
-    }
-}
-if ($CFBActualsNeedFetch -and (Test-Path $FetchFootballActualsScript)) {
-    Run-Py "Fetch CFB Actuals" $Root $FetchFootballActualsScript @("--league", "cfb", "--date", $Date, "--output", $CFBActuals)
+# Always re-fetch CFB actuals. Day-ahead boards often sit under tomorrow's folder while
+# ESPN lists Saturday night tips on yesterday's scoreboard — days-back=1 covers that.
+if (Test-Path $FetchFootballActualsScript) {
+    Write-Host "[GRADER] CFB actuals — force refresh (includes ESPN day-1 for late Sat tips)" -ForegroundColor Cyan
+    Run-Py "Fetch CFB Actuals" $Root $FetchFootballActualsScript @(
+        "--league", "cfb", "--date", $Date, "--days-back", "1", "--days-forward", "0", "--output", $CFBActuals
+    )
 }
 if ((Test-Path $CFBActuals) -and $CFBSlateFile -and (Test-Path $CFBSlateFile) -and (Test-Path $SlateGraderScript)) {
     Run-Py "Grade CFB Slate" $Root $SlateGraderScript @(

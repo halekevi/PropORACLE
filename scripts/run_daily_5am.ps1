@@ -107,7 +107,8 @@ if (Test-Path -LiteralPath $syncActive) {
 . (Join-Path $Root "scripts\_active_sports.ps1")
 Read-ActiveSportsConfig -RepoRoot $Root
 
-# Grader 3AM owns grader + A1. Fall back only if those outputs never landed for an active sport.
+# Grader 3AM owns grader + A1. Fall back if overnight outputs never landed, OR if
+# NFL/CFB still show a pile of NO_ACTUAL voids (SNF / late Sat CFB missed the 1AM pull).
 $Today = (Get-Date).ToString("yyyy-MM-dd")
 $Yesterday = (Get-Date).AddDays(-1).ToString("yyyy-MM-dd")
 $gradedProbe = @(
@@ -116,9 +117,18 @@ $gradedProbe = @(
     @("WNBA", (Join-Path $Root "outputs\$Yesterday\graded_wnba_$Yesterday.xlsx"))
 ) | Where-Object { Test-SportOn $_[0] } | ForEach-Object { $_[1] }
 $missingOvernight = @($gradedProbe | Where-Object { -not (Test-Path -LiteralPath $_) })
+$footballHoles = $false
+$footballHolesPy = Join-Path $Root "scripts\check_football_grade_holes.py"
+if (Test-Path -LiteralPath $footballHolesPy) {
+    & py -3.14 -X utf8 $footballHolesPy --date $Yesterday
+    if ($LASTEXITCODE -ne 0) {
+        $footballHoles = $true
+        Write-Host "[5AM DAILY] Football NO_ACTUAL holes on $Yesterday — grader fallback ON" -ForegroundColor Yellow
+    }
+}
 $a1Stamp = Join-Path $Root "data\cache\historical_actuals_ok_$Today.flag"
 $dailyArgs = @()
-if ($missingOvernight.Count -eq 0) {
+if (($missingOvernight.Count -eq 0) -and (-not $footballHoles)) {
     $dailyArgs += "-SkipGrader"
 }
 else {

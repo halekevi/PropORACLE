@@ -5,6 +5,10 @@ Fetch NFL or CFB player stat actuals from ESPN box scores for slate grading.
   py -3.14 scripts/fetch_football_actuals.py --league nfl --date 2025-09-07
   py -3.14 scripts/fetch_football_actuals.py --league cfb --date 2025-11-15
 
+CFB defaults to --days-back 1 (day-ahead boards often live under tomorrow while ESPN
+lists Saturday night tips on yesterday). NFL defaults to --days-forward 1 so Sunday
+Night Football on the UTC next calendar day is included.
+
 ESPN often 403s bare site.api calls; we send a browser Referer and fall back to
 site.web.api (same pattern as CFB boxscore engine / fetch_actuals soccer).
 """
@@ -233,39 +237,56 @@ def _parse_box(summary: dict) -> list[dict]:
     return rows
 
 
-def fetch_football_actuals(league: str, date_str: str) -> pd.DataFrame:
+def _date_window(date_str: str, days_back: int, days_forward: int) -> list[str]:
+    """ESPN scoreboard dates to pull. CFB late tips often sit on day-1; SNF can land on UTC day+1."""
+    base = date.fromisoformat(date_str)
+    back = max(0, int(days_back))
+    fwd = max(0, int(days_forward))
+    return [(base + timedelta(days=off)).strftime("%Y-%m-%d") for off in range(-back, fwd + 1)]
+
+
+def fetch_football_actuals(
+    league: str,
+    date_str: str,
+    *,
+    days_back: int = 0,
+    days_forward: int = 0,
+) -> pd.DataFrame:
     league = league.lower().strip()
     if league not in LEAGUE_PATH:
         raise ValueError(f"Unknown league: {league}")
     path = LEAGUE_PATH[league]
-    print(f"\n=== {league.upper()} actuals for {date_str} ===\n")
-    urls = _scoreboard_urls(path, date_str)
-    print(f"  Scoreboard: {urls[0]}")
-    payload = _espn_get_json(urls)
-    if not payload:
-        return pd.DataFrame(columns=["player", "team", "prop_type", "actual"])
-    events = payload.get("events") or []
-
-    print(f"  Events: {len(events)}")
+    dates = _date_window(date_str, days_back, days_forward)
+    print(f"\n=== {league.upper()} actuals for {date_str} (ESPN dates: {', '.join(dates)}) ===\n")
     all_rows: list[dict] = []
-    for event in events:
-        state = ((event.get("status") or {}).get("type") or {}).get("state", "")
-        completed = ((event.get("status") or {}).get("type") or {}).get("completed", False)
-        if state != "post" and not completed:
-            print(f"  Skip {event.get('shortName', '')} — not final")
+    seen_events: set[str] = set()
+    for d in dates:
+        urls = _scoreboard_urls(path, d)
+        print(f"  Scoreboard {d}: {urls[0]}")
+        payload = _espn_get_json(urls)
+        if not payload:
             continue
-        eid = str(event.get("id") or "")
-        if not eid:
-            continue
-        print(f"  Grading: {event.get('shortName', eid)}")
-        summary = _espn_get_json(_summary_urls(path, eid))
-        if not summary:
-            print("    ERROR: summary fetch failed")
-            continue
-        parsed = _parse_box(summary)
-        print(f"    -> {len(parsed)} stat rows")
-        all_rows.extend(parsed)
-        time.sleep(0.2)
+        events = payload.get("events") or []
+        print(f"  Events on {d}: {len(events)}")
+        for event in events:
+            eid = str(event.get("id") or "")
+            if not eid or eid in seen_events:
+                continue
+            state = ((event.get("status") or {}).get("type") or {}).get("state", "")
+            completed = ((event.get("status") or {}).get("type") or {}).get("completed", False)
+            if state != "post" and not completed:
+                print(f"  Skip {event.get('shortName', '')} — not final")
+                continue
+            seen_events.add(eid)
+            print(f"  Grading: {event.get('shortName', eid)}")
+            summary = _espn_get_json(_summary_urls(path, eid))
+            if not summary:
+                print("    ERROR: summary fetch failed")
+                continue
+            parsed = _parse_box(summary)
+            print(f"    -> {len(parsed)} stat rows")
+            all_rows.extend(parsed)
+            time.sleep(0.2)
 
     if not all_rows:
         return pd.DataFrame(columns=["player", "team", "prop_type", "actual"])
@@ -280,17 +301,35 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--league", required=True, choices=["nfl", "cfb"])
     ap.add_argument("--date", default="", help="YYYY-MM-DD (default: yesterday)")
+    ap.add_argument(
+        "--days-back",
+        type=int,
+        default=None,
+        help="Also pull ESPN scoreboards for N prior days (default: cfb=1, nfl=0)",
+    )
+    ap.add_argument(
+        "--days-forward",
+        type=int,
+        default=None,
+        help="Also pull ESPN scoreboards for N later days (default: nfl=1 for SNF UTC, cfb=0)",
+    )
     ap.add_argument("--output", default="")
     args = ap.parse_args()
 
     if not args.date:
         args.date = (date.today() - timedelta(days=1)).strftime("%Y-%m-%d")
+    if args.days_back is None:
+        args.days_back = 1 if args.league == "cfb" else 0
+    if args.days_forward is None:
+        args.days_forward = 1 if args.league == "nfl" else 0
     if not args.output:
         args.output = str(_REPO / "outputs" / args.date / f"actuals_{args.league}_{args.date}.csv")
 
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
-    df = fetch_football_actuals(args.league, args.date)
+    df = fetch_football_actuals(
+        args.league, args.date, days_back=args.days_back, days_forward=args.days_forward
+    )
     if df.empty:
         pd.DataFrame(columns=["player", "team", "prop_type", "actual"]).to_csv(out, index=False)
         print(f"\nNo actuals yet — wrote empty stub -> {out}")
