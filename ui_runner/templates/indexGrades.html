@@ -2250,15 +2250,17 @@ function enforceTicketEvalBucketsDefaultOpen(doc) {
 function ticketEvalHtmlLooksPopulated(html) {
   if (!html || typeof html !== 'string') return false;
   if (html.length < 2500) return false;
-  // Empty shells say this explicitly and still mention .ticket-card in CSS.
-  if (/grade-eval-summary-empty|No fully graded tickets/i.test(html)) return false;
-  // Require actual slip articles — CSS class name alone is not enough.
+  // Real reports include a unused CSS rule for .grade-eval-summary-empty — do not
+  // treat the class name in <style> as an empty stub. Articles win first.
   const articleCards = (html.match(/<article\b[^>]*\bticket-card\b/gi) || []).length;
   if (articleCards >= 1) return true;
+  // Empty shells say this in the body (not merely as a stylesheet selector).
+  if (/No fully graded tickets/i.test(html)) return false;
+  if (/class\s*=\s*["'][^"']*\bgrade-eval-summary-empty\b/i.test(html)) return false;
   const metaHits = html.match(/(\d+)\s+tickets?/gi) || [];
   for (let i = 0; i < metaHits.length; i++) {
     const n = parseInt(metaHits[i], 10);
-    if (Number.isFinite(n) && n > 0 && !/No fully graded/i.test(html)) return true;
+    if (Number.isFinite(n) && n > 0) return true;
   }
   return false;
 }

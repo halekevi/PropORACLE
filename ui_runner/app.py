@@ -4301,10 +4301,13 @@ def _ticket_eval_has_cards(date_str: str, *, allow_remote: bool = True) -> bool:
     if len(body) <= _TICKET_EVAL_MIN_BYTES:
         return False
     low = body.lower()
-    # Explicit empty stubs still mention .ticket-card in CSS — reject those.
-    if b"grade-eval-summary-empty" in low or b"no fully graded tickets" in low:
+    # Article slips win. Do not reject on the unused CSS rule `.grade-eval-summary-empty`
+    # that ships in every ticket_eval stylesheet.
+    if any(mark in low for mark in _TICKET_CARD_MARKERS):
+        return True
+    if b"no fully graded tickets" in low:
         return False
-    return any(mark in low for mark in _TICKET_CARD_MARKERS)
+    return False
 
 
 def _best_grades_date() -> str | None:
