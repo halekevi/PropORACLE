@@ -233,12 +233,38 @@ def tennis_match_key(mu: object) -> str:
     return fold_name(s)
 
 
+# Team sports: tip must be the ticket slate day. Far-future boards (e.g. CFB
+# championship on a Mon slate) used to fill G70 then get schedule-gate wiped → empty card.
+_SLATE_DAY_SPORTS = frozenset(
+    {
+        "CFB",
+        "CFB1H",
+        "NFL",
+        "NFL1Q",
+        "NFL1H",
+        "NBA",
+        "NBA1Q",
+        "NBA1H",
+        "NHL",
+        "NHL1P",
+        "CBB",
+        "WCBB",
+        "WNBA",
+        "WNBA1H",
+        "WNBA1Q",
+        "MLB",
+        "GOLF",
+    }
+)
+
+
 def drop_rows_before_slate(rows: list[dict], date: str) -> list[dict]:
-    """Drop legs whose game already tipped on an earlier ET day.
+    """Drop legs whose tip ET day is before the slate — or after it for team sports.
 
     A day-ahead fetch on Saturday night still sees Saturday's CFB board; those legs built
     whole slips that the schedule gate then discarded, leaving no Goblin-70 groups.
-    Only ISO start times (local offset = ET) are judged; later dates stay for the gate.
+    Keeping Dec-5 CFB on a Nov-30 slate did the same via empty_scoreboard.
+    Tennis/soccer may keep later tips (gate + tennis window handle those).
     """
     import re
 
@@ -246,14 +272,18 @@ def drop_rows_before_slate(rows: list[dict], date: str) -> list[dict]:
     dropped: dict[str, int] = {}
     for r in rows:
         m = re.match(r"(\d{4}-\d{2}-\d{2})T", str(r.get("start_time") or ""))
-        if m and m.group(1) < date:
-            sp = str(r.get("sport") or "").upper()
+        if not m:
+            kept.append(r)
+            continue
+        tip = m.group(1)
+        sp = str(r.get("sport") or "").upper()
+        if tip < date or (tip > date and sp in _SLATE_DAY_SPORTS):
             dropped[sp] = dropped.get(sp, 0) + 1
             continue
         kept.append(r)
     if dropped:
         detail = ", ".join(f"{k}={v}" for k, v in sorted(dropped.items()))
-        print(f"  [slate-date] dropped {sum(dropped.values())} board row(s) before {date}: {detail}", flush=True)
+        print(f"  [slate-date] dropped {sum(dropped.values())} board row(s) off {date}: {detail}", flush=True)
     return kept
 
 
