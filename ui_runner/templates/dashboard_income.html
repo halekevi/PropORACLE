@@ -502,15 +502,19 @@
               </tr>
             </thead>
             <tbody id="sport-breakdown-tbody">
-              {% for r in sport_rows if r.decided > 0 %}
-              <tr data-net="{{ r.net_dollars }}">
+              {% for r in sport_rows %}
+              <tr data-net="{{ r.net_dollars }}" {% if r.decided <= 0 %}style="opacity:.55"{% endif %}>
                 <td>{{ r.sport }}</td>
                 <td>{{ r.decided }}</td>
-                <td>{{ '%.1f%%'|format((r.win_rate or 0) * 100) }}</td>
+                <td>{% if r.decided > 0 %}{{ '%.1f%%'|format((r.win_rate or 0) * 100) }}{% else %}—{% endif %}</td>
                 <td>
                   <div class="sport-net-cell">
+                    {% if r.decided > 0 %}
                     <span class="{{ 'num-pos' if r.net_dollars >= 0 else 'num-neg' }}">${{ '%.2f'|format(r.net_dollars) }}</span>
                     <div class="sport-bar-track" aria-hidden="true"><div class="sport-bar {{ 'pos' if r.net_dollars >= 0 else 'neg' }}" data-bar></div></div>
+                    {% else %}
+                    <span class="meta">no graded props in window</span>
+                    {% endif %}
                   </div>
                 </td>
               </tr>

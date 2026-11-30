@@ -12,14 +12,31 @@ from utils.proporacle_data_root import persistent_data_dir
 
 _GRADED_PROPS_DATE_RE = re.compile(r"^graded_props_(\d{4}-\d{2}-\d{2})\.json$")
 
-SPORT_BREAKDOWN_ORDER = ("NBA", "CBB", "CFB", "WNBA", "MLB", "SOCCER", "TENNIS", "NHL", "NFL")
+# Keep period / women's college rows separate so Board props can show them.
+SPORT_BREAKDOWN_ORDER = (
+    "NBA",
+    "NBA1Q",
+    "NBA1H",
+    "CBB",
+    "WCBB",
+    "CFB",
+    "WNBA",
+    "WNBA1Q",
+    "WNBA1H",
+    "MLB",
+    "SOCCER",
+    "TENNIS",
+    "NHL",
+    "NFL",
+    "NFL1H",
+    "GOLF",
+)
 
 _SPORT_ALIASES = {
     "NCAAB": "CBB",
-    "WCBB": "CBB",
     "NCAAF": "CFB",
-    "NBA1Q": "NBA",
-    "NBA1H": "NBA",
+    "PGA": "GOLF",
+    "PGATOUR": "GOLF",
 }
 
 

@@ -67,7 +67,9 @@ if str(BASE_DIR) not in sys.path:
 
 from utils.prop_reconcile import reconcile_props_history_dict
 from utils.income_sport_breakdown import (
+    SPORT_BREAKDOWN_ORDER,
     graded_props_signature,
+    normalize_sport_label,
     read_cached_payload,
     refresh_cache as refresh_income_sport_breakdown_cache,
 )
@@ -7144,7 +7146,7 @@ def api_vision_screenshot():
 
 
 # Order for Income page sport table (graded single-sport tickets / props only).
-_SPORT_BREAKDOWN_ORDER = ("NBA", "CBB", "CFB", "WNBA", "MLB", "SOCCER", "TENNIS", "NHL", "NFL")
+_SPORT_BREAKDOWN_ORDER = SPORT_BREAKDOWN_ORDER
 
 
 def _to_float(v: Any, default: float = 0.0) -> float:
@@ -7259,17 +7261,7 @@ def _empty_sport_breakdown_rows() -> list[dict[str, Any]]:
 
 
 def _normalize_sport_label(raw: Any) -> str:
-    s = str(raw or "").strip().upper()
-    if not s:
-        return ""
-    aliases = {
-        "NCAAB": "CBB",
-        "WCBB": "CBB",
-        "NCAAF": "CFB",
-        "NBA1Q": "NBA",
-        "NBA1H": "NBA",
-    }
-    return aliases.get(s, s)
+    return normalize_sport_label(raw)
 
 
 def _sport_breakdown_from_graded_props_json(stake_per_pick: float = 10.0) -> list[dict[str, Any]]:
@@ -7425,9 +7417,10 @@ def _load_sport_breakdown_bundle(*, stake_per_pick: float = 10.0) -> dict[str, l
     if _SPORT_BREAKDOWN_MEM.get("sig") == sig and isinstance(mem_bundle, dict):
         return mem_bundle
 
+    # Only accept a cache that matches the current graded_props signature. A
+    # mismatched file (common on Railway after the newest-date window grows)
+    # used to leave summer-only rows up and hide in-season sports as decided=0.
     cached = read_cached_payload(BASE_DIR, TEMPLATES_DIR, expected_signature=sig)
-    if cached is None:
-        cached = read_cached_payload(BASE_DIR, TEMPLATES_DIR)
     if cached and (not cached.get("monthly_rows")):
         cached = None
     if cached:
