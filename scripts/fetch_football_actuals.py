@@ -76,11 +76,23 @@ _PASS_LONG_RE = re.compile(
     r"([A-Z])\.([A-Za-z][A-Za-z'\-]+).*?\bpass\b.*?for (-?\d+) yards",
     re.IGNORECASE,
 )
+# Pass attempt attributed to a QB in drive text (completion, incompletion, INT, spike).
+_PASS_ATTEMPT_RE = re.compile(
+    r"([A-Z])\.([A-Za-z][A-Za-z'\-]+).*?\bpass\b",
+    re.IGNORECASE,
+)
+_PASS_COMPLETE_TYPES = frozenset({"pass reception", "passing touchdown"})
+_PASS_INCOMPLETE_TYPES = frozenset(
+    {"pass incompletion", "pass interception", "interception return touchdown"}
+)
 
 # Categories whose TD count toward anytime / player_touchdowns (not passing TDs).
 _SCORING_TD_CATS = frozenset(
     {"rushing", "receiving", "kickreturns", "puntreturns", "defensive", "interceptions"}
 )
+
+# PrizePicks NFL fantasy (verify vs app chart). Not nflverse PPR — INT/2PT differ.
+# Kickers: ESPN kicking PTS (3×FG + XP) is the fantasy total when they have no skill stats.
 
 
 def _att_from_stat_map(stat_map: dict) -> float | None:
@@ -153,12 +165,46 @@ def _espn_get_json(urls: list[str]) -> dict | None:
     return None
 
 
+def _name_parts(full_name: str) -> list[str]:
+    n = re.sub(r"[^A-Za-z0-9 ]", " ", str(full_name or ""))
+    n = re.sub(r"\b(jr|sr|ii|iii|iv|v)\b", " ", n, flags=re.IGNORECASE)
+    return [p for p in n.split() if p]
+
+
 def _abbr_key(full_name: str) -> str:
-    """Map 'Deshaun Watson' -> 'd.watson' for drive-play matching."""
-    parts = re.sub(r"[^A-Za-z0-9 ]", " ", str(full_name or "")).split()
+    """Map 'Demond Williams Jr.' -> 'd.williams' for drive-play matching."""
+    parts = _name_parts(full_name)
     if len(parts) < 2:
         return ""
     return f"{parts[0][0].lower()}.{parts[-1].lower()}"
+
+
+def _resolve_passer(
+    initial: str, last: str, passers: dict[str, tuple[str, str]]
+) -> tuple[str, str] | None:
+    """Match drive text F.Last to a box passer; tolerate Jr. suffixes and shared last names."""
+    key = f"{initial.lower()}.{last.lower()}"
+    hit = passers.get(key)
+    if hit:
+        return hit
+    # Unique last-name fallback when only one box passer matches.
+    matches = [
+        v
+        for k, v in passers.items()
+        if k.endswith("." + last.lower()) and k.startswith(initial.lower() + ".")
+    ]
+    if len(matches) == 1:
+        return matches[0]
+    return None
+
+
+def _iter_drive_plays(summary: dict):
+    for drive in (summary.get("drives") or {}).get("previous") or []:
+        if not isinstance(drive, dict):
+            continue
+        for play in drive.get("plays") or []:
+            if isinstance(play, dict):
+                yield play
 
 
 def _parse_longest_completions(summary: dict, passers: dict[str, tuple[str, str]]) -> list[dict]:
@@ -169,34 +215,119 @@ def _parse_longest_completions(summary: dict, passers: dict[str, tuple[str, str]
     """
     if not passers:
         return []
-    best: dict[str, float] = {}
-    for drive in (summary.get("drives") or {}).get("previous") or []:
-        if not isinstance(drive, dict):
+    best: dict[tuple[str, str], float] = {}
+    for play in _iter_drive_plays(summary):
+        if play.get("isPenalty"):
             continue
-        for play in drive.get("plays") or []:
-            if not isinstance(play, dict) or play.get("isPenalty"):
-                continue
-            text = str(play.get("text") or "")
-            m = _PASS_LONG_RE.search(text)
-            if not m:
-                continue
-            key = f"{m.group(1).lower()}.{m.group(2).lower()}"
-            if key not in passers:
-                continue
-            try:
-                yds = float(m.group(3))
-            except ValueError:
-                continue
-            if yds < 0:
-                continue
-            best[key] = max(best.get(key, 0.0), yds)
+        text = str(play.get("text") or "")
+        m = _PASS_LONG_RE.search(text)
+        if not m:
+            continue
+        resolved = _resolve_passer(m.group(1), m.group(2), passers)
+        if not resolved:
+            continue
+        try:
+            yds = float(m.group(3))
+        except ValueError:
+            continue
+        if yds < 0:
+            continue
+        best[resolved] = max(best.get(resolved, 0.0), yds)
+    return [
+        {"player": name, "team": team, "prop_type": "longest_completion", "actual": yds}
+        for (name, team), yds in best.items()
+    ]
+
+
+def _parse_completion_streaks(summary: dict, passers: dict[str, tuple[str, str]]) -> list[dict]:
+    """Max consecutive pass completions in a game (sacks/scrambles/2PT excluded)."""
+    if not passers:
+        return []
+    streaks: dict[tuple[str, str], list[int]] = {v: [] for v in set(passers.values())}
+    for play in _iter_drive_plays(summary):
+        if play.get("isPenalty"):
+            continue
+        ptype = str((play.get("type") or {}).get("text") or "").strip().lower()
+        text = str(play.get("text") or "")
+        tl = text.lower()
+        # Sacks, scrambles, and 2-point tries do not count as pass attempts here.
+        if "sack" in ptype or "rush" in ptype:
+            continue
+        if "two-point" in ptype or "two-point" in tl or "2-pt" in tl or "two point" in tl:
+            continue
+        if "pass" not in ptype and "pass" not in tl:
+            continue
+        m = _PASS_ATTEMPT_RE.search(text)
+        if not m:
+            continue
+        resolved = _resolve_passer(m.group(1), m.group(2), passers)
+        if not resolved or resolved not in streaks:
+            continue
+        if ptype in _PASS_COMPLETE_TYPES:
+            streaks[resolved].append(1)
+        elif ptype in _PASS_INCOMPLETE_TYPES or "incomplete" in tl or "intercept" in tl or "spike" in tl:
+            streaks[resolved].append(0)
+        elif re.search(r"for -?\d+ yards?", text, re.I):
+            streaks[resolved].append(1)
+        else:
+            streaks[resolved].append(0)
     rows = []
-    for key, yds in best.items():
-        name, team = passers[key]
+    for (name, team), seq in streaks.items():
+        if not seq:
+            continue
+        best = cur = 0
+        for c in seq:
+            cur = cur + 1 if c == 1 else 0
+            best = max(best, cur)
         rows.append(
-            {"player": name, "team": team, "prop_type": "longest_completion", "actual": yds}
+            {
+                "player": name,
+                "team": team,
+                "prop_type": "consecutive_pass_completions",
+                "actual": float(best),
+            }
         )
     return rows
+
+
+def _pp_fantasy_score(comp: dict[str, float]) -> float:
+    return (
+        comp.get("passing_yards", 0.0) * 0.04
+        + comp.get("passing_tds", 0.0) * 4.0
+        + comp.get("interceptions", 0.0) * -1.0
+        + comp.get("rushing_yards", 0.0) * 0.1
+        + comp.get("rushing_tds", 0.0) * 6.0
+        + comp.get("receiving_yards", 0.0) * 0.1
+        + comp.get("receiving_tds", 0.0) * 6.0
+        + comp.get("receptions", 0.0) * 1.0
+        + comp.get("fumbles_lost", 0.0) * -1.0
+        + comp.get("two_point_conversions", 0.0) * 2.0
+        + comp.get("return_tds", 0.0) * 6.0
+        + comp.get("kicking_points", 0.0)
+    )
+
+
+def _parse_two_point_conversions(summary: dict, athletes: dict[str, tuple[str, str]]) -> dict[tuple[str, str], float]:
+    """Count 2-point conversions credited to a player from drive text."""
+    out: dict[tuple[str, str], float] = {}
+    for play in _iter_drive_plays(summary):
+        if play.get("isPenalty"):
+            continue
+        text = str(play.get("text") or "")
+        tl = text.lower()
+        if "two-point" not in tl and "2-pt" not in tl and "two point" not in tl:
+            continue
+        if "fails" in tl or "failed" in tl or "no good" in tl:
+            continue
+        # "D.Watson pass ... for the two-point conversion" / "A.Jeanty rush ... two-point"
+        m = re.search(r"([A-Z])\.([A-Za-z][A-Za-z'\-]+)", text)
+        if not m:
+            continue
+        resolved = _resolve_passer(m.group(1), m.group(2), athletes)
+        if not resolved:
+            continue
+        out[resolved] = out.get(resolved, 0.0) + 1.0
+    return out
 
 
 def _parse_box(summary: dict) -> list[dict]:
@@ -205,9 +336,17 @@ def _parse_box(summary: dict) -> list[dict]:
     # Every athlete who appears in the box gets a TD total (0 if none) so OVER 0.5
     # props grade as MISS instead of NO_ACTUAL when the player played but did not score.
     td_totals: dict[tuple[str, str], float] = {}
+    return_tds: dict[tuple[str, str], float] = {}
     seen_athletes: set[tuple[str, str]] = set()
     passers: dict[str, tuple[str, str]] = {}
+    all_abbr: dict[str, tuple[str, str]] = {}
+    fantasy_comp: dict[tuple[str, str], dict[str, float]] = {}
     has_box_pass_long = False
+
+    def _bump(name: str, team: str, prop: str, val: float) -> None:
+        key = (name, team)
+        fantasy_comp.setdefault(key, {})
+        fantasy_comp[key][prop] = fantasy_comp[key].get(prop, 0.0) + float(val)
 
     box = summary.get("boxscore") or {}
     for team_block in box.get("players") or []:
@@ -223,6 +362,9 @@ def _parse_box(summary: dict) -> list[dict]:
                 if not name:
                     continue
                 seen_athletes.add((name, team))
+                ak = _abbr_key(name)
+                if ak:
+                    all_abbr[ak] = (name, team)
                 stats = athlete.get("stats") or []
                 stat_map = {labels[i]: stats[i] for i in range(min(len(labels), len(stats)))}
 
@@ -252,9 +394,21 @@ def _parse_box(summary: dict) -> list[dict]:
                                 "actual": att,
                             }
                         )
-                    ak = _abbr_key(name)
                     if ak:
                         passers[ak] = (name, team)
+
+                if "fumble" in cat:
+                    lost = _num(stat_map.get("LOST"))
+                    if lost is not None:
+                        rows.append(
+                            {
+                                "player": name,
+                                "team": team,
+                                "prop_type": "fumbles_lost",
+                                "actual": lost,
+                            }
+                        )
+                        _bump(name, team, "fumbles_lost", lost)
 
                 for gcat, label, prop_type in _STAT_ROWS:
                     if gcat not in cat:
@@ -277,12 +431,26 @@ def _parse_box(summary: dict) -> list[dict]:
                             "actual": val,
                         }
                     )
+                    if prop_type in (
+                        "passing_yards",
+                        "passing_tds",
+                        "interceptions",
+                        "rushing_yards",
+                        "rushing_tds",
+                        "receiving_yards",
+                        "receiving_tds",
+                        "receptions",
+                        "kicking_points",
+                    ):
+                        _bump(name, team, prop_type, val)
 
                 if any(c in cat for c in _SCORING_TD_CATS):
                     td_val = _num(stat_map.get("TD"))
                     if td_val is not None:
                         key = (name, team)
                         td_totals[key] = td_totals.get(key, 0.0) + float(td_val)
+                        if any(x in cat for x in ("kickreturn", "puntreturn", "interception")):
+                            return_tds[key] = return_tds.get(key, 0.0) + float(td_val)
 
     for name, team in seen_athletes:
         td = float(td_totals.get((name, team), 0.0))
@@ -302,9 +470,26 @@ def _parse_box(summary: dict) -> list[dict]:
                 "actual": 1.0 if td >= 1 else 0.0,
             }
         )
+        rt = float(return_tds.get((name, team), 0.0))
+        if rt:
+            _bump(name, team, "return_tds", rt)
+
     # Prefer box LONG when present; otherwise max completed pass from drive text.
     if not has_box_pass_long:
         rows.extend(_parse_longest_completions(summary, passers))
+    rows.extend(_parse_completion_streaks(summary, passers))
+
+    two_pt = _parse_two_point_conversions(summary, all_abbr)
+    for key, n in two_pt.items():
+        _bump(key[0], key[1], "two_point_conversions", n)
+
+    for (name, team), comp in fantasy_comp.items():
+        fs = round(_pp_fantasy_score(comp), 2)
+        # Emit for anyone with skill/kicker components so board fantasy_score can grade.
+        if any(comp.get(k) for k in comp):
+            rows.append(
+                {"player": name, "team": team, "prop_type": "fantasy_score", "actual": fs}
+            )
     return rows
 
 
