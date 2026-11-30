@@ -1841,9 +1841,6 @@ def render_tickets_body_html(
     parts.append(_TICKETS_BUILT_PAYOUT_CSS)
 
     # ── Hero ──────────────────────────────────────────────────────────────────
-    built_html = (
-        f'<span class="hero-meta-built">{_h(generated_at)}</span>' if generated_at else ""
-    )
     if _non_ev_slips_removed > 0:
         counts_line = (
             f"{n_groups} groups &nbsp;·&nbsp; {n_slips} +EV slips "
@@ -1862,7 +1859,6 @@ def render_tickets_body_html(
   <div class="hero-meta-row" role="group" aria-label="Slate summary">
     <span class="hero-meta-date">{_h(date_str)}{date_note_html}</span>
     <span class="hero-meta-counts" id="ticket-hero-counts">{counts_line}</span>
-    {built_html}
   </div>
 </div>''')
 
