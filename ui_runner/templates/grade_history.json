@@ -9706,22 +9706,22 @@
   {
     "date": "2026-11-29",
     "track": "strong_standard_shadow",
-    "n_tickets": 17,
-    "wins": 2,
+    "n_tickets": 19,
+    "wins": 3,
     "guarantees": 0,
-    "losses": 15,
-    "void_loss_ct": 5,
-    "win_rate": 0.1176,
-    "avg_ev_predicted": 1.5261,
-    "net_per_10": -6.47,
-    "roi_pct": -64.71,
+    "losses": 16,
+    "void_loss_ct": 0,
+    "win_rate": 0.1579,
+    "avg_ev_predicted": 1.4623,
+    "net_per_10": -5.26,
+    "roi_pct": -52.63,
     "strong_tickets": {
       "count": 0,
       "wins": 0
     },
     "ok_tickets": {
-      "count": 17,
-      "wins": 2
+      "count": 19,
+      "wins": 3
     },
     "marginal_tickets": {
       "count": 0,
