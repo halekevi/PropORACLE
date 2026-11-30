@@ -65,6 +65,9 @@ _SPORT_INCLUDE_ALL = frozenset({"WNBA", "NBA1H", "NBA1Q", "MLB", "SOCCER", "TENN
 TOP_BEST_PROPS = 3
 # Floor for a featured (prop, direction) slice. 3 let 3/3 at 100% flood the board.
 MIN_DISPLAY_PROPS = 5
+# Per pick-type (Goblin / Standard / Demon) slice for the Players filter.
+MIN_PICK_TYPE_PROPS = 5
+_PICK_TYPE_LABELS = ("Goblin", "Standard", "Demon")
 _WILSON_Z = 1.64  # ~95% one-sided lower bound; shrinks tiny 100% samples.
 
 # Volume/process props: deprioritized when ranking (weight 0.75 vs 1.0 for outcome props).
@@ -559,6 +562,18 @@ def _strip_slice(s: dict) -> dict:
     return {k: v for k, v in s.items() if k != "_sort_score"}
 
 
+def _norm_pick_type(raw: object) -> str:
+    """Map graded pick_type labels to Goblin / Standard / Demon (else empty)."""
+    s = str(raw or "").strip().lower()
+    if s in {"goblin", "g"}:
+        return "Goblin"
+    if s in {"standard", "std", "s"}:
+        return "Standard"
+    if s in {"demon", "d"}:
+        return "Demon"
+    return ""
+
+
 def _compute_best_props(grp: pd.DataFrame, sport: str) -> tuple[dict | None, list[dict]]:
     player_total = len(grp)
     min_n = _min_for_sport(sport, player_total)
@@ -591,12 +606,60 @@ def _compute_best_props(grp: pd.DataFrame, sport: str) -> tuple[dict | None, lis
     return best_prop, best_props
 
 
+def _stats_from_group(grp: pd.DataFrame, sport: str) -> dict:
+    """Hit-rate card fields for one player×sport (or pick-type) group."""
+    total = len(grp)
+    hits = int((grp["outcome"] == "HIT").sum())
+    hit_rate = round(hits / total, 4) if total else 0.0
+
+    over_grp = grp[grp["direction"] == "OVER"]
+    under_grp = grp[grp["direction"] == "UNDER"]
+    over_total = len(over_grp)
+    over_hits = int((over_grp["outcome"] == "HIT").sum()) if over_total else 0
+    over_rate = round(over_hits / over_total, 4) if over_total else None
+    under_total = len(under_grp)
+    under_hits = int((under_grp["outcome"] == "HIT").sum()) if under_total else 0
+    under_rate = round(under_hits / under_total, 4) if under_total else None
+
+    direction_pooled, balance_score = _direction_and_balance(
+        over_rate, over_total, under_rate, under_total
+    )
+    best_prop, best_props = _compute_best_props(grp, str(sport))
+    card_direction = (
+        str(best_prop["direction"])
+        if best_prop and best_prop.get("direction")
+        else direction_pooled
+    )
+    return {
+        "total": int(total),
+        "hits": hits,
+        "hit_rate": hit_rate,
+        "over_hits": over_hits,
+        "over_total": int(over_total),
+        "over_rate": over_rate,
+        "under_hits": under_hits,
+        "under_total": int(under_total),
+        "under_rate": under_rate,
+        "direction": card_direction,
+        "direction_pooled": direction_pooled,
+        "tier": "high" if total >= 50 else "medium" if total >= 25 else "low",
+        "balance_score": balance_score,
+        "best_prop": best_prop,
+        "display_prop": best_prop,
+        "best_props": best_props,
+    }
+
+
 def compute_consistency(df: pd.DataFrame, min_props: int = 10) -> list[dict]:
     df = df.copy()
     df["sport"] = df["sport"].astype(str).str.lower().map(SPORT_ALIASES).fillna(df["sport"].astype(str).str.upper())
     df["direction"] = df["direction"].astype(str).str.upper().str.strip()
     df["outcome"] = df["outcome"].astype(str).str.upper().str.strip()
     df = df[df["outcome"].isin(["HIT", "MISS"])]
+    if "pick_type" in df.columns:
+        df["pick_type_norm"] = df["pick_type"].map(_norm_pick_type)
+    else:
+        df["pick_type_norm"] = ""
 
     results: list[dict] = []
     for (player, sport), grp in df.groupby(["player", "sport"], sort=False):
@@ -604,66 +667,19 @@ def compute_consistency(df: pd.DataFrame, min_props: int = 10) -> list[dict]:
         if total < min_props:
             continue
 
-        hits = int((grp["outcome"] == "HIT").sum())
-        hit_rate = round(hits / total, 4)
-
-        over_grp = grp[grp["direction"] == "OVER"]
-        under_grp = grp[grp["direction"] == "UNDER"]
-
-        over_total = len(over_grp)
-        over_hits = int((over_grp["outcome"] == "HIT").sum()) if over_total else 0
-        over_rate = round(over_hits / over_total, 4) if over_total else None
-
-        under_total = len(under_grp)
-        under_hits = int((under_grp["outcome"] == "HIT").sum()) if under_total else 0
-        under_rate = round(under_hits / under_total, 4) if under_total else None
-
-        direction = "BOTH"
-        if over_rate is not None and under_rate is not None and over_total >= 10 and under_total >= 10:
-            gap = over_rate - under_rate
-            if gap > 0.10:
-                direction = "OVER"
-            elif gap < -0.10:
-                direction = "UNDER"
-        elif over_rate is not None and over_total >= 10 and (under_total < 10 or under_rate is None):
-            direction = "OVER"
-        elif under_rate is not None and under_total >= 10 and (over_total < 10 or over_rate is None):
-            direction = "UNDER"
-
-        if over_rate is not None and under_rate is not None and over_total >= 5 and under_total >= 5:
-            balance_score = round(1 - abs(over_rate - under_rate), 4)
-        else:
-            balance_score = None
-
-        tier = "high" if total >= 50 else "medium" if total >= 25 else "low"
-
-        best_prop, best_props = _compute_best_props(grp, str(sport))
-        display_prop = best_prop
-        card_direction = (
-            str(best_prop["direction"])
-            if best_prop and best_prop.get("direction")
-            else direction
-        )  # direction_pooled retained for filters when no qualifying slice
+        base = _stats_from_group(grp, str(sport))
+        pick_types: dict[str, dict] = {}
+        for pt in _PICK_TYPE_LABELS:
+            sub = grp[grp["pick_type_norm"] == pt]
+            if len(sub) < MIN_PICK_TYPE_PROPS:
+                continue
+            pick_types[pt] = _stats_from_group(sub, str(sport))
 
         row: dict = {
             "player": str(player),
             "sport": str(sport),
-            "total": int(total),
-            "hits": hits,
-            "hit_rate": hit_rate,
-            "over_hits": over_hits,
-            "over_total": int(over_total),
-            "over_rate": over_rate,
-            "under_hits": under_hits,
-            "under_total": int(under_total),
-            "under_rate": under_rate,
-            "direction": card_direction,
-            "direction_pooled": direction,
-            "tier": tier,
-            "balance_score": balance_score,
-            "best_prop": best_prop,
-            "display_prop": display_prop,
-            "best_props": best_props,
+            **base,
+            "pick_types": pick_types,
             "last_updated": str(date.today()),
         }
         results.append(row)
@@ -910,53 +926,70 @@ def parse_args() -> argparse.Namespace:
     return p.parse_args()
 
 
+def _prepare_graded_df(df: pd.DataFrame, *, days: int | None, sport: str | None) -> pd.DataFrame:
+    required = ["player", "sport", "direction", "outcome", "prop"]
+    missing = [c for c in required if c not in df.columns]
+    if missing:
+        raise ValueError(f"missing columns {missing}")
+    df = df.copy()
+    df["prop"] = df["prop"].astype(str).str.strip()
+    df = df[df["prop"].str.len() > 0]
+    if days and "game_date" in df.columns:
+        cutoff = date.today() - timedelta(days=days)
+        df["game_date"] = pd.to_datetime(df["game_date"], errors="coerce")
+        df = df[df["game_date"].dt.date >= cutoff]
+    if sport:
+        sport_norm = SPORT_ALIASES.get(sport.lower(), sport.upper())
+        df = df[df["sport"].astype(str).str.upper() == sport_norm.upper()]
+    return df
+
+
 def main() -> int:
     args = parse_args()
 
     records: list[dict] = []
     source_name = ""
-    db_ok = CONSISTENCY_DB.is_file() and not args.days
-    if db_ok:
-        print(f"[consistency-ui] Computing from {CONSISTENCY_DB.name} ...")
-        records = compute_consistency_from_db(CONSISTENCY_DB, min_props=args.min_props)
-        source_name = CONSISTENCY_DB.name
-        if args.sport:
-            sport_norm = SPORT_ALIASES.get(args.sport.lower(), args.sport.upper())
-            records = [
-                r for r in records if str(r.get("sport", "")).upper() == sport_norm.upper()
-            ]
-        if not records:
-            print(
-                f"[consistency-ui] DB yielded 0 players — falling back to CSV",
-                file=sys.stderr,
-            )
+    # Prefer graded CSV when it has pick_type so Goblin/Standard/Demon filters work.
+    # player_consistency.db aggregates omit pick_type.
+    csv_df: pd.DataFrame | None = None
+    csv_name = ""
+    try:
+        csv_df, csv_name = load_graded_dataframe()
+        csv_df = normalize_columns(csv_df)
+    except FileNotFoundError:
+        csv_df = None
+
+    use_csv = csv_df is not None and "pick_type" in csv_df.columns
+    if not use_csv:
+        db_ok = CONSISTENCY_DB.is_file() and not args.days
+        if db_ok:
+            print(f"[consistency-ui] Computing from {CONSISTENCY_DB.name} ...")
+            records = compute_consistency_from_db(CONSISTENCY_DB, min_props=args.min_props)
+            source_name = CONSISTENCY_DB.name
+            if args.sport:
+                sport_norm = SPORT_ALIASES.get(args.sport.lower(), args.sport.upper())
+                records = [
+                    r for r in records if str(r.get("sport", "")).upper() == sport_norm.upper()
+                ]
+            if not records:
+                print(
+                    f"[consistency-ui] DB yielded 0 players — falling back to CSV",
+                    file=sys.stderr,
+                )
 
     if not records:
+        if csv_df is None:
+            print(
+                "[consistency-ui] ERROR: No retrain_dataset.csv or graded_export_*.csv found",
+                file=sys.stderr,
+            )
+            return 1
         try:
-            df, source_name = load_graded_dataframe()
-        except FileNotFoundError as exc:
+            df = _prepare_graded_df(csv_df, days=args.days, sport=args.sport)
+        except ValueError as exc:
             print(f"[consistency-ui] ERROR: {exc}", file=sys.stderr)
             return 1
-
-        df = normalize_columns(df)
-        required = ["player", "sport", "direction", "outcome", "prop"]
-        missing = [c for c in required if c not in df.columns]
-        if missing:
-            print(f"[consistency-ui] ERROR: missing columns {missing}", file=sys.stderr)
-            return 1
-
-        df["prop"] = df["prop"].astype(str).str.strip()
-        df = df[df["prop"].str.len() > 0]
-
-        if args.days and "game_date" in df.columns:
-            cutoff = date.today() - timedelta(days=args.days)
-            df["game_date"] = pd.to_datetime(df["game_date"], errors="coerce")
-            df = df[df["game_date"].dt.date >= cutoff]
-
-        if args.sport:
-            sport_norm = SPORT_ALIASES.get(args.sport.lower(), args.sport.upper())
-            df = df[df["sport"].astype(str).str.upper() == sport_norm.upper()]
-
+        source_name = csv_name
         print(f"[consistency-ui] Computing from {source_name} ({len(df):,} rows) ...")
         records = compute_consistency(df, min_props=args.min_props)
 

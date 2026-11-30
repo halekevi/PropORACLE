@@ -126,6 +126,53 @@ def _player_direction(p: dict) -> str:
     return str(p.get("direction", "")).upper().strip()
 
 
+_PICK_TYPE_FIELDS = (
+    "total",
+    "hits",
+    "hit_rate",
+    "over_hits",
+    "over_total",
+    "over_rate",
+    "under_hits",
+    "under_total",
+    "under_rate",
+    "direction",
+    "direction_pooled",
+    "tier",
+    "balance_score",
+    "best_prop",
+    "display_prop",
+    "best_props",
+)
+
+
+def _norm_pick_type_arg(raw: str | None) -> str | None:
+    s = str(raw or "").strip().lower()
+    if not s:
+        return None
+    if s in {"goblin", "g"}:
+        return "Goblin"
+    if s in {"standard", "std", "s"}:
+        return "Standard"
+    if s in {"demon", "d"}:
+        return "Demon"
+    return None
+
+
+def _project_pick_type(player: dict, pick_type: str) -> dict | None:
+    """Swap pooled stats for a Goblin/Standard/Demon slice; drop if missing."""
+    slices = player.get("pick_types") or {}
+    slice_stats = slices.get(pick_type)
+    if not isinstance(slice_stats, dict):
+        return None
+    out = dict(player)
+    for key in _PICK_TYPE_FIELDS:
+        if key in slice_stats:
+            out[key] = slice_stats[key]
+    out["pick_type_filter"] = pick_type
+    return out
+
+
 def _filter_players(
     players: list[dict],
     sport: str | None,
@@ -133,8 +180,16 @@ def _filter_players(
     today_only: bool,
     limit: int,
     direction: str | None,
+    pick_type: str | None = None,
 ) -> list[dict]:
     out = players
+    if pick_type:
+        projected: list[dict] = []
+        for p in out:
+            row = _project_pick_type(p, pick_type)
+            if row is not None:
+                projected.append(row)
+        out = projected
     if sport:
         out = [p for p in out if str(p.get("sport", "")).upper() == sport.upper()]
     if tier:
@@ -153,12 +208,15 @@ def player_consistency():
     tier = request.args.get("tier")
     today_only = request.args.get("today_only", "0") == "1"
     direction = request.args.get("direction")
+    pick_type = _norm_pick_type_arg(request.args.get("pick_type"))
     limit = min(int(request.args.get("limit", 50)), 100)
     sort_key = request.args.get("sort", "hit_rate")
 
     data = load_consistency_cache()
     players = list(data.get("players", []))
-    players = _filter_players(players, sport, tier, today_only, 9999, direction)
+    players = _filter_players(
+        players, sport, tier, today_only, 9999, direction, pick_type=pick_type
+    )
 
     if sort_key == "balance_score":
         players = sorted(
@@ -182,6 +240,7 @@ def player_consistency():
                 "tier": tier,
                 "today_only": today_only,
                 "direction": direction,
+                "pick_type": pick_type,
                 "sort": sort_key,
                 "limit": limit,
             },
