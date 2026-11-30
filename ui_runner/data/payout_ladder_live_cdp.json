@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date": "2026-11-29",
-  "generated_at": "2026-11-29T22:04:04.343660Z",
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T19:36:44.573091Z",
   "rows": [
     {
       "date": "2026-11-24",
@@ -120,6 +120,66 @@
       "last_captured_at": "2026-11-24T14:06:19-05:00",
       "window": "14:06",
       "_dedupe_key": "2026-11-24|neemias queta|pts+rebs+asts|over|23.500||paul reed|rebounds|over|5.500|2.7",
+      "probe": "ladder_fill",
+      "standard_line_source": "sibling"
+    },
+    {
+      "date": "2026-11-30",
+      "n_legs": "2",
+      "leg_composition": "0S+1G+1D",
+      "goblin_deltas": [
+        "2"
+      ],
+      "demon_deltas": [
+        "2"
+      ],
+      "power_payout_x": "2.8",
+      "flex_payout_x": "2.8",
+      "flex_n_correct": {
+        "2": 2.8
+      },
+      "legs": [
+        {
+          "player": "Stephon Castle",
+          "prop": "Points",
+          "sport": "NBA",
+          "pick_type": "Demon",
+          "direction": "OVER",
+          "line": 19.5,
+          "standard_line": 17.5,
+          "gap": 2.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        },
+        {
+          "player": "Reed Sheppard",
+          "prop": "Pts+Rebs+Asts",
+          "sport": "NBA",
+          "pick_type": "Goblin",
+          "direction": "OVER",
+          "line": 9.5,
+          "standard_line": 11.5,
+          "gap": 2.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        }
+      ],
+      "source": "live_cdp",
+      "notes": "ladder_fill probe (never submitted); ticket_id=LF-2026-11-30-06; sports=NBA; CDP power_min_x Min Guarantee",
+      "ticket_id": "LF-2026-11-30-06",
+      "captured_at": "2026-11-30T14:07:26-05:00",
+      "first_captured_at": "2026-11-30T14:07:26-05:00",
+      "last_captured_at": "2026-11-30T14:07:26-05:00",
+      "window": "14:07",
+      "_dedupe_key": "2026-11-30|reed sheppard|pts+rebs+asts|over|9.500||stephon castle|points|over|19.500|2.8",
       "probe": "ladder_fill",
       "standard_line_source": "sibling"
     },
@@ -5736,6 +5796,156 @@
       "last_captured_at": "2026-11-24T14:11:25-05:00",
       "window": "14:11",
       "_dedupe_key": "2026-11-24|ausar thompson|pts+asts|over|15.500||nikola jokić|pts+asts|over|34.500||wendell carter jr.|defensive rebounds|over|5.500|5.0",
+      "probe": "ladder_fill",
+      "standard_line_source": "sibling"
+    },
+    {
+      "date": "2026-11-30",
+      "n_legs": "3",
+      "leg_composition": "2S+1G+0D",
+      "goblin_deltas": [
+        "1.5"
+      ],
+      "demon_deltas": [],
+      "power_payout_x": "5.0",
+      "flex_payout_x": "3.0",
+      "flex_n_correct": {
+        "3": 3.0,
+        "2": 1.0
+      },
+      "legs": [
+        {
+          "player": "Julius Randle",
+          "prop": "Pts+Rebs+Asts",
+          "sport": "NBA",
+          "pick_type": "Goblin",
+          "direction": "OVER",
+          "line": 29.5,
+          "standard_line": 31.0,
+          "gap": 1.5,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        },
+        {
+          "player": "Jayson Tatum",
+          "prop": "Rebounds",
+          "sport": "NBA",
+          "pick_type": "Standard",
+          "direction": "OVER",
+          "line": 7.5,
+          "standard_line": 7.5,
+          "gap": 0.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        },
+        {
+          "player": "Walker Kessler",
+          "prop": "Personal Fouls",
+          "sport": "NBA",
+          "pick_type": "Standard",
+          "direction": "OVER",
+          "line": 3.5,
+          "standard_line": 3.5,
+          "gap": 0.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        }
+      ],
+      "source": "live_cdp",
+      "notes": "ladder_fill probe (never submitted); ticket_id=LF-2026-11-30-08; sports=NBA; CDP power_min_x Min Guarantee",
+      "ticket_id": "LF-2026-11-30-08",
+      "captured_at": "2026-11-30T14:09:41-05:00",
+      "first_captured_at": "2026-11-30T14:09:41-05:00",
+      "last_captured_at": "2026-11-30T14:09:41-05:00",
+      "window": "14:09",
+      "_dedupe_key": "2026-11-30|jayson tatum|rebounds|over|7.500||julius randle|pts+rebs+asts|over|29.500||walker kessler|personal fouls|over|3.500|5.0",
+      "probe": "ladder_fill",
+      "standard_line_source": "sibling"
+    },
+    {
+      "date": "2026-11-30",
+      "n_legs": "3",
+      "leg_composition": "2S+1G+0D",
+      "goblin_deltas": [
+        "2"
+      ],
+      "demon_deltas": [],
+      "power_payout_x": "4.0",
+      "flex_payout_x": "3.0",
+      "flex_n_correct": {
+        "3": 3.0,
+        "2": 0.75
+      },
+      "legs": [
+        {
+          "player": "Tyler Herro",
+          "prop": "Rebs+Asts",
+          "sport": "NBA",
+          "pick_type": "Goblin",
+          "direction": "OVER",
+          "line": 6.5,
+          "standard_line": 8.5,
+          "gap": 2.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        },
+        {
+          "player": "Danny Wolf",
+          "prop": "Pts+Rebs",
+          "sport": "NBA",
+          "pick_type": "Standard",
+          "direction": "OVER",
+          "line": 12.5,
+          "standard_line": 12.5,
+          "gap": 0.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        },
+        {
+          "player": "De'Andre Hunter",
+          "prop": "Pts+Rebs+Asts",
+          "sport": "NBA",
+          "pick_type": "Standard",
+          "direction": "OVER",
+          "line": 22.5,
+          "standard_line": 22.5,
+          "gap": 0.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        }
+      ],
+      "source": "live_cdp",
+      "notes": "ladder_fill probe (never submitted); ticket_id=LF-2026-11-30-09; sports=NBA; CDP power_min_x Min Guarantee",
+      "ticket_id": "LF-2026-11-30-09",
+      "captured_at": "2026-11-30T14:10:56-05:00",
+      "first_captured_at": "2026-11-30T14:10:56-05:00",
+      "last_captured_at": "2026-11-30T14:10:56-05:00",
+      "window": "14:10",
+      "_dedupe_key": "2026-11-30|danny wolf|pts+rebs|over|12.500||de'andre hunter|pts+rebs+asts|over|22.500||tyler herro|rebs+asts|over|6.500|4.0",
       "probe": "ladder_fill",
       "standard_line_source": "sibling"
     },
