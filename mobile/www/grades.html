@@ -1904,7 +1904,7 @@ select option,
     <div class="pe-header">
       <div>
         <h3 class="pe-title">Player Evaluator</h3>
-        <p class="pe-subtitle">Ranked hit rates from graded history. Green dot = on today's slate. Best prop = top (prop, direction) slice with 20+ graded props (volume props deprioritized).</p>
+        <p class="pe-subtitle">Ranked hit rates from graded history (all pick types pooled by default). Filter Goblin / Standard / Demon. Green dot = on today's slate. Best prop = top (prop, direction) slice with 20+ graded props (volume props deprioritized).</p>
       </div>
       <div class="pe-controls">
         <select id="pe-sport-select" class="pe-select" aria-label="Sport filter">
@@ -1912,10 +1912,18 @@ select option,
           <option value="NBA">NBA</option>
           <option value="MLB">MLB</option>
           <option value="NHL">NHL</option>
+          <option value="NFL">NFL</option>
           <option value="WNBA">WNBA</option>
           <option value="Soccer">Soccer</option>
           <option value="Tennis">Tennis</option>
           <option value="CBB">CBB</option>
+          <option value="CFB">CFB</option>
+        </select>
+        <select id="pe-pick-type-select" class="pe-select" aria-label="Pick type filter">
+          <option value="">All Types</option>
+          <option value="Goblin">Goblin</option>
+          <option value="Standard">Standard</option>
+          <option value="Demon">Demon</option>
         </select>
         <select id="pe-direction-select" class="pe-select" aria-label="Direction filter">
           <option value="">All Directions</option>
@@ -1977,6 +1985,7 @@ select option,
 (function () {
   const API_BASE = '/api/player-consistency';
   const sportSel = document.getElementById('pe-sport-select');
+  const pickTypeSel = document.getElementById('pe-pick-type-select');
   const dirSel = document.getElementById('pe-direction-select');
   const sortSel = document.getElementById('pe-sort-select');
   const tierSel = document.getElementById('pe-tier-select');
@@ -1994,6 +2003,7 @@ select option,
   function buildURL() {
     const params = new URLSearchParams();
     if (sportSel && sportSel.value) params.set('sport', sportSel.value);
+    if (pickTypeSel && pickTypeSel.value) params.set('pick_type', pickTypeSel.value);
     if (dirSel && dirSel.value) params.set('direction', dirSel.value);
     if (sortSel && sortSel.value) params.set('sort', sortSel.value);
     if (tierSel && tierSel.value) params.set('tier', tierSel.value);
@@ -2100,7 +2110,7 @@ select option,
       });
   }
 
-  [sportSel, dirSel, sortSel, tierSel].forEach(function (el) {
+  [sportSel, pickTypeSel, dirSel, sortSel, tierSel].forEach(function (el) {
     if (el) el.addEventListener('change', fetchAndRender);
   });
   if (todayToggle) todayToggle.addEventListener('change', fetchAndRender);
