@@ -2472,6 +2472,11 @@ function polishTicketEvalHeader(doc) {
   if (doc.documentElement.dataset.teHeaderPolished === '1') return;
   doc.documentElement.dataset.teHeaderPolished = '1';
 
+  // Drop track subtitle (e.g. "High-prob Standard+Goblin MAIN … · N tickets") — chips + net stay.
+  doc.querySelectorAll('.grade-eval-summary-line1').forEach(function (el) {
+    el.remove();
+  });
+
   const bar = doc.querySelector('.stats-bar');
   const row = bar && bar.querySelector('.sum-row');
   if (row) {
@@ -5354,7 +5359,7 @@ function applyTicketEvalGradesEmbed(doc) {
     /* Sport buckets → Home .home-cat language (quiet glass, Bebas 24px). */
     'html.ticket-eval-embed-grades body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif!important;background:transparent!important;}' +
     'html.ticket-eval-embed-grades .grade-eval-summary{background:rgba(255,255,255,.02)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important;box-shadow:0 6px 24px rgba(0,0,0,.24)!important;backdrop-filter:blur(16px) saturate(170%)!important;-webkit-backdrop-filter:blur(16px) saturate(170%)!important;}' +
-    'html.ticket-eval-embed-grades .grade-eval-summary-line1{font-family:Inter,system-ui,sans-serif!important;font-size:12px!important;font-weight:600!important;letter-spacing:.04em!important;color:#d4af37!important;}' +
+    'html.ticket-eval-embed-grades .grade-eval-summary-line1{display:none!important;}' +
     'html.ticket-eval-embed-grades .stats-bar{background:rgba(255,255,255,.02)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important;box-shadow:0 6px 24px rgba(0,0,0,.24)!important;}' +
     'html.ticket-eval-embed-grades .stats-bar .sum-val{font-family:\'Bebas Neue\',sans-serif!important;font-weight:400!important;letter-spacing:1px!important;}' +
     'html.ticket-eval-embed-grades .stats-bar .sum-lab{font-family:Inter,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:.04em!important;text-transform:uppercase!important;}' +

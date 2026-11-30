@@ -4157,7 +4157,6 @@ def _build_html(
         )
         grade_eval_summary_html = (
             '<div class="grade-eval-summary">'
-            f'<div class="grade-eval-summary-line1">{esc(track_label)} · {json_date} · {n_pay} tickets</div>'
             '<div class="grade-eval-summary-line2">'
             f'<span class="ges-pill ges-win">Wins {wins_ct}</span>'
             f'<span class="ges-pill ges-guar">Guarantees {guar_ct}</span>'
