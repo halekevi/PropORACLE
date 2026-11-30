@@ -2360,6 +2360,76 @@ body > nav.snav.glass-card {
     </div>
   </details>
 
+  <!-- GAME LINES (info only; moved from /game-lines) -->
+  <details class="home-cat" id="game-lines-cat" open>
+    <summary><span class="home-cat-title">Game <span>Lines</span></span></summary>
+    <div class="home-cat-body">
+      <style>
+        #game-lines-board .gl-hero{
+          margin:0 0 12px;padding:12px 14px;border:1px solid rgba(212,175,55,.18);border-radius:12px;
+          background:linear-gradient(135deg,rgba(212,175,55,.07),transparent 42%),rgba(255,255,255,.03);
+        }
+        #game-lines-board .gl-hero p{margin:0;font-size:13px;color:var(--muted);line-height:1.45;max-width:70ch;}
+        #game-lines-board .gl-badge{
+          display:inline-block;margin-top:10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+          padding:3px 9px;border-radius:999px;border:1px solid rgba(255,127,127,.4);color:#ff9a9a;
+        }
+        #game-lines-board .gl-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+        #game-lines-board .gl-tab{
+          font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;padding:7px 12px;
+          border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);
+          color:var(--muted);cursor:pointer;
+        }
+        #game-lines-board .gl-tab.active{color:#0b0b0b;background:var(--accent);border-color:transparent;}
+        #game-lines-board .gl-meta{font-size:12px;color:var(--muted);margin:0 0 8px;}
+        #game-lines-board .gl-bt{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.45;}
+        #game-lines-board .gl-table-wrap{
+          overflow-x:auto;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.03);
+        }
+        #game-lines-board table.gl{width:100%;border-collapse:collapse;font-size:12px;}
+        #game-lines-board table.gl th{
+          text-align:left;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+          padding:10px;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;
+        }
+        #game-lines-board table.gl td{
+          padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;font-variant-numeric:tabular-nums;
+        }
+        #game-lines-board table.gl tr:last-child td{border-bottom:0;}
+        #game-lines-board .gl-match{font-weight:600;color:var(--text);}
+        #game-lines-board .gl-sub{display:block;font-size:10px;color:var(--muted);margin-top:2px;font-weight:500;}
+        #game-lines-board .gl-empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;}
+        #game-lines-board .gl-diff-pos{color:#9dffb0;}
+        #game-lines-board .gl-diff-neg{color:#ffb0b0;}
+      </style>
+      <div id="game-lines-board">
+        <div class="gl-hero">
+          <p id="gl-note">Info only. Market spread, total and moneyline next to our ratings model. The walk-forward backtest did not find an edge against the closing line — nothing here is a pick or a ticket.</p>
+          <span class="gl-badge">No edge · observe only</span>
+        </div>
+        <div class="gl-tabs" id="gl-tabs"></div>
+        <p class="gl-meta" id="gl-meta">Loading…</p>
+        <p class="gl-bt" id="gl-bt"></p>
+        <div class="gl-table-wrap">
+          <table class="gl">
+            <thead>
+              <tr>
+                <th>Matchup</th>
+                <th>Market spread</th>
+                <th>Model</th>
+                <th>Market total</th>
+                <th>Model</th>
+                <th>Market ML</th>
+                <th>Model win%</th>
+              </tr>
+            </thead>
+            <tbody id="gl-body"></tbody>
+          </table>
+          <div class="gl-empty" id="gl-empty" hidden>No games for this sport on the slate.</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
   <!-- L5 STREAKS -->
   <details class="home-cat" id="l5-streaks-cat">
     <summary><span class="home-cat-title">L5 <span>Streaks</span></span></summary>
@@ -6522,6 +6592,7 @@ function sortSlateDynamic(sport, key) {
 })();
 </script>
 
+<script src="/static/game-lines-board.js?v=20261130home1"></script>
 <script src="/static/props-board.js?v=20261129proj4"></script>
 
 <script>
