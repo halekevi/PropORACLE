@@ -22,6 +22,7 @@
     team: "Team",
     prop: "Prop",
     line: "Line",
+    proj: "Proj",
     l5_avg: "L5 avg",
     gap: "Gap",
     sd: "SD",
@@ -109,6 +110,27 @@
     return l5 - line;
   }
 
+  /** Model projected stat for this prop (same idea as projectedStatForPick). */
+  function projOf(r) {
+    if (typeof window.projectedStatForPick === "function") {
+      const v = window.projectedStatForPick(r);
+      return num(v);
+    }
+    const line = num(r.line);
+    const tryProj = (raw) => {
+      const pj = num(raw);
+      if (pj == null) return null;
+      if (pj === 0 && line != null && line >= 2) return null;
+      return pj;
+    };
+    let pj = tryProj(r.projection ?? r.proj ?? r.Projected);
+    if (pj == null) pj = tryProj(r.standard_projection);
+    if (pj != null) return pj;
+    const edge = num(r.edge);
+    if (line != null && edge != null) return line + edge;
+    return null;
+  }
+
   function propAllowed(prop, group) {
     if (!group || !Array.isArray(group.props) || !group.props.length) return true;
     const want = new Set(group.props.map((p) => String(p).toLowerCase()));
@@ -127,6 +149,8 @@
         return String(r.prop || r.prop_type || "").toLowerCase();
       case "line":
         return num(r.line);
+      case "proj":
+        return projOf(r);
       case "l5_avg":
         return num(r.l5_avg);
       case "gap":
@@ -527,6 +551,7 @@
         const isMulti = flagMulti && multi.has(String(r.player || ""));
         const l10 = hitsFrac(r, "l10");
         const l20 = hitsFrac(r, "l20");
+        const proj = projOf(r);
         const cls = [r.max_gate ? "pb-max-gate" : "", thin ? "pb-flag-thin" : "", isMulti ? "pb-flag-multi" : "", state.selected.has(key) ? "pb-selected" : ""]
           .filter(Boolean)
           .join(" ");
@@ -545,6 +570,7 @@
         <td class="pb-team">${r.team || NA}</td>
         <td class="pb-prop">${r.prop || r.prop_type || NA}</td>
         <td class="pb-num">${fmt2(r.line)}</td>
+        <td class="pb-num">${cell(fmt2(proj), proj == null)}</td>
         <td class="pb-num">${cell(fmt2(r.l5_avg), num(r.l5_avg) == null)}</td>
         <td class="pb-num">${cell(fmt2(gapOf(r)), gapOf(r) == null)}</td>
         <td class="pb-num">${cell(fmt2(r.sd), num(r.sd) == null)}</td>
@@ -630,7 +656,7 @@
 
   function exportCsv() {
     const { rows } = filtered();
-    const headers = ["side", "player", "team", "prop", "line", "l5_avg", "gap", "sd", "l10", "l20", "games_played"];
+    const headers = ["side", "player", "team", "prop", "line", "proj", "l5_avg", "gap", "sd", "l10", "l20", "games_played"];
     const lines = [headers.join(",")];
     for (const r of rows) {
       const l10 = hitsFrac(r, "l10");
@@ -641,6 +667,7 @@
         r.team || "",
         r.prop || r.prop_type || "",
         fmt2(r.line),
+        fmt2(projOf(r)),
         fmt2(r.l5_avg),
         fmt2(gapOf(r)),
         fmt2(r.sd),
