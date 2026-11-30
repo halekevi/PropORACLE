@@ -1,19 +1,60 @@
 {
-  "date": "2026-11-29",
-  "window": "other",
-  "generated_at": "2026-11-29T16:42:51-05:00",
-  "n_pulls_this_window": 1,
-  "n_moved_this_window": 0,
-  "n_moved_from_initial": 6319,
+  "date": "2026-11-30",
+  "window": "9PM",
+  "generated_at": "2026-11-29T22:22:09-05:00",
+  "n_pulls_this_window": 10,
+  "n_moved_this_window": 79,
+  "n_moved_from_initial": 407,
   "is_initial_stamp": false,
-  "force_payout": false,
-  "rebuild_tickets": false,
-  "new_by_sport": {},
-  "sport_rebuild_triggered": [],
+  "force_payout": true,
+  "rebuild_tickets": true,
+  "new_by_sport": {
+    "NHL": {
+      "new_rows": 1236,
+      "new_prop_types": [
+        "Assists",
+        "Blocked Shots",
+        "Faceoffs Won",
+        "Goals",
+        "Hits",
+        "Plus/Minus",
+        "Points",
+        "Power Play Points",
+        "Shots On Goal",
+        "Time On Ice"
+      ]
+    },
+    "NFL": {
+      "new_rows": 2,
+      "new_prop_types": []
+    },
+    "NBA": {
+      "new_rows": 201,
+      "new_prop_types": [
+        "3-PT Made",
+        "Assists",
+        "Blks+Stls",
+        "Blocked Shots",
+        "Double-Double",
+        "Points",
+        "Pts+Asts",
+        "Pts+Rebs",
+        "Pts+Rebs+Asts",
+        "Rebounds",
+        "Rebs+Asts",
+        "Steals",
+        "Turnovers"
+      ]
+    }
+  },
+  "sport_rebuild_triggered": [
+    "NBA",
+    "NHL"
+  ],
   "sport_rebuild_enabled": [
     "TENNIS"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-11-29T16:40:00-05:00",
+  "latest_fetched_at": "2026-11-29T21:39:12-05:00",
   "initial_fetched_at": "2026-11-24T01:28:08-05:00"
 }
