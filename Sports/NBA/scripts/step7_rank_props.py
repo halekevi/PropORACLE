@@ -1264,6 +1264,16 @@ def main() -> None:
     if "usage_boost_proj" in out.columns:
         out["projection"] = _to_num(out["projection"]).fillna(0.0) + _to_num(out["usage_boost_proj"]).fillna(0.0)
 
+    # Observe-only matchup layer (opp stat-def tier + pace). Does not replace projection.
+    try:
+        from utils.nba_proj_matchup_adj import attach_matchup_adjusted_projection
+
+        out = attach_matchup_adjusted_projection(out)
+    except Exception as e:
+        print(f"⚠️  matchup projection adj skipped: {e}")
+
+    # Edge / ticket math still uses base projection until holdout clears the adj.
+    proj = _to_num(out["projection"])
     out["edge"]     = proj - line_num
     out["abs_edge"] = out["edge"].abs()
     # Normalized edge keeps cross-prop comparisons on the same scale

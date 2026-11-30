@@ -29,6 +29,8 @@ _LIST_KEYS = frozenset(
         "edge",
         "abs_edge",
         "projection",
+        "projection_with_matchup",
+        "proj_matchup_mult",
         "hit_rate",
         "l5_avg",
         "l5_over",
@@ -106,6 +108,8 @@ def slim_cell(key: str, v: Any) -> Any:
             "l10_over",
             "l10_under",
             "projection",
+            "projection_with_matchup",
+            "proj_matchup_mult",
             "standard_line",
             "season_avg",
         ):

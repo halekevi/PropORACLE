@@ -112,10 +112,6 @@
 
   /** Model projected stat for this prop (same idea as projectedStatForPick). */
   function projOf(r) {
-    if (typeof window.projectedStatForPick === "function") {
-      const v = window.projectedStatForPick(r);
-      return num(v);
-    }
     const line = num(r.line);
     const tryProj = (raw) => {
       const pj = num(raw);
@@ -123,7 +119,12 @@
       if (pj === 0 && line != null && line >= 2) return null;
       return pj;
     };
-    let pj = tryProj(r.projection ?? r.proj ?? r.Projected);
+    // Prefer observe matchup-adjusted proj when the slate carries it.
+    let pj = tryProj(r.projection_with_matchup);
+    if (pj == null && typeof window.projectedStatForPick === "function") {
+      pj = tryProj(window.projectedStatForPick(r));
+    }
+    if (pj == null) pj = tryProj(r.projection ?? r.proj ?? r.Projected);
     if (pj == null) pj = tryProj(r.standard_projection);
     if (pj != null) return pj;
     const edge = num(r.edge);
