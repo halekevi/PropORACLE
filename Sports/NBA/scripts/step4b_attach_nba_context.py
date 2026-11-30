@@ -294,6 +294,19 @@ def main() -> None:
 
         df.at[idx, "nba_context_source"] = ";".join(sources) if sources else ""
 
+    poss_note = "skipped"
+    try:
+        from utils.nba_minutes_role import load_nba_box_frame
+        from utils.nba_possession_share import attach_possession_share
+
+        boxes = load_nba_box_frame(require_fresh=False)
+        df = attach_possession_share(df, boxes)
+        filled = int(pd.to_numeric(df["poss_fga_share"], errors="coerce").notna().sum())
+        poss_note = f"{filled}/{len(df)}"
+    except Exception as e:
+        log.warning("possession share observe skipped: %s", e)
+        poss_note = f"skipped ({type(e).__name__}: {e})"
+
     df.to_csv(args.output, index=False, encoding="utf-8-sig")
     copy_pipeline_output_to_dated_dirs(
         output_path=args.output,
@@ -307,6 +320,7 @@ def main() -> None:
     print(f"  team_pace: {pace_hit}/{n} ({pace_hit / max(n, 1):.1%})")
     print(f"  positional_matchup_tier: {pos_hit}/{n} (default neutral when unknown)")
     print(f"  usage_role_type: 100% (default role_player)")
+    print(f"  possession share (observe): {poss_note}")
     if usage_hit < n * 0.5:
         print("  [HINT] Low usage fill — run with --refresh when stats.nba.com is reachable.")
     print(f"✅ Saved → {args.output}")

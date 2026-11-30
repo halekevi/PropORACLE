@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
+
+_REPO = Path(__file__).resolve().parents[3]
+if str(_REPO) not in sys.path:
+    sys.path.insert(0, str(_REPO))
+
+from utils.nba_possession_share import OBSERVE_COLUMNS
 
 ENRICHMENT_CARRY_COLS = [
     "usage_pct",
@@ -45,6 +52,8 @@ ENRICHMENT_CARRY_COLS = [
     "projection_id",
     "league",
     "league_id",
+    # Observe-only possession share. Not a ticket input.
+    *OBSERVE_COLUMNS,
 ]
 
 
