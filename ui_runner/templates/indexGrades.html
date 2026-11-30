@@ -2246,15 +2246,18 @@ function enforceTicketEvalBucketsDefaultOpen(doc) {
 /** True when baked ticket_eval HTML has expandable ticket slips (not an empty shell). */
 function ticketEvalHtmlLooksPopulated(html) {
   if (!html || typeof html !== 'string') return false;
-  if (html.length < 70000) return false;
+  // Tiny stubs only — real days with fewer slips can be well under 70KB
+  // (e.g. 2026-11-22 MAIN ~64KB / 14 tickets was falsely marked missing).
+  if (html.length < 2500) return false;
   const cardHits = (html.match(/ticket-card/g) || []).length;
-  if (cardHits >= 8) return true;
+  if (cardHits >= 4) return true;
   const metaHits = html.match(/(\d+)\s+tickets?/gi) || [];
   for (let i = 0; i < metaHits.length; i++) {
     const n = parseInt(metaHits[i], 10);
     if (Number.isFinite(n) && n > 0) return true;
   }
-  return cardHits >= 3 && /ticket-sections-wrap|grades-sport-bucket|ticket-bucket/i.test(html);
+  if (/grade-eval-summary[\s\S]{0,400}?\d+\s+tickets?/i.test(html)) return true;
+  return cardHits >= 2 && /ticket-sections-wrap|grades-sport-bucket|ticket-bucket|ticket-eval-main/i.test(html);
 }
 
 function ticketEvalDocHasTickets(doc) {
