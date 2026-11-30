@@ -1,0 +1,16 @@
+{
+  "sport": "TENNIS",
+  "date": "P",
+  "captured_at": "2026-11-28T23:02:12Z",
+  "n": 0,
+  "meta": {
+    "sport": "TENNIS",
+    "sources": {
+      "espn_draw": {
+        "n": 0
+      }
+    },
+    "n": 0
+  },
+  "rows": []
+}

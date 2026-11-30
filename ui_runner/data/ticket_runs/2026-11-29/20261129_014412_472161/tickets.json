@@ -1,0 +1,286 @@
+{
+  "generated_at": "2026-11-29 01:44:03 UTC",
+  "date": "2026-11-29",
+  "tennis_date": "2026-11-29",
+  "filters": {
+    "tiers": "A,B",
+    "min_hit_rate": 0.72,
+    "min_edge": -0.25,
+    "min_rank": null,
+    "pick_types": "Goblin,Standard",
+    "context_filter": true,
+    "context_min_score": 2,
+    "context_min_l5_sample": 5,
+    "high_conviction": false,
+    "prioritize_ticket_hit": true,
+    "ticket_candidate_sort": "l5_gap",
+    "ticket_gen_starts": 12,
+    "nba_structured_variants": 8,
+    "min_leg_hit_rate": null,
+    "structured_min_leg_hit_rate": null,
+    "tennis_structured_min_leg_hit_rate": 0.72,
+    "max_ticket_legs": 4,
+    "leg_min_hit_by_n": {
+      "2": 0.75,
+      "3": 0.77,
+      "4": 0.79,
+      "5": 0.81,
+      "6": 0.83
+    }
+  },
+  "bankroll": null,
+  "ticket_track": "graded_main",
+  "mode": "main",
+  "groups": [],
+  "hot_legs": 20,
+  "cold_legs": 0,
+  "tier_ev_thresholds": {
+    "strong": 1.4,
+    "ok": 1.15,
+    "marginal": 1.0
+  },
+  "tier_ev_thresholds_by_legs": {
+    "3": {
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
+    }
+  },
+  "tier_ev_percentiles": {
+    "strong": 85.0,
+    "ok": 60.0,
+    "marginal": 35.0
+  },
+  "strong_tier_gates": {
+    "max_legs": 3,
+    "min_p_win_2leg": 0.45,
+    "min_p_win_3leg": 0.35,
+    "min_p_win_4leg": 0.28,
+    "min_p_win_5leg": 0.18,
+    "min_p_win_6leg": 0.12,
+    "max_leg_prob_for_p_win": 0.76,
+    "allow_cross_sport": false,
+    "require_goblin": true,
+    "allow_standard_hot_on_mix": true,
+    "require_tier_ab": true,
+    "require_hot_streak": true
+  },
+  "strong_gate_stats": {
+    "legs_checked": 0,
+    "failed_goblin": 0,
+    "failed_tier": 0,
+    "failed_streak": 0
+  },
+  "main_min_p_win_floor": 0.33,
+  "main_max_slips": 15,
+  "main_exclude_sports": [],
+  "main_rank_mode": "floor_ev",
+  "strong_builder_count": 8,
+  "core_build_count": 6,
+  "slate_exposure_dropped": 18,
+  "slate_exposure_reasons": [
+    "2026-11-29|STRONG 2-Leg|1:nonanchor_cap:victor wembanyama:1>=1",
+    "2026-11-29|STRONG 2-Leg|3:nonanchor_cap:davion mitchell:1>=1",
+    "2026-11-29|NBA Core Power 2 #2|1:nonanchor_cap:james harden:1>=1",
+    "2026-11-29|NFL Core Flex 3 #2|1:nonanchor_cap:joe burrow:1>=1",
+    "2026-11-29|NFL Core Power 2 #2|1:nonanchor_cap:mike evans:1>=1",
+    "2026-11-29|NFL Standard 3-Leg #1|1:anchor_cap:deshaun watson:1>=1",
+    "2026-11-29|NFL Standard 3-Leg #1|2:anchor_cap:deshaun watson:1>=1",
+    "2026-11-29|NFL Standard 3-Leg #3|2:nonanchor_cap:woody marks:1>=1",
+    "2026-11-29|NFL Standard 3-Leg #4|1:nonanchor_cap:woody marks:1>=1",
+    "2026-11-29|NFL Standard 3-Leg #4|2:nonanchor_cap:woody marks:1>=1",
+    "2026-11-29|X-Sport Mixed 3-Leg #2|1:nonanchor_cap:pelle larsson:1>=1",
+    "2026-11-29|X-Sport Mixed 3-Leg #1|1:nonanchor_cap:victor wembanyama:1>=1",
+    "2026-11-29|NFL Standard 2-Leg #1|1:anchor_cap:deshaun watson:1>=1",
+    "2026-11-29|NFL Standard 2-Leg #1|2:anchor_cap:deshaun watson:1>=1",
+    "2026-11-29|NFL Standard 2-Leg #2|1:nonanchor_cap:woody marks:1>=1",
+    "2026-11-29|NFL Standard 2-Leg #2|2:nonanchor_cap:woody marks:1>=1",
+    "2026-11-29|NFL Standard 2-Leg #3|1:anchor_cap:zach charbonnet:1>=1",
+    "2026-11-29|NFL Standard 2-Leg #3|2:anchor_cap:zach charbonnet:1>=1"
+  ],
+  "player_slip_cap_dropped": 18,
+  "slate_exposure_snapshot": {
+    "andrew wiggins": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "andrew wiggins::points::OVER"
+      ]
+    },
+    "bam adebayo": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "bam adebayo::pts+rebs+asts::OVER"
+      ]
+    },
+    "davion mitchell": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "davion mitchell::points::OVER"
+      ]
+    },
+    "deshaun watson": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "deshaun watson::passing_yards::OVER"
+      ]
+    },
+    "donovan mitchell": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "donovan mitchell::points::OVER"
+      ]
+    },
+    "giannis antetokounmpo": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "giannis antetokounmpo::pts+rebs+asts::OVER"
+      ]
+    },
+    "jameis winston": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "jameis winston::rush_attempts::OVER"
+      ]
+    },
+    "james harden": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "james harden::pts+rebs+asts::OVER"
+      ]
+    },
+    "jarrett allen": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 1,
+      "props": [
+        "jarrett allen::points::OVER",
+        "jarrett allen::turnovers::OVER"
+      ]
+    },
+    "jayden daniels": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 1,
+      "props": [
+        "jayden daniels::pass_attempts::OVER",
+        "jayden daniels::passing_yards::OVER"
+      ]
+    },
+    "joe burrow": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "joe burrow::pass_rush_yds::OVER"
+      ]
+    },
+    "kirk cousins": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "kirk cousins::pass_rush_yds::OVER"
+      ]
+    },
+    "klay thompson": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
+    },
+    "luka doncic": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
+    },
+    "meleek thomas": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "meleek thomas::points::OVER"
+      ]
+    },
+    "mike evans": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "mike evans::receiving_yards::OVER"
+      ]
+    },
+    "pelle larsson": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "pelle larsson::pts+rebs::OVER"
+      ]
+    },
+    "peyton watson": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 1,
+      "props": [
+        "peyton watson::pts+rebs+asts::OVER",
+        "peyton watson::rebounds::OVER"
+      ]
+    },
+    "ryan conwell": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 1,
+      "props": [
+        "ryan conwell::3 pt made::OVER",
+        "ryan conwell::points::OVER"
+      ]
+    },
+    "sam merrill": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "sam merrill::points::OVER"
+      ]
+    },
+    "stephon castle": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "stephon castle::3 pt made::OVER"
+      ]
+    },
+    "treylon burks": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
+    },
+    "victor wembanyama": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "victor wembanyama::points::OVER"
+      ]
+    },
+    "woody marks": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "woody marks::rush_attempts::OVER"
+      ]
+    },
+    "zach charbonnet": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "zach charbonnet::rush_yards_per_carry::OVER"
+      ]
+    }
+  },
+  "player_slip_cap": 2,
+  "pool_mode": "high_prob_std_gob",
+  "run_id": "20261129_014412_472161",
+  "schedule_gate_blocked": 0,
+  "preferred_min_payout_x": 1.5,
+  "short_floor_hard_x": 1.5,
+  "short_floor_high_p_win": 0.7,
+  "run_source": "pipeline_live_snapshot",
+  "run_archived_at": "2026-11-29T01:45:31.793575+00:00"
+}

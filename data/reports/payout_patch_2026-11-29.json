@@ -1,0 +1,269 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T22:04:03.932501Z",
+  "tickets_path": "H:\\PropORACLE_main_cp\\ui_runner\\templates\\tickets_latest.json",
+  "by_ticket_id": {
+    "2026-11-29|STRONG 2-Leg|2": {
+      "power_min_x": 1.3,
+      "power_first_x": 3.0,
+      "display_min_x": 1.3,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 2-Leg|2",
+      "n_legs": 2,
+      "slip_type": "strong",
+      "captured_at": "2026-11-28T22:56:44-05:00"
+    },
+    "2026-11-29|STRONG 2-Leg|4": {
+      "power_min_x": 1.4,
+      "power_first_x": 3.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 2-Leg|4",
+      "n_legs": 2,
+      "slip_type": "strong",
+      "captured_at": "2026-11-28T22:57:45-05:00"
+    },
+    "2026-11-29|STRONG 2-Leg|5": {
+      "power_min_x": 1.3,
+      "power_first_x": 3.0,
+      "display_min_x": 1.3,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 2-Leg|5",
+      "n_legs": 2,
+      "slip_type": "strong",
+      "captured_at": "2026-11-28T22:58:43-05:00"
+    },
+    "2026-11-29|STRONG 2-Leg|6": {
+      "power_min_x": 1.4,
+      "power_first_x": 3.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 2-Leg|6",
+      "n_legs": 2,
+      "slip_type": "strong",
+      "captured_at": "2026-11-28T22:59:44-05:00"
+    },
+    "2026-11-29|STRONG 2-Leg|7": {
+      "power_min_x": 1.4,
+      "power_first_x": 3.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 2-Leg|7",
+      "n_legs": 2,
+      "slip_type": "strong",
+      "captured_at": "2026-11-28T23:00:40-05:00"
+    },
+    "2026-11-29|STRONG 3-Leg|1": {
+      "power_min_x": 1.8,
+      "power_first_x": 6.0,
+      "display_min_x": 1.8,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|1",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-28T23:02:08-05:00"
+    },
+    "2026-11-29|STRONG 3-Leg|10": {
+      "power_min_x": 1.5,
+      "power_first_x": 6.0,
+      "display_min_x": 1.5,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|10",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:45:14-05:00"
+    },
+    "2026-11-29|STRONG 3-Leg|11": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|11",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:46:44-05:00"
+    },
+    "2026-11-29|STRONG 3-Leg|2": {
+      "power_min_x": 1.5,
+      "power_first_x": 6.0,
+      "display_min_x": 1.5,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|2",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:48:08-05:00"
+    },
+    "2026-11-29|STRONG 3-Leg|3": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|3",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:49:44-05:00"
+    },
+    "2026-11-29|STRONG 3-Leg|5": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|5",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:51:14-05:00"
+    },
+    "2026-11-29|STRONG 3-Leg|7": {
+      "power_min_x": 1.5,
+      "power_first_x": 6.0,
+      "display_min_x": 1.5,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|7",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:53:20-05:00"
+    },
+    "2026-11-29|STRONG 3-Leg|9": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|9",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:54:53-05:00"
+    }
+  },
+  "by_leg_sig": {
+    "davion mitchell|points|over|9.500||meleek thomas|points|over|4.500": {
+      "power_min_x": 1.3,
+      "power_first_x": 3.0,
+      "display_min_x": 1.3,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 2-Leg|2",
+      "n_legs": 2,
+      "slip_type": "strong",
+      "captured_at": "2026-11-28T22:56:44-05:00"
+    },
+    "andrew wiggins|points|over|4.500||peyton watson|rebounds|over|3.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 3.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 2-Leg|4",
+      "n_legs": 2,
+      "slip_type": "strong",
+      "captured_at": "2026-11-28T22:57:45-05:00"
+    },
+    "pelle larsson|pts+rebs|over|9.500||sam merrill|points|over|4.500": {
+      "power_min_x": 1.3,
+      "power_first_x": 3.0,
+      "display_min_x": 1.3,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 2-Leg|5",
+      "n_legs": 2,
+      "slip_type": "strong",
+      "captured_at": "2026-11-28T22:58:43-05:00"
+    },
+    "bam adebayo|pts+rebs+asts|over|24.500||jarrett allen|points|over|9.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 3.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 2-Leg|6",
+      "n_legs": 2,
+      "slip_type": "strong",
+      "captured_at": "2026-11-28T22:59:44-05:00"
+    },
+    "giannis antetokounmpo|pts+rebs+asts|over|39.500||peyton watson|pts+rebs+asts|over|14.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 3.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 2-Leg|7",
+      "n_legs": 2,
+      "slip_type": "strong",
+      "captured_at": "2026-11-28T23:00:40-05:00"
+    },
+    "donovan mitchell|points|over|19.500||ryan conwell|points|over|4.500||victor wembanyama|points|over|24.500": {
+      "power_min_x": 1.8,
+      "power_first_x": 6.0,
+      "display_min_x": 1.8,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|1",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-28T23:02:08-05:00"
+    },
+    "cedric coward|pts+rebs+asts|over|19.500||nickeil alexander-walker|pts+rebs+asts|over|19.500||scottie barnes|points|over|19.500": {
+      "power_min_x": 1.5,
+      "power_first_x": 6.0,
+      "display_min_x": 1.5,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|10",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:45:14-05:00"
+    },
+    "collin gillespie|rebounds|over|1.500||javonte green|points|over|4.500||wendell carter jr.|points|over|6.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|11",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:46:44-05:00"
+    },
+    "jaden mcdaniels|rebounds|over|3.500||karl-anthony towns|assists|over|2.500||paul reed|points|over|6.500": {
+      "power_min_x": 1.5,
+      "power_first_x": 6.0,
+      "display_min_x": 1.5,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|2",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:48:08-05:00"
+    },
+    "austin reaves|points|over|15.500||cameron johnson|points|over|7.500||davion mitchell|pts+rebs+asts|over|19.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|3",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:49:44-05:00"
+    },
+    "darius garland|pts+rebs|over|14.500||jordan poole|points|over|5.500||neemias queta|pts+rebs+asts|over|14.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|5",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:51:14-05:00"
+    },
+    "jordan goodwin|pts+rebs+asts|over|9.500||mikal bridges|pts+rebs|over|9.500||walker kessler|pts+rebs+asts|over|19.500": {
+      "power_min_x": 1.5,
+      "power_first_x": 6.0,
+      "display_min_x": 1.5,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|7",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:53:20-05:00"
+    },
+    "domantas sabonis|pts+rebs|over|19.500||dylan harper|points|over|8.500||zion williamson|pts+rebs|over|19.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-29|STRONG 3-Leg|9",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-29T06:54:53-05:00"
+    }
+  }
+}

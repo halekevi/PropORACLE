@@ -1883,6 +1883,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 357018,5382290,68,keawe browne,BSU,name_only,2026-11-27
 357020,5126514,68,harry stewart,BSU,name_only,2026-11-27
 357189,5103639,59,trelain maddox,GT,name_team,2026-11-27
+357190,5124584,2306,blake barnett,KSU,name_team,2026-11-28
 357197,5266583,127,kayd coffman,MSU,name_team,2026-11-27
 357231,5145788,242,gael ochoa,RICE,name_team,2026-11-27
 357232,5301334,93,jaxon potter,ODU,name_only,2026-11-27
@@ -1907,6 +1908,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 360105,5164321,2306,dillon duff,KSU,name_team,2026-11-27
 360112,5218514,87,jack larsen,ND,name_team,2026-11-27
 360125,5379841,324,ben verges,CCAR,name_only,2026-11-27
+360880,5301047,16,elijah huddle,SAC,name_team,2026-11-28
 361092,5265504,328,nehemiah washington,USU,name_team,2026-11-27
 361112,5293698,349,stroman bridges,ARMY,name_team,2026-11-27
 361197,5174993,127,kenneth williams,MSU,name_team,2026-11-27

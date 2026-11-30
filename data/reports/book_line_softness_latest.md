@@ -1,6 +1,6 @@
 # Book line softness (FD / DK / UD vs PrizePicks)
 
-Generated: `2026-11-28T12:35:00Z`
+Generated: `2026-11-29T21:47:19Z`
 
 PP need per leg: Standard 3-pick 6x = 55% | Goblin 3-pick 1.65x = 85%
 

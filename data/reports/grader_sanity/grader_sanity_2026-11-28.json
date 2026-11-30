@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-28",
+  "alerts": [
+    "NBA1H 2026-11-28: actuals on disk but 0 graded rows (graded_nba1h_2026-11-28.xlsx missing/empty)",
+    "CFB 2026-11-28: VOID/PENDING share 63% (544/861) exceeds 50%",
+    "MLB 2026-11-28: VOID/PENDING share 100% (477/477) exceeds 50%"
+  ],
+  "n_alerts": 3
+}

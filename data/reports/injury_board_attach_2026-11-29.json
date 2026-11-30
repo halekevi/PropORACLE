@@ -1,0 +1,260 @@
+{
+  "n_board": 15795,
+  "n_matched": 4795,
+  "n_unmatched_log": 11000,
+  "n_out": 5,
+  "n_soft_flag": 613,
+  "n_stale": 11000,
+  "n_minutes_opp": 9353,
+  "injuries_csv": "H:\\PropORACLE_main_cp\\data\\injuries\\injuries_latest.csv",
+  "unmatched_sample": [
+    {
+      "sport": "NBA",
+      "player": "Desmond Bane",
+      "team": "ORL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Meleek Thomas",
+      "team": "CLE",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Toumani Camara",
+      "team": "POR",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "DeMar DeRozan",
+      "team": "DEN",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Jarrett Allen",
+      "team": "CLE",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Karl-Anthony Towns",
+      "team": "NYK",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Christian Braun",
+      "team": "DEN",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Donovan Mitchell",
+      "team": "CLE",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Aaron Wiggins",
+      "team": "ATL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Jaylon Tyson",
+      "team": "CLE",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Trey Murphy III",
+      "team": "NOP",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Meleek Thomas",
+      "team": "CLE",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Paul George",
+      "team": "BOS",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Nikola Joki\u0107",
+      "team": "DEN",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Peyton Watson",
+      "team": "CLE",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Jusuf Nurki\u0107",
+      "team": "UTA",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "De'Anthony Melton",
+      "team": "GSW",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "John Collins",
+      "team": "DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Christian Braun",
+      "team": "DEN",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Ace Bailey",
+      "team": "UTA",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "De'Anthony Melton",
+      "team": "GSW",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Walker Kessler",
+      "team": "LAL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Javonte Green",
+      "team": "DET",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Jordan Goodwin",
+      "team": "PHX",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Brook Lopez",
+      "team": "LAC",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Jakob Poeltl",
+      "team": "TOR",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Mikal Bridges",
+      "team": "NYK",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Ace Bailey",
+      "team": "UTA",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Jamal Murray",
+      "team": "DEN",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Austin Reaves",
+      "team": "LAL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Franz Wagner",
+      "team": "ORL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Pelle Larsson",
+      "team": "MIA",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Jaden McDaniels",
+      "team": "MIN",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Bam Adebayo",
+      "team": "MIA",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Luguentz Dort",
+      "team": "ATL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Collin Gillespie",
+      "team": "PHX",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Jordan Poole",
+      "team": "NOP",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Allen Graves",
+      "team": "TOR",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Brook Lopez",
+      "team": "LAC",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Keegan Murray",
+      "team": "SAC",
+      "reason": "no_injury_row"
+    }
+  ],
+  "sources": {
+    "NBA": "outputs\\2026-11-29\\step8_nba_direction_clean_2026-11-29.xlsx",
+    "NFL": "outputs\\2026-11-29\\nfl\\step8_nfl_direction_clean.xlsx",
+    "NHL": "outputs\\2026-11-29\\nhl\\step8_nhl_direction_clean.xlsx",
+    "SOCCER": "outputs\\2026-11-29\\soccer\\step8_soccer_direction_clean.xlsx",
+    "TENNIS": "outputs\\2026-11-29\\tennis\\step8_tennis_direction_clean.xlsx"
+  },
+  "date": "2026-11-29"
+}

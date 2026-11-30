@@ -1,0 +1,126 @@
+{
+  "slate": "2026-11-29",
+  "n_blocked": 2,
+  "by_sport": {
+    "SOCCER": {
+      "n": 1,
+      "reasons": {
+        "matchup_not_on_scoreboard": 1
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-29|X-Sport Goblin-70 Mix Power 2|1",
+          "group": "X-Sport Goblin-70 Mix Power 2",
+          "sport": "SOCCER",
+          "player": "Jo\u00e3o Pedro",
+          "team": "CORINTHIANS",
+          "opp": "GREMIO",
+          "reason": "matchup_not_on_scoreboard:CORINTHIANS@GREMIO",
+          "slate": "2026-11-29"
+        }
+      ]
+    },
+    "NFL": {
+      "n": 1,
+      "reasons": {
+        "team_not_on_scoreboard": 1
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-11-29|YOLO Standard Power 3|1",
+          "group": "YOLO Standard Power 3",
+          "sport": "NFL",
+          "player": "Blake Corum",
+          "team": "LA",
+          "opp": "KC",
+          "reason": "team_not_on_scoreboard:LA",
+          "slate": "2026-11-29"
+        }
+      ]
+    }
+  },
+  "espn_games": {
+    "NBA": [
+      "ATL@HAW",
+      "BOS@CEL",
+      "CAV@CLE",
+      "CLI@GOL",
+      "DEN@NUG",
+      "DET@MAG",
+      "GRI@LAK",
+      "JAZ@PHO",
+      "KIN@MIN",
+      "NEW@NOP"
+    ],
+    "NBA1Q": [
+      "ATL@HAW",
+      "BOS@CEL",
+      "CAV@CLE",
+      "CLI@GOL",
+      "DEN@NUG",
+      "DET@MAG",
+      "GRI@LAK",
+      "JAZ@PHO",
+      "KIN@MIN",
+      "NEW@NOP"
+    ],
+    "NFL": [
+      "49E@SAN",
+      "ARI@CAR",
+      "ATL@FAL",
+      "BAL@HOU",
+      "BEN@CIN",
+      "BRO@CLE",
+      "CHA@LAC",
+      "COL@GIA",
+      "DOL@JET",
+      "JAC@JAG"
+    ],
+    "SOCCER": [
+      "ADO@UTR",
+      "AJA@AJAX",
+      "ARE@PIS",
+      "ARS@MNC",
+      "AUX@OLM",
+      "AZ@PEC",
+      "B04@DOR",
+      "BAR@DEP",
+      "BAR@ROS",
+      "BHA@NEW",
+      "BOCA@CABJ",
+      "BOU@FUL",
+      "BRA@INT",
+      "CAL@DIM",
+      "CAM@VAS",
+      "CAP@MIR",
+      "CAR@SWA",
+      "CAZ@LEO",
+      "CEL@HOM",
+      "CEL@VIL",
+      "CFC@FLA",
+      "COMO@JUV",
+      "COR@GRE",
+      "CRE@SAM",
+      "CRY@HUL",
+      "EPF@GVFC",
+      "EVE@LIV",
+      "FCA@TSG",
+      "FCP@SCP",
+      "FIO@UDI",
+      "FOR@HEE",
+      "GDL@PAC",
+      "LYON@MON",
+      "MAN@SUD",
+      "MOD@PAD",
+      "MON@ROMA",
+      "NAP@SAS",
+      "NEC@TWE",
+      "OSA@VAL",
+      "RBL@SCF",
+      "REN@TOU",
+      "RSO@SEV",
+      "SAN@VIT",
+      "SUN@TOT"
+    ]
+  }
+}

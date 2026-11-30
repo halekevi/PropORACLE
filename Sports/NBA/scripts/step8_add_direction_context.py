@@ -491,6 +491,29 @@ def build_clean_xlsx(
         if c not in keep:
             keep.append(c)
 
+    # Observe-only: team FG possessions × player share → proj attempts/makes (step4b).
+    try:
+        from utils.nba_possession_share import SHARE_COLS as _POSS_SHARE_COLS
+    except Exception:
+        _POSS_SHARE_COLS = (
+            "proj_player_fga",
+            "proj_player_fg2a",
+            "proj_player_fg3a",
+            "proj_player_fgm",
+            "proj_player_fg2m",
+            "proj_player_fg3m",
+            "player_fga_share",
+            "player_fg2a_share",
+            "player_fg3a_share",
+            "team_poss_l10",
+            "proj_team_poss",
+            "poss_share_n",
+            "poss_share_source",
+        )
+    for c in _POSS_SHARE_COLS:
+        if c not in keep:
+            keep.append(c)
+
     # Remaining carry cols (pace, intel carry, etc.) — period slates only
     if is_period_slate:
         for c in ENRICHMENT_CARRY_COLS:

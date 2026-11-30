@@ -295,6 +295,26 @@ def main() -> None:
 
         df.at[idx, "nba_context_source"] = ";".join(sources) if sources else ""
 
+    # Observe-only: team FG / 2pt / 3pt possessions × player share → proj attempts/makes.
+    poss_hit = 0
+    try:
+        from utils.nba_possession_share import attach_possession_share_columns
+
+        slate = str(args.date or "").strip() or None
+        df = attach_possession_share_columns(df, slate_date=slate)
+        poss_hit = int(df.attrs.get("poss_share_hit") or 0)
+        filled = int(pd.to_numeric(df.get("proj_player_fga"), errors="coerce").notna().sum())
+        if filled:
+            sources_col = df.get("nba_context_source")
+            if sources_col is not None:
+                mask = pd.to_numeric(df["proj_player_fga"], errors="coerce").notna()
+                df.loc[mask, "nba_context_source"] = (
+                    df.loc[mask, "nba_context_source"].astype(str).replace({"nan": ""})
+                    + ";poss_share"
+                ).str.strip(";")
+    except Exception as e:
+        log.warning("possession-share attach skipped: %s", e)
+
     df.to_csv(args.output, index=False, encoding="utf-8-sig")
     copy_pipeline_output_to_dated_dirs(
         output_path=args.output,
@@ -308,6 +328,7 @@ def main() -> None:
     print(f"  team_pace: {pace_hit}/{n} ({pace_hit / max(n, 1):.1%})")
     print(f"  positional_matchup_tier: {pos_hit}/{n} (default neutral when unknown)")
     print(f"  usage_role_type: 100% (default role_player)")
+    print(f"  poss_share proj_fga: {poss_hit}/{n} (observe-only)")
     if usage_hit < n * 0.5 or pace_hit < n * 0.5:
         print("  [HINT] Low usage/pace fill — run with --refresh when stats.nba.com is reachable.")
         try:

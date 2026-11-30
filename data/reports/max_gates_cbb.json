@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
- "researched_at": "2026-11-27T22:12:01.977946-05:00",
- "train_end": "2026-11-24",
- "graded_legs": 3310,
- "graded_slates": 8,
+ "researched_at": "2026-11-29T11:05:22.477515-05:00",
+ "train_end": "2026-11-25",
+ "graded_legs": 4806,
+ "graded_slates": 10,
  "gates": [
   {
    "book": "Goblin",
@@ -18,11 +18,11 @@
     "min": "any"
    },
    "gate_text": "L5 4+ \u00b7 season avg 5%+ past line",
-   "train_n": 56,
+   "train_n": 71,
    "train_hit": 73.2,
-   "train_low": 60.4,
-   "hold_n": 47,
-   "hold_hit": 70.2,
+   "train_low": 61.9,
+   "hold_n": 69,
+   "hold_hit": 72.5,
    "holds": false
   },
   {
@@ -32,17 +32,17 @@
    "gate": {
     "l5": "any",
     "l10": "any",
-    "season": ">=10%",
-    "off": "any",
+    "season": "right side",
+    "off": "not unfavorable",
     "def": "any",
     "min": "any"
    },
-   "gate_text": "season avg 10%+ past line",
-   "train_n": 67,
-   "train_hit": 67.2,
-   "train_low": 55.3,
-   "hold_n": 75,
-   "hold_hit": 72.0,
+   "gate_text": "season avg on side \u00b7 team not weak at stat",
+   "train_n": 79,
+   "train_hit": 73.4,
+   "train_low": 62.8,
+   "hold_n": 99,
+   "hold_hit": 61.6,
    "holds": false
   },
   {
@@ -50,19 +50,19 @@
    "prop": "pa",
    "side": "OVER",
    "gate": {
-    "l5": "any",
+    "l5": ">=4",
     "l10": "any",
     "season": ">=10%",
     "off": "favorable",
     "def": "any",
     "min": "any"
    },
-   "gate_text": "season avg 10%+ past line \u00b7 team strong at stat",
-   "train_n": 45,
+   "gate_text": "L5 4+ \u00b7 season avg 10%+ past line \u00b7 team strong at stat",
+   "train_n": 40,
    "train_hit": 80.0,
-   "train_low": 66.2,
-   "hold_n": 51,
-   "hold_hit": 60.8,
+   "train_low": 65.2,
+   "hold_n": 54,
+   "hold_hit": 64.8,
    "holds": false
   },
   {
@@ -70,19 +70,19 @@
    "prop": "pr",
    "side": "OVER",
    "gate": {
-    "l5": "any",
+    "l5": ">=4",
     "l10": "any",
     "season": ">=10%",
     "off": "not unfavorable",
     "def": "any",
     "min": "any"
    },
-   "gate_text": "season avg 10%+ past line \u00b7 team not weak at stat",
-   "train_n": 53,
-   "train_hit": 64.2,
-   "train_low": 50.7,
-   "hold_n": 79,
-   "hold_hit": 58.2,
+   "gate_text": "L5 4+ \u00b7 season avg 10%+ past line \u00b7 team not weak at stat",
+   "train_n": 41,
+   "train_hit": 70.7,
+   "train_low": 55.5,
+   "hold_n": 68,
+   "hold_hit": 61.8,
    "holds": false
   },
   {
@@ -90,19 +90,19 @@
    "prop": "pra",
    "side": "OVER",
    "gate": {
-    "l5": "any",
+    "l5": ">=4",
     "l10": "any",
-    "season": "any",
-    "off": "any",
-    "def": "not unfavorable",
+    "season": ">=10%",
+    "off": "not unfavorable",
+    "def": "any",
     "min": "any"
    },
-   "gate_text": "opp not strong vs stat",
-   "train_n": 42,
-   "train_hit": 76.2,
-   "train_low": 61.5,
-   "hold_n": 65,
-   "hold_hit": 53.8,
+   "gate_text": "L5 4+ \u00b7 season avg 10%+ past line \u00b7 team not weak at stat",
+   "train_n": 68,
+   "train_hit": 64.7,
+   "train_low": 52.8,
+   "hold_n": 86,
+   "hold_hit": 59.3,
    "holds": false
   },
   {
@@ -113,16 +113,16 @@
     "l5": "any",
     "l10": "any",
     "season": ">=10%",
-    "off": "any",
-    "def": "not unfavorable",
+    "off": "not unfavorable",
+    "def": "favorable",
     "min": "any"
    },
-   "gate_text": "season avg 10%+ past line \u00b7 opp not strong vs stat",
-   "train_n": 75,
-   "train_hit": 74.7,
-   "train_low": 63.8,
-   "hold_n": 60,
-   "hold_hit": 58.3,
+   "gate_text": "season avg 10%+ past line \u00b7 team not weak at stat \u00b7 opp weak vs stat",
+   "train_n": 43,
+   "train_hit": 79.1,
+   "train_low": 64.8,
+   "hold_n": 54,
+   "hold_hit": 38.9,
    "holds": false
   },
   {
@@ -134,15 +134,15 @@
     "l10": "any",
     "season": ">=5%",
     "off": "not unfavorable",
-    "def": "any",
+    "def": "not unfavorable",
     "min": "any"
    },
-   "gate_text": "L5 4+ \u00b7 season avg 5%+ past line \u00b7 team not weak at stat",
-   "train_n": 58,
-   "train_hit": 72.4,
-   "train_low": 59.8,
-   "hold_n": 74,
-   "hold_hit": 64.9,
+   "gate_text": "L5 4+ \u00b7 season avg 5%+ past line \u00b7 team not weak at stat \u00b7 opp not strong vs stat",
+   "train_n": 43,
+   "train_hit": 81.4,
+   "train_low": 67.4,
+   "hold_n": 51,
+   "hold_hit": 49.0,
    "holds": false
   },
   {
@@ -153,259 +153,339 @@
     "l5": "any",
     "l10": "any",
     "season": "right side",
+    "off": "favorable",
+    "def": "any",
+    "min": "any"
+   },
+   "gate_text": "season avg on side \u00b7 team strong at stat",
+   "train_n": 43,
+   "train_hit": 65.1,
+   "train_low": 50.2,
+   "hold_n": 29,
+   "hold_hit": 55.2,
+   "holds": false
+  },
+  {
+   "book": "Standard",
+   "prop": "ast",
+   "side": "OVER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "any",
+    "off": "not unfavorable",
+    "def": "any",
+    "min": "any"
+   },
+   "gate_text": "team not weak at stat",
+   "train_n": 32,
+   "train_hit": 43.8,
+   "train_low": 28.2,
+   "hold_n": 38,
+   "hold_hit": 52.6,
+   "holds": false
+  },
+  {
+   "book": "Standard",
+   "prop": "ast",
+   "side": "UNDER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "any",
+    "off": "any",
+    "def": "any",
+    "min": "any"
+   },
+   "gate_text": "no filter",
+   "train_n": 33,
+   "train_hit": 57.6,
+   "train_low": 40.8,
+   "hold_n": 48,
+   "hold_hit": 45.8,
+   "holds": false
+  },
+  {
+   "book": "Standard",
+   "prop": "fg3m",
+   "side": "OVER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "any",
+    "off": "any",
+    "def": "any",
+    "min": "any"
+   },
+   "gate_text": "no filter",
+   "train_n": 29,
+   "train_hit": 41.4,
+   "train_low": 25.5,
+   "hold_n": 31,
+   "hold_hit": 35.5,
+   "holds": false
+  },
+  {
+   "book": "Standard",
+   "prop": "fg3m",
+   "side": "UNDER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "any",
+    "off": "any",
+    "def": "any",
+    "min": "any"
+   },
+   "gate_text": "no filter",
+   "train_n": 29,
+   "train_hit": 58.6,
+   "train_low": 40.7,
+   "hold_n": 31,
+   "hold_hit": 64.5,
+   "holds": true
+  },
+  {
+   "book": "Standard",
+   "prop": "pa",
+   "side": "OVER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "any",
+    "off": "any",
+    "def": "not unfavorable",
+    "min": "any"
+   },
+   "gate_text": "opp not strong vs stat",
+   "train_n": 62,
+   "train_hit": 45.2,
+   "train_low": 33.4,
+   "hold_n": 51,
+   "hold_hit": 43.1,
+   "holds": false
+  },
+  {
+   "book": "Standard",
+   "prop": "pa",
+   "side": "UNDER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "any",
+    "off": "any",
+    "def": "favorable",
+    "min": "any"
+   },
+   "gate_text": "opp weak vs stat",
+   "train_n": 72,
+   "train_hit": 62.5,
+   "train_low": 51.0,
+   "hold_n": 83,
+   "hold_hit": 53.0,
+   "holds": false
+  },
+  {
+   "book": "Standard",
+   "prop": "pr",
+   "side": "OVER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": ">=5%",
+    "off": "not unfavorable",
+    "def": "any",
+    "min": "any"
+   },
+   "gate_text": "season avg 5%+ past line \u00b7 team not weak at stat",
+   "train_n": 41,
+   "train_hit": 48.8,
+   "train_low": 34.3,
+   "hold_n": 60,
+   "hold_hit": 43.3,
+   "holds": false
+  },
+  {
+   "book": "Standard",
+   "prop": "pr",
+   "side": "UNDER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "any",
+    "off": "any",
+    "def": "any",
+    "min": "any"
+   },
+   "gate_text": "no filter",
+   "train_n": 149,
+   "train_hit": 61.7,
+   "train_low": 53.7,
+   "hold_n": 151,
+   "hold_hit": 60.9,
+   "holds": true
+  },
+  {
+   "book": "Standard",
+   "prop": "pra",
+   "side": "OVER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "any",
+    "off": "favorable",
+    "def": "any",
+    "min": "any"
+   },
+   "gate_text": "team strong at stat",
+   "train_n": 110,
+   "train_hit": 47.3,
+   "train_low": 38.2,
+   "hold_n": 139,
+   "hold_hit": 44.6,
+   "holds": false
+  },
+  {
+   "book": "Standard",
+   "prop": "pra",
+   "side": "UNDER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "any",
+    "off": "not unfavorable",
+    "def": "any",
+    "min": "any"
+   },
+   "gate_text": "team not weak at stat",
+   "train_n": 34,
+   "train_hit": 64.7,
+   "train_low": 47.9,
+   "hold_n": 19,
+   "hold_hit": 63.2,
+   "holds": true
+  },
+  {
+   "book": "Standard",
+   "prop": "pts",
+   "side": "OVER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "any",
+    "off": "favorable",
+    "def": "not unfavorable",
+    "min": "any"
+   },
+   "gate_text": "team strong at stat \u00b7 opp not strong vs stat",
+   "train_n": 44,
+   "train_hit": 54.5,
+   "train_low": 40.1,
+   "hold_n": 61,
+   "hold_hit": 34.4,
+   "holds": false
+  },
+  {
+   "book": "Standard",
+   "prop": "pts",
+   "side": "UNDER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "any",
+    "off": "any",
+    "def": "favorable",
+    "min": "any"
+   },
+   "gate_text": "opp weak vs stat",
+   "train_n": 80,
+   "train_hit": 60.0,
+   "train_low": 49.0,
+   "hold_n": 99,
+   "hold_hit": 63.6,
+   "holds": true
+  },
+  {
+   "book": "Standard",
+   "prop": "ra",
+   "side": "OVER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": ">=5%",
+    "off": "any",
+    "def": "any",
+    "min": "any"
+   },
+   "gate_text": "season avg 5%+ past line",
+   "train_n": 26,
+   "train_hit": 65.4,
+   "train_low": 46.2,
+   "hold_n": 43,
+   "hold_hit": 46.5,
+   "holds": false
+  },
+  {
+   "book": "Standard",
+   "prop": "ra",
+   "side": "UNDER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "any",
+    "off": "any",
+    "def": "any",
+    "min": "any"
+   },
+   "gate_text": "no filter",
+   "train_n": 57,
+   "train_hit": 50.9,
+   "train_low": 38.3,
+   "hold_n": 87,
+   "hold_hit": 57.5,
+   "holds": false
+  },
+  {
+   "book": "Standard",
+   "prop": "reb",
+   "side": "OVER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "right side",
+    "off": "not unfavorable",
+    "def": "any",
+    "min": "any"
+   },
+   "gate_text": "season avg on side \u00b7 team not weak at stat",
+   "train_n": 31,
+   "train_hit": 54.8,
+   "train_low": 37.8,
+   "hold_n": 38,
+   "hold_hit": 44.7,
+   "holds": false
+  },
+  {
+   "book": "Standard",
+   "prop": "reb",
+   "side": "UNDER",
+   "gate": {
+    "l5": "any",
+    "l10": "any",
+    "season": "right side",
     "off": "any",
     "def": "any",
     "min": "any"
    },
    "gate_text": "season avg on side",
-   "train_n": 45,
-   "train_hit": 64.4,
-   "train_low": 49.8,
-   "hold_n": 39,
-   "hold_hit": 56.4,
-   "holds": false
-  },
-  {
-   "book": "Standard",
-   "prop": "pa",
-   "side": "OVER",
-   "gate": {
-    "l5": "any",
-    "l10": "any",
-    "season": "any",
-    "off": "any",
-    "def": "not unfavorable",
-    "min": "any"
-   },
-   "gate_text": "opp not strong vs stat",
-   "train_n": 45,
-   "train_hit": 53.3,
-   "train_low": 39.1,
-   "hold_n": 33,
-   "hold_hit": 45.5,
-   "holds": false
-  },
-  {
-   "book": "Standard",
-   "prop": "pa",
-   "side": "UNDER",
-   "gate": {
-    "l5": "any",
-    "l10": "any",
-    "season": "any",
-    "off": "any",
-    "def": "favorable",
-    "min": "any"
-   },
-   "gate_text": "opp weak vs stat",
-   "train_n": 49,
-   "train_hit": 61.2,
-   "train_low": 47.2,
-   "hold_n": 70,
-   "hold_hit": 57.1,
-   "holds": false
-  },
-  {
-   "book": "Standard",
-   "prop": "pr",
-   "side": "OVER",
-   "gate": {
-    "l5": "any",
-    "l10": "any",
-    "season": "any",
-    "off": "not unfavorable",
-    "def": "not unfavorable",
-    "min": "any"
-   },
-   "gate_text": "team not weak at stat \u00b7 opp not strong vs stat",
-   "train_n": 38,
-   "train_hit": 50.0,
-   "train_low": 34.8,
-   "hold_n": 20,
-   "hold_hit": 30.0,
-   "holds": false
-  },
-  {
-   "book": "Standard",
-   "prop": "pr",
-   "side": "UNDER",
-   "gate": {
-    "l5": "any",
-    "l10": "any",
-    "season": "any",
-    "off": "any",
-    "def": "favorable",
-    "min": "any"
-   },
-   "gate_text": "opp weak vs stat",
-   "train_n": 61,
-   "train_hit": 63.9,
-   "train_low": 51.4,
-   "hold_n": 90,
-   "hold_hit": 58.9,
-   "holds": true
-  },
-  {
-   "book": "Standard",
-   "prop": "pra",
-   "side": "OVER",
-   "gate": {
-    "l5": "any",
-    "l10": "any",
-    "season": "any",
-    "off": "not unfavorable",
-    "def": "any",
-    "min": "any"
-   },
-   "gate_text": "team not weak at stat",
-   "train_n": 91,
-   "train_hit": 48.4,
-   "train_low": 38.4,
-   "hold_n": 106,
-   "hold_hit": 43.4,
-   "holds": false
-  },
-  {
-   "book": "Standard",
-   "prop": "pra",
-   "side": "UNDER",
-   "gate": {
-    "l5": "any",
-    "l10": "any",
-    "season": "any",
-    "off": "any",
-    "def": "any",
-    "min": "any"
-   },
-   "gate_text": "no filter",
-   "train_n": 97,
-   "train_hit": 52.6,
-   "train_low": 42.7,
-   "hold_n": 116,
-   "hold_hit": 56.9,
-   "holds": false
-  },
-  {
-   "book": "Standard",
-   "prop": "pts",
-   "side": "OVER",
-   "gate": {
-    "l5": "any",
-    "l10": "any",
-    "season": "any",
-    "off": "any",
-    "def": "not unfavorable",
-    "min": "any"
-   },
-   "gate_text": "opp not strong vs stat",
-   "train_n": 48,
-   "train_hit": 58.3,
-   "train_low": 44.3,
-   "hold_n": 36,
-   "hold_hit": 41.7,
-   "holds": false
-  },
-  {
-   "book": "Standard",
-   "prop": "pts",
-   "side": "UNDER",
-   "gate": {
-    "l5": "any",
-    "l10": "any",
-    "season": "any",
-    "off": "any",
-    "def": "favorable",
-    "min": "any"
-   },
-   "gate_text": "opp weak vs stat",
-   "train_n": 51,
-   "train_hit": 60.8,
-   "train_low": 47.1,
-   "hold_n": 89,
-   "hold_hit": 64.0,
-   "holds": true
-  },
-  {
-   "book": "Standard",
-   "prop": "ra",
-   "side": "OVER",
-   "gate": {
-    "l5": "any",
-    "l10": "any",
-    "season": "any",
-    "off": "not unfavorable",
-    "def": "any",
-    "min": "any"
-   },
-   "gate_text": "team not weak at stat",
-   "train_n": 31,
-   "train_hit": 54.8,
-   "train_low": 37.8,
-   "hold_n": 53,
-   "hold_hit": 45.3,
-   "holds": false
-  },
-  {
-   "book": "Standard",
-   "prop": "ra",
-   "side": "UNDER",
-   "gate": {
-    "l5": "any",
-    "l10": "any",
-    "season": "any",
-    "off": "any",
-    "def": "favorable",
-    "min": "any"
-   },
-   "gate_text": "opp weak vs stat",
-   "train_n": 25,
-   "train_hit": 56.0,
-   "train_low": 37.1,
-   "hold_n": 43,
-   "hold_hit": 53.5,
-   "holds": false
-  },
-  {
-   "book": "Standard",
-   "prop": "reb",
-   "side": "OVER",
-   "gate": {
-    "l5": "any",
-    "l10": "any",
-    "season": "any",
-    "off": "not unfavorable",
-    "def": "any",
-    "min": "any"
-   },
-   "gate_text": "team not weak at stat",
-   "train_n": 48,
-   "train_hit": 47.9,
-   "train_low": 34.5,
-   "hold_n": 53,
-   "hold_hit": 50.9,
-   "holds": false
-  },
-  {
-   "book": "Standard",
-   "prop": "reb",
-   "side": "UNDER",
-   "gate": {
-    "l5": "any",
-    "l10": "any",
-    "season": "any",
-    "off": "any",
-    "def": "any",
-    "min": "any"
-   },
-   "gate_text": "no filter",
-   "train_n": 55,
-   "train_hit": 54.5,
-   "train_low": 41.5,
-   "hold_n": 62,
-   "hold_hit": 53.2,
+   "train_n": 39,
+   "train_hit": 64.1,
+   "train_low": 48.4,
+   "hold_n": 34,
+   "hold_hit": 50.0,
    "holds": false
   }
  ],
  "legs": [],
- "team_map_size": 62
+ "team_map_size": 64
 }

@@ -1,44 +1,41 @@
 {
-  "build_date": "2026-11-28",
-  "generated_at": "2026-11-28T11:33:06.000476+00:00",
+  "build_date": "2026-11-29",
+  "generated_at": "2026-11-29T11:39:07.831565+00:00",
   "discards": {
     "NHL": {
-      "MODEL_AUC_GATE": 9333,
-      "mlb_construction_banned": 26,
-      "directional_l5_hr_fail": 43
+      "MODEL_AUC_GATE": 1410,
+      "mlb_construction_banned": 4,
+      "directional_l5_hr_fail": 10
     },
     "NBA": {
-      "nba_thin_current_rs": 1196,
-      "prop_banned": 25,
-      "directional_l5_hr_fail": 606,
-      "final_pool_kept": 435
-    },
-    "CBB": {
-      "directional_l5_hr_fail": 46,
-      "final_pool_kept": 7
+      "nba_thin_current_rs": 2678,
+      "prop_banned": 56,
+      "directional_l5_hr_fail": 852,
+      "final_pool_kept": 834
     },
     "NFL": {
-      "directional_l5_hr_fail": 1236,
-      "final_pool_kept": 334
+      "directional_l5_hr_fail": 5503,
+      "final_pool_kept": 417
     },
-    "CFB": {
-      "directional_l5_hr_fail": 1283,
-      "final_pool_kept": 183
+    "NBA1H": {
+      "nba_thin_current_rs": 10,
+      "directional_l5_hr_fail": 10
     },
     "NBA1Q": {
-      "nba_thin_current_rs": 94,
-      "directional_l5_hr_fail": 125,
-      "final_pool_kept": 90
+      "nba_thin_current_rs": 167,
+      "directional_l5_hr_fail": 275,
+      "standard_over_edge_below_floor": 10,
+      "final_pool_kept": 150
     },
-    "CFB1H": {
-      "directional_l5_hr_fail": 179
+    "CBB": {
+      "directional_l5_hr_fail": 93
     },
     "SOCCER": {
-      "directional_l5_hr_fail": 1512,
-      "final_pool_kept": 54
+      "directional_l5_hr_fail": 2646,
+      "thin_pool_hold": 7389
     },
     "TENNIS": {
-      "directional_l5_hr_fail": 19
+      "directional_l5_hr_fail": 269
     }
   },
   "funnel": {
@@ -67,160 +64,147 @@
         "NHL": 0
       },
       "input": {
-        "ALL": 3043,
-        "NBA": 1081,
-        "CBB": 30,
-        "NFL": 759,
-        "CFB": 733,
-        "SOCCER": 396,
+        "ALL": 3046,
+        "NBA": 1778,
+        "NFL": 999,
+        "SOCCER": 172,
         "TENNIS": 0,
-        "NBA1Q": 44
+        "NBA1Q": 87,
+        "NBA1H": 10
       },
       "after_season_long_board": {
-        "ALL": 2280,
-        "NBA": 1081,
-        "NFL": 759,
-        "SOCCER": 396,
+        "ALL": 3046,
+        "NBA": 1778,
+        "NFL": 999,
+        "SOCCER": 172,
         "TENNIS": 0,
-        "NBA1Q": 44
+        "NBA1Q": 87,
+        "NBA1H": 10
       },
       "after_nba_thin_current_rs": {
-        "ALL": 3027,
-        "NBA": 1066,
-        "CBB": 30,
-        "NFL": 759,
-        "CFB": 733,
-        "SOCCER": 396,
+        "ALL": 3010,
+        "NBA": 1742,
+        "NFL": 999,
+        "SOCCER": 172,
         "TENNIS": 0,
-        "NBA1Q": 43
+        "NBA1Q": 87,
+        "NBA1H": 10
       },
       "after_invalid_market_side": {
-        "ALL": 3027,
-        "NBA": 1066,
-        "CBB": 30,
-        "NFL": 759,
-        "CFB": 733,
-        "SOCCER": 396,
+        "ALL": 3010,
+        "NBA": 1742,
+        "NFL": 999,
+        "SOCCER": 172,
         "TENNIS": 0,
-        "NBA1Q": 43
+        "NBA1Q": 87,
+        "NBA1H": 10
       },
       "after_prop_ban": {
-        "ALL": 3002,
-        "NBA": 1041,
-        "CBB": 30,
-        "NFL": 759,
-        "CFB": 733,
-        "SOCCER": 396,
+        "ALL": 2954,
+        "NBA": 1686,
+        "NFL": 999,
+        "SOCCER": 172,
         "TENNIS": 0,
-        "NBA1Q": 43
+        "NBA1Q": 87,
+        "NBA1H": 10
       },
       "after_mlb_construction_ban": {
-        "ALL": 3002,
-        "NBA": 1041,
-        "CBB": 30,
-        "NFL": 759,
-        "CFB": 733,
-        "SOCCER": 396,
+        "ALL": 2954,
+        "NBA": 1686,
+        "NFL": 999,
+        "SOCCER": 172,
         "TENNIS": 0,
-        "NBA1Q": 43
+        "NBA1Q": 87,
+        "NBA1H": 10
       },
       "after_fantasy_score": {
-        "ALL": 3002,
-        "NBA": 1041,
-        "CBB": 30,
-        "NFL": 759,
-        "CFB": 733,
-        "SOCCER": 396,
+        "ALL": 2954,
+        "NBA": 1686,
+        "NFL": 999,
+        "SOCCER": 172,
         "TENNIS": 0,
-        "NBA1Q": 43
+        "NBA1Q": 87,
+        "NBA1H": 10
       },
       "after_directional_l5_hr": {
-        "ALL": 802,
-        "NBA": 435,
-        "CBB": 7,
-        "NFL": 141,
-        "CFB": 183,
-        "SOCCER": 18,
+        "ALL": 1077,
+        "NBA": 834,
+        "NFL": 205,
+        "SOCCER": 6,
         "TENNIS": 0,
-        "NBA1Q": 18
+        "NBA1Q": 32,
+        "NBA1H": 0
       },
       "after_standard_over_edge_floor": {
-        "ALL": 802,
-        "NBA": 435,
-        "CBB": 7,
-        "NFL": 141,
-        "CFB": 183,
-        "SOCCER": 18,
+        "ALL": 1075,
+        "NBA": 834,
+        "NFL": 205,
+        "SOCCER": 6,
         "TENNIS": 0,
-        "NBA1Q": 18
+        "NBA1Q": 30,
+        "NBA1H": 0
       },
       "after_standard_over_rank_score_floor": {
-        "ALL": 802,
-        "NBA": 435,
-        "CBB": 7,
-        "NFL": 141,
-        "CFB": 183,
-        "SOCCER": 18,
+        "ALL": 1075,
+        "NBA": 834,
+        "NFL": 205,
+        "SOCCER": 6,
         "TENNIS": 0,
-        "NBA1Q": 18
+        "NBA1Q": 30,
+        "NBA1H": 0
       },
       "after_standard_under_edge_floor": {
-        "ALL": 802,
-        "NBA": 435,
-        "CBB": 7,
-        "NFL": 141,
-        "CFB": 183,
-        "SOCCER": 18,
+        "ALL": 1075,
+        "NBA": 834,
+        "NFL": 205,
+        "SOCCER": 6,
         "TENNIS": 0,
-        "NBA1Q": 18
+        "NBA1Q": 30,
+        "NBA1H": 0
       },
       "after_picktype_direction_tier_policy": {
-        "ALL": 802,
-        "NBA": 435,
-        "CBB": 7,
-        "NFL": 141,
-        "CFB": 183,
-        "SOCCER": 18,
+        "ALL": 1075,
+        "NBA": 834,
+        "NFL": 205,
+        "SOCCER": 6,
         "TENNIS": 0,
-        "NBA1Q": 18
+        "NBA1Q": 30,
+        "NBA1H": 0
       },
       "after_pick_type": {
-        "ALL": 802,
-        "NBA": 435,
-        "CBB": 7,
-        "NFL": 141,
-        "CFB": 183,
-        "SOCCER": 18,
+        "ALL": 1075,
+        "NBA": 834,
+        "NFL": 205,
+        "SOCCER": 6,
         "TENNIS": 0,
-        "NBA1Q": 18
+        "NBA1Q": 30,
+        "NBA1H": 0
       },
       "after_pick_type_eligible": {
-        "ALL": 802,
-        "NBA": 435,
-        "CBB": 7,
-        "NFL": 141,
-        "CFB": 183,
-        "SOCCER": 18,
-        "NBA1Q": 18
+        "ALL": 1075,
+        "NBA": 834,
+        "NFL": 205,
+        "SOCCER": 6,
+        "NBA1Q": 30,
+        "NBA1H": 0
       },
       "after_void_reason": {
-        "ALL": 478,
-        "NBA": 435,
-        "CBB": 7,
-        "SOCCER": 18,
+        "ALL": 870,
+        "NBA": 834,
+        "SOCCER": 6,
         "TENNIS": 0,
-        "NBA1Q": 18
+        "NBA1Q": 30,
+        "NBA1H": 0
       },
       "after_prop_quality": {
-        "ALL": 802,
-        "NBA": 435,
-        "CBB": 7,
-        "NFL": 141,
-        "CFB": 183,
-        "SOCCER": 18,
-        "NBA1Q": 18
+        "ALL": 1075,
+        "NBA": 834,
+        "NFL": 205,
+        "SOCCER": 6,
+        "NBA1Q": 30,
+        "NBA1H": 0
       }
     }
   },
-  "final_pool_size": 428
+  "final_pool_size": 705
 }
