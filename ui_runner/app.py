@@ -4294,13 +4294,16 @@ def _ticket_eval_html_size(date_str: str, *, allow_remote: bool = True) -> int:
 def _ticket_eval_has_cards(date_str: str, *, allow_remote: bool = True) -> bool:
     """True only when the HTML is large enough *and* contains ticket cards.
 
-    Empty shells (CSS + manual builder, ~58KB, zero ``<article class="ticket-card">``)
+    Empty shells (CSS + manual builder, ~30–58KB, zero ``<article class="ticket-card">``)
     must not win the Grades hub over an older date that actually has cards.
     """
     body = _ticket_eval_html_bytes(date_str, allow_remote=allow_remote)
     if len(body) <= _TICKET_EVAL_MIN_BYTES:
         return False
     low = body.lower()
+    # Explicit empty stubs still mention .ticket-card in CSS — reject those.
+    if b"grade-eval-summary-empty" in low or b"no fully graded tickets" in low:
+        return False
     return any(mark in low for mark in _TICKET_CARD_MARKERS)
 
 

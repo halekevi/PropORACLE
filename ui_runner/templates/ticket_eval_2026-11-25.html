@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-ticket-track="graded_main">
+<html lang="en" data-theme="dark" data-ticket-track="high_prob_std_gob">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"/>
 <script>(function(){try{var t=localStorage.getItem('proporacle-theme')||localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');document.documentElement.classList.add('light-theme');}}catch(e){}})();</script>
 <meta name="theme-color" content="#050505"/>
-<title>Ticket Eval (high-prob Std+Gob) — 2026-11-25</title>
+<title>High-prob Standard+Goblin MAIN Ticket Eval — 2026-11-25</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/static/global-scrollbar.css?v=20260517platform"/>
 <link rel="stylesheet" href="/static/proporacle-page-shell.css?v=20260418nav"/>
@@ -271,15 +271,64 @@ html.ticket-eval-embed-grades,html.ticket-eval-embed-grades body{min-height:100%
 <script>try{if(window.self!==window.top)document.documentElement.classList.add("ticket-eval-embed-grades");}catch(e){}</script>
 </head>
 <body class="ticket-eval-page">
+<link rel="stylesheet" href="/static/site-nav-unified.css?v=20261124navlock"/>
 <nav class="snav glass-card">
   <style>
+    /* Last-word lock: same header type on every page. Phone bottom tabs stay icon-only. */
+    @media (min-width: 769px) {
+      nav.snav,
+      nav.snav.glass-card {
+        height: 56px !important;
+        min-height: 56px !important;
+        max-height: 56px !important;
+      }
+      nav.snav .nav-brand,
+      nav.snav .brand-wordmark {
+        font-family: Inter, system-ui, sans-serif !important;
+        font-size: 22px !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.5px !important;
+        line-height: 1 !important;
+      }
+      nav.snav .snav-links li a,
+      nav.snav ul#nav-links li a,
+      nav.snav .snav-links a {
+        font-family: Inter, system-ui, sans-serif !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        letter-spacing: 1.5px !important;
+        text-transform: uppercase !important;
+        line-height: 1 !important;
+      }
+      nav.snav .snav-account {
+        font-family: Inter, system-ui, sans-serif !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        letter-spacing: 1.5px !important;
+        text-transform: uppercase !important;
+        line-height: 1 !important;
+      }
+      nav.snav .live-pill {
+        font-size: 10px !important;
+        font-weight: 600 !important;
+        letter-spacing: 1.5px !important;
+      }
+      nav.snav .nav-slate-date,
+      nav.snav .nav-sync-line,
+      nav.snav .nav-local-datetime {
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+      }
+    }
     .snav-account {
-      font-size: 10px;
-      letter-spacing: 0.08em;
+      font-family: Inter, system-ui, sans-serif !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      letter-spacing: 1.5px !important;
       text-transform: uppercase;
       color: inherit;
       text-decoration: none;
-      padding: 4px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid rgba(212,175,55,0.28);
       white-space: nowrap;
@@ -297,6 +346,7 @@ html.ticket-eval-embed-grades,html.ticket-eval-embed-grades body{min-height:100%
   <ul class="snav-links nav-links" id="nav-links">
     <li><a href="/" class=""><span class="ni ni-ctrl"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L1 5.5V13h4V9h4v4h4V5.5L7 1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/></svg></span> Home</a></li>
     <li><a href="/tickets" class=""><span class="ni ni-tick"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 6h11" stroke="currentColor" stroke-width="1" stroke-dasharray="2 1.5"/><circle cx="4" cy="9" r="1" fill="currentColor"/><circle cx="7" cy="9" r="1" fill="currentColor"/><circle cx="10" cy="9" r="1" fill="currentColor"/></svg></span> Tickets</a></li>
+    <li><a href="/#game-lines-cat" class="" title="Info-only spread / total / ML — on Props page"><span class="ni ni-lines"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10h10M3.5 10V6.5M7 10V3.5M10.5 10V5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2 3.5h10" stroke="currentColor" stroke-width="1" opacity=".45"/></svg></span> Lines</a></li>
     <li><a href="/grades" class="active" title="Ticket evaluation hub"><span class="ni ni-grade"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10.5L5.5 7l2.5 2.5L11 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="1.5" y="1.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></span> Grades</a></li>
     <li><a href="/income" class=""><span class="ni ni-income"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 11V5M5 11V2M8 11V7M11 11V4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span> Income</a></li>
     <li><a href="/payout" class=""><span class="ni ni-pay"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 3.5v7M5 5.5c0-.8.9-1.5 2-1.5s2 .7 2 1.5-1 1.3-2 1.5-2 .7-2 1.5.9 1.5 2 1.5 2-.7 2-1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span> Payouts</a></li>
@@ -323,35 +373,459 @@ html.ticket-eval-embed-grades,html.ticket-eval-embed-grades body{min-height:100%
 <div class="mobile-menu" id="mobile-menu">
   <a href="/" class="">🏠 Home</a>
   <a href="/tickets" class="">🎟 Tickets</a>
+  <a href="/#game-lines-cat" class="">📉 Lines</a>
   <a href="/grades" class="active" title="Ticket evaluation hub">✏️ Grades</a>
   <a href="/income" class="">📈 Income</a>
   <a href="/payout" class="">💰 Payouts</a>
   <a href="/account" class="">👤 Account</a>
 </div>
-<div class="grade-eval-summary grade-eval-summary-empty"><div>Date: 2026-11-25 · Graded Main Slate (high-prob Std+Gob) · No fully graded tickets for payout summary (ungraded, all-void, or none).</div></div>
+<div class="grade-eval-summary"><div class="grade-eval-summary-line1">High-prob Standard+Goblin MAIN (shipped tickets) · 2026-11-25 · 9 tickets</div><div class="grade-eval-summary-line2"><span class="ges-pill ges-win">Wins 4</span><span class="ges-pill ges-guar">Guarantees 0</span><span class="ges-pill ges-loss">Losses 5 <span class="grade-eval-subnote">(incl. 2 void-loss)</span></span><span class="ges-pill ges-rate">44% win rate</span><span class="ges-pill ges-ev">Avg EV 0.46</span></div><div class="grade-eval-summary-line4">−$37.00 net on $90 ($10 flat) — loss</div></div>
 <div class="stats-bar">
 <div class="sum-row sum-row-results">
 <div class="sum-row-label">Results</div>
-<div class="sum-item"><div class="sum-val">0.0%</div><div class="sum-lab">Hit rate</div></div>
-<div class="sum-item"><div class="sum-val green">0</div><div class="sum-lab">Paid</div></div>
-<div class="sum-item"><div class="sum-val red">0</div><div class="sum-lab">No payout</div></div>
-<div class="sum-item"><div class="sum-val">0</div><div class="sum-lab">Perfect</div></div>
-<div class="sum-item"><div class="sum-val sum-val-sm pend">—</div><div class="sum-lab">Net @ $10</div></div>
-<div class="sum-item"><div class="sum-val sum-val-sm pend">—</div><div class="sum-lab">ROI</div></div>
+<div class="sum-item"><div class="sum-val">57.1%</div><div class="sum-lab">Hit rate</div></div>
+<div class="sum-item sum-item-sport"><div class="sum-val">57.1%</div><div class="sum-lab">NBA</div></div>
+<div class="sum-item"><div class="sum-val green">4</div><div class="sum-lab">Paid</div></div>
+<div class="sum-item"><div class="sum-val red">3</div><div class="sum-lab">No payout</div></div>
+<div class="sum-item"><div class="sum-val">4</div><div class="sum-lab">Perfect</div></div>
+<div class="sum-item"><div class="sum-val sum-val-sm">-37.00</div><div class="sum-lab">Net @ $10</div></div>
+<div class="sum-item"><div class="sum-val sum-val-sm">-41.1%</div><div class="sum-lab">ROI</div></div>
 </div>
 <div class="sum-row sum-row-legs">
 <div class="sum-row-label">Legs</div>
-<div class="sum-item"><div class="sum-val green">0</div><div class="sum-lab">Hits</div></div>
-<div class="sum-item"><div class="sum-val red">0</div><div class="sum-lab">Misses</div></div>
-<div class="sum-item"><div class="sum-val void">0</div><div class="sum-lab">Void / push</div></div>
+<div class="sum-item"><div class="sum-val green">20</div><div class="sum-lab">Hits</div></div>
+<div class="sum-item"><div class="sum-val red">3</div><div class="sum-lab">Misses</div></div>
+<div class="sum-item"><div class="sum-val void">5</div><div class="sum-lab">Void / push</div></div>
 <div class="sum-item"><div class="sum-val pend">0</div><div class="sum-lab">Ungraded</div></div>
-<div class="sum-item"><div class="sum-val sum-val-sm">0</div><div class="sum-lab">Total legs</div></div>
+<div class="sum-item"><div class="sum-val sum-val-sm">28</div><div class="sum-lab">Total legs</div></div>
 </div></div>
 <div class="wrap ticket-eval-main">
 <p class="slate-kicker">SLATE DATE · 2026-11-25</p>
 <details class="grade-eval-help"><summary>How these grades work</summary>
 <p class="meta-muted">Each leg: <strong>Line</strong> + side · <strong>Actual</strong> (box-score stat; — if none exists yet, e.g. rainout/postponed) · <strong>Edge</strong> (model edge, not the result). Graded exports: <code>outputs/2026-11-25/graded_*.xlsx</code>. <strong>Hit rate</strong> = paid ÷ (paid + no payout) among fully graded tickets (all-void slips excluded). Sheets with <strong>Flex</strong> in the title (3+ legs) use flex cash rules: at least n−1 hits and at most one miss.</p></details>
 <div class="ticket-sections-wrap">
+<details class="ticket-bucket sb-nba">
+<summary><span class="ticket-bucket-title">NBA</span><span class="ticket-bucket-meta">1 sections · 1 tickets</span></summary>
+<div class="ticket-bucket-body">
+<section class="sec"><h2 class="sec-head bebas">NBA Core Flex 3 #1</h2>
+<article class="ticket-card all-hit">
+<div class="thdr">
+<span class="tn bebas">#1</span>
+<span class="tg">NBA Core Flex 3 #1</span>
+<span class="tg">3✓ 0✗ / 3</span>
+<span class="payout">PWR 0.7× · FLEX 0.35×</span>
+<span class="tg grade-ticket-result won">RESULT: ✅ ✅ WON <span class="grade-ticket-result-label">(WIN)</span></span>
+<span class="banner hit">ALL HIT</span>
+</div>
+<div class="leg-head" aria-hidden="true"><div></div><div></div><div class="leg-head-lab">PLAYER</div><div class="leg-head-lab">T</div><div class="leg-head-lab">PROP</div><div class="leg-head-lab">LINE</div><div class="leg-head-lab">ACTUAL</div><div class="leg-head-lab">EDGE</div></div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Landry Shamet</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Pts+Asts</div><div class="meta-muted">NYK vs CLE</div></div>
+<div class="leg-extra">9.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">11</div>
+<div class="leg-extra">7.78</div>
+</div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Karl-Anthony Towns</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Pts+Rebs+Asts</div><div class="meta-muted">NYK vs CLE</div></div>
+<div class="leg-extra">29.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">42</div>
+<div class="leg-extra">15.33</div>
+</div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Shai Gilgeous-Alexander</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Points</div><div class="meta-muted">OKC vs MIN</div></div>
+<div class="leg-extra">24.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">32</div>
+<div class="leg-extra">11.79</div>
+</div>
+<div class="ticket-grade-payout"><div class="grade-result grade-result-win">✅ WIN</div><div class="grade-result-sub">WIN — all 3 legs correct</div><table class="grade-payout-table"><tr><th></th><th>Predicted</th><th>Actual</th></tr><tr><td>Payout</td><td>0.50x</td><td>0.50x</td></tr><tr><td>P(Win)</td><td>88.2%</td><td>✅</td></tr><tr><td>EV at Entry</td><td>2.70 — STRONG</td><td>+$5.00 on $10</td></tr></table><div class="grade-entry-line">$10 entry → Won $5.00</div></div>
+</article>
+</section>
+</div></details>
+<details class="ticket-bucket sb-nfl">
+<summary><span class="ticket-bucket-title">NFL</span><span class="ticket-bucket-meta">3 sections · 3 tickets</span></summary>
+<div class="ticket-bucket-body">
+<section class="sec"><h2 class="sec-head bebas">NFL Core Flex 3 #1</h2>
+<article class="ticket-card">
+<div class="thdr">
+<span class="tn bebas">#1</span>
+<span class="tg">NFL Core Flex 3 #1</span>
+<span class="tg">0✓ 0✗ / 3</span>
+<span class="payout">PWR 0.38× · FLEX 0.19×</span>
+<span class="tg grade-ticket-result void-slip">RESULT: ○ NO CONTEST <span class="grade-ticket-result-label">(NO CONTEST)</span></span>
+<span class="banner void">VOID/PUSH</span>
+</div>
+<div class="leg-head" aria-hidden="true"><div></div><div></div><div class="leg-head-lab">PLAYER</div><div class="leg-head-lab">T</div><div class="leg-head-lab">PROP</div><div class="leg-head-lab">LINE</div><div class="leg-head-lab">ACTUAL</div><div class="leg-head-lab">EDGE</div></div>
+<div class="legrow leg-void">
+<div class="badge void">○</div>
+<div><span class="pill sport-default">NFL</span></div>
+<div class="pl-void">Brock Purdy<span class="warning-chip" title="NO_ACTUAL">NO_ACTUAL</span></div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>passing_yards</div><div class="meta-muted">SF vs SEA</div></div>
+<div class="leg-extra">174.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-void">—</div>
+<div class="leg-extra">111.1</div>
+</div>
+<div class="legrow leg-void">
+<div class="badge void">○</div>
+<div><span class="pill sport-default">NFL</span></div>
+<div class="pl-void">Joe Burrow<span class="warning-chip" title="NO_ACTUAL">NO_ACTUAL</span></div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>pass_rush_yds</div><div class="meta-muted">CIN vs NO</div></div>
+<div class="leg-extra">249.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-void">—</div>
+<div class="leg-extra">104.5</div>
+</div>
+<div class="legrow leg-void">
+<div class="badge void">○</div>
+<div><span class="pill sport-default">NFL</span></div>
+<div class="pl-void">Braelon Allen<span class="warning-chip" title="NO_ACTUAL">NO_ACTUAL</span></div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>rushing_yards</div><div class="meta-muted">NYJ vs MIA</div></div>
+<div class="leg-extra">19.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-void">—</div>
+<div class="leg-extra">60.3</div>
+</div>
+<div class="ticket-grade-payout"><div class="grade-result grade-result-void">○ NO CONTEST</div><div class="grade-result-sub">All 3 legs void — no graded contest against the board.</div><div class="grade-entry-line">No payout table — slip did not resolve against the board.</div></div>
+</article>
+</section>
+<section class="sec"><h2 class="sec-head bebas">NFL Core Power 2 #1</h2>
+<article class="ticket-card">
+<div class="thdr">
+<span class="tn bebas">#1</span>
+<span class="tg">NFL Core Power 2 #1</span>
+<span class="tg">1✓ 0✗ / 2</span>
+<span class="payout">PWR 0.48× · FLEX 0.48×</span>
+<span class="tg grade-ticket-result void-loss">RESULT: ○ VOID / NO ACTION <span class="grade-ticket-result-label">(no cash)</span></span>
+<span class="banner void">VOID/PUSH</span>
+</div>
+<div class="leg-head" aria-hidden="true"><div></div><div></div><div class="leg-head-lab">PLAYER</div><div class="leg-head-lab">T</div><div class="leg-head-lab">PROP</div><div class="leg-head-lab">LINE</div><div class="leg-head-lab">ACTUAL</div><div class="leg-head-lab">EDGE</div></div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-default">NFL</span></div>
+<div class="pl-hit">Mike Evans</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>receiving_yards</div><div class="meta-muted">SF vs SEA</div></div>
+<div class="leg-extra">29.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">39</div>
+<div class="leg-extra">55.7</div>
+</div>
+<div class="legrow leg-void">
+<div class="badge void">○</div>
+<div><span class="pill sport-default">NFL</span></div>
+<div class="pl-void">Kirk Cousins<span class="warning-chip" title="NO_ACTUAL">NO_ACTUAL</span></div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>pass_rush_yds</div><div class="meta-muted">MIN vs ATL</div></div>
+<div class="leg-extra">189.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-void">—</div>
+<div class="leg-extra">54.5</div>
+</div>
+<div class="ticket-grade-payout"><div class="grade-result grade-result-void">○ REFUND / NO CONTEST</div><div class="grade-result-sub">Refund / no contest — 1 void left 1 playable leg(s) (need ≥2); voids drop off the slip and are not misses</div><div class="grade-entry-line">No payout table — slip did not resolve against the board.</div></div>
+</article>
+</section>
+<section class="sec"><h2 class="sec-head bebas">NFL Core Power 2 #2</h2>
+<article class="ticket-card">
+<div class="thdr">
+<span class="tn bebas">#1</span>
+<span class="tg">NFL Core Power 2 #2</span>
+<span class="tg">1✓ 0✗ / 2</span>
+<span class="payout">PWR 0.88× · FLEX 0.88×</span>
+<span class="tg grade-ticket-result void-loss">RESULT: ○ VOID / NO ACTION <span class="grade-ticket-result-label">(no cash)</span></span>
+<span class="banner void">VOID/PUSH</span>
+</div>
+<div class="leg-head" aria-hidden="true"><div></div><div></div><div class="leg-head-lab">PLAYER</div><div class="leg-head-lab">T</div><div class="leg-head-lab">PROP</div><div class="leg-head-lab">LINE</div><div class="leg-head-lab">ACTUAL</div><div class="leg-head-lab">EDGE</div></div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-default">NFL</span></div>
+<div class="pl-hit">Caleb Downs</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>tackles_ast</div><div class="meta-muted">DAL vs PHI</div></div>
+<div class="leg-extra">2.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">4</div>
+<div class="leg-extra">3.5</div>
+</div>
+<div class="legrow leg-void">
+<div class="badge void">○</div>
+<div><span class="pill sport-default">NFL</span></div>
+<div class="pl-void">Braelon Allen<span class="warning-chip" title="NO_ACTUAL">NO_ACTUAL</span></div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>rushing_yards</div><div class="meta-muted">NYJ vs MIA</div></div>
+<div class="leg-extra">19.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-void">—</div>
+<div class="leg-extra">60.3</div>
+</div>
+<div class="ticket-grade-payout"><div class="grade-result grade-result-void">○ REFUND / NO CONTEST</div><div class="grade-result-sub">Refund / no contest — 1 void left 1 playable leg(s) (need ≥2); voids drop off the slip and are not misses</div><div class="grade-entry-line">No payout table — slip did not resolve against the board.</div></div>
+</article>
+</section>
+</div></details>
+<details class="ticket-bucket sb-default">
+<summary><span class="ticket-bucket-title">STRONG</span><span class="ticket-bucket-meta">1 sections · 6 tickets</span></summary>
+<div class="ticket-bucket-body">
+<section class="sec"><h2 class="sec-head bebas">STRONG 3-Leg</h2>
+<article class="ticket-card all-hit">
+<div class="thdr">
+<span class="tn bebas">#1</span>
+<span class="tg">STRONG 3-Leg</span>
+<span class="tg">3✓ 0✗ / 3</span>
+<span class="payout">PWR 0.38× · FLEX 0.19×</span>
+<span class="tg grade-ticket-result won">RESULT: ✅ ✅ WON <span class="grade-ticket-result-label">(WIN)</span></span>
+<span class="banner hit">ALL HIT</span>
+</div>
+<div class="leg-head" aria-hidden="true"><div></div><div></div><div class="leg-head-lab">PLAYER</div><div class="leg-head-lab">T</div><div class="leg-head-lab">PROP</div><div class="leg-head-lab">LINE</div><div class="leg-head-lab">ACTUAL</div><div class="leg-head-lab">EDGE</div></div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Amen Thompson</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Points</div><div class="meta-muted">HOU vs PHX</div></div>
+<div class="leg-extra">9.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">18</div>
+<div class="leg-extra">8.2</div>
+</div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">VJ Edgecombe</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Pts+Rebs+Asts</div><div class="meta-muted">PHI vs MIA</div></div>
+<div class="leg-extra">19.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">29</div>
+<div class="leg-extra">8.63</div>
+</div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Kenrich Williams</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Pts+Rebs+Asts</div><div class="meta-muted">OKC vs MIN</div></div>
+<div class="leg-extra">9.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">19</div>
+<div class="leg-extra">8.69</div>
+</div>
+<div class="ticket-grade-payout"><div class="grade-result grade-result-win">✅ WIN</div><div class="grade-result-sub">WIN — all 3 legs correct</div><table class="grade-payout-table"><tr><th></th><th>Predicted</th><th>Actual</th></tr><tr><td>Payout</td><td>1.60x</td><td>1.60x</td></tr><tr><td>P(Win)</td><td>85.7%</td><td>✅</td></tr><tr><td>EV at Entry</td><td>0.37 — STRONG</td><td>+$16.00 on $10</td></tr></table><div class="grade-entry-line">$10 entry → Won $16.00</div></div>
+</article>
+<article class="ticket-card card-missed">
+<div class="thdr">
+<span class="tn bebas">#2</span>
+<span class="tg">STRONG 3-Leg</span>
+<span class="tg">2✓ 1✗ / 3</span>
+<span class="payout">PWR 0.44× · FLEX 0.22×</span>
+<span class="tg grade-ticket-result lost">RESULT: ❌ ❌ LOSS <span class="grade-ticket-result-label">(LOSS)</span></span>
+<span class="banner miss">MISSED 1</span>
+</div>
+<div class="leg-head" aria-hidden="true"><div></div><div></div><div class="leg-head-lab">PLAYER</div><div class="leg-head-lab">T</div><div class="leg-head-lab">PROP</div><div class="leg-head-lab">LINE</div><div class="leg-head-lab">ACTUAL</div><div class="leg-head-lab">EDGE</div></div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Giannis Antetokounmpo</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Rebounds</div><div class="meta-muted">MIA vs PHI</div></div>
+<div class="leg-extra">8.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">14</div>
+<div class="leg-extra">4.25</div>
+</div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Kevin Durant</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Pts+Rebs</div><div class="meta-muted">HOU vs PHX</div></div>
+<div class="leg-extra">19.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">30</div>
+<div class="leg-extra">9.48</div>
+</div>
+<div class="legrow leg-miss">
+<div class="badge miss">✗</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-miss pl-line miss-leg-cell"><span class="pl-name">Jalen Brunson</span><span class="miss-tag" aria-label="Missed leg">MISSED</span></div>
+<div class="tier miss-leg-cell">G</div>
+<div class="leg-prop-col miss-leg-cell"><div>Pts+Rebs+Asts</div><div class="meta-muted">NYK vs CLE</div></div>
+<div class="leg-extra miss-leg-cell">29.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra val-miss miss-leg-cell">25</div>
+<div class="leg-extra miss-leg-cell">10.25</div>
+</div>
+<div class="ticket-grade-payout"><div class="grade-result grade-result-loss">❌ LOSS</div><div class="grade-result-sub">LOSS (2 hit, 1 miss)</div><table class="grade-payout-table"><tr><th></th><th>Predicted</th><th>Actual</th></tr><tr><td>Payout</td><td>1.60x</td><td>0.00x</td></tr><tr><td>P(Win)</td><td>93.1%</td><td>❌</td></tr><tr><td>EV at Entry</td><td>0.49 — STRONG</td><td>-$10.00 on $10</td></tr></table><div class="grade-entry-line">$10 entry → Lost $10.00</div></div>
+</article>
+<article class="ticket-card all-hit">
+<div class="thdr">
+<span class="tn bebas">#3</span>
+<span class="tg">STRONG 3-Leg</span>
+<span class="tg">3✓ 0✗ / 3</span>
+<span class="payout">PWR 0.61× · FLEX 0.31×</span>
+<span class="tg grade-ticket-result won">RESULT: ✅ ✅ WON <span class="grade-ticket-result-label">(WIN)</span></span>
+<span class="banner hit">ALL HIT</span>
+</div>
+<div class="leg-head" aria-hidden="true"><div></div><div></div><div class="leg-head-lab">PLAYER</div><div class="leg-head-lab">T</div><div class="leg-head-lab">PROP</div><div class="leg-head-lab">LINE</div><div class="leg-head-lab">ACTUAL</div><div class="leg-head-lab">EDGE</div></div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Tyrese Maxey</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Assists</div><div class="meta-muted">PHI vs MIA</div></div>
+<div class="leg-extra">3.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">6</div>
+<div class="leg-extra">2.96</div>
+</div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Devin Booker</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Pts+Rebs+Asts</div><div class="meta-muted">PHX vs HOU</div></div>
+<div class="leg-extra">24.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">30</div>
+<div class="leg-extra">10.26</div>
+</div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Terrence Shannon Jr.</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Pts+Rebs</div><div class="meta-muted">MIN vs OKC</div></div>
+<div class="leg-extra">9.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">10</div>
+<div class="leg-extra">9.51</div>
+</div>
+<div class="ticket-grade-payout"><div class="grade-result grade-result-win">✅ WIN</div><div class="grade-result-sub">WIN — all 3 legs correct</div><table class="grade-payout-table"><tr><th></th><th>Predicted</th><th>Actual</th></tr><tr><td>Payout</td><td>1.60x</td><td>1.60x</td></tr><tr><td>P(Win)</td><td>83.3%</td><td>✅</td></tr><tr><td>EV at Entry</td><td>0.33 — STRONG</td><td>+$16.00 on $10</td></tr></table><div class="grade-entry-line">$10 entry → Won $16.00</div></div>
+</article>
+<article class="ticket-card card-missed">
+<div class="thdr">
+<span class="tn bebas">#4</span>
+<span class="tg">STRONG 3-Leg</span>
+<span class="tg">2✓ 1✗ / 3</span>
+<span class="payout">PWR 0.38× · FLEX 0.19×</span>
+<span class="tg grade-ticket-result lost">RESULT: ❌ ❌ LOSS <span class="grade-ticket-result-label">(LOSS)</span></span>
+<span class="banner miss">MISSED 1</span>
+</div>
+<div class="leg-head" aria-hidden="true"><div></div><div></div><div class="leg-head-lab">PLAYER</div><div class="leg-head-lab">T</div><div class="leg-head-lab">PROP</div><div class="leg-head-lab">LINE</div><div class="leg-head-lab">ACTUAL</div><div class="leg-head-lab">EDGE</div></div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Jaden McDaniels</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Pts+Rebs+Asts</div><div class="meta-muted">MIN vs OKC</div></div>
+<div class="leg-extra">19.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">47</div>
+<div class="leg-extra">13.68</div>
+</div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Davion Mitchell</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Points</div><div class="meta-muted">MIA vs PHI</div></div>
+<div class="leg-extra">9.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">14</div>
+<div class="leg-extra">8.35</div>
+</div>
+<div class="legrow leg-miss">
+<div class="badge miss">✗</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-miss pl-line miss-leg-cell"><span class="pl-name">Jared McCain</span><span class="miss-tag" aria-label="Missed leg">MISSED</span></div>
+<div class="tier miss-leg-cell">G</div>
+<div class="leg-prop-col miss-leg-cell"><div>Points</div><div class="meta-muted">OKC vs MIN</div></div>
+<div class="leg-extra miss-leg-cell">9.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra val-miss miss-leg-cell">9</div>
+<div class="leg-extra miss-leg-cell">7.41</div>
+</div>
+<div class="ticket-grade-payout"><div class="grade-result grade-result-loss">❌ LOSS</div><div class="grade-result-sub">LOSS (2 hit, 1 miss)</div><table class="grade-payout-table"><tr><th></th><th>Predicted</th><th>Actual</th></tr><tr><td>Payout</td><td>1.60x</td><td>0.00x</td></tr><tr><td>P(Win)</td><td>97.0%</td><td>❌</td></tr><tr><td>EV at Entry</td><td>0.55 — STRONG</td><td>-$10.00 on $10</td></tr></table><div class="grade-entry-line">$10 entry → Lost $10.00</div></div>
+</article>
+<article class="ticket-card all-hit">
+<div class="thdr">
+<span class="tn bebas">#5</span>
+<span class="tg">STRONG 3-Leg</span>
+<span class="tg">3✓ 0✗ / 3</span>
+<span class="payout">PWR 1.28× · FLEX 0.64×</span>
+<span class="tg grade-ticket-result won">RESULT: ✅ ✅ WON <span class="grade-ticket-result-label">(WIN)</span></span>
+<span class="banner hit">ALL HIT</span>
+</div>
+<div class="leg-head" aria-hidden="true"><div></div><div></div><div class="leg-head-lab">PLAYER</div><div class="leg-head-lab">T</div><div class="leg-head-lab">PROP</div><div class="leg-head-lab">LINE</div><div class="leg-head-lab">ACTUAL</div><div class="leg-head-lab">EDGE</div></div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Miles Bridges</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Pts+Rebs</div><div class="meta-muted">PHX vs HOU</div></div>
+<div class="leg-extra">14.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">21</div>
+<div class="leg-extra">8.16</div>
+</div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Isaiah Hartenstein</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Rebounds</div><div class="meta-muted">OKC vs MIN</div></div>
+<div class="leg-extra">7.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">16</div>
+<div class="leg-extra">3.28</div>
+</div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Alperen Şengün</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Rebounds</div><div class="meta-muted">HOU vs PHX</div></div>
+<div class="leg-extra">6.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">11</div>
+<div class="leg-extra">2.35</div>
+</div>
+<div class="ticket-grade-payout"><div class="grade-result grade-result-win">✅ WIN</div><div class="grade-result-sub">WIN — all 3 legs correct</div><table class="grade-payout-table"><tr><th></th><th>Predicted</th><th>Actual</th></tr><tr><td>Payout</td><td>1.60x</td><td>1.60x</td></tr><tr><td>P(Win)</td><td>81.2%</td><td>✅</td></tr><tr><td>EV at Entry</td><td>0.30 — STRONG</td><td>+$16.00 on $10</td></tr></table><div class="grade-entry-line">$10 entry → Won $16.00</div></div>
+</article>
+<article class="ticket-card card-missed">
+<div class="thdr">
+<span class="tn bebas">#6</span>
+<span class="tg">STRONG 3-Leg</span>
+<span class="tg">2✓ 1✗ / 3</span>
+<span class="payout">PWR 0.38× · FLEX 0.19×</span>
+<span class="tg grade-ticket-result lost">RESULT: ❌ ❌ LOSS <span class="grade-ticket-result-label">(LOSS)</span></span>
+<span class="banner miss">MISSED 1</span>
+</div>
+<div class="leg-head" aria-hidden="true"><div></div><div></div><div class="leg-head-lab">PLAYER</div><div class="leg-head-lab">T</div><div class="leg-head-lab">PROP</div><div class="leg-head-lab">LINE</div><div class="leg-head-lab">ACTUAL</div><div class="leg-head-lab">EDGE</div></div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Jaden McDaniels</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Pts+Rebs+Asts</div><div class="meta-muted">MIN vs OKC</div></div>
+<div class="leg-extra">19.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">47</div>
+<div class="leg-extra">13.67</div>
+</div>
+<div class="legrow leg-miss">
+<div class="badge miss">✗</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-miss pl-line miss-leg-cell"><span class="pl-name">Darius Garland</span><span class="miss-tag" aria-label="Missed leg">MISSED</span></div>
+<div class="tier miss-leg-cell">G</div>
+<div class="leg-prop-col miss-leg-cell"><div>Pts+Rebs</div><div class="meta-muted">LAC vs MEM</div></div>
+<div class="leg-extra miss-leg-cell">14.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra val-miss miss-leg-cell">11</div>
+<div class="leg-extra miss-leg-cell">11.06</div>
+</div>
+<div class="legrow leg-hit">
+<div class="badge hit">✓</div>
+<div><span class="pill sport-nba">NBA</span></div>
+<div class="pl-hit">Shai Gilgeous-Alexander</div>
+<div class="tier">G</div>
+<div class="leg-prop-col"><div>Points</div><div class="meta-muted">OKC vs MIN</div></div>
+<div class="leg-extra">24.5 <span class="dir-over">OVER</span></div>
+<div class="leg-extra pl-hit">32</div>
+<div class="leg-extra">11.77</div>
+</div>
+<div class="ticket-grade-payout"><div class="grade-result grade-result-loss">❌ LOSS</div><div class="grade-result-sub">LOSS (2 hit, 1 miss)</div><table class="grade-payout-table"><tr><th></th><th>Predicted</th><th>Actual</th></tr><tr><td>Payout</td><td>1.60x</td><td>0.00x</td></tr><tr><td>P(Win)</td><td>97.0%</td><td>❌</td></tr><tr><td>EV at Entry</td><td>0.55 — STRONG</td><td>-$10.00 on $10</td></tr></table><div class="grade-entry-line">$10 entry → Lost $10.00</div></div>
+</article>
+</section>
+</div></details>
 </div>
 </div>
 <script src="/static/site-nav-chrome.js?v=20260412" defer></script>

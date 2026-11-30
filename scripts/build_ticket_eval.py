@@ -3156,7 +3156,10 @@ def _leg_from_xlsx_row(row: tuple[Any, ...], colmap: dict[int, str]) -> dict[str
 
 def _skip_xlsx_ticket_sheet(sheet_name: str) -> bool:
     n = sheet_name.strip().lower()
-    if n == "summary":
+    # _META / underscore meta tabs are not ticket groups. Treating them as
+    # ticket tabs made slate-only workbooks win over dated JSON (0 slips →
+    # empty Grades days after 2026-11-22).
+    if n.startswith("_") or n == "summary":
         return True
     if "slate" in n:
         return True
