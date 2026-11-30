@@ -3912,22 +3912,12 @@ function buildGradesKeepFadeCard(doc, ledger, sportKey) {
 
 function injectGradesKeepFadeIntoDoc(doc, ledger) {
   if (!doc || !ledger) return;
-  const sports = Array.from(
-    doc.querySelectorAll(
-      '.main > details.sport-collapsible, .main > details.grades-sport-bucket'
+  // Strip any per-sport copies; keep a single global card under the jump nav.
+  doc
+    .querySelectorAll(
+      '.sport-view-panel[data-view="overview"] > .grades-kf-ledger, .grades-sport-bucket-body > .grades-kf-ledger, .sport-section-body > .grades-kf-ledger'
     )
-  );
-  sports.forEach((det) => {
-    const sportKey = _sportKeyFromSlateDetails(det);
-    const overview =
-      det.querySelector('.sport-view-panel[data-view="overview"]') ||
-      det.querySelector('.grades-sport-bucket-body') ||
-      det.querySelector('.sport-section-body');
-    if (!overview) return;
-    overview.querySelectorAll(':scope > .grades-kf-ledger').forEach((n) => n.remove());
-    overview.insertBefore(buildGradesKeepFadeCard(doc, ledger, sportKey), overview.firstChild);
-  });
-  // Also pin one global card under day glance for immediate visibility.
+    .forEach((n) => n.remove());
   const main = doc.querySelector('.main');
   if (main) {
     main.querySelectorAll(':scope > .grades-kf-ledger').forEach((n) => n.remove());
