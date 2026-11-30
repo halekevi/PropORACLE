@@ -173,42 +173,13 @@ _TICKET_EVAL_NAV_CHROME_VER = "20260412"
 
 
 def _render_site_nav_grades_active() -> str:
-    """Render _site_nav.html with Grades active (static HTML artifact; no Flask Jinja)."""
-    path = TEMPLATES_DIR / "_site_nav.html"
-    if not path.is_file():
-        return (
-            '<nav class="snav glass-card" role="navigation" aria-label="Main">'
-            '<a class="snav-brand" href="/">PropOracle</a>'
-            '<ul class="snav-links nav-links"><li><a href="/grades" class="active">Grades</a></li></ul></nav>'
-        )
-    raw = path.read_text(encoding="utf-8")
-    lines = raw.splitlines()
-    if lines and lines[0].lstrip().startswith("{#"):
-        lines = lines[1:]
-    raw = "\n".join(lines).lstrip()
-    raw = re.sub(
-        r"\{%\s*set\s+_na\s*=\s*nav_active\|default\('home'\)\s*%\}\s*\n?",
-        "",
-        raw,
-        count=1,
-    )
-    raw = re.sub(
-        r"\{%\s*set\s+_pill\s*=\s*nav_pill_suffix\|default\('LIVE'\)\s*%\}\s*\n?",
-        "",
-        raw,
-        count=1,
-    )
-    raw = raw.replace("{{ _pill }}", "LIVE")
+    """No site nav in baked ticket_eval HTML.
 
-    def _active_repl(m: re.Match[str]) -> str:
-        return "active" if m.group(1) == "grades" else ""
-
-    raw = re.sub(
-        r"\{\{\s*'active'\s*if\s*_na\s*==\s*'(\w+)'\s*else\s*''\s*\}\}",
-        _active_repl,
-        raw,
-    )
-    return raw.strip()
+    Grades hub already has the real snav. Baking ``_site_nav.html`` into static
+    ticket_eval_*.html left a duplicate bar with unresolved Jinja
+    (``{% if account_logged_in ... %}``) and ``url_for`` logo URLs.
+    """
+    return ""
 
 
 # Ticket-eval layout only; colors come from proporacle-page-shell + mobile-content-width.
