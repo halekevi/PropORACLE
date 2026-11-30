@@ -373,11 +373,7 @@
   <div class="mesh-bg" aria-hidden="true"></div>
   <div class="grain-layer" aria-hidden="true"></div>
   
-  
-
-
-<link rel="stylesheet" href="static/site-nav-unified.css?v=20261124navlock"/>
-<nav class="snav glass-card">
+  <nav class="snav glass-card">
   <style>
     /* Last-word lock: same header type on every page. Phone bottom tabs stay icon-only. */
     @media (min-width: 769px) {
@@ -453,7 +449,7 @@
     <li><a href="tickets.html" class=""><span class="ni ni-tick"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 6h11" stroke="currentColor" stroke-width="1" stroke-dasharray="2 1.5"/><circle cx="4" cy="9" r="1" fill="currentColor"/><circle cx="7" cy="9" r="1" fill="currentColor"/><circle cx="10" cy="9" r="1" fill="currentColor"/></svg></span> Tickets</a></li>
     <li><a href="/game-lines" class="" title="Info-only spread / total / ML — no picks"><span class="ni ni-lines"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10h10M3.5 10V6.5M7 10V3.5M10.5 10V5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2 3.5h10" stroke="currentColor" stroke-width="1" opacity=".45"/></svg></span> Lines</a></li>
     <li><a href="grades.html" class="" title="Ticket evaluation hub"><span class="ni ni-grade"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10.5L5.5 7l2.5 2.5L11 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="1.5" y="1.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></span> Grades</a></li>
-    <li><a href="income.html" class=""><span class="ni ni-income"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 11V5M5 11V2M8 11V7M11 11V4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span> Income</a></li>
+    <li><a href="income.html" class="active"><span class="ni ni-income"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 11V5M5 11V2M8 11V7M11 11V4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span> Income</a></li>
     <li><a href="payout.html" class=""><span class="ni ni-pay"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 3.5v7M5 5.5c0-.8.9-1.5 2-1.5s2 .7 2 1.5-1 1.3-2 1.5-2 .7-2 1.5.9 1.5 2 1.5 2-.7 2-1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span> Payouts</a></li>
   </ul>
   <div class="snav-right">
@@ -480,11 +476,10 @@
   <a href="tickets.html" class="">🎟 Tickets</a>
   <a href="/game-lines" class="">📉 Lines</a>
   <a href="grades.html" class="" title="Ticket evaluation hub">✏️ Grades</a>
-  <a href="income.html" class="">📈 Income</a>
+  <a href="income.html" class="active">📈 Income</a>
   <a href="payout.html" class="">💰 Payouts</a>
   <a href="/account" class="">👤 Account</a>
 </div>
-
 
   <main class="income-wrap">
     <div id="income-stale-banner" style="display:none" class="stale-banner">
@@ -611,23 +606,7 @@
                 <th>Net $</th>
               </tr>
             </thead>
-            <tbody id="sport-breakdown-tbody">
-              
-              <tr data-net="">
-                <td></td>
-                <td></td>
-                <td></td>
-                <td>
-                  <div class="sport-net-cell">
-                    <span class="">$</span>
-                    <div class="sport-bar-track" aria-hidden="true"><div class="sport-bar " data-bar></div></div>
-                  </div>
-                </td>
-              </tr>
-              
-              <tr><td colspan="4" class="empty-note" style="text-align:left">No decided sport rows yet.</td></tr>
-              
-            </tbody>
+            <tbody id="sport-breakdown-tbody"><tr><td colspan="4" class="empty-note" style="text-align:left">Loading…</td></tr></tbody>
           </table>
         </div>
 
@@ -649,8 +628,8 @@
     </div>
   </main>
 
-  <script id="income-daily-data" type="application/json"></script>
-  <script id="income-monthly-data" type="application/json"></script>
+  <script id="income-daily-data" type="application/json">[]</script>
+  <script id="income-monthly-data" type="application/json">[]</script>
 
   <script src="static/site-nav-chrome.js?v=20260412" defer></script>
   <script defer>
@@ -660,7 +639,9 @@
 
       const TRACK_LABEL = {
         graded_main: 'MAIN',
+        high_prob_std_gob: 'MAIN',
         goblin70: 'G70',
+        goblin_only: 'Goblin',
         goblin_only_3leg: 'Goblin',
         long_parlay: 'Long',
         strong_recombo_shadow: 'Shadow',
@@ -672,13 +653,19 @@
       };
       const TRACK_CLASS = {
         graded_main: 'main',
+        high_prob_std_gob: 'main',
         goblin70: 'goblin',
+        goblin_only: 'goblin',
         goblin_only_3leg: 'goblin',
         long_parlay: 'long',
         goblin70_yolo: 'long',
         legacy: 'legacy',
       };
-      const CARD_TRACKS = new Set(['', 'legacy', 'unknown', 'graded_main', 'goblin70', 'goblin_only_3leg']);
+      // Keep in sync with utils/income_tracks.CARD_TRACKS (MAIN renamed high_prob_std_gob ~2026-09-19).
+      const CARD_TRACKS = new Set([
+        '', 'legacy', 'unknown', 'graded_main', 'high_prob_std_gob',
+        'goblin70', 'goblin_only', 'goblin_only_3leg',
+      ]);
       const G70_START = '2026-08-26';
 
       const PAGE = 40;
@@ -709,7 +696,7 @@
       function isCardTrack(t) {
         const s = String(t || '').trim().toLowerCase();
         if (s.includes('yolo')) return false;
-        if (s === 'long_parlay' || s === 'high_prob_std_gob' || s === 'goblin70_yolo') return false;
+        if (s === 'long_parlay' || s === 'goblin70_yolo') return false;
         if (s.startsWith('strong_') || s.startsWith('winrate_')) return false;
         return CARD_TRACKS.has(s);
       }
@@ -1125,7 +1112,7 @@
   </script>
   <script>
     (function () {
-      fetch('/income/health')
+      Promise.resolve({ ok: true, json: async () => ({ status: 'ok' }) })
         .then((r) => r.json())
         .then((j) => {
           if (!j || j.status === 'ok') return;

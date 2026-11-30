@@ -549,7 +549,9 @@
 
       const TRACK_LABEL = {
         graded_main: 'MAIN',
+        high_prob_std_gob: 'MAIN',
         goblin70: 'G70',
+        goblin_only: 'Goblin',
         goblin_only_3leg: 'Goblin',
         long_parlay: 'Long',
         strong_recombo_shadow: 'Shadow',
@@ -561,13 +563,19 @@
       };
       const TRACK_CLASS = {
         graded_main: 'main',
+        high_prob_std_gob: 'main',
         goblin70: 'goblin',
+        goblin_only: 'goblin',
         goblin_only_3leg: 'goblin',
         long_parlay: 'long',
         goblin70_yolo: 'long',
         legacy: 'legacy',
       };
-      const CARD_TRACKS = new Set(['', 'legacy', 'unknown', 'graded_main', 'goblin70', 'goblin_only_3leg']);
+      // Keep in sync with utils/income_tracks.CARD_TRACKS (MAIN renamed high_prob_std_gob ~2026-09-19).
+      const CARD_TRACKS = new Set([
+        '', 'legacy', 'unknown', 'graded_main', 'high_prob_std_gob',
+        'goblin70', 'goblin_only', 'goblin_only_3leg',
+      ]);
       const G70_START = '2026-08-26';
 
       const PAGE = 40;
@@ -598,7 +606,7 @@
       function isCardTrack(t) {
         const s = String(t || '').trim().toLowerCase();
         if (s.includes('yolo')) return false;
-        if (s === 'long_parlay' || s === 'high_prob_std_gob' || s === 'goblin70_yolo') return false;
+        if (s === 'long_parlay' || s === 'goblin70_yolo') return false;
         if (s.startsWith('strong_') || s.startsWith('winrate_')) return false;
         return CARD_TRACKS.has(s);
       }
