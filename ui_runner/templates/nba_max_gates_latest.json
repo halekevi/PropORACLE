@@ -1,1 +1,16 @@
-{"slate": "2026-11-30", "legs": []}
+{
+ "slate": "2026-11-30",
+ "generated_at": "2026-11-30 05:31:53 UTC",
+ "legs": [
+  {
+   "player": "Kenrich Williams",
+   "prop": "Turnovers",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 0.5,
+   "hold_hit": 66.7,
+   "hold_n": 15,
+   "gate": "L10 7+ \u00b7 team not weak at stat"
+  }
+ ]
+}
