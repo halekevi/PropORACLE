@@ -256,6 +256,12 @@ def main():
     statuses:    list[str] = []
     map_updated  = False
     master_new_rows: list[dict] = []
+    # Cap live ESPN searches: same player appears on many props; unbounded searches
+    # hung late-fetch rebuilds (~40m) and left step8 stale vs a fresh step1.
+    espn_cache: dict[tuple[str, str], tuple[str, str]] = {}
+    espn_live_budget = 40
+    espn_live_used = 0
+    espn_budget_skips = 0
 
     for _, row in df.iterrows():
         raw_pid  = str(row.get(pid_col, "")).strip()   if pid_col  else ""
@@ -335,9 +341,19 @@ def main():
                     map_updated = True
                 continue
 
-        # ── Strategy 3: ESPN live search ─────────────────────────────────────
+        # ── Strategy 3: ESPN live search (cached + budget-capped) ────────────
         if not args.no_espn and raw_name:
-            tid, aid = espn_search_player(raw_name, raw_team)
+            cache_key = (n, raw_team)
+            if cache_key in espn_cache:
+                tid, aid = espn_cache[cache_key]
+            elif espn_live_used >= espn_live_budget:
+                tid, aid = "", ""
+                espn_budget_skips += 1
+            else:
+                tid, aid = espn_search_player(raw_name, raw_team)
+                espn_cache[cache_key] = (tid, aid)
+                espn_live_used += 1
+                time.sleep(0.15)
             if tid:
                 team_ids.append(tid)
                 athlete_ids.append(aid)
@@ -353,7 +369,6 @@ def main():
                     "team_name":         "",
                     "team_abbr":         raw_team,
                 })
-                time.sleep(0.15)
                 continue
 
         # ── No match ─────────────────────────────────────────────────────────
@@ -370,12 +385,22 @@ def main():
     print(f"\nSaved -> {args.output} | rows={len(df)}")
     print("\nattach_status breakdown:")
     print(df["attach_status"].value_counts().to_string())
+    if espn_live_used or espn_budget_skips or espn_cache:
+        print(
+            f"  ESPN live searches used={espn_live_used}/{espn_live_budget} "
+            f"unique_queries={len(espn_cache)} budget_skips={espn_budget_skips}"
+        )
 
     no_tid = (df["team_id"].str.strip() == "").sum()
     if no_tid:
         print(f"\n  ⚠️  {no_tid} rows have no team_id")
         if args.no_espn:
             print("     Rerun without --no_espn to trigger live ESPN fallback")
+        elif espn_budget_skips:
+            print(
+                f"     {espn_budget_skips} rows skipped live ESPN (budget {espn_live_budget}); "
+                "map/master bootstrap next run"
+            )
 
     # Match-rate health check (log only; don't fail the run)
     if len(df):

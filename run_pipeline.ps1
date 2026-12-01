@@ -2774,8 +2774,30 @@ if ($CBBOnly) {
     Write-Host ""
     if ($ok) { Write-Host "  CBB (NCAABB Mens) complete." -ForegroundColor Green } else { Write-Host "  CBB (NCAABB Mens) FAILED." -ForegroundColor Red }
     if ($wcbbOk) { Write-Host "  WCBB (NCAABB Women) complete." -ForegroundColor Green } else { Write-Host "  WCBB (NCAABB Women) FAILED." -ForegroundColor Red }
-    if ($ok -and $wcbbOk) { Run-Combined "after CBB" }
+    if ($ok -and $wcbbOk) {
+        if ($SkipCombined) {
+            # Late-fetch uses -CBBOnly -SkipCombined; still publish tonight's board so
+            # Prop Explorer / props board are not left on a morning slate.
+            $cbbPub = Join-Path $Root "scripts\_publish_cbb_slate_only.py"
+            if (Test-Path -LiteralPath $cbbPub) {
+                Write-Host "  [CBB publish] slate_sport_cbb.json (SkipCombined)" -ForegroundColor DarkGray
+                Push-Location $Root
+                try {
+                    & py -3.14 $cbbPub $Date
+                    if ($LASTEXITCODE -ne 0) {
+                        Write-Host "  [CBB publish] FAIL: _publish_cbb_slate_only exit $LASTEXITCODE" -ForegroundColor Red
+                        $ok = $false
+                    }
+                } finally {
+                    Pop-Location
+                }
+            }
+        } else {
+            Run-Combined "after CBB"
+        }
+    }
     Print-Done
+    if (-not ($ok -and $wcbbOk)) { exit 1 }
     exit
 }
 

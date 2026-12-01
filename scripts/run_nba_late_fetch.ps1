@@ -77,6 +77,7 @@ Write-Host "[LATE_FETCH] Starting full slate re-fetch $(Get-Date -Format 'yyyy-M
 
 $PipeDate = if ($Date -and $Date.Trim()) { $Date.Trim() } else { Resolve-PipelineSlateDate }
 Write-Host "[LATE_FETCH] Pipeline slate date: $PipeDate" -ForegroundColor Cyan
+$script:CbbBoardStale = $false
 
 # Keep in sync with run_pipeline.ps1 summer off-season gates. Fetching off-season
 # boards burns retries on 403s and can hang the whole refresh cadence for hours.
@@ -232,6 +233,35 @@ function Invoke-CFBStep8RebuildIfNeeded {
     Write-FootballStep8MissingWarn -Sport "CFB" -Step1Path $Step1Path -Step8Path $step8
 }
 
+function Test-CbbStep8FreshVsStep1 {
+    param(
+        [string]$Step1Path,
+        [string]$Step8Path
+    )
+    $n1 = Get-CsvDataRowCount -CsvPath $Step1Path
+    if ($n1 -le 0) { return $true }
+    if (-not (Test-Path -LiteralPath $Step8Path)) { return $false }
+    try {
+        $t1 = (Get-Item -LiteralPath $Step1Path).LastWriteTimeUtc
+        $t8 = (Get-Item -LiteralPath $Step8Path).LastWriteTimeUtc
+        return ($t8 -ge $t1)
+    } catch {
+        return $false
+    }
+}
+
+function Publish-CbbSlateAfterRebuild {
+    param([string]$Date)
+    $pub = Join-Path $Root "scripts\_publish_cbb_slate_only.py"
+    if (-not (Test-Path -LiteralPath $pub)) {
+        Write-Host "[LATE_FETCH] WARNING: missing $pub — CBB slate JSON not published" -ForegroundColor Yellow
+        return 1
+    }
+    Write-Host "[LATE_FETCH] Publishing CBB/WCBB slate JSON + matchup edge for $Date..." -ForegroundColor Cyan
+    & py -3.14 $pub $Date
+    return [int]$LASTEXITCODE
+}
+
 function Invoke-CBBStep8RebuildIfNeeded {
     param(
         [string]$CbbStep1Path,
@@ -239,7 +269,7 @@ function Invoke-CBBStep8RebuildIfNeeded {
     )
     $cbbRows = Get-CsvDataRowCount -CsvPath $CbbStep1Path
     $wcbbRows = Get-CsvDataRowCount -CsvPath $WcbbStep1Path
-    if ($cbbRows -le 0 -and $wcbbRows -le 0) { return }
+    if ($cbbRows -le 0 -and $wcbbRows -le 0) { return $true }
     $cbbStep8 = Join-Path $Root "outputs\$PipeDate\cbb\step8_cbb_direction_clean.xlsx"
     $wcbbStep8 = Join-Path $Root "outputs\$PipeDate\wcbb\step8_wcbb_direction_clean.xlsx"
     $needCbb = ($cbbRows -gt 0) -and (
@@ -251,23 +281,50 @@ function Invoke-CBBStep8RebuildIfNeeded {
         ((Get-Item -LiteralPath $WcbbStep1Path).LastWriteTimeUtc -gt (Get-Item -LiteralPath $wcbbStep8).LastWriteTimeUtc)
     )
     if (-not $needCbb -and -not $needWcbb) {
-        Write-Host "[LATE_FETCH] CBB/WCBB step8 already newer than step1 — skip rebuild" -ForegroundColor DarkGray
-        return
+        Write-Host "[LATE_FETCH] CBB/WCBB step8 already newer than step1 — publish/verify only" -ForegroundColor DarkGray
+        $pubOnly = Publish-CbbSlateAfterRebuild -Date $PipeDate
+        if ($pubOnly -ne 0) {
+            Write-Host "[LATE_FETCH] HIGH: CBB slate publish/verify failed (exit $pubOnly) — current-date props may be missing on board" -ForegroundColor Red
+            $script:CbbBoardStale = $true
+            return $false
+        }
+        return $true
     }
     Write-Host "[LATE_FETCH] CBB/WCBB step1 rows cbb=$cbbRows wcbb=$wcbbRows — rebuilding via -CBBOnly -SkipFetch..." -ForegroundColor Cyan
     $pipeScript = Join-Path $Root "run_pipeline.ps1"
     if (-not (Test-Path -LiteralPath $pipeScript)) {
-        Write-Host "[LATE_FETCH] WARNING: missing $pipeScript — cannot attach CBB/WCBB L5" -ForegroundColor Yellow
-        return
+        Write-Host "[LATE_FETCH] HIGH: missing $pipeScript — cannot attach CBB/WCBB L5" -ForegroundColor Red
+        $script:CbbBoardStale = $true
+        return $false
     }
-    $exit = Invoke-TimedCommand -Label "CBB/WCBB step2-8" -FilePath "pwsh" -ArgumentList @(
-        "-NoProfile", "-File", $pipeScript,
-        "-CBBOnly", "-SkipFetch", "-SkipCombined", "-SkipLivePayoutCapture",
-        "-Date", $PipeDate
-    ) -WorkingDirectory $Root -TimeoutSec 2400
-    if ($exit -ne 0) {
-        Write-Host "[LATE_FETCH] WARNING: CBB/WCBB step8 rebuild exit $exit" -ForegroundColor Yellow
+    $ok = $false
+    foreach ($attempt in 1..2) {
+        $exit = Invoke-TimedCommand -Label "CBB/WCBB step2-8 (try $attempt)" -FilePath "pwsh" -ArgumentList @(
+            "-NoProfile", "-File", $pipeScript,
+            "-CBBOnly", "-SkipFetch", "-SkipCombined", "-SkipLivePayoutCapture",
+            "-Date", $PipeDate
+        ) -WorkingDirectory $Root -TimeoutSec 2400
+        $cbbFresh = Test-CbbStep8FreshVsStep1 -Step1Path $CbbStep1Path -Step8Path $cbbStep8
+        $wcbbFresh = ($wcbbRows -le 0) -or (Test-CbbStep8FreshVsStep1 -Step1Path $WcbbStep1Path -Step8Path $wcbbStep8)
+        if (($exit -eq 0) -and $cbbFresh -and $wcbbFresh) {
+            $ok = $true
+            break
+        }
+        Write-Host "[LATE_FETCH] WARNING: CBB/WCBB rebuild try $attempt exit=$exit cbbFresh=$cbbFresh wcbbFresh=$wcbbFresh" -ForegroundColor Yellow
     }
+    if (-not $ok) {
+        Write-Host "[LATE_FETCH] HIGH: CBB/WCBB step8 still stale after retries — tonight's board will miss current-date props" -ForegroundColor Red
+        $script:CbbBoardStale = $true
+        return $false
+    }
+    $pubExit = Publish-CbbSlateAfterRebuild -Date $PipeDate
+    if ($pubExit -ne 0) {
+        Write-Host "[LATE_FETCH] HIGH: CBB slate publish/verify failed (exit $pubExit)" -ForegroundColor Red
+        $script:CbbBoardStale = $true
+        return $false
+    }
+    Write-Host "[LATE_FETCH] CBB/WCBB step8 + slate JSON OK for $PipeDate" -ForegroundColor Green
+    return $true
 }
 
 function Resolve-LateFetchMaxRetries {
@@ -934,56 +991,8 @@ else {
     }
 }
 
-# CBB / WCBB — refresh step1 (was 1AM-only, so later-posted boards and line moves never landed).
-# Writes to a temp file first: a failed or empty refresh keeps the earlier board.
-foreach ($cb in @(
-    @{ Key = "CBB";  League = "20";  File = "step1_cbb.csv" },
-    @{ Key = "WCBB"; League = "176"; File = "step1_wcbb.csv" }
-)) {
-    if (Test-SportInactive $cb.Key) {
-        Write-Host "[LATE_FETCH] Skipping $($cb.Key) fetch (inactive in config\active_sports.json)" -ForegroundColor DarkGray
-        continue
-    }
-    Write-Host "[LATE_FETCH] Fetching $($cb.Key) props (league_id=$($cb.League))..."
-    $CBBDir = Join-Path $SportsRoot "CBB"
-    $cbStep1 = Join-Path (Ensure-RunOutDir -SportTag $cb.Key.ToLower()) $cb.File
-    $cbTmp = "$cbStep1.refresh.csv"
-    Remove-Item -LiteralPath $cbTmp -Force -ErrorAction SilentlyContinue
-    # The CBB scraper does not read the DataDome stamp; never send plain HTTP while it is active.
-    $ddUntil = 0.0
-    $ddStamp = Join-Path $Root "data\cache\pp_datadome_cooldown.stamp"
-    if (Test-Path -LiteralPath $ddStamp) { [void][double]::TryParse((Get-Content -LiteralPath $ddStamp -Raw).Trim(), [ref]$ddUntil) }
-    $ddActive = $ddUntil -gt [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-    $cbExit = 1
-    $cbRows = 0
-    if ($ddActive) {
-        Write-Host "[LATE_FETCH] $($cb.Key): DataDome cooldown active — skipping HTTP" -ForegroundColor DarkGray
-    }
-    else {
-        $cbExit = Invoke-TimedCommand -Label "$($cb.Key) step1" -FilePath "py" -ArgumentList @(
-            "-3.14", ".\scripts\pipeline\step1_pp_cbb_scraper.py",
-            "--league_id", $cb.League, "--out", $cbTmp, "--fail-fast"
-        ) -WorkingDirectory $CBBDir -TimeoutSec 150
-        $cbRows = Get-CsvDataRowCount -CsvPath $cbTmp
-    }
-    if ((($cbExit -ne 0) -or ($cbRows -eq 0)) -and $CdpReachable) {
-        Write-Host "[LATE_FETCH] $($cb.Key) HTTP empty/failed — CDP fallback" -ForegroundColor Yellow
-        $cbExit = Invoke-TimedCommand -Label "$($cb.Key) step1 CDP" -FilePath "py" -ArgumentList @(
-            "-3.14", ".\scripts\pipeline\step1_pp_cbb_scraper.py",
-            "--league_id", $cb.League, "--out", $cbTmp, "--cdp", $CdpUrl
-        ) -WorkingDirectory $CBBDir -TimeoutSec 240
-        $cbRows = Get-CsvDataRowCount -CsvPath $cbTmp
-    }
-    if (($cbExit -eq 0) -and ($cbRows -gt 0)) {
-        Move-Item -LiteralPath $cbTmp -Destination $cbStep1 -Force
-        Write-Host "[LATE_FETCH] $($cb.Key): $cbRows props" -ForegroundColor Green
-    }
-    else {
-        Remove-Item -LiteralPath $cbTmp -Force -ErrorAction SilentlyContinue
-        $kept = Get-CsvDataRowCount -CsvPath $cbStep1
-        Write-Host "[LATE_FETCH] $($cb.Key): refresh empty/failed (exit $cbExit) — keeping earlier step1 ($kept rows)" -ForegroundColor DarkGray
-    }
-}
+# CBB/WCBB step1+step8 are handled once above (fetch then Invoke-CBBStep8RebuildIfNeeded).
+# A second fetch here used to overwrite step1 after step8 and leave tonight's board stale.
 
 if (Test-SportInactive "MLB") {
     Write-Host "[LATE_FETCH] Skipping MLB fetch (inactive in config\active_sports.json)" -ForegroundColor DarkGray
@@ -1269,4 +1278,8 @@ elseif (Test-Path -LiteralPath $livePayScript) {
 }
 
 Write-Host "[LATE_FETCH] Done $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Green
+if ($script:CbbBoardStale) {
+    Write-Host "[LATE_FETCH] FAIL: CBB board stale — current-date props were not published" -ForegroundColor Red
+    exit 1
+}
 exit 0
