@@ -9,6 +9,8 @@ for all downstream steps.
 Adds:
 - prop_norm          : canonical prop key (pts/reb/ast/pra/pr/pa/ra/stl/blk/stocks/tov/fantasy)
 - pick_type          : normalized (Standard/Goblin/Demon)
+- standard_line      : Standard face for the player×prop ladder
+- deviation_level    : Goblin -N / Demon +N sibling rank
 - cfb_player_key     : espn_athlete_id if present, else player_norm|team_abbr
 - team_abbr          : canonical team abbreviation (from pp_team)
 - opp_team_abbr      : canonical opp abbreviation (from pp_opp_team)
@@ -214,10 +216,29 @@ def main():
     if "stat_type" in df.columns and "prop_type" not in df.columns:
         df["prop_type"] = df["stat_type"]
 
+    # Goblin -N / Demon +N via sibling rank (feeds grader deviation hit rates)
+    from utils.pick_line_standard import (
+        attach_standard_line_and_deviation,
+        log_goblin_standard_line_fill,
+    )
+
+    df = attach_standard_line_and_deviation(
+        df,
+        sport="cfb",
+        player_col="player",
+        prop_norm_col="prop_norm",
+        line_col="line",
+        pick_type_col="pick_type",
+        backfill_goblin=True,
+        normalize_pick_type=False,
+    )
+    log_goblin_standard_line_fill(df, tag="[CFB-S2]")
+
     # Guarantee column order: identity first, then prop details, then rest
     identity = ["proj_id", "player_id", "cfb_player_key", "player", "player_norm",
                 "team_abbr", "opp_team_abbr", "pp_team", "pp_opp_team", "pos",
-                "prop_type", "prop_norm", "pick_type", "line", "start_time",
+                "prop_type", "prop_norm", "pick_type", "standard_line",
+                "deviation_level", "line", "start_time",
                 "pp_game_id", "league_id"]
     present  = [c for c in identity if c in df.columns]
     rest     = [c for c in df.columns if c not in present]
@@ -227,6 +248,8 @@ def main():
     print(f"✅ Saved → {args.output} | rows={len(df)}")
     print(f"  prop_norm values: {df['prop_norm'].value_counts().to_dict()}")
     print(f"  pick_type values: {df['pick_type'].value_counts().to_dict()}")
+    n_dev = int(pd.to_numeric(df.get("deviation_level"), errors="coerce").fillna(0).gt(0).sum())
+    print(f"  deviation_level > 0: {n_dev}/{len(df)}")
     blanks = int((df['opp_team_abbr'].astype(str).str.strip() == "").sum())
     print(f"  opp_team_abbr blank: {blanks}/{len(df)}")
     if len(df) and blanks:

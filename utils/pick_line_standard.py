@@ -228,15 +228,15 @@ def _assign_deviation_level(
     if gob_dem.empty:
         return deviation
 
-    def _rank_group(grp: pd.DataFrame) -> pd.Series:
-        pt = grp.name[2] if isinstance(grp.name, tuple) else grp[pick_type_col].iloc[0]
-        asc = pt != "Goblin"
+    # Explicit loop avoids pandas groupby.apply MultiIndex quirks across versions.
+    for (_player, _prop, pt), grp in gob_dem.groupby(
+        [player_col, prop_norm_col, pick_type_col], dropna=False
+    ):
+        asc = str(pt) != "Goblin"
         lines = grp[line_num_col].dropna().sort_values(ascending=asc)
         rmap = {v: i + 1 for i, v in enumerate(lines.unique())}
-        return grp[line_num_col].map(rmap).fillna(0).astype(int)
-
-    dev = gob_dem.groupby([player_col, prop_norm_col, pick_type_col], group_keys=False).apply(_rank_group)
-    deviation.loc[dev.index] = dev.values
+        ranked = grp[line_num_col].map(rmap).fillna(0).astype(int)
+        deviation.loc[ranked.index] = ranked.to_numpy()
     return deviation
 
 

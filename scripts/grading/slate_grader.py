@@ -34,6 +34,10 @@ from utils.group_rank_tier import assign_tier_column  # noqa: E402
 from utils.fantasy_prop_filter import drop_fantasy_props  # noqa: E402
 from utils.nba_fantasy_score import keep_nba_fantasy_sport  # noqa: E402
 from scripts.l10_streak_utils import enrich_graded_l10_columns  # noqa: E402
+from utils.deviation_hit_rates import (  # noqa: E402
+    ensure_deviation_levels,
+    summarize_deviation_hit_rates,
+)
 
 
 def _drop_fantasy_from_slate(df: pd.DataFrame) -> pd.DataFrame:
@@ -1869,6 +1873,59 @@ def write_def_rank_bucket_sheet(wb, df):
         ri = write_dir_subrows(ws, ri, sub, b, C['alt'] if ri % 2 == 0 else C['white'])
 
 # ── Performance Matrix sheet ─────────────────────────────────────────────────
+def write_deviation_levels(wb, df, sport: str = ""):
+    """Goblin -N / Demon +N hit rates (overall + by prop)."""
+    rows = summarize_deviation_hit_rates(df, sport=sport, min_n=1)
+    prop_rows = summarize_deviation_hit_rates(
+        df, sport=sport, min_n=3, include_prop=True
+    )
+    if not rows and not prop_rows:
+        return
+    ws = wb.create_sheet('Deviation Levels')
+    headers = ['Label', 'Pick Type', 'Dev', 'Prop', 'Decided', 'Hits', 'Misses', 'Hit Rate']
+    widths = [14, 10, 6, 22, 10, 8, 8, 12]
+    sw(ws, widths)
+    for ci, h in enumerate(headers, 1):
+        hc(ws, 1, ci, h, bg=C['hdr'])
+    ws.row_dimensions[1].height = 20
+    ws.freeze_panes = 'A2'
+    ri = 2
+    hc(ws, ri, 1, 'OVERALL', bg=C['hdr2'])
+    for ci in range(2, 9):
+        dc(ws, ri, ci, '', bg=C['hdr2'])
+    ri += 1
+    for rec in rows:
+        pt = rec['pick_type']
+        bg = {'Goblin': C['goblin'], 'Demon': C['demon']}.get(pt, C['white'])
+        dc(ws, ri, 1, rec.get('label') or '', bg=bg, bold=True, align='left')
+        dc(ws, ri, 2, pt, bg=bg)
+        dc(ws, ri, 3, rec.get('deviation_level'), bg=bg)
+        dc(ws, ri, 4, '(all)', bg=bg)
+        dc(ws, ri, 5, rec['decided'], bg=bg)
+        dc(ws, ri, 6, rec['hits'], bg=bg)
+        dc(ws, ri, 7, rec['misses'], bg=bg)
+        pct_cell(ws, ri, 8, rec.get('hit_rate'))
+        ri += 1
+    if prop_rows:
+        ri += 1
+        hc(ws, ri, 1, 'BY PROP', bg=C['hdr3'])
+        for ci in range(2, 9):
+            dc(ws, ri, ci, '', bg=C['hdr3'])
+        ri += 1
+        for rec in prop_rows:
+            pt = rec['pick_type']
+            bg = {'Goblin': C['goblin'], 'Demon': C['demon']}.get(pt, C['white'])
+            dc(ws, ri, 1, rec.get('label') or '', bg=bg, bold=True, align='left')
+            dc(ws, ri, 2, pt, bg=bg)
+            dc(ws, ri, 3, rec.get('deviation_level'), bg=bg)
+            dc(ws, ri, 4, rec.get('prop') or '', bg=bg, align='left')
+            dc(ws, ri, 5, rec['decided'], bg=bg)
+            dc(ws, ri, 6, rec['hits'], bg=bg)
+            dc(ws, ri, 7, rec['misses'], bg=bg)
+            pct_cell(ws, ri, 8, rec.get('hit_rate'))
+            ri += 1
+
+
 def write_performance_matrix(wb, df):
     """Pick Type × Tier × Direction matrix with hit rates.
     Standard: all tiers, OVER + UNDER.  Goblin/Demon: all tiers, OVER only.
@@ -2214,6 +2271,30 @@ def write_dashboard(wb,df,sport,date_str):
             row=simple_row(row,pt,sub,bg=pt_bg)
             if pt=='Standard': row=dir_rows(row,sub)
 
+    # BY DEVIATION LEVEL (Goblin -N / Demon +N)
+    if 'pick_type' in df.columns:
+        dev_rows = summarize_deviation_hit_rates(df, sport=sport, min_n=1)
+        if dev_rows:
+            row += 1
+            row = sec_hdr(row, 'BY DEVIATION LEVEL (Goblin -N / Demon +N)', C['hdr3'])
+            for rec in dev_rows:
+                pt = rec['pick_type']
+                pt_bg = {'Goblin': C['goblin'], 'Demon': C['demon']}.get(pt, C['white'])
+                label = rec.get('label') or f"{pt} {rec.get('deviation_level')}"
+                n = int(rec['decided'])
+                hits = int(rec['hits'])
+                misses = int(rec['misses'])
+                hr_v = rec.get('hit_rate')
+                dc(ws, row, 1, label, bg=pt_bg, bold=True, align='left')
+                dc(ws, row, 2, 'OVER', bg=pt_bg)
+                dc(ws, row, 3, n, bg=pt_bg)
+                dc(ws, row, 4, n, bg=pt_bg)
+                dc(ws, row, 5, hits, bg=pt_bg)
+                dc(ws, row, 6, misses, bg=pt_bg)
+                dc(ws, row, 7, 0, bg=pt_bg)
+                pct_cell(ws, row, 8, hr_v)
+                row += 1
+
     # BY TIER
     if 'tier' in df.columns:
         row+=1; row=sec_hdr(row,'BY TIER',C['hdr4'])
@@ -2397,6 +2478,9 @@ def main():
 
     df = _recompute_standard_tiers_from_directional_ml_prob(df, args.sport)
     df = enrich_graded_l10_columns(df, line_col="line")
+    df = ensure_deviation_levels(df, sport=args.sport)
+    n_dev = int(pd.to_numeric(df.get("deviation_level"), errors="coerce").fillna(0).gt(0).sum())
+    print(f"  deviation_level populated on {n_dev}/{len(df)} rows")
 
     if "pp_projection_id" not in df.columns and "projection_id" in df.columns:
         df["pp_projection_id"] = df["projection_id"]
@@ -2415,6 +2499,7 @@ def main():
     write_def_rank_bucket_sheet(wb, df)
     write_tier_dir_sheet(wb,df,'By Player Role','usage_role',USAGE_ROLE_ORDER,C['hdr7'])
     write_performance_matrix(wb, df)
+    write_deviation_levels(wb, df, sport=args.sport)
     write_def_tier_crosstab(wb, df)
     write_tier_dir_sheet(wb,df,'By Shot Role','shot_role',SHOT_ROLE_ORDER,C['hdr8'])
 

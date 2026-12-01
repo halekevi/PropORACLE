@@ -218,6 +218,9 @@ def load_graded_json(
                     "line": pd.to_numeric(r.get("line"), errors="coerce"),
                     "projection": pd.to_numeric(r.get("projection"), errors="coerce"),
                     "actual_value": pd.to_numeric(r.get("actual_value"), errors="coerce"),
+                    "deviation_level": pd.to_numeric(
+                        r.get("deviation_level"), errors="coerce"
+                    ),
                     "hit": int(hit),
                     "graded_at": file_date,
                     "file_date": file_date,
@@ -694,6 +697,7 @@ def export_json(
     streak_sig: dict[str, Any],
     date_min: str,
     date_max: str,
+    deviation_rows: list[dict] | None = None,
 ) -> None:
     def slice_records(tbl: pd.DataFrame, *, priority_start: int = 1) -> list[dict]:
         out: list[dict] = []
@@ -758,6 +762,24 @@ def export_json(
             for k, v in streak_sig.items()
             if k != "table"
         },
+        "deviation_hit_rates": [
+            {
+                "sport": str(r.get("sport") or ""),
+                "pick_type": str(r.get("pick_type") or ""),
+                "deviation_level": int(r["deviation_level"])
+                if r.get("deviation_level") is not None
+                else None,
+                "label": str(r.get("label") or ""),
+                "prop": str(r.get("prop") or ""),
+                "decided": int(r.get("decided") or 0),
+                "hits": int(r.get("hits") or 0),
+                "misses": int(r.get("misses") or 0),
+                "hit_rate": round(float(r["hit_rate"]), 4)
+                if r.get("hit_rate") is not None
+                else None,
+            }
+            for r in (deviation_rows or [])
+        ],
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -820,6 +842,40 @@ def main() -> int:
         min_n=min_n,
     )
     print_slice_table("STEP 2: sport × direction × pick_type × tier", slices)
+
+    # Step 2b: deviation levels (Goblin -N / Demon +N)
+    print("\n=== STEP 2b: Hit rate by deviation level (Goblin -N / Demon +N) ===")
+    deviation_rows: list[dict] = []
+    try:
+        from utils.deviation_hit_rates import summarize_deviation_hit_rates
+
+        for sp, g in df.groupby("sport"):
+            work = g.rename(columns={"prop_type": "prop"}).copy()
+            work["result"] = work["hit"].map({1: "HIT", 0: "MISS"})
+            for rec in summarize_deviation_hit_rates(
+                work, sport=str(sp), min_n=min_n
+            ):
+                deviation_rows.append(rec)
+                hr = rec.get("hit_rate")
+                hr_s = f"{100 * hr:.1f}%" if hr is not None else "—"
+                print(
+                    f"  {str(sp):<8} {rec.get('label') or '':<12} "
+                    f"HR={hr_s}  n={int(rec['decided'])}"
+                )
+            for rec in summarize_deviation_hit_rates(
+                work, sport=str(sp), min_n=max(min_n, 10), include_prop=True
+            ):
+                hr = rec.get("hit_rate")
+                hr_s = f"{100 * hr:.1f}%" if hr is not None else "—"
+                print(
+                    f"  {str(sp):<8} {rec.get('label') or '':<12} "
+                    f"{str(rec.get('prop') or '')[:18]:<18} "
+                    f"HR={hr_s}  n={int(rec['decided'])}"
+                )
+        if not deviation_rows:
+            print("(no Goblin/Demon deviation levels in graded history)")
+    except Exception as exc:
+        print(f"(deviation-level step skipped: {exc})")
 
     # Step 3
     print("\n=== STEP 3: Hit rate by edge bucket ===")
@@ -984,6 +1040,7 @@ def main() -> int:
         streak_sig=streak_sig,
         date_min=date_min,
         date_max=date_max,
+        deviation_rows=deviation_rows,
     )
     # Props Board Keep/Fade/Watch ledger (observe-only).
     try:

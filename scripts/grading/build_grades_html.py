@@ -884,11 +884,30 @@ def export_graded_props_json(
             )
             if p:
                 props.append(p)
+
+    deviation_hit_rates: list[dict] = []
+    try:
+        from utils.deviation_hit_rates import summarize_deviation_hit_rates
+
+        by_sport: dict[str, list[dict]] = {}
+        for p in props:
+            if str(p.get("result") or "").upper() not in ("HIT", "MISS"):
+                continue
+            sp = str(p.get("sport") or "").upper() or "ALL"
+            by_sport.setdefault(sp, []).append(p)
+        for sp, sport_props in sorted(by_sport.items()):
+            df_sp = pd.DataFrame(sport_props)
+            for rec in summarize_deviation_hit_rates(df_sp, sport=sp, min_n=1):
+                deviation_hit_rates.append(rec)
+    except Exception:
+        deviation_hit_rates = []
+
     payload = {
         "date": date_str,
         "count": len(props),
         "props": props,
         "prop_breakdown_rows": build_prop_breakdown_rows(props),
+        "deviation_hit_rates": deviation_hit_rates,
     }
     out = out_dir / f"graded_props_{date_str}.json"
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -951,6 +970,80 @@ def export_analysis_tabs_xlsx(
                 row_out.append(hr)
                 row_out.append(d)
         ws2.append(row_out)
+
+    # Sheet 3: Deviation Levels (Goblin -N / Demon +N)
+    try:
+        from utils.deviation_hit_rates import summarize_deviation_hit_rates
+
+        by_sport: dict[str, list[dict]] = {}
+        for r in rows:
+            if str(r.get("result") or "").upper() not in ("HIT", "MISS"):
+                continue
+            sp = str(r.get("sport") or "").upper() or "ALL"
+            by_sport.setdefault(sp, []).append(r)
+        if by_sport:
+            ws3 = wb.create_sheet("Deviation Levels")
+            ws3.append(
+                [
+                    "Sport",
+                    "Label",
+                    "Pick Type",
+                    "Dev",
+                    "Prop",
+                    "Decided",
+                    "Hits",
+                    "Misses",
+                    "Hit Rate %",
+                ]
+            )
+            for sp, sport_rows in sorted(by_sport.items()):
+                df_sp = pd.DataFrame(
+                    [
+                        {
+                            "player": r.get("player"),
+                            "prop": r.get("prop"),
+                            "line": r.get("line"),
+                            "pick_type": r.get("pick_type"),
+                            "deviation_level": r.get("deviation_level"),
+                            "result": r.get("result"),
+                        }
+                        for r in sport_rows
+                    ]
+                )
+                for rec in summarize_deviation_hit_rates(df_sp, sport=sp, min_n=1):
+                    hr = rec.get("hit_rate")
+                    ws3.append(
+                        [
+                            sp,
+                            rec.get("label") or "",
+                            rec.get("pick_type"),
+                            rec.get("deviation_level"),
+                            "(all)",
+                            rec.get("decided"),
+                            rec.get("hits"),
+                            rec.get("misses"),
+                            round(float(hr) * 100.0, 1) if hr is not None else None,
+                        ]
+                    )
+                for rec in summarize_deviation_hit_rates(
+                    df_sp, sport=sp, min_n=3, include_prop=True
+                ):
+                    hr = rec.get("hit_rate")
+                    ws3.append(
+                        [
+                            sp,
+                            rec.get("label") or "",
+                            rec.get("pick_type"),
+                            rec.get("deviation_level"),
+                            rec.get("prop") or "",
+                            rec.get("decided"),
+                            rec.get("hits"),
+                            rec.get("misses"),
+                            round(float(hr) * 100.0, 1) if hr is not None else None,
+                        ]
+                    )
+    except Exception:
+        pass
 
     out = out_dir / f"graded_analysis_tabs_{date_str}.xlsx"
     wb.save(out)
@@ -1796,6 +1889,73 @@ def prop_breakdown_panel(rows: list[dict]) -> str:
     return raw[start:end]
 
 
+def deviation_levels_table(rows: list[dict], sport: str = "", min_decided: int = 1) -> str:
+    """Hit rates by Goblin -N / Demon +N for one sport section."""
+    if not rows:
+        return ""
+    try:
+        from utils.deviation_hit_rates import summarize_deviation_hit_rates
+    except Exception:
+        return ""
+    frame_rows: list[dict] = []
+    for r in rows:
+        pt = str(r.get("pick_type") or "").strip()
+        res = str(r.get("result") or "").strip().upper()
+        if res not in ("HIT", "MISS"):
+            continue
+        frame_rows.append(
+            {
+                "player": r.get("player"),
+                "prop": r.get("prop"),
+                "line": r.get("line"),
+                "pick_type": pt,
+                "deviation_level": r.get("deviation_level"),
+                "result": res,
+            }
+        )
+    if not frame_rows:
+        return ""
+    recs = summarize_deviation_hit_rates(
+        pd.DataFrame(frame_rows), sport=sport, min_n=min_decided
+    )
+    if not recs:
+        return '<div class="muted-note">No Goblin/Demon deviation levels on this slate.</div>'
+    body = ""
+    for rec in recs:
+        d = int(rec["decided"])
+        h_ = int(rec["hits"])
+        m = int(rec["misses"])
+        hr = float(rec["hit_rate"] or 0.0) * 100.0
+        label = rec.get("label") or f"{rec['pick_type']} {rec['deviation_level']}"
+        chip = "chip-goblin" if rec["pick_type"] == "Goblin" else "chip-demon"
+        body += f"""<tr>
+      <td><span class="chip {chip}">{h(label)}</span></td>
+      <td class="right mono">{fmt_num(d)}</td>
+      <td class="right mono pos">{fmt_num(h_)}</td>
+      <td class="right mono neg">{fmt_num(m)}</td>
+      <td>{rate_bar_html(hr, hits=h_, misses=m)}</td>
+    </tr>"""
+    return f"""<div class="table-wrap">
+    <table class="player-record-table">
+      <thead><tr>
+        <th>Deviation</th><th class="right">Dec</th><th class="right">Hits</th>
+        <th class="right">Miss</th><th>Hit Rate</th>
+      </tr></thead>
+      <tbody>{body}</tbody>
+    </table>
+  </div>"""
+
+
+def deviation_levels_panel(rows: list[dict], sport: str = "", min_decided: int = 1) -> str:
+    raw = deviation_levels_table(rows, sport=sport, min_decided=min_decided)
+    if not raw or "No Goblin/Demon" in raw:
+        return raw
+    return f"""<div class="matrix-body">
+      <div class="section-label">DEVIATION LEVEL (Goblin -N / Demon +N)</div>
+      {raw}
+    </div>"""
+
+
 def _sport_anchor_id(sport: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", sport.strip().lower()).strip("-") or "sport"
     return f"slate-sport-{slug}"
@@ -1826,6 +1986,7 @@ def build_sport_section(rows: list[dict], sport: str, icon: str) -> str:
     matrix_panel = pick_tier_direction_matrix_panel(rows, min_decided=10)
     def_panel = def_tier_panel(rows)
     prop_panel = prop_breakdown_panel(rows)
+    deviation_panel = deviation_levels_panel(rows, sport=sport, min_decided=1)
 
     top_players = player_table(rows, top=True, min_decided=3, limit=8)
     worst_players = player_table(rows, top=False, min_decided=3, limit=8)
@@ -1844,6 +2005,8 @@ def build_sport_section(rows: list[dict], sport: str, icon: str) -> str:
         ("overview", "Overview", player_section),
         ("matrix", "Matrix", matrix_panel),
     ]
+    if deviation_panel:
+        tabs.append(("deviation", "Deviation", deviation_panel))
     if def_panel:
         tabs.append(("def", "Def Tier", def_panel))
     if prop_panel:

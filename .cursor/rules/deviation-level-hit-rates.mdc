@@ -1,0 +1,20 @@
+# Deviation-level hit rates (every sport)
+
+Goblin / Demon faces are ranked on the player×prop ladder:
+
+- **Goblin -1** = closest discount to Standard
+- **Goblin -2 / -3** = deeper discounts
+- **Demon +1 / +2 / +3** = juiced overs
+
+Graders and grade analysis must report hit rates **by these steps**, not only by pick_type / tier.
+
+## Required paths
+
+1. **Step2** (when the sport attaches pick types): write `standard_line` + `deviation_level` via `utils.pick_line_standard.attach_standard_line_and_deviation` (or equivalent sibling rank).
+2. **`scripts/grading/slate_grader.py`**: call `utils.deviation_hit_rates.ensure_deviation_levels` before workbook output; Dashboard **BY DEVIATION LEVEL** + **Deviation Levels** sheet.
+3. **`scripts/grading/build_grades_html.py`**: sport **Deviation** tab; `graded_props_*.json` includes per-prop `deviation_level` and slate `deviation_hit_rates`.
+4. **`scripts/analyze_graded_history.py`**: Step 2b prints + exports `deviation_hit_rates` in the analysis JSON.
+
+Use `utils/deviation_hit_rates.py` (`ensure_deviation_levels`, `summarize_deviation_hit_rates`, `deviation_label`) so missing levels get a sibling-rank backfill instead of silent blanks.
+
+Do not treat all Goblins as one cell when -1 vs -3 diverge (CFB showed deeper Goblins hit harder).
