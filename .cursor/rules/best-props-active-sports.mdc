@@ -18,7 +18,7 @@ When ranking or locking **Standard Over / Standard Under / Goblin** plays for a 
   - **MLB pitcher Hits Allowed / ERA / pitcher Ks:** Opp Def is opponent **offense** (hits, scoring, K-rate), mapped into the same Weak→Elite buckets. Do not use opponent team pitching for those.
   - **MLB hitter TB / H+R+RBI / hits:** opponent **pitching** (run prevention) plus player **BA**. Gate is BA>=.275 (min 80 AB). Display: **BA .312** then **Opp pitch Weak|Below** (leaky staff). Team Bat Strong|Above is labels-only.
   - **MLB hitter_strikeouts exception:** Overs vs Opp pitch Elite|Above; Unders vs Weak|Below (stingy staff → more batter Ks). Rank also inverts. Do not invert pitcher strikeouts (those stay on lineup K-rate).
-  - **Tennis:** individual opponent (ATP/WTA). Same Weak|Below / Elite|Above bands. Unknown opponent does not pass D.
+  - **Tennis:** individual opponent (ATP/WTA). Games Won: Overs vs Weak|Below; Unders vs Elite|Above. **Total Games inverts** (soft opp → short match): Overs want Elite|Above / competitive; Unders want Weak|Below. Soft-fav (≥100 rank spots) Standard Total Games → UNDER; Goblin Total Games OVER fades. Unknown opponent does not pass D.
   - **NFL tackles / tackles_ast / solo:** Def Tier is opponent **rush offense** (`opp_rush_off_rank`), not opp pass D. Same Weak|Below OVER / Elite|Above UNDER bands (chunk rush OFF → UNDER; weak rush OFF → OVER). Soft own-D is context only. See `Sports/NFL/data/nfl_keep_fade.md`.
 - **MLB Goblin OVER keep vs fade (numbered props 1–21):** Keep 1–10 on the per-prop gate below. Fade 11–21 (Runs, Singles, batter Walks, PA, RBIs, 1st-inning walks/runs, HR, 2B, 3B, SB) and all Demons / Standard (no Standard cell ≥70% at n≥40).
   - **1 Walks Allowed:** L10≥8 + Own pitch Weak|Below (leaky staff).
