@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01 11:25:09 UTC",
+  "generated_at": "2026-12-01 11:26:25 UTC",
   "date": "2026-12-01",
   "tennis_date": "2026-12-01",
   "filters": {
@@ -4827,11 +4827,6 @@
   ],
   "player_slip_cap_dropped": 3,
   "slate_exposure_snapshot": {
-    "alperen sengun": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
-    },
     "amen thompson": {
       "anchor_tickets": 0,
       "nonanchor_tickets": 1,
@@ -4901,11 +4896,6 @@
       "props": [
         "collin gillespie::rebounds::OVER"
       ]
-    },
-    "davion mitchell": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
     },
     "donovan mitchell": {
       "anchor_tickets": 0,
@@ -5082,5 +5072,5 @@
     "goblin70",
     "graded_main"
   ],
-  "schedule_gate_blocked": 11
+  "schedule_gate_blocked": 10
 }
