@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01 02:52:34 UTC",
+  "generated_at": "2026-12-01 07:33:58 UTC",
   "date": "2026-12-01",
   "tennis_date": "2026-12-01",
   "filters": {
@@ -16,6 +16,125 @@
   "ticket_track": "goblin70",
   "mode": "goblin70+graded_main",
   "groups": [
+    {
+      "group_name": "CBB Goblin-70 Mix Power 2",
+      "n_legs": 2,
+      "power_payout": 2.0,
+      "flex_payout": null,
+      "tickets": [
+        {
+          "web_group_name": "CBB Goblin-70 Mix Power 2",
+          "ticket_id": "2026-12-01|CBB Goblin-70 Mix Power 2|1",
+          "ticket_no": 1,
+          "ticket_track": "mixed_ev",
+          "mode": "goblin70",
+          "exclude_from_winrate": false,
+          "avg_hit_rate": 1.0,
+          "est_win_prob": 0.535,
+          "est_flex_cash_prob": null,
+          "base_power_payout": 2.0,
+          "ev_power": 0.068,
+          "core_build": true,
+          "core_recipe": "goblin70",
+          "core_label": "Goblin-70 (L5=5 + L10>=8 + D + cover; Platinum preferred)",
+          "pool_policy": "goblin70",
+          "strong_builder": false,
+          "legs": [
+            {
+              "ticket_id": "2026-12-01|CBB Goblin-70 Mix Power 2|1",
+              "ticket_track": "mixed_ev",
+              "sport": "CBB",
+              "player": "Naithan George",
+              "team": "PITT",
+              "opp": "MIZZ",
+              "prop_type": "Pts+Asts",
+              "pick_type": "Goblin",
+              "direction": "OVER",
+              "line": 14.5,
+              "edge": 3.57,
+              "abs_edge": 3.57,
+              "pick_platform": "prizepicks",
+              "hit_rate": 1.0,
+              "ml_prob": 0.743891179561615,
+              "standard_line": null,
+              "line_underdog": null,
+              "line_draftkings": null,
+              "line_vegas": null,
+              "best_cross_book": "PP",
+              "best_cross_line": 14.5,
+              "cross_edge_vs_pp": 0.0,
+              "tier": "C",
+              "def_tier": "Below Avg",
+              "l5_over": 5.0,
+              "l5_under": null,
+              "l5_side_hit_rate": 1.0,
+              "leg_prob_used": 0.763,
+              "leg_prob_source": "goblin70_hist",
+              "canonical_leg_id": "leg_38c2b8dee2b8caed30bb",
+              "game_date": "2026-12-01",
+              "badge": "Diamond",
+              "cover": 3.57,
+              "matchup": "PITT vs MIZZ"
+            },
+            {
+              "ticket_id": "2026-12-01|CBB Goblin-70 Mix Power 2|1",
+              "ticket_track": "mixed_ev",
+              "sport": "CBB",
+              "player": "Anthony Robinson II",
+              "team": "FSU",
+              "opp": "TENN",
+              "prop_type": "Assists",
+              "pick_type": "Standard",
+              "direction": "UNDER",
+              "line": 3.5,
+              "edge": -3.15,
+              "abs_edge": 3.15,
+              "pick_platform": "prizepicks",
+              "hit_rate": 1.0,
+              "ml_prob": 0.4830102920532227,
+              "standard_line": null,
+              "line_underdog": null,
+              "line_draftkings": null,
+              "line_vegas": null,
+              "best_cross_book": "PP",
+              "best_cross_line": 3.5,
+              "cross_edge_vs_pp": 0.0,
+              "tier": "D",
+              "def_tier": "Elite",
+              "l5_over": null,
+              "l5_under": 5.0,
+              "l5_side_hit_rate": 1.0,
+              "leg_prob_used": 0.7,
+              "leg_prob_source": "goblin70_hist",
+              "canonical_leg_id": "leg_dfdc333ceb758e806d34",
+              "game_date": "2026-12-01",
+              "badge": "Platinum",
+              "cover": -3.15,
+              "matchup": "FSU vs TENN"
+            }
+          ],
+          "n_legs": 2,
+          "play": "Power",
+          "payout": {
+            "ticket_type": "power",
+            "p_all_win": 0.535,
+            "p_miss_1": 0.0,
+            "ev": 0.068,
+            "recommendation": "HOLD",
+            "entry_10_to_win_guarantee": 20.0,
+            "entry_20_to_win_guarantee": 40.0,
+            "audit_all_hit_x": 2.0,
+            "payout_source": "pending_live",
+            "payout_note": "Power all-hit 2.0x from mix_floor. EV = expected N-correct multiple - 1.",
+            "n_correct": {
+              "2": 2.0
+            },
+            "ev_formula": "E[N-correct] - 1",
+            "captured_at": null
+          }
+        }
+      ]
+    },
     {
       "group_name": "Probability Ladder · Cross-Pipeline · Stack70",
       "n_legs": 2,
@@ -336,7 +455,7 @@
             "p_all_win": 0.9405,
             "p_miss_1": 0.059,
             "ev": 0.285,
-            "recommendation": "OK",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 13.66,
             "entry_20_to_win_guarantee": 27.33,
             "sweep_payout": 1.3663,
@@ -350,7 +469,7 @@
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
-          "empirical_recommendation": "OK",
+          "empirical_recommendation": "SKIP",
           "run_id": "20261201_025028_782107",
           "first_seen_run_id": "20261201_025028_782107",
           "run_archived_at": "2026-12-01T02:50:28.788016+00:00",
@@ -802,25 +921,29 @@
           "cold_legs": 0,
           "payout": {
             "ticket_type": "flex",
-            "payout": 0.5,
-            "min_guarantee": 0.5,
-            "min_payout_x": 0.5,
+            "payout": 1.6,
+            "min_guarantee": 1.6,
+            "min_payout_x": 1.6,
             "min_guarantee_adjustment": 0.1667,
             "payout_adjustment": 0.5187,
             "p_all_win": 0.6732,
             "p_miss_1": 0.2939,
-            "ev": 2.1336,
+            "ev": 4.4765,
             "recommendation": "STRONG",
-            "entry_10_to_win_guarantee": 5.0,
-            "entry_20_to_win_guarantee": 10.0,
+            "entry_10_to_win_guarantee": 16.0,
+            "entry_20_to_win_guarantee": 32.0,
             "sweep_payout": 0.5,
             "sweep_payout_x": 0.5,
             "audit_all_hit_x": 3.0,
             "entry_10_to_win_sweep": 5.0,
             "payout_confidence_score": 0.3366,
-            "payout_source": "pending_live",
-            "ev_formula": "EV = P(all)*3.00 + P(miss-1)*0.50 - 1.0",
-            "model_min_payout_x": 0.5
+            "payout_source": "live_cdp",
+            "ev_formula": "EV = P(all)*6.00 + P(miss-1)*1.60 - 1.0",
+            "model_min_payout_x": 0.5,
+            "power_min_x": 1.6,
+            "display_min_x": 1.6,
+            "power_first_x": 6.0,
+            "captured_at": "2026-11-30T22:51:17-05:00"
           },
           "p_win": 0.373248,
           "expected_wins_per_100": 37.3,
@@ -828,7 +951,8 @@
           "run_id": "20261201_025028_782107",
           "first_seen_run_id": "20261201_025028_782107",
           "run_archived_at": "2026-12-01T02:50:28.788016+00:00",
-          "playable": true
+          "playable": true,
+          "display_min_x": 1.6
         }
       ],
       "hot_legs": 3,
@@ -838,35 +962,20 @@
   "hot_legs": 34,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 1.0659799999999993,
-    "ok": 0.42544,
-    "marginal": -0.02724
+    "strong": 1.4,
+    "ok": 1.15,
+    "marginal": 1.0
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 0.56088,
-      "ok": 0.27428,
-      "marginal": 0.13765
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     },
     "3": {
-      "strong": 0.21761999999999992,
-      "ok": -0.09200000000000005,
-      "marginal": -0.3154000000000001
-    },
-    "4": {
-      "strong": 1.010675,
-      "ok": 0.5065,
-      "marginal": 0.2605
-    },
-    "5": {
-      "strong": 1.10975,
-      "ok": 0.34736000000000006,
-      "marginal": -0.08511000000000005
-    },
-    "6": {
-      "strong": 3.216044999999999,
-      "ok": 1.0190199999999996,
-      "marginal": 0.47435
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     }
   },
   "tier_ev_percentiles": {
@@ -889,10 +998,10 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 12,
-    "failed_goblin": 1,
+    "legs_checked": 3,
+    "failed_goblin": 0,
     "failed_tier": 0,
-    "failed_streak": 3
+    "failed_streak": 0
   },
   "main_min_p_win_floor": 0.33,
   "main_max_slips": 15,
@@ -905,6 +1014,13 @@
   ],
   "player_slip_cap_dropped": 1,
   "slate_exposure_snapshot": {
+    "anthony robinson": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "anthony robinson::assists::UNDER"
+      ]
+    },
     "donovan mitchell": {
       "anchor_tickets": 0,
       "nonanchor_tickets": 1,
@@ -939,6 +1055,13 @@
       "props": [
         "jarrett allen::pts+asts::OVER"
       ]
+    },
+    "naithan george": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "naithan george::pts+asts::OVER"
+      ]
     }
   },
   "player_slip_cap": 2,
@@ -950,9 +1073,10 @@
   "run_archived_at": "2026-12-01T02:50:28.788016+00:00",
   "grade_pool": true,
   "run_ids": [
-    "20261201_025028_782107"
+    "20261201_025028_782107",
+    "20261201_032148_416715"
   ],
-  "latest_run_id": "20261201_025028_782107",
+  "latest_run_id": "20261201_032148_416715",
   "allow_standard": true,
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "step8_root": "H:\\PropORACLE_main_cp",
@@ -972,5 +1096,5 @@
     "goblin70",
     "graded_main"
   ],
-  "schedule_gate_blocked": 11
+  "schedule_gate_blocked": 10
 }
