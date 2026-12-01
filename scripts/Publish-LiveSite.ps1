@@ -317,6 +317,32 @@ if (-not (Ensure-DualCardTickets -RepoRoot $Root)) {
     Fail-Publish "dual-card" $r
 }
 
+# Hard gate: never leave a day-ahead half NBA board live when step1 has the full slate.
+$nbaSlatePub = Join-Path $Root "scripts\_publish_nba_slate_only.py"
+$slateDateFile = Join-Path $Root "ui_runner\templates\slate_display_date.json"
+$nbaCoverDate = ""
+if (Test-Path -LiteralPath $slateDateFile) {
+    try {
+        $nbaCoverDate = ([string]((Get-Content -LiteralPath $slateDateFile -Raw | ConvertFrom-Json).date)).Trim().Substring(0, 10)
+    } catch { $nbaCoverDate = "" }
+}
+if (-not $nbaCoverDate) { $nbaCoverDate = (Get-Date).ToString("yyyy-MM-dd") }
+if (Test-Path -LiteralPath $nbaSlatePub) {
+    Write-Host ("[PUBLISH] NBA slate coverage vs step1 ({0})" -f $nbaCoverDate) -ForegroundColor DarkGray
+    & py -3.14 $nbaSlatePub --verify-only $nbaCoverDate
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[PUBLISH] NBA slate thin vs step1 — republishing from dated step8" -ForegroundColor Yellow
+        & py -3.14 $nbaSlatePub $nbaCoverDate
+        if ($LASTEXITCODE -ne 0) {
+            Fail-Publish "nba-slate-coverage" "NBA slate missing step1 teams after republish; refusing live publish"
+        }
+        & py -3.14 $nbaSlatePub --verify-only $nbaCoverDate
+        if ($LASTEXITCODE -ne 0) {
+            Fail-Publish "nba-slate-coverage" "NBA slate still missing step1 teams after republish"
+        }
+    }
+}
+
 $assertPy = Join-Path $Root "scripts\assert_live_publish.py"
 if (-not (Test-Path -LiteralPath $assertPy)) {
     # Scheduled jobs run from main_cp; keep a copy of the guard there.

@@ -262,6 +262,18 @@ function Publish-CbbSlateAfterRebuild {
     return [int]$LASTEXITCODE
 }
 
+function Publish-NbaSlateAfterRebuild {
+    param([string]$Date)
+    $pub = Join-Path $Root "scripts\_publish_nba_slate_only.py"
+    if (-not (Test-Path -LiteralPath $pub)) {
+        Write-Host "[LATE_FETCH] WARNING: missing $pub — NBA slate JSON not published" -ForegroundColor Yellow
+        return 1
+    }
+    Write-Host "[LATE_FETCH] Publishing NBA slate JSON with step1 team coverage for $Date..." -ForegroundColor Cyan
+    & py -3.14 $pub $Date
+    return [int]$LASTEXITCODE
+}
+
 function Invoke-CBBStep8RebuildIfNeeded {
     param(
         [string]$CbbStep1Path,
@@ -1170,6 +1182,10 @@ if ($LASTEXITCODE -ne 0) {
     Write-Host "[LATE_FETCH] NBA sequential failed (exit $LASTEXITCODE)" -ForegroundColor Red
     exit 1
 }
+$nbaPubExit = Publish-NbaSlateAfterRebuild -Date $PipeDate
+if ($nbaPubExit -ne 0) {
+    Write-Host "[LATE_FETCH] HIGH: NBA slate publish/verify failed (exit $nbaPubExit) — board may miss games vs PP" -ForegroundColor Red
+}
 $env:PROPORACLE_SKIP_NBA_JOB = "1"
 Write-Host "[LATE_FETCH] Running full pipeline -SkipFetch -SkipLivePayoutCapture -TicketGenStarts $middayTicketStarts -Date $PipeDate..."
 # Pipeline skips embedded CDP (keeps rebuild fast). Parent publishes then scrapes
@@ -1210,6 +1226,13 @@ foreach ($scope in $pipeScopes) {
 }
 if (Test-Path -LiteralPath $logSportPy) {
     & py -3.14 $logSportPy --date $PipeDate --window $RunLabel --mode $rebuildMode --rebuilt ($rebuildSportsReq -join ",") --outcome "ok"
+}
+
+# Combined / full pipeline may rewrite slate_latest from a thinner Sports copy —
+# force full dated NBA coverage onto the board before G70/publish.
+$nbaPubExit2 = Publish-NbaSlateAfterRebuild -Date $PipeDate
+if ($nbaPubExit2 -ne 0) {
+    Write-Host "[LATE_FETCH] HIGH: post-pipeline NBA slate coverage failed (exit $nbaPubExit2)" -ForegroundColor Red
 }
 
 $goblin70 = Join-Path $Root "scripts\build_goblin70_tickets.py"

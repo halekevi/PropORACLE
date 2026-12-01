@@ -1359,6 +1359,19 @@ if (-not $SkipPipeline) {
         Write-Log "STEP C-NBA sequential: FAILED (exit $nbaSeq)"
     } else {
         Write-Log "STEP C-NBA sequential: OK"
+        # Day-ahead / early combined can leave a thin NBA board (first tips only).
+        # Re-merge full step8 into slate JSON immediately so props board matches PP games.
+        $nbaSlatePub = Join-Path $Root "scripts\_publish_nba_slate_only.py"
+        if (Test-Path -LiteralPath $nbaSlatePub) {
+            Write-Log "STEP C-NBA slate publish: START"
+            & py -3.14 $nbaSlatePub $Today
+            if ($LASTEXITCODE -ne 0) {
+                Write-Host "NBA slate publish/verify failed (exit $LASTEXITCODE) — board may be thin vs step1" -ForegroundColor Yellow
+                Write-Log "STEP C-NBA slate publish: WARN (exit $LASTEXITCODE)"
+            } else {
+                Write-Log "STEP C-NBA slate publish: OK"
+            }
+        }
     }
     $env:PROPORACLE_SKIP_NBA_JOB = "1"
     $pipeArgs = @("-File", $pipeScript, "-Date", $Today, "-TennisDate", $TennisDate)
@@ -1488,6 +1501,19 @@ if ($script:PipelineFailed) {
                 # Do NOT set PipelineFailed — artifacts are usable
             } else {
                 Write-Log "STEP D - Combined slate: OK"
+            }
+            # Combined can race / load a thinner Sports/NBA copy than dated step8.
+            # Force NBA section back to full step1 team coverage before G70/publish.
+            $nbaSlatePub = Join-Path $Root "scripts\_publish_nba_slate_only.py"
+            if (Test-Path -LiteralPath $nbaSlatePub) {
+                Write-Log "STEP D-NBA slate coverage: START"
+                & py -3.14 $nbaSlatePub $Today
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Host "NBA slate coverage publish failed (exit $LASTEXITCODE)" -ForegroundColor Yellow
+                    Write-Log "STEP D-NBA slate coverage: WARN (exit $LASTEXITCODE)"
+                } else {
+                    Write-Log "STEP D-NBA slate coverage: OK"
+                }
             }
         } elseif ($ce -ne 0) {
             Write-Log "STEP D - Combined slate: FAILED (pwsh exit $ce, output missing)"
