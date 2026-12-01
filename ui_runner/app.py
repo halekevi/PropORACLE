@@ -870,6 +870,33 @@ _gz_cache: dict[str, tuple[bytes, float]] = {}
 _GZ_CACHE_LOCK = threading.Lock()
 
 
+def _json_browser_safe(obj):
+    """Strip NaN/Infinity so browsers can JSON.parse (Python allows those tokens)."""
+    import math
+    if obj is None:
+        return None
+    if isinstance(obj, float):
+        if math.isnan(obj) or math.isinf(obj):
+            return None
+        return obj
+    if isinstance(obj, dict):
+        return {k: _json_browser_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_json_browser_safe(v) for v in obj]
+    try:
+        import numpy as np
+        if isinstance(obj, (np.floating,)):
+            v = float(obj)
+            return None if math.isnan(v) or math.isinf(v) else v
+        if isinstance(obj, (np.integer,)):
+            return int(obj)
+        if isinstance(obj, (np.bool_,)):
+            return bool(obj)
+    except Exception:
+        pass
+    return obj
+
+
 def _gz_json_response(key: str, build_fn, ttl: float = 300.0):
     """
     Call build_fn() once per TTL, serialize+gzip the result, serve from cache after.
@@ -885,8 +912,8 @@ def _gz_json_response(key: str, build_fn, ttl: float = 300.0):
         if entry and now - entry[1] < ttl:
             gz_bytes = entry[0]
         else:
-            data = build_fn()
-            raw = json.dumps(data, separators=(",", ":")).encode("utf-8")
+            data = _json_browser_safe(build_fn())
+            raw = json.dumps(data, separators=(",", ":"), allow_nan=False).encode("utf-8")
             buf = io.BytesIO()
             with gzip.GzipFile(mode="wb", fileobj=buf, compresslevel=6) as f:
                 f.write(raw)

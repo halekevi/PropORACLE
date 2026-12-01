@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -1025,10 +1026,46 @@ def _backfill_league_ranks(players_by_key: dict[str, Any]) -> None:
             )
 
 
+def json_safe(obj: Any) -> Any:
+    """Make payload browser-safe. Python json.dumps emits NaN/Infinity by default;
+    fetch().json() rejects those tokens and Matchup Edge shows 'unavailable'."""
+    if obj is None:
+        return None
+    if isinstance(obj, float):
+        if math.isnan(obj) or math.isinf(obj):
+            return None
+        return obj
+    if isinstance(obj, (np.floating,)):
+        v = float(obj)
+        if math.isnan(v) or math.isinf(v):
+            return None
+        return v
+    if isinstance(obj, (np.integer,)):
+        return int(obj)
+    if isinstance(obj, (np.bool_,)):
+        return bool(obj)
+    if isinstance(obj, dict):
+        return {str(k): json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [json_safe(v) for v in obj]
+    if isinstance(obj, (datetime,)):
+        return obj.isoformat()
+    try:
+        if obj is pd.NA or (not isinstance(obj, (str, bytes, dict, list, tuple)) and pd.isna(obj)):
+            return None
+    except (ValueError, TypeError):
+        pass
+    return obj
+
+
+def dumps_matchup_payload(payload: dict[str, Any], *, indent: int | None = 2) -> str:
+    return json.dumps(json_safe(payload), indent=indent, allow_nan=False)
+
+
 def write_payload(payload: dict[str, Any], sport: str, out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{sport}_matchup_edge.json"
-    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    path.write_text(dumps_matchup_payload(payload), encoding="utf-8")
     return path
 
 
@@ -1049,7 +1086,7 @@ def publish_payload(payload: dict[str, Any], sport: str, repo_root: Path | None 
         targets.append(root / "Sports/MLB/data/mlb_matchup_edge.json")
     if sport in ("nba1h", "nba1q"):
         targets.append(root / "Sports/NBA/data" / f"{sport}_matchup_edge.json")
-    text = json.dumps(payload, indent=2)
+    text = dumps_matchup_payload(payload)
     errors: list[str] = []
     for p in targets:
         try:
