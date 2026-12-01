@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Merge refreshed NBA step8 into slate JSON (preserve other sports).
+"""Merge refreshed NBA / NBA1H / NBA1Q step8 into slate JSON (preserve other sports).
 
-Day-ahead / early combined can publish a thin NBA board (first tips only).
-5AM and late-fetch must re-merge full step8 so Prop Explorer / props board
-match PrizePicks game coverage. Coverage is verified against step1 teams.
+Day-ahead / early combined can publish a thin or empty period board.
+5AM and late-fetch must re-merge full dated step8 so Prop Explorer matches
+PrizePicks game coverage. Coverage is verified against each board's step1 teams.
 """
 from __future__ import annotations
 
@@ -12,12 +12,15 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Callable
 
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 import combined_slate_tickets as cst  # noqa: E402
+
+SPORT_KEYS = ("nba", "nba1h", "nba1q")
 
 
 def _is_combo_team(team: str) -> bool:
@@ -63,24 +66,68 @@ def _rows_teams(rows: list) -> set[str]:
     return have
 
 
-def _load_nba(date: str) -> tuple[pd.DataFrame | None, Path | None]:
-    candidates = [
-        REPO / "outputs" / date / "nba" / "step8_all_direction_clean.xlsx",
-        REPO / "outputs" / date / f"step8_nba_direction_clean_{date}.xlsx",
-        REPO / "Sports" / "NBA" / "data" / "outputs" / "step8_all_direction_clean.xlsx",
-        REPO / "Sports" / "NBA" / "step8_all_direction_clean.xlsx",
+def _step1_candidates(sport: str, date: str) -> list[Path]:
+    if sport == "nba":
+        return [
+            REPO / "outputs" / date / "nba" / "step1_pp_props_today.csv",
+            REPO / "Sports" / "NBA" / "data" / "inputs" / "step1_pp_props_today.csv",
+        ]
+    if sport == "nba1h":
+        return [
+            REPO / "outputs" / date / "nba1h" / "step1_nba1h_props.csv",
+            REPO / "Sports" / "NBA" / "data" / "inputs" / "step1_nba1h_props.csv",
+        ]
+    return [
+        REPO / "outputs" / date / "nba1q" / "step1_nba1q_props.csv",
+        REPO / "Sports" / "NBA" / "data" / "inputs" / "step1_nba1q_props.csv",
     ]
-    path = next((p for p in candidates if p.is_file()), None)
+
+
+def _step8_candidates(sport: str, date: str) -> list[Path]:
+    if sport == "nba":
+        return [
+            REPO / "outputs" / date / "nba" / "step8_all_direction_clean.xlsx",
+            REPO / "outputs" / date / f"step8_nba_direction_clean_{date}.xlsx",
+            REPO / "Sports" / "NBA" / "data" / "outputs" / "step8_all_direction_clean.xlsx",
+            REPO / "Sports" / "NBA" / "step8_all_direction_clean.xlsx",
+        ]
+    if sport == "nba1h":
+        return [
+            REPO / "outputs" / date / "nba1h" / "step8_nba1h_direction_clean.xlsx",
+            REPO / "outputs" / date / f"step8_nba1h_direction_clean_{date}.xlsx",
+            REPO / "Sports" / "NBA" / "step8_nba1h_direction_clean.xlsx",
+        ]
+    return [
+        REPO / "outputs" / date / "nba1q" / "step8_nba1q_direction_clean.xlsx",
+        REPO / "outputs" / date / f"step8_nba1q_direction_clean_{date}.xlsx",
+        REPO / "Sports" / "NBA" / "step8_nba1q_direction_clean.xlsx",
+    ]
+
+
+def _loader_for(sport: str) -> Callable[[str], pd.DataFrame]:
+    if sport == "nba":
+        return cst.load_nba
+    if sport == "nba1h":
+        return cst.load_nba1h
+    return cst.load_nba1q
+
+
+def _sport_label(sport: str) -> str:
+    return {"nba": "NBA", "nba1h": "NBA1H", "nba1q": "NBA1Q"}[sport]
+
+
+def _load_sport(sport: str, date: str) -> tuple[pd.DataFrame | None, Path | None]:
+    path = next((p for p in _step8_candidates(sport, date) if p.is_file()), None)
     if path is None:
         return None, None
-    df = cst.load_nba(str(path))
+    df = _loader_for(sport)(str(path))
     if df is None or len(df) == 0:
         return None, path
-    df = cst.enforce_target_date(df, "NBA", date, allow_cross_date_fallback=True)
+    df = cst.enforce_target_date(df, _sport_label(sport), date, allow_cross_date_fallback=True)
     return df, path
 
 
-def _write_nba_payload(date: str, rows: list, gen_at: str) -> None:
+def _write_sport_payload(sport: str, date: str, rows: list, gen_at: str) -> None:
     out_dirs = [
         REPO / "mobile" / "www",
         REPO / "ui_runner" / "templates",
@@ -97,7 +144,7 @@ def _write_nba_payload(date: str, rows: list, gen_at: str) -> None:
         else:
             payload = {"date": date, "sports": {}}
         sports = payload.get("sports") if isinstance(payload.get("sports"), dict) else {}
-        sports["nba"] = rows
+        sports[sport] = rows
         payload["sports"] = sports
         payload["date"] = date
         payload["generated_at"] = gen_at
@@ -108,67 +155,112 @@ def _write_nba_payload(date: str, rows: list, gen_at: str) -> None:
         )
         sport_doc = {
             "ok": True,
-            "sport": "nba",
+            "sport": sport,
             "date": date,
             "generated_at": gen_at,
             "rows": rows,
         }
-        (outdir / "slate_sport_nba.json").write_text(
+        (outdir / f"slate_sport_{sport}.json").write_text(
             json.dumps(sport_doc, ensure_ascii=False, default=str),
             encoding="utf-8",
         )
         total = sum(len(v) for v in sports.values() if isinstance(v, list))
-        print(f"  {slate_path}  nba={len(rows)}  all_sports={total}")
+        print(f"  {slate_path}  {sport}={len(rows)}  all_sports={total}")
 
 
-def verify_nba_slate_coverage(date: str, rows: list | None = None) -> int:
-    """Return non-zero when step1 has current-date teams missing from published slate."""
-    step1 = REPO / "outputs" / date / "nba" / "step1_pp_props_today.csv"
-    if not step1.is_file():
-        step1 = REPO / "Sports" / "NBA" / "data" / "inputs" / "step1_pp_props_today.csv"
-    need = _step1_today_teams(step1, date)
-    if not need:
-        print(f"[verify-nba] no current-date teams in {step1.name} — skip coverage check")
-        return 0
-
-    if rows is None:
-        slate_path = REPO / "ui_runner" / "templates" / "slate_latest.json"
+def _read_slate_sport_rows(sport: str) -> list | None:
+    for slate_path in (
+        REPO / "ui_runner" / "templates" / "slate_latest.json",
+        REPO / "ui_runner" / "runtime" / "slate_latest.json",
+    ):
         if not slate_path.is_file():
-            slate_path = REPO / "ui_runner" / "runtime" / "slate_latest.json"
-        if not slate_path.is_file():
-            print("[verify-nba] FAIL: no slate_latest.json to verify")
-            return 2
+            continue
         try:
             payload = json.loads(slate_path.read_text(encoding="utf-8"))
         except Exception as exc:
-            print(f"[verify-nba] FAIL: cannot read slate_latest.json: {exc}")
-            return 2
+            print(f"[verify-{sport}] FAIL: cannot read {slate_path.name}: {exc}")
+            return None
         sports = payload.get("sports") if isinstance(payload.get("sports"), dict) else {}
-        rows = sports.get("nba") if isinstance(sports.get("nba"), list) else []
+        rows = sports.get(sport)
+        return rows if isinstance(rows, list) else []
+    print(f"[verify-{sport}] FAIL: no slate_latest.json to verify")
+    return None
+
+
+def verify_sport_coverage(sport: str, date: str, rows: list | None = None) -> int:
+    """Return non-zero when step1 has current-date teams missing from published slate."""
+    step1 = next((p for p in _step1_candidates(sport, date) if p.is_file()), None)
+    if step1 is None:
+        print(f"[verify-{sport}] no step1 file — skip coverage check")
+        return 0
+    need = _step1_today_teams(step1, date)
+    if not need:
+        print(f"[verify-{sport}] no current-date teams in {step1.name} — skip coverage check")
+        return 0
+
+    if rows is None:
+        rows = _read_slate_sport_rows(sport)
+        if rows is None:
+            return 2
 
     if not rows:
-        print(f"[verify-nba] FAIL: step1 has {len(need)} teams but slate nba has 0 rows")
+        print(f"[verify-{sport}] FAIL: step1 has {len(need)} teams but slate {sport} has 0 rows")
         return 2
 
     have = _rows_teams(rows)
     missing = sorted(need - have)
     covered = sorted(need & have)
     print(
-        f"[verify-nba] step1_teams={len(need)} slate_teams={len(have)} "
+        f"[verify-{sport}] step1_teams={len(need)} slate_teams={len(have)} "
         f"covered={len(covered)} missing={len(missing)}"
     )
     if missing:
-        print(f"[verify-nba] FAIL: missing NBA teams on slate: {', '.join(missing[:24])}")
-        return 3
-    # Soft signal: thin board vs a wide step1 (half the games never made the board).
-    if len(need) >= 10 and len(have) < max(8, int(0.75 * len(need))):
         print(
-            f"[verify-nba] FAIL: slate NBA too thin vs step1 "
+            f"[verify-{sport}] FAIL: missing teams on slate: {', '.join(missing[:24])}"
+        )
+        return 3
+    # Full NBA: half-slate day-ahead must not pass (need>=10). Period boards are smaller.
+    min_need_for_thin = 10 if sport == "nba" else 6
+    if len(need) >= min_need_for_thin and len(have) < max(
+        4 if sport != "nba" else 8, int(0.75 * len(need))
+    ):
+        print(
+            f"[verify-{sport}] FAIL: slate too thin vs step1 "
             f"(slate={len(have)} step1={len(need)})"
         )
         return 4
-    print("[verify-nba] OK: full step1 team coverage on slate")
+    print(f"[verify-{sport}] OK: full step1 team coverage on slate")
     return 0
+
+
+def verify_nba_slate_coverage(date: str, rows: list | None = None) -> int:
+    """Back-compat: verify full-game NBA only when rows passed; else all boards."""
+    if rows is not None:
+        return verify_sport_coverage("nba", date, rows)
+    worst = 0
+    for sport in SPORT_KEYS:
+        code = verify_sport_coverage(sport, date)
+        if code > worst:
+            worst = code
+    return worst
+
+
+def publish_sport(sport: str, date: str, gen_at: str) -> int:
+    df, path = _load_sport(sport, date)
+    step1 = next((p for p in _step1_candidates(sport, date) if p.is_file()), None)
+    need = _step1_today_teams(step1, date) if step1 else set()
+
+    if df is None or path is None or len(df) == 0:
+        if need:
+            print(f"Missing readable {_sport_label(sport)} step8 for {date} but step1 has teams")
+            return 1
+        print(f"No {_sport_label(sport)} step8/step1 for {date} — skip")
+        return 0
+
+    rows = cst.dataframe_to_slate_sport_rows(df)
+    print(f"{_sport_label(sport)} rows: {len(rows)} from {path}")
+    _write_sport_payload(sport, date, rows, gen_at)
+    return verify_sport_coverage(sport, date, rows)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -177,33 +269,53 @@ def main(argv: list[str] | None = None) -> int:
     if "--verify-only" in args:
         verify_only = True
         args = [a for a in args if a != "--verify-only"]
+
+    sports = list(SPORT_KEYS)
+    if "--sport" in args:
+        i = args.index("--sport")
+        if i + 1 >= len(args):
+            print("Missing value for --sport")
+            return 1
+        raw = args[i + 1].strip().lower()
+        args = args[:i] + args[i + 2 :]
+        if raw not in SPORT_KEYS:
+            print(f"Bad --sport {raw}; expected one of {', '.join(SPORT_KEYS)}")
+            return 1
+        sports = [raw]
+
     date = (args[0] if args else datetime.now().strftime("%Y-%m-%d")).strip()[:10]
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
         print(f"Bad date: {date}")
         return 1
 
     if verify_only:
-        return verify_nba_slate_coverage(date)
+        worst = 0
+        for sport in sports:
+            code = verify_sport_coverage(sport, date)
+            if code > worst:
+                worst = code
+        return worst
 
     gen_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-    df, path = _load_nba(date)
-    if df is None or path is None or len(df) == 0:
-        print(f"Missing readable NBA step8 for {date}")
-        return 1
+    worst = 0
+    published = 0
+    for sport in sports:
+        code = publish_sport(sport, date, gen_at)
+        if code == 0:
+            published += 1
+        if code > worst:
+            worst = code
 
-    rows = cst.dataframe_to_slate_sport_rows(df)
-    print(f"NBA rows: {len(rows)} from {path}")
-    _write_nba_payload(date, rows, gen_at)
+    if published:
+        for p in (
+            REPO / "mobile" / "www" / "slate_display_date.json",
+            REPO / "ui_runner" / "templates" / "slate_display_date.json",
+            REPO / "ui_runner" / "runtime" / "slate_display_date.json",
+        ):
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(json.dumps({"date": date}, indent=2) + "\n", encoding="utf-8")
 
-    for p in (
-        REPO / "mobile" / "www" / "slate_display_date.json",
-        REPO / "ui_runner" / "templates" / "slate_display_date.json",
-        REPO / "ui_runner" / "runtime" / "slate_display_date.json",
-    ):
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps({"date": date}, indent=2) + "\n", encoding="utf-8")
-
-    return verify_nba_slate_coverage(date, rows)
+    return worst
 
 
 if __name__ == "__main__":
