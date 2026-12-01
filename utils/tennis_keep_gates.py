@@ -28,7 +28,11 @@ Graded catalog + Standard-Line join (Games Won Goblin discount window
 - Goblin OVER Total Games keep if ANY of:
   - L5>=4 and L10>=8 (78.7% 48/61)
   - L10>=8 and vs lefty (80.0% 68/85; union with L5 path 79.3% 107/135)
-  No D.
+  No D. Soft-favorite fade (2026-12-01): if player_rank − opp_rank ≤ −100
+  (favored by 100+ spots), Total Games OVER is off the keep — graded OVER
+  hit ~40–46% / fav≥200 ~38.5%; soft-fav matches run short. Direction for
+  Standard Total Games flips to UNDER on that gap (TOTAL_GAMES_SOFT_FAV_UNDER).
+  Games Won is unaffected (soft opp still helps games-won OVER).
 - Standard UNDER Aces: ungated 90.6% (87/96).
 - Standard UNDER Double Faults: ungated 90.0% (45/50).
 - Standard OVER Games Won keep if ANY of:
@@ -220,6 +224,15 @@ def tennis_goblin_keep_eligible(r: dict[str, Any]) -> bool:
             return True
         return tennis_games_won_factor_keep(r)
     if prop == MATCH_TOTAL:
+        # Soft favorite (player much better ranked than opp) → short matches;
+        # Total Games OVER fades. Games Won keep is unaffected.
+        try:
+            from utils.tennis_rank_d import tennis_total_games_soft_favorite
+
+            if tennis_total_games_soft_favorite(r):
+                return False
+        except Exception:
+            pass
         l5 = _l5(r)
         l10 = _l10(r)
         if l10 is not None and l10 >= 8 and l5 is not None and l5 >= 4:

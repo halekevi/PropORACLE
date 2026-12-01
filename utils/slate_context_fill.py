@@ -287,6 +287,20 @@ def overlay_live_step1_board(df: pd.DataFrame, step1: pd.DataFrame) -> pd.DataFr
     return out
 
 
+def _is_tennis_match_total_games(prop: object) -> bool:
+    p = _norm_txt(prop)
+    compact = "".join(ch for ch in p if ch.isalnum())
+    if "games won" in p or compact in {"gameswon", "totalgameswon"}:
+        return False
+    if "1st" in p or "2nd" in p or "first set" in p or "second set" in p:
+        return False
+    return "total games" in p or compact in {
+        "totalgames",
+        "gamesplayed",
+        "matchtotalgames",
+    }
+
+
 def tennis_total_games_over_blocked_by_l5(row: pd.Series | dict) -> bool:
     """Do not rank Total Games OVER when L5 is all under the current line."""
     if isinstance(row, dict):
@@ -299,11 +313,7 @@ def tennis_total_games_over_blocked_by_l5(row: pd.Series | dict) -> bool:
         direction = row.get("direction") or row.get("over_under") or ""
         l5o = row.get("l5_over") if "l5_over" in row.index else None
         l5u = row.get("l5_under") if "l5_under" in row.index else None
-    p = _norm_txt(prop)
-    compact = "".join(ch for ch in p if ch.isalnum())
-    if "games won" in p or compact in {"gameswon", "totalgameswon"}:
-        return False
-    if "total games" not in p and compact not in {"totalgames", "gamesplayed", "matchtotalgames"}:
+    if not _is_tennis_match_total_games(prop):
         return False
     if str(direction or "").strip().upper() != "OVER":
         return False
@@ -314,12 +324,45 @@ def tennis_total_games_over_blocked_by_l5(row: pd.Series | dict) -> bool:
     return float(over_n) <= 0.0 and float(under_n) >= 4.0
 
 
+def tennis_total_games_over_blocked_by_soft_fav(row: pd.Series | dict) -> bool:
+    """Huge favorite vs much-worse opp → Total Games OVER is the wrong side."""
+    if isinstance(row, dict):
+        prop = row.get("prop_type") or row.get("prop") or ""
+        direction = row.get("direction") or row.get("over_under") or ""
+        payload = row
+    else:
+        prop = row.get("prop_type") or row.get("prop") or ""
+        direction = row.get("direction") or row.get("over_under") or ""
+        payload = row.to_dict()
+    if not _is_tennis_match_total_games(prop):
+        return False
+    if str(direction or "").strip().upper() != "OVER":
+        return False
+    try:
+        from utils.tennis_rank_d import tennis_total_games_soft_favorite
+
+        return bool(tennis_total_games_soft_favorite(payload))
+    except Exception:
+        return False
+
+
 def flip_tennis_total_games_all_under(df: pd.DataFrame) -> pd.DataFrame:
-    """If L5 vs current line is 0 over / ≥4 under, recommend UNDER not OVER."""
+    """Flip Total Games OVER→UNDER when L5 is all-under or soft-fav rank gap."""
     if df is None or df.empty or "direction" not in df.columns:
         return df
     out = df.copy()
     for idx, row in out.iterrows():
-        if tennis_total_games_over_blocked_by_l5(row):
-            out.at[idx, "direction"] = "UNDER"
+        soft = tennis_total_games_over_blocked_by_soft_fav(row)
+        l5_block = tennis_total_games_over_blocked_by_l5(row)
+        if not (soft or l5_block):
+            continue
+        out.at[idx, "direction"] = "UNDER"
+        if "final_bet_direction" in out.columns:
+            out.at[idx, "final_bet_direction"] = "UNDER"
+        if "bet_direction" in out.columns:
+            out.at[idx, "bet_direction"] = "UNDER"
+        if "final_dir_reason" in out.columns:
+            out.at[idx, "final_dir_reason"] = (
+                "TOTAL_GAMES_SOFT_FAV_UNDER" if soft else "TOTAL_GAMES_L5_ALL_UNDER"
+            )
     return out

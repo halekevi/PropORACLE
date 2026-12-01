@@ -235,6 +235,39 @@ def row_rank_fields(row: dict) -> tuple[int | None, int | None]:
     return player_rk, opp_rk
 
 
+def tennis_rank_gap(row: dict) -> int | None:
+    """player_rank − opp_rank. Negative => player is favorite (better/lower rank #)."""
+    player_rk, opp_rk = row_rank_fields(row)
+    if player_rk is None or opp_rk is None:
+        return None
+    return int(player_rk) - int(opp_rk)
+
+
+# Graded Total Games OVER backtest (2026-08-23..11-30): fav ≥100 spots
+# OVER ~40–46% (fav ≥200 ~38.5%). Soft favorite → shorter matches → UNDER.
+TOTAL_GAMES_SOFT_FAV_MIN_SPOTS = 100
+
+
+def tennis_total_games_soft_favorite(
+    row: dict,
+    *,
+    min_spots: int = TOTAL_GAMES_SOFT_FAV_MIN_SPOTS,
+) -> bool:
+    """True when the board player is favored by ``min_spots``+ ranking places.
+
+    Used to lean Total Games **UNDER** (and fade Total Games OVER). Does not
+    apply to Games Won — soft opp still helps the favorite's games-won OVER.
+    """
+    gap = tennis_rank_gap(row)
+    if gap is None:
+        return False
+    try:
+        need = int(min_spots)
+    except (TypeError, ValueError):
+        need = TOTAL_GAMES_SOFT_FAV_MIN_SPOTS
+    return gap <= -max(1, need)
+
+
 def tennis_opp_tier(
     row: dict,
     *,
@@ -258,9 +291,12 @@ __all__ = [
     "ATP_AVG_MAX",
     "ATP_BELOW_AVG_MAX",
     "ATP_ELITE_MAX",
+    "TOTAL_GAMES_SOFT_FAV_MIN_SPOTS",
     "TennisMatchRanks",
     "TennisOppRankIndex",
     "rank_to_tier",
     "row_rank_fields",
     "tennis_opp_tier",
+    "tennis_rank_gap",
+    "tennis_total_games_soft_favorite",
 ]

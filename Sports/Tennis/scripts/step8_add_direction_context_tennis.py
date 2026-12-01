@@ -702,6 +702,39 @@ def main() -> None:
         final_dir = final_dir.where(~force_over, "OVER")
         reason = reason.where(~force_over, "STANDARD_L5AVG_OVER")
 
+    # Match Total Games: soft favorite (player ranked ≥100 spots better than
+    # opp) → short matches. Override Standard L5-avg OVER to UNDER. Goblin /
+    # Demon stay product OVER but keep-gates fade soft-fav Total Games OVER.
+    try:
+        from utils.prop_norm import canon_prop
+        from utils.tennis_rank_d import tennis_total_games_soft_favorite
+
+        prop_s = (
+            out["prop_type"].astype(str)
+            if "prop_type" in out.columns
+            else pd.Series([""] * len(out), index=out.index)
+        )
+        is_tg = prop_s.map(
+            lambda p: canon_prop("Tennis", p) == "match_total_games"
+        )
+        soft_fav = pd.Series(
+            [
+                bool(tennis_total_games_soft_favorite(r))
+                for r in out.to_dict(orient="records")
+            ],
+            index=out.index,
+        )
+        tg_soft_std = std_mask & is_tg & soft_fav
+        if tg_soft_std.any():
+            final_dir = final_dir.where(~tg_soft_std, "UNDER")
+            reason = reason.where(~tg_soft_std, "TOTAL_GAMES_SOFT_FAV_UNDER")
+            print(
+                f"[Tennis step8] Total Games soft-fav → UNDER on "
+                f"{int(tg_soft_std.sum())} Standard row(s)"
+            )
+    except Exception as exc:
+        print(f"[Tennis step8] WARN soft-fav Total Games direction skipped: {exc}")
+
     forced    = pick_type.isin(["Goblin", "Demon"])
     final_dir = final_dir.where(~forced, "OVER")
     reason    = reason.where(~forced, "FORCED_OVER_ONLY_GOB_DEM")

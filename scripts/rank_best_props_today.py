@@ -333,10 +333,18 @@ def _def(r) -> str:
     # Canonical Elite→Weak (also maps legacy HARD/EASY* for back-compat).
     return normalize_def_tier_label(raw) or ""
 
+def _is_tennis_match_total_games(prop: str) -> bool:
+    p = canon_prop("TENNIS", prop or "")
+    return p == "match_total_games"
+
+
 def _over_d_ok(sport: str, tier: str, prop: str = "") -> bool:
     # Default all pipeline sports: Weak | Below Avg. Avg never passes.
     # Hitter Ks invert (wide): Elite | Above Avg. Pitcher Ks keep production.
+    # Tennis Total Games invert: soft/weak opp → short match → OVER fails D.
     if sport == "MLB" and is_hitter_strikeout_prop(prop):
+        return tier in ("Elite", "Above Avg")
+    if sport == "TENNIS" and _is_tennis_match_total_games(prop):
         return tier in ("Elite", "Above Avg")
     return tier in ("Weak", "Below Avg")
 
@@ -344,7 +352,10 @@ def _over_d_ok(sport: str, tier: str, prop: str = "") -> bool:
 def _under_d_ok(sport: str, tier: str, prop: str = "") -> bool:
     # Default all pipeline sports: Elite | Above Avg. Avg never passes.
     # Hitter Ks invert (wide): Weak | Below Avg. Pitcher Ks keep production.
+    # Tennis Total Games invert: Weak | Below Avg (soft opp) passes UNDER.
     if sport == "MLB" and is_hitter_strikeout_prop(prop):
+        return tier in ("Weak", "Below Avg")
+    if sport == "TENNIS" and _is_tennis_match_total_games(prop):
         return tier in ("Weak", "Below Avg")
     return tier in ("Elite", "Above Avg")
 
@@ -707,8 +718,17 @@ def _badge(rec: dict, n_teams: int | None) -> dict:
         if rank is None:
             checks["Rank"] = None
         elif sport == "TENNIS":
-            # Lower ATP # = stronger opponent (Elite). Overs want Weak/Below Avg (rank > 50).
-            checks["Rank"] = rank > _ATP_AVG_MAX if over else rank <= _ATP_ABOVE_AVG_MAX
+            # Lower ATP # = stronger opponent (Elite).
+            # Games Won OVER wants Weak/Below (rank > 50). Total Games inverts:
+            # OVER wants competitive/strong opp (rank ≤ Above Avg); UNDER wants soft.
+            if _is_tennis_match_total_games(prop):
+                checks["Rank"] = (
+                    rank <= _ATP_ABOVE_AVG_MAX if over else rank > _ATP_AVG_MAX
+                )
+            else:
+                checks["Rank"] = (
+                    rank > _ATP_AVG_MAX if over else rank <= _ATP_ABOVE_AVG_MAX
+                )
         elif not n_teams:
             checks["Rank"] = None
         elif hitter_ks:
