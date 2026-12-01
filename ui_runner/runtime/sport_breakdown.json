@@ -3,10 +3,10 @@
   "rows": [
     {
       "sport": "NBA",
-      "decided": 65101,
-      "paid": 36743,
-      "win_rate": 0.5643999324127126,
-      "net_dollars": 83850.0
+      "decided": 65575,
+      "paid": 36952,
+      "win_rate": 0.5635074342356081,
+      "net_dollars": 83290.0
     },
     {
       "sport": "NBA1Q",
@@ -87,17 +87,17 @@
     },
     {
       "sport": "NHL",
-      "decided": 82995,
-      "paid": 18960,
-      "win_rate": 0.22844749683715887,
-      "net_dollars": -450750.0
+      "decided": 83210,
+      "paid": 18998,
+      "win_rate": 0.2283139045787766,
+      "net_dollars": -452140.0
     },
     {
       "sport": "NFL",
-      "decided": 28056,
-      "paid": 11441,
-      "win_rate": 0.4077915597376675,
-      "net_dollars": -51740.0
+      "decided": 28575,
+      "paid": 11660,
+      "win_rate": 0.40804899387576554,
+      "net_dollars": -52550.0
     },
     {
       "sport": "NFL1H",
@@ -118,10 +118,10 @@
     {
       "sport": "NBA",
       "month": "2026-11",
-      "decided": 38737,
-      "paid": 21971,
-      "win_rate": 0.5671838294137388,
-      "net_dollars": 52050.0
+      "decided": 39211,
+      "paid": 22180,
+      "win_rate": 0.5656575960827319,
+      "net_dollars": 51490.0
     },
     {
       "sport": "NBA",
@@ -326,10 +326,10 @@
     {
       "sport": "NHL",
       "month": "2026-11",
-      "decided": 42951,
-      "paid": 9734,
-      "win_rate": 0.2266303462084701,
-      "net_dollars": -234830.0
+      "decided": 43166,
+      "paid": 9772,
+      "win_rate": 0.2263818746235463,
+      "net_dollars": -236220.0
     },
     {
       "sport": "NHL",
@@ -350,10 +350,10 @@
     {
       "sport": "NFL",
       "month": "2026-11",
-      "decided": 14730,
-      "paid": 5585,
-      "win_rate": 0.3791581805838425,
-      "net_dollars": -35600.0
+      "decided": 15249,
+      "paid": 5804,
+      "win_rate": 0.38061512230310185,
+      "net_dollars": -36410.0
     },
     {
       "sport": "NFL",
@@ -373,6 +373,6 @@
     }
   ],
   "source": "graded_props_json",
-  "signature": "n=152:mt=1796096172115275100",
-  "updated_at": "2026-12-01T03:43:10Z"
+  "signature": "n=152:mt=1796119942988930100",
+  "updated_at": "2026-12-01T10:18:07Z"
 }
