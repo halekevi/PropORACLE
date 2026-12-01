@@ -43,6 +43,7 @@ _REPO = Path(__file__).resolve().parents[3]
 if str(_REPO) not in sys.path:
     sys.path.insert(0, str(_REPO))
 from utils.fantasy_prop_filter import drop_fantasy_props
+from utils.soccer_league_normalize import enrich_soccer_competition_league
 from utils.soccer_pick_line_offsets import estimate_goblin_standard_line
 
 COMBO_SEP = "|"
@@ -294,12 +295,38 @@ def build_roster_id_map(
 
     print(f"  Fetching rosters for {len(all_teams)} teams (workers={workers})...")
     combined: Dict[str, str] = {}
+    player_league: Dict[str, str] = {}
     by_last_team: Dict[Tuple[str, str], str] = {}
     single_bucket: Dict[str, List[Tuple[str, str]]] = {}
+    _CUP_ROSTER = {
+        "uefa.champions",
+        "uefa.europa",
+        "uefa.europa.conf",
+        "uefa.nations",
+        "fifa.world",
+        "fifa.friendly",
+        "fifa.worldq.uefa",
+        "eng.league_cup",
+        "eng.fa",
+        "concacaf.leagues.cup",
+    }
+
+    def _prefer_roster_league(old: str, new: str) -> str:
+        if not old:
+            return new
+        if not new:
+            return old
+        old_cup = old.lower() in _CUP_ROSTER
+        new_cup = new.lower() in _CUP_ROSTER
+        if old_cup and not new_cup:
+            return new
+        if new_cup and not old_cup:
+            return old
+        return old  # keep first domestic / first seen
 
     def _fetch_one(args):
         league, team_id, team_name = args
-        return _fetch_roster(league, team_id, team_name)
+        return league, _fetch_roster(league, team_id, team_name)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(_fetch_one, t): t for t in all_teams}
@@ -307,9 +334,12 @@ def build_roster_id_map(
         for fut in as_completed(futures):
             done += 1
             try:
-                roster = fut.result()
+                league, roster = fut.result()
                 for pnorm, (aid, tnorm) in roster.items():
                     combined[pnorm] = aid
+                    player_league[pnorm] = _prefer_roster_league(
+                        player_league.get(pnorm, ""), league
+                    )
                     parts = pnorm.split()
                     if parts and tnorm:
                         by_last_team[(parts[-1], tnorm)] = aid
@@ -329,7 +359,14 @@ def build_roster_id_map(
                     if aid == v and last == parts[-1]:
                         tnorm = team_norm
                         break
-            rows.append({"player_norm": k, "espn_athlete_id": v, "team_norm": tnorm})
+            rows.append(
+                {
+                    "player_norm": k,
+                    "espn_athlete_id": v,
+                    "team_norm": tnorm,
+                    "league": player_league.get(k, ""),
+                }
+            )
         pd.DataFrame(rows) \
           .to_csv(roster_cache_path, index=False, encoding="utf-8-sig")
         print(f"  Saved roster cache → {roster_cache_path}")
@@ -987,6 +1024,12 @@ def main() -> None:
     else:
         print("  ⚠️ Skipping ESPN ID lookup (--skip_id_lookup)")
         df["id_status"] = "SKIPPED"
+
+    # Replace board tag SOCCER with competition display (MLS / EPL / La Liga / …)
+    before_lg = df["league"].astype(str).value_counts().head(5).to_dict()
+    df = enrich_soccer_competition_league(df)
+    after_lg = df["league"].astype(str).value_counts().head(8).to_dict()
+    print(f"  competition league: before={before_lg} after={after_lg}")
 
     # ── standard line + deviation level ──
     df["line_num"]    = pd.to_numeric(df["line"], errors="coerce")

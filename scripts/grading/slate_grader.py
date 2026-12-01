@@ -2161,7 +2161,7 @@ def write_def_tier_crosstab(wb, df):
 # ── Box Raw sheet ─────────────────────────────────────────────────────────────
 def write_raw(wb,df):
     ws=wb.create_sheet('Box Raw')
-    desired=['pp_projection_id','ticket_id','player','team','opp_team','prop_type_norm','pick_type','line',
+    desired=['pp_projection_id','ticket_id','player','team','opp_team','league','prop_type_norm','pick_type','line',
              'bet_direction','tier','def_tier','minutes_tier','shot_role','usage_role',
              'consistency_grade','team_top3_rank','team_bottom3_rank','def_boost_hist',
              'top3_weak_overperformer','top3_elite_fader','top3_def_context','top3_under_context',
@@ -2177,7 +2177,7 @@ def write_raw(wb,df):
              'deviation_level',
              'actual','result','margin','void_reason_grade']
     cols=[c for c in desired if c in df.columns]
-    widths={'pp_projection_id':14,'ticket_id':28,'player':22,'team':6,'opp_team':6,'prop_type_norm':20,'pick_type':10,
+    widths={'pp_projection_id':14,'ticket_id':28,'player':22,'team':6,'opp_team':6,'league':12,'prop_type_norm':20,'pick_type':10,
             'line':7,'bet_direction':10,'tier':5,'def_tier':10,'minutes_tier':12,
             'shot_role':10,'usage_role':10,'edge':8,'abs_edge':8,
             'last5_hit_rate':13,'last5_avg':10,'season_avg':12,

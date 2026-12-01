@@ -349,6 +349,17 @@ def competition_is_thin(
     key = normalize_competition_key(sport, league)
     if not key:
         return False  # no tag → do not block
+    # Established club leagues (MLS/EPL/La Liga/…) are never thin-gated.
+    # Board tag used to be SOCCER-only; competition labels must not trip the
+    # World-Cup-style prior-history bar just because graded_props gained league.
+    if sp == "SOCCER":
+        try:
+            from utils.soccer_league_normalize import is_established_club_league
+
+            if is_established_club_league(league):
+                return False
+        except Exception:
+            pass
     hist = history if history is not None else load_competition_history()
     days, props = prior_stats(key, as_of_date=as_of_date, history=hist)
     min_days = int(cfg.get("min_prior_days") or 10)

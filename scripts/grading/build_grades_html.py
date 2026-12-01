@@ -550,6 +550,7 @@ def prop_row_for_api(
     if not player:
         return None
     team = _pick("Team", "team", "team_abbr")
+    league = _pick("league", "League", "competition", "Competition")
     prop = _pick("Prop Type", "prop type", "prop_type_norm", "prop_type", "Prop", "prop", "Pick", "pick")
     direction = _pick(
         "Dir",
@@ -752,11 +753,36 @@ def prop_row_for_api(
     elif result == "MISS":
         hit_val = 0
 
+    # Soccer: stamp competition (MLS/EPL/La Liga) even when the workbook still
+    # carries the PrizePicks board tag SOCCER — tabs should not need a team map.
+    if sport_up == "SOCCER":
+        try:
+            from utils.soccer_league_normalize import (
+                is_board_only_league,
+                resolve_competition_display,
+            )
+
+            if is_board_only_league(league) or not str(league or "").strip():
+                league = resolve_competition_display(
+                    league=league,
+                    team=team,
+                    player=player,
+                    espn_player_id=_pick(
+                        "espn_player_id",
+                        "ESPN ID",
+                        "espn_athlete_id",
+                        "Espn Player Id",
+                    ),
+                ) or league
+        except Exception:
+            pass
+
     return {
         "sport": sport,
         "player": player,
         "team": team or "—",
         "opp_team": opp_team or "",
+        "league": league or "",
         "prop": prop or "—",
         "line": line or "—",
         "direction": direction or "—",
