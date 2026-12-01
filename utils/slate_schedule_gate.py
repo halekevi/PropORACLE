@@ -124,6 +124,16 @@ _CFB_PP_TO_ESPN: dict[str, str] = {
     "JVST": "JXST",
 }
 
+# PrizePicks CBB codes that ESPN scoreboard abbreviates differently.
+# Without these, schedule-gate false-blocks real games (e.g. MIZZ vs ESPN MIZ)
+# and day-ahead publish refuses the dual card as mixer-only.
+_CBB_PP_TO_ESPN: dict[str, str] = {
+    "MIZZ": "MIZ",  # Missouri — ESPN scoreboard uses MIZ
+    "NOVA": "VILL",
+    "NCSU": "NCST",
+    "WISC": "WIS",
+}
+
 
 def canon_team(raw: object, sport: str = "") -> str:
     """Fold ESPN / PrizePicks team tokens through the existing sport canon map."""
@@ -140,6 +150,8 @@ def canon_team(raw: object, sport: str = "") -> str:
         return _soccer_alias_map().get(key, key)
     if sp == "CFB":
         tok = _CFB_PP_TO_ESPN.get(tok.upper(), tok)
+    if sp in {"CBB", "WCBB"}:
+        tok = _CBB_PP_TO_ESPN.get(tok.upper(), tok)
     try:
         from espn_injuries import canon_team_abbr
 
