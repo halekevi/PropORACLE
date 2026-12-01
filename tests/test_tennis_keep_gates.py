@@ -65,6 +65,57 @@ def test_games_won_needs_std_discount_4():
     assert tennis_goblin_keep_eligible(_ten(**{"def": "Elite"}))
 
 
+def test_goblin_total_games_soft_fav_still_keeps():
+    """Pick-type BT: Goblin TG OVER soft≥100 ~66% — do not fade keep."""
+    tg = _ten(
+        prop="Total Games",
+        cover=5.0,
+        line=21.5,
+        standard_line=21.5,
+        player_atp_rank=20,
+        opponent_rank=180,
+    )
+    assert tennis_goblin_keep_eligible(tg)
+
+
+def test_standard_total_games_soft_fav_flip_standard_only():
+    from utils.slate_context_fill import (
+        flip_tennis_total_games_all_under,
+        tennis_total_games_over_blocked_by_soft_fav,
+    )
+    from utils.tennis_rank_d import tennis_total_games_std_soft_fav_flip
+    import pandas as pd
+
+    soft150 = {
+        "prop_type": "Total Games",
+        "direction": "OVER",
+        "player_atp_rank": 20,
+        "opponent_rank": 180,
+    }
+    soft100 = {
+        "prop_type": "Total Games",
+        "direction": "OVER",
+        "player_atp_rank": 20,
+        "opponent_rank": 130,
+    }
+    assert tennis_total_games_std_soft_fav_flip(soft150)
+    assert not tennis_total_games_std_soft_fav_flip(soft100)
+    assert tennis_total_games_over_blocked_by_soft_fav({**soft150, "pick_type": "Standard"})
+    assert not tennis_total_games_over_blocked_by_soft_fav({**soft150, "pick_type": "Goblin"})
+    assert not tennis_total_games_over_blocked_by_soft_fav({**soft150, "pick_type": "Demon"})
+    df = pd.DataFrame(
+        [
+            {**soft150, "pick_type": "Standard", "final_bet_direction": "OVER"},
+            {**soft150, "pick_type": "Goblin", "final_bet_direction": "OVER"},
+            {**soft150, "pick_type": "Demon", "final_bet_direction": "OVER"},
+        ]
+    )
+    out = flip_tennis_total_games_all_under(df)
+    assert out.loc[0, "direction"] == "UNDER"
+    assert out.loc[1, "direction"] == "OVER"
+    assert out.loc[2, "direction"] == "OVER"
+
+
 def test_total_games_needs_l5_4_and_l10_8():
     tg = _ten(prop="Total Games", cover=5.0, line=21.5, standard_line=21.5)
     assert tennis_goblin_keep_eligible(tg)

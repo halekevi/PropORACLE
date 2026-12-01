@@ -1,11 +1,21 @@
-# Tennis Total Games — soft favorite
+# Tennis soft-fav / pick-type (Total Games + related)
 
-**Graded backtest (2026-08-23 → 2026-11-30, rank gap, not DEF_TIER alone):** when the board player is favored by **≥100** ranking spots (`player_rank − opp_rank ≤ −100`), match **Total Games OVER** underperforms (~40–46%; fav ≥200 ~38.5%). Soft matches stay short; **UNDER** is the better side. Games Won OVER is a different bet — soft opp still helps the favorite rack games.
+**Soft-fav** = `player_rank − opp_rank ≤ −N` (favorite by N+ ranking spots). Shorter matches. **Demons are OVER only** — never ticket or flip a Demon to UNDER.
 
-## Bet direction
+Pick-type backtest (Aug–Dec 2026 boards + ESPN; Sackmann for BP / 1st-set):
 
-- **Standard Total Games:** soft-fav (≥100 spots) → **UNDER** (`TOTAL_GAMES_SOFT_FAV_UNDER`), even if L5 avg > line. Implemented in tennis step8 + `flip_tennis_total_games_all_under`.
-- **Goblin / Demon Total Games:** product stays Over-only; soft-fav **fades** Goblin Total Games from keep / tickets (`tennis_goblin_keep_eligible`).
-- **D / Rank badges (Total Games only):** invert vs Games Won — OVER wants strong/competitive opp; UNDER wants Weak|Below / high opp rank. Do not treat soft opp as an OVER D-pass on Total Games.
+| Prop × pick | Soft-fav action |
+|---|---|
+| **Goblin Total Games OVER** | **KEEP** (~66% soft≥100). Do not fade from keep/tickets. |
+| **Goblin Games Won OVER** | **KEEP** — soft helps (~75%). |
+| **Standard Total Games** | OVER→**UNDER** at fav **≥150** (`TOTAL_GAMES_SOFT_FAV_UNDER`). ≤−100 alone was ~flat. |
+| **Demon TG / Sets / TB / 1st-set TG OVER** | **Fade / SKIP** (length). Cannot flip to UNDER. |
+| **Demon Break Points OVER + soft≥100** | Keep on **Demon book only** (~72%). Off Goblin-70 / mixer. |
+| **Goblin BP / 1st-set TG OVER** | Keep. Do not soft-flip Goblin 1st-set TG to under. |
 
-Helpers: `utils.tennis_rank_d.tennis_total_games_soft_favorite`, `TOTAL_GAMES_SOFT_FAV_MIN_SPOTS = 100`.
+## Wiring
+
+- Helpers: `utils.tennis_rank_d.tennis_total_games_soft_favorite` (default N=100), `tennis_total_games_std_soft_fav_flip` (N=150), `TOTAL_GAMES_STD_FLIP_MIN_SPOTS`.
+- Standard direction: tennis step8 + `flip_tennis_total_games_all_under` (Standard only; Goblin/Demon never flipped to UNDER).
+- Goblin keep: `tennis_goblin_keep_eligible` — **no** soft-fav TG veto.
+- D / Rank badges (Total Games only): invert vs Games Won — OVER wants strong/competitive opp; UNDER wants Weak|Below. Soft opp is not an OVER D-pass on Total Games.

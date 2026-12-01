@@ -702,12 +702,11 @@ def main() -> None:
         final_dir = final_dir.where(~force_over, "OVER")
         reason = reason.where(~force_over, "STANDARD_L5AVG_OVER")
 
-    # Match Total Games: soft favorite (player ranked ≥100 spots better than
-    # opp) → short matches. Override Standard L5-avg OVER to UNDER. Goblin /
-    # Demon stay product OVER but keep-gates fade soft-fav Total Games OVER.
+    # Match Total Games: Standard soft-fav ≥150 → UNDER. Goblin/Demon stay
+    # OVER-only (never flip Demon to UNDER). Goblin TG soft-fav remains keep.
     try:
         from utils.prop_norm import canon_prop
-        from utils.tennis_rank_d import tennis_total_games_soft_favorite
+        from utils.tennis_rank_d import tennis_total_games_std_soft_fav_flip
 
         prop_s = (
             out["prop_type"].astype(str)
@@ -719,7 +718,7 @@ def main() -> None:
         )
         soft_fav = pd.Series(
             [
-                bool(tennis_total_games_soft_favorite(r))
+                bool(tennis_total_games_std_soft_fav_flip(r))
                 for r in out.to_dict(orient="records")
             ],
             index=out.index,
@@ -729,12 +728,15 @@ def main() -> None:
             final_dir = final_dir.where(~tg_soft_std, "UNDER")
             reason = reason.where(~tg_soft_std, "TOTAL_GAMES_SOFT_FAV_UNDER")
             print(
-                f"[Tennis step8] Total Games soft-fav → UNDER on "
+                f"[Tennis step8] Total Games soft-fav≥150 → UNDER on "
                 f"{int(tg_soft_std.sum())} Standard row(s)"
             )
     except Exception as exc:
         print(f"[Tennis step8] WARN soft-fav Total Games direction skipped: {exc}")
 
+    # Demons (and Goblins) are Over-only — force OVER even if a prior step
+    # wrote UNDER. Soft length Demons are faded in keep/ticket paths, not
+    # converted to UNDER.
     forced    = pick_type.isin(["Goblin", "Demon"])
     final_dir = final_dir.where(~forced, "OVER")
     reason    = reason.where(~forced, "FORCED_OVER_ONLY_GOB_DEM")

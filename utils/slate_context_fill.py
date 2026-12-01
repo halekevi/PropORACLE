@@ -324,8 +324,30 @@ def tennis_total_games_over_blocked_by_l5(row: pd.Series | dict) -> bool:
     return float(over_n) <= 0.0 and float(under_n) >= 4.0
 
 
+def _tennis_pick_type(row: pd.Series | dict) -> str:
+    if isinstance(row, dict):
+        raw = row.get("pick_type") or row.get("Pick Type") or ""
+    else:
+        raw = row.get("pick_type") or row.get("Pick Type") or ""
+    s = str(raw or "").strip().title()
+    if s in {"Goblin", "Standard", "Demon"}:
+        return s
+    low = s.lower()
+    if "goblin" in low:
+        return "Goblin"
+    if "demon" in low:
+        return "Demon"
+    if "standard" in low:
+        return "Standard"
+    return ""
+
+
 def tennis_total_games_over_blocked_by_soft_fav(row: pd.Series | dict) -> bool:
-    """Huge favorite vs much-worse opp → Total Games OVER is the wrong side."""
+    """Standard Total Games OVER blocked when fav by ≥150 spots.
+
+    Goblin/Demon stay Over-only — never treat soft-fav as an UNDER flip for
+    them. Demon length overs are faded elsewhere; Goblin TG soft-fav keeps.
+    """
     if isinstance(row, dict):
         prop = row.get("prop_type") or row.get("prop") or ""
         direction = row.get("direction") or row.get("over_under") or ""
@@ -338,20 +360,30 @@ def tennis_total_games_over_blocked_by_soft_fav(row: pd.Series | dict) -> bool:
         return False
     if str(direction or "").strip().upper() != "OVER":
         return False
+    if _tennis_pick_type(payload) != "Standard":
+        return False
     try:
-        from utils.tennis_rank_d import tennis_total_games_soft_favorite
+        from utils.tennis_rank_d import tennis_total_games_std_soft_fav_flip
 
-        return bool(tennis_total_games_soft_favorite(payload))
+        return bool(tennis_total_games_std_soft_fav_flip(payload))
     except Exception:
         return False
 
 
 def flip_tennis_total_games_all_under(df: pd.DataFrame) -> pd.DataFrame:
-    """Flip Total Games OVER→UNDER when L5 is all-under or soft-fav rank gap."""
+    """Flip Standard Total Games OVER→UNDER on L5-all-under or soft-fav ≥150.
+
+    Never flips Goblin/Demon (Over-only product). Soft-fav length Demons are
+    skipped upstream — not converted to UNDER.
+    """
     if df is None or df.empty or "direction" not in df.columns:
         return df
     out = df.copy()
     for idx, row in out.iterrows():
+        pick = _tennis_pick_type(row)
+        # Demons / Goblins cannot become UNDER
+        if pick in {"Goblin", "Demon"}:
+            continue
         soft = tennis_total_games_over_blocked_by_soft_fav(row)
         l5_block = tennis_total_games_over_blocked_by_l5(row)
         if not (soft or l5_block):

@@ -243,9 +243,15 @@ def tennis_rank_gap(row: dict) -> int | None:
     return int(player_rk) - int(opp_rk)
 
 
-# Graded Total Games OVER backtest (2026-08-23..11-30): fav ≥100 spots
-# OVER ~40–46% (fav ≥200 ~38.5%). Soft favorite → shorter matches → UNDER.
+# Soft-fav = player_rank − opp_rank ≤ −N (favorite by N+ spots).
+# Pick-type BT (Aug–Dec 2026 boards + ESPN; Demons = OVER only):
+# - Goblin Total Games OVER: soft≥100 still ~66% — KEEP (do not fade).
+# - Goblin Games Won OVER: soft helps (~75%) — KEEP.
+# - Standard Total Games: flip OVER→UNDER from soft≥150 (≤−100 was flat ~50%).
+# - Demon length OVER (TG/Sets/TB/1st-set TG): fade / SKIP — cannot flip to UNDER.
+# - Demon Break Points OVER + soft≥100: keep (~72%) on Demon book only.
 TOTAL_GAMES_SOFT_FAV_MIN_SPOTS = 100
+TOTAL_GAMES_STD_FLIP_MIN_SPOTS = 150
 
 
 def tennis_total_games_soft_favorite(
@@ -255,8 +261,10 @@ def tennis_total_games_soft_favorite(
 ) -> bool:
     """True when the board player is favored by ``min_spots``+ ranking places.
 
-    Used to lean Total Games **UNDER** (and fade Total Games OVER). Does not
-    apply to Games Won — soft opp still helps the favorite's games-won OVER.
+    Length signal (shorter matches). **Standard** Total Games uses
+    ``TOTAL_GAMES_STD_FLIP_MIN_SPOTS`` (150) for OVER→UNDER. Goblin Total
+    Games / Games Won OVER stay keep-eligible on soft-fav. Demons are
+    Over-only — soft length props are faded, never flipped to UNDER.
     """
     gap = tennis_rank_gap(row)
     if gap is None:
@@ -266,6 +274,13 @@ def tennis_total_games_soft_favorite(
     except (TypeError, ValueError):
         need = TOTAL_GAMES_SOFT_FAV_MIN_SPOTS
     return gap <= -max(1, need)
+
+
+def tennis_total_games_std_soft_fav_flip(row: dict) -> bool:
+    """Standard Total Games OVER→UNDER when fav by ≥150 ranking spots."""
+    return tennis_total_games_soft_favorite(
+        row, min_spots=TOTAL_GAMES_STD_FLIP_MIN_SPOTS
+    )
 
 
 def tennis_opp_tier(
@@ -292,6 +307,7 @@ __all__ = [
     "ATP_BELOW_AVG_MAX",
     "ATP_ELITE_MAX",
     "TOTAL_GAMES_SOFT_FAV_MIN_SPOTS",
+    "TOTAL_GAMES_STD_FLIP_MIN_SPOTS",
     "TennisMatchRanks",
     "TennisOppRankIndex",
     "rank_to_tier",
@@ -299,4 +315,5 @@ __all__ = [
     "tennis_opp_tier",
     "tennis_rank_gap",
     "tennis_total_games_soft_favorite",
+    "tennis_total_games_std_soft_fav_flip",
 ]
