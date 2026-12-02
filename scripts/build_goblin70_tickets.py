@@ -1475,9 +1475,26 @@ def merge_web_payload(
     out = dict(main_payload) if main_payload else {}
     out.update({k: v for k, v in g70.items() if k != "groups"})
     out["groups"] = g70_groups + mixer
-    out["ticket_track"] = "goblin70"
-    out["mode"] = "goblin70+graded_main" if mixer else "goblin70"
-    out["tracks"] = ["goblin70", "graded_main"] if mixer else ["goblin70"]
+
+    def _is_g70_name(name: object) -> bool:
+        n = str(name or "")
+        return ("Goblin-70" in n) or ("YOLO Goblin" in n)
+
+    has_g70 = any(_is_g70_name(g.get("group_name")) for g in g70_groups)
+    has_mixer = bool(mixer)
+    if has_g70 and has_mixer:
+        out["mode"] = "goblin70+graded_main"
+        out["tracks"] = ["goblin70", "graded_main"]
+        out["ticket_track"] = "goblin70"
+    elif has_g70:
+        out["mode"] = "goblin70"
+        out["tracks"] = ["goblin70"]
+        out["ticket_track"] = "goblin70"
+    else:
+        # Mixer-only must not claim dual — live freshness treats mode as a hint only.
+        out["mode"] = "graded_main" if has_mixer else "empty"
+        out["tracks"] = ["graded_main"] if has_mixer else []
+        out["ticket_track"] = "graded_main" if has_mixer else ""
     return out
 
 
@@ -1508,9 +1525,34 @@ def write_web(payload: dict, board: list[dict] | None = None) -> list[Path]:
             f"schedule-gate: {len(blocked)} slip(s) blocked "
             f"({n_started} already started)"
         )
+
+    def _retag_mode_from_groups(payload: dict) -> None:
+        groups = list(payload.get("groups") or [])
+        g70_n = 0
+        mix_n = 0
+        for g in groups:
+            n = str(g.get("group_name") or "")
+            if ("Goblin-70" in n) or ("YOLO Goblin" in n):
+                g70_n += 1
+            else:
+                mix_n += 1
+        if g70_n and mix_n:
+            payload["mode"] = "goblin70+graded_main"
+            payload["tracks"] = ["goblin70", "graded_main"]
+        elif g70_n:
+            payload["mode"] = "goblin70"
+            payload["tracks"] = ["goblin70"]
+        elif mix_n:
+            payload["mode"] = "graded_main"
+            payload["tracks"] = ["graded_main"]
+        else:
+            payload["mode"] = "empty"
+            payload["tracks"] = []
+
+    _retag_mode_from_groups(web)
     print(
         f"web merge goblin70_groups={len(g70.get('groups') or [])} "
-        f"graded_main_groups={len(main_groups)}"
+        f"graded_main_groups={len(main_groups)} final_mode={web.get('mode')!r}"
     )
     # Dual-card pool_mode=goblin70 must not disable CORE/mixer keep hygiene.
     # Scrub construction bans + enforce MAIN player-slip cap on every merge.
@@ -1531,6 +1573,7 @@ def write_web(payload: dict, board: list[dict] | None = None) -> list[Path]:
                 f"(keep/construction or slate exposure anchor-cap); "
                 f"pool_mode={web.get('pool_mode')!r} preserved"
             )
+        _retag_mode_from_groups(web)
     except Exception as exc:
         print(f"WARN: dual-card hygiene skipped ({exc})")
     try:

@@ -2524,77 +2524,93 @@ if ($SoccerOnly) {
 }
 
 # =============================================================================
-#  GOLF ONLY  (PGA — step1 fetch → step7 rank → step8 direction)
+#  GOLF ONLY  (PGA 1 + EUROGOLF 131 — step1 fetch → step7 rank → step8 direction)
 # =============================================================================
 if ($GolfOnly) {
     Write-Host "[ GOLF PIPELINE ]" -ForegroundColor Magenta
     Write-Host ""
-    Write-Host "  [Golf] Slate day (step8 filter): $Date ET  |  Bundle folder: outputs\$Date\golf" -ForegroundColor DarkGray
-    $ok = $true
-    if (-not $SkipFetch) {
-        if ($ok) {
-            $ok = Invoke-PrizePicksStep1Cascade -SportLabel "Golf" -WorkDir $GolfDir `
-                -ScriptRel ".\scripts\step1_fetch_prizepicks_golf.py" `
-                -OutputPath "$GolfRunOutDir\step1_golf_props.csv" `
-                -SkipDateHealth `
-                -HttpArgs @("--league_id", "1", "--replace", "--output", "$GolfRunOutDir\step1_golf_props.csv")
+    function Invoke-GolfOnlyBoard {
+        param(
+            [string]$LeagueId,
+            [string]$BoardOutDir,
+            [string]$Label,
+            [string]$DatedStep8Name
+        )
+        if (-not (Test-Path -LiteralPath $BoardOutDir)) {
+            New-Item -ItemType Directory -Force -Path $BoardOutDir | Out-Null
         }
-    } else {
-        Write-Host "  [Golf] Skipping step1 fetch -- using existing $GolfRunOutDir\step1_golf_props.csv" -ForegroundColor DarkGray
+        Write-Host "  [$Label] Slate day (step8 filter): $Date ET  |  Bundle folder: $BoardOutDir" -ForegroundColor DarkGray
+        $boardOk = $true
+        $step1 = Join-Path $BoardOutDir "step1_golf_props.csv"
+        if (-not $SkipFetch) {
+            $boardOk = Invoke-PrizePicksStep1Cascade -SportLabel $Label -WorkDir $GolfDir `
+                -ScriptRel ".\scripts\step1_fetch_prizepicks_golf.py" `
+                -OutputPath $step1 `
+                -SkipDateHealth `
+                -HttpArgs @("--league_id", $LeagueId, "--replace", "--output", $step1)
+        } else {
+            Write-Host "  [$Label] Skipping step1 fetch -- using existing $step1" -ForegroundColor DarkGray
+        }
+        if ($boardOk -and (Test-Step1NoSlate -CsvPath $step1 -SkipDateMatch)) {
+            Write-Host "  [$Label] step1 empty (0 props) — skipping steps 2-8" -ForegroundColor DarkGray
+            Clear-GolfGeneratedOutputs -BaseDir $BoardOutDir
+            return $true
+        }
+        if ($boardOk) {
+            $boardOk = Run-Step "$Label Step 2 - Attach Context" $GolfDir ".\scripts\step2_attach_golf_context.py" "--input `"$step1`" --output `"$BoardOutDir\step2_golf_context.csv`""
+        }
+        if ($boardOk) {
+            Push-Location $Root
+            try {
+                Write-Host "  --> $Label Step 4 - Player Round Stats" -ForegroundColor Yellow
+                & py -3.14 "Sports\Golf\scripts\step4_attach_player_stats_golf.py" `
+                    --input  "$BoardOutDir\step2_golf_context.csv" `
+                    --output "$BoardOutDir\step4_golf_with_stats.csv" `
+                    --cache  "Sports\Golf\cache\golf_round_cache.csv"
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Warning "[$Label] step4 failed — continuing without round history"
+                }
+                Write-Host "  --> $Label Step 5 - Line Hit Rates" -ForegroundColor Yellow
+                & py -3.14 "Sports\Golf\scripts\step5_add_line_hit_rates_golf.py" `
+                    --input  "$BoardOutDir\step4_golf_with_stats.csv" `
+                    --output "$BoardOutDir\step5_golf_hit_rates.csv"
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Warning "[$Label] step5 failed — continuing without hit rates"
+                }
+            } finally {
+                Pop-Location
+            }
+        }
+        $step7Input = if (Test-Path -LiteralPath "$BoardOutDir\step5_golf_hit_rates.csv") {
+            "$BoardOutDir\step5_golf_hit_rates.csv"
+        } elseif (Test-Path -LiteralPath "$BoardOutDir\step4_golf_with_stats.csv") {
+            "$BoardOutDir\step4_golf_with_stats.csv"
+        } else {
+            "$BoardOutDir\step2_golf_context.csv"
+        }
+        if ($boardOk) {
+            $boardOk = Run-Step "$Label Step 7 - Rank Props" $GolfDir ".\scripts\step7_rank_props_golf.py" "--input `"$step7Input`" --output `"$BoardOutDir\step7_golf_ranked.xlsx`""
+        }
+        if ($boardOk) { $boardOk = Invoke-PropOracleStep7b $Label "$BoardOutDir\step7_golf_ranked.xlsx" $Date }
+        if ($boardOk) {
+            $boardOk = Run-Step "$Label Step 8 - Direction Context" $GolfDir ".\scripts\step8_add_direction_context_golf.py" "--input `"$BoardOutDir\step7_golf_ranked.xlsx`" --sheet ALL --output `"$BoardOutDir\step8_golf_direction.csv`" --xlsx `"$BoardOutDir\step8_golf_direction_clean.xlsx`" --date $Date"
+        }
+        if ($boardOk -and $DatedStep8Name) {
+            Copy-DatedSlateOutput `
+                -SourcePath (Join-Path $BoardOutDir "step8_golf_direction_clean.xlsx") `
+                -DatedFileName $DatedStep8Name `
+                -Label $Label
+        }
+        return $boardOk
     }
-    $golfStep1 = Join-Path $GolfRunOutDir "step1_golf_props.csv"
-    if ($ok -and (Test-Step1NoSlate -CsvPath $golfStep1 -SkipDateMatch)) {
-        Write-Host "  [Golf] step1 empty (0 props) — skipping steps 2-8" -ForegroundColor DarkGray
-        Clear-GolfGeneratedOutputs -BaseDir $GolfRunOutDir
+    $ok = Invoke-GolfOnlyBoard -LeagueId "1" -BoardOutDir $GolfRunOutDir -Label "Golf" -DatedStep8Name "step8_golf_direction_clean_$Date.xlsx"
+    [void](Invoke-GolfOnlyBoard -LeagueId "131" -BoardOutDir $EuroGolfRunOutDir -Label "EuroGolf" -DatedStep8Name "step8_eurogolf_direction_clean_$Date.xlsx")
+    $pgaEmpty = Test-Step1NoSlate -CsvPath (Join-Path $GolfRunOutDir "step1_golf_props.csv") -SkipDateMatch
+    if ($pgaEmpty -and -not (Test-Path (Join-Path $GolfRunOutDir "step8_golf_direction_clean.xlsx"))) {
         Write-PipelineSlateStatusJson -RunDate $Date -Sports @{ golf = "no_slate" }
         Run-Combined "after Golf (no slate)"
         Print-Done
         exit 0
-    }
-    if ($ok) {
-        $ok = Run-Step "Golf Step 2 - Attach Context" $GolfDir ".\scripts\step2_attach_golf_context.py" "--input `"$GolfRunOutDir\step1_golf_props.csv`" --output `"$GolfRunOutDir\step2_golf_context.csv`""
-    }
-    if ($ok) {
-        Push-Location $Root
-        try {
-            Write-Host "  --> Golf Step 4 - Player Round Stats" -ForegroundColor Yellow
-            & py -3.14 "Sports\Golf\scripts\step4_attach_player_stats_golf.py" `
-                --input  "$GolfRunOutDir\step2_golf_context.csv" `
-                --output "$GolfRunOutDir\step4_golf_with_stats.csv" `
-                --cache  "Sports\Golf\cache\golf_round_cache.csv"
-            if ($LASTEXITCODE -ne 0) {
-                Write-Warning "[Golf] step4 failed — continuing without round history"
-            }
-            Write-Host "  --> Golf Step 5 - Line Hit Rates" -ForegroundColor Yellow
-            & py -3.14 "Sports\Golf\scripts\step5_add_line_hit_rates_golf.py" `
-                --input  "$GolfRunOutDir\step4_golf_with_stats.csv" `
-                --output "$GolfRunOutDir\step5_golf_hit_rates.csv"
-            if ($LASTEXITCODE -ne 0) {
-                Write-Warning "[Golf] step5 failed — continuing without hit rates"
-            }
-        } finally {
-            Pop-Location
-        }
-    }
-    $golfStep7Input = if (Test-Path -LiteralPath "$GolfRunOutDir\step5_golf_hit_rates.csv") {
-        "$GolfRunOutDir\step5_golf_hit_rates.csv"
-    } elseif (Test-Path -LiteralPath "$GolfRunOutDir\step4_golf_with_stats.csv") {
-        "$GolfRunOutDir\step4_golf_with_stats.csv"
-    } else {
-        "$GolfRunOutDir\step2_golf_context.csv"
-    }
-    if ($ok) {
-        $ok = Run-Step "Golf Step 7 - Rank Props" $GolfDir ".\scripts\step7_rank_props_golf.py" "--input `"$golfStep7Input`" --output `"$GolfRunOutDir\step7_golf_ranked.xlsx`""
-    }
-    if ($ok) { $ok = Invoke-PropOracleStep7b "Golf" "$GolfRunOutDir\step7_golf_ranked.xlsx" $Date }
-    if ($ok) {
-        $ok = Run-Step "Golf Step 8 - Direction Context" $GolfDir ".\scripts\step8_add_direction_context_golf.py" "--input `"$GolfRunOutDir\step7_golf_ranked.xlsx`" --sheet ALL --output `"$GolfRunOutDir\step8_golf_direction.csv`" --xlsx `"$GolfRunOutDir\step8_golf_direction_clean.xlsx`" --date $Date"
-    }
-    if ($ok) {
-        Copy-DatedSlateOutput `
-            -SourcePath (Join-Path $GolfRunOutDir "step8_golf_direction_clean.xlsx") `
-            -DatedFileName "step8_golf_direction_clean_$Date.xlsx" `
-            -Label "Golf"
     }
     Write-Host ""
     if ($ok) { Write-Host "  Golf complete." -ForegroundColor Green } else { Write-Host "  Golf FAILED." -ForegroundColor Red }
@@ -3466,7 +3482,7 @@ if ($NHLOffSeason) {
 } else {
 Wait-FetchStagger
 $NHLJob = Start-Job -ScriptBlock {
-    param($NHLDir, $SkipFetch, $RepoRoot, $Date, $NHLRunOutDir)
+    param($NHLDir, $SkipFetch, $RepoRoot, $Date, $NHLRunOutDir, $NHL1PRunOutDir)
     $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
     . (Join-Path $RepoRoot "scripts\prizepicks_step1_cascade.ps1")
     function Run-Step-Job {
@@ -3555,6 +3571,25 @@ $NHLJob = Start-Job -ScriptBlock {
     $ok = $true
     $nhlStep1 = Join-Path $NHLRunOutDir "step1_nhl_props.csv"
     if (-not $SkipFetch) { if ($ok) { $ok = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NHL" -WorkDir $NHLDir -ScriptRel ".\scripts\step1_fetch_prizepicks_nhl.py" -OutputPath $nhlStep1 -PipelineDate $Date -HttpArgs @("--output", $nhlStep1, "--date", $Date) } } else { Write-Output "[NHL] Skipping step1 fetch" }
+    # NHL1P (227) — always pull with the morning NHL job (empty board is fine).
+    if (-not $SkipFetch) {
+        if (-not (Test-Path -LiteralPath $NHL1PRunOutDir)) { New-Item -ItemType Directory -Force -Path $NHL1PRunOutDir | Out-Null }
+        $nhl1pStep1 = Join-Path $NHL1PRunOutDir "step1_nhl1p_props.csv"
+        Write-Output "[NHL1P] Fetching 1st-period board (league_id=227)"
+        $nhl1pOk = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NHL1P" -WorkDir $NHLDir `
+            -ScriptRel ".\scripts\step1_fetch_prizepicks_nhl.py" `
+            -OutputPath $nhl1pStep1 -PipelineDate $Date -SkipDateHealth `
+            -HttpArgs @("--league_id", "227", "--output", $nhl1pStep1, "--date", $Date)
+        if (-not $nhl1pOk) {
+            Write-Output "[NHL1P] WARN step1 failed — continuing full-game NHL"
+        } elseif (Test-Step1NoSlate -CsvPath $nhl1pStep1 -SkipDateMatch) {
+            Write-Output "[NHL1P] step1 empty (no 1P board) — ok"
+        } else {
+            Write-Output "[NHL1P] step1 saved → $nhl1pStep1"
+        }
+    } else {
+        Write-Output "[NHL1P] Skipping step1 fetch"
+    }
     if ($ok -and (Test-Step1NoSlate-Job -CsvPath $nhlStep1)) {
         Write-Output "[NHL] No slate today — skipping steps 2-8."
         Clear-NHLGeneratedOutputs-Job -BaseDir $NHLRunOutDir
@@ -3616,7 +3651,7 @@ $NHLJob = Start-Job -ScriptBlock {
         }
     }
     return $ok
-} -ArgumentList $NHLDir, $SkipFetch, $Root, $Date, $NHLRunOutDir
+} -ArgumentList $NHLDir, $SkipFetch, $Root, $Date, $NHLRunOutDir, $NHL1PRunOutDir
 }
 
 # -- Soccer Job ---------------------------------------------------------------
@@ -3791,12 +3826,12 @@ $TennisJob = Start-Job -ScriptBlock {
     return $ok
 } -ArgumentList $TennisDir, $TennisDate, $Date, $SkipFetch, $Root, $TennisRunOutDir, $TennisCdpUrl, $TennisCdpReachable
 
-# -- Golf Job (PGA — step1 → step2 → step4 → step5 → step7 → step8) -----------
+# -- Golf Job (PGA 1 + EUROGOLF 131 — step1 → step2 → step4 → step5 → step7 → step8) -----------
 $GolfJob = $null
 if ($GOLF_PARALLEL_ACTIVE) {
 Wait-FetchStagger
 $GolfJob = Start-Job -ScriptBlock {
-    param($GolfDir, $Date, $SkipFetch, $GolfRunOutDir, $RepoRoot)
+    param($GolfDir, $Date, $SkipFetch, $GolfRunOutDir, $RepoRoot, $EuroGolfRunOutDir)
     $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
     . (Join-Path $RepoRoot "scripts\prizepicks_step1_cascade.ps1")
     function Run-Step-Job {
@@ -3836,48 +3871,74 @@ $GolfJob = Start-Job -ScriptBlock {
             Remove-Item (Join-Path $BaseDir $p) -Force -ErrorAction SilentlyContinue
         }
     }
-    $golfStep1 = Join-Path $GolfRunOutDir "step1_golf_props.csv"
-    if (-not $SkipFetch) {
-        if ($ok) { $ok = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "Golf" -WorkDir $GolfDir -ScriptRel ".\scripts\step1_fetch_prizepicks_golf.py" -OutputPath $golfStep1 -SkipDateHealth -HttpArgs @("--league_id", "1", "--replace", "--output", $golfStep1) }
-    } else {
-        Write-Output "[Golf] Skipping step1 fetch"
+    function Invoke-GolfBoardJob {
+        param(
+            [string]$LeagueId,
+            [string]$BoardOutDir,
+            [string]$Label
+        )
+        if (-not (Test-Path -LiteralPath $BoardOutDir)) {
+            New-Item -ItemType Directory -Force -Path $BoardOutDir | Out-Null
+        }
+        $boardOk = $true
+        $step1 = Join-Path $BoardOutDir "step1_golf_props.csv"
+        if (-not $SkipFetch) {
+            $boardOk = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel $Label -WorkDir $GolfDir `
+                -ScriptRel ".\scripts\step1_fetch_prizepicks_golf.py" `
+                -OutputPath $step1 -SkipDateHealth `
+                -HttpArgs @("--league_id", $LeagueId, "--replace", "--output", $step1)
+        } else {
+            Write-Output "[$Label] Skipping step1 fetch"
+        }
+        if ($boardOk -and (Test-Step1NoSlate-Job -CsvPath $step1)) {
+            Write-Output "[$Label] step1 empty (0 props) — skipping steps 2-8"
+            Clear-GolfGeneratedOutputs-Job -BaseDir $BoardOutDir
+            return $true
+        }
+        if ($boardOk) {
+            $boardOk = Run-Step-Job "$Label Step 2 - Attach Context" $GolfDir ".\scripts\step2_attach_golf_context.py" "--input `"$step1`" --output `"$BoardOutDir\step2_golf_context.csv`""
+        }
+        if ($boardOk) {
+            Push-Location $RepoRoot
+            try {
+                Write-Output "[$Label] --> Step 4 - Player Round Stats"
+                $output = & py -3.14 "Sports\Golf\scripts\step4_attach_player_stats_golf.py" `
+                    --input  "$BoardOutDir\step2_golf_context.csv" `
+                    --output "$BoardOutDir\step4_golf_with_stats.csv" `
+                    --cache  "Sports\Golf\cache\golf_round_cache.csv" 2>&1
+                foreach ($line in $output) { Write-Output "        $line" }
+                if ($LASTEXITCODE -ne 0) { Write-Output "[$Label] WARN: step4 failed — continuing without round history" }
+                Write-Output "[$Label] --> Step 5 - Line Hit Rates"
+                $output = & py -3.14 "Sports\Golf\scripts\step5_add_line_hit_rates_golf.py" `
+                    --input  "$BoardOutDir\step4_golf_with_stats.csv" `
+                    --output "$BoardOutDir\step5_golf_hit_rates.csv" 2>&1
+                foreach ($line in $output) { Write-Output "        $line" }
+                if ($LASTEXITCODE -ne 0) { Write-Output "[$Label] WARN: step5 failed — continuing without hit rates" }
+            } finally { Pop-Location }
+        }
+        $step7Input = if (Test-Path -LiteralPath "$BoardOutDir\step5_golf_hit_rates.csv") {
+            "$BoardOutDir\step5_golf_hit_rates.csv"
+        } elseif (Test-Path -LiteralPath "$BoardOutDir\step4_golf_with_stats.csv") {
+            "$BoardOutDir\step4_golf_with_stats.csv"
+        } else {
+            "$BoardOutDir\step2_golf_context.csv"
+        }
+        if ($boardOk) {
+            $boardOk = Run-Step-Job "$Label Step 7 - Rank Props" $GolfDir ".\scripts\step7_rank_props_golf.py" "--input `"$step7Input`" --output `"$BoardOutDir\step7_golf_ranked.xlsx`""
+        }
+        if ($boardOk) {
+            Invoke-PyStep7b -SportLabel $Label -RepoRoot $RepoRoot -Step7Xlsx "$BoardOutDir\step7_golf_ranked.xlsx" -PipelineDate $Date
+        }
+        if ($boardOk) {
+            $boardOk = Run-Step-Job "$Label Step 8 - Direction Context" $GolfDir ".\scripts\step8_add_direction_context_golf.py" "--input `"$BoardOutDir\step7_golf_ranked.xlsx`" --sheet ALL --output `"$BoardOutDir\step8_golf_direction.csv`" --xlsx `"$BoardOutDir\step8_golf_direction_clean.xlsx`" --date $Date"
+        }
+        return $boardOk
     }
-    if ($ok -and (Test-Step1NoSlate-Job -CsvPath $golfStep1)) {
-        Write-Output "[Golf] step1 empty (0 props) — skipping steps 2-8"
-        Clear-GolfGeneratedOutputs-Job -BaseDir $GolfRunOutDir
-        return $true
-    }
-    if ($ok) { $ok = Run-Step-Job "Golf Step 2 - Attach Context" $GolfDir ".\scripts\step2_attach_golf_context.py" "--input `"$golfStep1`" --output `"$GolfRunOutDir\step2_golf_context.csv`"" }
-    if ($ok) {
-        Push-Location $RepoRoot
-        try {
-            Write-Output "[GOLF] --> Golf Step 4 - Player Round Stats"
-            $output = & py -3.14 "Sports\Golf\scripts\step4_attach_player_stats_golf.py" `
-                --input  "$GolfRunOutDir\step2_golf_context.csv" `
-                --output "$GolfRunOutDir\step4_golf_with_stats.csv" `
-                --cache  "Sports\Golf\cache\golf_round_cache.csv" 2>&1
-            foreach ($line in $output) { Write-Output "        $line" }
-            if ($LASTEXITCODE -ne 0) { Write-Output "[GOLF] WARN: step4 failed — continuing without round history" }
-            Write-Output "[GOLF] --> Golf Step 5 - Line Hit Rates"
-            $output = & py -3.14 "Sports\Golf\scripts\step5_add_line_hit_rates_golf.py" `
-                --input  "$GolfRunOutDir\step4_golf_with_stats.csv" `
-                --output "$GolfRunOutDir\step5_golf_hit_rates.csv" 2>&1
-            foreach ($line in $output) { Write-Output "        $line" }
-            if ($LASTEXITCODE -ne 0) { Write-Output "[GOLF] WARN: step5 failed — continuing without hit rates" }
-        } finally { Pop-Location }
-    }
-    $golfStep7Input = if (Test-Path -LiteralPath "$GolfRunOutDir\step5_golf_hit_rates.csv") {
-        "$GolfRunOutDir\step5_golf_hit_rates.csv"
-    } elseif (Test-Path -LiteralPath "$GolfRunOutDir\step4_golf_with_stats.csv") {
-        "$GolfRunOutDir\step4_golf_with_stats.csv"
-    } else {
-        "$GolfRunOutDir\step2_golf_context.csv"
-    }
-    if ($ok) { $ok = Run-Step-Job "Golf Step 7 - Rank Props" $GolfDir ".\scripts\step7_rank_props_golf.py" "--input `"$golfStep7Input`" --output `"$GolfRunOutDir\step7_golf_ranked.xlsx`"" }
-    if ($ok) { Invoke-PyStep7b -SportLabel "Golf" -RepoRoot $RepoRoot -Step7Xlsx "$GolfRunOutDir\step7_golf_ranked.xlsx" -PipelineDate $Date }
-    if ($ok) { $ok = Run-Step-Job "Golf Step 8 - Direction Context" $GolfDir ".\scripts\step8_add_direction_context_golf.py" "--input `"$GolfRunOutDir\step7_golf_ranked.xlsx`" --sheet ALL --output `"$GolfRunOutDir\step8_golf_direction.csv`" --xlsx `"$GolfRunOutDir\step8_golf_direction_clean.xlsx`" --date $Date" }
+    # PGA (1) then EUROGOLF (131). Empty EUROGOLF is fine; PGA still gates GolfSuccess.
+    $ok = Invoke-GolfBoardJob -LeagueId "1" -BoardOutDir $GolfRunOutDir -Label "Golf"
+    [void](Invoke-GolfBoardJob -LeagueId "131" -BoardOutDir $EuroGolfRunOutDir -Label "EuroGolf")
     return $ok
-} -ArgumentList $GolfDir, $Date, $SkipFetch, $GolfRunOutDir, $Root
+} -ArgumentList $GolfDir, $Date, $SkipFetch, $GolfRunOutDir, $Root, $EuroGolfRunOutDir
 } # end GOLF_PARALLEL_ACTIVE
 
 # -- MLB Job ------------------------------------------------------------------
@@ -4256,10 +4317,26 @@ $NFLJob = Start-Job -ScriptBlock {
         $nflInvoke = @{ Date = $PipelineDate }
         if ($SkipFetchFlag -eq $true) { $nflInvoke["SkipFetch"] = $true }
         & $nflPs1 @nflInvoke
-        if ($LASTEXITCODE -ne 0) {
+        $fullOk = ($LASTEXITCODE -eq 0)
+        if (-not $fullOk) {
             Write-Output "[NFL] WARN runner exit $LASTEXITCODE"
         }
-        return ($LASTEXITCODE -eq 0)
+        # Period boards (same as late-fetch): NFL1Q=245, NFL1H=35.
+        foreach ($period in @(
+            @{ Tag = "nfl1q"; LeagueId = "245" },
+            @{ Tag = "nfl1h"; LeagueId = "35" }
+        )) {
+            $tag = [string]$period.Tag
+            $lid = [string]$period.LeagueId
+            Write-Output "[$($tag.ToUpper())] Running period pipeline (league_id=$lid)"
+            $pInvoke = @{ Date = $PipelineDate; PeriodTag = $tag; LeagueId = $lid }
+            if ($SkipFetchFlag -eq $true) { $pInvoke["SkipFetch"] = $true }
+            & $nflPs1 @pInvoke
+            if ($LASTEXITCODE -ne 0) {
+                Write-Output "[$($tag.ToUpper())] WARN period pipeline exit $LASTEXITCODE — continuing"
+            }
+        }
+        return $fullOk
     } catch {
         Write-Output "[NFL] EXCEPTION: $_"
         return $false

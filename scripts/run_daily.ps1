@@ -2479,25 +2479,19 @@ else {
                         Write-Log "STEP E - Ensure-CleanPull.ps1 missing; leaving conflicts for manual repair"
                     }
                 }
-                # Stash pop has been deleting/overwriting today's published board
-                # (e.g. mobile/www/tickets_latest.json). Always re-assert committed
-                # publish artifacts from HEAD after pop.
-                $publishGuard = @(
-                    "ui_runner/runtime/tickets_latest.json",
-                    "ui_runner/runtime/slate_latest.json",
-                    "ui_runner/runtime/slate_display_date.json",
-                    "ui_runner/runtime/pipeline_status.json",
-                    "ui_runner/templates/tickets_latest.json",
-                    "ui_runner/templates/slate_display_date.json",
-                    "ui_runner/templates/pipeline_status.json"
-                )
-                foreach ($rel in $publishGuard) {
-                    $tracked = git ls-files -- $rel 2>$null
-                    if ($tracked) {
-                        git checkout HEAD -- $rel 2>&1 | Out-Null
+                # Stash pop can overwrite today's published board. Re-apply the
+                # live snapshot we just committed — never git checkout HEAD here
+                # (HEAD may lag the dual card or wipe uncommitted publish files).
+                if ($stepELiveSnap -and (Test-Path -LiteralPath $stepELiveSnap)) {
+                    foreach ($rel in $stepELiveRels) {
+                        $src = Join-Path $stepELiveSnap ($rel -replace "/", "\")
+                        if (-not (Test-Path -LiteralPath $src)) { continue }
+                        $dst = Join-Path $MainRoot ($rel -replace "/", "\")
+                        New-Item -ItemType Directory -Path (Split-Path $dst -Parent) -Force | Out-Null
+                        Copy-Item -LiteralPath $src -Destination $dst -Force
                     }
+                    Write-Log "STEP E - re-asserted publish artifacts from live snapshot after stash pop"
                 }
-                # Prefer templates tickets into runtime if HEAD lacked the disk copy.
                 $tplTickets = Join-Path $MainRoot "ui_runner\templates\tickets_latest.json"
                 $rtTickets = Join-Path $MainRoot "ui_runner\runtime\tickets_latest.json"
                 if ((Test-Path -LiteralPath $tplTickets) -and -not (Test-Path -LiteralPath $rtTickets)) {
@@ -2508,7 +2502,6 @@ else {
                     Copy-Item -LiteralPath $tplTickets -Destination $rtTickets -Force
                     Write-Log "STEP E - restored ui_runner/runtime/tickets_latest.json from templates after stash pop"
                 }
-                Write-Log "STEP E - re-asserted publish artifacts from HEAD after stash pop"
             }
             Pop-Location
             if ($stepELiveSnap -and (Test-Path -LiteralPath $stepELiveSnap)) {

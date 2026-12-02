@@ -331,7 +331,12 @@ def classify_sport(
     detail["modified_et"] = mod_et
     detail["modified_utc"] = mod.strftime("%Y-%m-%d %H:%M:%S") if mod else None
 
-    fresh = bool(mod_et and mod_et == today_et)
+    # Day-ahead (9PM) builds tomorrow's slate on today's wall clock, so --today is
+    # D+1 while generated_at is still D. Accept either the slate date or Eastern
+    # wall-clock today so overnight publish is not false-STALE until midnight.
+    wall_et = eastern_today_ymd()
+    fresh = bool(mod_et and mod_et in {today_et, wall_et})
+    detail["wall_et"] = wall_et
 
     tennis_day = _ymd10(slate.get("tennis_date")) or today_et
     soccer_day = _ymd10(slate.get("soccer_date")) or today_et

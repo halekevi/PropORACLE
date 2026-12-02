@@ -742,32 +742,43 @@ elseif ((Get-CsvDataRowCount -CsvPath $tennisStep1) -gt 0) {
     Copy-Step1Mirror -Source $tennisStep1 -MirrorPath (Join-Path $TennisDir "outputs\step1_tennis_props.csv")
 }
 
-# Golf — PGA board moves Thu–Sun; empty Mon–Wed is no_slate (do not treat 0 rows as fetch fail).
-Write-Host "[LATE_FETCH] Fetching Golf props..."
+# Golf — PGA (1) + EUROGOLF (131). PGA board moves Thu–Sun; empty Mon–Wed is no_slate.
 $GolfDir = Join-Path $SportsRoot "Golf"
-$golfRunOut = Ensure-RunOutDir -SportTag "golf"
-$golfStep1 = Join-Path $golfRunOut "step1_golf_props.csv"
-$golfArgs = @(
-    "-3.14", ".\scripts\step1_fetch_prizepicks_golf.py",
-    "--league_id", "1",
-    "--output", $golfStep1,
-    "--retries", "$MaxRetries",
-    "--fail-fast",
-    "--replace"
-)
-if ($CdpReachable) {
-    $golfArgs += @("--cdp", $CdpUrl)
-    Write-Host "[LATE_FETCH] Golf: CDP reachable — in-page fetch" -ForegroundColor DarkGray
-}
 $golfTimeout = if ($CdpReachable) { 240 } else { 150 }
-$golfExit = Invoke-TimedCommand -Label "Golf step1" -FilePath "py" -ArgumentList $golfArgs -WorkingDirectory $GolfDir -TimeoutSec $golfTimeout
-$golfFailed = ($golfExit -ne 0)
-if ($golfFailed) {
-    [void](Resolve-Step1MorningFallback -Sport "Golf" -Step1Path $golfStep1 -MaxRetries $MaxRetries -FetchFailed $true)
-    [void](Copy-SiblingDatedStep1 -Sport "Golf" -SportTag "golf" -FileName "step1_golf_props.csv" -Step1Path $golfStep1)
-}
-elseif ((Get-CsvDataRowCount -CsvPath $golfStep1) -gt 0) {
-    Copy-Step1Mirror -Source $golfStep1 -MirrorPath (Join-Path $GolfDir "outputs\step1_golf_props.csv")
+foreach ($golfBoard in @(
+    @{ Tag = "golf"; LeagueId = "1"; Label = "Golf"; Mirror = $true },
+    @{ Tag = "eurogolf"; LeagueId = "131"; Label = "EuroGolf"; Mirror = $false }
+)) {
+    $gTag = [string]$golfBoard.Tag
+    $gLid = [string]$golfBoard.LeagueId
+    $gLabel = [string]$golfBoard.Label
+    Write-Host "[LATE_FETCH] Fetching $gLabel props (league_id=$gLid)..."
+    $golfRunOut = Ensure-RunOutDir -SportTag $gTag
+    $golfStep1 = Join-Path $golfRunOut "step1_golf_props.csv"
+    $golfArgs = @(
+        "-3.14", ".\scripts\step1_fetch_prizepicks_golf.py",
+        "--league_id", $gLid,
+        "--output", $golfStep1,
+        "--retries", "$MaxRetries",
+        "--fail-fast",
+        "--replace"
+    )
+    if ($CdpReachable) {
+        $golfArgs += @("--cdp", $CdpUrl)
+        Write-Host "[LATE_FETCH] ${gLabel}: CDP reachable — in-page fetch" -ForegroundColor DarkGray
+    }
+    $golfExit = Invoke-TimedCommand -Label "$gLabel step1" -FilePath "py" -ArgumentList $golfArgs -WorkingDirectory $GolfDir -TimeoutSec $golfTimeout
+    $golfFailed = ($golfExit -ne 0)
+    if ($golfFailed) {
+        [void](Resolve-Step1MorningFallback -Sport $gLabel -Step1Path $golfStep1 -MaxRetries $MaxRetries -FetchFailed $true)
+        [void](Copy-SiblingDatedStep1 -Sport $gLabel -SportTag $gTag -FileName "step1_golf_props.csv" -Step1Path $golfStep1)
+    }
+    elseif (((Get-CsvDataRowCount -CsvPath $golfStep1) -gt 0) -and $golfBoard.Mirror) {
+        Copy-Step1Mirror -Source $golfStep1 -MirrorPath (Join-Path $GolfDir "outputs\step1_golf_props.csv")
+    }
+    elseif ((Get-CsvDataRowCount -CsvPath $golfStep1) -eq 0) {
+        Write-Host "[LATE_FETCH] $gLabel step1 empty — no_slate ok" -ForegroundColor DarkGray
+    }
 }
 
 # NFL — NFL (9) and NFLP (44) together. After preseason, NFLP is empty and that is fine.

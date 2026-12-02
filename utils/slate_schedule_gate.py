@@ -75,6 +75,9 @@ def _sport_canon_key(sport: str) -> str:
 _SOCCER_ALIAS_CACHE: dict[str, str] | None = None
 
 
+_SOCCER_PP_TO_ESPN_CACHE: dict[str, str] | None = None
+
+
 def _soccer_alias_map() -> dict[str, str]:
     global _SOCCER_ALIAS_CACHE
     if _SOCCER_ALIAS_CACHE is not None:
@@ -104,6 +107,33 @@ def _soccer_alias_map() -> dict[str, str]:
     except Exception:
         pass
     _SOCCER_ALIAS_CACHE = out
+    return out
+
+
+def _soccer_pp_to_espn_abbr() -> dict[str, str]:
+    """Invert Sports/Soccer/data/espn_abbr_to_pp.json (Brazil|GRE → GREMIO).
+
+    Schedule-gate boards use ESPN abbrevs (GRE@MIR); PrizePicks legs use full
+    club names (GREMIO / MIRASSOL). Without this invert, Brasileirão (and similar)
+    Goblin-70 slips false-block as team_not_on_scoreboard.
+    """
+    global _SOCCER_PP_TO_ESPN_CACHE
+    if _SOCCER_PP_TO_ESPN_CACHE is not None:
+        return _SOCCER_PP_TO_ESPN_CACHE
+    out: dict[str, str] = {}
+    path = _REPO / "Sports" / "Soccer" / "data" / "espn_abbr_to_pp.json"
+    if path.is_file():
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            raw = {}
+        if isinstance(raw, dict):
+            for k, v in raw.items():
+                abbr = str(k or "").split("|")[-1].strip().upper()
+                pp = str(v or "").strip().upper()
+                if abbr and pp:
+                    out.setdefault(pp, abbr)
+    _SOCCER_PP_TO_ESPN_CACHE = out
     return out
 
 
@@ -147,7 +177,8 @@ def canon_team(raw: object, sport: str = "") -> str:
     sp = _sport_canon_key(sport)
     if sp == "SOCCER":
         key = tok.upper()
-        return _soccer_alias_map().get(key, key)
+        key = _soccer_alias_map().get(key, key)
+        return _soccer_pp_to_espn_abbr().get(key, key)
     if sp == "CFB":
         tok = _CFB_PP_TO_ESPN.get(tok.upper(), tok)
     if sp in {"CBB", "WCBB"}:

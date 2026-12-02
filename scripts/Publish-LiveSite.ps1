@@ -180,8 +180,7 @@ function Get-TicketsCardKind {
     try {
         $j = Get-Content -LiteralPath $TicketsPath -Raw -Encoding utf8 | ConvertFrom-Json
     } catch { return "missing" }
-    $mode = [string]$j.mode
-    if ($mode -match 'goblin70\+graded_main') { return "dual" }
+    # Do not trust mode alone — mixer-only cards have shipped tagged goblin70+graded_main.
     $hasG70 = $false
     $hasMixer = $false
     foreach ($g in @($j.groups)) {
