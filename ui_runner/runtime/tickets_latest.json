@@ -156,7 +156,7 @@
             "p_all_win": 0.444,
             "p_miss_1": 0.0,
             "ev": 0.022,
-            "recommendation": "HOLD",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 23.0,
             "entry_20_to_win_guarantee": 46.0,
             "audit_all_hit_x": 2.3,
@@ -167,7 +167,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "SKIP"
         }
       ]
     },
@@ -5008,7 +5009,8 @@
             "model_min_payout_x": 1.2724,
             "power_min_x": 1.3,
             "display_min_x": 1.3,
-            "captured_at": "2026-12-01T23:26:39-05:00"
+            "captured_at": "2026-12-01T23:26:39-05:00",
+            "power_first_x": 3.0
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
@@ -5027,15 +5029,20 @@
   "hot_legs": 2,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 1.4,
-    "ok": 1.15,
-    "marginal": 1.0
+    "strong": 0.511745,
+    "ok": 0.4356,
+    "marginal": 0.19040999999999994
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.511745,
+      "ok": 0.4356,
+      "marginal": 0.19040999999999994
+    },
+    "3": {
+      "strong": 0.4898,
+      "ok": 0.4084999999999999,
+      "marginal": 0.09058999999999999
     }
   },
   "tier_ev_percentiles": {
@@ -5058,7 +5065,7 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 0,
+    "legs_checked": 29,
     "failed_goblin": 0,
     "failed_tier": 0,
     "failed_streak": 0
