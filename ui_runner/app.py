@@ -545,7 +545,7 @@ _LARGE_JSON_NAMES = frozenset({"tickets_latest.json", "slate_latest.json"})
 # If set, fetch data from these URLs instead of baked-in files (avoids Docker layer cache).
 # Optional on Railway — auto-defaults apply when RAILWAY_* is set (see below).
 #   TICKETS_JSON_URL = https://raw.githubusercontent.com/halekevi/PropORACLE/main/ui_runner/templates/tickets_latest.json
-#   TICKETS_WINRATE_JSON_URL = .../tickets_winrate_latest.json  (High Leg HR panel on /tickets — not graded)
+        #   TICKETS_WINRATE_JSON_URL = .../tickets_winrate_latest.json  (winrate payload; HIGH LEG HR panel removed)
 #   SLATE_JSON_URL   = https://raw.githubusercontent.com/halekevi/PropORACLE/main/ui_runner/templates/slate_latest.json
 #   PIPELINE_JSON_TTL_SEC = 45   # optional; on Railway default is 60 if unset (fresher slates)
 #   GITHUB_JSON_FETCH_BUST = 0   # set to 0 to disable ?nocache= on raw GitHub fetches (not recommended)
