@@ -345,6 +345,25 @@ def _register_account_blueprint() -> None:
 
 _register_account_blueprint()
 
+
+def _register_live_progress_blueprint() -> None:
+    log = logging.getLogger(__name__)
+    last_err: Exception | None = None
+    for import_path in ("ui_runner.routes.live_progress", "routes.live_progress"):
+        try:
+            import importlib
+
+            mod = importlib.import_module(import_path)
+            app.register_blueprint(mod.live_progress_bp)
+            log.info("Live progress API routes loaded from %s", import_path)
+            return
+        except Exception as exc:
+            last_err = exc
+    log.warning("Live progress API routes not loaded: %s", last_err)
+
+
+_register_live_progress_blueprint()
+
 try:
     DATA_ROOT.mkdir(parents=True, exist_ok=True)
     PAYOUT_SAMPLES_DIR.mkdir(parents=True, exist_ok=True)

@@ -2,6 +2,9 @@
 (function (root) {
   const KEY = "proporacle-my-slip";
   const MAX = 6;
+  const LIVE_POLL_MS = 45000;
+  let liveTimer = null;
+  let liveByIndex = {};
 
   function state() {
     try {
@@ -92,7 +95,7 @@
           return (
             "<li><button type='button' class='rm' data-i='" +
             i +
-            "' aria-label='Remove'>×</button><span>" +
+            "' aria-label='Remove'>×</button><div class='my-slip-leg-main'><span>" +
             escapeHtml(leg.player) +
             " · " +
             escapeHtml(leg.direction) +
@@ -101,11 +104,14 @@
             " " +
             escapeHtml(leg.prop_type) +
             (pick ? " · " + escapeHtml(pick) : "") +
-            "</span></li>"
+            "</span>" +
+            liveBadgeHtml(i) +
+            "</div></li>"
           );
         })
         .join("");
     }
+    scheduleLiveProgress(s);
     const prod = document.getElementById("my-slip-product");
     if (prod) prod.value = s.product === "Flex" ? "Flex" : "Power";
     const stake = document.getElementById("my-slip-stake");
@@ -129,6 +135,104 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function liveBadgeHtml(i) {
+    const row = liveByIndex[i];
+    if (!row) return "";
+    const st = String(row.status || "");
+    const cur = row.current;
+    const line = row.line;
+    const detail = row.game && row.game.detail ? String(row.game.detail) : "";
+    let label = "";
+    if (cur != null && line != null) {
+      label = cur + " / " + line;
+    } else if (row.note) {
+      label = String(row.note);
+    } else {
+      label = st || "…";
+    }
+    if (detail && (st === "cleared" || st === "behind" || st === "close" || st === "safe" || st === "tight" || st === "busted")) {
+      label += " · " + detail;
+    }
+    return (
+      "<span class='my-slip-live is-" +
+      escapeHtml(st || "unknown") +
+      "' title='" +
+      escapeHtml(row.note || detail || st) +
+      "'>" +
+      escapeHtml(label) +
+      "</span>"
+    );
+  }
+
+  function clearLiveTimer() {
+    if (liveTimer) {
+      clearTimeout(liveTimer);
+      liveTimer = null;
+    }
+  }
+
+  function scheduleLiveProgress(s) {
+    clearLiveTimer();
+    const dock = document.getElementById("my-slip-dock");
+    const open = !!(dock && dock.classList.contains("is-open") && !s.min && s.legs.length);
+    if (!open) return;
+    liveTimer = setTimeout(function () {
+      refreshLiveProgress();
+    }, 400);
+  }
+
+  function refreshLiveProgress() {
+    const s = state();
+    const dock = document.getElementById("my-slip-dock");
+    if (!dock || !dock.classList.contains("is-open") || s.min || !s.legs.length) return;
+    fetch("/api/live-progress", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ legs: s.legs, slate_date: slateDate() }),
+    })
+      .then(function (res) {
+        return res.ok ? res.json() : null;
+      })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.legs)) return;
+        liveByIndex = {};
+        data.legs.forEach(function (row) {
+          if (row && row.index != null) liveByIndex[row.index] = row;
+        });
+        const list = document.getElementById("my-slip-legs");
+        if (!list) return;
+        const cur = state();
+        list.innerHTML = cur.legs
+          .map(function (leg, i) {
+            const pick = String(leg.pick_type || "");
+            const line = leg.line == null ? "" : leg.line;
+            return (
+              "<li><button type='button' class='rm' data-i='" +
+              i +
+              "' aria-label='Remove'>×</button><div class='my-slip-leg-main'><span>" +
+              escapeHtml(leg.player) +
+              " · " +
+              escapeHtml(leg.direction) +
+              " " +
+              escapeHtml(String(line)) +
+              " " +
+              escapeHtml(leg.prop_type) +
+              (pick ? " · " + escapeHtml(pick) : "") +
+              "</span>" +
+              liveBadgeHtml(i) +
+              "</div></li>"
+            );
+          })
+          .join("");
+      })
+      .catch(function () {})
+      .finally(function () {
+        clearLiveTimer();
+        liveTimer = setTimeout(refreshLiveProgress, LIVE_POLL_MS);
+      });
   }
 
   function nKeys(product, n) {
