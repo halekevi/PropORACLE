@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 03:04:03 UTC",
+  "generated_at": "2026-12-02 11:09:16 UTC",
   "date": "2026-12-02",
   "tennis_date": "2026-12-02",
   "filters": {
@@ -16,6 +16,161 @@
   "ticket_track": "goblin70",
   "mode": "goblin70+graded_main",
   "groups": [
+    {
+      "group_name": "SOCCER Goblin-70 Power 3",
+      "n_legs": 3,
+      "power_payout": 2.3,
+      "flex_payout": null,
+      "tickets": [
+        {
+          "web_group_name": "SOCCER Goblin-70 Power 3",
+          "ticket_id": "2026-12-02|SOCCER Goblin-70 Power 3|1",
+          "ticket_no": 1,
+          "ticket_track": "goblin70",
+          "mode": "goblin70",
+          "exclude_from_winrate": false,
+          "avg_hit_rate": 1.0,
+          "est_win_prob": 0.444,
+          "est_flex_cash_prob": null,
+          "base_power_payout": 2.3,
+          "ev_power": 0.022,
+          "core_build": true,
+          "core_recipe": "goblin70",
+          "core_label": "Goblin-70 (L5=5 + L10>=8 + D + cover; Platinum preferred)",
+          "pool_policy": "goblin70",
+          "strong_builder": false,
+          "legs": [
+            {
+              "ticket_id": "2026-12-02|SOCCER Goblin-70 Power 3|1",
+              "ticket_track": "goblin70",
+              "sport": "Soccer",
+              "player": "Guillermo Varela",
+              "team": "FLAMENGO",
+              "opp": "CHAPECOENSE",
+              "prop_type": "Shots",
+              "pick_type": "Goblin",
+              "direction": "OVER",
+              "line": 0.5,
+              "edge": 2.5,
+              "abs_edge": 2.5,
+              "pick_platform": "prizepicks",
+              "hit_rate": 1.0,
+              "ml_prob": 0.3,
+              "standard_line": 1.5,
+              "line_underdog": null,
+              "line_draftkings": null,
+              "line_vegas": null,
+              "best_cross_book": "PP",
+              "best_cross_line": 0.5,
+              "cross_edge_vs_pp": 0.0,
+              "tier": "A",
+              "def_tier": "Weak",
+              "l5_over": 5.0,
+              "l5_under": null,
+              "l5_side_hit_rate": 1.0,
+              "leg_prob_used": 0.763,
+              "leg_prob_source": "goblin70_hist",
+              "canonical_leg_id": "leg_31337dc700296ce47a54",
+              "game_date": "2026-12-02",
+              "badge": "Platinum",
+              "cover": 2.5,
+              "matchup": "FLAMENGO vs CHAPECOENSE (Serie A)"
+            },
+            {
+              "ticket_id": "2026-12-02|SOCCER Goblin-70 Power 3|1",
+              "ticket_track": "goblin70",
+              "sport": "Soccer",
+              "player": "João Pedro",
+              "team": "GREMIO",
+              "opp": "MIRASSOL",
+              "prop_type": "Shots",
+              "pick_type": "Goblin",
+              "direction": "OVER",
+              "line": 0.5,
+              "edge": 2.12,
+              "abs_edge": 2.12,
+              "pick_platform": "prizepicks",
+              "hit_rate": 1.0,
+              "ml_prob": 0.3,
+              "standard_line": 1.5,
+              "line_underdog": null,
+              "line_draftkings": null,
+              "line_vegas": null,
+              "best_cross_book": "PP",
+              "best_cross_line": 0.5,
+              "cross_edge_vs_pp": 0.0,
+              "tier": "A",
+              "def_tier": "Below Avg",
+              "l5_over": 5.0,
+              "l5_under": null,
+              "l5_side_hit_rate": 1.0,
+              "leg_prob_used": 0.763,
+              "leg_prob_source": "goblin70_hist",
+              "canonical_leg_id": "leg_42847b8a414eef61c816",
+              "game_date": "2026-12-02",
+              "badge": "Silver",
+              "cover": 2.12,
+              "matchup": "GREMIO vs MIRASSOL (Liga MX)"
+            },
+            {
+              "ticket_id": "2026-12-02|SOCCER Goblin-70 Power 3|1",
+              "ticket_track": "goblin70",
+              "sport": "Soccer",
+              "player": "Neymar",
+              "team": "SANTOS",
+              "opp": "BOTAFOGO",
+              "prop_type": "Shots On Target",
+              "pick_type": "Goblin",
+              "direction": "OVER",
+              "line": 0.5,
+              "edge": 1.5,
+              "abs_edge": 1.5,
+              "pick_platform": "prizepicks",
+              "hit_rate": 1.0,
+              "ml_prob": 0.3,
+              "standard_line": 1.5,
+              "line_underdog": null,
+              "line_draftkings": null,
+              "line_vegas": null,
+              "best_cross_book": "PP",
+              "best_cross_line": 0.5,
+              "cross_edge_vs_pp": 0.0,
+              "tier": "A",
+              "def_tier": "Weak",
+              "l5_over": 5.0,
+              "l5_under": null,
+              "l5_side_hit_rate": 1.0,
+              "leg_prob_used": 0.763,
+              "leg_prob_source": "goblin70_hist",
+              "canonical_leg_id": "leg_e97fba9474fd0908004e",
+              "game_date": "2026-12-02",
+              "badge": "Platinum",
+              "cover": 1.5,
+              "matchup": "SANTOS vs BOTAFOGO (Brasileirao)"
+            }
+          ],
+          "n_legs": 3,
+          "play": "Power",
+          "payout": {
+            "ticket_type": "power",
+            "p_all_win": 0.444,
+            "p_miss_1": 0.0,
+            "ev": 0.022,
+            "recommendation": "HOLD",
+            "entry_10_to_win_guarantee": 23.0,
+            "entry_20_to_win_guarantee": 46.0,
+            "audit_all_hit_x": 2.3,
+            "payout_source": "pending_live",
+            "payout_note": "Power all-hit 2.3x from goblin_3. EV = expected N-correct multiple - 1.",
+            "n_correct": {
+              "3": 2.3
+            },
+            "ev_formula": "E[N-correct] - 1",
+            "captured_at": null
+          }
+        }
+      ]
+    },
     {
       "group_name": "STRONG 3-Leg",
       "n_legs": 3,
@@ -3912,25 +4067,29 @@
           "cold_legs": 0,
           "payout": {
             "ticket_type": "power",
-            "payout": 1.2724,
-            "min_guarantee": 1.2724,
-            "min_payout_x": 1.2724,
+            "payout": 1.3,
+            "min_guarantee": 1.3,
+            "min_payout_x": 1.3,
             "min_guarantee_adjustment": 1.0,
             "payout_adjustment": 1.0,
             "p_all_win": 0.9405,
             "p_miss_1": 0.059,
-            "ev": 0.1967,
+            "ev": 0.2227,
             "recommendation": "MARGINAL",
-            "entry_10_to_win_guarantee": 12.72,
-            "entry_20_to_win_guarantee": 25.45,
-            "sweep_payout": 1.2724,
-            "sweep_payout_x": 1.2724,
+            "entry_10_to_win_guarantee": 13.0,
+            "entry_20_to_win_guarantee": 26.0,
+            "sweep_payout": 1.3,
+            "sweep_payout_x": 1.3,
             "audit_all_hit_x": 1.2724,
-            "entry_10_to_win_sweep": 12.72,
+            "entry_10_to_win_sweep": 13.0,
             "payout_confidence_score": 1.1967,
-            "payout_source": "pending_live",
-            "ev_formula": "EV = P(all)*1.27 - 1.0",
-            "model_min_payout_x": 1.2724
+            "payout_source": "live_cdp",
+            "ev_formula": "EV = P(all)*1.30 - 1.0",
+            "model_min_payout_x": 1.2724,
+            "power_min_x": 1.3,
+            "display_min_x": 1.3,
+            "power_first_x": 3.0,
+            "captured_at": "2026-12-01T23:26:39-05:00"
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
@@ -3938,7 +4097,8 @@
           "run_id": "20261202_030143_792477",
           "first_seen_run_id": "20261202_030143_792477",
           "run_archived_at": "2026-12-02T03:01:43.797206+00:00",
-          "playable": true
+          "playable": true,
+          "display_min_x": 1.3
         }
       ],
       "hot_legs": 2,
@@ -3948,15 +4108,20 @@
   "hot_legs": 2,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 1.4,
-    "ok": 1.15,
-    "marginal": 1.0
+    "strong": 0.4898,
+    "ok": 0.32798,
+    "marginal": 0.18327999999999997
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.4898,
+      "ok": 0.32798,
+      "marginal": 0.18327999999999997
+    },
+    "3": {
+      "strong": 0.4898,
+      "ok": 0.32798,
+      "marginal": 0.18327999999999997
     }
   },
   "tier_ev_percentiles": {
@@ -3979,7 +4144,7 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 0,
+    "legs_checked": 23,
     "failed_goblin": 0,
     "failed_tier": 0,
     "failed_streak": 0
@@ -4112,6 +4277,13 @@
         "grayson allen::pts+rebs::OVER"
       ]
     },
+    "guillermo varela": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "guillermo varela::shots::OVER"
+      ]
+    },
     "isaiah hartenstein": {
       "anchor_tickets": 0,
       "nonanchor_tickets": 1,
@@ -4124,6 +4296,13 @@
       "nonanchor_tickets": 1,
       "props": [
         "jayson tatum::points::OVER"
+      ]
+    },
+    "joao pedro": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "joao pedro::shots::OVER"
       ]
     },
     "julius randle": {
@@ -4166,6 +4345,13 @@
       "nonanchor_tickets": 0,
       "props": [
         "neemias queta::points::OVER"
+      ]
+    },
+    "neymar": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "neymar::shots on target::OVER"
       ]
     },
     "noah clowney": {
@@ -4217,9 +4403,10 @@
   "run_archived_at": "2026-12-02T03:01:43.797206+00:00",
   "grade_pool": true,
   "run_ids": [
-    "20261202_030143_792477"
+    "20261202_030143_792477",
+    "20261202_033737_719006"
   ],
-  "latest_run_id": "20261202_030143_792477",
+  "latest_run_id": "20261202_033737_719006",
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "step8_root": "H:\\PropORACLE_main_cp",
   "pool": {
@@ -4238,5 +4425,5 @@
     "goblin70",
     "graded_main"
   ],
-  "schedule_gate_blocked": 3
+  "schedule_gate_blocked": 2
 }

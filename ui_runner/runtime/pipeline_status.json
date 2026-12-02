@@ -2,49 +2,49 @@
   "nba": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-01 11:26:53",
+      "modified": "2026-12-02 11:07:58",
       "no_slate": false
     }
   },
   "nba1h": {
-    "slate": {
-      "exists": true,
-      "modified": "2026-12-01 11:26:53",
-      "no_slate": false
-    }
-  },
-  "nba1q": {
-    "slate": {
-      "exists": true,
-      "modified": "2026-12-01 11:26:53",
-      "no_slate": false
-    }
-  },
-  "cbb": {
-    "slate": {
-      "exists": true,
-      "modified": "2026-12-01 11:26:53",
-      "no_slate": false
-    }
-  },
-  "cfb": {
     "slate": {
       "exists": false,
       "modified": "",
       "no_slate": true
     }
   },
+  "nba1q": {
+    "slate": {
+      "exists": true,
+      "modified": "2026-12-02 11:07:58",
+      "no_slate": false
+    }
+  },
+  "cbb": {
+    "slate": {
+      "exists": true,
+      "modified": "2026-12-02 11:07:58",
+      "no_slate": false
+    }
+  },
+  "cfb": {
+    "slate": {
+      "exists": true,
+      "modified": "2026-12-02 11:07:58",
+      "no_slate": false
+    }
+  },
   "nhl": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-01 11:26:53",
+      "modified": "2026-12-02 11:07:58",
       "no_slate": false
     }
   },
   "soccer": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-01 11:26:53",
+      "modified": "2026-12-02 11:07:58",
       "no_slate": false
     }
   },
@@ -58,14 +58,14 @@
   "nfl": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-01 11:26:53",
+      "modified": "2026-12-02 11:07:58",
       "no_slate": false
     }
   },
   "tennis": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-02 02:43:28",
+      "modified": "2026-12-02 11:07:58",
       "no_slate": false
     }
   },
@@ -100,12 +100,8 @@
   "combined": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-01 11:26:53",
+      "modified": "2026-12-02 11:07:58",
       "no_slate": false
     }
-  },
-  "tennis_match_day": "2026-12-02",
-  "game_day": {
-    "tennis": true
   }
 }
