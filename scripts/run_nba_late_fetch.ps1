@@ -185,6 +185,42 @@ function Write-FootballStep8MissingWarn {
     ) -ForegroundColor Yellow
 }
 
+function Invoke-NBAPeriodStep8RebuildIfNeeded {
+    # When midday stamp says "lines unchanged", full -NBAOnly is skipped — but period
+    # boards (1H/1Q) still need step2-8 whenever step1 landed and step8 is missing/stale.
+    param()
+    if ($NBAOffSeason) { return }
+    $pipeScriptLocal = Join-Path $Root "run_pipeline.ps1"
+    if (-not (Test-Path -LiteralPath $pipeScriptLocal)) {
+        Write-Host "[LATE_FETCH] WARNING: missing $pipeScriptLocal — cannot rebuild NBA1H/1Q" -ForegroundColor Yellow
+        return
+    }
+    $need = $false
+    foreach ($tag in @("nba1h", "nba1q")) {
+        $s1 = Join-Path $Root "outputs\$PipeDate\$tag\step1_${tag}_props.csv"
+        $s8 = Join-Path $Root "outputs\$PipeDate\$tag\step8_${tag}_direction_clean.xlsx"
+        if (Test-NeedFootballStep8Rebuild -Step1Path $s1 -Step8Path $s8) {
+            $need = $true
+            $n = Get-CsvDataRowCount -CsvPath $s1
+            Write-Host "[LATE_FETCH] $tag step1 has $n rows but step8 missing/stale — will rebuild period boards" -ForegroundColor Cyan
+        }
+    }
+    if (-not $need) { return }
+    Write-Host "[LATE_FETCH] NBA period rebuild (SkipFetch) so NBA1H/1Q reach the board..." -ForegroundColor Cyan
+    $exit = Invoke-TimedCommand -Label "NBA period step2-8" -FilePath "pwsh" -ArgumentList @(
+        "-NoProfile", "-File", $pipeScriptLocal,
+        "-Date", $PipeDate, "-NBAOnly", "-SkipFetch",
+        "-SkipCombined", "-SkipLivePayoutCapture", "-SkipPush", "-SkipDailyGrader"
+    ) -WorkingDirectory $Root -TimeoutSec 2400
+    if ($exit -ne 0) {
+        Write-Host "[LATE_FETCH] WARNING: NBA period rebuild exit $exit" -ForegroundColor Yellow
+    }
+    $pubExit = Publish-NbaSlateAfterRebuild -Date $PipeDate
+    if ($pubExit -ne 0) {
+        Write-Host "[LATE_FETCH] HIGH: NBA/NBA1H/NBA1Q slate publish/verify failed (exit $pubExit)" -ForegroundColor Red
+    }
+}
+
 function Invoke-NFLStep8RebuildIfNeeded {
     param([string]$Step1Path)
     $step8 = Join-Path $Root "outputs\$PipeDate\nfl\step8_nfl_direction_clean.xlsx"
@@ -1185,6 +1221,8 @@ if (-not $rebuildTickets) {
         $wcbbStep1Final = Join-Path $Root "outputs\$PipeDate\wcbb\step1_wcbb.csv"
         Invoke-CBBStep8RebuildIfNeeded -CbbStep1Path $cbbStep1Final -WcbbStep1Path $wcbbStep1Final
     }
+    # NBA1H/1Q post on their own clock; do not leave step1-only when stamp skipped -NBAOnly.
+    Invoke-NBAPeriodStep8RebuildIfNeeded
 }
 else {
 Write-Host "[LATE_FETCH] NBA sequential rebuild first (parallel job skipped steps 2-4 at 10:30)..." -ForegroundColor Cyan

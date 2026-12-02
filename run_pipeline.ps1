@@ -1093,8 +1093,18 @@ function Run-NBAPeriodPipeline {
                     Remove-Item $datedOut -Force -ErrorAction SilentlyContinue
                     return $true
                 }
-                Write-Host "      FAILED (exit $exit)" -ForegroundColor Red
-                return $false
+                # Early NBA1H boards can be Standard-only before Fantasy Goblins post.
+                # If step1 still wrote rows, continue into steps 2-8 instead of marking failed.
+                $periodRowsOnDisk = 0
+                if (Test-Path -LiteralPath $step1) {
+                    try { $periodRowsOnDisk = (Import-Csv -LiteralPath $step1 | Measure-Object).Count } catch { $periodRowsOnDisk = 0 }
+                }
+                if ($periodRowsOnDisk -gt 0 -and ($joined -match "100% Standard|allow_standard_only")) {
+                    Write-Host "      WARN: $tagLower step1 exit $exit with $periodRowsOnDisk rows (Standard-only / pick_type) — continuing steps 2-8" -ForegroundColor Yellow
+                } else {
+                    Write-Host "      FAILED (exit $exit)" -ForegroundColor Red
+                    return $false
+                }
             }
         } finally {
             Pop-Location

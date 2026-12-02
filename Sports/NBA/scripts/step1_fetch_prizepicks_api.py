@@ -1236,15 +1236,24 @@ def main() -> None:
     # ── Write output ──────────────────────────────────────────────────────────
     df.to_csv(args.output, index=False, encoding="utf-8-sig")
     from utils.pick_type_persist import assert_pick_type_persisted
+    from utils.pp_basketball_markets import hoops_sport_for_league as _hoops_sport_for_assert
 
-    assert_pick_type_persisted(args.output, sport="NBA")
+    # Period boards (NBA1H/1Q) often post Standards first; Fantasy Goblins land later.
+    # Do not treat that early Standard-only face as the Week-1 odds_type hole.
+    _assert_sport = _hoops_sport_for_assert(args.league_id, fallback="NBA")
+    _period_std_ok = _assert_sport.upper() in {"NBA1H", "NBA1Q", "WNBA1H", "WNBA1Q"}
+    assert_pick_type_persisted(
+        args.output,
+        sport=_assert_sport,
+        allow_standard_only=_period_std_ok,
+    )
     try:
         _root = Path(__file__).resolve().parents[3]
         if str(_root) not in sys.path:
             sys.path.insert(0, str(_root))
         from scripts.line_history_archive import try_archive_lines
 
-        try_archive_lines(df, sport="NBA", only_fetched_at=pull_ts)
+        try_archive_lines(df, sport=_assert_sport, only_fetched_at=pull_ts)
     except Exception as _arch_exc:
         print(f"  [WARN] line_history archive skipped: {_arch_exc}")
     print(f"\n✅ Saved → {args.output}")
