@@ -1,0 +1,403 @@
+{
+  "generated_at": "2026-12-01 11:16:21 UTC",
+  "date": "2026-12-01",
+  "tennis_date": "2026-12-01",
+  "filters": {
+    "tiers": "A,B",
+    "min_hit_rate": 0.72,
+    "min_edge": -0.25,
+    "min_rank": null,
+    "pick_types": "Goblin,Standard",
+    "context_filter": true,
+    "context_min_score": 2,
+    "context_min_l5_sample": 5,
+    "high_conviction": false,
+    "prioritize_ticket_hit": true,
+    "ticket_candidate_sort": "l5_gap",
+    "ticket_gen_starts": 64,
+    "nba_structured_variants": 8,
+    "min_leg_hit_rate": null,
+    "structured_min_leg_hit_rate": null,
+    "tennis_structured_min_leg_hit_rate": 0.72,
+    "max_ticket_legs": 3,
+    "leg_min_hit_by_n": {
+      "2": 0.75,
+      "3": 0.77,
+      "4": 0.79,
+      "5": 0.81,
+      "6": 0.83
+    },
+    "main_min_leg_prob": 0.62,
+    "pool_mode": "high_prob_std_gob",
+    "goblin_only": false,
+    "main_default_legs": 3,
+    "allow_standard": true
+  },
+  "bankroll": null,
+  "ticket_track": "graded_main",
+  "mode": "graded_main",
+  "groups": [],
+  "hot_legs": 33,
+  "cold_legs": 0,
+  "tier_ev_thresholds": {
+    "strong": 0.511745,
+    "ok": 0.43884,
+    "marginal": 0.3543
+  },
+  "tier_ev_thresholds_by_legs": {
+    "2": {
+      "strong": 0.511745,
+      "ok": 0.43884,
+      "marginal": 0.3543
+    },
+    "3": {
+      "strong": 0.53996,
+      "ok": 0.47776,
+      "marginal": 0.3543
+    }
+  },
+  "tier_ev_percentiles": {
+    "strong": 85.0,
+    "ok": 60.0,
+    "marginal": 35.0
+  },
+  "strong_tier_gates": {
+    "max_legs": 3,
+    "min_p_win_2leg": 0.45,
+    "min_p_win_3leg": 0.35,
+    "min_p_win_4leg": 0.28,
+    "min_p_win_5leg": 0.18,
+    "min_p_win_6leg": 0.12,
+    "max_leg_prob_for_p_win": 0.76,
+    "allow_cross_sport": false,
+    "require_goblin": true,
+    "allow_standard_hot_on_mix": true,
+    "require_tier_ab": true,
+    "require_hot_streak": true
+  },
+  "strong_gate_stats": {
+    "legs_checked": 31,
+    "failed_goblin": 0,
+    "failed_tier": 0,
+    "failed_streak": 0
+  },
+  "max_legs": 3,
+  "sort": "p_win",
+  "main_source": "win_rate",
+  "main_allowed_sports": [
+    "*"
+  ],
+  "main_exclude_sports": [],
+  "main_exclude_sports_candidates": [
+    "CBB",
+    "CFB",
+    "NFL",
+    "WCBB"
+  ],
+  "main_season_resume": {
+    "CBB": "2026-10-20",
+    "CFB": "2026-08-27",
+    "NFL": "2026-09-09",
+    "WCBB": "2026-10-20"
+  },
+  "main_season_lead_days": 7,
+  "main_min_leg_prob": 0.62,
+  "main_min_ml_prob_leg": 0.58,
+  "pool_mode": "high_prob_std_gob",
+  "goblin_only": false,
+  "main_default_legs": 3,
+  "main_thin_pool_min_legs": 6,
+  "allow_standard": true,
+  "strong_builder_count": 21,
+  "core_build_count": 8,
+  "slate_exposure_dropped": 17,
+  "slate_exposure_reasons": [
+    "2026-12-01|STRONG 2-Leg|1:nonanchor_cap:cam spencer:1>=1",
+    "2026-12-01|STRONG 2-Leg|3:nonanchor_cap:davion mitchell:1>=1",
+    "2026-12-01|STRONG 2-Leg|4:anchor_cap:jordan goodwin:1>=1",
+    "2026-12-01|STRONG 2-Leg|5:nonanchor_cap:brice sensabaugh:1>=1",
+    "2026-12-01|STRONG 2-Leg|7:nonanchor_cap:vj edgecombe:1>=1",
+    "2026-12-01|STRONG 2-Leg|8:nonanchor_cap:jakob poeltl:1>=1",
+    "2026-12-01|STRONG 2-Leg|9:nonanchor_cap:buddy hield:1>=1",
+    "2026-12-01|STRONG 2-Leg|10:anchor_cap:jaylen wells:1>=1",
+    "2026-12-01|STRONG 2-Leg|11:nonanchor_cap:jalen smith:1>=1",
+    "2026-12-01|STRONG 2-Leg|12:nonanchor_cap:ja morant:1>=1",
+    "2026-12-01|STRONG 2-Leg|13:nonanchor_cap:ayo dosunmu:1>=1",
+    "2026-12-01|NBA Core Flex 3 #2|1:nonanchor_cap:rui hachimura:1>=1",
+    "2026-12-01|NBA Core Power 2 #2|1:nonanchor_cap:scottie barnes:1>=1",
+    "2026-12-01|NFL Core Flex 3 #2|1:nonanchor_cap:emmett johnson:1>=1",
+    "2026-12-01|NFL Core Power 2 #2|1:nonanchor_cap:malachi fields:1>=1",
+    "2026-12-01|NBA1Q 2-Leg Goblin OVER|1:same_prop:dyson daniels::rebounds::OVER",
+    "2026-12-01|NBA1Q 3-Leg Goblin OVER|1:nonanchor_cap:rui hachimura:1>=1"
+  ],
+  "player_slip_cap_dropped": 17,
+  "slate_exposure_snapshot": {
+    "aaron wiggins": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 1,
+      "props": [
+        "aaron wiggins::points::OVER",
+        "aaron wiggins::pts+asts::OVER"
+      ]
+    },
+    "alperen sengun": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "alperen sengun::pts+rebs+asts::OVER"
+      ]
+    },
+    "amen thompson": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "amen thompson::points::OVER"
+      ]
+    },
+    "ayo dosunmu": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "ayo dosunmu::pts+rebs+asts::OVER"
+      ]
+    },
+    "bam adebayo": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "bam adebayo::points::OVER"
+      ]
+    },
+    "blake corum": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "blake corum::rushing_yards::OVER"
+      ]
+    },
+    "brandin podziemski": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "brandin podziemski::points::OVER"
+      ]
+    },
+    "brice sensabaugh": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "brice sensabaugh::pts+rebs::OVER"
+      ]
+    },
+    "buddy hield": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "buddy hield::points::OVER"
+      ]
+    },
+    "cam spencer": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "cam spencer::pts+rebs::OVER"
+      ]
+    },
+    "cedric coward": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "cedric coward::points::OVER"
+      ]
+    },
+    "collin gillespie": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "collin gillespie::rebounds::OVER"
+      ]
+    },
+    "davion mitchell": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "davion mitchell::pts+rebs+asts::OVER"
+      ]
+    },
+    "donovan mitchell": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "donovan mitchell::points::OVER"
+      ]
+    },
+    "dyson daniels": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "dyson daniels::rebounds::OVER"
+      ]
+    },
+    "emmett johnson": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "emmett johnson::rush_rec_yds::OVER"
+      ]
+    },
+    "immanuel quickley": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "immanuel quickley::pts+rebs::OVER"
+      ]
+    },
+    "ivica zubac": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
+    },
+    "ja morant": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "ja morant::points::OVER"
+      ]
+    },
+    "jakob poeltl": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "jakob poeltl::pts+rebs+asts::OVER"
+      ]
+    },
+    "jalen smith": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "jalen smith::pts+rebs+asts::OVER"
+      ]
+    },
+    "james harden": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "james harden::pts+asts::OVER"
+      ]
+    },
+    "jaxson hayes": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "jaxson hayes::rebounds::OVER"
+      ]
+    },
+    "jaylen wells": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "jaylen wells::points::OVER"
+      ]
+    },
+    "jordan goodwin": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "jordan goodwin::pts+rebs+asts::OVER"
+      ]
+    },
+    "karl-anthony towns": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "karl-anthony towns::assists::OVER"
+      ]
+    },
+    "kelly oubre": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 1,
+      "props": [
+        "kelly oubre::points::OVER",
+        "kelly oubre::pts+rebs::OVER"
+      ]
+    },
+    "khalil shakir": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "khalil shakir::receptions::OVER"
+      ]
+    },
+    "lebron james": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "lebron james::pts+rebs::OVER"
+      ]
+    },
+    "malachi fields": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "malachi fields::receiving_yards::OVER"
+      ]
+    },
+    "nickeil alexander-walker": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "nickeil alexander-walker::pts+rebs+asts::OVER"
+      ]
+    },
+    "rui hachimura": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "rui hachimura::pts+rebs+asts::OVER"
+      ]
+    },
+    "scottie barnes": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "scottie barnes::points::OVER"
+      ]
+    },
+    "tre jones": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "tre jones::points::OVER"
+      ]
+    },
+    "tyler bass": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "tyler bass::kicking_points::OVER"
+      ]
+    },
+    "vj edgecombe": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "vj edgecombe::pts+rebs+asts::OVER"
+      ]
+    },
+    "yaxel lendeborg": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "yaxel lendeborg::rebounds::OVER"
+      ]
+    }
+  },
+  "player_slip_cap": 2,
+  "run_id": "20261201_111623_978969",
+  "schedule_gate_blocked": 2,
+  "preferred_min_payout_x": 1.5,
+  "short_floor_hard_x": 1.5,
+  "short_floor_high_p_win": 0.7,
+  "run_source": "pipeline_live_snapshot",
+  "run_archived_at": "2026-12-01T11:24:06.285669+00:00"
+}

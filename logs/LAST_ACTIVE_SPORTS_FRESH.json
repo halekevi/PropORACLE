@@ -1,14 +1,14 @@
 {
   "ok": true,
-  "today_et": "2026-11-29",
+  "today_et": "2026-12-01",
   "slate_path": "H:\\PropORACLE_main_cp\\ui_runner\\templates\\slate_latest.json",
-  "slate_date": "2026-11-29",
-  "slate_generated_at": "2026-11-29 14:42:42 UTC",
+  "slate_date": "2026-12-01",
+  "slate_generated_at": "2026-12-01 21:40:47 UTC",
   "pipeline_status": {
-    "cbb": "no_slate",
-    "cfb": "no_slate",
+    "cbb": "complete",
+    "cfb": "complete",
     "cfb1h": "no_slate",
-    "golf": "no_slate",
+    "golf": "complete",
     "mlb": "off_season",
     "nba": "complete",
     "nba1h": "complete",
@@ -53,64 +53,66 @@
     },
     "soccer": {
       "badge": "FRESH",
-      "rows": 2469,
-      "modified_et": "2026-11-29",
-      "modified_utc": "2026-11-29 14:42:42",
-      "game_day_target": "2026-11-29",
+      "rows": 653,
+      "modified_et": "2026-12-01",
+      "modified_utc": "2026-12-01 21:40:47",
+      "game_day_target": "2026-12-01",
       "game_day": true
     },
     "tennis": {
       "badge": "FRESH",
-      "rows": 25,
-      "modified_et": "2026-11-29",
-      "modified_utc": "2026-11-29 14:42:42",
-      "game_day_target": "2026-11-29",
+      "rows": 222,
+      "modified_et": "2026-12-01",
+      "modified_utc": "2026-12-01 21:40:47",
+      "game_day_target": "2026-12-01",
       "game_day": true
     },
     "nba": {
       "badge": "FRESH",
-      "rows": 7227,
-      "modified_et": "2026-11-29",
-      "modified_utc": "2026-11-29 14:42:42",
-      "game_day_target": "2026-11-29"
+      "rows": 5606,
+      "modified_et": "2026-12-01",
+      "modified_utc": "2026-12-01 21:40:47",
+      "game_day_target": "2026-12-01"
     },
     "nba1h": {
       "badge": "FRESH",
-      "rows": 62,
-      "modified_et": "2026-11-29",
-      "modified_utc": "2026-11-29 14:42:42",
-      "game_day_target": "2026-11-29",
+      "rows": 112,
+      "modified_et": "2026-12-01",
+      "modified_utc": "2026-12-01 21:40:47",
+      "game_day_target": "2026-12-01",
       "game_day": true
     },
     "nba1q": {
       "badge": "FRESH",
-      "rows": 759,
-      "modified_et": "2026-11-29",
-      "modified_utc": "2026-11-29 14:42:42",
-      "game_day_target": "2026-11-29",
+      "rows": 648,
+      "modified_et": "2026-12-01",
+      "modified_utc": "2026-12-01 21:40:47",
+      "game_day_target": "2026-12-01",
       "game_day": true
     },
     "nhl": {
       "badge": "FRESH",
-      "rows": 470,
-      "modified_et": "2026-11-29",
-      "modified_utc": "2026-11-29 14:42:42",
-      "game_day_target": "2026-11-29",
+      "rows": 2090,
+      "modified_et": "2026-12-01",
+      "modified_utc": "2026-12-01 21:40:47",
+      "game_day_target": "2026-12-01",
       "game_day": true
     },
     "nfl": {
-      "badge": "FRESH",
-      "rows": 5656,
-      "modified_et": "2026-11-29",
-      "modified_utc": "2026-11-29 14:42:42",
-      "game_day_target": "2026-11-29",
-      "game_day": true
+      "badge": "STALE",
+      "rows": 1709,
+      "modified_et": "2026-12-01",
+      "modified_utc": "2026-12-01 21:40:47",
+      "game_day_target": "2026-12-01",
+      "game_day": false
     }
   },
-  "bad": [],
-  "fresh_count": 7,
+  "bad": [
+    "nfl"
+  ],
+  "fresh_count": 6,
   "total_active": 7,
   "min_fresh": 5,
-  "slip_count": 20,
-  "message": "OK: all expected active sports FRESH"
+  "slip_count": 12,
+  "message": "OK: publishing with 6/7 fresh (skipped: nfl)"
 }

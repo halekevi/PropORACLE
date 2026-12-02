@@ -374,12 +374,14 @@ $NHLRunOutDir = Join-Path $OutDir "nhl"
 $SoccerRunOutDir = Join-Path $OutDir "soccer"
 $TennisRunOutDir = Join-Path $OutDir "tennis"
 $GolfRunOutDir = Join-Path $OutDir "golf"
+$EuroGolfRunOutDir = Join-Path $OutDir "eurogolf"
 $MLBRunOutDir = Join-Path $OutDir "mlb"
 $NFLRunOutDir = Join-Path $OutDir "nfl"
 $CBBRunOutDir = Join-Path $OutDir "cbb"
 $WCBBRunOutDir = Join-Path $OutDir "wcbb"
 $CFBRunOutDir = Join-Path $OutDir "cfb"
 $CFB1HRunOutDir = Join-Path $OutDir "cfb1h"
+$NHL1PRunOutDir = Join-Path $OutDir "nhl1p"
 $CanonicalOutDir = Join-Path $OutDir "canonical"
 $CanonicalPlatformUiDir = Join-Path $CanonicalOutDir "platform_ui"
 $CanonicalMobileAppDir = Join-Path $CanonicalOutDir "mobile_app"
@@ -396,12 +398,14 @@ if (-not (Test-Path $NHLRunOutDir)) { New-Item -ItemType Directory -Force -Path 
 if (-not (Test-Path $SoccerRunOutDir)) { New-Item -ItemType Directory -Force -Path $SoccerRunOutDir | Out-Null }
 if (-not (Test-Path $TennisRunOutDir)) { New-Item -ItemType Directory -Force -Path $TennisRunOutDir | Out-Null }
 if (-not (Test-Path $GolfRunOutDir)) { New-Item -ItemType Directory -Force -Path $GolfRunOutDir | Out-Null }
+if (-not (Test-Path $EuroGolfRunOutDir)) { New-Item -ItemType Directory -Force -Path $EuroGolfRunOutDir | Out-Null }
 if (-not (Test-Path $MLBRunOutDir)) { New-Item -ItemType Directory -Force -Path $MLBRunOutDir | Out-Null }
 if (-not (Test-Path $NFLRunOutDir)) { New-Item -ItemType Directory -Force -Path $NFLRunOutDir | Out-Null }
 if (-not (Test-Path $CBBRunOutDir)) { New-Item -ItemType Directory -Force -Path $CBBRunOutDir | Out-Null }
 if (-not (Test-Path $WCBBRunOutDir)) { New-Item -ItemType Directory -Force -Path $WCBBRunOutDir | Out-Null }
 if (-not (Test-Path $CFBRunOutDir)) { New-Item -ItemType Directory -Force -Path $CFBRunOutDir | Out-Null }
 if (-not (Test-Path $CFB1HRunOutDir)) { New-Item -ItemType Directory -Force -Path $CFB1HRunOutDir | Out-Null }
+if (-not (Test-Path $NHL1PRunOutDir)) { New-Item -ItemType Directory -Force -Path $NHL1PRunOutDir | Out-Null }
 if (-not (Test-Path $CanonicalOutDir)) { New-Item -ItemType Directory -Force -Path $CanonicalOutDir | Out-Null }
 if (-not (Test-Path $CanonicalPlatformUiDir)) { New-Item -ItemType Directory -Force -Path $CanonicalPlatformUiDir | Out-Null }
 if (-not (Test-Path $UiDataDir)) { New-Item -ItemType Directory -Force -Path $UiDataDir | Out-Null }

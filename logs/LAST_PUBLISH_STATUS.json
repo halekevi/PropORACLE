@@ -1,7 +1,7 @@
 {
-  "ok": true,
-  "at": "2026-11-29 17:05:53",
-  "stage": "published",
-  "reason": "",
-  "last_ok_at": "2026-11-29 17:05:53"
+  "ok": false,
+  "at": "2026-12-01 17:21:39",
+  "stage": "nba-slate-coverage",
+  "reason": "NBA/NBA1H/NBA1Q slate missing step1 teams after republish; refusing live publish",
+  "last_ok_at": "2026-12-01 07:20:50"
 }

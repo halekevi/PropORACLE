@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T22:04:53.955192+00:00",
+  "generated_at": "2026-12-01T22:21:16.364774+00:00",
   "scope": "Standard + Goblin only (Demons excluded)",
   "notes": [
     "observed = measured Min Guarantee (prefer live_cdp over historical)",
@@ -9,10 +9,10 @@
   ],
   "summary": {
     "n_cells": 257,
-    "n_observed": 77,
-    "n_extrapolated": 180,
-    "n_live_cdp": 51,
-    "n_evidence_rows": 281
+    "n_observed": 78,
+    "n_extrapolated": 179,
+    "n_live_cdp": 53,
+    "n_evidence_rows": 283
   },
   "board_delta_bins": [
     0.5,
@@ -740,9 +740,9 @@
       "n_g": 1,
       "composition": "2S+1G+0D",
       "goblin_delta_sig": "0.5",
-      "power_min_x": 5.5913,
-      "min_x": 5.5913,
-      "max_x": 5.5913,
+      "power_min_x": 5.0971,
+      "min_x": 5.0971,
+      "max_x": 5.0971,
       "n_samples": 0,
       "n_live": 0,
       "source": "extrapolated",
@@ -751,7 +751,7 @@
       "peer_means": [
         1.0,
         1.5,
-        2.5
+        2.0
       ],
       "status": "extrapolated"
     },
@@ -776,13 +776,13 @@
       "n_g": 1,
       "composition": "2S+1G+0D",
       "goblin_delta_sig": "1.5",
-      "power_min_x": 5.5,
-      "min_x": 5.5,
-      "max_x": 5.5,
+      "power_min_x": 5.0,
+      "min_x": 5.0,
+      "max_x": 5.0,
       "n_samples": 1,
-      "n_live": 0,
-      "source": "historical",
-      "confidence": "low",
+      "n_live": 1,
+      "source": "live_cdp",
+      "confidence": "high",
       "status": "observed"
     },
     {
@@ -791,20 +791,14 @@
       "n_g": 1,
       "composition": "2S+1G+0D",
       "goblin_delta_sig": "2",
-      "power_min_x": 5.0771,
-      "min_x": 5.0771,
-      "max_x": 5.0771,
-      "n_samples": 0,
-      "n_live": 0,
-      "source": "extrapolated",
-      "confidence": "medium",
-      "method": "peer_mean_delta_fit",
-      "peer_means": [
-        1.5,
-        2.5,
-        1.0
-      ],
-      "status": "extrapolated"
+      "power_min_x": 4.0,
+      "min_x": 4.0,
+      "max_x": 4.0,
+      "n_samples": 1,
+      "n_live": 1,
+      "source": "live_cdp",
+      "confidence": "high",
+      "status": "observed"
     },
     {
       "n_legs": 3,
@@ -827,9 +821,9 @@
       "n_g": 1,
       "composition": "2S+1G+0D",
       "goblin_delta_sig": "3",
-      "power_min_x": 4.7343,
-      "min_x": 4.7343,
-      "max_x": 4.7343,
+      "power_min_x": 4.4794,
+      "min_x": 4.4794,
+      "max_x": 4.4794,
       "n_samples": 0,
       "n_live": 0,
       "source": "extrapolated",
@@ -837,28 +831,7 @@
       "method": "peer_mean_delta_fit",
       "peer_means": [
         2.5,
-        1.5,
-        1.0
-      ],
-      "status": "extrapolated"
-    },
-    {
-      "n_legs": 3,
-      "n_s": 2,
-      "n_g": 1,
-      "composition": "2S+1G+0D",
-      "goblin_delta_sig": "3.5",
-      "power_min_x": 4.5629,
-      "min_x": 4.5629,
-      "max_x": 4.5629,
-      "n_samples": 0,
-      "n_live": 0,
-      "source": "extrapolated",
-      "confidence": "low",
-      "method": "peer_mean_delta_fit",
-      "peer_means": [
-        2.5,
-        5.0,
+        2.0,
         1.5
       ],
       "status": "extrapolated"
@@ -868,10 +841,31 @@
       "n_s": 2,
       "n_g": 1,
       "composition": "2S+1G+0D",
+      "goblin_delta_sig": "3.5",
+      "power_min_x": 4.3559,
+      "min_x": 4.3559,
+      "max_x": 4.3559,
+      "n_samples": 0,
+      "n_live": 0,
+      "source": "extrapolated",
+      "confidence": "medium",
+      "method": "peer_mean_delta_fit",
+      "peer_means": [
+        2.5,
+        2.0,
+        5.0
+      ],
+      "status": "extrapolated"
+    },
+    {
+      "n_legs": 3,
+      "n_s": 2,
+      "n_g": 1,
+      "composition": "2S+1G+0D",
       "goblin_delta_sig": "4",
-      "power_min_x": 4.3915,
-      "min_x": 4.3915,
-      "max_x": 4.3915,
+      "power_min_x": 4.2324,
+      "min_x": 4.2324,
+      "max_x": 4.2324,
       "n_samples": 0,
       "n_live": 0,
       "source": "extrapolated",
@@ -890,9 +884,9 @@
       "n_g": 1,
       "composition": "2S+1G+0D",
       "goblin_delta_sig": "4.5",
-      "power_min_x": 4.2201,
-      "min_x": 4.2201,
-      "max_x": 4.2201,
+      "power_min_x": 4.1088,
+      "min_x": 4.1088,
+      "max_x": 4.1088,
       "n_samples": 0,
       "n_live": 0,
       "source": "extrapolated",
@@ -941,9 +935,9 @@
       "n_g": 1,
       "composition": "2S+1G+0D",
       "goblin_delta_sig": "6",
-      "power_min_x": 3.7058,
-      "min_x": 3.7058,
-      "max_x": 3.7058,
+      "power_min_x": 3.7382,
+      "min_x": 3.7382,
+      "max_x": 3.7382,
       "n_samples": 0,
       "n_live": 0,
       "source": "extrapolated",

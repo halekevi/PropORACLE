@@ -41,6 +41,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 219209,5177736,356,ben humrichous,ILL,name_team,2026-03-16
 219212,5214642,356,tomislav ivisic,ILL,name_team,2026-03-20
 219387,4432737,12,jaden bradley,ARIZ,name_team,2026-03-20
+219388,4895783,275,nolan winter,WIS,name_team,2026-12-01
 219629,4894445,2250,braden huff,GONZ,name_team,2026-11-27
 219722,5060708,194,john mobley,OSU,name_team,2026-03-16
 219869,4684269,356,kylan boswell,ILL,name_team,2026-03-16
@@ -66,6 +67,9 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 223419,5105841,2633,felix okpara,TENN,name_team,2026-03-20
 223432,4838721,238,tyler nickel,VAN,name_team,2026-03-15
 223601,5105794,26,skyy clark,UCLA,name_team,2026-03-16
+223992,5240185,130,syla swords,MICH,name_team,2026-11-30
+223993,5240183,130,olivia olson,MICH,name_team,2026-11-30
+224009,5240245,222,jasmine bascoe,VILL,name_team,2026-12-01
 224015,5239592,41,sarah strong,CONN,name_team,2026-11-28
 224284,5175792,251,madison booker,TEX,name_team,2026-11-29
 224301,5175965,264,sayvia sellers,WASH,name_team,2026-11-29
@@ -78,6 +82,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 224757,4872740,127,coen carr,MSU,name_team,2026-03-16
 225269,5060700,248,joseph tugler,HOU,name_team,2026-03-16
 225279,5108141,12,anthony dell orso,ARIZ,name_team,2026-03-16
+225451,5240195,158,britt prince,NEB,name_team,2026-12-01
 226186,5037881,142,trent pierce,MIZZ,name_only,2026-03-20
 226450,5044426,2305,flory bidunga,KU,name_team,2026-03-20
 226787,5183925,58,cj brown,USF,name_team,2026-03-16
@@ -128,6 +133,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 276719,5175737,130,yaxel lendeborg,MICH,name_team,2026-03-15
 276735,5105643,2305,tre white,KU,name_team,2026-03-16
 276739,5142609,154,juke harris,WAKE,name_team,2026-03-22
+276779,4685673,259,amani hansberry,VT,name_team,2026-12-01
 276867,5177211,2294,alvaro folgueiras,IOWA,name_team,2026-03-16
 276868,5241364,2294,bennett stirtz,IOWA,name_team,2026-03-16
 276869,5176283,2294,cam manyawu,IOWA,name_team,2026-03-16
@@ -172,9 +178,11 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 278364,5149077,248,kingston flemings,HOU,name_team,2026-03-20
 278369,5093142,2633,j p estrella,TENN,name_team,2026-03-20
 278374,5239838,251,matas vokietaitis,TEX,name_team,2026-03-20
+278450,5240175,2294,ava heiden,IOWA,name_team,2026-12-01
 278460,5241273,239,obi agbim,BAY,name_team,2026-04-01
 278461,5095152,239,tounde yessoufou,BAY,name_team,2026-04-04
 278600,5165276,61,jeremiah wilkinson,UGA,name_team,2026-03-16
+278821,5175809,164,tariq francis,RUTG,name_team,2026-12-01
 278847,5238207,96,collin chandler,UK,name_team,2026-03-20
 278850,5106261,2390,ernest udeh,MIA,name_team,2026-03-16
 278851,5105798,2390,malik reneau,MIA,name_team,2026-03-16
@@ -204,6 +212,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 279767,5241363,2294,tavion banks,IOWA,name_team,2026-03-16
 279778,5107508,2724,kenyon giles,WICH,name_team,2026-03-15
 279786,5176140,2724,karon boyd,WICH,name_team,2026-03-15
+279823,5177904,218,kaylah turner,TEM,name_team,2026-12-01
 279831,5240169,356,berry wallace,ILL,name_team,2026-11-29
 280048,5174983,130,aday mara,MICH,name_team,2026-03-15
 280063,5103589,2628,brock harding,TCU,name_team,2026-03-16
@@ -244,6 +253,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 281187,5176237,167,deyton albury,UNM,name_team,2026-03-21
 281223,5174388,2603,gabby casey,JOES,name_team,2026-11-29
 281228,5174408,120,oluchi okananwa,MD,name_team,2026-11-28
+281232,5238283,2294,chazadi wright,IOWA,name_team,2026-12-01
 281355,5107904,2272,rob martin,HP,name_only,2026-03-16
 281364,5107312,2641,lejuan watts,TTU,name_team,2026-03-16
 281379,5106877,62,dre bullock,HAW,name_team,2026-03-16
@@ -253,6 +263,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 282014,5239666,264,avery howell,WASH,name_team,2026-11-29
 282037,5105464,258,dallin hall,UVA,name_team,2026-03-21
 282062,4433596,277,chance moore,WVU,name_team,2026-04-04
+282210,4607456,277,gia cooke,WVU,name_team,2026-11-30
 282245,5079838,66,blake buchanan,ISU,name_team,2026-03-16
 282248,5105658,2599,dylan darling,SJU,name_team,2026-03-16
 282286,5175007,356,andrej stojakovic,ILL,name_team,2026-03-16
@@ -261,17 +272,22 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 282541,4711259,2439,dra gibbs lawhorn,UNLV,name_team,2026-03-22
 282542,4703899,2439,howie fleming,UNLV,name_team,2026-03-22
 282694,5242130,2335,brett decker,LIB,name_team,2026-03-21
+282697,5312025,213,ivan juric,PSU,name_team,2026-12-01
 282698,5313012,2250,mario saint supery,GONZ,name_team,2026-03-16
+282717,5311523,145,ilias kamardine,MISS,name_team,2026-11-30
 282807,5311551,120,addi mack,MD,name_team,2026-11-28
 282970,5248302,66,killyan toure,ISU,name_team,2026-03-16
 283074,4873181,153,jarin stevenson,UNC,name_team,2026-11-27
 283244,5177690,2440,corey camper,NEV,name_team,2026-03-21
 283245,5176317,2440,elijah price,NEV,name_team,2026-03-21
 283248,5106706,2440,tayshawn comer,NEV,name_team,2026-03-21
+283408,5175751,2306,taryn sides,KSU,name_team,2026-12-01
+283409,5209792,2306,nastja claessens,KSU,name_team,2026-12-01
 283417,5114350,238,ak okereke,VAN,name_team,2026-03-15
 283419,5106600,2168,jordan derkack,DAY,name_team,2026-03-15
 283433,5311530,245,ruben dominguez,TXAM,name_only,2026-03-21
 283909,5101849,96,malachi moreno,UK,name_team,2026-03-20
+283919,4873105,259,ben hammond,VT,name_team,2026-12-01
 284818,5241690,58,josh omojafo,USF,name_team,2026-03-15
 284831,5176273,328,karson templin,USU,name_team,2026-03-20
 285201,4702158,2856,martel williams,CBU,name_team,2026-03-16
@@ -282,6 +298,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 286880,5101648,2633,bishop boswell,TENN,name_team,2026-03-20
 286915,5196916,41,braylon mullins,CONN,name_team,2026-03-16
 287004,5174954,12,motiejus krivas,ARIZ,name_team,2026-03-16
+287138,4711304,26,xavier booker,UCLA,name_team,2026-12-01
 287582,5313924,21,elzie harrington,SDSU,name_team,2026-11-27
 287583,5311896,12,ivan kharchenkov,ARIZ,name_team,2026-03-20
 289283,5195079,328,adlan elamin,USU,name_team,2026-03-16
@@ -323,9 +340,11 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 292402,5221321,2641,jaylen petty,TTU,name_team,2026-03-16
 292417,4432196,142,jayden stone,MIZZ,name_only,2026-03-20
 294185,5105855,251,camden heide,TEX,name_team,2026-03-24
+294552,5254316,257,aiden argabright,RICH,name_team,2026-12-01
 294553,5239707,139,amari mccottry,SLU,name_team,2026-11-29
 294719,5196920,269,adrien stevens,MARQ,name_team,2026-11-27
 295086,5313914,2440,vaughn weems,NEV,name_team,2026-03-21
+295221,5144099,145,patton pinkins,MISS,name_team,2026-11-30
 295291,5119063,2440,kaleb lowery,NEV,name_team,2026-03-24
 295348,5176787,2250,emmanuel innocenti,GONZ,name_team,2026-03-16
 295349,4683147,2250,jalen warley,GONZ,name_team,2026-03-20
@@ -429,6 +448,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 308118,5108909,350,greedy williams,UNCW,name_team,2026-03-21
 308119,4838717,350,patrick wessler,UNCW,name_team,2026-03-21
 308120,4897474,2460,ben schwieger,UNI,name_team,2026-03-20
+308298,5240196,158,amiah hargrove,NEB,name_team,2026-12-01
 308322,4897478,2287,landon wolf,ILST,name_team,2026-03-22
 308526,5037878,258,ugonna onyenso,UVA,name_team,2026-03-20
 308538,4873086,248,mercy miller,HOU,name_team,2026-03-23
@@ -445,6 +465,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 310701,5196914,2633,amari evans,TENN,name_team,2026-03-29
 310702,5142710,2633,dewayne brown,TENN,name_team,2026-03-29
 310703,5311527,2633,ethan burg,TENN,name_team,2026-03-29
+358345,5312737,222,kennedy henry,VILL,name_team,2026-12-01
 360290,4873093,99,dedan thomas,HOU,name_only,2026-11-19
 360293,5108093,2309,delrecco gillespie,HOU,name_only,2026-11-19
 360315,5101660,248,chase mccarty,HOU,name_team,2026-11-19
@@ -452,11 +473,14 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 360769,5144153,61,kareem stagg,UGA,name_team,2026-11-27
 360838,4873184,84,aiden sherrell,IU,map_transfer,2026-11-20
 360839,5060730,84,jaeden mustaf,IU,map_transfer,2026-11-20
+360916,5107451,277,zahirah walton,WVU,name_team,2026-11-30
+360917,5175019,277,skylar forbes,WVU,name_team,2026-11-30
 360922,5239469,2628,jadyn wooten,TCU,name_team,2026-11-28
 360923,5238302,2628,lanie grant,TCU,name_team,2026-11-28
 361542,5313054,265,ace glass,VAN,name_only,2026-11-19
 361543,5174982,158,berke buyuktuncel,VAN,name_only,2026-11-19
 361544,5095154,2,sebastian williams adams,VAN,name_only,2026-11-19
+361587,5238284,2294,dani carnegie,IOWA,name_team,2026-12-01
 361588,5455715,66,tjasa turnsek,ISU,name_team,2026-11-29
 361589,5178496,66,mya babbitt,ISU,name_team,2026-11-29
 361591,5455214,41,jovana popovic,CONN,name_team,2026-11-28
@@ -467,11 +491,14 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 362477,5101664,221,nojus indrusaitis,CAL,name_only,2026-11-19
 362667,4873107,84,darren harris,IU,map_transfer,2026-11-20
 362668,5101623,84,markus burton,IU,map_transfer,2026-11-20
+362675,5242465,2641,destinee hooks,TTU,name_team,2026-12-01
+362676,5457361,2641,ambrosia cole,TTU,name_team,2026-12-01
 363041,4897438,2509,trey kaufman renn,KU,name_only,2026-11-19
 363270,5454842,96,ajsa sivka,UK,name_team,2026-11-28
 363271,5175870,251,breya cunningham,TEX,name_team,2026-11-29
 363272,5239081,145,jada richard,MISS,name_team,2026-11-29
 363516,5239704,26,elina aarnisalo,UCLA,name_team,2026-11-29
+363848,5234749,164,lino mark,RUTG,name_team,2026-12-01
 364323,5456429,30,saniyah hall,USC,name_team,2026-11-29
 364324,5238300,97,zamareya jones,LOU,name_team,2026-11-29
 365310,5311604,344,favour nwaedozi,MSST,name_team,2026-11-28
@@ -490,6 +517,9 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 369905,5239840,25,mantas kocanas,CAL,name_team,2026-11-28
 369906,5239840,25,mantas kocanas,CAL,name_team,2026-11-28
 369991,5105734,26,timea gardiner,UCLA,name_team,2026-11-29
+370388,5311699,218,shayla smith,TEM,name_team,2026-12-01
+370389,5462404,5,hailey jackson,UAB,name_team,2026-12-01
+370390,5175710,158,natalie potts,NEB,name_team,2026-12-01
 88130,5105837,194,bruce thornton,OSU,name_team,2026-03-16
 88238,5105853,2509,fletcher loyer,PUR,name_team,2026-03-15
 88458,4698719,8,trevon brazile,ARK,name_team,2026-03-15

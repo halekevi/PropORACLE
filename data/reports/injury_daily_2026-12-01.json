@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01",
+  "n_latest": 1302,
+  "n_board_affected": 11314,
+  "top2_out": {},
+  "n_minutes_opp": 6414,
+  "sports": {
+    "CFB": 3,
+    "MLB": 144,
+    "NBA": 190,
+    "NFL": 800,
+    "NHL": 121,
+    "WNBA": 44
+  }
+}

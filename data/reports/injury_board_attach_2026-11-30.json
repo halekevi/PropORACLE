@@ -1,0 +1,262 @@
+{
+  "n_board": 7849,
+  "n_matched": 656,
+  "n_unmatched_log": 7193,
+  "n_out": 12,
+  "n_soft_flag": 95,
+  "n_stale": 7193,
+  "n_minutes_opp": 3885,
+  "injuries_csv": "H:\\PropORACLE_main_cp\\data\\injuries\\injuries_latest.csv",
+  "unmatched_sample": [
+    {
+      "sport": "NBA",
+      "player": "Stephon Castle",
+      "team": "SAS",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Devin Vassell",
+      "team": "SAS",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Moussa Diabat\u00e9",
+      "team": "CHA",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Kevin Durant",
+      "team": "HOU",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Trey Murphy III",
+      "team": "NOP",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Neemias Queta",
+      "team": "BOS",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Jabari Smith Jr.",
+      "team": "HOU",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Austin Reaves",
+      "team": "LAL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Reed Sheppard",
+      "team": "HOU",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "DeMar DeRozan",
+      "team": "DEN",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Christian Braun",
+      "team": "DEN",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Kenrich Williams",
+      "team": "OKC",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Herbert Jones",
+      "team": "NOP",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Quentin Grimes",
+      "team": "LAL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Paul George",
+      "team": "BOS",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Luka Don\u010di\u0107",
+      "team": "LAL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Derrick White",
+      "team": "BOS",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Kevin Durant",
+      "team": "HOU",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Danny Wolf",
+      "team": "BKN",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Ajay Mitchell",
+      "team": "OKC",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Jabari Smith Jr.",
+      "team": "HOU",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Nikola Joki\u0107",
+      "team": "DEN",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Grayson Allen",
+      "team": "CHA",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Alex Caruso",
+      "team": "OKC",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Sion James",
+      "team": "CHA",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Trae Young",
+      "team": "WAS",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Alex Caruso",
+      "team": "OKC",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Kenrich Williams",
+      "team": "OKC",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Christian Braun",
+      "team": "DEN",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Stephon Castle",
+      "team": "SAS",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Payton Pritchard",
+      "team": "BOS",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Dylan Harper",
+      "team": "SAS",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Yves Missi",
+      "team": "NOP",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Bennett Stirtz",
+      "team": "OKC",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Naji Marshall",
+      "team": "DAL",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Stephon Castle",
+      "team": "SAS",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Day'Ron Sharpe",
+      "team": "BKN",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Dylan Harper",
+      "team": "SAS",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Tari Eason",
+      "team": "HOU",
+      "reason": "no_injury_row"
+    },
+    {
+      "sport": "NBA",
+      "player": "Bilal Coulibaly",
+      "team": "WAS",
+      "reason": "no_injury_row"
+    }
+  ],
+  "sources": {
+    "NBA": "outputs\\2026-11-30\\step8_nba_direction_clean_2026-11-30.xlsx",
+    "NFL": "outputs\\2026-11-30\\nfl\\step8_nfl_direction_clean.xlsx",
+    "NHL": "outputs\\2026-11-30\\nhl\\step8_nhl_direction_clean.xlsx",
+    "CFB": "outputs\\2026-11-30\\cfb\\step8_cfb_direction_clean.xlsx",
+    "CBB": "outputs\\2026-11-30\\cbb\\step8_cbb_direction_clean.xlsx",
+    "SOCCER": "outputs\\2026-11-30\\soccer\\step8_soccer_direction_clean.xlsx",
+    "TENNIS": "outputs\\2026-11-30\\tennis\\step8_tennis_direction_clean.xlsx"
+  },
+  "date": "2026-11-30"
+}

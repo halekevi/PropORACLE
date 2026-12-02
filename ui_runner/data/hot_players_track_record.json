@@ -1,43 +1,757 @@
 {
-  "updated_at": "2026-09-11T09:10:36.956792Z",
-  "days_tracked": 10,
+  "updated_at": "2026-12-01T10:17:21.937918Z",
+  "days_tracked": 30,
   "aggregate": {
-    "hit": 2,
-    "miss": 0,
-    "void": 0,
+    "hit": 3,
+    "miss": 4,
+    "void": 2,
     "push": 0,
     "pending": 0,
-    "no_match": 47,
-    "total": 49
+    "no_match": 194,
+    "total": 203
   },
-  "aggregate_hit_rate": 1.0,
+  "aggregate_hit_rate": 0.4286,
   "recent": [
     {
-      "slate_date": "2026-09-10",
-      "graded_at": "2026-09-11T09:10:36.887124Z",
+      "slate_date": "2026-11-30",
+      "graded_at": "2026-12-01T10:17:21.826265Z",
       "summary": {
         "hit": 0,
         "miss": 0,
         "void": 0,
         "push": 0,
         "pending": 0,
-        "no_match": 2,
-        "total": 2
+        "no_match": 5,
+        "total": 5
       },
       "hit_rate": null,
       "decided": 0,
       "results": [
         {
-          "player": "Cam Smith",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7308,
+          "player": "Day'Ron Sharpe",
+          "sport": "NBA",
+          "tier": "high",
+          "hit_rate": 0.7619,
           "display_prop": {
             "prop_type": "All Overs",
             "direction": "OVER",
-            "hits": 18,
+            "hits": 39,
+            "total": 49,
+            "hit_rate": 0.7959
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Julius Randle",
+          "sport": "NBA",
+          "tier": "high",
+          "hit_rate": 0.7246,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 39,
+            "total": 51,
+            "hit_rate": 0.7647
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Mikel Brown Jr.",
+          "sport": "NBA",
+          "tier": "high",
+          "hit_rate": 0.7059,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 25,
+            "total": 32,
+            "hit_rate": 0.7812
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Alex Caruso",
+          "sport": "NBA",
+          "tier": "medium",
+          "hit_rate": 0.7027,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 24,
+            "total": 29,
+            "hit_rate": 0.8276
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Colben Landrew",
+          "sport": "CBB",
+          "tier": "low",
+          "hit_rate": 0.8947,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 12,
+            "total": 13,
+            "hit_rate": 0.9231
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-11-10",
+      "graded_at": "2026-11-11T09:10:12.368980Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 0,
+        "total": 0
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": []
+    },
+    {
+      "slate_date": "2026-10-22",
+      "graded_at": "2026-10-23T09:25:33.404702Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 3,
+        "total": 3
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Alexandra Eala",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 12,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Philip Broberg",
+          "sport": "NHL",
+          "tier": "low",
+          "hit_rate": 0.7143,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 12,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Pierre-Hugues Herbert",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7,
+          "display_prop": {
+            "prop_type": "Total Games",
+            "direction": "OVER",
+            "hits": 4,
+            "total": 7,
+            "hit_rate": 0.5714
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-21",
+      "graded_at": "2026-10-22T10:47:58.954283Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 6,
+        "total": 6
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Jordin Canada",
+          "sport": "WNBA",
+          "tier": "high",
+          "hit_rate": 0.7627,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 37,
+            "total": 42,
+            "hit_rate": 0.881
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Tiffany Hayes",
+          "sport": "WNBA",
+          "tier": "medium",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 23,
+            "total": 27,
+            "hit_rate": 0.8519
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Veronica Burton",
+          "sport": "WNBA",
+          "tier": "high",
+          "hit_rate": 0.7222,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 28,
+            "total": 36,
+            "hit_rate": 0.7778
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Gabriel Fern\u00e1ndez",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8462,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 13,
+            "hit_rate": 0.8462
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Polina Kudermetova",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7692,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 13,
+            "hit_rate": 0.7692
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Alexandra Eala",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7143,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 14,
+            "hit_rate": 0.7143
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-20",
+      "graded_at": "2026-10-21T09:35:35.235826Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 3,
+        "total": 3
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Polina Kudermetova",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7692,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 13,
+            "hit_rate": 0.7692
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Cameron Norrie",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 12,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Peyton Stearns",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 12,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-18",
+      "graded_at": "2026-10-19T09:06:03.826019Z",
+      "summary": {
+        "hit": 0,
+        "miss": 1,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 16,
+        "total": 17
+      },
+      "hit_rate": 0.0,
+      "decided": 1,
+      "results": [
+        {
+          "player": "James Cook III",
+          "sport": "NFL",
+          "tier": "medium",
+          "hit_rate": 0.8438,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "UNDER",
+            "hits": 8,
+            "total": 8,
+            "hit_rate": 1.0
+          },
+          "slate_line": 67.5,
+          "slate_pick_type": "Standard",
+          "team": "BUF",
+          "opp": "LV",
+          "result": "MISS",
+          "actual": 58.0,
+          "line": 6.5,
+          "margin": -51.5,
+          "void_reason": "",
+          "grade_source": "graded_props"
+        },
+        {
+          "player": "Brayan Rocchio",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.84,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 23,
+            "hit_rate": 0.8261
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Kenneth Walker III",
+          "sport": "NFL",
+          "tier": "high",
+          "hit_rate": 0.8136,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 8,
+            "hit_rate": 0.875
+          },
+          "slate_line": 9.5,
+          "slate_pick_type": "Standard",
+          "team": "KC",
+          "opp": "LAC",
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Patrick Bailey",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7037,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
             "total": 25,
-            "hit_rate": 0.72
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Harrison Butker",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 1.0,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 8,
+            "hit_rate": 1.0
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Devaughn Vele",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.9333,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 11,
+            "hit_rate": 1.0
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Kalif Raymond",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.9231,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 8,
+            "hit_rate": 1.0
+          },
+          "slate_line": 29.5,
+          "slate_pick_type": "Standard",
+          "team": "CHI",
+          "opp": "ATL",
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Chris Godwin Jr.",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.8571,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "UNDER",
+            "hits": 4,
+            "total": 5,
+            "hit_rate": 0.8
+          },
+          "slate_line": 96.5,
+          "slate_pick_type": "Standard",
+          "team": "TB",
+          "opp": "PIT",
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Jalen Coker",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.8571,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 8,
+            "hit_rate": 0.875
+          },
+          "slate_line": 39.5,
+          "slate_pick_type": "Standard",
+          "team": "CAR",
+          "opp": "PHI",
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Parker Washington",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.8571,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 8,
+            "hit_rate": 1.0
+          },
+          "slate_line": 39.5,
+          "slate_pick_type": "Standard",
+          "team": "JAC",
+          "opp": "HOU",
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Liudmila Samsonova",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.8182,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 11,
+            "hit_rate": 0.8182
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Viktorija Golubic",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7857,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 14,
+            "hit_rate": 0.7857
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Cameron Norrie",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 12,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Peyton Stearns",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 12,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Hugo Bolin",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7273,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 11,
+            "hit_rate": 0.7273
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Alexandra Eala",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7143,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 14,
+            "hit_rate": 0.7143
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Rafael Jodar",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7143,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 13,
+            "hit_rate": 0.7692
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-17",
+      "graded_at": "2026-10-18T09:07:32.971056Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 16,
+        "total": 16
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Brayan Rocchio",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.84,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 23,
+            "hit_rate": 0.8261
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Patrick Bailey",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7037,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Bryce Underwood",
+          "sport": "CFB",
+          "tier": "low",
+          "hit_rate": 0.8462,
+          "display_prop": {
+            "prop_type": "\u2014",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 8,
+            "hit_rate": 1.0
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Eduard L\u00f6wen",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8333,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 12,
+            "hit_rate": 0.8333
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Polina Kudermetova",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.8333,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 12,
+            "hit_rate": 0.8333
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Nate Sheppard",
+          "sport": "CFB",
+          "tier": "low",
+          "hit_rate": 0.8,
+          "display_prop": {
+            "prop_type": "\u2014",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 9,
+            "hit_rate": 0.8889
           },
           "result": "NO_MATCH",
           "grade_source": null
@@ -56,116 +770,9 @@
           },
           "result": "NO_MATCH",
           "grade_source": null
-        }
-      ]
-    },
-    {
-      "slate_date": "2026-09-08",
-      "graded_at": "2026-09-09T09:18:29.676928Z",
-      "summary": {
-        "hit": 0,
-        "miss": 0,
-        "void": 0,
-        "push": 0,
-        "pending": 0,
-        "no_match": 9,
-        "total": 9
-      },
-      "hit_rate": null,
-      "decided": 0,
-      "results": [
-        {
-          "player": "Jake Burger",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.8571,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 21,
-            "total": 25,
-            "hit_rate": 0.84
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
         },
         {
-          "player": "Jake McCarthy",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.75,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 24,
-            "total": 29,
-            "hit_rate": 0.8276
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Sam Antonacci",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7333,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 19,
-            "total": 26,
-            "hit_rate": 0.7308
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Teoscar Hern\u00e1ndez",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7333,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 22,
-            "total": 29,
-            "hit_rate": 0.7586
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Tristan Peters",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.72,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 18,
-            "total": 25,
-            "hit_rate": 0.72
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Coby Mayo",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7143,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 20,
-            "total": 27,
-            "hit_rate": 0.7407
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Serhou Guirassy",
+          "player": "Phillip Tietz",
           "sport": "Soccer",
           "tier": "low",
           "hit_rate": 0.7692,
@@ -180,10 +787,40 @@
           "grade_source": null
         },
         {
-          "player": "Jarrod Bowen",
+          "player": "Andrei Svechnikov",
+          "sport": "NHL",
+          "tier": "low",
+          "hit_rate": 0.7333,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 12,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Milan Iloski",
           "sport": "Soccer",
           "tier": "low",
-          "hit_rate": 0.75,
+          "hit_rate": 0.7333,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 15,
+            "hit_rate": 0.7333
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Cam Fowler",
+          "sport": "NHL",
+          "tier": "low",
+          "hit_rate": 0.7273,
           "display_prop": {
             "prop_type": "All Overs",
             "direction": "OVER",
@@ -195,131 +832,67 @@
           "grade_source": null
         },
         {
-          "player": "Lautaro Mart\u00ednez",
+          "player": "Alex Tuch",
+          "sport": "NHL",
+          "tier": "low",
+          "hit_rate": 0.7143,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 12,
+            "hit_rate": 0.6667
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Serhou Guirassy",
           "sport": "Soccer",
           "tier": "low",
-          "hit_rate": 0.75,
+          "hit_rate": 0.7143,
           "display_prop": {
             "prop_type": "All Overs",
             "direction": "OVER",
-            "hits": 9,
-            "total": 12,
-            "hit_rate": 0.75
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        }
-      ]
-    },
-    {
-      "slate_date": "2026-09-07",
-      "graded_at": "2026-09-08T09:15:50.520881Z",
-      "summary": {
-        "hit": 0,
-        "miss": 0,
-        "void": 0,
-        "push": 0,
-        "pending": 0,
-        "no_match": 3,
-        "total": 3
-      },
-      "hit_rate": null,
-      "decided": 0,
-      "results": [
-        {
-          "player": "Eli White",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7692,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 17,
-            "total": 23,
-            "hit_rate": 0.7391
+            "hits": 10,
+            "total": 14,
+            "hit_rate": 0.7143
           },
           "result": "NO_MATCH",
           "grade_source": null
         },
         {
-          "player": "Elly De La Cruz",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7419,
+          "player": "Rafael Jodar",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7143,
           "display_prop": {
             "prop_type": "All Overs",
             "direction": "OVER",
-            "hits": 22,
-            "total": 29,
-            "hit_rate": 0.7586
+            "hits": 10,
+            "total": 13,
+            "hit_rate": 0.7692
           },
           "result": "NO_MATCH",
           "grade_source": null
         },
         {
-          "player": "Heriberto Hern\u00e1ndez",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7419,
+          "player": "Andr\u00e9s Perea",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7,
           "display_prop": {
             "prop_type": "All Overs",
             "direction": "OVER",
-            "hits": 21,
-            "total": 28,
-            "hit_rate": 0.75
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        }
-      ]
-    },
-    {
-      "slate_date": "2026-09-06",
-      "graded_at": "2026-09-07T09:19:25.773033Z",
-      "summary": {
-        "hit": 0,
-        "miss": 0,
-        "void": 0,
-        "push": 0,
-        "pending": 0,
-        "no_match": 3,
-        "total": 3
-      },
-      "hit_rate": null,
-      "decided": 0,
-      "results": [
-        {
-          "player": "Riley Greene",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.8148,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 22,
-            "total": 26,
-            "hit_rate": 0.8462
+            "hits": 7,
+            "total": 10,
+            "hit_rate": 0.7
           },
           "result": "NO_MATCH",
           "grade_source": null
         },
         {
-          "player": "Jonathan Aranda",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7419,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 21,
-            "total": 27,
-            "hit_rate": 0.7778
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Federico Vi\u00f1as",
+          "player": "Fabian Rieder",
           "sport": "Soccer",
           "tier": "low",
           "hit_rate": 0.7,
@@ -336,8 +909,1353 @@
       ]
     },
     {
-      "slate_date": "2026-09-05",
-      "graded_at": "2026-09-06T09:13:21.456620Z",
+      "slate_date": "2026-10-16",
+      "graded_at": "2026-10-17T10:59:28.297601Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 4,
+        "total": 4
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Brayan Rocchio",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.84,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 23,
+            "hit_rate": 0.8261
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Patrick Bailey",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7037,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Gilberto Mora",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8462,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 13,
+            "hit_rate": 0.8462
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Zeki Amdouni",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8182,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 11,
+            "hit_rate": 0.8182
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-15",
+      "graded_at": "2026-10-16T09:24:32.446630Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 1,
+        "push": 0,
+        "pending": 0,
+        "no_match": 5,
+        "total": 6
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Brayan Rocchio",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.84,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 23,
+            "hit_rate": 0.8261
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Patrick Bailey",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7037,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Sam Reinhart",
+          "sport": "NHL",
+          "tier": "low",
+          "hit_rate": 0.9,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 8,
+            "hit_rate": 0.875
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Rafael Jodar",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.8182,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 10,
+            "hit_rate": 0.8
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Adam Trautman",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.7333,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 3,
+            "total": 5,
+            "hit_rate": 0.6
+          },
+          "result": "VOID",
+          "actual": null,
+          "line": 0.5,
+          "margin": null,
+          "void_reason": "NOT_ON_GAME_ROSTER",
+          "grade_source": "graded_props"
+        },
+        {
+          "player": "Alex DeBrincat",
+          "sport": "NHL",
+          "tier": "low",
+          "hit_rate": 0.7,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 9,
+            "hit_rate": 0.7778
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-14",
+      "graded_at": "2026-10-15T21:28:01.389363Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 7,
+        "total": 7
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Sergi Solans",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8462,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 13,
+            "hit_rate": 0.8462
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Eduard L\u00f6wen",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8333,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 12,
+            "hit_rate": 0.8333
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Rumarn Burrell",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8333,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 12,
+            "hit_rate": 0.8333
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Rafael Jodar",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.8182,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 10,
+            "hit_rate": 0.8
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Dayana Yastremska",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.8,
+          "display_prop": {
+            "prop_type": "Total Games",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 8,
+            "hit_rate": 1.0
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Milan Iloski",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7333,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 15,
+            "hit_rate": 0.7333
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Andr\u00e9s Perea",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 10,
+            "hit_rate": 0.7
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-13",
+      "graded_at": "2026-10-14T09:52:05.814827Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 4,
+        "total": 4
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Brayan Rocchio",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.84,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 23,
+            "hit_rate": 0.8261
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Patrick Bailey",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7037,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "William Nylander",
+          "sport": "NHL",
+          "tier": "low",
+          "hit_rate": 0.9,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 10,
+            "hit_rate": 0.9
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Rafael Jodar",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.8182,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 10,
+            "hit_rate": 0.8
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-12",
+      "graded_at": "2026-10-13T09:51:28.971454Z",
+      "summary": {
+        "hit": 1,
+        "miss": 0,
+        "void": 1,
+        "push": 0,
+        "pending": 0,
+        "no_match": 7,
+        "total": 9
+      },
+      "hit_rate": 1.0,
+      "decided": 1,
+      "results": [
+        {
+          "player": "Brayan Rocchio",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.84,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 23,
+            "hit_rate": 0.8261
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Davante Adams",
+          "sport": "NFL",
+          "tier": "medium",
+          "hit_rate": 0.7949,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 10,
+            "hit_rate": 0.9
+          },
+          "slate_line": 39.5,
+          "slate_pick_type": "Standard",
+          "team": "LA",
+          "opp": "BUF",
+          "result": "HIT",
+          "actual": 51.0,
+          "line": 29.5,
+          "margin": 21.5,
+          "void_reason": "",
+          "grade_source": "graded_props"
+        },
+        {
+          "player": "Patrick Bailey",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7037,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Rafael Jodar",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.8182,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 10,
+            "hit_rate": 0.8
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Aoi Ito",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.8,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 10,
+            "hit_rate": 0.8
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Alexandra Eala",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7692,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 13,
+            "hit_rate": 0.7692
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Jordan Whittington",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 3,
+            "total": 5,
+            "hit_rate": 0.6
+          },
+          "slate_line": 4.5,
+          "slate_pick_type": "Standard",
+          "team": "LA",
+          "opp": "BUF",
+          "result": "VOID",
+          "actual": null,
+          "line": 5.5,
+          "margin": null,
+          "void_reason": "NO_ACTUAL",
+          "grade_source": "graded_props"
+        },
+        {
+          "player": "James Cook III",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.7368,
+          "display_prop": {
+            "prop_type": "All Unders",
+            "direction": "UNDER",
+            "hits": 11,
+            "total": 15,
+            "hit_rate": 0.7333
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Rolando Mandragora",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 10,
+            "hit_rate": 0.7
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-11",
+      "graded_at": "2026-10-12T09:42:52.607953Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 12,
+        "total": 12
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Isaac TeSlaa",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 1.0,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 8,
+            "hit_rate": 1.0
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Devaughn Vele",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.9333,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 11,
+            "hit_rate": 1.0
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Kalif Raymond",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.9231,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 8,
+            "hit_rate": 1.0
+          },
+          "slate_line": 97.5,
+          "slate_pick_type": "Standard",
+          "team": "CHI",
+          "opp": "GB",
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Parker Washington",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.8571,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 8,
+            "hit_rate": 1.0
+          },
+          "slate_line": 39.5,
+          "slate_pick_type": "Standard",
+          "team": "JAC",
+          "opp": "PHI",
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Gabriel Fern\u00e1ndez",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8462,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 13,
+            "hit_rate": 0.8462
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Dalton Schultz",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.8182,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 9,
+            "hit_rate": 1.0
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Rachaad White",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.8095,
+          "display_prop": {
+            "prop_type": "Rushing_Yards",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 8,
+            "hit_rate": 0.875
+          },
+          "slate_line": 83.5,
+          "slate_pick_type": "Standard",
+          "team": "WAS",
+          "opp": "NYG",
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Aaron Jones Sr.",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.7692,
+          "display_prop": {
+            "prop_type": "Rushing_Yards",
+            "direction": "OVER",
+            "hits": 6,
+            "total": 7,
+            "hit_rate": 0.8571
+          },
+          "slate_line": 49.5,
+          "slate_pick_type": "Standard",
+          "team": "MIN",
+          "opp": "NO",
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Denzel Boston",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.7692,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 8,
+            "hit_rate": 0.875
+          },
+          "slate_line": 39.5,
+          "slate_pick_type": "Standard",
+          "team": "CLE",
+          "opp": "NYJ",
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Mat\u00edas Soul\u00e9",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7692,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 13,
+            "hit_rate": 0.7692
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Hugo Bolin",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7273,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 11,
+            "hit_rate": 0.7273
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Rafael Jodar",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7143,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 13,
+            "hit_rate": 0.6923
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-10",
+      "graded_at": "2026-10-11T10:11:46.595252Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 16,
+        "total": 16
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Brayan Rocchio",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.84,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 23,
+            "hit_rate": 0.8261
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Patrick Bailey",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7037,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Gilberto Mora",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8462,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 13,
+            "hit_rate": 0.8462
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Nikola Bartunkova",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.8182,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 11,
+            "hit_rate": 0.8182
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Nate Sheppard",
+          "sport": "CFB",
+          "tier": "low",
+          "hit_rate": 0.8,
+          "display_prop": {
+            "prop_type": "\u2014",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 9,
+            "hit_rate": 0.8889
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Maya Joint",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.8,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 10,
+            "hit_rate": 0.8
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Phillip Tietz",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7692,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 13,
+            "hit_rate": 0.7692
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Jackson Blake",
+          "sport": "NHL",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 11,
+            "hit_rate": 0.8182
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Peyton Stearns",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 12,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "David Pastrnak",
+          "sport": "NHL",
+          "tier": "low",
+          "hit_rate": 0.7333,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 12,
+            "hit_rate": 0.8333
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Logan Stankoven",
+          "sport": "NHL",
+          "tier": "low",
+          "hit_rate": 0.7273,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 9,
+            "hit_rate": 0.8889
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Alejandro Davidovich Fokina",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7143,
+          "display_prop": {
+            "prop_type": "Total Games",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 9,
+            "hit_rate": 1.0
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Polina Kudermetova",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7143,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 14,
+            "hit_rate": 0.7143
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Rafael Jodar",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7143,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 13,
+            "hit_rate": 0.6923
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Andr\u00e9s Perea",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 10,
+            "hit_rate": 0.7
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Fabian Rieder",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 10,
+            "hit_rate": 0.7
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-08",
+      "graded_at": "2026-10-09T10:00:49.006940Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 4,
+        "total": 4
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Brayan Rocchio",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.84,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 23,
+            "hit_rate": 0.8261
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Patrick Bailey",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7037,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Brandon Aubrey",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.8182,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 8,
+            "hit_rate": 0.875
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Nikola Bartunkova",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7333,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 15,
+            "hit_rate": 0.7333
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-06",
+      "graded_at": "2026-10-07T09:42:22.526562Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 4,
+        "total": 4
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Michael Harris II",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7273,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 21,
+            "total": 28,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Zeki Amdouni",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8182,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 11,
+            "hit_rate": 0.8182
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Ante Budimir",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 12,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Fabian Rieder",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 10,
+            "hit_rate": 0.7
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-05",
+      "graded_at": "2026-10-06T09:51:25.368376Z",
+      "summary": {
+        "hit": 1,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 5,
+        "total": 6
+      },
+      "hit_rate": 1.0,
+      "decided": 1,
+      "results": [
+        {
+          "player": "Brayan Rocchio",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.84,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 23,
+            "hit_rate": 0.8261
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Patrick Bailey",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7037,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Erling Haaland",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8235,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 14,
+            "total": 17,
+            "hit_rate": 0.8235
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Brian Robinson Jr.",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "Rushing_Yards",
+            "direction": "OVER",
+            "hits": 6,
+            "total": 7,
+            "hit_rate": 0.8571
+          },
+          "slate_line": 14.5,
+          "slate_pick_type": "Standard",
+          "team": "ATL",
+          "opp": "NO",
+          "result": "HIT",
+          "actual": 62.0,
+          "line": 29.5,
+          "margin": 32.5,
+          "void_reason": "",
+          "grade_source": "graded_props"
+        },
+        {
+          "player": "Hugo Bolin",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7273,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 11,
+            "hit_rate": 0.7273
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Rolando Mandragora",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 10,
+            "hit_rate": 0.7
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-03",
+      "graded_at": "2026-10-04T09:18:22.315429Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 2,
+        "total": 2
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Brayan Rocchio",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.84,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 23,
+            "hit_rate": 0.8261
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Patrick Bailey",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7037,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-10-02",
+      "graded_at": "2026-10-03T07:36:45.442111Z",
       "summary": {
         "hit": 0,
         "miss": 0,
@@ -352,513 +2270,188 @@
       "results": []
     },
     {
-      "slate_date": "2026-09-04",
-      "graded_at": "2026-09-05T09:13:59.305276Z",
+      "slate_date": "2026-09-28",
+      "graded_at": "2026-09-29T09:08:57.357230Z",
       "summary": {
-        "hit": 0,
-        "miss": 0,
+        "hit": 1,
+        "miss": 2,
         "void": 0,
         "push": 0,
         "pending": 0,
-        "no_match": 3,
-        "total": 3
+        "no_match": 1,
+        "total": 4
       },
-      "hit_rate": null,
-      "decided": 0,
+      "hit_rate": 0.3333,
+      "decided": 3,
       "results": [
         {
-          "player": "Sean Murphy",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.8077,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 21,
-            "total": 25,
-            "hit_rate": 0.84
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Ronald Acu\u00f1a Jr.",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7576,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 23,
-            "total": 29,
-            "hit_rate": 0.7931
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Max Clark",
-          "sport": "MLB",
+          "player": "Andrey Rublev",
+          "sport": "Tennis",
           "tier": "medium",
           "hit_rate": 0.7,
           "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 18,
-            "total": 26,
-            "hit_rate": 0.6923
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        }
-      ]
-    },
-    {
-      "slate_date": "2026-09-03",
-      "graded_at": "2026-09-04T09:08:43.463160Z",
-      "summary": {
-        "hit": 0,
-        "miss": 0,
-        "void": 0,
-        "push": 0,
-        "pending": 0,
-        "no_match": 8,
-        "total": 8
-      },
-      "hit_rate": null,
-      "decided": 0,
-      "results": [
-        {
-          "player": "Henry Bolte",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7586,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 22,
-            "total": 28,
-            "hit_rate": 0.7857
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Javier Sanoja",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7241,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 21,
-            "total": 28,
-            "hit_rate": 0.75
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Jackson Chourio",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7188,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 23,
-            "total": 30,
-            "hit_rate": 0.7667
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Mookie Betts",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7143,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 19,
-            "total": 27,
-            "hit_rate": 0.7037
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Thomas Saggese",
-          "sport": "MLB",
-          "tier": "low",
-          "hit_rate": 0.8095,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 17,
-            "total": 20,
-            "hit_rate": 0.85
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Alika Williams",
-          "sport": "MLB",
-          "tier": "low",
-          "hit_rate": 0.7917,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 18,
-            "total": 23,
-            "hit_rate": 0.7826
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Michael Wacha",
-          "sport": "MLB",
-          "tier": "low",
-          "hit_rate": 0.7143,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 14,
-            "total": 19,
-            "hit_rate": 0.7368
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Cal Quantrill",
-          "sport": "MLB",
-          "tier": "low",
-          "hit_rate": 0.7,
-          "display_prop": {
-            "prop_type": "All Overs",
+            "prop_type": "Total Games",
             "direction": "OVER",
             "hits": 13,
-            "total": 18,
-            "hit_rate": 0.7222
+            "total": 13,
+            "hit_rate": 1.0
           },
-          "result": "NO_MATCH",
-          "grade_source": null
-        }
-      ]
-    },
-    {
-      "slate_date": "2026-09-02",
-      "graded_at": "2026-09-03T09:12:02.257779Z",
-      "summary": {
-        "hit": 0,
-        "miss": 0,
-        "void": 0,
-        "push": 0,
-        "pending": 0,
-        "no_match": 8,
-        "total": 8
-      },
-      "hit_rate": null,
-      "decided": 0,
-      "results": [
-        {
-          "player": "Royce Lewis",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.8276,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 21,
-            "total": 25,
-            "hit_rate": 0.84
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
+          "slate_line": 22.5,
+          "slate_pick_type": "Standard",
+          "team": "ANDREY RUBLEV",
+          "opp": "KYRIAN JACQUET",
+          "result": "MISS",
+          "actual": 20.0,
+          "line": 20.5,
+          "margin": null,
+          "void_reason": "",
+          "grade_source": "graded_props"
         },
         {
-          "player": "Jordan Walker",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.8,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 24,
-            "total": 29,
-            "hit_rate": 0.8276
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Jazz Chisholm Jr.",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.8,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 20,
-            "total": 25,
-            "hit_rate": 0.8
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Paul Goldschmidt",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7419,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 21,
-            "total": 27,
-            "hit_rate": 0.7778
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Yandy D\u00edaz",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7241,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 19,
-            "total": 26,
-            "hit_rate": 0.7308
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Brandon Lowe",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7143,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 20,
-            "total": 27,
-            "hit_rate": 0.7407
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Angel Mart\u00ednez",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7037,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 19,
-            "total": 27,
-            "hit_rate": 0.7037
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Brian Serven",
-          "sport": "MLB",
+          "player": "Dontayvion Wicks",
+          "sport": "NFL",
           "tier": "low",
-          "hit_rate": 0.7826,
+          "hit_rate": 0.7692,
           "display_prop": {
-            "prop_type": "All Overs",
+            "prop_type": "Receiving_Yards",
             "direction": "OVER",
-            "hits": 18,
-            "total": 23,
-            "hit_rate": 0.7826
+            "hits": 7,
+            "total": 8,
+            "hit_rate": 0.875
           },
-          "result": "NO_MATCH",
-          "grade_source": null
-        }
-      ]
-    },
-    {
-      "slate_date": "2026-09-01",
-      "graded_at": "2026-09-02T09:11:33.103903Z",
-      "summary": {
-        "hit": 0,
-        "miss": 0,
-        "void": 0,
-        "push": 0,
-        "pending": 0,
-        "no_match": 8,
-        "total": 8
-      },
-      "hit_rate": null,
-      "decided": 0,
-      "results": [
-        {
-          "player": "Randy Arozarena",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.8333,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 22,
-            "total": 27,
-            "hit_rate": 0.8148
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
+          "slate_line": 124.5,
+          "slate_pick_type": "Standard",
+          "team": "PHI",
+          "opp": "CHI",
+          "result": "MISS",
+          "actual": 32.0,
+          "line": 124.5,
+          "margin": -92.5,
+          "void_reason": "",
+          "grade_source": "graded_props"
         },
         {
-          "player": "Alex Bregman",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7778,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 20,
-            "total": 26,
-            "hit_rate": 0.7692
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Vaughn Grissom",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.75,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 21,
-            "total": 27,
-            "hit_rate": 0.7778
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Ryan Jeffers",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7333,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 19,
-            "total": 26,
-            "hit_rate": 0.7308
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Chase DeLauter",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7143,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 20,
-            "total": 27,
-            "hit_rate": 0.7407
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Jo Adell",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7037,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 19,
-            "total": 26,
-            "hit_rate": 0.7308
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Carson Kelly",
-          "sport": "MLB",
-          "tier": "low",
-          "hit_rate": 0.8182,
-          "display_prop": {
-            "prop_type": "All Overs",
-            "direction": "OVER",
-            "hits": 18,
-            "total": 22,
-            "hit_rate": 0.8182
-          },
-          "result": "NO_MATCH",
-          "grade_source": null
-        },
-        {
-          "player": "Tyrone Taylor",
-          "sport": "MLB",
+          "player": "Kalif Raymond",
+          "sport": "NFL",
           "tier": "low",
           "hit_rate": 0.75,
           "display_prop": {
-            "prop_type": "All Overs",
+            "prop_type": "Receiving_Yards",
             "direction": "OVER",
-            "hits": 18,
-            "total": 24,
+            "hits": 6,
+            "total": 8,
             "hit_rate": 0.75
           },
+          "slate_line": 84.5,
+          "slate_pick_type": "Standard",
+          "team": "CHI",
+          "opp": "PHI",
+          "result": "HIT",
+          "actual": 90.0,
+          "line": 73.5,
+          "margin": 16.5,
+          "void_reason": "",
+          "grade_source": "graded_props"
+        },
+        {
+          "player": "Rolando Mandragora",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 10,
+            "hit_rate": 0.7
+          },
           "result": "NO_MATCH",
           "grade_source": null
         }
       ]
     },
     {
-      "slate_date": "2026-08-31",
-      "graded_at": "2026-09-01T09:16:21.195007Z",
+      "slate_date": "2026-09-27",
+      "graded_at": "2026-09-28T09:12:24.808637Z",
       "summary": {
-        "hit": 2,
+        "hit": 0,
         "miss": 0,
         "void": 0,
         "push": 0,
         "pending": 0,
-        "no_match": 3,
-        "total": 5
+        "no_match": 2,
+        "total": 2
       },
-      "hit_rate": 1.0,
-      "decided": 2,
+      "hit_rate": null,
+      "decided": 0,
       "results": [
         {
-          "player": "Carson Kelly",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.8846,
+          "player": "Tee Higgins",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.7857,
           "display_prop": {
-            "prop_type": "All Overs",
+            "prop_type": "Receiving_Yards",
             "direction": "OVER",
-            "hits": 23,
-            "total": 26,
-            "hit_rate": 0.8846
+            "hits": 7,
+            "total": 8,
+            "hit_rate": 0.875
           },
           "result": "NO_MATCH",
           "grade_source": null
         },
         {
-          "player": "Gunnar Henderson",
+          "player": "Dak Prescott",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "Passing_Yards",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 8,
+            "hit_rate": 0.875
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-09-26",
+      "graded_at": "2026-09-27T09:17:43.966861Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 8,
+        "total": 8
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Zach Neto",
           "sport": "MLB",
           "tier": "medium",
-          "hit_rate": 0.7273,
+          "hit_rate": 0.8,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 21,
+            "total": 26,
+            "hit_rate": 0.8077
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Munetaka Murakami",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7568,
           "display_prop": {
             "prop_type": "All Overs",
             "direction": "OVER",
@@ -870,10 +2463,10 @@
           "grade_source": null
         },
         {
-          "player": "Ezequiel Duran",
+          "player": "Wade Meckler",
           "sport": "MLB",
           "tier": "medium",
-          "hit_rate": 0.7143,
+          "hit_rate": 0.7097,
           "display_prop": {
             "prop_type": "All Overs",
             "direction": "OVER",
@@ -885,53 +2478,1201 @@
           "grade_source": null
         },
         {
-          "player": "William Contreras",
-          "sport": "MLB",
-          "tier": "medium",
-          "hit_rate": 0.7037,
-          "display_prop": {
-            "prop_type": "Hits+Runs+Rbis",
-            "direction": "OVER",
-            "hits": 5,
-            "total": 6,
-            "hit_rate": 0.8333
-          },
-          "slate_line": 0.5,
-          "slate_pick_type": "Goblin",
-          "team": "MIL",
-          "opp": "CHC",
-          "result": "HIT",
-          "actual": 1.0,
-          "line": 0.5,
-          "margin": 0.5,
-          "void_reason": "",
-          "grade_source": "graded_props"
-        },
-        {
-          "player": "Junior Caminero",
+          "player": "Spencer Torkelson",
           "sport": "MLB",
           "tier": "medium",
           "hit_rate": 0.7,
           "display_prop": {
-            "prop_type": "Hits+Runs+Rbis",
+            "prop_type": "All Overs",
             "direction": "OVER",
-            "hits": 5,
-            "total": 6,
+            "hits": 19,
+            "total": 27,
+            "hit_rate": 0.7037
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Parker Washington",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.8571,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 8,
+            "hit_rate": 1.0
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Chris Olave",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.8462,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 6,
+            "total": 7,
+            "hit_rate": 0.8571
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Tee Higgins",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.7857,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 8,
+            "hit_rate": 0.875
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Tyler Shough",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "Passing_Yards",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 9,
+            "hit_rate": 0.8889
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-09-25",
+      "graded_at": "2026-09-26T09:28:04.644503Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 7,
+        "total": 7
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Josh Jung",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7857,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 21,
+            "total": 27,
+            "hit_rate": 0.7778
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Edmundo Sosa",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7407,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Maikel Garcia",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7407,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Gilberto Mora",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8462,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 13,
+            "hit_rate": 0.8462
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Tatiana Prozorova",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.8095,
+          "display_prop": {
+            "prop_type": "Total Games",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 11,
+            "hit_rate": 1.0
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Talia Gibson",
+          "sport": "Tennis",
+          "tier": "low",
+          "hit_rate": 0.7333,
+          "display_prop": {
+            "prop_type": "Total Games",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 8,
+            "hit_rate": 1.0
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Rolando Mandragora",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 10,
+            "hit_rate": 0.7
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-09-17",
+      "graded_at": "2026-09-18T09:14:15.250108Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 2,
+        "total": 2
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Michael Massey",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 20,
+            "total": 27,
+            "hit_rate": 0.7407
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Erling Haaland",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8235,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 14,
+            "total": 17,
+            "hit_rate": 0.8235
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-09-16",
+      "graded_at": "2026-09-17T09:12:51.171795Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 8,
+        "total": 8
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Spencer Torkelson",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.8519,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 21,
+            "total": 25,
+            "hit_rate": 0.84
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Luis Torrens",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7692,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 18,
+            "total": 23,
+            "hit_rate": 0.7826
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Ozzie Albies",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7586,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 26,
+            "hit_rate": 0.7308
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Cole Carrigg",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7429,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 24,
+            "total": 30,
+            "hit_rate": 0.8
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Cody Bellinger",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7241,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Travis Bazzana",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.72,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 18,
+            "total": 25,
+            "hit_rate": 0.72
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Bryce Eldridge",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7059,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 23,
+            "total": 30,
+            "hit_rate": 0.7667
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Ante Budimir",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 12,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-09-15",
+      "graded_at": "2026-09-16T09:20:33.388182Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 9,
+        "total": 9
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "J.T. Realmuto",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.8519,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 21,
+            "total": 24,
+            "hit_rate": 0.875
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Jordan Lawlar",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.8077,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 20,
+            "total": 24,
             "hit_rate": 0.8333
           },
-          "slate_line": 0.5,
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Jonathan Aranda",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7742,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 22,
+            "total": 27,
+            "hit_rate": 0.8148
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Luis Torrens",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7692,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 18,
+            "total": 23,
+            "hit_rate": 0.7826
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Victor Mesa Jr.",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7692,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 20,
+            "total": 25,
+            "hit_rate": 0.8
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Jakob Marsee",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7667,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 26,
+            "hit_rate": 0.7308
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Pete Crow-Armstrong",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7429,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 24,
+            "total": 32,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Richie Palacios",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7308,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 24,
+            "hit_rate": 0.7917
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Adam Trautman",
+          "sport": "NFL",
+          "tier": "low",
+          "hit_rate": 0.7273,
+          "display_prop": {
+            "prop_type": "Receiving_Yards",
+            "direction": "OVER",
+            "hits": 3,
+            "total": 5,
+            "hit_rate": 0.6
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-09-14",
+      "graded_at": "2026-09-15T09:14:44.812135Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 6,
+        "total": 6
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Travis Bazzana",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.8148,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 22,
+            "total": 27,
+            "hit_rate": 0.8148
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Steven Kwan",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.8,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 23,
+            "total": 28,
+            "hit_rate": 0.8214
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Josue De Paula",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7308,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 18,
+            "total": 25,
+            "hit_rate": 0.72
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Nolan Arenado",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7241,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Mat\u00edas Soul\u00e9",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7692,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 13,
+            "hit_rate": 0.7692
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Rolando Mandragora",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 10,
+            "hit_rate": 0.7
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-09-13",
+      "graded_at": "2026-09-14T09:19:44.253607Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 8,
+        "total": 8
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Francisco Lindor",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.8125,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 22,
+            "total": 27,
+            "hit_rate": 0.8148
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Cole Young",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.8065,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 23,
+            "total": 29,
+            "hit_rate": 0.7931
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Michael Harris II",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7879,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 25,
+            "total": 30,
+            "hit_rate": 0.8333
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Hao-Yu Lee",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7714,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 24,
+            "total": 30,
+            "hit_rate": 0.8
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Eugenio Su\u00e1rez",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Garrett Mitchell",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7333,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 21,
+            "total": 27,
+            "hit_rate": 0.7778
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Drew Gilbert",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7188,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 20,
+            "total": 27,
+            "hit_rate": 0.7407
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Maren Haile-Selassie",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8182,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 11,
+            "hit_rate": 0.8182
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-09-12",
+      "graded_at": "2026-09-13T09:19:31.956656Z",
+      "summary": {
+        "hit": 0,
+        "miss": 0,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 16,
+        "total": 16
+      },
+      "hit_rate": null,
+      "decided": 0,
+      "results": [
+        {
+          "player": "Joe Mack",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.76,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 23,
+            "hit_rate": 0.8261
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Alex Bregman",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7586,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 20,
+            "total": 26,
+            "hit_rate": 0.7692
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Donovan Walton",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7586,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 20,
+            "total": 26,
+            "hit_rate": 0.7692
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Chase Meidroth",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7333,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 21,
+            "total": 28,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Dylan Beavers",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7241,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 26,
+            "hit_rate": 0.7308
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Owen Caissie",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.72,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 18,
+            "total": 23,
+            "hit_rate": 0.7826
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Jackson Chourio",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7143,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 22,
+            "total": 30,
+            "hit_rate": 0.7333
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Brett Bateman",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7097,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 21,
+            "total": 28,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Josh Sargent",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8462,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 12,
+            "hit_rate": 0.9167
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Taylor Calheira",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 10,
+            "hit_rate": 0.8
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Phillip Tietz",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7692,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 13,
+            "hit_rate": 0.7692
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Ante Budimir",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 12,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Vincent Janssen",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 12,
+            "hit_rate": 0.75
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Hugo Bolin",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7273,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 8,
+            "total": 11,
+            "hit_rate": 0.7273
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Serhou Guirassy",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7143,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 10,
+            "total": 14,
+            "hit_rate": 0.7143
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Fabian Rieder",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.7,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 7,
+            "total": 10,
+            "hit_rate": 0.7
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        }
+      ]
+    },
+    {
+      "slate_date": "2026-09-11",
+      "graded_at": "2026-09-12T09:19:29.978809Z",
+      "summary": {
+        "hit": 0,
+        "miss": 1,
+        "void": 0,
+        "push": 0,
+        "pending": 0,
+        "no_match": 8,
+        "total": 9
+      },
+      "hit_rate": 0.0,
+      "decided": 1,
+      "results": [
+        {
+          "player": "Kyle Tucker",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7692,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 23,
+            "hit_rate": 0.8261
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Anthony Volpe",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.76,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Mookie Betts",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7586,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 21,
+            "total": 27,
+            "hit_rate": 0.7778
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Luis Torrens",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.75,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 19,
+            "total": 25,
+            "hit_rate": 0.76
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Parker Messick",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7273,
+          "display_prop": {
+            "prop_type": "Pitcher Strikeouts",
+            "direction": "OVER",
+            "hits": 9,
+            "total": 9,
+            "hit_rate": 1.0
+          },
+          "slate_line": 3.5,
           "slate_pick_type": "Goblin",
-          "team": "TB",
-          "opp": "NYM",
-          "result": "HIT",
-          "actual": 1.0,
-          "line": 0.5,
-          "margin": 0.5,
+          "team": "CLE",
+          "opp": "MIN",
+          "result": "MISS",
+          "actual": 5.0,
+          "line": 5.5,
+          "margin": -0.5,
           "void_reason": "",
           "grade_source": "graded_props"
+        },
+        {
+          "player": "Cam Smith",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.72,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 17,
+            "total": 24,
+            "hit_rate": 0.7083
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Denzer Guzman",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7143,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 17,
+            "total": 25,
+            "hit_rate": 0.68
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Jackson Chourio",
+          "sport": "MLB",
+          "tier": "medium",
+          "hit_rate": 0.7059,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 21,
+            "total": 29,
+            "hit_rate": 0.7241
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
+        },
+        {
+          "player": "Gilberto Mora",
+          "sport": "Soccer",
+          "tier": "low",
+          "hit_rate": 0.8462,
+          "display_prop": {
+            "prop_type": "All Overs",
+            "direction": "OVER",
+            "hits": 11,
+            "total": 13,
+            "hit_rate": 0.8462
+          },
+          "result": "NO_MATCH",
+          "grade_source": null
         }
       ]
     }
   ],
-  "latest_graded_date": "2026-09-10"
+  "latest_graded_date": "2026-11-30"
 }

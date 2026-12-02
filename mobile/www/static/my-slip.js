@@ -287,7 +287,7 @@
           toast((pack.data && pack.data.error) || "Could not save slip.");
           return;
         }
-        toast("Saved to Account. Grades fill in after the slate.", true);
+        toast("Logged as MANUAL — shows on Tickets + Grades after the slate.", true);
         const next = state();
         next.legs = [];
         next.n_correct = {};

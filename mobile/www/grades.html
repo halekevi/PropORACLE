@@ -1724,7 +1724,7 @@ select option,
 }
 
 </style>
-<link rel="stylesheet" href="/static/site-nav-unified.css?v=20261124navlock"/>
+<link rel="stylesheet" href="static/site-nav-unified.css?v=20261124navlock"/>
 <link rel="stylesheet" href="static/nav-mobile-shared.css?v=20260430schemapage"/>
 <link rel="stylesheet" href="static/mobile-content-width.css?v=20261121embedtheme1"/>
 <link rel="stylesheet" href="static/site-nav-datetime.css?v=20261124navlock"/>
@@ -1744,7 +1744,7 @@ select option,
   body.page-grades .grades-hero .hero-title{font-family:Georgia,"Times New Roman",serif!important;text-transform:none!important;font-weight:400!important;}
 </style>
 </head>
-<body class="page-grades" data-latest-with-tickets="{{ latest_with_tickets|default('', true) }}">
+<body class="page-grades" data-latest-with-tickets="">
 <!-- Ambient orbs / mesh disabled for glass-minimal -->
 <div class="po-orb" hidden aria-hidden="true"></div>
 <div class="mesh-bg" hidden aria-hidden="true"></div>
@@ -1755,9 +1755,118 @@ select option,
 
 
 
-{# Flask routes (/income, /payout, …). Same header as every other page. #}
-{% set nav_active = 'grades' %}
-{% include '_site_nav.html' %}
+
+
+
+
+
+<link rel="stylesheet" href="static/site-nav-unified.css?v=20261124navlock"/>
+<nav class="snav glass-card">
+  <style>
+    /* Last-word lock: same header type on every page. Phone bottom tabs stay icon-only. */
+    @media (min-width: 769px) {
+      nav.snav,
+      nav.snav.glass-card {
+        height: 56px !important;
+        min-height: 56px !important;
+        max-height: 56px !important;
+      }
+      nav.snav .nav-brand,
+      nav.snav .brand-wordmark {
+        font-family: Inter, system-ui, sans-serif !important;
+        font-size: 22px !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.5px !important;
+        line-height: 1 !important;
+      }
+      nav.snav .snav-links li a,
+      nav.snav ul#nav-links li a,
+      nav.snav .snav-links a {
+        font-family: Inter, system-ui, sans-serif !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        letter-spacing: 1.5px !important;
+        text-transform: uppercase !important;
+        line-height: 1 !important;
+      }
+      nav.snav .snav-account {
+        font-family: Inter, system-ui, sans-serif !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        letter-spacing: 1.5px !important;
+        text-transform: uppercase !important;
+        line-height: 1 !important;
+      }
+      nav.snav .live-pill {
+        font-size: 10px !important;
+        font-weight: 600 !important;
+        letter-spacing: 1.5px !important;
+      }
+      nav.snav .nav-slate-date,
+      nav.snav .nav-sync-line,
+      nav.snav .nav-local-datetime {
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+      }
+    }
+    .snav-account {
+      font-family: Inter, system-ui, sans-serif !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      letter-spacing: 1.5px !important;
+      text-transform: uppercase;
+      color: inherit;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212,175,55,0.28);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .snav-account.active { color: #c8ff00; border-color: rgba(200,255,0,0.45); }
+  </style>
+  <div class="nav-accent"></div>
+  <a class="snav-brand" href="index.html">
+    <div class="hybrid-logo">
+      <img src="static/proporacle-logo-v3.png?v=20260404b" alt="PropOracle" class="logo-icon" loading="lazy">
+      <span class="nav-brand brand-wordmark"><span class="wb-first">Prop</span><span class="oracle-word gold-shimmer">Oracle</span></span>
+    </div>
+  </a>
+  <ul class="snav-links nav-links" id="nav-links">
+    <li><a href="index.html" class=""><span class="ni ni-ctrl"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L1 5.5V13h4V9h4v4h4V5.5L7 1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/></svg></span> Home</a></li>
+    <li><a href="tickets.html" class=""><span class="ni ni-tick"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 6h11" stroke="currentColor" stroke-width="1" stroke-dasharray="2 1.5"/><circle cx="4" cy="9" r="1" fill="currentColor"/><circle cx="7" cy="9" r="1" fill="currentColor"/><circle cx="10" cy="9" r="1" fill="currentColor"/></svg></span> Tickets</a></li>
+    <li><a href="grades.html" class="" title="Ticket evaluation hub"><span class="ni ni-grade"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10.5L5.5 7l2.5 2.5L11 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="1.5" y="1.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></span> Grades</a></li>
+    <li><a href="income.html" class=""><span class="ni ni-income"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 11V5M5 11V2M8 11V7M11 11V4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span> Income</a></li>
+    <li><a href="payout.html" class=""><span class="ni ni-pay"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 3.5v7M5 5.5c0-.8.9-1.5 2-1.5s2 .7 2 1.5-1 1.3-2 1.5-2 .7-2 1.5.9 1.5 2 1.5 2-.7 2-1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span> Payouts</a></li>
+  </ul>
+  <div class="snav-right">
+    <a class="snav-account " href="/account" title="">Account</a>
+    <button class="theme-toggle theme-switch" type="button" id="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle theme">
+      <span class="tt-icon tt-moon">🌙</span>
+      <span class="tt-icon tt-sun" style="display:none">☀️</span>
+    </button>
+    <div class="nav-live-cluster">
+      <div class="live-pill"><div class="live-dot"></div><span class="live-pill-brand">PropOracle</span><span class="live-pill-sep">&nbsp;·&nbsp;</span></div>
+      <div class="nav-datetime-block" title="Slate date (top) and your device date & time (updates every second)">
+        <div class="nav-slate-date" id="slate-date">—</div>
+        <div class="nav-sync-line">
+          <span id="nav-local-datetime" class="nav-local-datetime">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="hamburger" type="button" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" class="">🏠 Home</a>
+  <a href="tickets.html" class="">🎟 Tickets</a>
+  <a href="grades.html" class="" title="Ticket evaluation hub">✏️ Grades</a>
+  <a href="income.html" class="">📈 Income</a>
+  <a href="payout.html" class="">💰 Payouts</a>
+  <a href="/account" class="">👤 Account</a>
+</div>
+
 
 <div class="grades-hub-shell">
 <div class="grades-page">
@@ -1904,7 +2013,7 @@ select option,
     <div class="pe-header">
       <div>
         <h3 class="pe-title">Player Evaluator</h3>
-        <p class="pe-subtitle">Ranked hit rates from graded history. Green dot = on today's slate. Best prop = top (prop, direction) slice with 20+ graded props (volume props deprioritized).</p>
+        <p class="pe-subtitle">Ranked hit rates from graded history (all pick types pooled by default). Filter Goblin / Standard / Demon. Green dot = on today's slate. Best prop = top (prop, direction) slice with 20+ graded props (volume props deprioritized).</p>
       </div>
       <div class="pe-controls">
         <select id="pe-sport-select" class="pe-select" aria-label="Sport filter">
@@ -1912,10 +2021,18 @@ select option,
           <option value="NBA">NBA</option>
           <option value="MLB">MLB</option>
           <option value="NHL">NHL</option>
+          <option value="NFL">NFL</option>
           <option value="WNBA">WNBA</option>
           <option value="Soccer">Soccer</option>
           <option value="Tennis">Tennis</option>
           <option value="CBB">CBB</option>
+          <option value="CFB">CFB</option>
+        </select>
+        <select id="pe-pick-type-select" class="pe-select" aria-label="Pick type filter">
+          <option value="">All Types</option>
+          <option value="Goblin">Goblin</option>
+          <option value="Standard">Standard</option>
+          <option value="Demon">Demon</option>
         </select>
         <select id="pe-direction-select" class="pe-select" aria-label="Direction filter">
           <option value="">All Directions</option>
@@ -1977,6 +2094,7 @@ select option,
 (function () {
   const API_BASE = '/api/player-consistency';
   const sportSel = document.getElementById('pe-sport-select');
+  const pickTypeSel = document.getElementById('pe-pick-type-select');
   const dirSel = document.getElementById('pe-direction-select');
   const sortSel = document.getElementById('pe-sort-select');
   const tierSel = document.getElementById('pe-tier-select');
@@ -1994,6 +2112,7 @@ select option,
   function buildURL() {
     const params = new URLSearchParams();
     if (sportSel && sportSel.value) params.set('sport', sportSel.value);
+    if (pickTypeSel && pickTypeSel.value) params.set('pick_type', pickTypeSel.value);
     if (dirSel && dirSel.value) params.set('direction', dirSel.value);
     if (sortSel && sortSel.value) params.set('sort', sortSel.value);
     if (tierSel && tierSel.value) params.set('tier', tierSel.value);
@@ -2100,7 +2219,7 @@ select option,
       });
   }
 
-  [sportSel, dirSel, sortSel, tierSel].forEach(function (el) {
+  [sportSel, pickTypeSel, dirSel, sortSel, tierSel].forEach(function (el) {
     if (el) el.addEventListener('change', fetchAndRender);
   });
   if (todayToggle) todayToggle.addEventListener('change', fetchAndRender);
@@ -2246,21 +2365,23 @@ function enforceTicketEvalBucketsDefaultOpen(doc) {
   });
 }
 
-/** True when baked ticket_eval HTML has expandable ticket slips (not an empty shell). */
+/** True when baked ticket_eval HTML has real slips (not an empty shell / CSS-only stub). */
 function ticketEvalHtmlLooksPopulated(html) {
   if (!html || typeof html !== 'string') return false;
-  // Tiny stubs only — real days with fewer slips can be well under 70KB
-  // (e.g. 2026-11-22 MAIN ~64KB / 14 tickets was falsely marked missing).
   if (html.length < 2500) return false;
-  const cardHits = (html.match(/ticket-card/g) || []).length;
-  if (cardHits >= 4) return true;
+  // Real reports include a unused CSS rule for .grade-eval-summary-empty — do not
+  // treat the class name in <style> as an empty stub. Articles win first.
+  const articleCards = (html.match(/<article\b[^>]*\bticket-card\b/gi) || []).length;
+  if (articleCards >= 1) return true;
+  // Empty shells say this in the body (not merely as a stylesheet selector).
+  if (/No fully graded tickets/i.test(html)) return false;
+  if (/class\s*=\s*["'][^"']*\bgrade-eval-summary-empty\b/i.test(html)) return false;
   const metaHits = html.match(/(\d+)\s+tickets?/gi) || [];
   for (let i = 0; i < metaHits.length; i++) {
     const n = parseInt(metaHits[i], 10);
     if (Number.isFinite(n) && n > 0) return true;
   }
-  if (/grade-eval-summary[\s\S]{0,400}?\d+\s+tickets?/i.test(html)) return true;
-  return cardHits >= 2 && /ticket-sections-wrap|grades-sport-bucket|ticket-bucket|ticket-eval-main/i.test(html);
+  return false;
 }
 
 function ticketEvalDocHasTickets(doc) {
@@ -2290,8 +2411,163 @@ var TICKET_EVAL_SPORT_ORDER = [
 
 function ticketEvalSportRank(label) {
   const sk = String(label || '').trim().toUpperCase();
+  if (sk === 'MANUAL' || sk === 'MY SLIP') return -1; // above model sports for compare
   const i = TICKET_EVAL_SPORT_ORDER.indexOf(sk);
   return i >= 0 ? i : 999;
+}
+
+function _gradesEsc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/** Inject MANUAL bucket into ticket_eval so user-built slips compare vs model. */
+async function injectManualTicketGrades(frame, dateStr) {
+  const doc = frame && frame.contentDocument;
+  if (!doc || !dateStr) return;
+  const wrap =
+    doc.querySelector('.ticket-sections-wrap') ||
+    doc.querySelector('.wrap.ticket-eval-main') ||
+    doc.querySelector('.wrap');
+  if (!wrap) return;
+  wrap.querySelectorAll('details.ticket-bucket[data-manual-inject="1"]').forEach((n) => n.remove());
+  let pack = null;
+  try {
+    const res = await fetch('/api/account/manual-tickets?date=' + encodeURIComponent(dateStr), {
+      credentials: 'same-origin',
+      cache: 'no-store',
+    });
+    if (res.status === 401) return;
+    pack = res.ok ? await res.json() : null;
+  } catch (_e) {
+    return;
+  }
+  const tickets = pack && pack.ok && Array.isArray(pack.tickets) ? pack.tickets : [];
+  if (!tickets.length) return;
+  const sum = pack.summary || {};
+  const det = doc.createElement('details');
+  det.className = 'ticket-bucket sb-manual';
+  det.setAttribute('data-manual-inject', '1');
+  det.open = true;
+  const wins = Number(sum.wins || 0) + Number(sum.cash || 0);
+  const losses = Number(sum.losses || 0);
+  const decided = Number(sum.decided || 0);
+  const wr = decided > 0 ? Math.round((wins / decided) * 100) : null;
+  const net = sum.net != null ? Number(sum.net) : null;
+  let articles = '';
+  tickets.forEach((t, i) => {
+    const picks = Array.isArray(t.picks) ? t.picks : [];
+    const marks = Array.isArray(t.legs) ? t.legs : [];
+    const hits = marks.filter((m) => m === 'HIT').length;
+    const misses = marks.filter((m) => m === 'MISS').length;
+    const result = String(t.result || t.status || 'PENDING').toUpperCase();
+    const cardCls =
+      result === 'WIN' || result === 'CASH'
+        ? 'all-hit'
+        : result === 'LOSS'
+          ? 'card-missed'
+          : 'card-pending';
+    const resultCls =
+      result === 'WIN' || result === 'CASH' ? 'won' : result === 'LOSS' ? 'lost' : 'pending';
+    const resultIcon = result === 'WIN' || result === 'CASH' ? '✅' : result === 'LOSS' ? '❌' : '⏳';
+    const legsHtml = picks
+      .map((p, j) => {
+        const mark = marks[j] || 'PENDING';
+        const legCls =
+          mark === 'HIT' ? 'leg-hit' : mark === 'MISS' ? 'leg-miss' : 'leg-void';
+        const badge = mark === 'HIT' ? '✓' : mark === 'MISS' ? '✗' : '–';
+        const badgeCls = mark === 'HIT' ? 'hit' : mark === 'MISS' ? 'miss' : 'void';
+        const plCls = mark === 'HIT' ? 'pl-hit' : mark === 'MISS' ? 'pl-miss' : '';
+        return (
+          '<div class="legrow ' +
+          legCls +
+          '"><div class="badge ' +
+          badgeCls +
+          '">' +
+          badge +
+          '</div><div><span class="pill">' +
+          _gradesEsc(p.sport) +
+          '</span></div><div class="' +
+          plCls +
+          '">' +
+          _gradesEsc(p.player) +
+          '</div><div class="tier">' +
+          _gradesEsc((p.pick_type || 'S').charAt(0).toUpperCase()) +
+          '</div><div class="leg-prop-col"><div>' +
+          _gradesEsc(p.prop_type) +
+          '</div></div><div class="leg-extra">' +
+          _gradesEsc(p.line == null ? '' : p.line) +
+          ' <span class="' +
+          (String(p.direction || '').toUpperCase() === 'OVER' ? 'dir-over' : 'dir-under') +
+          '">' +
+          _gradesEsc(p.direction || '') +
+          '</span></div><div class="leg-extra">' +
+          _gradesEsc(mark) +
+          '</div><div class="leg-extra"></div></div>'
+        );
+      })
+      .join('');
+    const payX =
+      t.quoted_x != null
+        ? Number(t.quoted_x).toFixed(2) + 'x'
+        : _gradesEsc(t.payout_text || '—');
+    const netLine =
+      t.net != null && t.status !== 'pending'
+        ? (Number(t.net) >= 0 ? '+' : '') + '$' + Number(t.net).toFixed(2) + ' on $' + _gradesEsc(t.stake)
+        : 'Pending grades';
+    articles +=
+      '<section class="sec"><h2 class="sec-head bebas">MANUAL ' +
+      _gradesEsc(t.product || 'Power') +
+      ' #' +
+      (i + 1) +
+      '</h2><article class="ticket-card ' +
+      cardCls +
+      '"><div class="thdr"><span class="tn bebas">#' +
+      (i + 1) +
+      '</span><span class="tg">MANUAL ' +
+      _gradesEsc(t.product || '') +
+      '</span><span class="tg">' +
+      hits +
+      '✓ ' +
+      misses +
+      '✗ / ' +
+      picks.length +
+      '</span><span class="payout">' +
+      payX +
+      '</span><span class="tg grade-ticket-result ' +
+      resultCls +
+      '">RESULT: ' +
+      resultIcon +
+      ' ' +
+      _gradesEsc(result) +
+      '</span></div>' +
+      legsHtml +
+      '<div class="ticket-grade-payout"><div class="grade-result">' +
+      resultIcon +
+      ' ' +
+      _gradesEsc(result) +
+      '</div><div class="grade-result-sub">' +
+      netLine +
+      ' — compare vs model rows below</div></div></article></section>';
+  });
+  det.innerHTML =
+    '<summary><span class="ticket-bucket-title">MANUAL</span><span class="ticket-bucket-meta">' +
+    tickets.length +
+    ' tickets · ' +
+    (wr != null ? wr + '% win' : 'pending') +
+    (net != null && decided > 0 ? ' · net $' + net.toFixed(2) : '') +
+    '</span></summary><div class="ticket-bucket-body">' +
+    articles +
+    '</div>';
+  const firstBucket = wrap.querySelector(':scope > details.ticket-bucket, :scope > details.grades-sport-bucket');
+  if (firstBucket) wrap.insertBefore(det, firstBucket);
+  else wrap.appendChild(det);
+  try {
+    syncTicketFrameHeight(frame);
+  } catch (_h) {}
 }
 
 /** Insert missing pipeline win-rate columns on older baked ticket_eval HTML. */
@@ -2304,6 +2580,11 @@ function polishTicketEvalHeader(doc) {
   if (!doc) return;
   if (doc.documentElement.dataset.teHeaderPolished === '1') return;
   doc.documentElement.dataset.teHeaderPolished = '1';
+
+  // Drop track subtitle (e.g. "High-prob Standard+Goblin MAIN … · N tickets") — chips + net stay.
+  doc.querySelectorAll('.grade-eval-summary-line1').forEach(function (el) {
+    el.remove();
+  });
 
   const bar = doc.querySelector('.stats-bar');
   const row = bar && bar.querySelector('.sum-row');
@@ -2459,6 +2740,7 @@ function scheduleTicketFrameBucketDefaults(frame) {
         const doc = frame.contentDocument;
         if (!doc || !ticketIframeDocLooksReady(doc)) return;
         collapseSportsInTicketFrame(frame);
+        injectManualTicketGrades(frame, currentDateStr).catch(function () {});
         requestAnimationFrame(function () {
           syncTicketFrameHeight(frame);
         });
@@ -3810,7 +4092,7 @@ async function loadGradesKeepFadeLedger() {
   if (_gradesKeepFadeCache) return _gradesKeepFadeCache;
   if (_gradesKeepFadePromise) return _gradesKeepFadePromise;
   _gradesKeepFadePromise = (async () => {
-    const urls = ['grades_keep_fade_latest.json', '/api/grades/keep-fade', '/grades_keep_fade_latest.json'];
+    const urls = ['/api/grades/keep-fade', '/grades_keep_fade_latest.json', 'grades_keep_fade_latest.json'];
     for (const url of urls) {
       try {
         const res = await fetch(url, { cache: 'no-store' });
@@ -5186,7 +5468,7 @@ function applyTicketEvalGradesEmbed(doc) {
     /* Sport buckets → Home .home-cat language (quiet glass, Bebas 24px). */
     'html.ticket-eval-embed-grades body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif!important;background:transparent!important;}' +
     'html.ticket-eval-embed-grades .grade-eval-summary{background:rgba(255,255,255,.02)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important;box-shadow:0 6px 24px rgba(0,0,0,.24)!important;backdrop-filter:blur(16px) saturate(170%)!important;-webkit-backdrop-filter:blur(16px) saturate(170%)!important;}' +
-    'html.ticket-eval-embed-grades .grade-eval-summary-line1{font-family:Inter,system-ui,sans-serif!important;font-size:12px!important;font-weight:600!important;letter-spacing:.04em!important;color:#d4af37!important;}' +
+    'html.ticket-eval-embed-grades .grade-eval-summary-line1{display:none!important;}' +
     'html.ticket-eval-embed-grades .stats-bar{background:rgba(255,255,255,.02)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important;box-shadow:0 6px 24px rgba(0,0,0,.24)!important;}' +
     'html.ticket-eval-embed-grades .stats-bar .sum-val{font-family:\'Bebas Neue\',sans-serif!important;font-weight:400!important;letter-spacing:1px!important;}' +
     'html.ticket-eval-embed-grades .stats-bar .sum-lab{font-family:Inter,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:.04em!important;text-transform:uppercase!important;}' +
@@ -7126,6 +7408,76 @@ window.addEventListener('resize', () => {
         const live = await _origFetch(input, init);
         if (live && live.ok) return live;
       } catch (_eProps) {}
+      const ds = _dateParamFrom(urlStr);
+      const j = await _loadGradedPropsByDate(ds);
+      const props = Array.isArray(j && j.props) ? j.props : [];
+      let nHit = 0, nMiss = 0;
+      props.forEach((p) => {
+        const ru = String((p && p.result) || '').toUpperCase();
+        if (ru === 'HIT') nHit += 1;
+        else if (ru === 'MISS') nMiss += 1;
+      });
+      return _jsonResp({ ok: true, props: props, n_hit: nHit, n_miss: nMiss, n: props.length, n_returned: props.length, truncated: false });
+    }
+    return _origFetch(input, init);
+  };
+})();
+</script>
+
+
+<script>
+(function () {
+  const _origFetch = window.fetch.bind(window);
+  function _jsonResp(obj) {
+    return new Response(JSON.stringify(obj), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+  function _dateParamFrom(urlStr) {
+    try {
+      const u = new URL(urlStr, window.location.href);
+      return u.searchParams.get('date') || '';
+    } catch (_e) { return ''; }
+  }
+  function _extractDate(raw) {
+    const m = String(raw || '').match(/\d{4}-\d{2}-\d{2}/);
+    return m ? m[0] : '';
+  }
+  async function _loadGradedPropsByDate(ds) {
+    const d = _extractDate(ds);
+    if (!d) return null;
+    const file = `graded_props_${d}.json`;
+    const r = await _origFetch(file, { cache: 'no-store' });
+    if (!r.ok) return null;
+    return r.json();
+  }
+  window.fetch = async function (input, init) {
+    const urlStr = (typeof input === 'string') ? input : (input && input.url ? input.url : String(input || ''));
+    const path = urlStr.replace(window.location.origin, '');
+
+    if (path.includes('/api/grades/report_dates')) {
+      return _origFetch('grades_report_dates.json', init);
+    }
+    if (path.includes('/api/grades/keep-fade')) {
+      return _origFetch('grades_keep_fade_latest.json', init);
+    }
+    if (path.includes('/api/grades/insights')) {
+      return _jsonResp({ calibration: [], clv_by_sport: [], edge_bucket_hit_rate: [], clv_by_prop_type: [], clv_by_tier: [] });
+    }
+    if (path.includes('/api/grades/archive_dates')) {
+      return _origFetch('grades_archive_dates.json', init);
+    }
+    if (path.includes('/api/grade-history')) {
+      return _origFetch('data/grade_history.json', init);
+    }
+    if (path.includes('/api/graded-props')) {
+      const ds = _dateParamFrom(urlStr);
+      const j = await _loadGradedPropsByDate(ds);
+      if (j) return _jsonResp(j);
+      return _jsonResp({ ok: true, date: _extractDate(ds), props: [], source: 'mobile_bundle_missing' });
+    }
+    if (path.includes('/api/grades/props')) {
       const ds = _dateParamFrom(urlStr);
       const j = await _loadGradedPropsByDate(ds);
       const props = Array.isArray(j && j.props) ? j.props : [];

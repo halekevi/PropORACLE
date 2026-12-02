@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-30",
+  "runs": [
+    {
+      "run_id": "20261130_023308_894391",
+      "generated_at": "2026-11-30 02:33:07 UTC",
+      "archived_at": "2026-11-30T02:34:00.774802+00:00",
+      "source": "pipeline_live_snapshot",
+      "n_slips": 0,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-30/20261130_023308_894391/tickets.json"
+    },
+    {
+      "run_id": "20261130_024936_891861",
+      "generated_at": "2026-11-30 02:49:41 UTC",
+      "archived_at": "2026-11-30T02:49:45.421001+00:00",
+      "source": "pipeline_live_snapshot",
+      "n_slips": 0,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-30/20261130_024936_891861/tickets.json"
+    },
+    {
+      "run_id": "20261130_040045_327858",
+      "generated_at": "2026-11-30 04:00:43 UTC",
+      "archived_at": "2026-11-30T04:00:45.328213+00:00",
+      "source": "combined_slate_tickets",
+      "n_slips": 3,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-30/20261130_040045_327858/tickets.json"
+    },
+    {
+      "run_id": "20261130_040325_457776",
+      "generated_at": "2026-11-30 04:03:24 UTC",
+      "archived_at": "2026-11-30T04:03:25.458019+00:00",
+      "source": "combined_slate_tickets",
+      "n_slips": 2,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-30/20261130_040325_457776/tickets.json"
+    },
+    {
+      "run_id": "20261130_040508_400086",
+      "generated_at": "2026-11-30 04:05:07 UTC",
+      "archived_at": "2026-11-30T04:05:08.400336+00:00",
+      "source": "combined_slate_tickets",
+      "n_slips": 2,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-30/20261130_040508_400086/tickets.json"
+    },
+    {
+      "run_id": "20261130_053112_825408",
+      "generated_at": "2026-11-30 05:31:11 UTC",
+      "archived_at": "2026-11-30T05:31:12.825828+00:00",
+      "source": "combined_slate_tickets",
+      "n_slips": 6,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-30/20261130_053112_825408/tickets.json"
+    },
+    {
+      "run_id": "20261130_104346_112410",
+      "generated_at": "2026-11-30 10:43:45 UTC",
+      "archived_at": "2026-11-30T10:45:44.976421+00:00",
+      "source": "pipeline_live_snapshot",
+      "n_slips": 0,
+      "n_strong": 0,
+      "path": "ui_runner/data/ticket_runs/2026-11-30/20261130_104346_112410/tickets.json"
+    }
+  ],
+  "latest_run_id": "20261130_104346_112410",
+  "updated_at": "2026-11-30T10:45:44.977303+00:00"
+}

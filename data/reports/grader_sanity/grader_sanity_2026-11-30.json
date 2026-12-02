@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-30",
+  "alerts": [
+    "CFB 2026-11-30: VOID/PENDING share 100% (112/112) exceeds 50%",
+    "Soccer 2026-11-30: actuals on disk but 0 graded rows (graded_soccer_2026-11-30.xlsx missing/empty)",
+    "Tennis 2026-11-30: VOID/PENDING share 74% (23/31) exceeds 50%",
+    "MLB 2026-11-30: VOID/PENDING share 100% (477/477) exceeds 50%"
+  ],
+  "n_alerts": 4
+}

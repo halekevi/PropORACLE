@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-29T21:47:19Z",
+  "generated_at": "2026-12-01T21:53:37Z",
   "pp_need": {
     "Standard": 0.5503,
     "Goblin": 0.8463
   },
   "n_history_rows": 18037,
-  "n_last_days_rows": 18037,
+  "n_last_days_rows": 15451,
   "last_days": 7,
   "cumulative": [
     {
@@ -52,43 +52,19 @@
   "last_days_table": [
     {
       "pp_pick": "Goblin",
-      "book": "draftkings",
-      "n_same_line": 56,
-      "book_median_chance": 0.6539129393449494,
-      "share_book_below_pp_need": 0.9107142857142857,
-      "share_book_above_pp_need": 0.08928571428571429
-    },
-    {
-      "pp_pick": "Goblin",
       "book": "fanduel",
-      "n_same_line": 13570,
+      "n_same_line": 12200,
       "book_median_chance": 0.7222222222222222,
-      "share_book_below_pp_need": 0.8798820928518791,
-      "share_book_above_pp_need": 0.12011790714812086
-    },
-    {
-      "pp_pick": "Goblin",
-      "book": "underdog",
-      "n_same_line": 318,
-      "book_median_chance": 0.7354497354497355,
-      "share_book_below_pp_need": 0.9119496855345912,
-      "share_book_above_pp_need": 0.0880503144654088
+      "share_book_below_pp_need": 0.8788524590163934,
+      "share_book_above_pp_need": 0.12114754098360656
     },
     {
       "pp_pick": "Standard",
       "book": "fanduel",
-      "n_same_line": 3743,
+      "n_same_line": 3251,
       "book_median_chance": 0.5327102803738317,
-      "share_book_below_pp_need": 0.8429067592839968,
-      "share_book_above_pp_need": 0.1570932407160032
-    },
-    {
-      "pp_pick": "Standard",
-      "book": "underdog",
-      "n_same_line": 350,
-      "book_median_chance": 0.5238095238095238,
-      "share_book_below_pp_need": 0.9,
-      "share_book_above_pp_need": 0.1
+      "share_book_below_pp_need": 0.8489695478314365,
+      "share_book_above_pp_need": 0.1510304521685635
     }
   ],
   "note": "Reference tape only. Goblins vs exact same-line book rungs; Standards vs book mains at exact line."

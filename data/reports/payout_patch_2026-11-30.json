@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T15:56:21.239286Z",
+  "tickets_path": "H:\\PropORACLE_main_cp\\ui_runner\\templates\\tickets_latest.json",
+  "by_ticket_id": {
+    "2026-11-30|STRONG 2-Leg|1": {
+      "power_min_x": 1.2,
+      "power_first_x": 3.0,
+      "display_min_x": 1.2,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|STRONG 2-Leg|1",
+      "n_legs": 2,
+      "slip_type": "strong",
+      "captured_at": "2026-11-30T05:49:12-05:00"
+    },
+    "2026-11-30|STRONG 3-Leg|3": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|STRONG 3-Leg|3",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-30T05:51:47-05:00"
+    },
+    "2026-11-30|STRONG 3-Leg|4": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|STRONG 3-Leg|4",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-30T05:53:00-05:00"
+    },
+    "2026-11-30|STRONG 3-Leg|5": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|STRONG 3-Leg|5",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-30T05:54:13-05:00"
+    },
+    "2026-11-30|STRONG 3-Leg|7": {
+      "power_min_x": 1.7,
+      "power_first_x": 6.0,
+      "display_min_x": 1.7,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|STRONG 3-Leg|7",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-30T05:56:39-05:00"
+    },
+    "2026-11-30|NBA Core Power 2 #1|1": {
+      "power_min_x": 1.6,
+      "power_first_x": 3.0,
+      "display_min_x": 1.6,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|NBA Core Power 2 #1|1",
+      "n_legs": 2,
+      "slip_type": "main",
+      "captured_at": "2026-11-30T05:58:24-05:00"
+    },
+    "2026-11-30|STRONG 3-Leg|6": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|STRONG 3-Leg|6",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-30T10:50:31-05:00"
+    }
+  },
+  "by_leg_sig": {
+    "bilal coulibaly|rebounds|over|1.500||jabari smith jr.|points|over|8.500": {
+      "power_min_x": 1.2,
+      "power_first_x": 3.0,
+      "display_min_x": 1.2,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|STRONG 2-Leg|1",
+      "n_legs": 2,
+      "slip_type": "strong",
+      "captured_at": "2026-11-30T05:49:12-05:00"
+    },
+    "jayson tatum|points|over|19.500||kevin durant|points|over|14.500||kyshawn george|points|over|9.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|STRONG 3-Leg|3",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-30T05:51:47-05:00"
+    },
+    "aj dybantsa|pts+rebs+asts|over|19.500||shai gilgeous-alexander|points|over|24.500||tari eason|points|over|4.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|STRONG 3-Leg|4",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-30T05:53:00-05:00"
+    },
+    "julius randle|pts+rebs|over|19.500||luka dončić|pts+rebs+asts|over|34.500||naz reid|pts+rebs|over|19.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|STRONG 3-Leg|5",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-30T05:54:13-05:00"
+    },
+    "amen thompson|pts+rebs+asts|over|19.500||austin reaves|pts+rebs|over|19.500||stephon castle|pts+rebs+asts|over|24.500": {
+      "power_min_x": 1.7,
+      "power_first_x": 6.0,
+      "display_min_x": 1.7,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|STRONG 3-Leg|7",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-30T05:56:39-05:00"
+    },
+    "domantas sabonis|pts+rebs|over|19.500||stephon castle|points|over|16.500": {
+      "power_min_x": 1.6,
+      "power_first_x": 3.0,
+      "display_min_x": 1.6,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|NBA Core Power 2 #1|1",
+      "n_legs": 2,
+      "slip_type": "main",
+      "captured_at": "2026-11-30T05:58:24-05:00"
+    },
+    "anthony davis|pts+rebs|over|24.500||moussa diabaté|pts+rebs|over|14.500||trey murphy iii|pts+rebs|over|14.500": {
+      "power_min_x": 1.4,
+      "power_first_x": 6.0,
+      "display_min_x": 1.4,
+      "payout_source": "live_cdp",
+      "ticket_id": "2026-11-30|STRONG 3-Leg|6",
+      "n_legs": 3,
+      "slip_type": "strong",
+      "captured_at": "2026-11-30T10:50:31-05:00"
+    }
+  }
+}

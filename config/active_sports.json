@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-19",
-  "notes": "Single source for fetch schedule, /api/pipeline/status game_day, home sport cards, X-sports count, and Hide Off-Season. Keys are PropORACLE sport tags; league_id is PrizePicks. GOLF maps to PP name PGA. CBB/WCBB/CFB/CFB1H are in-season: daily parallel pipeline + late-fetch + Get-MissingTodaySlateOutputs must include them (resume CBB 2026-10-20, CFB 2026-08-18).",
+  "notes": "Single source for fetch schedule, /api/pipeline/status game_day, home sport cards, X-sports count, and Hide Off-Season. Keys are PropORACLE sport tags; league_id is PrizePicks. GOLF=PGA (1); EUROGOLF=131 (DP World / Aus / Euro tours). Period boards NBA1Q/1H, NFL1Q/1H, NHL1P, CFB1H pull on daily parallel + late-fetch. CBB/WCBB/CFB/CFB1H in-season from resume dates.",
   "active": [
     {"key": "NBA", "league_id": "7", "pp_name": "NBA", "card": true},
     {"key": "NBA1Q", "league_id": "192", "pp_name": "NBA1Q", "card": true},
@@ -22,7 +22,8 @@
     {"key": "LIGA_MX", "league_id": "536", "pp_name": "Liga MX", "card": false, "parent": "SOCCER"},
     {"key": "LIGUE_1", "league_id": "535", "pp_name": "Ligue 1", "card": false, "parent": "SOCCER"},
     {"key": "TENNIS", "league_id": "5", "pp_name": "TENNIS", "card": true},
-    {"key": "GOLF", "league_id": "1", "pp_name": "PGA", "card": true}
+    {"key": "GOLF", "league_id": "1", "pp_name": "PGA", "card": true},
+    {"key": "EUROGOLF", "league_id": "131", "pp_name": "EUROGOLF", "card": true}
   ],
   "inactive": [
     {"key": "MLB", "league_id": "2", "pp_name": "MLB", "card": true},

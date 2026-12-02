@@ -1,10 +1,10 @@
 # Book line softness (FD / DK / UD vs PrizePicks)
 
-Generated: `2026-11-29T21:47:19Z`
+Generated: `2026-12-01T21:53:37Z`
 
 PP need per leg: Standard 3-pick 6x = 55% | Goblin 3-pick 1.65x = 85%
 
-History rows: **18037** | last 7d: **18037**
+History rows: **18037** | last 7d: **15451**
 
 ## Cumulative
 
@@ -20,11 +20,8 @@ History rows: **18037** | last 7d: **18037**
 
 | pick | book | n | median chance | share below PP need | share above |
 |---|---|---:|---:|---:|---:|
-| Goblin | draftkings | 56 | 65% | 91% | 9% |
-| Goblin | fanduel | 13570 | 72% | 88% | 12% |
-| Goblin | underdog | 318 | 74% | 91% | 9% |
-| Standard | fanduel | 3743 | 53% | 84% | 16% |
-| Standard | underdog | 350 | 52% | 90% | 10% |
+| Goblin | fanduel | 12200 | 72% | 88% | 12% |
+| Standard | fanduel | 3251 | 53% | 85% | 15% |
 
 ## Notes
 

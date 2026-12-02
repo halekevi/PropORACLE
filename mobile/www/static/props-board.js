@@ -119,8 +119,9 @@
       if (pj === 0 && line != null && line >= 2) return null;
       return pj;
     };
-    // Prefer observe matchup-adjusted proj when the slate carries it.
+    // Prefer matchup-adjusted µ, then rate×minutes, then blend projection.
     let pj = tryProj(r.projection_with_matchup);
+    if (pj == null) pj = tryProj(r.proj_mu);
     if (pj == null && typeof window.projectedStatForPick === "function") {
       pj = tryProj(window.projectedStatForPick(r));
     }
@@ -322,6 +323,7 @@
     const want5 = document.getElementById("pb-l5-5")?.checked;
     const want4 = document.getElementById("pb-l5-4")?.checked;
     const wantL10_8 = document.getElementById("pb-l10-8")?.checked;
+    const wantL10_10 = document.getElementById("pb-l10-10")?.checked;
     const out = [];
     for (const r of state.rows) {
       if (pickTypeOf(r) !== tab) continue;
@@ -334,9 +336,12 @@
         if (want4 && l5 != null && Math.round(l5) === 4) ok = true;
         if (!ok) continue;
       }
-      if (wantL10_8) {
+      if (wantL10_8 || wantL10_10) {
         const l10 = hitsFrac(r, "l10");
-        if (!l10 || l10.hits == null || Math.round(l10.hits) < 8) continue;
+        let okL10 = false;
+        if (wantL10_8 && l10 && l10.hits != null && Math.round(l10.hits) >= 8) okL10 = true;
+        if (wantL10_10 && l10 && l10.hits != null && Math.round(l10.hits) === 10) okL10 = true;
+        if (!okL10) continue;
       }
       const keyed = { ...r, sport: r.sport || state.sport };
       out.push(keyed);
@@ -445,7 +450,7 @@
       return;
     }
     if (!window.MySlip || typeof MySlip.addPick !== "function") {
-      setActionMsg("My slip is not loaded on this page.", false);
+      setActionMsg("Manual slip is not loaded on this page.", false);
       return;
     }
     for (const r of rows) {
@@ -463,7 +468,7 @@
       });
     }
     setActionMsg(
-      `Sent ${rows.length} leg${rows.length === 1 ? "" : "s"} to My slip. Enter them on PrizePicks yourself — PP has no public auto-fill link.`,
+      `Sent ${rows.length} leg${rows.length === 1 ? "" : "s"} to Manual slip — confirm N-correct, then Log Manual ticket (Tickets + Grades).`,
       true
     );
     if (typeof MySlip.render === "function") MySlip.render();
@@ -777,7 +782,7 @@
         render();
       });
     });
-    ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-flag-thin", "pb-flag-multi"].forEach((id) => {
+    ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-l10-10", "pb-flag-thin", "pb-flag-multi"].forEach((id) => {
       document.getElementById(id)?.addEventListener("change", render);
     });
     document.getElementById("pb-export")?.addEventListener("click", exportCsv);

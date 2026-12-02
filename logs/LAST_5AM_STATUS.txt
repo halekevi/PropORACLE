@@ -1,6 +1,6 @@
-PropOracle 5AM health — 2026-11-29 06:59:53
-OK: board date 2026-11-29; tickets=321347 bytes; complete=[nba1h,nba,nfl,soccer,nhl,nba1q,tennis]
+PropOracle 5AM health — 2026-12-01 06:43:40
+OK: board date 2026-12-01; tickets=190642 bytes; complete=[nba1h,cbb,nhl,nba,cfb,nfl,soccer,tennis,nba1q,golf]
 repo: H:\PropORACLE_main_cp
-complete: nba1h, nba, nfl, soccer, nhl, nba1q, tennis
+complete: nba1h, cbb, nhl, nba, cfb, nfl, soccer, tennis, nba1q, golf
 failed: 
-tickets: H:\PropORACLE_main_cp\mobile\www\tickets_latest.json (321347 bytes)
+tickets: H:\PropORACLE_main_cp\ui_runner\data\tickets_latest.json (190642 bytes)

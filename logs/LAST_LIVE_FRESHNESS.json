@@ -1,30 +1,29 @@
 {
-  "checked_at": "2026-11-30 01:30:03 UTC",
-  "et_now": "2026-11-29 20:30 ET",
+  "checked_at": "2026-12-01 23:30:03 UTC",
+  "et_now": "2026-12-01 18:30 ET",
   "url": "https://web-production-f280f.up.railway.app/api/tickets-latest",
   "expected_dates": [
-    "2026-11-30",
-    "2026-11-29"
+    "2026-12-01"
   ],
   "ok": false,
   "level": "FAIL",
-  "reason": "served card generated 13.5h ago (limit 8h at this hour) - publish windows are not landing",
+  "reason": "served card generated 11.8h ago (limit 8h at this hour) - publish windows are not landing",
   "warnings": [],
-  "served_date": "2026-11-29",
-  "served_generated_at": "2026-11-29 12:00:10 UTC",
+  "served_date": "2026-12-01",
+  "served_generated_at": "2026-12-01 11:43:46 UTC",
   "served_mode": "goblin70+graded_main",
-  "served_groups": 10,
-  "served_tickets": 20,
+  "served_groups": 6,
+  "served_tickets": 12,
   "holds_applied": [],
-  "served_age_hours": 13.5,
+  "served_age_hours": 11.77,
   "max_age_hours": 7.5,
   "served_has_goblin70": true,
   "served_has_mixer": true,
   "origin_main": {
-    "date": "2026-11-29",
-    "generated_at": "2026-11-29 12:00:10 UTC",
+    "date": "2026-12-01",
+    "generated_at": "2026-12-01 11:43:46 UTC",
     "mode": "goblin70+graded_main"
   },
-  "last_push_at": "2026-11-30 01:30:03 UTC",
+  "last_push_at": "2026-12-01 23:30:03 UTC",
   "push": "ntfy 200; ntfy 200"
 }

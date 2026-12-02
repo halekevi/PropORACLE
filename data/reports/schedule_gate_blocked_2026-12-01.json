@@ -1,0 +1,148 @@
+{
+  "slate": "2026-12-01",
+  "n_blocked": 10,
+  "by_sport": {
+    "CBB": {
+      "n": 7,
+      "reasons": {
+        "team_not_on_scoreboard": 7
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-12-01|CBB Goblin-70 Power 3|1",
+          "group": "CBB Goblin-70 Power 3",
+          "sport": "CBB",
+          "player": "Jarin Stevenson",
+          "team": "UNC",
+          "opp": "ARK",
+          "reason": "team_not_on_scoreboard:UNC",
+          "slate": "2026-12-01"
+        },
+        {
+          "ticket_id": "2026-12-01|Probability Ladder \u00b7 CBB \u00b7 Stack70|5",
+          "group": "Probability Ladder \u00b7 CBB \u00b7 Stack70",
+          "sport": "CBB",
+          "player": "Jake Fiegen",
+          "team": "VILL",
+          "opp": "TEM",
+          "reason": "team_not_on_scoreboard:VILL",
+          "slate": "2026-12-01"
+        },
+        {
+          "ticket_id": "2026-12-01|CBB Goblin 3-Leg #10|1",
+          "group": "CBB Goblin 3-Leg #10",
+          "sport": "CBB",
+          "player": "Billy Richmond III",
+          "team": "ARK",
+          "opp": "UNC",
+          "reason": "team_not_on_scoreboard:ARK",
+          "slate": "2026-12-01"
+        },
+        {
+          "ticket_id": "2026-12-01|CBB Goblin 3-Leg #11|1",
+          "group": "CBB Goblin 3-Leg #11",
+          "sport": "CBB",
+          "player": "Tyler Perkins",
+          "team": "VILL",
+          "opp": "TEM",
+          "reason": "team_not_on_scoreboard:VILL",
+          "slate": "2026-12-01"
+        },
+        {
+          "ticket_id": "2026-12-01|CBB Goblin 3-Leg #13|1",
+          "group": "CBB Goblin 3-Leg #13",
+          "sport": "CBB",
+          "player": "Devin Royal",
+          "team": "VILL",
+          "opp": "TEM",
+          "reason": "team_not_on_scoreboard:VILL",
+          "slate": "2026-12-01"
+        },
+        {
+          "ticket_id": "2026-12-01|CBB Goblin 3-Leg #15|1",
+          "group": "CBB Goblin 3-Leg #15",
+          "sport": "CBB",
+          "player": "Luigi Suigo",
+          "team": "VILL",
+          "opp": "TEM",
+          "reason": "team_not_on_scoreboard:VILL",
+          "slate": "2026-12-01"
+        },
+        {
+          "ticket_id": "2026-12-01|CBB Goblin 3-Leg #17|1",
+          "group": "CBB Goblin 3-Leg #17",
+          "sport": "CBB",
+          "player": "Camden Heide",
+          "team": "SCAR",
+          "opp": "NCST",
+          "reason": "team_not_on_scoreboard:SCAR",
+          "slate": "2026-12-01"
+        }
+      ]
+    },
+    "NFL": {
+      "n": 3,
+      "reasons": {
+        "empty_scoreboard": 3
+      },
+      "rows": [
+        {
+          "ticket_id": "2026-12-01|NFL Core Flex 3 #1|1",
+          "group": "NFL Core Flex 3 #1",
+          "sport": "NFL",
+          "player": "Kyle Monangai",
+          "team": "CHI",
+          "opp": "JAX",
+          "reason": "empty_scoreboard",
+          "slate": "2026-12-01"
+        },
+        {
+          "ticket_id": "2026-12-01|NFL Core Power 2 #1|1",
+          "group": "NFL Core Power 2 #1",
+          "sport": "NFL",
+          "player": "Khalil Shakir",
+          "team": "BUF",
+          "opp": "NE",
+          "reason": "empty_scoreboard",
+          "slate": "2026-12-01"
+        },
+        {
+          "ticket_id": "2026-12-01|High-Prob Parlay \u00b7 Cross-Sport|1",
+          "group": "High-Prob Parlay \u00b7 Cross-Sport",
+          "sport": "NFL",
+          "player": "Hunter Henry",
+          "team": "NE",
+          "opp": "BUF",
+          "reason": "empty_scoreboard",
+          "slate": "2026-12-01"
+        }
+      ]
+    }
+  },
+  "espn_games": {
+    "CBB": [
+      "ARIZ@NOLA",
+      "COLU@SJU",
+      "DUKE@FLA",
+      "FSU@TENN",
+      "IU@RUTG",
+      "KU@UNI",
+      "LOU@TEX",
+      "LSU@WAKE",
+      "MISS@VT",
+      "MIZ@PITT",
+      "ORE@UCLA"
+    ],
+    "NBA": [
+      "76E@GRI",
+      "ATL@HAW",
+      "BUL@CHI",
+      "CAV@CLE",
+      "CLI@LA",
+      "GOL@GSW",
+      "HOU@RAP",
+      "MIN@POR"
+    ],
+    "NFL": []
+  }
+}

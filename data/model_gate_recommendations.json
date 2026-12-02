@@ -1,33 +1,42 @@
 {
   "CBB": {
-    "gate": false,
-    "auc": 0.5467938087341072,
-    "reason": "OK"
-  },
-  "CFB": {
-    "gate": false,
-    "auc": null,
-    "reason": "insufficient data"
+    "gate": true,
+    "auc": 0.498235294117647,
+    "reason": "AUC 0.4982 < 0.5"
   },
   "NBA": {
     "gate": false,
-    "auc": 0.6448059786010193,
+    "auc": 0.6482035873870445,
     "reason": "OK (ALWAYS_ALLOW_SPORTS)"
+  },
+  "NBA1H": {
+    "gate": true,
+    "auc": 0.49623002851148523,
+    "reason": "AUC 0.4962 < 0.5",
+    "consecutive_days_above_052": 0,
+    "rolling_30d_auc": 0.49623002851148523,
+    "rolling_7d_auc": 0.5106440143832572,
+    "inversion_flag": true,
+    "sample_n_30d": 1366,
+    "sample_n_7d": 997,
+    "sample_n": 1366,
+    "trend": "flat",
+    "last_checked": "2026-11-30"
   },
   "NBA1Q": {
     "gate": false,
-    "auc": 0.584973544973545,
+    "auc": 0.5938397988505747,
     "reason": "OK"
   },
-  "NHL": {
-    "gate": false,
-    "auc": 0.6740378096881549,
-    "reason": "OK"
-  },
-  "SOCCER": {
+  "NFL": {
     "gate": false,
     "auc": null,
     "reason": "insufficient data"
+  },
+  "NHL": {
+    "gate": false,
+    "auc": 0.686795151831715,
+    "reason": "OK"
   },
   "TENNIS": {
     "gate": false,
@@ -38,19 +47,5 @@
     "gate": false,
     "auc": null,
     "reason": "insufficient data"
-  },
-  "NBA1H": {
-    "consecutive_days_above_052": 0,
-    "rolling_30d_auc": 0.49067790397494904,
-    "rolling_7d_auc": 0.4995080849405805,
-    "inversion_flag": true,
-    "sample_n_30d": 1237,
-    "sample_n_7d": 907,
-    "sample_n": 1237,
-    "trend": "flat",
-    "last_checked": "2026-11-28",
-    "gate": true,
-    "reason": "AUC 0.4907 < 0.5",
-    "auc": 0.49067790397494904
   }
 }

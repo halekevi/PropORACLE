@@ -1,0 +1,16 @@
+{
+  "sport": "SOCCER",
+  "date": "A",
+  "captured_at": "2026-12-01T14:01:59Z",
+  "n": 0,
+  "meta": {
+    "sport": "SOCCER",
+    "sources": {
+      "espn": {
+        "n": 0
+      }
+    },
+    "n": 0
+  },
+  "rows": []
+}

@@ -1,12 +1,12 @@
 {
   "n_local": 1,
-  "min_date": "2026-11-28",
-  "max_date": "2026-11-28",
+  "min_date": "2026-11-30",
+  "max_date": "2026-11-30",
   "n_available": null,
   "partial": false,
-  "ingested_at": "2026-11-29 08:43:57 UTC",
+  "ingested_at": "2026-12-01 10:12:24 UTC",
   "dates_ingested": [
-    "2026-11-28"
+    "2026-11-30"
   ],
-  "rows": 4998
+  "rows": 3912
 }

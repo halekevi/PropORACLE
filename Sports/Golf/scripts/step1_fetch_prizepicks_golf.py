@@ -38,6 +38,13 @@ LEAGUES_URL = "https://api.prizepicks.com/leagues"
 
 # Verified via GET /leagues (2026-06): PGA=1, EUROGOLF=131, LPGA=256, LIVGOLF=228 (CFB=15).
 GOLF_LEAGUE_CANDIDATES = ("1", "131", "256", "228")
+# Sport tag stamped onto step1 rows (folder/league stay separate for EUROGOLF).
+GOLF_LEAGUE_SPORT = {
+    "1": "Golf",
+    "131": "EUROGOLF",
+    "256": "LPGA",
+    "228": "LIVGOLF",
+}
 
 
 def _leagues_request_headers() -> dict[str, str]:
@@ -417,10 +424,20 @@ def main() -> None:
     extra = [c for c in df.columns if c not in preferred]
     df = df[[c for c in preferred if c in df.columns] + extra]
 
+    sport_tag = GOLF_LEAGUE_SPORT.get(str(use_id), "Golf")
+    if "sport" in df.columns:
+        df["sport"] = sport_tag
+    if str(use_id) == "131" and "league" in df.columns:
+        blank_league = df["league"].astype(str).str.strip().isin(("", "PGA", "Golf", "GOLF"))
+        df.loc[blank_league, "league"] = "EUROGOLF"
+
     n_rows = len(df)
     n_events = df["event"].astype(str).replace("", pd.NA).dropna().nunique()
     n_players = df["player"].astype(str).replace("", pd.NA).dropna().nunique()
-    print(f"[Golf step1] Fetched {n_rows} props | events={n_events} | players={n_players}")
+    print(
+        f"[Golf step1] Fetched {n_rows} props | league_id={use_id} | sport={sport_tag} "
+        f"| events={n_events} | players={n_players}"
+    )
 
     if n_rows < args.min_rows:
         if _fallback_to_existing_csv(f"board too small (rows={n_rows})"):
@@ -438,7 +455,8 @@ def main() -> None:
     from utils.pick_type_persist import assert_pick_type_persisted
 
     assert_pick_type_persisted(out_path, sport="Golf")
-    try_archive_lines(df, sport="GOLF", only_fetched_at=pull_ts)
+    archive_sport = "EUROGOLF" if str(use_id) == "131" else "GOLF"
+    try_archive_lines(df, sport=archive_sport, only_fetched_at=pull_ts)
     print(f"[Golf step1] Saved → {out_path}")
     print("[Golf step1] BOARD_OK")
 

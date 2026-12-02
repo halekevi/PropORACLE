@@ -1,9 +1,9 @@
 {
  "sport": "soccer",
- "researched_at": "2026-11-29T11:05:58.103142-05:00",
- "train_end": "2026-10-22",
- "graded_legs": 17468,
- "graded_slates": 81,
+ "researched_at": "2026-12-01T02:35:05.831583-05:00",
+ "train_end": "2026-10-23",
+ "graded_legs": 17736,
+ "graded_slates": 82,
  "gates": [
   {
    "book": "Goblin",
@@ -17,11 +17,11 @@
     "def": "any"
    },
    "gate_text": "season avg on side \u00b7 team not weak at stat",
-   "train_n": 182,
-   "train_hit": 57.1,
-   "train_low": 49.9,
-   "hold_n": 80,
-   "hold_hit": 43.8,
+   "train_n": 186,
+   "train_hit": 57.5,
+   "train_low": 50.3,
+   "hold_n": 77,
+   "hold_hit": 42.9,
    "holds": false
   },
   {
@@ -36,11 +36,11 @@
     "def": "any"
    },
    "gate_text": "team strong at stat",
-   "train_n": 42,
-   "train_hit": 57.1,
-   "train_low": 42.2,
-   "hold_n": 21,
-   "hold_hit": 38.1,
+   "train_n": 45,
+   "train_hit": 55.6,
+   "train_low": 41.2,
+   "hold_n": 20,
+   "hold_hit": 35.0,
    "holds": false
   },
   {
@@ -55,11 +55,11 @@
     "def": "any"
    },
    "gate_text": "L5 5/5 \u00b7 team strong at stat",
-   "train_n": 90,
-   "train_hit": 84.4,
-   "train_low": 75.6,
-   "hold_n": 28,
-   "hold_hit": 53.6,
+   "train_n": 94,
+   "train_hit": 84.0,
+   "train_low": 75.3,
+   "hold_n": 24,
+   "hold_hit": 50.0,
    "holds": false
   },
   {
@@ -93,11 +93,11 @@
     "def": "not unfavorable"
    },
    "gate_text": "L5 4+ \u00b7 L10 7+ \u00b7 opp not strong vs stat",
-   "train_n": 191,
-   "train_hit": 64.4,
-   "train_low": 57.4,
-   "hold_n": 73,
-   "hold_hit": 63.0,
+   "train_n": 195,
+   "train_hit": 64.1,
+   "train_low": 57.2,
+   "hold_n": 75,
+   "hold_hit": 64.0,
    "holds": false
   },
   {
@@ -112,11 +112,11 @@
     "def": "any"
    },
    "gate_text": "L10 7+ \u00b7 team strong at stat",
-   "train_n": 26,
-   "train_hit": 73.1,
-   "train_low": 53.9,
-   "hold_n": 15,
-   "hold_hit": 46.7,
+   "train_n": 27,
+   "train_hit": 74.1,
+   "train_low": 55.3,
+   "hold_n": 14,
+   "hold_hit": 42.9,
    "holds": false
   },
   {
@@ -131,11 +131,11 @@
     "def": "any"
    },
    "gate_text": "L10 8+ \u00b7 season avg 10%+ past line",
-   "train_n": 36,
-   "train_hit": 66.7,
-   "train_low": 50.3,
-   "hold_n": 14,
-   "hold_hit": 64.3,
+   "train_n": 37,
+   "train_hit": 64.9,
+   "train_low": 48.8,
+   "hold_n": 13,
+   "hold_hit": 69.2,
    "holds": false
   },
   {
@@ -150,9 +150,9 @@
     "def": "any"
    },
    "gate_text": "L5 4+ \u00b7 season avg on side \u00b7 team not weak at stat",
-   "train_n": 41,
-   "train_hit": 61.0,
-   "train_low": 45.7,
+   "train_n": 43,
+   "train_hit": 62.8,
+   "train_low": 47.9,
    "hold_n": 12,
    "hold_hit": 33.3,
    "holds": false
@@ -172,8 +172,8 @@
    "train_n": 35,
    "train_hit": 85.7,
    "train_low": 70.6,
-   "hold_n": 26,
-   "hold_hit": 80.8,
+   "hold_n": 25,
+   "hold_hit": 80.0,
    "holds": true
   },
   {
@@ -207,14 +207,14 @@
     "def": "any"
    },
    "gate_text": "team not weak at stat",
-   "train_n": 49,
-   "train_hit": 61.2,
-   "train_low": 47.2,
-   "hold_n": 26,
-   "hold_hit": 57.7,
-   "holds": true
+   "train_n": 51,
+   "train_hit": 62.7,
+   "train_low": 49.0,
+   "hold_n": 24,
+   "hold_hit": 54.2,
+   "holds": false
   }
  ],
  "legs": [],
- "team_map_size": 99
+ "team_map_size": 102
 }
