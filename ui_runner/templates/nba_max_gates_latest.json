@@ -1,7 +1,17 @@
 {
  "slate": "2026-12-02",
- "generated_at": "2026-12-02 11:10:00 UTC",
+ "generated_at": "2026-12-02 20:56:23 UTC",
  "legs": [
+  {
+   "player": "Paul George",
+   "prop": "Steals",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 81.6,
+   "hold_n": 38,
+   "gate": "L5 4+ \u00b7 L10 8+ \u00b7 team not weak at stat \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
   {
    "player": "Kenrich Williams",
    "prop": "Steals",
@@ -463,6 +473,16 @@
    "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
+   "player": "Sandro Mamukelashvili",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 2.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
    "player": "Karl-Anthony Towns",
    "prop": "Rebounds",
    "pick_type": "Goblin",
@@ -507,6 +527,16 @@
    "prop": "Rebounds",
    "pick_type": "Goblin",
    "side": "OVER",
+   "line": 9.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
+   "player": "Domantas Sabonis",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
    "line": 7.5,
    "hold_hit": 78.9,
    "hold_n": 337,
@@ -518,16 +548,6 @@
    "pick_type": "Goblin",
    "side": "OVER",
    "line": 2.5,
-   "hold_hit": 78.9,
-   "hold_n": 337,
-   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
-  },
-  {
-   "player": "Domantas Sabonis",
-   "prop": "Rebounds",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 8.5,
    "hold_hit": 78.9,
    "hold_n": 337,
    "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
@@ -1278,26 +1298,6 @@
    "pick_type": "Standard",
    "side": "OVER",
    "line": 18.0,
-   "hold_hit": 58.5,
-   "hold_n": 65,
-   "gate": "L5 4+ \u00b7 minutes steady"
-  },
-  {
-   "player": "Brandon Miller",
-   "prop": "FG Attempted",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 15.5,
-   "hold_hit": 58.5,
-   "hold_n": 65,
-   "gate": "L5 4+ \u00b7 minutes steady"
-  },
-  {
-   "player": "Naz Reid",
-   "prop": "FG Attempted",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 14.5,
    "hold_hit": 58.5,
    "hold_n": 65,
    "gate": "L5 4+ \u00b7 minutes steady"
