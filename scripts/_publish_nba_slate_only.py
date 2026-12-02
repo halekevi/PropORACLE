@@ -240,14 +240,24 @@ def verify_sport_coverage(sport: str, date: str, rows: list | None = None) -> in
 
 
 def verify_nba_slate_coverage(date: str, rows: list | None = None) -> int:
-    """Back-compat: verify full-game NBA only when rows passed; else all boards."""
+    """Back-compat: verify full-game NBA only when rows passed; else all boards.
+
+    Period boards (1H/1Q) often lag the full-game rebuild during 5AM. Missing
+    period coverage is printed as WARN and does not hard-fail live publish;
+    an empty/thin full-game NBA slate still fails.
+    """
     if rows is not None:
         return verify_sport_coverage("nba", date, rows)
-    worst = 0
+    worst = verify_sport_coverage("nba", date)
     for sport in SPORT_KEYS:
+        if sport == "nba":
+            continue
         code = verify_sport_coverage(sport, date)
-        if code > worst:
-            worst = code
+        if code != 0:
+            print(
+                f"[verify-{sport}] WARN: period coverage incomplete "
+                f"(exit {code}; not blocking publish)"
+            )
     return worst
 
 
@@ -295,6 +305,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if verify_only:
+        if sports == list(SPORT_KEYS):
+            return verify_nba_slate_coverage(date)
         worst = 0
         for sport in sports:
             code = verify_sport_coverage(sport, date)
@@ -313,14 +325,20 @@ def main(argv: list[str] | None = None) -> int:
             worst = code
 
     if published:
+        date_text = json.dumps({"date": date}, indent=2) + "\n"
         for p in (
             REPO / "mobile" / "www" / "slate_display_date.json",
             REPO / "ui_runner" / "templates" / "slate_display_date.json",
             REPO / "ui_runner" / "runtime" / "slate_display_date.json",
         ):
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(json.dumps({"date": date}, indent=2) + "\n", encoding="utf-8")
+            tmp = p.with_name(p.name + ".tmp")
+            tmp.write_text(date_text, encoding="utf-8")
+            os.replace(tmp, p)
 
+    # Period coverage lags should not fail a successful full-game NBA publish.
+    if sports == list(SPORT_KEYS):
+        return verify_sport_coverage("nba", date)
     return worst
 
 
