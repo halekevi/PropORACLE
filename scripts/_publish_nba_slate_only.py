@@ -8,6 +8,7 @@ PrizePicks game coverage. Coverage is verified against each board's step1 teams.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -149,10 +150,12 @@ def _write_sport_payload(sport: str, date: str, rows: list, gen_at: str) -> None
         payload["date"] = date
         payload["generated_at"] = gen_at
         payload = cst._sanitize_for_json(payload)
-        slate_path.write_text(
-            json.dumps(payload, ensure_ascii=False, default=str),
-            encoding="utf-8",
-        )
+        # Windows sometimes returns Errno 22 on in-place overwrite of a large
+        # slate_latest.json; write temp then atomic replace.
+        text = json.dumps(payload, ensure_ascii=False, default=str)
+        tmp = slate_path.with_name(slate_path.name + ".tmp")
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, slate_path)
         sport_doc = {
             "ok": True,
             "sport": sport,
@@ -160,10 +163,13 @@ def _write_sport_payload(sport: str, date: str, rows: list, gen_at: str) -> None
             "generated_at": gen_at,
             "rows": rows,
         }
-        (outdir / f"slate_sport_{sport}.json").write_text(
+        sport_path = outdir / f"slate_sport_{sport}.json"
+        sport_tmp = sport_path.with_name(sport_path.name + ".tmp")
+        sport_tmp.write_text(
             json.dumps(sport_doc, ensure_ascii=False, default=str),
             encoding="utf-8",
         )
+        os.replace(sport_tmp, sport_path)
         total = sum(len(v) for v in sports.values() if isinstance(v, list))
         print(f"  {slate_path}  {sport}={len(rows)}  all_sports={total}")
 
