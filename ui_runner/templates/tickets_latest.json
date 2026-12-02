@@ -1071,25 +1071,29 @@
           "cold_legs": 0,
           "payout": {
             "ticket_type": "power",
-            "payout": 1.6,
-            "min_guarantee": 1.6,
-            "min_payout_x": 1.6,
+            "payout": 1.5,
+            "min_guarantee": 1.5,
+            "min_payout_x": 1.5,
             "min_guarantee_adjustment": 0.2667,
             "payout_adjustment": 1.0,
             "p_all_win": 0.7574,
             "p_miss_1": 0.2254,
-            "ev": 0.2118,
+            "ev": 0.1361,
             "recommendation": "STRONG",
-            "entry_10_to_win_guarantee": 16.0,
-            "entry_20_to_win_guarantee": 32.0,
-            "sweep_payout": 1.6,
-            "sweep_payout_x": 1.6,
+            "entry_10_to_win_guarantee": 15.0,
+            "entry_20_to_win_guarantee": 30.0,
+            "sweep_payout": 1.5,
+            "sweep_payout_x": 1.5,
             "audit_all_hit_x": 6.0,
-            "entry_10_to_win_sweep": 16.0,
+            "entry_10_to_win_sweep": 15.0,
             "payout_confidence_score": 1.2118,
-            "payout_source": "pending_live",
-            "ev_formula": "EV = P(all)*1.60 - 1.0",
-            "model_min_payout_x": 1.6
+            "payout_source": "live_cdp",
+            "ev_formula": "EV = P(all)*1.50 - 1.0",
+            "model_min_payout_x": 1.6,
+            "power_min_x": 1.5,
+            "display_min_x": 1.5,
+            "power_first_x": 6.0,
+            "captured_at": "2026-12-02T10:54:51-05:00"
           },
           "p_win": 0.373248,
           "expected_wins_per_100": 37.3,
@@ -1097,7 +1101,8 @@
           "run_id": "20261202_030143_792477",
           "first_seen_run_id": "20261202_030143_792477",
           "run_archived_at": "2026-12-02T03:01:43.797206+00:00",
-          "playable": true
+          "playable": true,
+          "display_min_x": 1.5
         },
         {
           "web_group_name": "STRONG 3-Leg",
@@ -5031,18 +5036,18 @@
   "tier_ev_thresholds": {
     "strong": 0.511745,
     "ok": 0.4356,
-    "marginal": 0.19040999999999994
+    "marginal": 0.12606499999999998
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
       "strong": 0.511745,
       "ok": 0.4356,
-      "marginal": 0.19040999999999994
+      "marginal": 0.12606499999999998
     },
     "3": {
       "strong": 0.4898,
       "ok": 0.4084999999999999,
-      "marginal": 0.09058999999999999
+      "marginal": 0.07923499999999999
     }
   },
   "tier_ev_percentiles": {
