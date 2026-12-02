@@ -78,6 +78,7 @@ Write-Host "[LATE_FETCH] Starting full slate re-fetch $(Get-Date -Format 'yyyy-M
 $PipeDate = if ($Date -and $Date.Trim()) { $Date.Trim() } else { Resolve-PipelineSlateDate }
 Write-Host "[LATE_FETCH] Pipeline slate date: $PipeDate" -ForegroundColor Cyan
 $script:CbbBoardStale = $false
+$script:Nba1hBoardStale = $false
 
 # Keep in sync with run_pipeline.ps1 summer off-season gates. Fetching off-season
 # boards burns retries on 403s and can hang the whole refresh cadence for hours.
@@ -185,9 +186,58 @@ function Write-FootballStep8MissingWarn {
     ) -ForegroundColor Yellow
 }
 
+function Test-IsLastAfternoonFetch {
+    # Final same-day PP pull before tip (PropOracle - Refresh 430PM → RunLabel 430PM).
+    # NBA1H often posts after 10:30 / 1PM — this window must land it on the board.
+    $lab = "$RunLabel".Trim().ToUpperInvariant()
+    if (-not $lab) { return $false }
+    return ($lab -match '430' -or $lab -eq '4' -or $lab -eq 'WINDOW4' -or $lab -eq 'W4')
+}
+
+function Test-NbaPeriodOnSlate {
+    param([string]$Tag)
+    $slatePath = Join-Path $Root "ui_runner\templates\slate_latest.json"
+    if (-not (Test-Path -LiteralPath $slatePath)) { return $false }
+    try {
+        $j = Get-Content -LiteralPath $slatePath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $rows = $j.sports.$Tag
+        if ($null -eq $rows) { return $false }
+        return (@($rows).Count -gt 0)
+    } catch {
+        return $false
+    }
+}
+
+function Get-NbaPeriodBuiltRowMarker {
+    param([string]$Tag)
+    return (Join-Path $Root "outputs\$PipeDate\$Tag\.step1_built_rows")
+}
+
+function Read-NbaPeriodBuiltRows {
+    param([string]$Tag)
+    $marker = Get-NbaPeriodBuiltRowMarker -Tag $Tag
+    if (-not (Test-Path -LiteralPath $marker)) { return -1 }
+    $raw = (Get-Content -LiteralPath $marker -TotalCount 1 -ErrorAction SilentlyContinue | Select-Object -First 1)
+    $n = 0
+    if ([int]::TryParse("$raw".Trim(), [ref]$n)) { return $n }
+    return -1
+}
+
+function Write-NbaPeriodBuiltRows {
+    param([string]$Tag, [int]$Rows)
+    $marker = Get-NbaPeriodBuiltRowMarker -Tag $Tag
+    $dir = Split-Path -Parent $marker
+    if (-not (Test-Path -LiteralPath $dir)) {
+        New-Item -ItemType Directory -Force -Path $dir | Out-Null
+    }
+    Set-Content -LiteralPath $marker -Value "$Rows" -Encoding ascii
+}
+
 function Invoke-NBAPeriodStep8RebuildIfNeeded {
     # When midday stamp says "lines unchanged", full -NBAOnly is skipped — but period
     # boards (1H/1Q) still need step2-8 whenever step1 landed and step8 is missing/stale.
+    # Last afternoon window (430PM): always rebuild when step1 grew or board is empty —
+    # NBA1H posts late and must make the slate by this pull.
     param()
     if ($NBAOffSeason) { return }
     $pipeScriptLocal = Join-Path $Root "run_pipeline.ps1"
@@ -195,14 +245,34 @@ function Invoke-NBAPeriodStep8RebuildIfNeeded {
         Write-Host "[LATE_FETCH] WARNING: missing $pipeScriptLocal — cannot rebuild NBA1H/1Q" -ForegroundColor Yellow
         return
     }
+    $lastWindow = Test-IsLastAfternoonFetch
     $need = $false
     foreach ($tag in @("nba1h", "nba1q")) {
         $s1 = Join-Path $Root "outputs\$PipeDate\$tag\step1_${tag}_props.csv"
         $s8 = Join-Path $Root "outputs\$PipeDate\$tag\step8_${tag}_direction_clean.xlsx"
-        if (Test-NeedFootballStep8Rebuild -Step1Path $s1 -Step8Path $s8) {
+        $n = Get-CsvDataRowCount -CsvPath $s1
+        if ($n -le 0) { continue }
+        $builtRows = Read-NbaPeriodBuiltRows -Tag $tag
+        $grew = ($builtRows -lt 0) -or ($n -ne $builtRows)
+        $missingStep8 = -not (Test-Path -LiteralPath $s8)
+        $missingSlate = -not (Test-NbaPeriodOnSlate -Tag $tag)
+        # Mid windows: rebuild on growth / missing artifacts.
+        # Last window: same, plus force when slate empty even if row marker matches.
+        if ($missingStep8 -or $missingSlate -or $grew -or ($lastWindow -and $missingSlate)) {
             $need = $true
-            $n = Get-CsvDataRowCount -CsvPath $s1
-            Write-Host "[LATE_FETCH] $tag step1 has $n rows but step8 missing/stale — will rebuild period boards" -ForegroundColor Cyan
+            $why = if ($missingStep8) { "step8 missing" }
+                elseif ($missingSlate) { "slate has 0 $tag rows" }
+                elseif ($grew) { "step1 rows $n (built marker=$builtRows)" }
+                else { "last-fetch window ($RunLabel)" }
+            Write-Host "[LATE_FETCH] $tag step1 has $n rows ($why) — will rebuild period boards" -ForegroundColor Cyan
+        }
+        elseif ($lastWindow) {
+            # Final pull: even if marker matches, re-run when step1 is newer than step8
+            # so late Fantasy/Goblin posts after an earlier Standard-only build land.
+            if (Test-NeedFootballStep8Rebuild -Step1Path $s1 -Step8Path $s8) {
+                $need = $true
+                Write-Host "[LATE_FETCH] $tag step1 newer than step8 on last fetch ($RunLabel) — will rebuild" -ForegroundColor Cyan
+            }
         }
     }
     if (-not $need) { return }
@@ -218,6 +288,24 @@ function Invoke-NBAPeriodStep8RebuildIfNeeded {
     $pubExit = Publish-NbaSlateAfterRebuild -Date $PipeDate
     if ($pubExit -ne 0) {
         Write-Host "[LATE_FETCH] HIGH: NBA/NBA1H/NBA1Q slate publish/verify failed (exit $pubExit)" -ForegroundColor Red
+    }
+    foreach ($tag in @("nba1h", "nba1q")) {
+        $s1 = Join-Path $Root "outputs\$PipeDate\$tag\step1_${tag}_props.csv"
+        $s8 = Join-Path $Root "outputs\$PipeDate\$tag\step8_${tag}_direction_clean.xlsx"
+        $n = Get-CsvDataRowCount -CsvPath $s1
+        if ($n -gt 0 -and (Test-Path -LiteralPath $s8)) {
+            Write-NbaPeriodBuiltRows -Tag $tag -Rows $n
+        }
+    }
+    # Last window hard gate: step1 with games must leave step8 (+ slate) for NBA1H.
+    if ($lastWindow) {
+        $s1h = Join-Path $Root "outputs\$PipeDate\nba1h\step1_nba1h_props.csv"
+        $s8h = Join-Path $Root "outputs\$PipeDate\nba1h\step8_nba1h_direction_clean.xlsx"
+        $n1h = Get-CsvDataRowCount -CsvPath $s1h
+        if ($n1h -gt 0 -and (-not (Test-Path -LiteralPath $s8h) -or -not (Test-NbaPeriodOnSlate -Tag "nba1h"))) {
+            $script:Nba1hBoardStale = $true
+            Write-Host "[LATE_FETCH] HIGH: last fetch ($RunLabel) still missing NBA1H on board after rebuild (step1=$n1h)" -ForegroundColor Red
+        }
     }
 }
 
@@ -1235,6 +1323,14 @@ $nbaPubExit = Publish-NbaSlateAfterRebuild -Date $PipeDate
 if ($nbaPubExit -ne 0) {
     Write-Host "[LATE_FETCH] HIGH: NBA slate publish/verify failed (exit $nbaPubExit) — board may miss games vs PP" -ForegroundColor Red
 }
+foreach ($tag in @("nba1h", "nba1q")) {
+    $s1 = Join-Path $Root "outputs\$PipeDate\$tag\step1_${tag}_props.csv"
+    $s8 = Join-Path $Root "outputs\$PipeDate\$tag\step8_${tag}_direction_clean.xlsx"
+    $n = Get-CsvDataRowCount -CsvPath $s1
+    if ($n -gt 0 -and (Test-Path -LiteralPath $s8)) {
+        Write-NbaPeriodBuiltRows -Tag $tag -Rows $n
+    }
+}
 $env:PROPORACLE_SKIP_NBA_JOB = "1"
 Write-Host "[LATE_FETCH] Running full pipeline -SkipFetch -SkipLivePayoutCapture -TicketGenStarts $middayTicketStarts -Date $PipeDate..."
 # Pipeline skips embedded CDP (keeps rebuild fast). Parent publishes then scrapes
@@ -1349,9 +1445,31 @@ elseif (Test-Path -LiteralPath $livePayScript) {
     Write-Host "[LATE_FETCH] WARN: run_live_payout_capture.ps1 missing — skip payout re-scrape" -ForegroundColor Yellow
 }
 
+# Last afternoon window: NBA1H posts late. If the stamp path already rebuilt and
+# published, skip a second full -NBAOnly; only rebuild when still missing.
+if ((Test-IsLastAfternoonFetch) -and -not $NBAOffSeason) {
+    $s1hFinal = Join-Path $Root "outputs\$PipeDate\nba1h\step1_nba1h_props.csv"
+    $s8hFinal = Join-Path $Root "outputs\$PipeDate\nba1h\step8_nba1h_direction_clean.xlsx"
+    $n1hFinal = Get-CsvDataRowCount -CsvPath $s1hFinal
+    if ($n1hFinal -gt 0 -and (-not (Test-Path -LiteralPath $s8hFinal) -or -not (Test-NbaPeriodOnSlate -Tag "nba1h"))) {
+        Write-Host "[LATE_FETCH] Last fetch ($RunLabel) — NBA1H still off board after pull; forcing period rebuild" -ForegroundColor Yellow
+        Invoke-NBAPeriodStep8RebuildIfNeeded
+    }
+    elseif ($n1hFinal -gt 0) {
+        Write-Host "[LATE_FETCH] Last fetch ($RunLabel) — NBA1H on board (step1=$n1hFinal)" -ForegroundColor Green
+    }
+    else {
+        Write-Host "[LATE_FETCH] Last fetch ($RunLabel) — NBA1H step1 empty (PP board may still be dark)" -ForegroundColor DarkGray
+    }
+}
+
 Write-Host "[LATE_FETCH] Done $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Green
 if ($script:CbbBoardStale) {
     Write-Host "[LATE_FETCH] FAIL: CBB board stale — current-date props were not published" -ForegroundColor Red
+    exit 1
+}
+if ($script:Nba1hBoardStale) {
+    Write-Host "[LATE_FETCH] FAIL: NBA1H missing from board after last fetch — step1 had rows but step8/slate empty" -ForegroundColor Red
     exit 1
 }
 exit 0
