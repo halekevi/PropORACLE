@@ -4,7 +4,8 @@
 #   - 9:00 PM  day-ahead fetch + live /tickets for Eastern tomorrow (look / build tickets the night before)
 #   - 3:00 AM  grader + A1 historical actuals (yesterday's games are final)
 #   - 5:00 AM  early-morning fetch + line snapshot + live payout CDP + Goblin ladder fill + publish
-#   - 6:00 AM  Goblin ladder-fill backup (CDP probe slips; skips if 5AM already filled today)
+#   - 6:00 AM  Goblin ladder-fill morning backup (skips if 5AM already ok)
+#   - 2:00 PM  Goblin ladder fill again after Standard/original lines often move (fresh Δ)
 #   - 10:30 AM fetch before the PrizePicks morning line moves (rebuild + patch tickets)
 #   - 4:30 PM  afternoon line-move pass before the 7pm boards
 #   - 11:00 PM / 9:00 AM / 6:00 PM  injury refresh (night, morning before 10:30 + early games, before evening games; no PP fetch)
@@ -162,7 +163,21 @@ function Register-PropTask {
         -Principal $principal `
         -Force | Out-Null
 
-    Write-Host "  Registered: $TaskName @ $At (visible window)" -ForegroundColor DarkGray
+    # Goblin ladder: keep afternoon (post line-move) AND morning backup after 5AM fetch.
+    if ($TaskName -eq "PropOracle - Ladder Fill") {
+        $morning = New-ScheduledTaskTrigger -Daily -At "06:00"
+        $morning.StartBoundary = (Get-Date).Date.Add([TimeSpan]::Parse("06:00")).ToString("yyyy-MM-ddTHH:mm:ss")
+        try {
+            if ($null -ne $morning.PSObject.Properties["SynchronizeAcrossTimeZones"]) {
+                $morning.SynchronizeAcrossTimeZones = $false
+            }
+        } catch { }
+        Set-ScheduledTask -TaskName $TaskName -Trigger @($morning, $trigger) | Out-Null
+        Write-Host "  Registered: $TaskName @ 06:00 + $At (visible window)" -ForegroundColor DarkGray
+    }
+    else {
+        Write-Host "  Registered: $TaskName @ $At (visible window)" -ForegroundColor DarkGray
+    }
 }
 
 Register-PropTask `
@@ -183,11 +198,12 @@ Register-PropTask `
     -ScriptPath $Script5 `
     -At "05:00"
 
+# Dual triggers: morning backup + afternoon after original/Standard lines often move.
 Register-PropTask `
     -TaskName "PropOracle - Ladder Fill" `
-    -Description "Goblin payout ladder fill via Chrome CDP (backup after 5AM). Skips if 5AM already captured ok rows today. Opens visible PowerShell." `
+    -Description "Goblin payout ladder fill via Chrome CDP. 6AM backup after 5AM fetch; 2PM after midday line moves. Opens visible PowerShell." `
     -ScriptPath $ScriptLadderFill `
-    -At "06:00" `
+    -At "14:00" `
     -ExecutionTimeLimit (New-TimeSpan -Hours 1)
 
 Register-PropTask `
@@ -231,12 +247,12 @@ Write-Host "Scheduler tasks registered (visible PowerShell windows)." -Foregroun
 Write-Host "  - PropOracle - DayAhead 9PM (soccer/tennis/etc. tomorrow card)"
 Write-Host "  - PropOracle - Grader 3AM (A1 + yesterday grades; unchanged)"
 Write-Host "  - PropOracle - Daily 5AM (juice-window update + live payout CDP + Goblin ladder fill + publish)"
-Write-Host "  - PropOracle - Ladder Fill (6AM Goblin Δ backup; skips if 5AM already ok)"
+Write-Host "  - PropOracle - Ladder Fill (6AM morning backup + 2PM after original/Standard line moves)"
 Write-Host "  - PropOracle - Refresh 1030AM (PP morning move + ticket patch + publish)"
 Write-Host "  - PropOracle - Refresh 430PM (evening 7pm slate + publish)"
 Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM / 6PM (collect + re-attach + ticket rebuild + publish; no PP fetch)"
 Write-Host ""
-Write-Host "CDP payout scrape: 9PM + 5AM + 10:30 + 4:30; Goblin ladder fill: 5AM + 6AM backup (not 2PM)." -ForegroundColor Yellow
+Write-Host "CDP payout scrape: 9PM + 5AM + 10:30 + 4:30; Goblin ladder fill: after 5AM fetch + 6AM backup + 2PM line-move pass." -ForegroundColor Yellow
 Write-Host "Injuries: also runs inside 5AM daily + each refresh (10:30 / 4:30). OUT hard-drops from tickets." -ForegroundColor Yellow
 Write-Host "Removed: Tennis Early 3AM, Grader 1AM (now Grader 3AM), Payout CDP 11AM/3PM, extra graders 7PM–12AM" -ForegroundColor Yellow
 Write-Host ""

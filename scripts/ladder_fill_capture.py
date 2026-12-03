@@ -428,18 +428,33 @@ def main() -> int:
             prev = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             prev = {}
+        # Morning backup (6AM) skips if 5AM already ok. Afternoon 2PM still runs —
+        # Standard/Goblin lines often move midday, so Δ floors need a second pass.
+        hour_et = int(now.astimezone(ET).hour)
+        prev_at = str(prev.get("at") or "")
+        prev_hour = None
+        try:
+            prev_hour = datetime.fromisoformat(prev_at.replace("Z", "+00:00")).astimezone(ET).hour
+        except Exception:
+            prev_hour = None
+        same_window = (
+            (hour_et < 12 and (prev_hour is None or prev_hour < 12))
+            or (hour_et >= 12 and prev_hour is not None and prev_hour >= 12)
+        )
         if (
             isinstance(prev, dict)
             and str(prev.get("date") or "")[:10] == date_str
             and str(prev.get("status") or "") == "ok"
             and int(prev.get("ok") or 0) > 0
+            and same_window
         ):
             write_status(
                 {
                     "status": "skipped",
-                    "reason": "already filled ok today (use --force to re-run)",
+                    "reason": "already filled ok this window (use --force to re-run)",
                     "date": date_str,
                     "prior_ok": int(prev.get("ok") or 0),
+                    "window": "morning" if hour_et < 12 else "afternoon",
                 }
             )
             return 0
