@@ -452,17 +452,39 @@ def settle_snapshot(
             fallback = None
 
     grade_map = grades if grades is not None else load_grades(slate_date, root=root)
-    marks: list[str] = []
-    pending = False
-    for leg in legs:
-        if not isinstance(leg, dict):
-            continue
-        g = _lookup_leg_grade(leg, grade_map)
-        if not g:
-            pending = True
-            marks.append("PENDING")
-        else:
-            marks.append(g)
+
+    def _mark_legs(gmap: dict[tuple[str, str, str, str], str]) -> tuple[list[str], bool]:
+        out: list[str] = []
+        pend = False
+        for leg in legs:
+            if not isinstance(leg, dict):
+                continue
+            g = _lookup_leg_grade(leg, gmap)
+            if not g:
+                pend = True
+                out.append("PENDING")
+            else:
+                out.append(g)
+        return out, pend
+
+    marks, pending = _mark_legs(grade_map)
+    # Manual slips often keep "today" as slate_date after midnight while legs are
+    # still yesterday's board. If this date has no grades for those legs, try D-1.
+    if grades is None and pending and marks and all(m == "PENDING" for m in marks):
+        try:
+            from datetime import date as _date
+            from datetime import timedelta
+
+            d0 = _date.fromisoformat(str(slate_date)[:10])
+            alt = (d0 - timedelta(days=1)).isoformat()
+            alt_map = load_grades(alt, root=root)
+            if alt_map:
+                alt_marks, alt_pending = _mark_legs(alt_map)
+                if alt_marks and not all(m == "PENDING" for m in alt_marks):
+                    marks, pending = alt_marks, alt_pending
+                    grade_map = alt_map
+        except Exception:
+            pass
 
     group = str(snap.get("group_name") or "")
     captions = [
