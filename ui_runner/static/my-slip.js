@@ -141,18 +141,22 @@
     const row = liveByIndex[i];
     if (!row) return "";
     const st = String(row.status || "");
+    // ESPN/cloud feed outages must not look like Log Manual failures.
+    if (st === "offline" || st === "error" || st === "unsupported") return "";
     const cur = row.current;
     const line = row.line;
     const detail = row.game && row.game.detail ? String(row.game.detail) : "";
     let label = "";
     if (cur != null && line != null) {
       label = cur + " / " + line;
-    } else if (row.note) {
-      label = String(row.note);
+    } else if (st === "not_started" || st === "pending") {
+      label = "pregame";
+    } else if (st === "not_found") {
+      return "";
     } else {
       label = st || "…";
     }
-    if (detail && (st === "cleared" || st === "behind" || st === "close" || st === "safe" || st === "tight" || st === "busted")) {
+    if (detail && (st === "cleared" || st === "behind" || st === "close" || st === "safe" || st === "tight" || st === "busted" || st === "hit" || st === "miss")) {
       label += " · " + detail;
     }
     return (
@@ -335,8 +339,11 @@
         if (!data) return;
         const note = document.getElementById("my-slip-hint");
         if (note) {
-          note.textContent = (data.note || "Confirm N-correct on PrizePicks.") +
-            (data.needs_confirm ? " Type the To Win line if this looks off." : "");
+          let msg = data.note || "Confirm N-correct on PrizePicks.";
+          if (data.needs_confirm && !/confirm/i.test(msg)) {
+            msg += " Type the N-correct x from PrizePicks if this looks off.";
+          }
+          note.textContent = msg;
         }
         if (data.n_correct && Object.keys(data.n_correct).length) {
           const cur = state();
@@ -354,13 +361,23 @@
       toast("Need at least 2 legs.");
       return;
     }
-    const n_correct = readNCorrect();
-    if (!Object.keys(n_correct).length) {
-      toast("Enter N-correct / To Win from PrizePicks — not 1st place.");
-      return;
-    }
+    let n_correct = readNCorrect();
     const stakeEl = document.getElementById("my-slip-stake");
     const stakeRaw = stakeEl ? String(stakeEl.value || "").trim() : "";
+    const stake = stakeRaw ? Number(stakeRaw) : 20;
+    // Allow typing PrizePicks To Win $ (e.g. 48) instead of the multiplier (2.4).
+    if (Object.keys(n_correct).length === 1 && Number.isFinite(stake) && stake > 0) {
+      const k = Object.keys(n_correct)[0];
+      const v = n_correct[k];
+      if (v >= stake) {
+        n_correct = {};
+        n_correct[k] = Math.round((v / stake) * 100) / 100;
+      }
+    }
+    if (!Object.keys(n_correct).length) {
+      toast("Enter 6-correct x from PrizePicks (e.g. 2.4) — not 1st place.");
+      return;
+    }
     const body = {
       slate_date: slateDate(),
       product: s.product,
@@ -378,8 +395,16 @@
     })
       .then(function (res) {
         if (res.status === 401) {
-          window.location.href = "/account?next=" + encodeURIComponent("/");
+          toast("Log in at Account first, then hit Log Manual ticket again.");
+          setTimeout(function () {
+            window.location.href = "/account?next=" + encodeURIComponent("/");
+          }, 900);
           return null;
+        }
+        if (res.status === 503) {
+          return res.json().then(function (data) {
+            return { ok: false, data: data || { error: "Accounts not configured on this deploy." } };
+          });
         }
         return res.json().then(function (data) {
           return { ok: res.ok, data: data };
@@ -391,7 +416,7 @@
           toast((pack.data && pack.data.error) || "Could not save slip.");
           return;
         }
-        toast("Logged as MANUAL — shows on Tickets + Grades after the slate.", true);
+        toast("Logged as MANUAL — shows on Tickets + Grades.", true);
         const next = state();
         next.legs = [];
         next.n_correct = {};

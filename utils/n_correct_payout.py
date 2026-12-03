@@ -43,6 +43,22 @@ PAY_FALLBACK: dict[tuple[str, int, str], dict[str, Any]] = {
         "n_correct": {4: 1.9, 3: 0.5},
         "note": "0S+4G Flex fallback 1.9x / 0.5x",
     },
+    ("goblin", 5, "Power"): {
+        "n_correct": {5: 2.5},
+        "note": "0S+5G Power fallback 2.5x — confirm on the slip",
+    },
+    ("goblin", 5, "Flex"): {
+        "n_correct": {5: 2.0, 4: 0.5},
+        "note": "0S+5G Flex fallback 2x / 0.5x — confirm on the slip",
+    },
+    ("goblin", 6, "Power"): {
+        "n_correct": {6: 2.4},
+        "note": "0S+6G Power fallback 2.4x — confirm on the slip",
+    },
+    ("goblin", 6, "Flex"): {
+        "n_correct": {6: 1.9, 5: 0.5, 4: 0.25},
+        "note": "0S+6G Flex fallback 1.9x / 0.5x / 0.25x — confirm on the slip",
+    },
     ("mix", 4, "Flex"): {
         "n_correct": {4: 3.0, 3: 0.75},
         "note": "1S+3G Flex fallback 3x / 0.75x",

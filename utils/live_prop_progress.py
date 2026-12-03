@@ -16,8 +16,15 @@ import requests
 
 ET = ZoneInfo("America/New_York")
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; PropORACLE/1.0; live-progress)",
-    "Accept": "application/json",
+    # Browser-like UA — bare bot strings often get ESPN 403 from cloud IPs.
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json,text/plain,*/*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.espn.com/",
+    "Origin": "https://www.espn.com",
 }
 SCOREBOARD_URL = (
     "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
@@ -395,13 +402,41 @@ def progress_for_legs(
     if not nba_idxs:
         return {"date": date_s, "updated_at": datetime.now(ET).isoformat(), "legs": results}
 
-    try:
-        events = _load_scoreboard(date_s)
-    except Exception as exc:
+    # Try requested slate date, then ET today / yesterday (day-ahead slate vs tip night).
+    from datetime import timedelta
+
+    today = _eastern_today()
+    yday = (datetime.now(ET).date() - timedelta(days=1)).strftime("%Y-%m-%d")
+    date_tries: list[str] = []
+    for d in (date_s, today, yday):
+        if d and d not in date_tries:
+            date_tries.append(d)
+
+    events: list[dict] = []
+    feed_error = ""
+    used_date = date_s
+    for d in date_tries:
+        try:
+            events = _load_scoreboard(d)
+            used_date = d
+            feed_error = ""
+            if events:
+                break
+        except Exception as exc:
+            feed_error = str(exc)
+            events = []
+
+    if feed_error and not events:
+        # Soft fail — never spam Manual slip / block logging. Live track is optional.
         for i in nba_idxs:
-            results[i]["status"] = "error"
-            results[i]["note"] = f"ESPN scoreboard failed: {exc}"
-        return {"date": date_s, "updated_at": datetime.now(ET).isoformat(), "legs": results}
+            results[i]["status"] = "offline"
+            results[i]["note"] = ""
+        return {
+            "date": used_date,
+            "updated_at": datetime.now(ET).isoformat(),
+            "feed_error": feed_error,
+            "legs": results,
+        }
 
     # Build per-event player maps lazily.
     event_players: dict[str, dict[str, dict[str, Any]]] = {}
