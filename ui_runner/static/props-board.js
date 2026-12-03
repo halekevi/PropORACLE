@@ -797,6 +797,46 @@
     });
   }
 
+  function syncTabButtons() {
+    document.querySelectorAll("#props-board .pb-tab").forEach((btn) => {
+      const on = String(btn.getAttribute("data-tab") || "").toLowerCase() === String(state.tab || "").toLowerCase();
+      btn.classList.toggle("active", on);
+      btn.classList.toggle("on", on);
+    });
+  }
+
+  /** Period boards often only have Fantasy Goblins — Scoring combos + Goblin looks empty. */
+  function preferVisibleTabAndGroup() {
+    const sportCfg = (state.cfg && state.cfg.sports[state.sport]) || {};
+    const groups = sportCfg.groups || [{ name: "All", props: sportCfg.props_catalog || [] }];
+    const rowsFor = (tab, gi) => {
+      const g = groups[gi] || groups[0];
+      const t = String(tab || "").toLowerCase();
+      return state.rows.filter(
+        (r) => pickTypeOf(r) === t && propAllowed(r.prop || r.prop_type, g)
+      );
+    };
+    const tab = String(state.tab || "Goblin").toLowerCase();
+    if (rowsFor(tab, state.groupIdx).length) return;
+    for (let i = 0; i < groups.length; i++) {
+      if (rowsFor(tab, i).length) {
+        state.groupIdx = i;
+        fillGroups();
+        return;
+      }
+    }
+    for (const t of ["standard", "goblin", "demon"]) {
+      for (let i = 0; i < groups.length; i++) {
+        if (!rowsFor(t, i).length) continue;
+        state.tab = t.charAt(0).toUpperCase() + t.slice(1);
+        state.groupIdx = i;
+        syncTabButtons();
+        fillGroups();
+        return;
+      }
+    }
+  }
+
   async function setSport(sport, opts) {
     const next = String(sport || "").trim().toLowerCase();
     if (!next) return;
@@ -813,6 +853,7 @@
     if (sel) sel.value = next;
     fillGroups();
     await loadRows({ force: true });
+    preferVisibleTabAndGroup();
     render();
     if (!silent && typeof toggleSlatePanel === "function") {
       const open = document.getElementById("sp-" + next);

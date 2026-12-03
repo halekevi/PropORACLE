@@ -1716,6 +1716,22 @@ def _filter_invalid_demon_slate_rows(rows: list[Any]) -> list[Any]:
     return out
 
 
+# Period boards often only post Fantasy Goblins/Demons (NBA1H today = 40/40 Fantasy).
+# Keep those for Props Board / explorer; still hide Fantasy on full-game boards.
+_PERIOD_SLATE_KEEP_FANTASY = frozenset(
+    {
+        "nba1h",
+        "nba1q",
+        "nfl1h",
+        "nfl1q",
+        "nhl1p",
+        "cfb1h",
+        "wnba1h",
+        "wnba1q",
+    }
+)
+
+
 def _is_fantasy_slate_row(record: dict[str, Any]) -> bool:
     """True when a slate explorer row is a fantasy-score market (hide in UI)."""
     for col in ("prop", "prop_type", "market", "stat"):
@@ -1728,11 +1744,15 @@ def _is_fantasy_slate_row(record: dict[str, Any]) -> bool:
 def _filter_fantasy_slate_rows(rows: list[Any]) -> list[Any]:
     if not isinstance(rows, list):
         return rows
-    return [
-        r
-        for r in rows
-        if not (isinstance(r, dict) and _is_fantasy_slate_row(r))
-    ]
+    out: list[Any] = []
+    for r in rows:
+        if not isinstance(r, dict) or not _is_fantasy_slate_row(r):
+            out.append(r)
+            continue
+        sk = str(r.get("sport") or "").strip().lower().replace(" ", "")
+        if sk in _PERIOD_SLATE_KEEP_FANTASY:
+            out.append(r)
+    return out
 
 
 def _filter_slate_explorer_rows(rows: list[Any]) -> list[Any]:
