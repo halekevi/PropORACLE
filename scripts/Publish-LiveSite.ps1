@@ -180,7 +180,7 @@ function Get-TicketsCardKind {
     try {
         $j = Get-Content -LiteralPath $TicketsPath -Raw -Encoding utf8 | ConvertFrom-Json
     } catch { return "missing" }
-    # Do not trust mode alone — mixer-only cards have shipped tagged goblin70+graded_main.
+    # Do not trust mode alone -- mixer-only cards have shipped tagged goblin70+graded_main.
     $hasG70 = $false
     $hasMixer = $false
     foreach ($g in @($j.groups)) {
@@ -234,7 +234,7 @@ function Ensure-DualCardTickets {
         $g70Exit = Invoke-G70WriteWebStandalone -ScriptPath $g70 -Date $slateDate -LogPath $g70Log -WorkingDirectory $RepoRoot
     }
     else {
-        Write-Host '[PUBLISH] WARN: Invoke-LoggedPwsh.ps1 missing — falling back to Tee-Object for --write-web' -ForegroundColor Yellow
+        Write-Host '[PUBLISH] WARN: Invoke-LoggedPwsh.ps1 missing -- falling back to Tee-Object for --write-web' -ForegroundColor Yellow
         & py -3.14 -u -X utf8 $g70 --date $slateDate --write-web 2>&1 | Tee-Object -FilePath $g70Log
         $g70Exit = $LASTEXITCODE
         Write-Host ("write-web exit code: {0}" -f $g70Exit)
@@ -330,7 +330,7 @@ if (Test-Path -LiteralPath $nbaSlatePub) {
     Write-Host ("[PUBLISH] NBA/NBA1H/NBA1Q slate coverage vs step1 ({0})" -f $nbaCoverDate) -ForegroundColor DarkGray
     & py -3.14 $nbaSlatePub --verify-only $nbaCoverDate
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "[PUBLISH] NBA family slate thin/empty vs step1 — republishing from dated step8" -ForegroundColor Yellow
+        Write-Host "[PUBLISH] NBA family slate thin/empty vs step1 -- republishing from dated step8" -ForegroundColor Yellow
         & py -3.14 $nbaSlatePub $nbaCoverDate
         if ($LASTEXITCODE -ne 0) {
             Fail-Publish "nba-slate-coverage" "NBA/NBA1H/NBA1Q slate missing step1 teams after republish; refusing live publish"
@@ -354,7 +354,7 @@ if (Test-Path -LiteralPath $assertPy) {
     Write-Host '[PUBLISH] assert dual-card + runtime/templates sync' -ForegroundColor DarkGray
     & py -3.14 $assertPy --root $Root --fix
     if ($LASTEXITCODE -ne 0) {
-        Fail-Publish "assert-live" "live JSON guard failed (Goblin-70+mixer, matching dates); see assert_live_publish.py output above"
+        Fail-Publish "assert-live" 'live JSON guard failed (Goblin-70 and mixer, matching dates); see assert_live_publish.py output above'
     }
 } else {
     $kind = Get-TicketsCardKind -TicketsPath (Join-Path $Root "ui_runner\templates\tickets_latest.json")
@@ -459,7 +459,8 @@ try {
             Write-PublishOk
             exit 0
         }
-        Fail-Publish "git-push" ("git push origin main failed: " + (($pushOut | Out-String).Trim()))
+        $pushErr = (($pushOut | Out-String).Trim())
+        Fail-Publish "git-push" ('git push origin main failed: ' + $pushErr)
     }
     Write-Host '[PUBLISH] no JSON changes vs main' -ForegroundColor DarkGray
     Write-PublishOk
