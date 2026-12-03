@@ -93,6 +93,35 @@
   padding: 6px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
+.my-slip-leg-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.my-slip-live {
+  display: inline-flex;
+  align-self: flex-start;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--muted, rgba(255, 255, 255, 0.7));
+  background: rgba(255, 255, 255, 0.04);
+}
+.my-slip-live.is-cleared,
+.my-slip-live.is-hit,
+.my-slip-live.is-safe { color: #39ff6e; border-color: rgba(57, 255, 110, 0.4); background: rgba(57, 255, 110, 0.1); }
+.my-slip-live.is-close,
+.my-slip-live.is-tight { color: #f5c842; border-color: rgba(245, 200, 66, 0.4); background: rgba(245, 200, 66, 0.1); }
+.my-slip-live.is-behind,
+.my-slip-live.is-busted,
+.my-slip-live.is-miss { color: #ff7f9f; border-color: rgba(255, 127, 159, 0.4); background: rgba(255, 127, 159, 0.1); }
+.my-slip-live.is-not_started,
+.my-slip-live.is-pending { color: rgba(255, 255, 255, 0.55); }
 .my-slip-legs .rm {
   border: 0;
   background: transparent;
