@@ -48,13 +48,25 @@ def test_account_http_flow(tmp_path, monkeypatch):
     assert body["email"] == "me@x.com"
 
     client.post("/account", data={"action": "logout"}, follow_redirects=True)
+    # Temp unlock code works even when env code is wrong.
+    bad_temp = client.post(
+        "/account",
+        data={
+            "action": "reset_password",
+            "email": "me@x.com",
+            "password": "newpass456",
+            "signup_code": "nope",
+        },
+        follow_redirects=True,
+    )
+    assert b"incorrect" in bad_temp.data.lower()
     reset = client.post(
         "/account",
         data={
             "action": "reset_password",
             "email": "me@x.com",
             "password": "newpass456",
-            "signup_code": "letmein",
+            "signup_code": "proporacle-temp-reset",
             "next": "/tickets",
         },
         follow_redirects=False,

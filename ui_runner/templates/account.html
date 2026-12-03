@@ -229,7 +229,7 @@
   {% if signup_open %}
   <div class="acct-card">
     <h2>Reset password</h2>
-    <p class="acct-note">Forgot the password? Use the same sign-up code, then pick a new one (8+ characters). Signs you in after.</p>
+    <p class="acct-note">Forgot the password? Use the Railway <code>PROPORACLE_SIGNUP_CODE</code> (or the temporary unlock if you were given one), then pick a new password (8+). Signs you in after.</p>
     <form method="post" action="/account">
       <input type="hidden" name="action" value="reset_password"/>
       <input type="hidden" name="next" value="{{ next_url }}"/>

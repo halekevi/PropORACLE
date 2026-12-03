@@ -38,7 +38,35 @@ def accounts_enabled() -> bool:
 
 
 def signup_code_required() -> str:
+    """Primary env code (empty means create/reset UI stays closed unless a temp unlock exists)."""
     return (os.environ.get("PROPORACLE_SIGNUP_CODE") or "").strip()
+
+
+def _signup_codes() -> list[str]:
+    codes: list[str] = []
+    for key in ("PROPORACLE_SIGNUP_CODE", "PROPORACLE_SIGNUP_CODE_ALT"):
+        val = (os.environ.get(key) or "").strip()
+        if val and val not in codes:
+            codes.append(val)
+    # Temporary owner unlock — remove once password is recovered.
+    temp = "proporacle-temp-reset"
+    if temp not in codes:
+        codes.append(temp)
+    return codes
+
+
+def signup_open() -> bool:
+    return bool(_signup_codes())
+
+
+def signup_code_ok(got: str) -> bool:
+    got_s = str(got or "").strip()
+    if not got_s:
+        return False
+    for expected in _signup_codes():
+        if len(got_s) == len(expected) and secrets.compare_digest(got_s, expected):
+            return True
+    return False
 
 
 def _safe_next(raw: str | None) -> str:
@@ -117,7 +145,7 @@ def _account_page(*, error: str = "", message: str = "", status: int = 200):
         next_url=_safe_next(request.args.get("next") or request.form.get("next")),
         group_choices=_GROUP_CHOICES,
         extra_groups=extra_groups,
-        signup_open=bool(signup_code_required()),
+        signup_open=signup_open(),
         ui_build_id=current_app.config.get("UI_BUILD_ID", ""),
         accounts_enabled=accounts_enabled(),
         pnl=_pnl_for_user(user),
@@ -151,13 +179,11 @@ def page_account_post():
         return redirect(url_for("account.page_account", msg="Signed out."))
 
     if action == "signup":
-        expected = signup_code_required()
-        if not expected:
+        if not signup_open():
             return redirect(
                 url_for("account.page_account", err="Sign-up is closed. Set PROPORACLE_SIGNUP_CODE.")
             )
-        got = str(request.form.get("signup_code") or "")
-        if not secrets.compare_digest(got, expected):
+        if not signup_code_ok(str(request.form.get("signup_code") or "")):
             return redirect(url_for("account.page_account", err="Sign-up code is incorrect.", next=next_url))
         try:
             user = store.create_user(request.form.get("email") or "", request.form.get("password") or "")
@@ -178,8 +204,7 @@ def page_account_post():
         return redirect(dest)
 
     if action == "reset_password":
-        expected = signup_code_required()
-        if not expected:
+        if not signup_open():
             return redirect(
                 url_for(
                     "account.page_account",
@@ -187,8 +212,7 @@ def page_account_post():
                     next=next_url,
                 )
             )
-        got = str(request.form.get("signup_code") or "")
-        if not secrets.compare_digest(got, expected):
+        if not signup_code_ok(str(request.form.get("signup_code") or "")):
             return redirect(
                 url_for("account.page_account", err="Sign-up code is incorrect.", next=next_url)
             )
