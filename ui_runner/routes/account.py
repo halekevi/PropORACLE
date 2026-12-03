@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import secrets
 from urllib.parse import urlparse
@@ -391,13 +392,24 @@ def api_payout_hint():
     table = pay.get("n_correct") or {}
     n_correct = {str(k): v for k, v in table.items()}
     source = str(pay.get("payout_source") or "")
+    delta_sig = ""
+    try:
+        from utils.n_correct_payout import goblin_delta_sig
+
+        delta_sig = goblin_delta_sig(legs)
+    except Exception:
+        delta_sig = ""
+    note = str(pay.get("note") or "")
+    if delta_sig:
+        note = f"Δ {delta_sig} · {note}" if note else f"Δ {delta_sig}"
     return jsonify(
         {
             "n_correct": n_correct,
-            "note": str(pay.get("note") or ""),
+            "note": note,
             "source": source,
             "family": family,
             "product": product,
+            "goblin_delta_sig": delta_sig,
             "needs_confirm": source != "n_correct_live",
         }
     )
@@ -438,14 +450,70 @@ def api_custom_slip():
         _store().set_placed(int(user["id"]), slate, fp, True, stake=stake, snapshot=snap)
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
+    _record_manual_delta_quote(
+        slate=slate,
+        product=product,
+        legs=legs,
+        n_correct=table,
+        stake=stake,
+        fingerprint=fp,
+        user_id=int(user["id"]),
+        snap=snap,
+    )
     return jsonify(
         {
             "ok": True,
             "fingerprint": fp,
             "group_name": "MANUAL",
+            "goblin_delta_sig": snap.get("goblin_delta_sig") or "",
             "placed": _store().list_placed(int(user["id"]), slate),
         }
     )
+
+
+def _record_manual_delta_quote(
+    *,
+    slate: str,
+    product: str,
+    legs: list,
+    n_correct: dict,
+    stake: float,
+    fingerprint: str,
+    user_id: int,
+    snap: dict,
+) -> None:
+    """Append live PrizePicks N-correct + Goblin-Δ from Manual logs (ground truth)."""
+    try:
+        from datetime import datetime, timezone
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[2]
+        out = root / "data" / "reports" / "manual_goblin_delta_quotes.jsonl"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        n_legs = int(snap.get("n_legs") or len(legs) or 0)
+        power_x = None
+        if n_legs and isinstance(n_correct, dict):
+            power_x = n_correct.get(n_legs) or n_correct.get(str(n_legs))
+        row = {
+            "captured_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+            "source": "manual_slip",
+            "slate_date": slate,
+            "user_id": user_id,
+            "product": product,
+            "n_legs": n_legs,
+            "n_s": snap.get("n_s"),
+            "n_g": snap.get("n_g"),
+            "composition": f"{int(snap.get('n_s') or 0)}S+{int(snap.get('n_g') or 0)}G",
+            "goblin_delta_sig": snap.get("goblin_delta_sig") or "",
+            "n_correct": {str(k): float(v) for k, v in sorted(n_correct.items())},
+            "power_payout_x": float(power_x) if power_x is not None else None,
+            "stake": stake,
+            "fingerprint": fingerprint,
+        }
+        with out.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except Exception:
+        return
 
 
 def _is_manual_snapshot(snap: dict | None) -> bool:

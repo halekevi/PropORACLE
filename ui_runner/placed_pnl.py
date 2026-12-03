@@ -184,6 +184,16 @@ def snapshot_from_custom(
     }
     snap = snapshot_from_ticket(ticket, group_name=f"{group_name} {prod}", stake=stake)
     snap["product"] = prod
+    try:
+        from utils.n_correct_payout import composition_from_legs, goblin_delta_sig
+
+        n_s, n_g, n = composition_from_legs(legs)
+        snap["n_s"] = n_s
+        snap["n_g"] = n_g
+        snap["n_legs"] = n
+        snap["goblin_delta_sig"] = goblin_delta_sig(legs)
+    except Exception:
+        pass
     return snap
 
 
