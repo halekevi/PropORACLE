@@ -172,6 +172,31 @@ def verify_login(email: str, password: str) -> dict[str, Any] | None:
             conn.close()
 
 
+def set_password(email: str, password: str) -> dict[str, Any]:
+    """Overwrite password for an existing email (admin / signup-code gated in routes)."""
+    em = normalize_email(email)
+    if not email_ok(em):
+        raise ValueError("Enter a valid email.")
+    if len(str(password or "")) < 8:
+        raise ValueError("Password must be at least 8 characters.")
+    pw_hash = generate_password_hash(password)
+    with _LOCK:
+        conn = _connect()
+        try:
+            row = conn.execute("SELECT * FROM users WHERE email = ?", (em,)).fetchone()
+            if not row:
+                raise ValueError("No account with that email.")
+            conn.execute(
+                "UPDATE users SET password_hash = ? WHERE email = ?",
+                (pw_hash, em),
+            )
+            conn.commit()
+            row = conn.execute("SELECT * FROM users WHERE email = ?", (em,)).fetchone()
+            return _prefs_from_row(row)
+        finally:
+            conn.close()
+
+
 def update_prefs(user_id: int, *, default_stake: float | None, preferred_groups: list[str]) -> dict[str, Any]:
     groups = [str(x).strip() for x in (preferred_groups or []) if str(x).strip()]
     with _LOCK:

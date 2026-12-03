@@ -177,6 +177,36 @@ def page_account_post():
         dest = next_url if next_url != "/account" else url_for("account.page_account", msg="Signed in.")
         return redirect(dest)
 
+    if action == "reset_password":
+        expected = signup_code_required()
+        if not expected:
+            return redirect(
+                url_for(
+                    "account.page_account",
+                    err="Password reset needs PROPORACLE_SIGNUP_CODE on the server.",
+                    next=next_url,
+                )
+            )
+        got = str(request.form.get("signup_code") or "")
+        if not secrets.compare_digest(got, expected):
+            return redirect(
+                url_for("account.page_account", err="Sign-up code is incorrect.", next=next_url)
+            )
+        try:
+            user = store.set_password(
+                request.form.get("email") or "",
+                request.form.get("password") or "",
+            )
+        except ValueError as exc:
+            return redirect(url_for("account.page_account", err=str(exc), next=next_url))
+        _login_user(user)
+        dest = (
+            next_url
+            if next_url != "/account"
+            else url_for("account.page_account", msg="Password updated — you are signed in.")
+        )
+        return redirect(dest)
+
     if action == "save_prefs":
         user = _load_user()
         if not user:

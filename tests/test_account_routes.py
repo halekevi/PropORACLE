@@ -47,6 +47,34 @@ def test_account_http_flow(tmp_path, monkeypatch):
     assert body["logged_in"] is True
     assert body["email"] == "me@x.com"
 
+    client.post("/account", data={"action": "logout"}, follow_redirects=True)
+    reset = client.post(
+        "/account",
+        data={
+            "action": "reset_password",
+            "email": "me@x.com",
+            "password": "newpass456",
+            "signup_code": "letmein",
+            "next": "/tickets",
+        },
+        follow_redirects=False,
+    )
+    assert reset.status_code in (302, 303)
+    assert reset.headers["Location"].endswith("/tickets")
+    client.post("/account", data={"action": "logout"}, follow_redirects=True)
+    stale = client.post(
+        "/account",
+        data={"action": "login", "email": "me@x.com", "password": "password123"},
+        follow_redirects=True,
+    )
+    assert b"wrong" in stale.data.lower()
+    ok_login = client.post(
+        "/account",
+        data={"action": "login", "email": "me@x.com", "password": "newpass456", "next": "/"},
+        follow_redirects=False,
+    )
+    assert ok_login.status_code in (302, 303)
+
     client.post(
         "/account",
         data={

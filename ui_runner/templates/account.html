@@ -226,6 +226,29 @@
     <p class="acct-note">Sign-up is closed until <code>PROPORACLE_SIGNUP_CODE</code> is set on the server.</p>
     {% endif %}
   </div>
+  {% if signup_open %}
+  <div class="acct-card">
+    <h2>Reset password</h2>
+    <p class="acct-note">Forgot the password? Use the same sign-up code, then pick a new one (8+ characters). Signs you in after.</p>
+    <form method="post" action="/account">
+      <input type="hidden" name="action" value="reset_password"/>
+      <input type="hidden" name="next" value="{{ next_url }}"/>
+      <div class="acct-field">
+        <label for="reset_email">Email</label>
+        <input id="reset_email" name="email" type="email" autocomplete="username" required/>
+      </div>
+      <div class="acct-field">
+        <label for="reset_password">New password (8+ characters)</label>
+        <input id="reset_password" name="password" type="password" autocomplete="new-password" minlength="8" required/>
+      </div>
+      <div class="acct-field">
+        <label for="reset_code">Sign-up code</label>
+        <input id="reset_code" name="signup_code" type="password" autocomplete="off" required/>
+      </div>
+      <button class="acct-btn" type="submit">Reset password</button>
+    </form>
+  </div>
+  {% endif %}
   {% endif %}
 </div>
 <script src="/static/site-nav-chrome.js?v=20260412" defer></script>
