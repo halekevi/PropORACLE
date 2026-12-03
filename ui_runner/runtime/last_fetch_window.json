@@ -1,19 +1,69 @@
 {
-  "date": "2026-12-02",
-  "window": "other",
-  "generated_at": "2026-12-02T17:50:10-05:00",
-  "n_pulls_this_window": 1,
+  "date": "2026-12-03",
+  "window": "9PM",
+  "generated_at": "2026-12-02T23:11:11-05:00",
+  "n_pulls_this_window": 15,
   "n_moved_this_window": 0,
-  "n_moved_from_initial": 1915,
+  "n_moved_from_initial": 2,
   "is_initial_stamp": false,
   "force_payout": false,
   "rebuild_tickets": false,
-  "new_by_sport": {},
-  "sport_rebuild_triggered": [],
+  "new_by_sport": {
+    "NBA": {
+      "new_rows": 102,
+      "new_prop_types": [
+        "3-PT Made",
+        "Assists",
+        "Blks+Stls",
+        "Double-Double",
+        "Points",
+        "Pts+Asts",
+        "Pts+Rebs",
+        "Pts+Rebs+Asts",
+        "Rebounds",
+        "Rebs+Asts",
+        "Steals",
+        "Triple-Double"
+      ]
+    },
+    "NBA1Q": {
+      "new_rows": 13,
+      "new_prop_types": [
+        "Assists",
+        "Points",
+        "Rebounds"
+      ]
+    },
+    "NHL": {
+      "new_rows": 1673,
+      "new_prop_types": [
+        "Assists",
+        "Goals",
+        "Plus/Minus",
+        "Points",
+        "Power Play Points",
+        "Shots On Goal"
+      ]
+    },
+    "SOCCER": {
+      "new_rows": 1,
+      "new_prop_types": []
+    },
+    "NFL": {
+      "new_rows": 54,
+      "new_prop_types": []
+    }
+  },
+  "sport_rebuild_triggered": [
+    "NBA",
+    "NBA1Q",
+    "NFL",
+    "NHL"
+  ],
   "sport_rebuild_enabled": [
     "TENNIS"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-12-02T17:03:24-05:00",
-  "initial_fetched_at": "2026-11-30T21:22:46-05:00"
+  "latest_fetched_at": "2026-12-02T22:03:30-05:00",
+  "initial_fetched_at": "2026-11-28T16:33:59-05:00"
 }
