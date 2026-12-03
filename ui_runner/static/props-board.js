@@ -489,6 +489,51 @@
     }
   }
 
+  function legsPayloadFromRows(rows) {
+    return rows.map(function (r) {
+      return {
+        sport: r.sport || state.sport,
+        player: r.player,
+        prop_type: r.prop || r.prop_type,
+        direction: sideOf(r),
+        line: r.line,
+        pick_type: r.pick_type || state.tab,
+        standard_line: r.standard_line,
+      };
+    });
+  }
+
+  function boardSlateDate() {
+    if (window.MySlip && typeof window.MySlip.slateDate === "function") {
+      return window.MySlip.slateDate();
+    }
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  async function fetchCdpQuote(payload) {
+    const endpoints = [
+      "http://127.0.0.1:8765/quote",
+      "/api/payout/cdp-quote",
+    ];
+    let lastErr = "";
+    for (let i = 0; i < endpoints.length; i++) {
+      try {
+        const res = await fetch(endpoints[i], {
+          method: "POST",
+          credentials: endpoints[i].startsWith("http") ? "omit" : "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(function () { return null; });
+        if (data && data.ok) return data;
+        if (data && data.error) lastErr = String(data.error);
+      } catch (e) {
+        lastErr = String((e && e.message) || e || "network");
+      }
+    }
+    return { ok: false, error: lastErr || "cdp_quote_failed" };
+  }
+
   async function openPrizePicksSlip() {
     let rows = selectedRows();
     if (!rows.length) {
@@ -516,13 +561,53 @@
       );
       return;
     }
+    // Also seed Manual slip so Log Manual / live track have the same legs.
+    if (window.MySlip && typeof window.MySlip.addPick === "function") {
+      for (const r of rows) {
+        window.MySlip.addPick({
+          sport: r.sport || state.sport,
+          player: r.player,
+          prop: r.prop || r.prop_type,
+          prop_type: r.prop || r.prop_type,
+          dir: sideOf(r),
+          direction: sideOf(r),
+          line: r.line,
+          pick: r.pick_type || state.tab,
+          pick_type: r.pick_type || state.tab,
+          standard_line: r.standard_line,
+        });
+      }
+    }
     window.open(built.url, "_blank", "noopener,noreferrer");
     const missNote = built.missing.length
       ? ` Skipped ${built.missing.length} without an ID.`
       : "";
     setActionMsg(
-      `Opened PrizePicks with ${built.parts.length} leg${built.parts.length === 1 ? "" : "s"} already on the slip.${missNote}`,
+      `Opened PrizePicks (${built.parts.length} legs). Scraping N-correct via local Chrome CDP…${missNote}`,
       true
+    );
+    const quote = await fetchCdpQuote({
+      url: built.url,
+      legs: legsPayloadFromRows(rows),
+      slate_date: boardSlateDate(),
+      product: "Power",
+    });
+    if (quote && quote.ok) {
+      if (window.MySlip && typeof window.MySlip.applyQuote === "function") {
+        window.MySlip.applyQuote(quote.n_correct, quote.product || "Power");
+      }
+      const x = quote.power_payout_x != null ? quote.power_payout_x : "";
+      const d = quote.goblin_delta_sig ? ` · Δ ${quote.goblin_delta_sig}` : "";
+      setActionMsg(
+        `Opened PP + captured Power ${x}x${d}. Confirm on Manual slip → Log Manual ticket.`,
+        true
+      );
+      return;
+    }
+    const err = (quote && quote.error) || "cdp_unavailable";
+    setActionMsg(
+      `Opened PP, but payout scrape failed (${err}). Keep local helper running: py -3.14 scripts\\open_slip_cdp_quote.py --serve — or type N-correct on Manual slip.`,
+      false
     );
   }
 

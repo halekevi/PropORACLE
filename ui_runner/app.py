@@ -3458,6 +3458,75 @@ def api_payout_sg_delta_card():
     return r
 
 
+@app.post("/api/payout/cdp-quote")
+def api_payout_cdp_quote():
+    """Open-slip quote: scrape Power N-correct from a PrizePicks projections URL via local CDP.
+
+    On Railway (no Chrome 9222) this queues the request and returns 503 so the
+    Props Board can fall back to http://127.0.0.1:8765/quote.
+    """
+    body = request.get_json(silent=True) or {}
+    url = str(body.get("url") or "").strip()
+    legs = body.get("legs") if isinstance(body.get("legs"), list) else []
+    slate = str(body.get("slate_date") or body.get("date") or "").strip()[:10]
+    product = str(body.get("product") or "Power")
+    if not url:
+        return jsonify({"ok": False, "error": "url required"}), 400
+
+    # Always enqueue so the local helper / scheduled host can pick it up.
+    try:
+        qpath = BASE_DIR / "data" / "reports" / "pending_open_slip_quotes.jsonl"
+        qpath.parent.mkdir(parents=True, exist_ok=True)
+        with qpath.open("a", encoding="utf-8") as fh:
+            fh.write(
+                json.dumps(
+                    {
+                        "queued_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+                        "url": url,
+                        "legs": legs,
+                        "slate_date": slate,
+                        "product": product,
+                    },
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
+    except Exception:
+        pass
+
+    if _on_railway():
+        return (
+            jsonify(
+                {
+                    "ok": False,
+                    "queued": True,
+                    "error": "cdp_unavailable_on_railway",
+                    "hint": "Run: py -3.14 scripts/open_slip_cdp_quote.py --serve",
+                    "local_url": "http://127.0.0.1:8765/quote",
+                }
+            ),
+            503,
+        )
+
+    scripts_dir = str(BASE_DIR / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    try:
+        from open_slip_cdp_quote import capture_from_projections_url  # type: ignore
+    except ImportError as exc:
+        return jsonify({"ok": False, "error": f"quote helper missing: {exc}"}), 500
+
+    cdp = (os.environ.get("PROPORACLE_CDP_URL") or os.environ.get("PROPORACLE_MLB_CDP_URL") or "").strip()
+    cdp = cdp or "http://127.0.0.1:9222"
+    try:
+        result = capture_from_projections_url(
+            url, legs, cdp_url=cdp, date_str=slate, product=product
+        )
+    except Exception as exc:
+        return jsonify({"ok": False, "error": str(exc), "queued": True}), 502
+    return jsonify(result), (200 if result.get("ok") else 502)
+
+
 @app.post("/api/payout/estimate-mult")
 def api_payout_estimate_mult():
     """Estimated multiplier from shared Goblin/Demon curve (utils.goblin_demon_multiplier)."""

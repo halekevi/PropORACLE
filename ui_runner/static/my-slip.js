@@ -482,7 +482,27 @@
     encodeLeg: encodeLeg,
     pickToLeg: pickToLeg,
     addPick: function (p) { add(pickToLeg(p)); },
+    applyQuote: function (nCorrect, product) {
+      const s = state();
+      if (product) s.product = String(product) === "Flex" ? "Flex" : "Power";
+      if (nCorrect && typeof nCorrect === "object") {
+        const next = {};
+        Object.keys(nCorrect).forEach(function (k) {
+          const v = Number(nCorrect[k]);
+          if (Number.isFinite(v) && v > 0) next[String(k)] = v;
+        });
+        s.n_correct = next;
+      }
+      s.min = false;
+      s.dismissed = false;
+      save(s);
+      openDock();
+      render();
+      hint();
+    },
+    place: place,
     render: render,
+    slateDate: slateDate,
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
