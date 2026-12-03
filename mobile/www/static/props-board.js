@@ -805,10 +805,11 @@
     });
   }
 
-  /** Period boards often only have Fantasy Goblins — Scoring combos + Goblin looks empty. */
+  /** Period boards (NBA1H/1Q): Points/PRA are usually Standard; Goblins are often Fantasy-only. */
   function preferVisibleTabAndGroup() {
     const sportCfg = (state.cfg && state.cfg.sports[state.sport]) || {};
     const groups = sportCfg.groups || [{ name: "All", props: sportCfg.props_catalog || [] }];
+    const period = !!sportCfg.period;
     const rowsFor = (tab, gi) => {
       const g = groups[gi] || groups[0];
       const t = String(tab || "").toLowerCase();
@@ -816,6 +817,28 @@
         (r) => pickTypeOf(r) === t && propAllowed(r.prop || r.prop_type, g)
       );
     };
+    // Prefer Standard + Scoring combos on period boards when Goblin scoring is empty.
+    if (period && groups.length) {
+      const scoringGi = 0;
+      const goblinScoring = rowsFor("goblin", scoringGi).length;
+      const standardScoring = rowsFor("standard", scoringGi).length;
+      if (!goblinScoring && standardScoring) {
+        state.tab = "Standard";
+        state.groupIdx = scoringGi;
+        // L5=5 alone often blanks thin 1H boards — leave filter on only if it still has rows.
+        const l5box = document.getElementById("pb-l5-5");
+        if (l5box && l5box.checked) {
+          const withL5 = rowsFor("standard", scoringGi).filter((r) => {
+            const n = l5Hits(r);
+            return n != null && Math.round(n) === 5;
+          });
+          if (!withL5.length) l5box.checked = false;
+        }
+        syncTabButtons();
+        fillGroups();
+        return;
+      }
+    }
     const tab = String(state.tab || "Goblin").toLowerCase();
     if (rowsFor(tab, state.groupIdx).length) return;
     for (let i = 0; i < groups.length; i++) {
