@@ -1513,11 +1513,20 @@ def write_web(payload: dict, board: list[dict] | None = None) -> list[Path]:
     web = merge_web_payload(g70, main_payload, main_groups)
     from utils.stale_board_tickets import annotate_ticket_payload
 
+    def _slip_count(payload: dict | None) -> int:
+        return sum(
+            len(g.get("tickets") or [])
+            for g in ((payload or {}).get("groups") or [])
+            if isinstance(g, dict)
+        )
+
     n_stale = annotate_ticket_payload(web)
     if n_stale:
         print(f"stale_board/after-start: marked {n_stale} invalid slip(s)")
     from utils.slate_schedule_gate import filter_payload_to_espn_schedule
 
+    pre_gate = json.loads(json.dumps(web))  # deep copy before gate can empty the card
+    pre_gate_n = _slip_count(pre_gate)
     web, blocked = filter_payload_to_espn_schedule(web)
     if blocked:
         n_started = sum(1 for b in blocked if str(b.get("reason") or "").startswith("game_started"))
@@ -1525,6 +1534,15 @@ def write_web(payload: dict, board: list[dict] | None = None) -> list[Path]:
             f"schedule-gate: {len(blocked)} slip(s) blocked "
             f"({n_started} already started)"
         )
+    # Continuous stale-/tickets bug: ESPN scoreboard aliases / empty CFB boards
+    # fail-closed and wipe every slip, then we publish mode=empty. Keep the
+    # pre-gate card when the gate would leave /tickets blank.
+    if pre_gate_n > 0 and _slip_count(web) == 0:
+        print(
+            f"schedule-gate: REFUSING empty card ({len(blocked)} blocked of "
+            f"{pre_gate_n}) — keeping pre-gate slips so /tickets stays live"
+        )
+        web = pre_gate
 
     def _retag_mode_from_groups(payload: dict) -> None:
         groups = list(payload.get("groups") or [])
@@ -1598,6 +1616,43 @@ def write_web(payload: dict, board: list[dict] | None = None) -> list[Path]:
             "Need ui_runner/data/combined_slate_tickets_{date}.json (or same-date "
             "tickets_latest) with graded_main groups."
         )
+    # Never clobber a live dual/mixer card with mode=empty (5AM G70 rebuild did this).
+    new_n = _slip_count(web)
+    if new_n <= 0:
+        kept = False
+        for cand in list(WEB_JSON_PATHS):
+            if not cand.is_file():
+                continue
+            try:
+                old = json.loads(cand.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            old_date = str(old.get("date") or "")[:10]
+            old_n = _slip_count(old)
+            if old_n > 0 and (not date or old_date == date or not old_date):
+                print(
+                    f"web REFUSE empty overwrite of {cand.name} "
+                    f"(keeping {old_n} slip(s) date={old_date or '?'})"
+                )
+                kept = True
+                break
+        if kept:
+            try:
+                from g70_health import stamp_g70_rebuild
+
+                stamp_g70_rebuild(
+                    ok=False,
+                    slate_date=date,
+                    detail={
+                        "refused_empty_write": True,
+                        "goblin70_groups": len(g70.get("groups") or []),
+                        "graded_main_groups": len(main_groups),
+                    },
+                )
+            except Exception:
+                pass
+            return []
+        print("web WARN: writing empty tickets_latest (no prior non-empty card to keep)")
     text = json.dumps(web, ensure_ascii=False, indent=2, allow_nan=False)
     written: list[Path] = []
     paths = list(WEB_JSON_PATHS)

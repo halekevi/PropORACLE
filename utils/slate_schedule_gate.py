@@ -162,6 +162,7 @@ _CBB_PP_TO_ESPN: dict[str, str] = {
     "NOVA": "VILL",
     "NCSU": "NCST",
     "WISC": "WIS",
+    "IND": "IU",  # Indiana — ESPN scoreboard uses IU
 }
 
 
