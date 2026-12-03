@@ -3,10 +3,10 @@
 #  PropOracle automation scheduler (four PrizePicks fetches a day):
 #   - 9:00 PM  day-ahead fetch + live /tickets for Eastern tomorrow (look / build tickets the night before)
 #   - 3:00 AM  grader + A1 historical actuals (yesterday's games are final)
-#   - 5:00 AM  early-morning fetch + line snapshot + live payout CDP + publish; season on/off sync
+#   - 5:00 AM  early-morning fetch + line snapshot + live payout CDP + Goblin ladder fill + publish
+#   - 6:00 AM  Goblin ladder-fill backup (CDP probe slips; skips if 5AM already filled today)
 #   - 10:30 AM fetch before the PrizePicks morning line moves (rebuild + patch tickets)
 #   - 4:30 PM  afternoon line-move pass before the 7pm boards
-#   - 2:00 PM  payout ladder fill (Chrome CDP, between fetches)
 #   - 11:00 PM / 9:00 AM / 6:00 PM  injury refresh (night, morning before 10:30 + early games, before evening games; no PP fetch)
 #   Retired: Daily 1AM / 8AM, Refresh 9AM / 945AM / 1PM, MLB Fill 11PM/12AM, Injuries T-60,
 #   Tennis Early 3AM, Grader 1AM. Line changes are archived on every fetch.
@@ -52,8 +52,9 @@ $Script8 = Join-Path $PipelineRoot "scripts\run_daily_8am.ps1"
 $ScriptRefresh = Join-Path $PipelineRoot "scripts\run_refresh_with_log.ps1"
 $ScriptInjuries = Join-Path $PipelineRoot "scripts\run_injuries.ps1"
 $ScriptInjuryRefresh = Join-Path $PipelineRoot "scripts\run_injury_refresh.ps1"
+$ScriptLadderFill = Join-Path $PipelineRoot "scripts\run_ladder_fill.ps1"
 
-foreach ($s in @($ScriptDayAhead, $ScriptMlbFill, $Script1, $ScriptGrader, $Script5, $Script8, $ScriptRefresh, $ScriptInjuries, $ScriptInjuryRefresh, (Join-Path $PipelineRoot "scripts\Publish-LiveSite.ps1"))) {
+foreach ($s in @($ScriptDayAhead, $ScriptMlbFill, $Script1, $ScriptGrader, $Script5, $Script8, $ScriptRefresh, $ScriptInjuries, $ScriptInjuryRefresh, $ScriptLadderFill, (Join-Path $PipelineRoot "scripts\Publish-LiveSite.ps1"))) {
     if (-not (Test-Path $s)) {
         Write-Error "Required script missing: $s"
         exit 1
@@ -178,9 +179,16 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - Daily 5AM" `
-    -Description "Juice-window update: all-sport refetch + line snapshot + live payout CDP + publish. Skips grader/A1 when 3AM finished. Opens visible PowerShell." `
+    -Description "Juice-window update: all-sport refetch + line snapshot + live payout CDP + Goblin ladder fill + publish. Skips grader/A1 when 3AM finished. Opens visible PowerShell." `
     -ScriptPath $Script5 `
     -At "05:00"
+
+Register-PropTask `
+    -TaskName "PropOracle - Ladder Fill" `
+    -Description "Goblin payout ladder fill via Chrome CDP (backup after 5AM). Skips if 5AM already captured ok rows today. Opens visible PowerShell." `
+    -ScriptPath $ScriptLadderFill `
+    -At "06:00" `
+    -ExecutionTimeLimit (New-TimeSpan -Hours 1)
 
 Register-PropTask `
     -TaskName "PropOracle - Refresh 1030AM" `
@@ -222,12 +230,13 @@ Write-Host ""
 Write-Host "Scheduler tasks registered (visible PowerShell windows)." -ForegroundColor Green
 Write-Host "  - PropOracle - DayAhead 9PM (soccer/tennis/etc. tomorrow card)"
 Write-Host "  - PropOracle - Grader 3AM (A1 + yesterday grades; unchanged)"
-Write-Host "  - PropOracle - Daily 5AM (juice-window update + live payout CDP + publish)"
+Write-Host "  - PropOracle - Daily 5AM (juice-window update + live payout CDP + Goblin ladder fill + publish)"
+Write-Host "  - PropOracle - Ladder Fill (6AM Goblin Δ backup; skips if 5AM already ok)"
 Write-Host "  - PropOracle - Refresh 1030AM (PP morning move + ticket patch + publish)"
 Write-Host "  - PropOracle - Refresh 430PM (evening 7pm slate + publish)"
 Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM / 6PM (collect + re-attach + ticket rebuild + publish; no PP fetch)"
 Write-Host ""
-Write-Host "CDP payout scrape: 9PM + 5AM + 10:30 + 4:30 (no standalone 11AM/3PM tasks)." -ForegroundColor Yellow
+Write-Host "CDP payout scrape: 9PM + 5AM + 10:30 + 4:30; Goblin ladder fill: 5AM + 6AM backup (not 2PM)." -ForegroundColor Yellow
 Write-Host "Injuries: also runs inside 5AM daily + each refresh (10:30 / 4:30). OUT hard-drops from tickets." -ForegroundColor Yellow
 Write-Host "Removed: Tennis Early 3AM, Grader 1AM (now Grader 3AM), Payout CDP 11AM/3PM, extra graders 7PM–12AM" -ForegroundColor Yellow
 Write-Host ""

@@ -411,12 +411,38 @@ def main() -> int:
         action="store_true",
         help="Also probe Demon mixes (default: Goblin-only so the daily budget fills Goblin floors)",
     )
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="Run even if LAST_LADDER_FILL already has ok rows for this slate date",
+    )
     ap.add_argument("--dry-run", action="store_true", help="Plan and write probe JSON; no CDP")
     args = ap.parse_args()
 
     now = datetime.now(timezone.utc)
     date_str = (args.date or now.astimezone(ET).strftime("%Y-%m-%d"))[:10]
     max_slips = max(1, min(int(args.max_slips), 25))
+
+    if not args.force and not args.dry_run and STATUS_PATH.is_file():
+        try:
+            prev = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            prev = {}
+        if (
+            isinstance(prev, dict)
+            and str(prev.get("date") or "")[:10] == date_str
+            and str(prev.get("status") or "") == "ok"
+            and int(prev.get("ok") or 0) > 0
+        ):
+            write_status(
+                {
+                    "status": "skipped",
+                    "reason": "already filled ok today (use --force to re-run)",
+                    "date": date_str,
+                    "prior_ok": int(prev.get("ok") or 0),
+                }
+            )
+            return 0
 
     if not args.dry_run and not cdp_up(args.cdp_url):
         write_status({"status": "skipped", "reason": f"CDP not up on {args.cdp_url}", "date": date_str})

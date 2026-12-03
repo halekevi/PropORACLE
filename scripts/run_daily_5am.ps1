@@ -236,6 +236,19 @@ if (Test-Path -LiteralPath $livePayScript) {
         Write-Host "[5AM DAILY] WARN: payout scrape failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
     }
 }
+
+# Goblin Δ ladder fill right after a good morning fetch (Chrome still warm from ticket CDP).
+$ladderFill = Join-Path $Root "scripts\run_ladder_fill.ps1"
+if (Test-Path -LiteralPath $ladderFill) {
+    Write-Host "[5AM DAILY] Goblin ladder fill (probe Power N-correct by Δ bucket)..." -ForegroundColor Cyan
+    try {
+        & pwsh -NoProfile -File $ladderFill
+        Write-Host "[5AM DAILY] Ladder fill exit $LASTEXITCODE" -ForegroundColor DarkGray
+    } catch {
+        Write-Host "[5AM DAILY] WARN: ladder fill failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
+    }
+}
+
 $publish = Join-Path $Root "scripts\Publish-LiveSite.ps1"
 if (Test-Path -LiteralPath $publish) {
     Write-Host "[5AM DAILY] Publishing live site JSON to origin/main..." -ForegroundColor Cyan
