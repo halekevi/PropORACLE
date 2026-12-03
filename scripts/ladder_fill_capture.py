@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-Ladder fill — probe PrizePicks Power payouts for every S/G/D mix (2–6 legs) × gap bucket.
+Ladder fill — probe PrizePicks Power payouts for Goblin mixes (2–6 legs) × gap bucket.
 
 Read-only: probe slips are built on the board and read, never submitted.
 
 Rules:
+  * Default --goblin-only: fill 0D Goblin cells first (use --include-demons for Demon mixes).
   * Every Goblin/Demon probe leg has a real Standard sibling on the same fresh board
     (same player + prop, exactly one Standard row). The gap is |alt line − sibling line|
     and every leg is tagged standard_line_source="sibling". Never an estimated Standard.
@@ -255,10 +256,20 @@ def build_slip(pool: list[dict], s: int, g: int, d: int, bucket: str, *,
     return None
 
 
-def plan_probes(pool: list[dict], coverage: Counter, *, target: int, max_slips: int,
-                seed: str) -> tuple[list[dict], dict[str, Any]]:
+def plan_probes(
+    pool: list[dict],
+    coverage: Counter,
+    *,
+    target: int,
+    max_slips: int,
+    seed: str,
+    goblin_only: bool = True,
+) -> tuple[list[dict], dict[str, Any]]:
     rng = random.Random(seed)
     cells = all_cells()
+    if goblin_only:
+        # Fill Goblin Δ floors first — Demon mixes were starving the daily budget.
+        cells = [c for c in cells if c[1] > 0 and c[2] == 0]
     planned: Counter = Counter()
     infeasible: set[tuple] = set()
     slips: list[dict] = []
@@ -272,6 +283,8 @@ def plan_probes(pool: list[dict], coverage: Counter, *, target: int, max_slips: 
             break
         open_cells.sort(key=lambda c: (
             coverage[(comp_label(*c[:3]), c[3])] + planned[c],
+            # Prefer pure all-Goblin (0S+nG) over mixes with Standards.
+            0 if (c[0] == 0 and c[1] > 0 and c[2] == 0) else 1,
             sum(c[:3]),
             c[2] > 0,
             BUCKETS.index(c[3]),
@@ -393,6 +406,11 @@ def main() -> int:
     ap.add_argument("--min-lead-min", type=int, default=60, help="Skip legs starting sooner than this")
     ap.add_argument("--cdp-url", default="http://127.0.0.1:9222")
     ap.add_argument("--max-runtime-sec", type=float, default=2700.0)
+    ap.add_argument(
+        "--include-demons",
+        action="store_true",
+        help="Also probe Demon mixes (default: Goblin-only so the daily budget fills Goblin floors)",
+    )
     ap.add_argument("--dry-run", action="store_true", help="Plan and write probe JSON; no CDP")
     args = ap.parse_args()
 
@@ -418,8 +436,16 @@ def main() -> int:
         return 0
 
     coverage = ladder_fill_coverage()
-    slips, meta = plan_probes(pool, coverage, target=int(args.target), max_slips=max_slips,
-                              seed=f"{date_str}-{now.hour}")
+    goblin_only = not bool(args.include_demons)
+    slips, meta = plan_probes(
+        pool,
+        coverage,
+        target=int(args.target),
+        max_slips=max_slips,
+        seed=f"{date_str}-{now.hour}",
+        goblin_only=goblin_only,
+    )
+    meta["goblin_only"] = goblin_only
     probe_path = CACHE_DIR / f"probe_tickets_{date_str}.json"
     tickets = write_probe_tickets(slips, date_str, probe_path)
     print(f"[ladder-fill] planned {len(tickets)} probe slips -> {probe_path}")

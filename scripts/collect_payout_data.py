@@ -3498,23 +3498,42 @@ def capture_tickets_from_board(
 
             try:
                 n_need_pre = int(slip.get("n_legs") or len(slip.get("legs") or []) or 2)
-                if n_need_pre >= 3:
+                is_ladder_probe = str(tid or "").startswith("LF-") or bool(
+                    slip.get("probe")
+                )
+                # Ladder-fill probes always hard-reset: leftover legs were the main
+                # slip_n_X_expected_Y failure mode (0 ok on 2026-12-02).
+                if n_need_pre >= 3 or is_ladder_probe:
                     try:
                         # Reset to THIS slip's league — never hardcode WNBA (league_id=3).
                         reset_sport = slip_sport or active_sport or first_sport or "NBA"
-                        navigate_board_for_sport(page, reset_sport, settle_ms=2000 if gentle else 1000)
+                        navigate_board_for_sport(
+                            page, reset_sport, settle_ms=2500 if (gentle or is_ladder_probe) else 1000
+                        )
                         active_sport = str(reset_sport or active_sport or "").strip().upper()
                         frame = find_prizepicks_frame(page)
                         ensure_popular_filter(frame, page)
                         dismiss_modal(frame, page)
                         print(
-                            f"[PAYOUT] hard board reset before multi-leg slip "
+                            f"[PAYOUT] hard board reset before "
+                            f"{'ladder probe' if is_ladder_probe else 'multi-leg'} slip "
                             f"(sport={active_sport or reset_sport})"
                         )
                     except Exception as e:
                         print(f"[PAYOUT] WARN hard reset failed: {e}")
                 clear_slip(frame)
-                _, frame = verify_slip_empty(frame, page)
+                empty_ok, frame = verify_slip_empty(frame, page)
+                if is_ladder_probe and not empty_ok:
+                    try:
+                        clear_slip(frame)
+                        empty_ok, frame = verify_slip_empty(frame, page)
+                    except Exception:
+                        pass
+                    if not empty_ok:
+                        rec["error"] = "slip_not_empty_before_build"
+                        n_failed += 1
+                        captured.append(_project_capture_fields(rec, fields))
+                        continue
                 dismiss_modal(frame, page)
                 set_ticket_type(frame, "power")
                 frame.wait_for_timeout(
@@ -3654,18 +3673,29 @@ def capture_tickets_from_board(
                     "displayed_multiplier"
                 )
                 # first < min usually means Flex leaked into Power parse — reject.
+                # Ladder-fill probes: still keep power_min when it looks like a real
+                # N-correct (Goblin floors often parse with a junk "first" nearby).
                 try:
                     if (
                         power_min is not None
                         and power_first is not None
                         and float(power_first) + 1e-9 < float(power_min)
                     ):
-                        rec["error"] = f"first_lt_min:{power_first}<{power_min}"
-                        print(f"  [WARN] reject inconsistent power payouts: {rec['error']}")
-                        n_failed += 1
-                        captured.append(_project_capture_fields(rec, fields))
-                        clear_slip(frame)
-                        continue
+                        if is_ladder_probe and float(power_min) > 0:
+                            print(
+                                f"  [WARN] probe keep power_min despite "
+                                f"first_lt_min:{power_first}<{power_min}"
+                            )
+                            power_first = None
+                        else:
+                            rec["error"] = f"first_lt_min:{power_first}<{power_min}"
+                            print(
+                                f"  [WARN] reject inconsistent power payouts: {rec['error']}"
+                            )
+                            n_failed += 1
+                            captured.append(_project_capture_fields(rec, fields))
+                            clear_slip(frame)
+                            continue
                 except (TypeError, ValueError):
                     pass
                 rec["power_min_x"] = power_min
