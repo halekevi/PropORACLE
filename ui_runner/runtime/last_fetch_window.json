@@ -1,19 +1,69 @@
 {
-  "date": "2026-12-03",
-  "window": "other",
-  "generated_at": "2026-12-03T17:09:34-05:00",
-  "n_pulls_this_window": 1,
-  "n_moved_this_window": 0,
-  "n_moved_from_initial": 708,
+  "date": "2026-12-04",
+  "window": "9PM",
+  "generated_at": "2026-12-04T00:20:36-05:00",
+  "n_pulls_this_window": 5,
+  "n_moved_this_window": 3,
+  "n_moved_from_initial": 6,
   "is_initial_stamp": false,
-  "force_payout": false,
-  "rebuild_tickets": false,
-  "new_by_sport": {},
-  "sport_rebuild_triggered": [],
+  "force_payout": true,
+  "rebuild_tickets": true,
+  "new_by_sport": {
+    "NBA": {
+      "new_rows": 1388,
+      "new_prop_types": [
+        "3-PT Made",
+        "Assists",
+        "Blks+Stls",
+        "Blocked Shots",
+        "Double-Double",
+        "Points",
+        "Pts+Asts",
+        "Pts+Rebs",
+        "Pts+Rebs+Asts",
+        "Rebounds",
+        "Rebs+Asts",
+        "Steals",
+        "Triple-Double",
+        "Turnovers"
+      ]
+    },
+    "NBA1Q": {
+      "new_rows": 161,
+      "new_prop_types": [
+        "Assists",
+        "Points",
+        "Rebounds"
+      ]
+    },
+    "NHL": {
+      "new_rows": 611,
+      "new_prop_types": [
+        "Assists",
+        "Goals",
+        "Points",
+        "Shots On Goal"
+      ]
+    },
+    "SOCCER": {
+      "new_rows": 26,
+      "new_prop_types": [
+        "Attempted Dribbles",
+        "Crosses",
+        "Shots Assisted"
+      ]
+    }
+  },
+  "sport_rebuild_triggered": [
+    "NBA",
+    "NBA1Q",
+    "NHL",
+    "SOCCER"
+  ],
   "sport_rebuild_enabled": [
     "TENNIS"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-12-03T16:49:46-05:00",
-  "initial_fetched_at": "2026-11-28T16:33:59-05:00"
+  "latest_fetched_at": "2026-12-03T22:28:57-05:00",
+  "initial_fetched_at": "2026-11-29T05:31:16-05:00"
 }

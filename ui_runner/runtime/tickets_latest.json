@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 04:20:44 UTC",
+  "generated_at": "2026-12-04 04:40:35 UTC",
   "date": "2026-12-04",
   "tennis_date": "2026-12-04",
   "filters": {
@@ -120,7 +120,7 @@
             "p_all_win": 0.535,
             "p_miss_1": 0.0,
             "ev": 0.068,
-            "recommendation": "HOLD",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 20.0,
             "entry_20_to_win_guarantee": 40.0,
             "audit_all_hit_x": 2.0,
@@ -131,7 +131,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "SKIP"
         }
       ]
     },
@@ -275,7 +276,7 @@
             "p_all_win": 0.444,
             "p_miss_1": 0.0,
             "ev": 0.022,
-            "recommendation": "HOLD",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 23.0,
             "entry_20_to_win_guarantee": 46.0,
             "audit_all_hit_x": 2.3,
@@ -286,7 +287,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "SKIP"
         }
       ]
     },
@@ -3875,20 +3877,20 @@
   "hot_legs": 2,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 1.4,
-    "ok": 1.15,
-    "marginal": 1.0
+    "strong": 0.4898,
+    "ok": 0.30295999999999995,
+    "marginal": 0.07946
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.4898,
+      "ok": 0.30295999999999995,
+      "marginal": 0.07946
     },
     "3": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.481955,
+      "ok": 0.29297999999999996,
+      "marginal": 0.07707999999999997
     }
   },
   "tier_ev_percentiles": {
@@ -3911,7 +3913,7 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 0,
+    "legs_checked": 23,
     "failed_goblin": 0,
     "failed_tier": 0,
     "failed_streak": 0
