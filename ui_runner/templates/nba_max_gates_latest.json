@@ -1,7 +1,17 @@
 {
  "slate": "2026-12-05",
- "generated_at": "2026-12-05 11:55:32 UTC",
+ "generated_at": "2026-12-05 17:11:55 UTC",
  "legs": [
+  {
+   "player": "Baylor Scheierman",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 1.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
   {
    "player": "Jayson Tatum",
    "prop": "Rebounds",
@@ -63,14 +73,104 @@
    "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Baylor Scheierman",
-   "prop": "Rebounds",
-   "pick_type": "Goblin",
+   "player": "Daniss Jenkins",
+   "prop": "Free Throws Attempted",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 2.5,
+   "hold_hit": 74.2,
+   "hold_n": 31,
+   "gate": "season avg on side \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Cedric Coward",
+   "prop": "Two Pointers Made",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 4.0,
+   "hold_hit": 67.6,
+   "hold_n": 37,
+   "gate": "season avg 10%+ past line \u00b7 team not weak at stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Paul George",
+   "prop": "Turnovers",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 2.5,
+   "hold_hit": 66.7,
+   "hold_n": 15,
+   "gate": "L10 7+ \u00b7 team not weak at stat"
+  },
+  {
+   "player": "Sam Hauser",
+   "prop": "3-PT Attempted",
+   "pick_type": "Standard",
    "side": "OVER",
-   "line": 1.5,
-   "hold_hit": 78.9,
-   "hold_n": 337,
-   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+   "line": 4.5,
+   "hold_hit": 62.5,
+   "hold_n": 24,
+   "gate": "L10 7+ \u00b7 season avg 10%+ past line \u00b7 minutes steady"
+  },
+  {
+   "player": "Isaiah Joe",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 11.5,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Paul Reed",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 7.0,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Neemias Queta",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 6.0,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Cam Spencer",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 9.5,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Sidy Cissoko",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 6.5,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Jrue Holiday",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 11.0,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
   },
   {
    "player": "Neemias Queta",

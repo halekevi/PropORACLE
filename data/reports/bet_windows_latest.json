@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T06:00:18-05:00",
+  "generated_at": "2026-12-05T12:09:35-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-12-03T21:22:58-05:00",
@@ -229,8 +229,123 @@
       "window": "06:00",
       "n_props": 1539,
       "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T08:23:57-05:00",
+      "window": "8AM",
+      "n_props": 1784,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T10:30:21-05:00",
+      "window": "10:30",
+      "n_props": 1887,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T10:31:19-05:00",
+      "window": "10:30",
+      "n_props": 115,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T10:32:15-05:00",
+      "window": "10:30",
+      "n_props": 170,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T10:33:14-05:00",
+      "window": "10:30",
+      "n_props": 3638,
+      "n_moved": 23
+    },
+    {
+      "fetched_at": "2026-12-05T10:34:12-05:00",
+      "window": "10:30",
+      "n_props": 955,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T10:35:10-05:00",
+      "window": "10:30",
+      "n_props": 1724,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T10:36:06-05:00",
+      "window": "10:30",
+      "n_props": 27,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T10:37:02-05:00",
+      "window": "10:30",
+      "n_props": 84,
+      "n_moved": 2
+    },
+    {
+      "fetched_at": "2026-12-05T10:37:57-05:00",
+      "window": "10:30",
+      "n_props": 24,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T10:39:02-05:00",
+      "window": "10:30",
+      "n_props": 7528,
+      "n_moved": 148
+    },
+    {
+      "fetched_at": "2026-12-05T10:41:07-05:00",
+      "window": "10:30",
+      "n_props": 1438,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T10:42:53-05:00",
+      "window": "10:30",
+      "n_props": 1559,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T10:44:35-05:00",
+      "window": "10:30",
+      "n_props": 5719,
+      "n_moved": 204
+    },
+    {
+      "fetched_at": "2026-12-05T10:45:32-05:00",
+      "window": "10:30",
+      "n_props": 32,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T10:53:45-05:00",
+      "window": "10:30",
+      "n_props": 1591,
+      "n_moved": 0
     }
   ],
-  "payout_scrapes": [],
+  "payout_scrapes": [
+    {
+      "window": "06:04",
+      "n_scrapes": 1,
+      "median_power_x": 2.9,
+      "min_power_x": 2.9,
+      "max_power_x": 2.9,
+      "first_captured_at": "2026-12-05T06:04:06-05:00",
+      "last_captured_at": "2026-12-05T06:04:06-05:00"
+    },
+    {
+      "window": "06:19",
+      "n_scrapes": 1,
+      "median_power_x": 7.5,
+      "min_power_x": 7.5,
+      "max_power_x": 7.5,
+      "first_captured_at": "2026-12-05T06:19:07-05:00",
+      "last_captured_at": "2026-12-05T06:19:07-05:00"
+    }
+  ],
   "note": "N-correct / To Win only. Line pulls from line_history.db; payouts from CDP jsonl."
 }

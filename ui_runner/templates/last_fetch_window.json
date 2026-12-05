@@ -1,57 +1,19 @@
 {
   "date": "2026-12-05",
-  "window": "1AM",
-  "generated_at": "2026-12-05T02:35:23-05:00",
-  "n_pulls_this_window": 13,
-  "n_moved_this_window": 112,
-  "n_moved_from_initial": 157,
+  "window": "other",
+  "generated_at": "2026-12-05T11:17:43-05:00",
+  "n_pulls_this_window": 1,
+  "n_moved_this_window": 0,
+  "n_moved_from_initial": 637,
   "is_initial_stamp": false,
-  "force_payout": true,
-  "rebuild_tickets": true,
-  "new_by_sport": {
-    "NBA": {
-      "new_rows": 156,
-      "new_prop_types": [
-        "3-PT Made (Combo)",
-        "Assists (Combo)",
-        "Points (Combo)",
-        "Rebounds (Combo)"
-      ]
-    },
-    "NHL": {
-      "new_rows": 729,
-      "new_prop_types": [
-        "Plus/Minus",
-        "Power Play Points"
-      ]
-    },
-    "SOCCER": {
-      "new_rows": 88,
-      "new_prop_types": [
-        "Clearances",
-        "Shots Assisted"
-      ]
-    },
-    "NBA1H": {
-      "new_rows": 50,
-      "new_prop_types": []
-    },
-    "NBA1Q": {
-      "new_rows": 37,
-      "new_prop_types": []
-    }
-  },
-  "sport_rebuild_triggered": [
-    "NBA",
-    "NBA1H",
-    "NBA1Q",
-    "NHL",
-    "SOCCER"
-  ],
+  "force_payout": false,
+  "rebuild_tickets": false,
+  "new_by_sport": {},
+  "sport_rebuild_triggered": [],
   "sport_rebuild_enabled": [
     "TENNIS"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-12-05T01:28:09-05:00",
+  "latest_fetched_at": "2026-12-05T10:53:45-05:00",
   "initial_fetched_at": "2026-12-03T21:22:58-05:00"
 }
