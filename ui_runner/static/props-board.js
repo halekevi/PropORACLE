@@ -722,7 +722,6 @@
         const isMulti = flagMulti && multi.has(String(r.player || ""));
         const season = seasonHits(r);
         const l10 = hitsFrac(r, "l10");
-        const l20 = hitsFrac(r, "l20");
         const proj = projOf(r);
         const cls = [r.max_gate ? "pb-max-gate" : "", thin ? "pb-flag-thin" : "", isMulti ? "pb-flag-multi" : "", state.selected.has(key) ? "pb-selected" : ""]
           .filter(Boolean)
@@ -748,10 +747,8 @@
         <td class="pb-num pb-col-proj">${cell(fmt2(proj), proj == null)}</td>
         <td class="pb-num">${cell(fmt2(r.l5_avg), num(r.l5_avg) == null)}</td>
         <td class="pb-num">${cell(fmt2(gapOf(r)), gapOf(r) == null)}</td>
-        <td class="pb-num pb-col-sd">${cell(fmt2(r.sd), num(r.sd) == null)}</td>
         <td class="pb-num">${seasonCell}</td>
         <td class="pb-num">${l10 ? l10.text : cell(NA, true)}</td>
-        <td class="pb-num pb-col-l20">${l20 ? l20.text : cell(NA, true)}</td>
         <td class="pb-num pb-col-gp">${gp != null ? fmt2(gp) : cell(NA, true)}</td>
       </tr>`;
       })
