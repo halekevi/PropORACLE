@@ -767,11 +767,17 @@ def _template_json_disk_mtime(name: str) -> float | None:
 
 
 def _explorer_json_gz_bust_token() -> str:
-    """Vary gzip response keys when pipeline writes explorer JSON — avoids stale UI after publish."""
+    """Vary gzip response keys when pipeline writes explorer JSON — avoids stale UI after publish.
+
+    On Railway the baked disk mtimes never move while slate is fetched from GitHub,
+    so also bucket by minute whenever a remote slate URL is configured.
+    """
     parts: list[str] = []
     for fn in ("slate_latest.json", "ticket_eval_slate_latest.json", "tickets_latest.json"):
         mt = _template_json_disk_mtime(fn)
         parts.append(str(int(mt) if mt is not None else 0))
+    if _DATA_FILE_URL_MAP.get("slate_latest.json"):
+        parts.append(str(int(time.time() // 60)))
     return ":".join(parts)
 
 
