@@ -10340,5 +10340,63 @@
       "count": 0,
       "wins": 0
     }
+  },
+  {
+    "date": "2026-12-04",
+    "track": "high_prob_std_gob",
+    "n_tickets": 3,
+    "wins": 1,
+    "guarantees": 0,
+    "losses": 2,
+    "void_loss_ct": 1,
+    "win_rate": 0.3333,
+    "avg_ev_predicted": 0.1145,
+    "net_per_10": -8.59,
+    "roi_pct": -85.9,
+    "strong_tickets": {
+      "count": 2,
+      "wins": 1
+    },
+    "ok_tickets": {
+      "count": 0,
+      "wins": 0
+    },
+    "marginal_tickets": {
+      "count": 1,
+      "wins": 0
+    },
+    "skip_tickets": {
+      "count": 0,
+      "wins": 0
+    }
+  },
+  {
+    "date": "2026-12-04",
+    "track": "strong_standard_shadow",
+    "n_tickets": 7,
+    "wins": 1,
+    "guarantees": 0,
+    "losses": 6,
+    "void_loss_ct": 2,
+    "win_rate": 0.1429,
+    "avg_ev_predicted": 1.2491,
+    "net_per_10": -5.71,
+    "roi_pct": -57.14,
+    "strong_tickets": {
+      "count": 0,
+      "wins": 0
+    },
+    "ok_tickets": {
+      "count": 7,
+      "wins": 1
+    },
+    "marginal_tickets": {
+      "count": 0,
+      "wins": 0
+    },
+    "skip_tickets": {
+      "count": 0,
+      "wins": 0
+    }
   }
 ]
