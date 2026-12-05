@@ -97,70 +97,81 @@
   }
 
   function gamesPlayed(r) {
-    return num(r.games_played) || num(r.l10_games_played) || num(r.distribution_n) || num(r.l5_games_played);
+    // Season GP first — never fall back to L10 sample size when Sea/intel GP exists.
+    return (
+      num(r.season_n) ||
+      num(r.intel_season_games) ||
+      num(r.GP) ||
+      num(r.gp) ||
+      num(r.games_played) ||
+      num(r.l10_games_played) ||
+      num(r.distribution_n) ||
+      num(r.l5_games_played)
+    );
   }
 
-  /** Overall hit% vs tonight's line across all game actuals on the row (not L5/L10). */
+  /**
+   * Season hit% vs tonight's line = hits / current-season games for this prop.
+   * Never derived from L5/L10/L20 windows or a truncated g1..g10 tape.
+   */
   function seasonHits(r) {
     const side = sideOf(r);
-    const n = num(r.season_n);
-    const overH = num(r.season_over_hits);
-    const underH = num(r.season_under_hits);
+    let n = num(r.season_n);
+    let overH = num(r.season_over_hits);
+    let underH = num(r.season_under_hits);
     let pctOver = num(r.season_hit_pct_over);
     let pctUnder = num(r.season_hit_pct_under);
-    if (pctOver == null && num(r.intel_season_hit_rate) != null) {
-      let p = num(r.intel_season_hit_rate);
-      if (p != null && p <= 1) p *= 100;
-      pctOver = p;
+
+    const intelN = num(r.intel_season_games);
+    let intelPct = num(r.intel_season_hit_rate);
+    if (intelPct != null && intelPct <= 1) intelPct *= 100;
+
+    // Prefer explicit season fields; else current-season intel (OVER%).
+    if ((n == null || n <= 0) && intelN != null && intelN > 0 && intelPct != null) {
+      n = intelN;
+      overH = Math.round((intelPct / 100) * n);
+      underH = Math.max(0, Math.round(n) - Math.round(overH));
+      pctOver = intelPct;
+      pctUnder = n > 0 ? (100 * underH) / n : null;
+    } else if (pctOver == null && intelPct != null) {
+      pctOver = intelPct;
     }
-    if (n != null && n > 0 && overH != null && underH != null) {
-      const hits = side === "UNDER" ? underH : overH;
-      const pct = side === "UNDER"
-        ? (pctUnder != null ? pctUnder : (100 * underH) / n)
-        : (pctOver != null ? pctOver : (100 * overH) / n);
+
+    if (n != null && n > 0 && (overH != null || pctOver != null)) {
+      const hits =
+        side === "UNDER"
+          ? underH != null
+            ? underH
+            : pctUnder != null
+              ? (pctUnder / 100) * n
+              : n - (overH != null ? overH : (pctOver / 100) * n)
+          : overH != null
+            ? overH
+            : (pctOver / 100) * n;
+      const pct =
+        side === "UNDER"
+          ? pctUnder != null
+            ? pctUnder
+            : (100 * hits) / n
+          : pctOver != null
+            ? pctOver
+            : (100 * hits) / n;
       return {
         hits,
         gp: n,
         pct: Math.round(pct * 10) / 10,
         text: Math.round(hits) + "/" + Math.round(n),
-        title: (side === "UNDER" ? "UNDER" : "OVER") + " " + (Math.round(pct * 10) / 10) + "% vs line across " + Math.round(n) + " games",
+        title:
+          (side === "UNDER" ? "UNDER" : "OVER") +
+          " " +
+          Math.round(pct * 10) / 10 +
+          "% vs line across " +
+          Math.round(n) +
+          " season games",
       };
     }
-    // Client fallback: count every stat_g / g on the row vs line.
-    const line = num(r.line);
-    if (line == null) return null;
-    const vals = [];
-    const series = r.actual_series;
-    if (Array.isArray(series)) {
-      for (const v of series) {
-        const x = num(v);
-        if (x != null) vals.push(x);
-      }
-    } else if (typeof series === "string" && series.trim()) {
-      for (const part of series.trim().split(/[,/;|\s]+/)) {
-        const x = num(part);
-        if (x != null) vals.push(x);
-      }
-    }
-    if (!vals.length) {
-      for (let i = 1; i <= 80; i++) {
-        const x = num(r["stat_g" + i] != null ? r["stat_g" + i] : r["g" + i]);
-        if (x != null) vals.push(x);
-      }
-    }
-    if (!vals.length) return null;
-    const over = vals.filter((v) => v > line).length;
-    const under = vals.filter((v) => v < line).length;
-    const gp = vals.length;
-    const hits = side === "UNDER" ? under : over;
-    const pct = gp > 0 ? (100 * hits) / gp : null;
-    return {
-      hits,
-      gp,
-      pct: pct == null ? null : Math.round(pct * 10) / 10,
-      text: Math.round(hits) + "/" + Math.round(gp),
-      title: (side === "UNDER" ? "UNDER" : "OVER") + " " + (pct == null ? "" : Math.round(pct * 10) / 10 + "%") + " vs line across " + gp + " games",
-    };
+    // No season sample — leave Sea blank (do not fake it from L10/g1..g10).
+    return null;
   }
 
   /** Play-side cover: OVER = L5−line, UNDER = line−L5. Positive = clearing the play. */

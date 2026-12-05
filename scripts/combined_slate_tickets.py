@@ -12047,6 +12047,9 @@ def dataframe_to_slate_sport_rows(df: Optional[pd.DataFrame]) -> List[dict]:
             "l10_over":   g("l10_over"),
             "l10_under":  g("l10_under"),
             "l10_games_played": g("l10_games_played"),
+            "l20_over": g("l20_over") or g("line_hits_over_20"),
+            "l20_under": g("l20_under") or g("line_hits_under_20"),
+            "l20_games_played": g("l20_games_played") or g("line_games_played_20"),
             # Props Board (Option A): pass through existing step8 fields; do not model.
             "l5_avg": (
                 g("l5_avg")
@@ -12056,15 +12059,22 @@ def dataframe_to_slate_sport_rows(df: Optional[pd.DataFrame]) -> List[dict]:
                 or g("avg_L5")
             ),
             "sd": g("distribution_std") or g("stat_std") or g("l5_std") or g("std_dev") or g("sd"),
+            # Prefer prop-level season sample (intel) so Sea/GP share a denominator.
+            # Fall back to step4 GP, then L10 — never let L10 mask a real season n.
             "games_played": (
-                g("games_used")
+                g("intel_season_games")
+                or g("GP")
+                or g("gp")
+                or g("games_used")
                 or g("games_played")
                 or g("l10_games_played")
                 or g("l5_games_played")
                 or g("distribution_n")
                 or g("sample_n")
             ),
-            "season_avg": g("season_avg") or g("szn_avg") or g("stat_season_avg"),
+            "intel_season_hit_rate": g("intel_season_hit_rate"),
+            "intel_season_games": g("intel_season_games"),
+            "season_avg": g("season_avg") or g("szn_avg") or g("stat_season_avg") or g("intel_season_avg"),
             "ml_prob":    g("ml_prob"),
             "def_tier":   g("def_tier") if g("def_tier") else g("Def Tier") or g("DEF_TIER"),
             "opponent_def_rank": g("opponent_def_rank")
@@ -12155,26 +12165,32 @@ def dataframe_to_slate_sport_rows(df: Optional[pd.DataFrame]) -> List[dict]:
         base_line = safe(g("standard_line")) or safe(g("line"))
         actuals: List[float] = []
         line_hist: List[float] = []
-        for _i in range(1, 11):
+        # Carry full lookback when present (Sea/L20); stop after first missing gap past g10.
+        for _i in range(1, 41):
             av = safe(g(f"stat_g{_i}") or g(f"g{_i}") or g(f"G{_i}"))
             lv = safe(g(f"line_g{_i}"))
-            if av is not None:
+            if av is None:
+                if _i > 10:
+                    break
+                continue
+            try:
+                av_num = float(av)
+            except (TypeError, ValueError):
+                if _i > 10:
+                    break
+                continue
+            actuals.append(av_num)
+            if lv is not None:
                 try:
-                    av_num = float(av)
+                    line_hist.append(float(lv))
                 except (TypeError, ValueError):
-                    continue
-                actuals.append(av_num)
-                if lv is not None:
-                    try:
-                        line_hist.append(float(lv))
-                    except (TypeError, ValueError):
-                        line_hist.append(float(base_line) if base_line is not None else av_num)
-                else:
                     line_hist.append(float(base_line) if base_line is not None else av_num)
-                row[f"stat_g{_i}"] = av
-                row[f"g{_i}"] = av
-                if lv is not None:
-                    row[f"line_g{_i}"] = lv
+            else:
+                line_hist.append(float(base_line) if base_line is not None else av_num)
+            row[f"stat_g{_i}"] = av
+            row[f"g{_i}"] = av
+            if lv is not None:
+                row[f"line_g{_i}"] = lv
         if actuals:
             row["actual_series"] = actuals
             if base_line is not None:

@@ -23,9 +23,10 @@
     prop: "Prop",
     line: "Line",
     proj: "Proj",
-    l5_avg: "L5 avg",
+    l5_avg: "L5",
     gap: "Gap",
     sd: "SD",
+    season: "Sea",
     l10: "L10",
     l20: "L20",
     games_played: "GP",
@@ -96,7 +97,81 @@
   }
 
   function gamesPlayed(r) {
-    return num(r.games_played) || num(r.l10_games_played) || num(r.distribution_n) || num(r.l5_games_played);
+    // Season GP first — never fall back to L10 sample size when Sea/intel GP exists.
+    return (
+      num(r.season_n) ||
+      num(r.intel_season_games) ||
+      num(r.GP) ||
+      num(r.gp) ||
+      num(r.games_played) ||
+      num(r.l10_games_played) ||
+      num(r.distribution_n) ||
+      num(r.l5_games_played)
+    );
+  }
+
+  /**
+   * Season hit% vs tonight's line = hits / current-season games for this prop.
+   * Never derived from L5/L10/L20 windows or a truncated g1..g10 tape.
+   */
+  function seasonHits(r) {
+    const side = sideOf(r);
+    let n = num(r.season_n);
+    let overH = num(r.season_over_hits);
+    let underH = num(r.season_under_hits);
+    let pctOver = num(r.season_hit_pct_over);
+    let pctUnder = num(r.season_hit_pct_under);
+
+    const intelN = num(r.intel_season_games);
+    let intelPct = num(r.intel_season_hit_rate);
+    if (intelPct != null && intelPct <= 1) intelPct *= 100;
+
+    // Prefer explicit season fields; else current-season intel (OVER%).
+    if ((n == null || n <= 0) && intelN != null && intelN > 0 && intelPct != null) {
+      n = intelN;
+      overH = Math.round((intelPct / 100) * n);
+      underH = Math.max(0, Math.round(n) - Math.round(overH));
+      pctOver = intelPct;
+      pctUnder = n > 0 ? (100 * underH) / n : null;
+    } else if (pctOver == null && intelPct != null) {
+      pctOver = intelPct;
+    }
+
+    if (n != null && n > 0 && (overH != null || pctOver != null)) {
+      const hits =
+        side === "UNDER"
+          ? underH != null
+            ? underH
+            : pctUnder != null
+              ? (pctUnder / 100) * n
+              : n - (overH != null ? overH : (pctOver / 100) * n)
+          : overH != null
+            ? overH
+            : (pctOver / 100) * n;
+      const pct =
+        side === "UNDER"
+          ? pctUnder != null
+            ? pctUnder
+            : (100 * hits) / n
+          : pctOver != null
+            ? pctOver
+            : (100 * hits) / n;
+      return {
+        hits,
+        gp: n,
+        pct: Math.round(pct * 10) / 10,
+        text: Math.round(hits) + "/" + Math.round(n),
+        title:
+          (side === "UNDER" ? "UNDER" : "OVER") +
+          " " +
+          Math.round(pct * 10) / 10 +
+          "% vs line across " +
+          Math.round(n) +
+          " season games",
+      };
+    }
+    // No season sample — leave Sea blank (do not fake it from L10/g1..g10).
+    return null;
   }
 
   /** Play-side cover: OVER = L5−line, UNDER = line−L5. Positive = clearing the play. */
@@ -159,6 +234,11 @@
         return gapOf(r);
       case "sd":
         return num(r.sd);
+      case "season": {
+        const h = seasonHits(r);
+        if (!h || h.pct == null) return null;
+        return h.pct;
+      }
       case "l10": {
         const h = hitsFrac(r, "l10");
         return h ? h.rate : null;
@@ -640,6 +720,7 @@
         const gp = gamesPlayed(r);
         const thin = flagThin && gp != null && gp < 15;
         const isMulti = flagMulti && multi.has(String(r.player || ""));
+        const season = seasonHits(r);
         const l10 = hitsFrac(r, "l10");
         const l20 = hitsFrac(r, "l20");
         const proj = projOf(r);
@@ -654,6 +735,9 @@
         const playerBtn = r.player
           ? `<button type="button" class="pb-player-link" data-pb-key="${key.replace(/"/g, "&quot;")}" data-pb-team="${teamAttr}" data-pb-prop="${propAttr}" data-pb-player="${playerName}" data-pb-sport="${String(state.sport || "").replace(/"/g, "&quot;")}" title="Load Matchup Edge for this player">${playerName}</button>`
           : NA;
+        const seasonCell = season
+          ? `<span title="${String(season.title || "").replace(/"/g, "&quot;")}">${season.pct != null ? `${Math.round(season.pct)}%` : season.text}<small style="opacity:.65"> ${season.text}</small></span>`
+          : cell(NA, true);
         return `<tr class="${cls}" data-pb-key="${key.replace(/"/g, "&quot;")}" data-pb-team="${teamAttr}" data-pb-prop="${propAttr}" data-pb-player="${playerName}">
         <td class="pb-check-cell"><input type="checkbox" class="pb-row-check" data-key="${key.replace(/"/g, "&quot;")}"${checked} aria-label="Select ${String(r.player || "prop").replace(/"/g, "&quot;")}"></td>
         <td class="pb-side-cell">${sideOf(r)}</td>
@@ -661,13 +745,14 @@
         <td class="pb-team">${r.team || NA}</td>
         <td class="pb-prop">${r.prop || r.prop_type || NA}</td>
         <td class="pb-num">${fmt2(r.line)}</td>
-        <td class="pb-num">${cell(fmt2(proj), proj == null)}</td>
+        <td class="pb-num pb-col-proj">${cell(fmt2(proj), proj == null)}</td>
         <td class="pb-num">${cell(fmt2(r.l5_avg), num(r.l5_avg) == null)}</td>
         <td class="pb-num">${cell(fmt2(gapOf(r)), gapOf(r) == null)}</td>
-        <td class="pb-num">${cell(fmt2(r.sd), num(r.sd) == null)}</td>
+        <td class="pb-num pb-col-sd">${cell(fmt2(r.sd), num(r.sd) == null)}</td>
+        <td class="pb-num">${seasonCell}</td>
         <td class="pb-num">${l10 ? l10.text : cell(NA, true)}</td>
-        <td class="pb-num">${l20 ? l20.text : cell(NA, true)}</td>
-        <td class="pb-num">${gp != null ? fmt2(gp) : cell(NA, true)}</td>
+        <td class="pb-num pb-col-l20">${l20 ? l20.text : cell(NA, true)}</td>
+        <td class="pb-num pb-col-gp">${gp != null ? fmt2(gp) : cell(NA, true)}</td>
       </tr>`;
       })
       .join("");
@@ -747,9 +832,10 @@
 
   function exportCsv() {
     const { rows } = filtered();
-    const headers = ["side", "player", "team", "prop", "line", "proj", "l5_avg", "gap", "sd", "l10", "l20", "games_played"];
+    const headers = ["side", "player", "team", "prop", "line", "proj", "l5_avg", "gap", "sd", "season", "season_pct", "l10", "l20", "games_played"];
     const lines = [headers.join(",")];
     for (const r of rows) {
+      const season = seasonHits(r);
       const l10 = hitsFrac(r, "l10");
       const l20 = hitsFrac(r, "l20");
       const vals = [
@@ -762,6 +848,8 @@
         fmt2(r.l5_avg),
         fmt2(gapOf(r)),
         fmt2(r.sd),
+        season ? season.text : NA,
+        season && season.pct != null ? String(season.pct) : NA,
         l10 ? l10.text : NA,
         l20 ? l20.text : NA,
         (() => {

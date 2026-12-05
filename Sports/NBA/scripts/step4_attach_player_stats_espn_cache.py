@@ -118,7 +118,12 @@ def main():
     ap.add_argument("--out",      default="step4_with_stats.csv")
     ap.add_argument("--date",     default="",   help="Slate date YYYY-MM-DD (informational)")
     ap.add_argument("--segment",  default="",   help="Optional period segment hint (e.g. 1Q)")
-    ap.add_argument("--n",        type=int, default=10, help="Max games to pull per player")
+    ap.add_argument(
+        "--n",
+        type=int,
+        default=25,
+        help="Max games to pull per player (25 so Sea/L20 are not capped at L10)",
+    )
     ap.add_argument("--id-col",   default="ESPN_ATHLETE_ID",
                     help="Column containing ESPN athlete ID (default: ESPN_ATHLETE_ID)")
     ap.add_argument("--db",       default="", help="Override DB path")

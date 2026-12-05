@@ -940,6 +940,15 @@ def attach_stats(
         out_cols.append("min_last5_avg")
     if sport == "soccer":
         out_cols += ["avg_minutes", "avg_passes"]
+    # L20 hit windows when the lookback is deep enough (full-game NBA/CBB).
+    if n >= 20:
+        out_cols += [
+            "line_hit_rate_over_ou_20",
+            "line_hit_rate_under_ou_20",
+            "l20_over",
+            "l20_under",
+            "l20_games_played",
+        ]
 
     for c in out_cols:
         if c not in slate.columns:
@@ -1045,6 +1054,14 @@ def attach_stats(
             _, _, _, _, hr10_ou, ur10_ou = calc_hit_context(vals, line, k=10)
             slate.at[idx, "line_hit_rate_over_ou_10"]  = fmt_num(hr10_ou)
             slate.at[idx, "line_hit_rate_under_ou_10"] = fmt_num(ur10_ou)
+            if n >= 20:
+                o20, u20, _, _, hr20_ou, ur20_ou = calc_hit_context(vals, line, k=20)
+                slate.at[idx, "line_hit_rate_over_ou_20"] = fmt_num(hr20_ou)
+                slate.at[idx, "line_hit_rate_under_ou_20"] = fmt_num(ur20_ou)
+                window_n = min(20, len(vals))
+                slate.at[idx, "l20_over"] = o20
+                slate.at[idx, "l20_under"] = u20
+                slate.at[idx, "l20_games_played"] = window_n
 
         # ── Sport-specific context columns ─────────────────────────────────
         if sport in ("nba", "cbb") and not is_combo:

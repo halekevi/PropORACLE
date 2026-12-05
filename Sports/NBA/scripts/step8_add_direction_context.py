@@ -467,6 +467,7 @@ def build_clean_xlsx(
         'intel_season_hit_rate', 'intel_cushion', 'intel_cv_pct',
         'intel_l5_vs_season',
         'intel_season_games',
+        'l20_over', 'l20_under', 'l20_games_played',
         'intel_opp_vs_league_pct', 'intel_opp_avg_allowed',
         'intel_opp_avg_allowed_pos', 'intel_opp_vs_league_pct_pos',
         # ── Full game log (g1-g10) and H2H ───────────────────────────────

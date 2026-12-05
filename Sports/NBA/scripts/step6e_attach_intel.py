@@ -16,16 +16,17 @@ Input:  data/outputs/step6d_with_h2h.csv
 Output: data/outputs/step6e_with_intel.csv
 
 New columns added:
-  intel_season_games      — total games in DB for this player/prop
-  intel_season_avg        — full-season average
+  intel_season_games      — current-season games in DB for this player/prop
+  intel_season_avg        — current-season average
   intel_season_std        — standard deviation
   intel_l5_avg            — last 5 games average
   intel_l10_avg           — last 10 games average
   intel_l5_vs_season      — L5 minus season avg (positive = trending up)
   intel_l10_vs_season     — L10 minus season avg
   intel_cv_pct            — coefficient of variation % (lower = more consistent)
-  intel_season_hit_rate   — % of season games where player went OVER this line
+  intel_season_hit_rate   — % of current-season games where player went OVER this line
   intel_cushion           — season avg minus line (positive = soft line)
+  l20_over / l20_under / l20_games_played — last-20 (or fewer) hit counts vs line
   intel_opp_avg_allowed   — avg this stat allowed per player-game vs this opponent
   intel_opp_vs_league_pct — how much more/less than league avg opponent allows (+= generous)
   intel_opp_avg_allowed_pos   — same, filtered to player's position bucket (G/F/C)
@@ -179,27 +180,40 @@ def _db_col(row: pd.Series) -> str | None:
 
 # ── DB queries ────────────────────────────────────────────────────────────────
 
-def _player_vals(con: sqlite3.Connection, player_norm: str,
-                 db_col: str, before_date: str = "") -> list[float]:
-    """All season values for player/stat, newest first, optionally before a date.
+def _player_vals(
+    con: sqlite3.Connection,
+    player_norm: str,
+    db_col: str,
+    before_date: str = "",
+    season_from: str = "",
+) -> list[float]:
+    """Current-season values for player/stat, newest first.
+
+    ``season_from`` is inclusive (typically Oct 15 of the season year).
+    ``before_date`` is exclusive so the slate tip is not in the sample.
     DB stores players with accents already stripped (e.g. 'Luka Doncic'),
     so matching on lower(player) against our normalized name works correctly.
     """
     if not db_col or not player_norm:
         return []
-    date_clause = "AND game_date < ?" if before_date else ""
+    clauses = ["lower(player) = ?", f"{db_col} IS NOT NULL"]
     params: list = [player_norm]
+    if season_from:
+        clauses.append("game_date >= ?")
+        params.append(str(season_from)[:10])
     if before_date:
-        params.append(before_date)
+        clauses.append("game_date < ?")
+        params.append(str(before_date)[:10])
     try:
-        rows = con.execute(f"""
+        rows = con.execute(
+            f"""
             SELECT {db_col}
             FROM nba
-            WHERE lower(player) = ?
-              AND {db_col} IS NOT NULL
-              {date_clause}
+            WHERE {' AND '.join(clauses)}
             ORDER BY game_date DESC
-        """, params).fetchall()
+            """,
+            params,
+        ).fetchall()
         return [float(r[0]) for r in rows if r[0] is not None]
     except Exception:
         return []
@@ -246,11 +260,29 @@ EMPTY_INTEL = {
     "intel_cv_pct":            np.nan,
     "intel_season_hit_rate":   np.nan,
     "intel_cushion":           np.nan,
+    "l20_over":                np.nan,
+    "l20_under":               np.nan,
+    "l20_games_played":        np.nan,
     "intel_opp_avg_allowed":        np.nan,
     "intel_opp_vs_league_pct":      np.nan,
     "intel_opp_avg_allowed_pos":    np.nan,
     "intel_opp_vs_league_pct_pos":  np.nan,
 }
+
+
+def _nba_season_start(slate_date: str) -> str:
+    """Oct 15 of the season that contains slate_date (same as utils.nba_player_projection)."""
+    try:
+        from utils.nba_player_projection import nba_season_start
+
+        return nba_season_start(slate_date)
+    except Exception:
+        s = str(slate_date or "")[:10]
+        if len(s) != 10:
+            return "2025-10-15"
+        y = int(s[:4])
+        m = int(s[5:7])
+        return f"{y}-10-15" if m >= 10 else f"{y - 1}-10-15"
 
 
 def compute_intel(row: pd.Series, con: sqlite3.Connection,
@@ -263,11 +295,14 @@ def compute_intel(row: pd.Series, con: sqlite3.Connection,
 
     player_norm = _norm_name(str(row.get("player", "")))
     opp_team    = _norm_team(str(row.get("opp_team", "")))
-    game_date   = str(row.get("start_time", ""))[:10]
+    game_date   = str(row.get("start_time") or row.get("game_date") or "")[:10]
     line        = row.get("line", np.nan)
+    season_from = _nba_season_start(game_date)
 
-    # ── Player season stats ───────────────────────────────────────────────────
-    vals = _player_vals(con, player_norm, db_col, before_date=game_date)
+    # ── Player current-season stats ───────────────────────────────────────────
+    vals = _player_vals(
+        con, player_norm, db_col, before_date=game_date, season_from=season_from
+    )
 
     if vals:
         arr = np.array(vals, dtype=float)
@@ -293,6 +328,12 @@ def compute_intel(row: pd.Series, con: sqlite3.Connection,
             hits   = int(np.sum(arr > line_f))
             result["intel_season_hit_rate"] = round(hits / n * 100, 1)
             result["intel_cushion"]         = round(avg - line_f, 3)
+            window = arr[: min(20, n)]
+            over20 = int(np.sum(window > line_f))
+            under20 = int(np.sum(window < line_f))
+            result["l20_over"] = over20
+            result["l20_under"] = under20
+            result["l20_games_played"] = int(len(window))
         except (TypeError, ValueError):
             pass
 
@@ -394,13 +435,18 @@ def main():
     con.close()
 
     intel_df = pd.DataFrame(intel_rows, index=df.index)
+    drop_cols = [c for c in EMPTY_INTEL if c in df.columns]
+    if drop_cols:
+        df = df.drop(columns=drop_cols)
     out = pd.concat([df, intel_df], axis=1)
     out.to_csv(args.output, index=False, encoding="utf-8")
 
     pct = matched / len(df) * 100 if len(df) else 0
     print(f"\n[S6e] Results:")
     print(f"  Matched rows:              {matched}/{len(df)} ({pct:.1f}%)")
+    print(f"  intel_season_games median: {pd.to_numeric(intel_df['intel_season_games'], errors='coerce').median()}")
     print(f"  intel_season_hit_rate:     {intel_df['intel_season_hit_rate'].notna().sum()} filled")
+    print(f"  l20_games_played:          {intel_df['l20_games_played'].notna().sum()} filled")
     print(f"  intel_cv_pct:              {intel_df['intel_cv_pct'].notna().sum()} filled")
     print(f"  intel_opp_vs_league_pct:   {intel_df['intel_opp_vs_league_pct'].notna().sum()} filled")
     print(f"  intel_cushion:             {intel_df['intel_cushion'].notna().sum()} filled")
