@@ -1,17 +1,7 @@
 {
  "slate": "2026-12-05",
- "generated_at": "2026-12-05 17:11:55 UTC",
+ "generated_at": "2026-12-05 22:12:40 UTC",
  "legs": [
-  {
-   "player": "Baylor Scheierman",
-   "prop": "Rebounds",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 1.5,
-   "hold_hit": 78.9,
-   "hold_n": 337,
-   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
-  },
   {
    "player": "Jayson Tatum",
    "prop": "Rebounds",
@@ -73,6 +63,16 @@
    "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
+   "player": "Baylor Scheierman",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 1.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
    "player": "Daniss Jenkins",
    "prop": "Free Throws Attempted",
    "pick_type": "Standard",
@@ -103,6 +103,16 @@
    "gate": "L10 7+ \u00b7 team not weak at stat"
   },
   {
+   "player": "Kris Murray",
+   "prop": "Turnovers",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 0.5,
+   "hold_hit": 66.7,
+   "hold_n": 15,
+   "gate": "L10 7+ \u00b7 team not weak at stat"
+  },
+  {
    "player": "Sam Hauser",
    "prop": "3-PT Attempted",
    "pick_type": "Standard",
@@ -118,26 +128,6 @@
    "pick_type": "Standard",
    "side": "OVER",
    "line": 11.5,
-   "hold_hit": 58.5,
-   "hold_n": 65,
-   "gate": "L5 4+ \u00b7 minutes steady"
-  },
-  {
-   "player": "Paul Reed",
-   "prop": "FG Attempted",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 7.0,
-   "hold_hit": 58.5,
-   "hold_n": 65,
-   "gate": "L5 4+ \u00b7 minutes steady"
-  },
-  {
-   "player": "Neemias Queta",
-   "prop": "FG Attempted",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 6.0,
    "hold_hit": 58.5,
    "hold_n": 65,
    "gate": "L5 4+ \u00b7 minutes steady"
@@ -173,6 +163,36 @@
    "gate": "L5 4+ \u00b7 minutes steady"
   },
   {
+   "player": "Paul Reed",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 7.0,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Neemias Queta",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 6.0,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Paul Reed",
+   "prop": "Offensive Rebounds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 2.0,
+   "hold_hit": 58.3,
+   "hold_n": 60,
+   "gate": "opp not strong vs stat \u00b7 minutes steady"
+  },
+  {
    "player": "Neemias Queta",
    "prop": "Offensive Rebounds",
    "pick_type": "Standard",
@@ -184,16 +204,6 @@
   },
   {
    "player": "Ausar Thompson",
-   "prop": "Offensive Rebounds",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 2.0,
-   "hold_hit": 58.3,
-   "hold_n": 60,
-   "gate": "opp not strong vs stat \u00b7 minutes steady"
-  },
-  {
-   "player": "Paul Reed",
    "prop": "Offensive Rebounds",
    "pick_type": "Standard",
    "side": "OVER",
