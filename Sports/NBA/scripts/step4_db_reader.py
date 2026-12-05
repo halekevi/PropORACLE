@@ -1059,9 +1059,10 @@ def attach_stats(
                 slate.at[idx, "line_hit_rate_over_ou_20"] = fmt_num(hr20_ou)
                 slate.at[idx, "line_hit_rate_under_ou_20"] = fmt_num(ur20_ou)
                 window_n = min(20, len(vals))
-                slate.at[idx, "l20_over"] = o20
-                slate.at[idx, "l20_under"] = u20
-                slate.at[idx, "l20_games_played"] = window_n
+                # Slate is dtype=str (CSV); match last5_over string writes.
+                slate.at[idx, "l20_over"] = str(o20)
+                slate.at[idx, "l20_under"] = str(u20)
+                slate.at[idx, "l20_games_played"] = str(window_n)
 
         # ── Sport-specific context columns ─────────────────────────────────
         if sport in ("nba", "cbb") and not is_combo:
