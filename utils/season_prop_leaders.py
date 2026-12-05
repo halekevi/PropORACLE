@@ -427,6 +427,15 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
     """Keep games where the player actually played that role (no zero-volume pads)."""
     p = prop_canon
     if family in {"NFL", "CFB"}:
+        # ESPN-omitted 0s we backfilled (gamelog / PBP-confirmed team gaps) are real
+        # appearances on the PP/FOX card — count them in Sea even at 0 volume.
+        confirmed_zero = (
+            df["SOURCE"].astype(str).str.strip().str.lower().isin(
+                {"espn_gamelog", "team_game_zero"}
+            )
+            if "SOURCE" in df.columns
+            else pd.Series(False, index=df.index)
+        )
         if p in {
             "pass_yds",
             "passing_yards",
@@ -464,7 +473,7 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
                 m = m | yds.fillna(0).gt(0)
             if cmp_ is not None:
                 m = m | cmp_.fillna(0).gt(0)
-            return m
+            return m | confirmed_zero
         if p in {
             "rush_yds",
             "rushing_yards",
@@ -490,7 +499,7 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
                 m = m | att.fillna(0).gt(0)
             if yds is not None:
                 m = m | yds.fillna(0).abs().gt(0)
-            return m
+            return m | confirmed_zero
         if p in {
             "rec_yds",
             "receiving_yards",
@@ -522,7 +531,7 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
                 m = m | rec.fillna(0).gt(0)
             if yds is not None:
                 m = m | yds.fillna(0).gt(0)
-            return m
+            return m | confirmed_zero
     if family in {"NBA", "WNBA", "CBB"}:
         if "minutes" in df.columns:
             return pd.to_numeric(df["minutes"], errors="coerce").fillna(0) > 0

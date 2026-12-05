@@ -427,7 +427,7 @@ def game_played_for_prop(g: dict, prop: str) -> bool:
             return True
     except (TypeError, ValueError):
         pass
-    if str(g.get("SOURCE", "")).strip().lower() == "espn_gamelog":
+    if str(g.get("SOURCE", "")).strip().lower() in ("espn_gamelog", "team_game_zero"):
         return True
     if float(g.get("RET_APPEAR", 0) or 0) != 0:
         return True
@@ -995,11 +995,23 @@ def build_player_histories(
                 key = (str(rr.get("team_id", "")).strip(), str(rr.get("player_norm", "")).strip())
                 if key in NFL_BOARD_KEYS:
                     board.add(str(rr.get("espn_athlete_id", "")).strip())
+            end_iso = (end_date or dt.date.today()).isoformat()
             zero_rows = zero_stat_rows(
-                all_rows, board, end_date=(end_date or dt.date.today()).isoformat(), league=gamelog_league
+                all_rows, board, end_date=end_iso, league=gamelog_league
             )
             all_rows += zero_rows
             print(f"  [GAMELOG] {len(zero_rows)} no-stat games added from ESPN game logs ({len(board)} board athletes)")
+            from utils.nfl_gamelog_zeros import team_game_zero_rows
+
+            team_zeros = team_game_zero_rows(
+                all_rows, board, end_date=end_iso, league=gamelog_league
+            )
+            all_rows += team_zeros
+            zero_rows = list(zero_rows) + team_zeros
+            print(
+                f"  [TEAM ZERO] {len(team_zeros)} PBP-confirmed 0s filled "
+                f"(ESPN box/gamelog gaps that PP/FOX still show)"
+            )
         except Exception as e:
             print(f"  [GAMELOG] skipped: {e}")
     # Resolve opp_team_id -> opp_team_abbr using slate map (for H2H matching in step6)
