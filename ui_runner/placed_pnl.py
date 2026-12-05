@@ -279,32 +279,60 @@ def _graded_paths(root: Path, date: str) -> list[Path]:
     ]
 
 
+def _is_period_sport(sport: str) -> bool:
+    s = _norm(sport).replace("-", "").replace(" ", "")
+    return any(s.endswith(suf) for suf in ("1h", "1q", "1p", "2h"))
+
+
+class GradeBook(dict):
+    """Sport-aware HIT/MISS map plus raw actuals for off-board ticket lines."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.actuals: dict[tuple[str, str, str], float] = {}
+
+
 @lru_cache(maxsize=16)
-def _load_grade_index(path_str: str, mtime: float) -> dict[tuple[str, str, str, str], str]:
+def _load_grade_index(path_str: str, mtime: float) -> GradeBook:
     _ = mtime
     path = Path(path_str)
+    out = GradeBook()
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
-        return {}
+        return out
     rows = data.get("props") if isinstance(data, dict) else None
     if not isinstance(rows, list):
-        return {}
-    out: dict[tuple[str, str, str, str], str] = {}
+        return out
     for row in rows:
         if not isinstance(row, dict):
             continue
-        key = (
-            _norm(row.get("player")),
-            _norm(row.get("prop") or row.get("prop_type")),
-            _line_key(row.get("line")),
-            _dir(row.get("direction") or row.get("over_under")),
-        )
+        player = _norm(row.get("player"))
+        prop = _norm(row.get("prop") or row.get("prop_type"))
+        line = _line_key(row.get("line"))
+        direction = _dir(row.get("direction") or row.get("over_under"))
+        sport = _norm(row.get("sport") or row.get("league") or "")
+        key4 = (player, prop, line, direction)
         grade = _row_grade(row)
-        if grade and key not in out:
-            out[key] = grade
-        if grade:
-            out[key] = grade
+        try:
+            act = float(row.get("actual_value"))
+        except (TypeError, ValueError):
+            act = float("nan")
+        if math.isfinite(act):
+            if sport:
+                out.actuals[(player, prop, sport)] = act
+            # Full-game actual is the default when a leg omits sport.
+            if not _is_period_sport(sport):
+                out.actuals.setdefault((player, prop, ""), act)
+        if not grade:
+            continue
+        if sport:
+            out[(player, prop, line, direction, sport)] = grade
+        if _is_period_sport(sport):
+            # Never let NBA1H/1Q overwrite a full-game HIT/MISS on the bare key.
+            out.setdefault(key4, grade)
+        else:
+            out[key4] = grade
     return out
 
 
@@ -338,10 +366,10 @@ def _row_grade(row: dict[str, Any]) -> str:
     return ""
 
 
-def load_grades(date: str, *, root: Path | None = None) -> dict[tuple[str, str, str, str], str]:
+def load_grades(date: str, *, root: Path | None = None) -> GradeBook:
     day = str(date or "").strip()[:10]
     if not day:
-        return {}
+        return GradeBook()
     base = root or _repo_root()
     for path in _graded_paths(base, day):
         if not path.is_file():
@@ -353,17 +381,48 @@ def load_grades(date: str, *, root: Path | None = None) -> dict[tuple[str, str, 
         idx = _load_grade_index(str(path.resolve()), mtime)
         if idx:
             return idx
-    return {}
+    return GradeBook()
 
 
-def _lookup_leg_grade(leg: dict[str, Any], grades: dict[tuple[str, str, str, str], str]) -> str:
-    key = (
-        _norm(leg.get("player")),
-        _norm(leg.get("prop_type") or leg.get("prop")),
-        _line_key(leg.get("line")),
-        _dir(leg.get("direction") or leg.get("dir")),
-    )
-    return grades.get(key) or ""
+def _grade_from_actual(actual: float, line: Any, direction: str) -> str:
+    try:
+        line_f = float(line)
+    except (TypeError, ValueError):
+        return ""
+    if not math.isfinite(actual) or not math.isfinite(line_f):
+        return ""
+    if abs(actual - line_f) < 1e-9:
+        return "VOID"
+    if direction == "OVER":
+        return "HIT" if actual > line_f else "MISS"
+    if direction == "UNDER":
+        return "HIT" if actual < line_f else "MISS"
+    return ""
+
+
+def _lookup_leg_grade(leg: dict[str, Any], grades: dict) -> str:
+    player = _norm(leg.get("player"))
+    prop = _norm(leg.get("prop_type") or leg.get("prop"))
+    line = _line_key(leg.get("line"))
+    direction = _dir(leg.get("direction") or leg.get("dir"))
+    sport = _norm(leg.get("sport"))
+    if sport:
+        hit = grades.get((player, prop, line, direction, sport))
+        if hit:
+            return str(hit)
+    hit = grades.get((player, prop, line, direction))
+    if hit:
+        return str(hit)
+    # Ticket line may be missing from graded_props while the same player/prop/sport
+    # has an actual (e.g. NBA1H PRA 9.5 ticket vs graded 10.5 row with actual=4).
+    actuals = getattr(grades, "actuals", None)
+    if isinstance(actuals, dict):
+        act = actuals.get((player, prop, sport)) if sport else None
+        if act is None:
+            act = actuals.get((player, prop, ""))
+        if act is not None:
+            return _grade_from_actual(float(act), leg.get("line"), direction)
+    return ""
 
 
 def _mult_from_table(table: dict[int, float], n: int, fallback: float | None) -> float:
