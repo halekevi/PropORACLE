@@ -23,10 +23,10 @@
     prop: "Prop",
     line: "Line",
     proj: "Proj",
-    l5_avg: "L5 avg",
+    l5_avg: "L5",
     gap: "Gap",
     sd: "SD",
-    season: "Season",
+    season: "Sea",
     l10: "L10",
     l20: "L20",
     games_played: "GP",
@@ -725,7 +725,7 @@
           ? `<button type="button" class="pb-player-link" data-pb-key="${key.replace(/"/g, "&quot;")}" data-pb-team="${teamAttr}" data-pb-prop="${propAttr}" data-pb-player="${playerName}" data-pb-sport="${String(state.sport || "").replace(/"/g, "&quot;")}" title="Load Matchup Edge for this player">${playerName}</button>`
           : NA;
         const seasonCell = season
-          ? `<span title="${String(season.title || "").replace(/"/g, "&quot;")}">${season.text}${season.pct != null ? ` (${season.pct}%)` : ""}</span>`
+          ? `<span title="${String(season.title || "").replace(/"/g, "&quot;")}">${season.pct != null ? `${Math.round(season.pct)}%` : season.text}<small style="opacity:.65"> ${season.text}</small></span>`
           : cell(NA, true);
         return `<tr class="${cls}" data-pb-key="${key.replace(/"/g, "&quot;")}" data-pb-team="${teamAttr}" data-pb-prop="${propAttr}" data-pb-player="${playerName}">
         <td class="pb-check-cell"><input type="checkbox" class="pb-row-check" data-key="${key.replace(/"/g, "&quot;")}"${checked} aria-label="Select ${String(r.player || "prop").replace(/"/g, "&quot;")}"></td>
@@ -734,14 +734,14 @@
         <td class="pb-team">${r.team || NA}</td>
         <td class="pb-prop">${r.prop || r.prop_type || NA}</td>
         <td class="pb-num">${fmt2(r.line)}</td>
-        <td class="pb-num">${cell(fmt2(proj), proj == null)}</td>
+        <td class="pb-num pb-col-proj">${cell(fmt2(proj), proj == null)}</td>
         <td class="pb-num">${cell(fmt2(r.l5_avg), num(r.l5_avg) == null)}</td>
         <td class="pb-num">${cell(fmt2(gapOf(r)), gapOf(r) == null)}</td>
-        <td class="pb-num">${cell(fmt2(r.sd), num(r.sd) == null)}</td>
+        <td class="pb-num pb-col-sd">${cell(fmt2(r.sd), num(r.sd) == null)}</td>
         <td class="pb-num">${seasonCell}</td>
         <td class="pb-num">${l10 ? l10.text : cell(NA, true)}</td>
-        <td class="pb-num">${l20 ? l20.text : cell(NA, true)}</td>
-        <td class="pb-num">${gp != null ? fmt2(gp) : cell(NA, true)}</td>
+        <td class="pb-num pb-col-l20">${l20 ? l20.text : cell(NA, true)}</td>
+        <td class="pb-num pb-col-gp">${gp != null ? fmt2(gp) : cell(NA, true)}</td>
       </tr>`;
       })
       .join("");
