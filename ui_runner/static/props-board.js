@@ -893,6 +893,13 @@
     });
   }
 
+  function clearStickyHitFilters() {
+    for (const id of ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-l10-10"]) {
+      const el = document.getElementById(id);
+      if (el) el.checked = false;
+    }
+  }
+
   /** Period boards (NBA1H/1Q): Points/PRA are usually Standard; Goblins are often Fantasy-only. */
   function preferVisibleTabAndGroup() {
     const sportCfg = (state.cfg && state.cfg.sports[state.sport]) || {};
@@ -928,11 +935,16 @@
       }
     }
     const tab = String(state.tab || "Goblin").toLowerCase();
-    if (rowsFor(tab, state.groupIdx).length) return;
+    if (rowsFor(tab, state.groupIdx).length) {
+      // Pool exists but sticky L5/L10 checkboxes can still blank the table (e.g. Golf after NBA).
+      if (!filtered().rows.length && state.rows.length) clearStickyHitFilters();
+      return;
+    }
     for (let i = 0; i < groups.length; i++) {
       if (rowsFor(tab, i).length) {
         state.groupIdx = i;
         fillGroups();
+        if (!filtered().rows.length && state.rows.length) clearStickyHitFilters();
         return;
       }
     }
@@ -943,9 +955,12 @@
         state.groupIdx = i;
         syncTabButtons();
         fillGroups();
+        if (!filtered().rows.length && state.rows.length) clearStickyHitFilters();
         return;
       }
     }
+    // Last resort: sport has rows but every tab×filter combo is empty.
+    if (state.rows.length) clearStickyHitFilters();
   }
 
   async function setSport(sport, opts) {

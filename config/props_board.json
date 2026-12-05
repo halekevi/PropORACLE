@@ -512,6 +512,7 @@
         "Strokes",
         "Birdies Or Better",
         "Pars",
+        "Bogeys or Worse",
         "Greens In Regulation"
       ],
       "groups": [
@@ -521,6 +522,7 @@
             "Strokes",
             "Birdies Or Better",
             "Pars",
+            "Bogeys or Worse",
             "Greens In Regulation"
           ],
           "todo": "Choose group splits"
