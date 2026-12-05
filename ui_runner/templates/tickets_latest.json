@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05 11:54:44 UTC",
+  "generated_at": "2026-12-05 11:57:02 UTC",
   "date": "2026-12-05",
   "tennis_date": "2026-12-05",
   "filters": {
@@ -4860,13 +4860,12 @@
   "main_thin_pool_min_legs": 6,
   "allow_standard": true,
   "core_build_count": 8,
-  "slate_exposure_dropped": 3,
+  "slate_exposure_dropped": 2,
   "slate_exposure_reasons": [
     "2026-12-05|YOLO Standard Power 5|1:total_cap:messiah burch:2>=2",
-    "2026-12-05|SOCCER Core Flex 3 #1|1:nonanchor_cap:ethan galbraith:1>=1",
-    "2026-12-05|STRONG 3-Leg|7:nonanchor_cap:zach edey:1>=1"
+    "2026-12-05|SOCCER Core Flex 3 #1|1:nonanchor_cap:ethan galbraith:1>=1"
   ],
-  "player_slip_cap_dropped": 3,
+  "player_slip_cap_dropped": 2,
   "slate_exposure_snapshot": {
     "adam armstrong": {
       "anchor_tickets": 1,
