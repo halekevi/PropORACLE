@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import secrets
+from pathlib import Path
 from urllib.parse import urlparse
 
 from flask import (
@@ -369,15 +370,83 @@ def _parse_legs(raw: object) -> list[dict]:
     return out
 
 
+def _norm_key(s: object) -> str:
+    return " ".join(str(s or "").strip().lower().replace(".", "").split())
+
+
+def _enrich_goblin_standard_lines(legs: list[dict], slate: str) -> list[dict]:
+    """Fill missing Goblin standard_line from slate_latest so MANUAL quotes carry Δ."""
+    need = [
+        i
+        for i, leg in enumerate(legs)
+        if "gob" in str(leg.get("pick_type") or "").lower()
+        and leg.get("standard_line") in (None, "", 0, "0")
+    ]
+    if not need:
+        return legs
+    root = Path(__file__).resolve().parents[2]
+    candidates = [
+        root / "ui_runner" / "templates" / "slate_latest.json",
+        root / "ui_runner" / "runtime" / "slate_latest.json",
+        root / "mobile" / "www" / "slate_latest.json",
+    ]
+    payload = None
+    for path in candidates:
+        if not path.is_file():
+            continue
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            break
+        except (OSError, json.JSONDecodeError):
+            continue
+    if not isinstance(payload, dict):
+        return legs
+    sports = payload.get("sports") if isinstance(payload.get("sports"), dict) else {}
+    # player+prop -> Standard line (and Goblin's own standard_line if stamped)
+    std_by_key: dict[tuple[str, str], float] = {}
+    gob_std_by_key: dict[tuple[str, str], float] = {}
+    for rows in sports.values():
+        if not isinstance(rows, list):
+            continue
+        for r in rows:
+            if not isinstance(r, dict):
+                continue
+            pk = (_norm_key(r.get("player")), _norm_key(r.get("prop") or r.get("prop_type")))
+            pick = str(r.get("pick_type") or r.get("pick") or "").lower()
+            try:
+                line = float(r.get("line"))
+            except (TypeError, ValueError):
+                continue
+            if "standard" in pick:
+                std_by_key[pk] = line
+            if "gob" in pick:
+                try:
+                    sl = float(r.get("standard_line"))
+                except (TypeError, ValueError):
+                    sl = None
+                if sl is not None and sl == sl:
+                    gob_std_by_key[pk] = sl
+    for i in need:
+        leg = legs[i]
+        pk = (_norm_key(leg.get("player")), _norm_key(leg.get("prop_type") or leg.get("prop")))
+        sl = gob_std_by_key.get(pk)
+        if sl is None:
+            sl = std_by_key.get(pk)
+        if sl is not None:
+            leg["standard_line"] = sl
+            leg["standard_line_source"] = "slate_sibling"
+    return legs
+
+
 @account_bp.post("/api/account/payout-hint")
 def api_payout_hint():
     """Suggested N-correct for a custom mix. Confirm on the PrizePicks slip."""
     if not accounts_enabled():
         return jsonify({"error": "accounts_disabled"}), 503
     payload = request.get_json(silent=True) or {}
-    legs = _parse_legs(payload.get("legs"))
-    product = "Flex" if "flex" in str(payload.get("product") or "").lower() else "Power"
     slate = str(payload.get("slate_date") or payload.get("slate") or "").strip()[:10]
+    legs = _enrich_goblin_standard_lines(_parse_legs(payload.get("legs")), slate)
+    product = "Flex" if "flex" in str(payload.get("product") or "").lower() else "Power"
     if len(legs) < 2:
         return jsonify({"n_correct": {}, "note": "Add at least 2 legs.", "source": ""})
     try:
@@ -426,7 +495,7 @@ def api_custom_slip():
     slate = str(payload.get("slate_date") or payload.get("slate") or "").strip()[:10]
     if len(slate) != 10:
         return jsonify({"error": "Missing slate date."}), 400
-    legs = _parse_legs(payload.get("legs"))
+    legs = _enrich_goblin_standard_lines(_parse_legs(payload.get("legs")), slate)
     if not (2 <= len(legs) <= 6):
         return jsonify({"error": "Need 2 to 6 legs."}), 400
     product = "Flex" if "flex" in str(payload.get("product") or "").lower() else "Power"

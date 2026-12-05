@@ -1,0 +1,350 @@
+{
+  "generated_at": "2026-12-05T11:55:08+00:00",
+  "evidence_n": 19,
+  "evidence_sources": {
+    "ladder_fill": 17,
+    "manual": 2
+  },
+  "priority_mixes": [
+    "1S+1G+0D",
+    "0S+2G+0D",
+    "2S+1G+0D",
+    "1S+2G+0D",
+    "0S+3G+0D",
+    "0S+4G+0D",
+    "0S+6G+0D"
+  ],
+  "models": [
+    {
+      "composition": "0S+2G+0D",
+      "n_legs": 2,
+      "n_s": 0,
+      "n_g": 2,
+      "n_points": 3,
+      "n_rows": 3,
+      "mean_delta_grid": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "observed_median_x": [
+        1.6,
+        1.6,
+        2.3
+      ],
+      "a": 0.7833,
+      "b": 0.7,
+      "r2": 0.75,
+      "formula": "power_min_x \u2248 0.783 + 0.700 * mean_\u0394",
+      "fit_ok": false
+    },
+    {
+      "composition": "0S+3G+0D",
+      "n_legs": 3,
+      "n_s": 0,
+      "n_g": 3,
+      "n_points": 3,
+      "n_rows": 3,
+      "mean_delta_grid": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "observed_median_x": [
+        3.5,
+        2.7,
+        3.25
+      ],
+      "a": 3.525,
+      "b": -0.25,
+      "r2": 0.0933,
+      "formula": "power_min_x \u2248 3.525 + -0.250 * mean_\u0394",
+      "fit_ok": false
+    },
+    {
+      "composition": "0S+4G+0D",
+      "n_legs": 4,
+      "n_s": 0,
+      "n_g": 4,
+      "n_points": 1,
+      "n_rows": 1,
+      "mean_delta_grid": [
+        1.5
+      ],
+      "observed_median_x": [
+        2.9
+      ],
+      "a": null,
+      "b": null,
+      "r2": null,
+      "fit_ok": false
+    },
+    {
+      "composition": "0S+6G+0D",
+      "n_legs": 6,
+      "n_s": 0,
+      "n_g": 6,
+      "n_points": 1,
+      "n_rows": 3,
+      "mean_delta_grid": [
+        2.0
+      ],
+      "observed_median_x": [
+        7.5
+      ],
+      "a": null,
+      "b": null,
+      "r2": null,
+      "fit_ok": false
+    },
+    {
+      "composition": "1S+1G+0D",
+      "n_legs": 2,
+      "n_s": 1,
+      "n_g": 1,
+      "n_points": 3,
+      "n_rows": 3,
+      "mean_delta_grid": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "observed_median_x": [
+        2.8,
+        2.4,
+        2.0
+      ],
+      "a": 3.6,
+      "b": -0.8,
+      "r2": 1.0,
+      "formula": "power_min_x \u2248 3.600 + -0.800 * mean_\u0394",
+      "fit_ok": true
+    },
+    {
+      "composition": "1S+2G+0D",
+      "n_legs": 3,
+      "n_s": 1,
+      "n_g": 2,
+      "n_points": 3,
+      "n_rows": 3,
+      "mean_delta_grid": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "observed_median_x": [
+        4.0,
+        3.5,
+        3.25
+      ],
+      "a": 4.7083,
+      "b": -0.75,
+      "r2": 0.9643,
+      "formula": "power_min_x \u2248 4.708 + -0.750 * mean_\u0394",
+      "fit_ok": true
+    },
+    {
+      "composition": "2S+1G+0D",
+      "n_legs": 3,
+      "n_s": 2,
+      "n_g": 1,
+      "n_points": 3,
+      "n_rows": 3,
+      "mean_delta_grid": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "observed_median_x": [
+        5.0,
+        5.0,
+        4.0
+      ],
+      "a": 6.1667,
+      "b": -1.0,
+      "r2": 0.75,
+      "formula": "power_min_x \u2248 6.167 + -1.000 * mean_\u0394",
+      "fit_ok": true
+    }
+  ],
+  "exact_cells": [
+    {
+      "composition": "0S+2G+0D",
+      "delta_sig": "1+1",
+      "power_min_x": 1.6,
+      "n": 1,
+      "min_x": 1.6,
+      "max_x": 1.6
+    },
+    {
+      "composition": "0S+2G+0D",
+      "delta_sig": "1.5+1.5",
+      "power_min_x": 1.6,
+      "n": 1,
+      "min_x": 1.6,
+      "max_x": 1.6
+    },
+    {
+      "composition": "0S+2G+0D",
+      "delta_sig": "2+2",
+      "power_min_x": 2.3,
+      "n": 1,
+      "min_x": 2.3,
+      "max_x": 2.3
+    },
+    {
+      "composition": "0S+3G+0D",
+      "delta_sig": "1+1+1",
+      "power_min_x": 3.5,
+      "n": 1,
+      "min_x": 3.5,
+      "max_x": 3.5
+    },
+    {
+      "composition": "0S+3G+0D",
+      "delta_sig": "1.5+1.5+1.5",
+      "power_min_x": 2.7,
+      "n": 1,
+      "min_x": 2.7,
+      "max_x": 2.7
+    },
+    {
+      "composition": "0S+3G+0D",
+      "delta_sig": "2+2+2",
+      "power_min_x": 3.25,
+      "n": 1,
+      "min_x": 3.25,
+      "max_x": 3.25
+    },
+    {
+      "composition": "0S+4G+0D",
+      "delta_sig": "1.5+1.5+1.5+1.5",
+      "power_min_x": 2.9,
+      "n": 1,
+      "min_x": 2.9,
+      "max_x": 2.9
+    },
+    {
+      "composition": "0S+6G+0D",
+      "delta_sig": "1+10+11+14+24+63",
+      "power_min_x": 25.0,
+      "n": 1,
+      "min_x": 25.0,
+      "max_x": 25.0
+    },
+    {
+      "composition": "0S+6G+0D",
+      "delta_sig": "2+2+2+2+2+2",
+      "power_min_x": 7.5,
+      "n": 1,
+      "min_x": 7.5,
+      "max_x": 7.5
+    },
+    {
+      "composition": "0S+6G+0D",
+      "delta_sig": "9+13+16+19+25+80",
+      "power_min_x": 2.6,
+      "n": 1,
+      "min_x": 2.6,
+      "max_x": 2.6
+    },
+    {
+      "composition": "1S+1G+0D",
+      "delta_sig": "1",
+      "power_min_x": 2.8,
+      "n": 1,
+      "min_x": 2.8,
+      "max_x": 2.8
+    },
+    {
+      "composition": "1S+1G+0D",
+      "delta_sig": "1.5",
+      "power_min_x": 2.4,
+      "n": 1,
+      "min_x": 2.4,
+      "max_x": 2.4
+    },
+    {
+      "composition": "1S+1G+0D",
+      "delta_sig": "2",
+      "power_min_x": 2.0,
+      "n": 1,
+      "min_x": 2.0,
+      "max_x": 2.0
+    },
+    {
+      "composition": "1S+2G+0D",
+      "delta_sig": "1+1",
+      "power_min_x": 4.0,
+      "n": 1,
+      "min_x": 4.0,
+      "max_x": 4.0
+    },
+    {
+      "composition": "1S+2G+0D",
+      "delta_sig": "1.5+1.5",
+      "power_min_x": 3.5,
+      "n": 1,
+      "min_x": 3.5,
+      "max_x": 3.5
+    },
+    {
+      "composition": "1S+2G+0D",
+      "delta_sig": "2+2",
+      "power_min_x": 3.25,
+      "n": 1,
+      "min_x": 3.25,
+      "max_x": 3.25
+    },
+    {
+      "composition": "2S+1G+0D",
+      "delta_sig": "1",
+      "power_min_x": 5.0,
+      "n": 1,
+      "min_x": 5.0,
+      "max_x": 5.0
+    },
+    {
+      "composition": "2S+1G+0D",
+      "delta_sig": "1.5",
+      "power_min_x": 5.0,
+      "n": 1,
+      "min_x": 5.0,
+      "max_x": 5.0
+    },
+    {
+      "composition": "2S+1G+0D",
+      "delta_sig": "2",
+      "power_min_x": 4.0,
+      "n": 1,
+      "min_x": 4.0,
+      "max_x": 4.0
+    }
+  ],
+  "notes": [
+    "Power min-guarantee only (not 1st place, not Flex N-correct).",
+    "Evidence = LF- sibling ladder_fill probes + MANUAL Power quotes with \u0394.",
+    "Historical CDP rows without legs/\u0394 are excluded (they poison the curve).",
+    "Reversion / leaderboard slips are out of scope."
+  ],
+  "gate": {
+    "freeze_scrapes": false,
+    "missing_priority_mixes": [
+      "0S+4G+0D",
+      "0S+6G+0D"
+    ],
+    "weak_fits": [
+      "0S+2G+0D",
+      "0S+3G+0D"
+    ],
+    "missing_equal_delta_cells": [
+      "0S+4G+0D@1+1+1+1",
+      "0S+4G+0D@2+2+2+2",
+      "0S+6G+0D@1+1+1+1+1+1",
+      "0S+6G+0D@1.5+1.5+1.5+1.5+1.5+1.5"
+    ],
+    "n_exact_cells": 19,
+    "n_models": 7,
+    "rule": "Freeze ladder_fill when every PRIORITY_MIX has \u22652 mean-\u0394 anchors, fits are non-rising (b\u22640) when n_points\u22653, and \u22643 equal-\u0394 holes remain. After freeze: scrape only on model break / reversion mode / new mix."
+  }
+}

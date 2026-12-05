@@ -256,6 +256,25 @@ def build_slip(pool: list[dict], s: int, g: int, d: int, bucket: str, *,
     return None
 
 
+def _stepdown_freeze() -> dict[str, Any]:
+    """Consult goblin step-down freeze gate (built by scripts/build_goblin_stepdown_model.py)."""
+    path = REPORTS_DIR / "goblin_stepdown_model_latest.json"
+    if not path.is_file():
+        return {"freeze_scrapes": False, "reason": "no_model"}
+    try:
+        report = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {"freeze_scrapes": False, "reason": "model_unreadable"}
+    gate = report.get("gate") if isinstance(report.get("gate"), dict) else {}
+    return {
+        "freeze_scrapes": bool(gate.get("freeze_scrapes")),
+        "missing_equal_delta_cells": list(gate.get("missing_equal_delta_cells") or [])[:40],
+        "missing_priority_mixes": list(gate.get("missing_priority_mixes") or []),
+        "weak_fits": list(gate.get("weak_fits") or []),
+        "reason": "gate",
+    }
+
+
 def plan_probes(
     pool: list[dict],
     coverage: Counter,
@@ -270,6 +289,38 @@ def plan_probes(
     if goblin_only:
         # Fill Goblin Δ floors first — Demon mixes were starving the daily budget.
         cells = [c for c in cells if c[1] > 0 and c[2] == 0]
+    gate = _stepdown_freeze()
+    hole_cells: set[tuple] = set()
+    for token in gate.get("missing_equal_delta_cells") or []:
+        # "1S+1G+0D@1+1" or "0S+4G+0D@1+1+1+1"
+        if "@" not in token:
+            continue
+        comp, sig = token.split("@", 1)
+        parts = sig.split("+")
+        try:
+            vals = [float(p) for p in parts]
+        except ValueError:
+            continue
+        buckets = {gap_bucket(v) for v in vals}
+        if len(buckets) != 1 or None in buckets:
+            continue
+        try:
+            s = int(comp.split("S+")[0])
+            g = int(comp.split("S+")[1].split("G+")[0])
+            d = int(comp.split("G+")[1].split("D")[0])
+        except (IndexError, ValueError):
+            continue
+        hole_cells.add((s, g, d, next(iter(buckets))))
+    if gate.get("freeze_scrapes"):
+        # Closed loop: only re-probe equal-Δ holes the model still lists (if any).
+        cells = [c for c in cells if c in hole_cells]
+        if not cells:
+            return [], {
+                "freeze_scrapes": True,
+                "planned": 0,
+                "note": "stepdown freeze gate closed — no scrape cells remain",
+                "gate": gate,
+            }
     planned: Counter = Counter()
     infeasible: set[tuple] = set()
     slips: list[dict] = []
@@ -282,6 +333,8 @@ def plan_probes(
         if not open_cells:
             break
         open_cells.sort(key=lambda c: (
+            # Prefer model holes (missing equal-Δ) over already-covered bucket fills.
+            0 if c in hole_cells else 1,
             coverage[(comp_label(*c[:3]), c[3])] + planned[c],
             # Prefer pure all-Goblin (0S+nG) over mixes with Standards.
             0 if (c[0] == 0 and c[1] > 0 and c[2] == 0) else 1,
@@ -310,6 +363,8 @@ def plan_probes(
         "cells_at_target": done,
         "cells_infeasible_today": sorted(f"{comp_label(*c[:3])}@{c[3]}" for c in infeasible),
         "planned_cells": [f"{comp_label(*s['cell'][:3])}@{s['cell'][3]}" for s in slips],
+        "freeze_scrapes": bool(gate.get("freeze_scrapes")),
+        "gate": gate,
     }
     return slips, meta
 
@@ -501,7 +556,8 @@ def main() -> int:
         write_status({"status": "dry_run", **base})
         return 0
     if not tickets:
-        write_status({"status": "nothing_to_do", **base})
+        status = "frozen" if meta.get("freeze_scrapes") else "nothing_to_do"
+        write_status({"status": status, **base})
         return 0
 
     logged_in = prizepicks_logged_in(args.cdp_url)
@@ -540,6 +596,18 @@ def main() -> int:
     if ok:
         cpd.sync_captures_to_payout_ladder_live(ok, date_str=date_str, tickets_path=probe_path)
         tag_probe_rows()
+        try:
+            from utils.goblin_stepdown import build_report, write_report
+
+            step = build_report()
+            write_report(step)
+            gate_after = step.get("gate") or {}
+            print(
+                f"[ladder-fill] stepdown rebuilt freeze={gate_after.get('freeze_scrapes')} "
+                f"missing_eq={len(gate_after.get('missing_equal_delta_cells') or [])}"
+            )
+        except Exception as exc:
+            print(f"[ladder-fill] stepdown rebuild skipped: {exc}")
     after = ladder_fill_coverage()
     errors = Counter(str(s.get("error") or "")[:40] for s in captured if s.get("status") != "ok")
     write_status({

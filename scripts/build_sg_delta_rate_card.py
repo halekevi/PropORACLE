@@ -7,6 +7,16 @@ Sources (priority):
   2) historical ladder log (excludes Δ≈0 junk)
   3) linear / additive extrapolation from observed cells
 
+Stop-scrape (closed loop):
+  Ladder-fill scrapes are gated by utils/goblin_stepdown.py
+  (data/reports/goblin_stepdown_model_latest.json → gate.freeze_scrapes).
+  When freeze_scrapes is true, scripts/ladder_fill_capture.py only probes the
+  remaining equal-Δ holes — it does not keep blind bucket fills. Rebuild the
+  stepdown model after each successful LF capture (or via
+  scripts/build_goblin_stepdown_model.py). Rate-card display floors still come
+  from live_cdp / verified cells here; the stepdown fit is the scrape stop rule,
+  not a replacement for stamped floors.
+
 Policy (ticket display floors):
   - live_cdp / observed cells: always OK to stamp.
   - extrapolated (and historical-without-live): OK only after same lines are
