@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05 07:14:59 UTC",
+  "generated_at": "2026-12-05 07:35:36 UTC",
   "date": "2026-12-05",
   "tennis_date": "2026-12-05",
   "filters": {
@@ -120,7 +120,7 @@
             "p_all_win": 0.535,
             "p_miss_1": 0.0,
             "ev": 0.068,
-            "recommendation": "HOLD",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 20.0,
             "entry_20_to_win_guarantee": 40.0,
             "audit_all_hit_x": 2.0,
@@ -131,7 +131,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "SKIP"
         },
         {
           "web_group_name": "CFB Goblin-70 Mix Power 2",
@@ -231,7 +232,7 @@
             "p_all_win": 0.535,
             "p_miss_1": 0.0,
             "ev": 0.068,
-            "recommendation": "HOLD",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 20.0,
             "entry_20_to_win_guarantee": 40.0,
             "audit_all_hit_x": 2.0,
@@ -242,7 +243,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "SKIP"
         }
       ]
     },
@@ -386,7 +388,7 @@
             "p_all_win": 0.444,
             "p_miss_1": 0.0,
             "ev": 0.022,
-            "recommendation": "HOLD",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 23.0,
             "entry_20_to_win_guarantee": 46.0,
             "audit_all_hit_x": 2.3,
@@ -397,7 +399,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "SKIP"
         },
         {
           "web_group_name": "X-Sport Goblin-70 Power 3",
@@ -533,7 +536,7 @@
             "p_all_win": 0.444,
             "p_miss_1": 0.0,
             "ev": 0.022,
-            "recommendation": "HOLD",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 23.0,
             "entry_20_to_win_guarantee": 46.0,
             "audit_all_hit_x": 2.3,
@@ -544,7 +547,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "SKIP"
         }
       ]
     },

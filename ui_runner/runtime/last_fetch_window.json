@@ -1,61 +1,49 @@
 {
-  "date": "2026-12-04",
-  "window": "9PM",
-  "generated_at": "2026-12-04T00:20:36-05:00",
-  "n_pulls_this_window": 5,
-  "n_moved_this_window": 3,
-  "n_moved_from_initial": 6,
+  "date": "2026-12-05",
+  "window": "1AM",
+  "generated_at": "2026-12-05T02:35:23-05:00",
+  "n_pulls_this_window": 13,
+  "n_moved_this_window": 112,
+  "n_moved_from_initial": 157,
   "is_initial_stamp": false,
   "force_payout": true,
   "rebuild_tickets": true,
   "new_by_sport": {
     "NBA": {
-      "new_rows": 1388,
+      "new_rows": 156,
       "new_prop_types": [
-        "3-PT Made",
-        "Assists",
-        "Blks+Stls",
-        "Blocked Shots",
-        "Double-Double",
-        "Points",
-        "Pts+Asts",
-        "Pts+Rebs",
-        "Pts+Rebs+Asts",
-        "Rebounds",
-        "Rebs+Asts",
-        "Steals",
-        "Triple-Double",
-        "Turnovers"
-      ]
-    },
-    "NBA1Q": {
-      "new_rows": 161,
-      "new_prop_types": [
-        "Assists",
-        "Points",
-        "Rebounds"
+        "3-PT Made (Combo)",
+        "Assists (Combo)",
+        "Points (Combo)",
+        "Rebounds (Combo)"
       ]
     },
     "NHL": {
-      "new_rows": 611,
+      "new_rows": 729,
       "new_prop_types": [
-        "Assists",
-        "Goals",
-        "Points",
-        "Shots On Goal"
+        "Plus/Minus",
+        "Power Play Points"
       ]
     },
     "SOCCER": {
-      "new_rows": 26,
+      "new_rows": 88,
       "new_prop_types": [
-        "Attempted Dribbles",
-        "Crosses",
+        "Clearances",
         "Shots Assisted"
       ]
+    },
+    "NBA1H": {
+      "new_rows": 50,
+      "new_prop_types": []
+    },
+    "NBA1Q": {
+      "new_rows": 37,
+      "new_prop_types": []
     }
   },
   "sport_rebuild_triggered": [
     "NBA",
+    "NBA1H",
     "NBA1Q",
     "NHL",
     "SOCCER"
@@ -64,6 +52,6 @@
     "TENNIS"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-12-03T22:28:57-05:00",
-  "initial_fetched_at": "2026-11-29T05:31:16-05:00"
+  "latest_fetched_at": "2026-12-05T01:28:09-05:00",
+  "initial_fetched_at": "2026-12-03T21:22:58-05:00"
 }
