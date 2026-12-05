@@ -30,6 +30,7 @@ if (-not (Test-Path -LiteralPath $launcher)) {
 
 # Map task name -> (script relative path, extra args, or py args)
 $map = @{
+    "PropOracle - Daily 1AM"        = @{ File = "scripts\run_daily_1am.ps1" }
     "PropOracle - Daily 5AM"        = @{ File = "scripts\run_daily_5am.ps1" }
     "PropOracle - DayAhead 9PM"     = @{ File = "scripts\run_daily_day_ahead.ps1" }
     "PropOracle - Grader 3AM"       = @{ File = "scripts\run_grader_evening.ps1" }

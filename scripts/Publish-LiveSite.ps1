@@ -4,7 +4,7 @@
   Push live tickets/slate JSON to origin/main (Railway + GitHub raw) from the main worktree.
 
 .NOTES
-  Called after 8AM/9:45/10:30/1PM/4:30 refreshes so the site is not left on the 1AM board.
+  Called after 9PM/1AM/5AM/10:30/4:30 (and injury) refreshes so Railway reads fresh tickets/slate.
   Mirrors run_pipeline.ps1 Publish-LiveSiteJsonToMain.
 #>
 param(

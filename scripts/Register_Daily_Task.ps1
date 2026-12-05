@@ -1,27 +1,28 @@
 # ============================================================
 #  Register_Daily_Task.ps1
-#  PropOracle automation scheduler (four PrizePicks fetches a day):
+#  PropOracle automation scheduler (five PrizePicks fetches a day):
 #   - 9:00 PM  day-ahead fetch + live /tickets for Eastern tomorrow (look / build tickets the night before)
+#   - 1:00 AM  overnight update fetch + publish (props ready before 5AM; no grader)
 #   - 3:00 AM  grader + A1 historical actuals (yesterday's games are final)
-#   - 5:00 AM  early-morning fetch + line snapshot + live payout CDP + Goblin ladder fill + publish
+#   - 5:00 AM  early-morning juice-window refetch + line snapshot + live payout CDP + Goblin ladder fill + publish
 #   - 6:00 AM  Goblin ladder-fill morning backup (skips if 5AM already ok)
 #   - 2:00 PM  Goblin ladder fill again after Standard/original lines often move (fresh Δ)
 #   - 10:30 AM fetch before the PrizePicks morning line moves (rebuild + patch tickets)
 #   - 4:30 PM  afternoon line-move pass before the 7pm boards
 #   - 11:00 PM / 9:00 AM / 6:00 PM  injury refresh (night, morning before 10:30 + early games, before evening games; no PP fetch)
-#   Retired: Daily 1AM / 8AM, Refresh 9AM / 945AM / 1PM, MLB Fill 11PM/12AM, Injuries T-60,
+#   Retired: Daily 8AM, Refresh 9AM / 945AM / 1PM, MLB Fill 11PM/12AM, Injuries T-60,
 #   Tennis Early 3AM, Grader 1AM. Line changes are archived on every fetch.
 #   Each 9PM+ refresh publishes live tickets/slate JSON to origin/main (site + Railway).
 #
-# CDP payout scrape runs at 9PM, 5AM, 10:30 and 4:30.
+# CDP payout scrape runs at 9PM, 1AM, 5AM, 10:30 and 4:30.
 # Standalone 11:00 / 15:00 Payout CDP tasks are retired (use refresh path or manual).
 #
 # FD/DK/UD book-line ladder capture (run_book_line_capture.ps1) also runs on those
 # windows soft-fail until ladders are complete — disable with data/cache/book_line_capture_off.flag.
 #
-# Each task opens ONE visible PowerShell console (direct pwsh.exe action).
-# Do NOT wrap with cmd.exe "start /wait" — that leaves an empty cmd.exe window
-# plus a second titled window. Requires "Run only when user is logged on".
+# Each task opens ONE visible PowerShell console via Launch_Scheduled_OnSecondary.ps1
+# (off the primary/gaming monitor). Do NOT wrap with cmd.exe "start /wait".
+# Requires "Run only when user is logged on".
 #
 # Run from PropORACLE_main_cp\scripts (Task Scheduler must not point at a feature branch).
 # Re-running replaces tasks so paths stay in sync after moving the clone off OneDrive.
@@ -103,11 +104,12 @@ function Register-PropTask {
         [TimeSpan]$ExecutionTimeLimit = (New-TimeSpan -Hours 4)
     )
 
-    # One console only: Task Scheduler runs pwsh.exe with Interactive logon.
-    # (cmd.exe + "start /wait" used to leave an empty cmd window + a second titled window.)
+    # One console only: Task Scheduler runs pwsh via Launch_Scheduled_OnSecondary
+    # so the window stays visible but parks off the primary/gaming monitor.
+    $launcher = Join-Path $PipelineRoot "scripts\Launch_Scheduled_OnSecondary.ps1"
     $extra = $ExtraArgs.Trim()
-    $psArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$ScriptPath`""
-    if ($extra) { $psArgs = "$psArgs $extra" }
+    $psArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$launcher`" -File `"$ScriptPath`" -WindowTitle `"$TaskName`""
+    if ($extra) { $psArgs = "$psArgs -ExtraArgs `"$extra`"" }
 
     $action = New-ScheduledTaskAction `
         -Execute $PowerShellExe `
@@ -187,6 +189,12 @@ Register-PropTask `
     -At "21:00"
 
 Register-PropTask `
+    -TaskName "PropOracle - Daily 1AM" `
+    -Description "Overnight update fetch + publish so props/tickets are live before 5AM. Skips grader/A1 (Grader 3AM owns those). Opens visible PowerShell." `
+    -ScriptPath $Script1 `
+    -At "01:00"
+
+Register-PropTask `
     -TaskName "PropOracle - Grader 3AM" `
     -Description "Overnight A1 historical actuals + grader for yesterday. Split from Daily 1AM so fetch and grade do not share RAM/CPU. Opens visible PowerShell." `
     -ScriptPath $ScriptGrader `
@@ -234,7 +242,7 @@ foreach ($inj in @(@{ Name = "PropOracle - Injury Refresh 11PM"; At = "23:00"; W
 }
 
 foreach ($retired in @("PropOracle - MLB Fill 11PM", "PropOracle - MLB Fill 12AM", "PropOracle - Injuries T-60",
-                      "PropOracle - Daily 1AM", "PropOracle - Daily 8AM", "PropOracle - Refresh 9AM",
+                      "PropOracle - Daily 8AM", "PropOracle - Refresh 9AM",
                       "PropOracle - Refresh 945AM", "PropOracle - Refresh 1PM")) {
     if (Get-ScheduledTask -TaskName $retired -ErrorAction SilentlyContinue) {
         Unregister-ScheduledTask -TaskName $retired -Confirm:$false
@@ -245,6 +253,7 @@ foreach ($retired in @("PropOracle - MLB Fill 11PM", "PropOracle - MLB Fill 12AM
 Write-Host ""
 Write-Host "Scheduler tasks registered (visible PowerShell windows)." -ForegroundColor Green
 Write-Host "  - PropOracle - DayAhead 9PM (soccer/tennis/etc. tomorrow card)"
+Write-Host "  - PropOracle - Daily 1AM (overnight update fetch + publish; props ready before 5AM)"
 Write-Host "  - PropOracle - Grader 3AM (A1 + yesterday grades; unchanged)"
 Write-Host "  - PropOracle - Daily 5AM (juice-window update + live payout CDP + Goblin ladder fill + publish)"
 Write-Host "  - PropOracle - Ladder Fill (6AM morning backup + 2PM after original/Standard line moves)"
@@ -252,18 +261,18 @@ Write-Host "  - PropOracle - Refresh 1030AM (PP morning move + ticket patch + pu
 Write-Host "  - PropOracle - Refresh 430PM (evening 7pm slate + publish)"
 Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM / 6PM (collect + re-attach + ticket rebuild + publish; no PP fetch)"
 Write-Host ""
-Write-Host "CDP payout scrape: 9PM + 5AM + 10:30 + 4:30; Goblin ladder fill: after 5AM fetch + 6AM backup + 2PM line-move pass." -ForegroundColor Yellow
+Write-Host "CDP payout scrape: 9PM + 1AM + 5AM + 10:30 + 4:30; Goblin ladder fill: after 5AM fetch + 6AM backup + 2PM line-move pass." -ForegroundColor Yellow
 Write-Host "Injuries: also runs inside 5AM daily + each refresh (10:30 / 4:30). OUT hard-drops from tickets." -ForegroundColor Yellow
-Write-Host "Removed: Tennis Early 3AM, Grader 1AM (now Grader 3AM), Payout CDP 11AM/3PM, extra graders 7PM–12AM" -ForegroundColor Yellow
+Write-Host "Removed: Tennis Early 3AM, Grader 1AM (now Grader 3AM), Daily 8AM, Payout CDP 11AM/3PM, extra graders 7PM–12AM" -ForegroundColor Yellow
 Write-Host ""
 Write-Host "Quick checks:"
 Write-Host "  Get-ScheduledTask | Where-Object TaskName -like 'PropOracle -*' | Select-Object TaskName, State"
-Write-Host "  Get-ScheduledTaskInfo -TaskName 'PropOracle - Daily 5AM' | Select LastRunTime, LastTaskResult, NextRunTime"
+Write-Host "  Get-ScheduledTaskInfo -TaskName 'PropOracle - Daily 1AM' | Select LastRunTime, LastTaskResult, NextRunTime"
 Write-Host "  Get-ScheduledTaskInfo -TaskName 'PropOracle - Daily 5AM' | Select LastRunTime, LastTaskResult, NextRunTime"
 Write-Host "  Get-ScheduledTaskInfo -TaskName 'PropOracle - Grader 3AM' | Select LastRunTime, LastTaskResult, NextRunTime"
 Write-Host ""
-Write-Host "Manual catchup (visible window):  pwsh -File scripts\Launch_Daily_1AM_Visible.ps1" -ForegroundColor Cyan
-Write-Host "Manual day-ahead (visible window): pwsh -File scripts\Launch_DayAhead_Visible.ps1" -ForegroundColor Cyan
-Write-Host "Manual MLB fill (visible window):  pwsh -File scripts\Launch_MlbDayAheadFill_Visible.ps1 -Window 11PM" -ForegroundColor Cyan
-Write-Host "Manual payout CDP (after a fetch): pwsh -File scripts\run_payout_cdp.ps1" -ForegroundColor Cyan
-Write-Host "Manual FillMissing only:          pwsh -File scripts\run_payout_cdp_update.ps1" -ForegroundColor Cyan
+Write-Host "Manual 1AM catchup:  pwsh -File scripts\Launch_Scheduled_OnSecondary.ps1 -File scripts\run_daily_1am.ps1 -WindowTitle 'PropOracle - Daily 1AM'" -ForegroundColor Cyan
+Write-Host "Manual day-ahead:   pwsh -File scripts\Launch_DayAhead_Visible.ps1" -ForegroundColor Cyan
+Write-Host "Manual MLB fill:    pwsh -File scripts\Launch_MlbDayAheadFill_Visible.ps1 -Window 11PM" -ForegroundColor Cyan
+Write-Host "Manual payout CDP:  pwsh -File scripts\run_payout_cdp.ps1" -ForegroundColor Cyan
+Write-Host "Manual FillMissing: pwsh -File scripts\run_payout_cdp_update.ps1" -ForegroundColor Cyan

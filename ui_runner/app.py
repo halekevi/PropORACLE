@@ -1356,6 +1356,14 @@ _SLATE_SPORT_UI_KEYS = frozenset(
         "sd",
         "games_played",
         "season_avg",
+        # Overall (all games) hit% vs tonight's line — not L5/L10 windows.
+        "intel_season_hit_rate",
+        "intel_season_games",
+        "season_n",
+        "season_over_hits",
+        "season_under_hits",
+        "season_hit_pct_over",
+        "season_hit_pct_under",
         "ml_prob",
         "def_tier",
         "standard_line",
@@ -1578,6 +1586,95 @@ def _slim_slate_sport_cell(key: str, v: Any) -> Any:
     return v
 
 
+def _overall_line_hit_stats(r: dict) -> dict[str, Any]:
+    """Hit counts vs tonight's line across *all* available game actuals (not L5/L10).
+
+    Prefers full-season intel when present; otherwise walks ``stat_g*`` / ``g*`` /
+    ``actual_series`` on the row (early season that *is* the whole sample).
+    """
+    out: dict[str, Any] = {}
+    try:
+        line_f = float(r.get("line"))
+    except (TypeError, ValueError):
+        return out
+    if not math.isfinite(line_f):
+        return out
+
+    vals: list[float] = []
+    series = r.get("actual_series")
+    if isinstance(series, (list, tuple)):
+        for v in series:
+            try:
+                fv = float(v)
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(fv):
+                vals.append(fv)
+    elif isinstance(series, str) and series.strip():
+        for part in re.split(r"[,/;|\s]+", series.strip()):
+            if not part:
+                continue
+            try:
+                fv = float(part)
+            except ValueError:
+                continue
+            if math.isfinite(fv):
+                vals.append(fv)
+    if not vals:
+        for i in range(1, 81):
+            raw = r.get(f"stat_g{i}")
+            if raw is None or raw == "":
+                raw = r.get(f"g{i}")
+            if raw is None or raw == "":
+                continue
+            try:
+                fv = float(raw)
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(fv):
+                vals.append(fv)
+
+    intel_n = r.get("intel_season_games")
+    intel_hr = r.get("intel_season_hit_rate")
+    try:
+        intel_n_i = int(float(intel_n)) if intel_n is not None and str(intel_n).strip() != "" else 0
+    except (TypeError, ValueError):
+        intel_n_i = 0
+    try:
+        intel_hr_f = float(intel_hr) if intel_hr is not None and str(intel_hr).strip() != "" else None
+    except (TypeError, ValueError):
+        intel_hr_f = None
+
+    # Prefer intel when it covers at least as many games as the on-row tape.
+    if intel_n_i > 0 and intel_hr_f is not None and math.isfinite(intel_hr_f) and intel_n_i >= len(vals):
+        # intel_season_hit_rate is % of season games OVER the line (strict >).
+        pct = intel_hr_f
+        # Rate may already be 0–1 in some exports.
+        if pct <= 1.0:
+            pct *= 100.0
+        over_hits = int(round(pct / 100.0 * intel_n_i))
+        over_hits = max(0, min(intel_n_i, over_hits))
+        under_hits = max(0, intel_n_i - over_hits)
+        out["season_n"] = intel_n_i
+        out["season_over_hits"] = over_hits
+        out["season_under_hits"] = under_hits
+        out["season_hit_pct_over"] = round(100.0 * over_hits / intel_n_i, 1)
+        out["season_hit_pct_under"] = round(100.0 * under_hits / intel_n_i, 1)
+        return out
+
+    if not vals:
+        return out
+    n = len(vals)
+    over_hits = sum(1 for v in vals if v > line_f)
+    under_hits = sum(1 for v in vals if v < line_f)
+    out["season_n"] = n
+    out["season_over_hits"] = int(over_hits)
+    out["season_under_hits"] = int(under_hits)
+    out["season_hit_pct_over"] = round(100.0 * over_hits / n, 1)
+    out["season_hit_pct_under"] = round(100.0 * under_hits / n, 1)
+    return out
+
+
 def _slim_slate_sport_row(r: dict) -> dict:
     """One slate row: only UI keys, omit nulls / blanks after coercion."""
     if isinstance(r, dict):
@@ -1589,6 +1686,12 @@ def _slim_slate_sport_row(r: dict) -> dict:
 
             sport_hint = str(r.get("sport") or "")
             stamp_prop_tier_on_slate_row(r, sport_hint=sport_hint)
+        except Exception:
+            pass
+        try:
+            for kk, vv in _overall_line_hit_stats(r).items():
+                if r.get(kk) is None or r.get(kk) == "":
+                    r[kk] = vv
         except Exception:
             pass
     slim: dict[str, Any] = {}
@@ -6475,7 +6578,7 @@ def api_slate_sport():
         return jsonify({"error": str(e), "sports": {}}), 404
     try:
         return _gz_json_response(
-            f"slate-sport-slim-v6:{_explorer_json_gz_bust_token()}",
+            f"slate-sport-slim-v7:{_explorer_json_gz_bust_token()}",
             lambda: _slim_slate_sport_payload(_selected_slate_sport_payload()),
             ttl=_PIPELINE_JSON_TTL,
         )
@@ -6562,7 +6665,7 @@ def api_slate_sport_single(sport: str):
 
     try:
         return _gz_json_response(
-            f"slate-sport-single-v6:{sport_key}:{_explorer_json_gz_bust_token()}",
+            f"slate-sport-single-v7:{sport_key}:{_explorer_json_gz_bust_token()}",
             _build,
             ttl=60.0,
         )

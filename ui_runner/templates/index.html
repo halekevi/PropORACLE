@@ -2204,9 +2204,10 @@ body > nav.snav.glass-card {
         #props-board table.pb-table th:nth-child(7),#props-board table.pb-table td:nth-child(7),
         #props-board table.pb-table th:nth-child(8),#props-board table.pb-table td:nth-child(8),
         #props-board table.pb-table th:nth-child(9),#props-board table.pb-table td:nth-child(9){width:44px;}
-        #props-board table.pb-table th:nth-child(10),#props-board table.pb-table td:nth-child(10),
-        #props-board table.pb-table th:nth-child(11),#props-board table.pb-table td:nth-child(11){width:40px;}
-        #props-board table.pb-table th:nth-child(12),#props-board table.pb-table td:nth-child(12){width:34px;}
+        #props-board table.pb-table th:nth-child(10),#props-board table.pb-table td:nth-child(10){width:72px;}
+        #props-board table.pb-table th:nth-child(11),#props-board table.pb-table td:nth-child(11),
+        #props-board table.pb-table th:nth-child(12),#props-board table.pb-table td:nth-child(12){width:40px;}
+        #props-board table.pb-table th:nth-child(13),#props-board table.pb-table td:nth-child(13){width:34px;}
         #props-board table.pb-table td.pb-player,
         #props-board table.pb-table td.pb-prop{
           white-space:normal;overflow:visible;text-overflow:clip;
@@ -2347,6 +2348,7 @@ body > nav.snav.glass-card {
               <th data-sort="l5_avg">L5 avg</th>
               <th data-sort="gap">Gap</th>
               <th data-sort="sd">SD</th>
+              <th data-sort="season" title="All games vs this line (not L5/L10)">Season</th>
               <th data-sort="l10">L10</th>
               <th data-sort="l20">L20</th>
               <th data-sort="games_played">GP</th>
@@ -6594,7 +6596,7 @@ function sortSlateDynamic(sport, key) {
 </script>
 
 <script src="/static/game-lines-board.js?v=20261130home1"></script>
-<script src="/static/props-board.js?v=20261202openslip1"></script>
+<script src="/static/props-board.js?v=20261204season1"></script>
 
 <script>
 (function initHomeDeepLink() {
