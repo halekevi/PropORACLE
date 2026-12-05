@@ -1859,6 +1859,27 @@ def _slim_slate_sport_payload(payload: dict) -> dict:
             "generated_at": payload.get("generated_at"),
             "sports": sports,
         }
+    # Fill Sea/GP/L20 when the on-disk slate was built without season stamps.
+    try:
+        from utils.season_prop_leaders import stamp_board_sea
+
+        as_of = str(payload.get("date") or "")[:10]
+        need: list[dict] = []
+        for sk, rows in sports.items():
+            if not isinstance(rows, list):
+                continue
+            for r in rows:
+                if not isinstance(r, dict):
+                    continue
+                if not r.get("sport"):
+                    r["sport"] = str(sk).upper()
+                if r.get("season_n") not in (None, ""):
+                    continue
+                need.append(r)
+        if need:
+            stamp_board_sea(need, as_of=as_of)
+    except Exception:
+        pass
     slim_sports: dict[str, Any] = {}
     for k, rows in sports.items():
         if not isinstance(rows, list):

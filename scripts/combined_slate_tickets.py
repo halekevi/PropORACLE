@@ -12252,6 +12252,26 @@ def dataframe_to_slate_sport_rows(df: Optional[pd.DataFrame]) -> List[dict]:
             pass
 
         rows.append({k: v for k, v in row.items() if v is not None})
+
+    # Current-season Sea / GP / L20 for Props Board (full-game sports with boxes).
+    try:
+        from utils.season_prop_leaders import stamp_board_sea
+
+        as_of = ""
+        if "game_date" in df.columns:
+            as_of = str(df["game_date"].dropna().astype(str).max() or "")[:10]
+        if len(as_of) != 10:
+            as_of = str(_COMBINED_SLATE_DATE or "").strip()[:10]
+        if len(as_of) != 10:
+            from datetime import date as _date
+
+            as_of = _date.today().isoformat()
+        n_sea = stamp_board_sea(rows, as_of=as_of)
+        if n_sea:
+            print(f"  [season-sea] stamped Sea/GP/L20 on {n_sea}/{len(rows)} rows (as_of={as_of})")
+    except Exception as exc:
+        print(f"  [season-sea] WARN skip: {exc}")
+
     return rows
 
 
