@@ -2306,45 +2306,76 @@ body > nav.snav.glass-card {
         #props-board .pb-action-msg.err{color:#f0a070;}
         #props-board .pb-meta{font-size:12px;opacity:.75;margin:0 0 8px;min-width:0;overflow-wrap:anywhere;}
         #props-board .pb-note{font-size:11px;opacity:.55;margin:0 0 10px;max-width:70ch;line-height:1.4;}
-        /* Dense table: wrap player/prop on words only — never 1-char columns */
+        /* Table: scroll inside viewport — never crush headers with table-layout:fixed */
         #props-board .pb-table-wrap{
-          overflow:auto;max-height:min(78vh,860px);
+          overflow:auto;
+          max-height:min(78vh,860px);
+          max-width:100%;
+          width:100%;
           border:1px solid rgba(255,255,255,.08);border-radius:10px;
-          -webkit-overflow-scrolling:touch;width:100%;
+          -webkit-overflow-scrolling:touch;
+          overscroll-behavior:contain;
         }
         #props-board table.pb-table{
-          width:100%;border-collapse:collapse;table-layout:fixed;
-          font-size:11px;line-height:1.25;min-width:min(100%,560px);
+          width:max-content;
+          min-width:100%;
+          max-width:none;
+          border-collapse:collapse;
+          table-layout:auto;
+          font-size:clamp(10px,1.05vw,12px);
+          line-height:1.25;
         }
         #props-board table.pb-table th,#props-board table.pb-table td{
-          padding:4px 5px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06);
-          white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;
+          padding:clamp(3px,.35vw,6px) clamp(4px,.45vw,8px);
+          text-align:left;border-bottom:1px solid rgba(255,255,255,.06);
+          white-space:nowrap;vertical-align:middle;
         }
         #props-board table.pb-table th{
-          position:sticky;top:0;background:#141820;z-index:1;font-weight:600;cursor:pointer;user-select:none;
-          font-size:9px;letter-spacing:.04em;line-height:1.15;padding:5px 4px;text-transform:uppercase;
+          position:sticky;top:0;background:#141820;z-index:2;font-weight:600;cursor:pointer;user-select:none;
+          font-size:clamp(8px,.85vw,10px);letter-spacing:.03em;line-height:1.15;text-transform:uppercase;
         }
         #props-board table.pb-table th.pb-sort-active{color:#f0a500;}
-        #props-board table.pb-table th.pb-check-col,#props-board table.pb-table td.pb-check-cell{width:24px;padding:4px 2px;cursor:default;}
-        #props-board table.pb-table th:nth-child(2),#props-board table.pb-table td.pb-side-cell{width:44px;}
-        #props-board table.pb-table th:nth-child(3),#props-board table.pb-table td.pb-player{width:22%;min-width:72px;}
-        #props-board table.pb-table th:nth-child(4),#props-board table.pb-table td.pb-team{width:40px;}
-        #props-board table.pb-table th:nth-child(5),#props-board table.pb-table td.pb-prop{width:24%;min-width:80px;}
-        #props-board table.pb-table th:nth-child(6),#props-board table.pb-table td.pb-num,
-        #props-board table.pb-table th:nth-child(7),#props-board table.pb-table td:nth-child(7),
-        #props-board table.pb-table th:nth-child(8),#props-board table.pb-table td:nth-child(8),
-        #props-board table.pb-table th:nth-child(9),#props-board table.pb-table td:nth-child(9){width:44px;}
-        #props-board table.pb-table th:nth-child(10),#props-board table.pb-table td:nth-child(10),
-        #props-board table.pb-table th:nth-child(11),#props-board table.pb-table td:nth-child(11){width:40px;}
-        #props-board table.pb-table th:nth-child(12),#props-board table.pb-table td:nth-child(12){width:34px;}
-        #props-board table.pb-table td.pb-player,
-        #props-board table.pb-table td.pb-prop{
-          white-space:normal;overflow:visible;text-overflow:clip;
-          overflow-wrap:break-word;word-break:normal;hyphens:none;vertical-align:top;
+        #props-board table.pb-table th.pb-check-col,#props-board table.pb-table td.pb-check-cell{
+          width:1.6rem;min-width:1.6rem;padding:4px 2px;cursor:default;text-align:center;
         }
+        #props-board table.pb-table th:nth-child(2),#props-board table.pb-table td.pb-side-cell{min-width:3.2rem;}
+        #props-board table.pb-table th:nth-child(3),#props-board table.pb-table td.pb-player{min-width:8.5rem;}
+        #props-board table.pb-table th:nth-child(4),#props-board table.pb-table td.pb-team{min-width:2.6rem;}
+        #props-board table.pb-table th:nth-child(5),#props-board table.pb-table td.pb-prop{min-width:6.5rem;}
+        #props-board table.pb-table td.pb-num{font-variant-numeric:tabular-nums;text-align:right;}
+        #props-board table.pb-table th[data-sort="line"],
+        #props-board table.pb-table th[data-sort="proj"],
+        #props-board table.pb-table th[data-sort="l5_avg"],
+        #props-board table.pb-table th[data-sort="gap"],
+        #props-board table.pb-table th[data-sort="sd"],
+        #props-board table.pb-table th[data-sort="season"],
+        #props-board table.pb-table th[data-sort="l10"],
+        #props-board table.pb-table th[data-sort="l20"],
+        #props-board table.pb-table th[data-sort="games_played"]{text-align:right;}
+        /* Sticky identity cols while scrolling horizontally */
+        #props-board table.pb-table th:nth-child(1),
+        #props-board table.pb-table td.pb-check-cell{
+          position:sticky;left:0;z-index:3;background:#141820;
+        }
+        #props-board table.pb-table td.pb-check-cell{background:#0f1218;z-index:1;}
+        #props-board table.pb-table th:nth-child(2),
+        #props-board table.pb-table td.pb-side-cell{
+          position:sticky;left:1.6rem;z-index:3;background:#141820;
+        }
+        #props-board table.pb-table td.pb-side-cell{background:#0f1218;z-index:1;}
+        #props-board table.pb-table th:nth-child(3),
+        #props-board table.pb-table td.pb-player{
+          position:sticky;left:4.8rem;z-index:3;background:#141820;
+          box-shadow:2px 0 0 rgba(255,255,255,.06);
+        }
+        #props-board table.pb-table td.pb-player{background:#0f1218;z-index:1;white-space:normal;max-width:14rem;}
+        #props-board table.pb-table td.pb-prop{white-space:normal;max-width:11rem;}
         #props-board table.pb-table tr.pb-flag-thin{background:rgba(255,180,60,.06);}
         #props-board table.pb-table tr.pb-selected{background:rgba(240,165,0,.08);}
         #props-board table.pb-table tr.pb-max-gate > td{background:rgba(125,255,203,.07);}
+        #props-board table.pb-table tr.pb-max-gate > td.pb-check-cell,
+        #props-board table.pb-table tr.pb-max-gate > td.pb-side-cell,
+        #props-board table.pb-table tr.pb-max-gate > td.pb-player{background:rgba(18,28,24,.98);}
         #props-board table.pb-table tr.pb-max-gate > td:first-child{box-shadow:inset 3px 0 0 var(--green);}
         #props-board table.pb-table tr.pb-flag-multi td.pb-player::after{content:" · multi";opacity:.55;font-size:9px;}
         #props-board .pb-na{opacity:.45;font-style:italic;}
@@ -2355,6 +2386,11 @@ body > nav.snav.glass-card {
           white-space:normal;line-height:1.25;display:inline;
         }
         #props-board .pb-player-link:hover{color:#f0d078;text-decoration-color:rgba(240,208,120,.7);}
+        /* Narrow: drop low-value cols so Season/L10 stay readable without crushing */
+        #props-board table.pb-table .pb-col-proj,
+        #props-board table.pb-table .pb-col-sd,
+        #props-board table.pb-table .pb-col-l20,
+        #props-board table.pb-table .pb-col-gp{display:none;}
 
         /* Mid board (~tablet / half desktop): denser chips, 2-up groups */
         @container props-board (min-width:560px){
@@ -2366,10 +2402,10 @@ body > nav.snav.glass-card {
           #props-board .pb-group{padding:9px 12px;font-size:11px;}
           #props-board .pb-actions-row .hero-btn,
           #props-board .pb-actions-row button{font-size:11px!important;padding-left:10px!important;padding-right:10px!important;}
-          #props-board table.pb-table{min-width:640px;font-size:11px;}
+          #props-board table.pb-table .pb-col-proj{display:table-cell;}
         }
 
-        /* Wide board: pack filters + actions into single rows; tabs 5-up */
+        /* Wide board: pack filters + actions; show all cols */
         @container props-board (min-width:820px){
           #props-board .pb-tabs{
             grid-template-columns:repeat(6,minmax(0,1fr))!important;
@@ -2379,15 +2415,12 @@ body > nav.snav.glass-card {
           #props-board .pb-tab[data-tab="Standard"]{grid-column:3 / span 2;grid-row:1;}
           #props-board .pb-side[data-side="OVER"]{grid-column:5;grid-row:1;}
           #props-board .pb-side[data-side="UNDER"]{grid-column:6;grid-row:1;}
-          /* Flatten both filter rows into one 4-col band */
           #props-board .pb-filters{
             display:grid!important;
             grid-template-columns:repeat(4,minmax(0,1fr))!important;
             gap:8px!important;
           }
-          #props-board .pb-filters-row{
-            display:contents!important;
-          }
+          #props-board .pb-filters-row{display:contents!important;}
           #props-board .pb-actions{
             display:grid!important;
             grid-template-columns:repeat(4,minmax(0,1fr))!important;
@@ -2401,26 +2434,27 @@ body > nav.snav.glass-card {
             font-size:11px!important;
             padding:8px 10px!important;
           }
-          #props-board table.pb-table{min-width:0;}
-          #props-board table.pb-table th:nth-child(3),#props-board table.pb-table td.pb-player{width:18%;}
-          #props-board table.pb-table th:nth-child(5),#props-board table.pb-table td.pb-prop{width:18%;}
+          #props-board table.pb-table .pb-col-sd,
+          #props-board table.pb-table .pb-col-l20,
+          #props-board table.pb-table .pb-col-gp{display:table-cell;}
+          #props-board table.pb-table td.pb-player{max-width:18rem;}
+          #props-board table.pb-table td.pb-prop{max-width:14rem;}
         }
 
         @container props-board (min-width:1100px){
           #props-board .pb-toolbar{gap:10px 14px;}
           #props-board table.pb-table{font-size:12px;}
-          #props-board table.pb-table th{font-size:10px;padding:6px 5px;}
-          #props-board table.pb-table th,#props-board table.pb-table td{padding:5px 6px;}
         }
 
-        /* Viewport fallback when container queries unavailable / very narrow phones */
         @media(max-width:640px){
-          #props-board table.pb-table{font-size:10px;min-width:560px;}
-          #props-board table.pb-table th{font-size:8px;padding:4px 3px;}
-          #props-board table.pb-table th,#props-board table.pb-table td{padding:3px 4px;}
-          #props-board table.pb-table th:nth-child(3),#props-board table.pb-table td.pb-player{width:26%;}
-          #props-board table.pb-table th:nth-child(5),#props-board table.pb-table td.pb-prop{width:28%;}
-          #props-board .pb-table-wrap{max-height:min(72vh,720px);}
+          #props-board .pb-table-wrap{max-height:min(70vh,720px);}
+          #props-board table.pb-table{font-size:10px;}
+          #props-board table.pb-table td.pb-player{max-width:9.5rem;}
+          #props-board table.pb-table td.pb-prop{max-width:7.5rem;}
+        }
+        @media(max-width:420px){
+          #props-board table.pb-table th:nth-child(4),
+          #props-board table.pb-table td.pb-team{display:none;}
         }
       </style>
       <div class="pb-section-label">Props <span>Board</span></div>
@@ -2473,13 +2507,12 @@ body > nav.snav.glass-card {
               <th data-sort="team">Team</th>
               <th data-sort="prop">Prop</th>
               <th data-sort="line">Line</th>
-              <th data-sort="proj" title="Model projected stat for this prop">Proj</th>
-              <th data-sort="l5_avg">L5 avg</th>
-              <th data-sort="gap">Gap</th>
-              <th data-sort="sd">SD</th>
-              <th data-sort="l10">L10</th>
-              <th data-sort="l20">L20</th>
-              <th data-sort="games_played">GP</th>
+              <th class="pb-col-proj" data-sort="proj" title="Model projected stat for this prop">Proj</th>
+              <th data-sort="l5_avg" title="Last-5 average">L5</th>
+              <th data-sort="gap" title="Cover vs line">Gap</th>
+              <th data-sort="season" title="All games vs this line (not L5/L10)">Sea</th>
+              <th data-sort="l10" title="Last 10 hits">L10</th>
+              <th class="pb-col-gp" data-sort="games_played" title="Games played">GP</th>
             </tr>
           </thead>
           <tbody id="pb-tbody"></tbody>
@@ -6724,7 +6757,7 @@ function sortSlateDynamic(sport, key) {
 </script>
 
 <script src="static/game-lines-board.js?v=20261130home1"></script>
-<script src="static/props-board.js?v=20261202openslip1"></script>
+<script src="static/props-board.js?v=20261205golf1"></script>
 
 <script>
 (function initHomeDeepLink() {
