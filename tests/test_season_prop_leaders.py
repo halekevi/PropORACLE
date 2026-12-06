@@ -6,6 +6,7 @@ from utils.season_prop_leaders import (
     _consistency,
     annotate_rows,
     leader_flag,
+    strip_full_game_proxy_period_stats,
 )
 
 
@@ -36,3 +37,45 @@ def test_consistency_over_under():
 def test_annotate_skips_unknown_sport():
     rows = [{"sport": "GOLF", "player": "A", "prop": "Birdies", "line": 3.5, "side": "OVER"}]
     assert annotate_rows(rows, as_of="2026-11-21") == 0
+
+
+def test_strip_full_game_proxy_period_stats_nfl1q():
+    rows = [
+        {
+            "sport": "NFL1Q",
+            "player": "Joe Burrow",
+            "prop": "passing_yards",
+            "line": 55.5,
+            "l5_avg": 316.6,
+            "projection": 316.6,
+            "l5_over": 5.0,
+            "l10_over": 10.0,
+            "l10_under": 0.0,
+            "edge": 100.0,
+        },
+        {
+            "sport": "NFL",
+            "player": "Joe Burrow",
+            "prop": "passing_yards",
+            "line": 250.5,
+            "l5_avg": 316.6,
+            "l10_over": 7.0,
+        },
+        {
+            "sport": "NBA1Q",
+            "player": "X",
+            "prop": "points",
+            "line": 6.5,
+            "l5_avg": 7.2,
+            "l10_over": 8.0,
+        },
+    ]
+    n = strip_full_game_proxy_period_stats(rows)
+    assert n == 1
+    assert rows[0]["l5_avg"] is None
+    assert rows[0]["projection"] is None
+    assert rows[0]["l10_over"] is None
+    assert rows[0]["line"] == 55.5
+    assert rows[0]["history_scope"] == "period_pending"
+    assert rows[1]["l5_avg"] == 316.6  # full-game NFL kept
+    assert rows[2]["l5_avg"] == 7.2  # NBA1Q period tape kept

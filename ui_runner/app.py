@@ -1860,14 +1860,22 @@ def _slim_slate_sport_payload(payload: dict) -> dict:
             "sports": sports,
         }
     # Fill Sea/GP/L20 when the on-disk slate was built without season stamps.
+    # Period boards without period-history DB: strip full-game L5/proj proxy.
     try:
-        from utils.season_prop_leaders import stamp_board_sea
+        from utils.season_prop_leaders import (
+            stamp_board_sea,
+            strip_full_game_proxy_period_stats,
+        )
 
         as_of = str(payload.get("date") or "")[:10]
         need: list[dict] = []
         for sk, rows in sports.items():
             if not isinstance(rows, list):
                 continue
+            strip_full_game_proxy_period_stats(
+                [r for r in rows if isinstance(r, dict)],
+                sport_key=str(sk),
+            )
             for r in rows:
                 if not isinstance(r, dict):
                     continue

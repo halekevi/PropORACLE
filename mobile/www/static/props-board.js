@@ -707,10 +707,14 @@
     for (const r of rows) state.rowByKey[rowKey(r)] = r;
 
     const sideLbl = state.side ? ` · ${state.side}` : "";
+    const periodPending = (state.rows || []).some(
+      (r) => String(r.history_scope || "") === "period_pending" || String(r.l5_note || "") === "full_game_proxy_cleared"
+    );
     if (countEl) {
       countEl.textContent =
         `${rows.length} rows · ${state.tab}${sideLbl} · ${state.sport.toUpperCase()}` +
-        ` · sort ${SORT_LABELS[state.sortKey] || state.sortKey} ${state.sortDir === "asc" ? "↑" : "↓"}`;
+        ` · sort ${SORT_LABELS[state.sortKey] || state.sortKey} ${state.sortDir === "asc" ? "↑" : "↓"}` +
+        (periodPending ? " · L5/Sea n/a until period history (was full-game proxy)" : "");
     }
     syncSideButtons();
     updateSortHeaders();

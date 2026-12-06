@@ -63,11 +63,76 @@ _PERIOD_SPORTS = frozenset(
         "NBA2H",
         "NFL1Q",
         "NFL1H",
+        "NFL2H",
+        "NFL4Q",
         "CFB1H",
         "WNBA1Q",
         "WNBA1H",
         "NHL1P",
     }
+)
+
+# These period boards still run the full-game box L5 engine against 1H/1Q lines
+# (no period-history DB yet). Strip that proxy so Props Board does not show
+# fake 10/10 / full-game averages. NBA1Q/1H keep real period tape.
+_FULL_GAME_PROXY_PERIOD_SPORTS = frozenset(
+    {
+        "NFL1Q",
+        "NFL1H",
+        "NFL2H",
+        "NFL4Q",
+        "CFB1H",
+        "WNBA1Q",
+        "WNBA1H",
+    }
+)
+
+# History / hit fields that are full-game when attached via the NFL/CFB/WNBA box path.
+_FULL_GAME_PROXY_HISTORY_KEYS: tuple[str, ...] = (
+    "l5_avg",
+    "l5_over",
+    "l5_under",
+    "last5_over",
+    "last5_under",
+    "l5_side_hit_rate",
+    "l5_sample_n",
+    "games_used",
+    "l10_over",
+    "l10_under",
+    "last10_over",
+    "last10_under",
+    "l10_avg",
+    "l20_over",
+    "l20_under",
+    "l20_games_played",
+    "projection",
+    "standard_projection",
+    "pp_projection",
+    "proj",
+    "season_avg",
+    "hit_rate",
+    "over_hit_rate",
+    "under_hit_rate",
+    "hit_prob_over",
+    "hit_prob_under",
+    "hit_prob_over_at_line",
+    "hit_prob_selected",
+    "hit_prob_actionable",
+    "edge",
+    "abs_edge",
+    "standard_edge",
+    "cover",
+    "gap",
+    "stat_g1",
+    "stat_g2",
+    "stat_g3",
+    "stat_g4",
+    "stat_g5",
+    "stat_g6",
+    "stat_g7",
+    "stat_g8",
+    "stat_g9",
+    "stat_g10",
 )
 
 
@@ -88,6 +153,50 @@ def _sport_family(sport: str) -> str:
 
 def _is_period_sport(sport: str) -> bool:
     return str(sport or "").strip().upper() in _PERIOD_SPORTS
+
+
+def is_full_game_proxy_period_sport(sport: str) -> bool:
+    """True when period board L5/proj is still full-game tape vs a period line."""
+    return str(sport or "").strip().upper() in _FULL_GAME_PROXY_PERIOD_SPORTS
+
+
+def strip_full_game_proxy_period_stats(
+    rows: Iterable[dict[str, Any]],
+    *,
+    sport_key: str = "",
+) -> int:
+    """Blank full-game L5/L10/proj on period boards that lack period history.
+
+    Lines stay; history cells become empty so the board shows n/a instead of
+    lying 10/10 vs a 1H/1Q line. Returns number of rows cleared.
+    """
+    cleared = 0
+    default_sport = str(sport_key or "").strip().upper()
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        sport = str(r.get("sport") or default_sport).strip().upper()
+        if not is_full_game_proxy_period_sport(sport):
+            continue
+        if not r.get("sport") and default_sport:
+            r["sport"] = default_sport
+        touched = False
+        for k in _FULL_GAME_PROXY_HISTORY_KEYS:
+            if k in r and r.get(k) not in (None, ""):
+                r[k] = None
+                touched = True
+        # Drop numbered game tape keys if present under other spellings.
+        for k in list(r.keys()):
+            kl = str(k).lower()
+            if kl.startswith("stat_g") or kl.startswith("g") and kl[1:].isdigit():
+                if r.get(k) not in (None, ""):
+                    r[k] = None
+                    touched = True
+        r["history_scope"] = "period_pending"
+        r["l5_note"] = "full_game_proxy_cleared"
+        if touched:
+            cleared += 1
+    return cleared
 
 
 def _season_start(family: str, as_of: str) -> str:
@@ -849,6 +958,7 @@ def annotate_rows(rows: Iterable[dict[str, Any]], *, as_of: str) -> int:
                 "l20_over",
                 "l20_under",
                 "l20_games_played",
+                "games_played",
             ):
                 r.pop(k, None)
             continue

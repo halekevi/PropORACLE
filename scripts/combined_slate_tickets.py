@@ -12269,6 +12269,14 @@ def dataframe_to_slate_sport_rows(df: Optional[pd.DataFrame]) -> List[dict]:
         n_sea = stamp_board_sea(rows, as_of=as_of)
         if n_sea:
             print(f"  [season-sea] stamped Sea/GP/L20 on {n_sea}/{len(rows)} rows (as_of={as_of})")
+        from utils.season_prop_leaders import strip_full_game_proxy_period_stats
+
+        n_proxy = strip_full_game_proxy_period_stats(rows)
+        if n_proxy:
+            print(
+                f"  [period-proxy] cleared full-game L5/proj on {n_proxy}/{len(rows)} "
+                "period rows (no period-history DB)"
+            )
     except Exception as exc:
         print(f"  [season-sea] WARN skip: {exc}")
 
