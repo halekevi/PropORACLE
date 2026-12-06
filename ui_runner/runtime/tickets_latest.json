@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 12:04:13 UTC",
+  "generated_at": "2026-12-06 12:06:22 UTC",
   "date": "2026-12-06",
   "tennis_date": "2026-12-06",
   "filters": {
@@ -5433,13 +5433,12 @@
   "allow_standard": true,
   "strong_builder_count": 21,
   "core_build_count": 8,
-  "slate_exposure_dropped": 3,
+  "slate_exposure_dropped": 2,
   "slate_exposure_reasons": [
-    "2026-12-06|STRONG 3-Leg|9:nonanchor_cap:ajay mitchell:1>=1",
     "2026-12-06|NBA Core Power 2 #1|1:anchor_cap:jamal murray:1>=1",
     "2026-12-06|STRONG 2-Leg|1:same_prop:jake laravia::rebounds::OVER"
   ],
-  "player_slip_cap_dropped": 3,
+  "player_slip_cap_dropped": 2,
   "slate_exposure_snapshot": {
     "aj dybantsa": {
       "anchor_tickets": 0,
@@ -5578,11 +5577,6 @@
       "props": [
         "jordan addison::receptions::UNDER"
       ]
-    },
-    "karl-anthony towns": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
     },
     "kenrich williams": {
       "anchor_tickets": 1,

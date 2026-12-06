@@ -4,9 +4,9 @@
   "max_date": "2026-12-05",
   "n_available": null,
   "partial": false,
-  "ingested_at": "2026-12-06 04:40:33 UTC",
+  "ingested_at": "2026-12-06 08:42:13 UTC",
   "dates_ingested": [
     "2026-12-05"
   ],
-  "rows": 4111
+  "rows": 5356
 }
