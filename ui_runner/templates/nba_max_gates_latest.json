@@ -1,6 +1,6 @@
 {
  "slate": "2026-12-06",
- "generated_at": "2026-12-06 04:28:51 UTC",
+ "generated_at": "2026-12-06 07:36:56 UTC",
  "legs": [
   {
    "player": "Kenrich Williams",
@@ -48,16 +48,6 @@
    "pick_type": "Goblin",
    "side": "OVER",
    "line": 29.5,
-   "hold_hit": 79.0,
-   "hold_n": 124,
-   "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
-  },
-  {
-   "player": "Wendell Carter Jr.",
-   "prop": "Pts+Rebs+Asts",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 14.5,
    "hold_hit": 79.0,
    "hold_n": 124,
    "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
@@ -233,7 +223,7 @@
    "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Jaden McDaniels",
+   "player": "Jonathan Kuminga",
    "prop": "Rebounds",
    "pick_type": "Goblin",
    "side": "OVER",
@@ -338,6 +328,16 @@
    "pick_type": "Goblin",
    "side": "OVER",
    "line": 19.5,
+   "hold_hit": 76.5,
+   "hold_n": 85,
+   "gate": "L5 5/5 \u00b7 L10 8+ \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Amen Thompson",
+   "prop": "Pts+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 14.5,
    "hold_hit": 76.5,
    "hold_n": 85,
    "gate": "L5 5/5 \u00b7 L10 8+ \u00b7 opp not strong vs stat"
@@ -497,7 +497,7 @@
    "prop": "Pts+Rebs+Asts",
    "pick_type": "Standard",
    "side": "UNDER",
-   "line": 25.5,
+   "line": 24.5,
    "hold_hit": 62.1,
    "hold_n": 29,
    "gate": "L10 8+ \u00b7 team not weak at stat"

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 04:47:16 UTC",
+  "generated_at": "2026-12-06 07:36:18 UTC",
   "date": "2026-12-06",
   "tennis_date": "2026-12-06",
   "filters": {
@@ -120,7 +120,7 @@
             "p_all_win": 0.535,
             "p_miss_1": 0.0,
             "ev": 0.068,
-            "recommendation": "SKIP",
+            "recommendation": "HOLD",
             "entry_10_to_win_guarantee": 20.0,
             "entry_20_to_win_guarantee": 40.0,
             "audit_all_hit_x": 2.0,
@@ -131,8 +131,7 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          },
-          "empirical_recommendation": "SKIP"
+          }
         },
         {
           "web_group_name": "X-Sport Goblin-70 Mix Power 2",
@@ -232,7 +231,7 @@
             "p_all_win": 0.535,
             "p_miss_1": 0.0,
             "ev": 0.068,
-            "recommendation": "SKIP",
+            "recommendation": "HOLD",
             "entry_10_to_win_guarantee": 20.0,
             "entry_20_to_win_guarantee": 40.0,
             "audit_all_hit_x": 2.0,
@@ -243,8 +242,7 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          },
-          "empirical_recommendation": "SKIP"
+          }
         }
       ]
     },
@@ -5476,20 +5474,20 @@
   "hot_legs": 4,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 0.5663599999999996,
-    "ok": 0.4898,
-    "marginal": 0.414255
+    "strong": 1.4,
+    "ok": 1.15,
+    "marginal": 1.0
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 0.5663599999999996,
-      "ok": 0.4898,
-      "marginal": 0.414255
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     },
     "3": {
-      "strong": 0.7326799999999999,
-      "ok": 0.51488,
-      "marginal": 0.4898
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     }
   },
   "tier_ev_percentiles": {
@@ -5512,7 +5510,7 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 30,
+    "legs_checked": 0,
     "failed_goblin": 0,
     "failed_tier": 0,
     "failed_streak": 0
@@ -5546,29 +5544,12 @@
   "allow_standard": true,
   "strong_builder_count": 21,
   "core_build_count": 8,
-  "slate_exposure_dropped": 19,
+  "slate_exposure_dropped": 2,
   "slate_exposure_reasons": [
-    "2026-12-06|STRONG 2-Leg|1:nonanchor_cap:jake laravia:1>=1",
-    "2026-12-06|STRONG 2-Leg|2:nonanchor_cap:cameron johnson:1>=1",
-    "2026-12-06|STRONG 2-Leg|3:anchor_cap:kenrich williams:1>=1",
-    "2026-12-06|STRONG 2-Leg|4:same_prop:amen thompson::points::OVER",
-    "2026-12-06|STRONG 2-Leg|5:same_prop:trey lyles::rebounds::OVER",
-    "2026-12-06|STRONG 2-Leg|6:anchor_cap:jabari smith:1>=1",
-    "2026-12-06|STRONG 2-Leg|7:nonanchor_cap:anthony davis:1>=1",
-    "2026-12-06|STRONG 2-Leg|8:nonanchor_cap:kyshawn george:1>=1",
-    "2026-12-06|STRONG 2-Leg|9:nonanchor_cap:aj dybantsa:1>=1",
-    "2026-12-06|STRONG 2-Leg|10:nonanchor_cap:trae young:1>=1",
-    "2026-12-06|STRONG 2-Leg|11:nonanchor_cap:luka doncic:1>=1",
-    "2026-12-06|STRONG 2-Leg|12:nonanchor_cap:walker kessler:1>=1",
-    "2026-12-06|STRONG 2-Leg|13:anchor_cap:isaiah hartenstein:1>=1",
-    "2026-12-06|NBA Core Power 2 #1|1:same_prop:tristan da silva::points::OVER",
-    "2026-12-06|NBA Core Flex 3 #2|1:nonanchor_cap:james harden:1>=1",
-    "2026-12-06|NBA Core Power 2 #2|1:nonanchor_cap:alperen sengun:1>=1",
-    "2026-12-06|NFL Core Flex 3 #2|1:nonanchor_cap:jayden daniels:1>=1",
-    "2026-12-06|NFL Core Power 2 #2|1:anchor_cap:woody marks:1>=1",
-    "2026-12-06|NBA1Q 3-Leg Goblin OVER|1:total_cap:rui hachimura:2>=2"
+    "2026-12-06|STRONG 3-Leg|9:nonanchor_cap:ajay mitchell:1>=1",
+    "2026-12-06|NBA Core Power 2 #1|1:anchor_cap:jamal murray:1>=1"
   ],
-  "player_slip_cap_dropped": 19,
+  "player_slip_cap_dropped": 2,
   "slate_exposure_snapshot": {
     "aj dybantsa": {
       "anchor_tickets": 0,
@@ -5597,6 +5578,11 @@
       "props": [
         "amen thompson::points::OVER"
       ]
+    },
+    "anthony black": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
     },
     "anthony davis": {
       "anchor_tickets": 0,
@@ -5702,6 +5688,11 @@
       "props": [
         "jordan addison::receptions::UNDER"
       ]
+    },
+    "karl-anthony towns": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
     },
     "kenrich williams": {
       "anchor_tickets": 1,
@@ -5838,9 +5829,10 @@
   "grade_pool": true,
   "run_ids": [
     "20261206_032501_736992",
-    "20261206_042631_325395"
+    "20261206_042631_325395",
+    "20261206_073333_418602"
   ],
-  "latest_run_id": "20261206_042631_325395",
+  "latest_run_id": "20261206_073333_418602",
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "step8_root": "H:\\PropORACLE_main_cp",
   "pool": {
