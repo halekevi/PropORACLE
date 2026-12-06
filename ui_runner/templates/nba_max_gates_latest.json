@@ -1,9 +1,99 @@
 {
- "slate": "2026-12-05",
- "generated_at": "2026-12-05 22:57:01 UTC",
+ "slate": "2026-12-06",
+ "generated_at": "2026-12-06 03:28:16 UTC",
  "legs": [
   {
-   "player": "Jayson Tatum",
+   "player": "Kenrich Williams",
+   "prop": "Steals",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 81.6,
+   "hold_n": 38,
+   "gate": "L5 4+ \u00b7 L10 8+ \u00b7 team not weak at stat \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Jaden McDaniels",
+   "prop": "Steals",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 81.6,
+   "hold_n": 38,
+   "gate": "L5 4+ \u00b7 L10 8+ \u00b7 team not weak at stat \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Ayo Dosunmu",
+   "prop": "Steals",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 81.6,
+   "hold_n": 38,
+   "gate": "L5 4+ \u00b7 L10 8+ \u00b7 team not weak at stat \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Alperen \u015eeng\u00fcn",
+   "prop": "Pts+Rebs+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 29.5,
+   "hold_hit": 79.0,
+   "hold_n": 124,
+   "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Franz Wagner",
+   "prop": "Pts+Rebs+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 29.5,
+   "hold_hit": 79.0,
+   "hold_n": 124,
+   "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Wendell Carter Jr.",
+   "prop": "Pts+Rebs+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 14.5,
+   "hold_hit": 79.0,
+   "hold_n": 124,
+   "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Tristan da Silva",
+   "prop": "Pts+Rebs+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 14.5,
+   "hold_hit": 79.0,
+   "hold_n": 124,
+   "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Walker Kessler",
+   "prop": "Pts+Rebs+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 19.5,
+   "hold_hit": 79.0,
+   "hold_n": 124,
+   "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Cameron Johnson",
+   "prop": "Pts+Rebs+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 14.5,
+   "hold_hit": 79.0,
+   "hold_n": 124,
+   "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Alperen \u015eeng\u00fcn",
    "prop": "Rebounds",
    "pick_type": "Goblin",
    "side": "OVER",
@@ -13,17 +103,7 @@
    "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Jayson Tatum",
-   "prop": "Rebounds",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 5.5,
-   "hold_hit": 78.9,
-   "hold_n": 337,
-   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
-  },
-  {
-   "player": "Neemias Queta",
+   "player": "Amen Thompson",
    "prop": "Rebounds",
    "pick_type": "Goblin",
    "side": "OVER",
@@ -33,17 +113,7 @@
    "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Mitchell Robinson",
-   "prop": "Rebounds",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 4.5,
-   "hold_hit": 78.9,
-   "hold_n": 337,
-   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
-  },
-  {
-   "player": "Mitchell Robinson",
+   "player": "Jabari Smith Jr.",
    "prop": "Rebounds",
    "pick_type": "Goblin",
    "side": "OVER",
@@ -53,204 +123,414 @@
    "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Derrick White",
+   "player": "Tari Eason",
    "prop": "Rebounds",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 1.5,
+   "line": 3.5,
    "hold_hit": 78.9,
    "hold_n": 337,
    "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Baylor Scheierman",
+   "player": "Tari Eason",
    "prop": "Rebounds",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 1.5,
+   "line": 2.5,
    "hold_hit": 78.9,
    "hold_n": 337,
    "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Daniss Jenkins",
-   "prop": "Free Throws Attempted",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 2.5,
-   "hold_hit": 74.2,
-   "hold_n": 31,
-   "gate": "season avg on side \u00b7 opp weak vs stat \u00b7 minutes steady"
-  },
-  {
-   "player": "Cedric Coward",
-   "prop": "Two Pointers Made",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 4.0,
-   "hold_hit": 67.6,
-   "hold_n": 37,
-   "gate": "season avg 10%+ past line \u00b7 team not weak at stat \u00b7 minutes steady"
-  },
-  {
-   "player": "Paul George",
-   "prop": "Turnovers",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 2.5,
-   "hold_hit": 66.7,
-   "hold_n": 15,
-   "gate": "L10 7+ \u00b7 team not weak at stat"
-  },
-  {
-   "player": "Kris Murray",
-   "prop": "Turnovers",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 0.5,
-   "hold_hit": 66.7,
-   "hold_n": 15,
-   "gate": "L10 7+ \u00b7 team not weak at stat"
-  },
-  {
-   "player": "Sam Hauser",
-   "prop": "3-PT Attempted",
-   "pick_type": "Standard",
+   "player": "Karl-Anthony Towns",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
    "side": "OVER",
-   "line": 4.5,
-   "hold_hit": 62.5,
-   "hold_n": 24,
-   "gate": "L10 7+ \u00b7 season avg 10%+ past line \u00b7 minutes steady"
+   "line": 10.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Isaiah Joe",
-   "prop": "FG Attempted",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 11.5,
-   "hold_hit": 58.5,
-   "hold_n": 65,
-   "gate": "L5 4+ \u00b7 minutes steady"
-  },
-  {
-   "player": "Cam Spencer",
-   "prop": "FG Attempted",
-   "pick_type": "Standard",
+   "player": "Karl-Anthony Towns",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
    "side": "OVER",
    "line": 9.5,
-   "hold_hit": 58.5,
-   "hold_n": 65,
-   "gate": "L5 4+ \u00b7 minutes steady"
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Sidy Cissoko",
-   "prop": "FG Attempted",
-   "pick_type": "Standard",
+   "player": "Mikal Bridges",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
    "side": "OVER",
-   "line": 6.5,
-   "hold_hit": 58.5,
-   "hold_n": 65,
-   "gate": "L5 4+ \u00b7 minutes steady"
+   "line": 2.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Jrue Holiday",
-   "prop": "FG Attempted",
-   "pick_type": "Standard",
+   "player": "Jalen Brunson",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
    "side": "OVER",
-   "line": 11.0,
-   "hold_hit": 58.5,
-   "hold_n": 65,
-   "gate": "L5 4+ \u00b7 minutes steady"
+   "line": 1.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Paul Reed",
-   "prop": "FG Attempted",
-   "pick_type": "Standard",
+   "player": "Walker Kessler",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
    "side": "OVER",
-   "line": 7.0,
-   "hold_hit": 58.5,
-   "hold_n": 65,
-   "gate": "L5 4+ \u00b7 minutes steady"
+   "line": 9.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Neemias Queta",
-   "prop": "FG Attempted",
-   "pick_type": "Standard",
+   "player": "Walker Kessler",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
    "side": "OVER",
-   "line": 6.0,
-   "hold_hit": 58.5,
-   "hold_n": 65,
-   "gate": "L5 4+ \u00b7 minutes steady"
+   "line": 8.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Paul Reed",
-   "prop": "Offensive Rebounds",
-   "pick_type": "Standard",
+   "player": "Austin Reaves",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
    "side": "OVER",
-   "line": 2.0,
-   "hold_hit": 58.3,
-   "hold_n": 60,
-   "gate": "opp not strong vs stat \u00b7 minutes steady"
+   "line": 2.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
-   "player": "Neemias Queta",
-   "prop": "Offensive Rebounds",
+   "player": "Jake LaRavia",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 2.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
+   "player": "Jaden McDaniels",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 4.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
+   "player": "Jaden McDaniels",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 3.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
+   "player": "Ayo Dosunmu",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 2.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
+   "player": "Trey Lyles",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 2.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
+   "player": "Karl-Anthony Towns",
+   "prop": "Assists",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 3.5,
+   "hold_hit": 77.6,
+   "hold_n": 58,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Karl-Anthony Towns",
+   "prop": "Assists",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 2.5,
+   "hold_hit": 77.6,
+   "hold_n": 58,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Franz Wagner",
+   "prop": "Assists",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 5.5,
+   "hold_hit": 77.6,
+   "hold_n": 58,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Franz Wagner",
+   "prop": "Assists",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 4.5,
+   "hold_hit": 77.6,
+   "hold_n": 58,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Desmond Bane",
+   "prop": "Assists",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 1.5,
+   "hold_hit": 77.6,
+   "hold_n": 58,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Wendell Carter Jr.",
+   "prop": "Assists",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 77.6,
+   "hold_n": 58,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Alperen \u015eeng\u00fcn",
+   "prop": "Pts+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 24.5,
+   "hold_hit": 76.5,
+   "hold_n": 85,
+   "gate": "L5 5/5 \u00b7 L10 8+ \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Alperen \u015eeng\u00fcn",
+   "prop": "Pts+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 19.5,
+   "hold_hit": 76.5,
+   "hold_n": 85,
+   "gate": "L5 5/5 \u00b7 L10 8+ \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Jabari Smith Jr.",
+   "prop": "Pts+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 9.5,
+   "hold_hit": 76.5,
+   "hold_n": 85,
+   "gate": "L5 5/5 \u00b7 L10 8+ \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Mikal Bridges",
+   "prop": "Pts+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 9.5,
+   "hold_hit": 76.5,
+   "hold_n": 85,
+   "gate": "L5 5/5 \u00b7 L10 8+ \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Shai Gilgeous-Alexander",
+   "prop": "Pts+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 34.5,
+   "hold_hit": 76.5,
+   "hold_n": 85,
+   "gate": "L5 5/5 \u00b7 L10 8+ \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Shai Gilgeous-Alexander",
+   "prop": "Pts+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 29.5,
+   "hold_hit": 76.5,
+   "hold_n": 85,
+   "gate": "L5 5/5 \u00b7 L10 8+ \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Ajay Mitchell",
+   "prop": "Pts+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 14.5,
+   "hold_hit": 76.5,
+   "hold_n": 85,
+   "gate": "L5 5/5 \u00b7 L10 8+ \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Alperen \u015eeng\u00fcn",
+   "prop": "Pts+Rebs",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 24.5,
+   "hold_hit": 75.7,
+   "hold_n": 103,
+   "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Amen Thompson",
+   "prop": "Pts+Rebs",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 19.5,
+   "hold_hit": 75.7,
+   "hold_n": 103,
+   "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Jabari Smith Jr.",
+   "prop": "Pts+Rebs",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 14.5,
+   "hold_hit": 75.7,
+   "hold_n": 103,
+   "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Fred VanVleet",
+   "prop": "Pts+Rebs",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 9.5,
+   "hold_hit": 75.7,
+   "hold_n": 103,
+   "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Franz Wagner",
+   "prop": "Pts+Rebs",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 24.5,
+   "hold_hit": 75.7,
+   "hold_n": 103,
+   "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Wendell Carter Jr.",
+   "prop": "Pts+Rebs",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 14.5,
+   "hold_hit": 75.7,
+   "hold_n": 103,
+   "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Austin Reaves",
+   "prop": "Pts+Rebs",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 19.5,
+   "hold_hit": 75.7,
+   "hold_n": 103,
+   "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Walker Kessler",
+   "prop": "Pts+Rebs",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 19.5,
+   "hold_hit": 75.7,
+   "hold_n": 103,
+   "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Domantas Sabonis",
+   "prop": "Pts+Rebs",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 19.5,
+   "hold_hit": 75.7,
+   "hold_n": 103,
+   "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Darryn Peterson",
+   "prop": "Pts+Rebs+Asts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 28.5,
+   "hold_hit": 62.1,
+   "hold_n": 29,
+   "gate": "L10 8+ \u00b7 team not weak at stat"
+  },
+  {
+   "player": "Ryan Rollins",
+   "prop": "Pts+Rebs+Asts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 25.5,
+   "hold_hit": 62.1,
+   "hold_n": 29,
+   "gate": "L10 8+ \u00b7 team not weak at stat"
+  },
+  {
+   "player": "OG Anunoby",
+   "prop": "Pts+Rebs+Asts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 24.5,
+   "hold_hit": 62.1,
+   "hold_n": 29,
+   "gate": "L10 8+ \u00b7 team not weak at stat"
+  },
+  {
+   "player": "Brandon Ingram",
+   "prop": "Pts+Rebs+Asts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 27.5,
+   "hold_hit": 62.1,
+   "hold_n": 29,
+   "gate": "L10 8+ \u00b7 team not weak at stat"
+  },
+  {
+   "player": "Tristan da Silva",
+   "prop": "3-PT Made",
    "pick_type": "Standard",
    "side": "OVER",
    "line": 2.5,
-   "hold_hit": 58.3,
-   "hold_n": 60,
-   "gate": "opp not strong vs stat \u00b7 minutes steady"
-  },
-  {
-   "player": "Ausar Thompson",
-   "prop": "Offensive Rebounds",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 2.0,
-   "hold_hit": 58.3,
-   "hold_n": 60,
-   "gate": "opp not strong vs stat \u00b7 minutes steady"
-  },
-  {
-   "player": "John Collins",
-   "prop": "Offensive Rebounds",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 1.5,
-   "hold_hit": 58.3,
-   "hold_n": 60,
-   "gate": "opp not strong vs stat \u00b7 minutes steady"
-  },
-  {
-   "player": "Donovan Clingan",
-   "prop": "Offensive Rebounds",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 4.0,
-   "hold_hit": 58.3,
-   "hold_n": 60,
-   "gate": "opp not strong vs stat \u00b7 minutes steady"
-  },
-  {
-   "player": "Cam Spencer",
-   "prop": "Offensive Rebounds",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 0.5,
-   "hold_hit": 58.3,
-   "hold_n": 60,
-   "gate": "opp not strong vs stat \u00b7 minutes steady"
-  },
-  {
-   "player": "Jaylen Wells",
-   "prop": "Offensive Rebounds",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 0.5,
-   "hold_hit": 58.3,
-   "hold_n": 60,
-   "gate": "opp not strong vs stat \u00b7 minutes steady"
+   "hold_hit": 60.7,
+   "hold_n": 28,
+   "gate": "L5 4+ \u00b7 team strong at stat"
   }
  ]
 }

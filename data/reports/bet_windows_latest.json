@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T17:55:44-05:00",
+  "generated_at": "2026-12-05T21:37:14-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-12-03T21:22:58-05:00",
@@ -414,6 +414,84 @@
       "fetched_at": "2026-12-05T16:49:36-05:00",
       "window": "4:30",
       "n_props": 602,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T21:11:12-05:00",
+      "window": "9PM",
+      "n_props": 3345,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T21:18:56-05:00",
+      "window": "9PM",
+      "n_props": 165,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T21:24:58-05:00",
+      "window": "9PM",
+      "n_props": 107,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T21:25:22-05:00",
+      "window": "9PM",
+      "n_props": 1006,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T21:25:40-05:00",
+      "window": "9PM",
+      "n_props": 1437,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T21:25:45-05:00",
+      "window": "9PM",
+      "n_props": 961,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T21:25:58-05:00",
+      "window": "9PM",
+      "n_props": 30,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T21:26:23-05:00",
+      "window": "9PM",
+      "n_props": 74,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T21:29:57-05:00",
+      "window": "9PM",
+      "n_props": 8111,
+      "n_moved": 298
+    },
+    {
+      "fetched_at": "2026-12-05T21:30:14-05:00",
+      "window": "9PM",
+      "n_props": 46,
+      "n_moved": 3
+    },
+    {
+      "fetched_at": "2026-12-05T21:33:59-05:00",
+      "window": "9PM",
+      "n_props": 1655,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T21:35:40-05:00",
+      "window": "9PM",
+      "n_props": 1608,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-05T21:37:14-05:00",
+      "window": "9PM",
+      "n_props": 165,
       "n_moved": 0
     }
   ],
