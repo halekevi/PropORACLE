@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 07:38:25 UTC",
+  "generated_at": "2026-12-06 08:17:14 UTC",
   "date": "2026-12-06",
   "tennis_date": "2026-12-06",
   "filters": {
@@ -120,7 +120,7 @@
             "p_all_win": 0.535,
             "p_miss_1": 0.0,
             "ev": 0.068,
-            "recommendation": "HOLD",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 20.0,
             "entry_20_to_win_guarantee": 40.0,
             "audit_all_hit_x": 2.0,
@@ -131,7 +131,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "SKIP"
         },
         {
           "web_group_name": "X-Sport Goblin-70 Mix Power 2",
@@ -231,7 +232,7 @@
             "p_all_win": 0.535,
             "p_miss_1": 0.0,
             "ev": 0.068,
-            "recommendation": "HOLD",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 20.0,
             "entry_20_to_win_guarantee": 40.0,
             "audit_all_hit_x": 2.0,
@@ -242,7 +243,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "SKIP"
         }
       ]
     },
@@ -5474,20 +5476,20 @@
   "hot_legs": 4,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 1.4,
-    "ok": 1.15,
-    "marginal": 1.0
+    "strong": 0.5663599999999996,
+    "ok": 0.4898,
+    "marginal": 0.414255
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.5663599999999996,
+      "ok": 0.4898,
+      "marginal": 0.414255
     },
     "3": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.7326799999999999,
+      "ok": 0.51488,
+      "marginal": 0.4898
     }
   },
   "tier_ev_percentiles": {
@@ -5510,7 +5512,7 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 0,
+    "legs_checked": 30,
     "failed_goblin": 0,
     "failed_tier": 0,
     "failed_streak": 0
