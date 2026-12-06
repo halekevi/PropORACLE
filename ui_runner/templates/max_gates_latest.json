@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T07:05:17.838420-05:00",
+ "generated_at": "2026-12-06T11:12:24.776129-05:00",
  "legs": [
   {
    "sport": "NHL",
@@ -208,11 +208,130 @@
   {
    "sport": "CBB",
    "date": "2026-12-06",
+   "player": "Mike McNair Jr.",
+   "prop": "3-PT Made",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 2.5,
+   "hold_hit": 60.5,
+   "hold_n": 43,
+   "gate": "no filter",
+   "season_avg": 2.667,
+   "l5": 2,
+   "l5_vals": "3/5/6/1/0",
+   "own_off_rank": 273,
+   "opp_def_rank": 241
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Asim Djulovic",
+   "prop": "3-PT Made",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 2.5,
+   "hold_hit": 60.5,
+   "hold_n": 43,
+   "gate": "no filter",
+   "season_avg": 3.333,
+   "l5": 1,
+   "l5_vals": "0/4/6/5/3",
+   "own_off_rank": 3,
+   "opp_def_rank": 288
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Paul McNeil Jr.",
+   "prop": "3-PT Made",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 3.5,
+   "hold_hit": 60.5,
+   "hold_n": 43,
+   "gate": "no filter",
+   "season_avg": 3.889,
+   "l5": 2,
+   "l5_vals": "4/3/5/1/9",
+   "own_off_rank": 78,
+   "opp_def_rank": 101
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Terrence Hill Jr.",
+   "prop": "3-PT Made",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 1.5,
+   "hold_hit": 60.5,
+   "hold_n": 43,
+   "gate": "no filter",
+   "season_avg": 1.556,
+   "l5": 3,
+   "l5_vals": "1/1/2/2/0",
+   "own_off_rank": 292,
+   "opp_def_rank": 75
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
    "player": "Leroy Blyden Jr.",
    "prop": "Pts+Asts",
    "pick_type": "Standard",
    "side": "UNDER",
    "line": 17.5,
+   "hold_hit": 72.2,
+   "hold_n": 36,
+   "gate": "season avg 10%+ past line",
+   "season_avg": 14.778,
+   "l5": 3,
+   "l5_vals": "20/3/8/21/17",
+   "own_off_rank": 42,
+   "opp_def_rank": 35
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Amare Bynum",
+   "prop": "Pts+Asts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 19.5,
+   "hold_hit": 72.2,
+   "hold_n": 36,
+   "gate": "season avg 10%+ past line",
+   "season_avg": 16.222,
+   "l5": 3,
+   "l5_vals": "21/27/5/16/13",
+   "own_off_rank": 73,
+   "opp_def_rank": 178
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Mike McNair Jr.",
+   "prop": "Pts+Asts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 12.5,
+   "hold_hit": 72.2,
+   "hold_n": 36,
+   "gate": "season avg 10%+ past line",
+   "season_avg": 11.111,
+   "l5": 2,
+   "l5_vals": "16/16/22/5/2",
+   "own_off_rank": 161,
+   "opp_def_rank": 170
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Leroy Blyden Jr.",
+   "prop": "Pts+Asts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 18.5,
    "hold_hit": 72.2,
    "hold_n": 36,
    "gate": "season avg 10%+ past line",
@@ -242,6 +361,210 @@
   {
    "sport": "CBB",
    "date": "2026-12-06",
+   "player": "Pharrel Payne",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 24.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 23.111,
+   "l5": 3,
+   "l5_vals": "30/24/12/10/38",
+   "own_off_rank": 109,
+   "opp_def_rank": 147
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Amare Bynum",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 24.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 21.111,
+   "l5": 3,
+   "l5_vals": "26/38/9/24/15",
+   "own_off_rank": 78,
+   "opp_def_rank": 133
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "John Mobley Jr.",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 22.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 21.667,
+   "l5": 3,
+   "l5_vals": "39/21/26/16/11",
+   "own_off_rank": 78,
+   "opp_def_rank": 133
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Andrija Jelavi\u0107",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 16.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 17.111,
+   "l5": 3,
+   "l5_vals": "14/25/7/17/13",
+   "own_off_rank": 78,
+   "opp_def_rank": 133
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Justin Pippen",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 14.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 15.778,
+   "l5": 2,
+   "l5_vals": "14/10/26/23/18",
+   "own_off_rank": 78,
+   "opp_def_rank": 133
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Mike McNair Jr.",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 14.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 12.889,
+   "l5": 2,
+   "l5_vals": "20/16/24/10/4",
+   "own_off_rank": 109,
+   "opp_def_rank": 147
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "DJ Wagner",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 13.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 13.667,
+   "l5": 3,
+   "l5_vals": "13/10/19/19/4",
+   "own_off_rank": 109,
+   "opp_def_rank": 147
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Kaden House",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 13.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 15.111,
+   "l5": 3,
+   "l5_vals": "13/15/16/12/7",
+   "own_off_rank": 109,
+   "opp_def_rank": 147
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Tomislav Buljan",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 12.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 12.889,
+   "l5": 4,
+   "l5_vals": "6/7/4/24/11",
+   "own_off_rank": 109,
+   "opp_def_rank": 147
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Asim Djulovic",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 20.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 23.111,
+   "l5": 1,
+   "l5_vals": "8/24/35/38/25",
+   "own_off_rank": 53,
+   "opp_def_rank": 207
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Jalen Jackson",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 18.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 21.333,
+   "l5": 1,
+   "l5_vals": "39/16/24/20/21",
+   "own_off_rank": 53,
+   "opp_def_rank": 207
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Drayton Jones",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 11.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 12.333,
+   "l5": 2,
+   "l5_vals": "18/11/19/11/12",
+   "own_off_rank": 53,
+   "opp_def_rank": 207
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
    "player": "Jason Crowe Jr.",
    "prop": "Pts+Rebs",
    "pick_type": "Standard",
@@ -263,7 +586,7 @@
    "prop": "Pts+Rebs",
    "pick_type": "Standard",
    "side": "UNDER",
-   "line": 17.5,
+   "line": 18.0,
    "hold_hit": 58.1,
    "hold_n": 270,
    "gate": "opp not strong vs stat",
@@ -310,6 +633,193 @@
   {
    "sport": "CBB",
    "date": "2026-12-06",
+   "player": "Ven-Allen Lubin",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 22.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 24.111,
+   "l5": 2,
+   "l5_vals": "31/20/23/35/10",
+   "own_off_rank": 71,
+   "opp_def_rank": 55
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Paul McNeil Jr.",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 20.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 24.333,
+   "l5": 1,
+   "l5_vals": "26/35/24/11/38",
+   "own_off_rank": 71,
+   "opp_def_rank": 55
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "DeWayne Brown II",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 19.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 19.889,
+   "l5": 2,
+   "l5_vals": "26/21/19/10/31",
+   "own_off_rank": 149,
+   "opp_def_rank": 53
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Terrence Hill Jr.",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 17.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 15.889,
+   "l5": 4,
+   "l5_vals": "10/15/17/18/8",
+   "own_off_rank": 149,
+   "opp_def_rank": 53
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Juke Harris",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 15.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 15.333,
+   "l5": 2,
+   "l5_vals": "21/18/14/14/22",
+   "own_off_rank": 149,
+   "opp_def_rank": 53
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Dai Dai Ames",
+   "prop": "Pts+Rebs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 12.5,
+   "hold_hit": 58.1,
+   "hold_n": 270,
+   "gate": "opp not strong vs stat",
+   "season_avg": 13.111,
+   "l5": 3,
+   "l5_vals": "12/9/19/28/8",
+   "own_off_rank": 149,
+   "opp_def_rank": 53
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Terrence Hill Jr.",
+   "prop": "Points",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 14.5,
+   "hold_hit": 64.2,
+   "hold_n": 81,
+   "gate": "team not weak at stat \u00b7 opp weak vs stat",
+   "season_avg": 13.667,
+   "l5": 3,
+   "l5_vals": "9/13/17/16/6",
+   "own_off_rank": 220,
+   "opp_def_rank": 91
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Dai Dai Ames",
+   "prop": "Points",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 11.5,
+   "hold_hit": 64.2,
+   "hold_n": 81,
+   "gate": "team not weak at stat \u00b7 opp weak vs stat",
+   "season_avg": 11.889,
+   "l5": 3,
+   "l5_vals": "10/9/19/24/8",
+   "own_off_rank": 220,
+   "opp_def_rank": 91
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "DeWayne Brown II",
+   "prop": "Points",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 11.0,
+   "hold_hit": 64.2,
+   "hold_n": 81,
+   "gate": "team not weak at stat \u00b7 opp weak vs stat",
+   "season_avg": 10.111,
+   "l5": 3,
+   "l5_vals": "15/8/6/7/20",
+   "own_off_rank": 220,
+   "opp_def_rank": 91
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Juke Harris",
+   "prop": "Points",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 10.5,
+   "hold_hit": 64.2,
+   "hold_n": 81,
+   "gate": "team not weak at stat \u00b7 opp weak vs stat",
+   "season_avg": 9.444,
+   "l5": 2,
+   "l5_vals": "16/13/5/5/17",
+   "own_off_rank": 220,
+   "opp_def_rank": 91
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "John Mobley Jr.",
+   "prop": "Rebounds",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 2.5,
+   "hold_hit": 59.3,
+   "hold_n": 27,
+   "gate": "season avg 10%+ past line",
+   "season_avg": 2.222,
+   "l5": 3,
+   "l5_vals": "4/1/5/1/1",
+   "own_off_rank": 145,
+   "opp_def_rank": 37
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
    "player": "Leroy Blyden Jr.",
    "prop": "Rebounds",
    "pick_type": "Standard",
@@ -323,6 +833,23 @@
    "l5_vals": "5/6/1/3/1",
    "own_off_rank": 21,
    "opp_def_rank": 11
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-06",
+   "player": "Dai Dai Ames",
+   "prop": "Rebounds",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 1.5,
+   "hold_hit": 59.3,
+   "hold_n": 27,
+   "gate": "season avg 10%+ past line",
+   "season_avg": 1.222,
+   "l5": 3,
+   "l5_vals": "2/0/0/4/0",
+   "own_off_rank": 43,
+   "opp_def_rank": 37
   },
   {
    "sport": "NFL",
@@ -559,7 +1086,7 @@
    "season_avg": 6.111,
    "l5": 4,
    "l5_vals": "6/9/4/10/1",
-   "own_off_rank": 18,
+   "own_off_rank": 19,
    "opp_def_rank": 19
   },
   {
@@ -576,7 +1103,7 @@
    "season_avg": 6.111,
    "l5": 4,
    "l5_vals": "6/9/4/10/1",
-   "own_off_rank": 18,
+   "own_off_rank": 19,
    "opp_def_rank": 19
   },
   {
@@ -644,7 +1171,7 @@
    "season_avg": 5.636,
    "l5": 4,
    "l5_vals": "5/4/3/6/6",
-   "own_off_rank": 14,
+   "own_off_rank": 13,
    "opp_def_rank": 4
   },
   {
@@ -712,7 +1239,7 @@
    "season_avg": 8.25,
    "l5": 5,
    "l5_vals": "8/9/8/9/12",
-   "own_off_rank": 16,
+   "own_off_rank": 17,
    "opp_def_rank": 1
   },
   {
@@ -729,25 +1256,8 @@
    "season_avg": 8.25,
    "l5": 5,
    "l5_vals": "8/9/8/9/12",
-   "own_off_rank": 16,
+   "own_off_rank": 17,
    "opp_def_rank": 1
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-12-06",
-   "player": "Malachi Fields",
-   "prop": "receiving_yards",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 14.5,
-   "hold_hit": 83.9,
-   "hold_n": 56,
-   "gate": "L5 5/5",
-   "season_avg": 46.818,
-   "l5": 5,
-   "l5_vals": "140/25/62/40/83",
-   "own_off_rank": 23,
-   "opp_def_rank": 8
   },
   {
    "sport": "NFL",
@@ -764,7 +1274,7 @@
    "l5": 5,
    "l5_vals": "64/27/21/105/43",
    "own_off_rank": 8,
-   "opp_def_rank": 21
+   "opp_def_rank": 22
   },
   {
    "sport": "NFL",
@@ -871,28 +1381,11 @@
   {
    "sport": "NFL",
    "date": "2026-12-06",
-   "player": "Khalil Shakir",
-   "prop": "receiving_yards",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 19.5,
-   "hold_hit": 83.9,
-   "hold_n": 56,
-   "gate": "L5 5/5",
-   "season_avg": 52.0,
-   "l5": 5,
-   "l5_vals": "33/101/26/58/64",
-   "own_off_rank": 10,
-   "opp_def_rank": 17
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-12-06",
    "player": "Jordan Watkins",
    "prop": "receiving_yards",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 9.5,
+   "line": 18.5,
    "hold_hit": 83.9,
    "hold_n": 56,
    "gate": "L5 5/5",
@@ -1001,7 +1494,7 @@
    "season_avg": 47.273,
    "l5": 5,
    "l5_vals": "62/21/85/37/129",
-   "own_off_rank": 9,
+   "own_off_rank": 13,
    "opp_def_rank": 19
   },
   {
@@ -1018,7 +1511,7 @@
    "season_avg": 47.273,
    "l5": 5,
    "l5_vals": "62/21/85/37/129",
-   "own_off_rank": 9,
+   "own_off_rank": 13,
    "opp_def_rank": 19
   },
   {
@@ -1075,11 +1568,28 @@
   {
    "sport": "NFL",
    "date": "2026-12-06",
+   "player": "Malachi Fields",
+   "prop": "receiving_yards",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 14.5,
+   "hold_hit": 83.9,
+   "hold_n": 56,
+   "gate": "L5 5/5",
+   "season_avg": 46.818,
+   "l5": 5,
+   "l5_vals": "140/25/62/40/83",
+   "own_off_rank": 23,
+   "opp_def_rank": 8
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-12-06",
    "player": "Jordan Watkins",
    "prop": "receiving_yards",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 18.5,
+   "line": 9.5,
    "hold_hit": 83.9,
    "hold_n": 56,
    "gate": "L5 5/5",
@@ -1368,6 +1878,23 @@
    "prop": "receiving_yards",
    "pick_type": "Goblin",
    "side": "OVER",
+   "line": 19.5,
+   "hold_hit": 83.9,
+   "hold_n": 56,
+   "gate": "L5 5/5",
+   "season_avg": 52.0,
+   "l5": 5,
+   "l5_vals": "33/101/26/58/64",
+   "own_off_rank": 9,
+   "opp_def_rank": 17
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-12-06",
+   "player": "Khalil Shakir",
+   "prop": "receiving_yards",
+   "pick_type": "Goblin",
+   "side": "OVER",
    "line": 14.5,
    "hold_hit": 83.9,
    "hold_n": 56,
@@ -1375,7 +1902,7 @@
    "season_avg": 52.0,
    "l5": 5,
    "l5_vals": "33/101/26/58/64",
-   "own_off_rank": 10,
+   "own_off_rank": 9,
    "opp_def_rank": 17
   },
   {
@@ -1427,7 +1954,7 @@
    "l5": 5,
    "l5_vals": "64/27/21/105/43",
    "own_off_rank": 8,
-   "opp_def_rank": 21
+   "opp_def_rank": 22
   },
   {
    "sport": "NFL",
@@ -1444,7 +1971,7 @@
    "l5": 5,
    "l5_vals": "26/11/11/42/45",
    "own_off_rank": 8,
-   "opp_def_rank": 21
+   "opp_def_rank": 22
   },
   {
    "sport": "NFL",
@@ -1461,7 +1988,7 @@
    "l5": 5,
    "l5_vals": "64/27/21/105/43",
    "own_off_rank": 8,
-   "opp_def_rank": 21
+   "opp_def_rank": 22
   },
   {
    "sport": "NFL",
@@ -1478,7 +2005,7 @@
    "l5": 5,
    "l5_vals": "11/13/58/29/17",
    "own_off_rank": 8,
-   "opp_def_rank": 21
+   "opp_def_rank": 22
   },
   {
    "sport": "NFL",
@@ -1494,7 +2021,7 @@
    "season_avg": 14.667,
    "l5": 5,
    "l5_vals": "15/5/26/20/31",
-   "own_off_rank": 13,
+   "own_off_rank": 12,
    "opp_def_rank": 2
   },
   {
@@ -1545,7 +2072,7 @@
    "season_avg": 8.25,
    "l5": 5,
    "l5_vals": "8/9/8/9/12",
-   "own_off_rank": 16,
+   "own_off_rank": 17,
    "opp_def_rank": 1
   },
   {
@@ -1579,7 +2106,7 @@
    "season_avg": 6.111,
    "l5": 4,
    "l5_vals": "6/9/4/10/1",
-   "own_off_rank": 18,
+   "own_off_rank": 19,
    "opp_def_rank": 19
   },
   {
@@ -1766,7 +2293,7 @@
    "season_avg": 6.111,
    "l5": 3,
    "l5_vals": "6/9/4/10/1",
-   "own_off_rank": 18,
+   "own_off_rank": 19,
    "opp_def_rank": 19
   },
   {
@@ -1851,7 +2378,7 @@
    "season_avg": 8.25,
    "l5": 5,
    "l5_vals": "8/9/8/9/12",
-   "own_off_rank": 16,
+   "own_off_rank": 17,
    "opp_def_rank": 1
   },
   {
@@ -2123,7 +2650,7 @@
    "season_avg": 3.545,
    "l5": 1,
    "l5_vals": "5/2/3/3/7",
-   "own_off_rank": 11,
+   "own_off_rank": 10,
    "opp_def_rank": 3
   },
   {
@@ -2159,6 +2686,40 @@
    "l5_vals": "3/5/0/0/0",
    "own_off_rank": 20,
    "opp_def_rank": 7
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-12-06",
+   "player": "Mike Evans",
+   "prop": "receptions",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 4.5,
+   "hold_hit": 59.2,
+   "hold_n": 49,
+   "gate": "opp weak vs stat",
+   "season_avg": 3.182,
+   "l5": 4,
+   "l5_vals": "2/6/0/0/0",
+   "own_off_rank": 19,
+   "opp_def_rank": 9
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-12-06",
+   "player": "Kaelon Black",
+   "prop": "receptions",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 0.5,
+   "hold_hit": 59.2,
+   "hold_n": 49,
+   "gate": "opp weak vs stat",
+   "season_avg": 0.545,
+   "l5": 2,
+   "l5_vals": "0/1/2/0/1",
+   "own_off_rank": 19,
+   "opp_def_rank": 9
   },
   {
    "sport": "NFL",
@@ -2265,23 +2826,6 @@
   {
    "sport": "NFL",
    "date": "2026-12-06",
-   "player": "Mike Evans",
-   "prop": "receptions",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 4.5,
-   "hold_hit": 59.2,
-   "hold_n": 49,
-   "gate": "opp weak vs stat",
-   "season_avg": 3.182,
-   "l5": 4,
-   "l5_vals": "2/6/0/0/0",
-   "own_off_rank": 19,
-   "opp_def_rank": 9
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-12-06",
    "player": "Keenan Allen",
    "prop": "receptions",
    "pick_type": "Standard",
@@ -2293,23 +2837,6 @@
    "season_avg": 3.333,
    "l5": 4,
    "l5_vals": "0/2/3/0/0",
-   "own_off_rank": 19,
-   "opp_def_rank": 9
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-12-06",
-   "player": "Kaelon Black",
-   "prop": "receptions",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 0.5,
-   "hold_hit": 59.2,
-   "hold_n": 49,
-   "gate": "opp weak vs stat",
-   "season_avg": 0.545,
-   "l5": 2,
-   "l5_vals": "0/1/2/0/1",
    "own_off_rank": 19,
    "opp_def_rank": 9
   },
@@ -2395,7 +2922,7 @@
    "season_avg": 3.091,
    "l5": 2,
    "l5_vals": "2/1/5/3/3",
-   "own_off_rank": 11,
+   "own_off_rank": 10,
    "opp_def_rank": 3
   },
   {
@@ -2464,7 +2991,7 @@
    "l5": 2,
    "l5_vals": "3/2/4/2/3",
    "own_off_rank": 19,
-   "opp_def_rank": 21
+   "opp_def_rank": 22
   },
   {
    "sport": "NFL",
@@ -2531,7 +3058,7 @@
    "season_avg": 1.364,
    "l5": 4,
    "l5_vals": "1/0/2/3/1",
-   "own_off_rank": 10,
+   "own_off_rank": 9,
    "opp_def_rank": 11
   },
   {
@@ -2582,7 +3109,7 @@
    "season_avg": 5.545,
    "l5": 3,
    "l5_vals": "8/10/6/6/3",
-   "own_off_rank": 10,
+   "own_off_rank": 9,
    "opp_def_rank": 11
   },
   {
@@ -2599,7 +3126,7 @@
    "season_avg": 3.333,
    "l5": 3,
    "l5_vals": "6/7/3/1/1",
-   "own_off_rank": 10,
+   "own_off_rank": 9,
    "opp_def_rank": 11
   },
   {
@@ -2616,7 +3143,7 @@
    "season_avg": 1.364,
    "l5": 4,
    "l5_vals": "1/0/2/3/1",
-   "own_off_rank": 10,
+   "own_off_rank": 9,
    "opp_def_rank": 11
   },
   {
@@ -2634,7 +3161,7 @@
    "l5": 2,
    "l5_vals": "3/2/4/2/3",
    "own_off_rank": 19,
-   "opp_def_rank": 21
+   "opp_def_rank": 22
   },
   {
    "sport": "NFL",
@@ -2668,7 +3195,7 @@
    "l5": 3,
    "l5_vals": "3/5/2/1/1",
    "own_off_rank": 4,
-   "opp_def_rank": 22
+   "opp_def_rank": 21
   },
   {
    "sport": "NFL",
@@ -2820,7 +3347,7 @@
    "season_avg": 2.545,
    "l5": 5,
    "l5_vals": "0/0/0/0/2",
-   "own_off_rank": 16,
+   "own_off_rank": 15,
    "opp_def_rank": 18
   },
   {
@@ -2939,7 +3466,7 @@
    "season_avg": 14.545,
    "l5": 3,
    "l5_vals": "22/14/22/13/9",
-   "own_off_rank": 10,
+   "own_off_rank": 9,
    "opp_def_rank": 3
   },
   {
@@ -2956,7 +3483,7 @@
    "season_avg": 14.545,
    "l5": 3,
    "l5_vals": "22/14/22/13/9",
-   "own_off_rank": 10,
+   "own_off_rank": 9,
    "opp_def_rank": 3
   },
   {
@@ -3024,7 +3551,7 @@
    "season_avg": 14.545,
    "l5": 3,
    "l5_vals": "22/14/22/13/9",
-   "own_off_rank": 10,
+   "own_off_rank": 9,
    "opp_def_rank": 3
   },
   {
@@ -3109,7 +3636,7 @@
    "season_avg": 4.455,
    "l5": 3,
    "l5_vals": "0/8/7/1/4",
-   "own_off_rank": 10,
+   "own_off_rank": 9,
    "opp_def_rank": 3
   },
   {
@@ -3194,7 +3721,7 @@
    "season_avg": 14.545,
    "l5": 3,
    "l5_vals": "22/14/22/13/9",
-   "own_off_rank": 10,
+   "own_off_rank": 9,
    "opp_def_rank": 3
   },
   {
@@ -3211,7 +3738,7 @@
    "season_avg": 4.455,
    "l5": 3,
    "l5_vals": "0/8/7/1/4",
-   "own_off_rank": 10,
+   "own_off_rank": 9,
    "opp_def_rank": 3
   },
   {
@@ -3228,7 +3755,7 @@
    "season_avg": 4.9,
    "l5": 3,
    "l5_vals": "0/3/7/4/2",
-   "own_off_rank": 10,
+   "own_off_rank": 9,
    "opp_def_rank": 3
   },
   {
@@ -3245,7 +3772,7 @@
    "season_avg": 1.667,
    "l5": 4,
    "l5_vals": "0/10/0/0/0",
-   "own_off_rank": 8,
+   "own_off_rank": 12,
    "opp_def_rank": 7
   },
   {
@@ -3264,6 +3791,23 @@
    "l5_vals": "8/1/1/21/5",
    "own_off_rank": 14,
    "opp_def_rank": 1
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-12-06",
+   "player": "Rhamondre Stevenson",
+   "prop": "rush_attempts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 13.0,
+   "hold_hit": 59.5,
+   "hold_n": 42,
+   "gate": "opp weak vs stat",
+   "season_avg": 11.455,
+   "l5": 3,
+   "l5_vals": "18/6/6/19/6",
+   "own_off_rank": 2,
+   "opp_def_rank": 4
   },
   {
    "sport": "NFL",

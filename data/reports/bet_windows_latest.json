@@ -1,6 +1,6 @@
 {
   "date": "2026-12-06",
-  "generated_at": "2026-12-06T06:00:15-05:00",
+  "generated_at": "2026-12-06T11:11:09-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-11-30T05:28:01-05:00",
@@ -757,6 +757,96 @@
       "window": "06:00",
       "n_props": 5548,
       "n_moved": 78
+    },
+    {
+      "fetched_at": "2026-12-06T08:35:07-05:00",
+      "window": "9AM",
+      "n_props": 5819,
+      "n_moved": 307
+    },
+    {
+      "fetched_at": "2026-12-06T10:30:26-05:00",
+      "window": "10:30",
+      "n_props": 6012,
+      "n_moved": 197
+    },
+    {
+      "fetched_at": "2026-12-06T10:31:28-05:00",
+      "window": "10:30",
+      "n_props": 395,
+      "n_moved": 9
+    },
+    {
+      "fetched_at": "2026-12-06T10:32:28-05:00",
+      "window": "10:30",
+      "n_props": 622,
+      "n_moved": 19
+    },
+    {
+      "fetched_at": "2026-12-06T10:33:28-05:00",
+      "window": "10:30",
+      "n_props": 1621,
+      "n_moved": 14
+    },
+    {
+      "fetched_at": "2026-12-06T10:33:29-05:00",
+      "window": "10:30",
+      "n_props": 1621,
+      "n_moved": 14
+    },
+    {
+      "fetched_at": "2026-12-06T10:34:27-05:00",
+      "window": "10:30",
+      "n_props": 481,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-06T10:35:26-05:00",
+      "window": "10:30",
+      "n_props": 837,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-06T10:36:24-05:00",
+      "window": "10:30",
+      "n_props": 14,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-06T10:37:23-05:00",
+      "window": "10:30",
+      "n_props": 74,
+      "n_moved": 3
+    },
+    {
+      "fetched_at": "2026-12-06T10:38:33-05:00",
+      "window": "10:30",
+      "n_props": 8251,
+      "n_moved": 242
+    },
+    {
+      "fetched_at": "2026-12-06T10:40:45-05:00",
+      "window": "10:30",
+      "n_props": 1680,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-06T10:42:17-05:00",
+      "window": "10:30",
+      "n_props": 1626,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-06T10:42:54-05:00",
+      "window": "10:30",
+      "n_props": 1231,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-06T10:43:02-05:00",
+      "window": "10:30",
+      "n_props": 44,
+      "n_moved": 0
     }
   ],
   "payout_scrapes": [],
