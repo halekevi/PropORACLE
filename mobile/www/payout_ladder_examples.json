@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-06T03:26:01.640496+00:00",
+  "generated_at": "2026-12-06T07:34:59.118397+00:00",
   "examples": [
     {
       "composition": "1S+1G+0D",
       "goblin_delta": 0.5,
       "legs": [
         {
-          "player": "Wendell Carter Jr.",
+          "player": "Cameron Johnson",
           "prop_type": "Pts+Rebs+Asts",
           "line": 14.5,
-          "standard_line": 21.5,
+          "standard_line": 19.5,
           "pick_type": "Standard",
           "delta": 0.0,
           "direction": "OVER",
-          "hit_rate": 0.95
+          "hit_rate": 0.9
         },
         {
-          "player": "Isaiah Hartenstein",
+          "player": "Jake LaRavia",
           "prop_type": "Rebounds",
-          "line": 6.5,
-          "standard_line": 8.0,
+          "line": 2.5,
+          "standard_line": 4.0,
           "pick_type": "Goblin",
           "delta": 0.5,
           "direction": "OVER",
@@ -32,20 +32,20 @@
       "goblin_delta": 1.0,
       "legs": [
         {
-          "player": "Wendell Carter Jr.",
+          "player": "Cameron Johnson",
           "prop_type": "Pts+Rebs+Asts",
           "line": 14.5,
-          "standard_line": 21.5,
+          "standard_line": 19.5,
           "pick_type": "Standard",
           "delta": 0.0,
           "direction": "OVER",
-          "hit_rate": 0.95
+          "hit_rate": 0.9
         },
         {
-          "player": "Isaiah Hartenstein",
+          "player": "Jake LaRavia",
           "prop_type": "Rebounds",
-          "line": 6.5,
-          "standard_line": 8.0,
+          "line": 2.5,
+          "standard_line": 4.0,
           "pick_type": "Goblin",
           "delta": 1.0,
           "direction": "OVER",
@@ -58,20 +58,20 @@
       "goblin_delta": 1.5,
       "legs": [
         {
-          "player": "Wendell Carter Jr.",
+          "player": "Cameron Johnson",
           "prop_type": "Pts+Rebs+Asts",
           "line": 14.5,
-          "standard_line": 21.5,
+          "standard_line": 19.5,
           "pick_type": "Standard",
           "delta": 0.0,
           "direction": "OVER",
-          "hit_rate": 0.95
+          "hit_rate": 0.9
         },
         {
-          "player": "Isaiah Hartenstein",
+          "player": "Jake LaRavia",
           "prop_type": "Rebounds",
-          "line": 6.5,
-          "standard_line": 8.0,
+          "line": 2.5,
+          "standard_line": 4.0,
           "pick_type": "Goblin",
           "delta": 1.5,
           "direction": "OVER",
@@ -84,20 +84,20 @@
       "goblin_delta": 2.0,
       "legs": [
         {
-          "player": "Wendell Carter Jr.",
+          "player": "Cameron Johnson",
           "prop_type": "Pts+Rebs+Asts",
           "line": 14.5,
-          "standard_line": 21.5,
+          "standard_line": 19.5,
           "pick_type": "Standard",
           "delta": 0.0,
           "direction": "OVER",
-          "hit_rate": 0.95
+          "hit_rate": 0.9
         },
         {
-          "player": "Isaiah Hartenstein",
+          "player": "Jake LaRavia",
           "prop_type": "Rebounds",
-          "line": 6.5,
-          "standard_line": 8.0,
+          "line": 2.5,
+          "standard_line": 4.0,
           "pick_type": "Goblin",
           "delta": 2.0,
           "direction": "OVER",
@@ -110,20 +110,20 @@
       "goblin_delta": 2.5,
       "legs": [
         {
-          "player": "Wendell Carter Jr.",
+          "player": "Cameron Johnson",
           "prop_type": "Pts+Rebs+Asts",
           "line": 14.5,
-          "standard_line": 21.5,
+          "standard_line": 19.5,
           "pick_type": "Standard",
           "delta": 0.0,
           "direction": "OVER",
-          "hit_rate": 0.95
+          "hit_rate": 0.9
         },
         {
-          "player": "Isaiah Hartenstein",
+          "player": "Jake LaRavia",
           "prop_type": "Rebounds",
-          "line": 6.5,
-          "standard_line": 8.0,
+          "line": 2.5,
+          "standard_line": 4.0,
           "pick_type": "Goblin",
           "delta": 2.5,
           "direction": "OVER",
@@ -136,20 +136,20 @@
       "goblin_delta": 3.0,
       "legs": [
         {
-          "player": "Wendell Carter Jr.",
+          "player": "Cameron Johnson",
           "prop_type": "Pts+Rebs+Asts",
           "line": 14.5,
-          "standard_line": 21.5,
+          "standard_line": 19.5,
           "pick_type": "Standard",
           "delta": 0.0,
           "direction": "OVER",
-          "hit_rate": 0.95
+          "hit_rate": 0.9
         },
         {
-          "player": "Isaiah Hartenstein",
+          "player": "Jake LaRavia",
           "prop_type": "Rebounds",
-          "line": 6.5,
-          "standard_line": 8.0,
+          "line": 2.5,
+          "standard_line": 4.0,
           "pick_type": "Goblin",
           "delta": 3.0,
           "direction": "OVER",
@@ -162,24 +162,24 @@
       "goblin_delta": null,
       "legs": [
         {
-          "player": "Wendell Carter Jr.",
+          "player": "Cameron Johnson",
           "prop_type": "Pts+Rebs+Asts",
           "line": 14.5,
-          "standard_line": 21.5,
+          "standard_line": 19.5,
           "pick_type": "Standard",
           "delta": 0.0,
           "direction": "OVER",
-          "hit_rate": 0.95
+          "hit_rate": 0.9
         },
         {
-          "player": "Dillon Brooks",
+          "player": "Franz Wagner",
           "prop_type": "Pts+Rebs+Asts",
-          "line": 14.5,
-          "standard_line": 21.5,
+          "line": 29.5,
+          "standard_line": 37.5,
           "pick_type": "Demon",
-          "delta": 7.0,
+          "delta": 8.0,
           "direction": "OVER",
-          "hit_rate": 0.95
+          "hit_rate": 1.0
         }
       ]
     },
@@ -188,20 +188,20 @@
       "goblin_delta": 2.0,
       "legs": [
         {
-          "player": "Wendell Carter Jr.",
+          "player": "Cameron Johnson",
           "prop_type": "Pts+Rebs+Asts",
           "line": 14.5,
-          "standard_line": 21.5,
+          "standard_line": 19.5,
           "pick_type": "Standard",
           "delta": 0.0,
           "direction": "OVER",
-          "hit_rate": 0.95
+          "hit_rate": 0.9
         },
         {
-          "player": "Isaiah Hartenstein",
+          "player": "Jake LaRavia",
           "prop_type": "Rebounds",
-          "line": 6.5,
-          "standard_line": 8.0,
+          "line": 2.5,
+          "standard_line": 4.0,
           "pick_type": "Goblin",
           "delta": 2.0,
           "direction": "OVER",
@@ -224,34 +224,34 @@
       "goblin_delta": 1.5,
       "legs": [
         {
-          "player": "Wendell Carter Jr.",
+          "player": "Cameron Johnson",
           "prop_type": "Pts+Rebs+Asts",
           "line": 14.5,
-          "standard_line": 21.5,
+          "standard_line": 19.5,
           "pick_type": "Standard",
           "delta": 0.0,
           "direction": "OVER",
-          "hit_rate": 0.95
+          "hit_rate": 0.9
         },
         {
-          "player": "Isaiah Hartenstein",
+          "player": "Jake LaRavia",
           "prop_type": "Rebounds",
-          "line": 6.5,
-          "standard_line": 8.0,
+          "line": 2.5,
+          "standard_line": 4.0,
           "pick_type": "Goblin",
           "delta": 1.5,
           "direction": "OVER",
           "hit_rate": 1.0
         },
         {
-          "player": "Dillon Brooks",
+          "player": "Franz Wagner",
           "prop_type": "Pts+Rebs+Asts",
-          "line": 14.5,
-          "standard_line": 21.5,
+          "line": 29.5,
+          "standard_line": 37.5,
           "pick_type": "Demon",
-          "delta": 7.0,
+          "delta": 8.0,
           "direction": "OVER",
-          "hit_rate": 0.95
+          "hit_rate": 1.0
         }
       ]
     }

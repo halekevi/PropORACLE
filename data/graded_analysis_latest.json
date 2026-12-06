@@ -1,261 +1,181 @@
 {
-  "generated_at": "2026-12-03T10:41:27.881561+00:00",
+  "generated_at": "2026-12-06T06:02:10.850004+00:00",
   "date_range": {
-    "min": "2026-12-02",
-    "max": "2026-12-02"
+    "min": "2026-12-05",
+    "max": "2026-12-05"
   },
-  "total_props": 9031,
-  "overall_hit_rate": 0.553,
+  "total_props": 4182,
+  "overall_hit_rate": 0.3714,
   "top_slices": [
     {
       "sport": "NBA",
       "pick_type": "goblin",
       "direction": "OVER",
       "tier": "A",
-      "hit_rate": 0.7721,
-      "n": 895,
-      "mean_edge": 5.725,
+      "hit_rate": 0.8534,
+      "n": 116,
+      "mean_edge": 6.304,
       "priority": 1
     },
     {
-      "sport": "CBB",
-      "pick_type": "standard",
-      "direction": "UNDER",
-      "tier": "A",
-      "hit_rate": 0.7222,
-      "n": 54,
-      "mean_edge": -1.084,
+      "sport": "NBA",
+      "pick_type": "goblin",
+      "direction": "OVER",
+      "tier": "B",
+      "hit_rate": 0.7167,
+      "n": 60,
+      "mean_edge": 3.142,
       "priority": 2
     },
     {
-      "sport": "NBA1H",
-      "pick_type": "standard",
-      "direction": "UNDER",
+      "sport": "NBA",
+      "pick_type": "goblin",
+      "direction": "OVER",
       "tier": "D",
-      "hit_rate": 0.7,
-      "n": 80,
-      "mean_edge": -1.758,
+      "hit_rate": 0.7018,
+      "n": 114,
+      "mean_edge": 1.948,
       "priority": 3
     },
     {
-      "sport": "NBA1Q",
+      "sport": "CBB",
       "pick_type": "goblin",
       "direction": "OVER",
-      "tier": "B",
-      "hit_rate": 0.6833,
-      "n": 60,
-      "mean_edge": 1.94,
+      "tier": "A",
+      "hit_rate": 0.6812,
+      "n": 69,
+      "mean_edge": 1.966,
       "priority": 4
-    },
-    {
-      "sport": "NBA1Q",
-      "pick_type": "goblin",
-      "direction": "OVER",
-      "tier": "A",
-      "hit_rate": 0.6667,
-      "n": 54,
-      "mean_edge": 1.755,
-      "priority": 5
-    },
-    {
-      "sport": "CBB",
-      "pick_type": "standard",
-      "direction": "UNDER",
-      "tier": "B",
-      "hit_rate": 0.6613,
-      "n": 62,
-      "mean_edge": -0.917,
-      "priority": 6
-    },
-    {
-      "sport": "NBA",
-      "pick_type": "goblin",
-      "direction": "OVER",
-      "tier": "B",
-      "hit_rate": 0.6593,
-      "n": 810,
-      "mean_edge": 3.246,
-      "priority": 7
-    },
-    {
-      "sport": "CBB",
-      "pick_type": "goblin",
-      "direction": "OVER",
-      "tier": "A",
-      "hit_rate": 0.6281,
-      "n": 285,
-      "mean_edge": 2.236,
-      "priority": 8
-    },
-    {
-      "sport": "NBA",
-      "pick_type": "goblin",
-      "direction": "OVER",
-      "tier": "C",
-      "hit_rate": 0.6247,
-      "n": 874,
-      "mean_edge": 1.937,
-      "priority": 9
-    },
-    {
-      "sport": "NBA1Q",
-      "pick_type": "goblin",
-      "direction": "OVER",
-      "tier": "C",
-      "hit_rate": 0.62,
-      "n": 50,
-      "mean_edge": 1.438,
-      "priority": 10
     },
     {
       "sport": "NHL",
       "pick_type": "goblin",
       "direction": "OVER",
       "tier": "C",
-      "hit_rate": 0.6029,
-      "n": 68,
-      "mean_edge": 0.574,
+      "hit_rate": 0.6321,
+      "n": 212,
+      "mean_edge": 0.519,
+      "priority": 5
+    },
+    {
+      "sport": "NBA",
+      "pick_type": "goblin",
+      "direction": "OVER",
+      "tier": "C",
+      "hit_rate": 0.6125,
+      "n": 80,
+      "mean_edge": 1.893,
+      "priority": 6
+    },
+    {
+      "sport": "CBB",
+      "pick_type": "goblin",
+      "direction": "OVER",
+      "tier": "B",
+      "hit_rate": 0.5789,
+      "n": 114,
+      "mean_edge": 1.988,
+      "priority": 7
+    },
+    {
+      "sport": "CBB",
+      "pick_type": "goblin",
+      "direction": "OVER",
+      "tier": "C",
+      "hit_rate": 0.5698,
+      "n": 86,
+      "mean_edge": 2.141,
+      "priority": 8
+    },
+    {
+      "sport": "NBA",
+      "pick_type": "standard",
+      "direction": "OVER",
+      "tier": "D",
+      "hit_rate": 0.5517,
+      "n": 174,
+      "mean_edge": 1.251,
+      "priority": 9
+    },
+    {
+      "sport": "NHL",
+      "pick_type": "standard",
+      "direction": "OVER",
+      "tier": "D",
+      "hit_rate": 0.5349,
+      "n": 129,
+      "mean_edge": 3.1,
+      "priority": 10
+    },
+    {
+      "sport": "CBB",
+      "pick_type": "goblin",
+      "direction": "OVER",
+      "tier": "D",
+      "hit_rate": 0.5196,
+      "n": 102,
+      "mean_edge": 2.326,
       "priority": 11
     },
     {
-      "sport": "CBB",
-      "pick_type": "goblin",
-      "direction": "OVER",
+      "sport": "NHL",
+      "pick_type": "standard",
+      "direction": "UNDER",
       "tier": "D",
-      "hit_rate": 0.5905,
-      "n": 105,
-      "mean_edge": 2.204,
+      "hit_rate": 0.5067,
+      "n": 75,
+      "mean_edge": -4.496,
       "priority": 12
     },
     {
-      "sport": "NBA",
-      "pick_type": "goblin",
+      "sport": "CBB",
+      "pick_type": "standard",
       "direction": "OVER",
       "tier": "D",
-      "hit_rate": 0.5811,
-      "n": 518,
-      "mean_edge": 2.279,
+      "hit_rate": 0.4949,
+      "n": 99,
+      "mean_edge": 1.103,
       "priority": 13
     },
     {
-      "sport": "CBB",
-      "pick_type": "goblin",
+      "sport": "NBA",
+      "pick_type": "demon",
       "direction": "OVER",
-      "tier": "B",
-      "hit_rate": 0.5784,
-      "n": 102,
-      "mean_edge": 1.943,
+      "tier": "D",
+      "hit_rate": 0.3654,
+      "n": 104,
+      "mean_edge": 0.827,
       "priority": 14
     },
     {
-      "sport": "NBA1H",
-      "pick_type": "standard",
+      "sport": "NHL",
+      "pick_type": "demon",
       "direction": "OVER",
-      "tier": "D",
-      "hit_rate": 0.5663,
-      "n": 83,
-      "mean_edge": 1.728,
+      "tier": "A",
+      "hit_rate": 0.2593,
+      "n": 81,
+      "mean_edge": -0.895,
       "priority": 15
     },
     {
-      "sport": "CBB",
-      "pick_type": "goblin",
+      "sport": "NHL",
+      "pick_type": "demon",
       "direction": "OVER",
       "tier": "C",
-      "hit_rate": 0.5634,
-      "n": 284,
-      "mean_edge": 1.955,
+      "hit_rate": 0.1711,
+      "n": 1940,
+      "mean_edge": -0.815,
       "priority": 16
     },
     {
-      "sport": "NBA",
-      "pick_type": "standard",
-      "direction": "UNDER",
-      "tier": "C",
-      "hit_rate": 0.5515,
-      "n": 136,
-      "mean_edge": -1.325,
-      "priority": 17
-    },
-    {
-      "sport": "NBA1H",
-      "pick_type": "standard",
-      "direction": "UNDER",
-      "tier": "A",
-      "hit_rate": 0.551,
-      "n": 98,
-      "mean_edge": -3.952,
-      "priority": 18
-    },
-    {
-      "sport": "NBA",
-      "pick_type": "standard",
-      "direction": "UNDER",
+      "sport": "NHL",
+      "pick_type": "demon",
+      "direction": "OVER",
       "tier": "B",
-      "hit_rate": 0.541,
-      "n": 451,
-      "mean_edge": -1.132,
-      "priority": 19
-    },
-    {
-      "sport": "NBA",
-      "pick_type": "standard",
-      "direction": "OVER",
-      "tier": "D",
-      "hit_rate": 0.5278,
-      "n": 1455,
-      "mean_edge": 1.781,
-      "priority": 20
-    },
-    {
-      "sport": "NBA",
-      "pick_type": "standard",
-      "direction": "UNDER",
-      "tier": "D",
-      "hit_rate": 0.5048,
-      "n": 105,
-      "mean_edge": -1.818,
-      "priority": 21
-    },
-    {
-      "sport": "NBA",
-      "pick_type": "demon",
-      "direction": "OVER",
-      "tier": "C",
-      "hit_rate": 0.4865,
-      "n": 148,
-      "mean_edge": 2.82,
-      "priority": 22
-    },
-    {
-      "sport": "NBA",
-      "pick_type": "demon",
-      "direction": "OVER",
-      "tier": "A",
-      "hit_rate": 0.4691,
-      "n": 162,
-      "mean_edge": 1.233,
-      "priority": 23
-    },
-    {
-      "sport": "NBA",
-      "pick_type": "standard",
-      "direction": "UNDER",
-      "tier": "A",
-      "hit_rate": 0.4414,
-      "n": 111,
-      "mean_edge": -2.208,
-      "priority": 24
-    },
-    {
-      "sport": "NBA",
-      "pick_type": "demon",
-      "direction": "OVER",
-      "tier": "D",
-      "hit_rate": 0.416,
-      "n": 613,
-      "mean_edge": 1.12,
-      "priority": 25
+      "hit_rate": 0.0714,
+      "n": 98,
+      "mean_edge": -2.184,
+      "priority": 17
     }
   ],
   "avoid_slices": [
@@ -263,692 +183,462 @@
       "sport": "NHL",
       "pick_type": "demon",
       "direction": "OVER",
-      "tier": "C",
-      "hit_rate": 0.1807,
-      "n": 570,
-      "mean_edge": -0.728,
+      "tier": "B",
+      "hit_rate": 0.0714,
+      "n": 98,
+      "mean_edge": -2.184,
       "priority": 1
+    },
+    {
+      "sport": "NHL",
+      "pick_type": "demon",
+      "direction": "OVER",
+      "tier": "C",
+      "hit_rate": 0.1711,
+      "n": 1940,
+      "mean_edge": -0.815,
+      "priority": 2
+    },
+    {
+      "sport": "NHL",
+      "pick_type": "demon",
+      "direction": "OVER",
+      "tier": "A",
+      "hit_rate": 0.2593,
+      "n": 81,
+      "mean_edge": -0.895,
+      "priority": 3
+    },
+    {
+      "sport": "NBA",
+      "pick_type": "demon",
+      "direction": "OVER",
+      "tier": "D",
+      "hit_rate": 0.3654,
+      "n": 104,
+      "mean_edge": 0.827,
+      "priority": 4
     },
     {
       "sport": "CBB",
       "pick_type": "standard",
       "direction": "OVER",
       "tier": "D",
-      "hit_rate": 0.407,
-      "n": 199,
-      "mean_edge": 1.134,
-      "priority": 2
-    },
-    {
-      "sport": "NBA",
-      "pick_type": "demon",
-      "direction": "OVER",
-      "tier": "D",
-      "hit_rate": 0.416,
-      "n": 613,
-      "mean_edge": 1.12,
-      "priority": 3
-    },
-    {
-      "sport": "NBA",
-      "pick_type": "standard",
-      "direction": "UNDER",
-      "tier": "A",
-      "hit_rate": 0.4414,
-      "n": 111,
-      "mean_edge": -2.208,
-      "priority": 4
-    },
-    {
-      "sport": "NBA",
-      "pick_type": "demon",
-      "direction": "OVER",
-      "tier": "A",
-      "hit_rate": 0.4691,
-      "n": 162,
-      "mean_edge": 1.233,
+      "hit_rate": 0.4949,
+      "n": 99,
+      "mean_edge": 1.103,
       "priority": 5
     },
     {
-      "sport": "NBA",
-      "pick_type": "demon",
-      "direction": "OVER",
-      "tier": "C",
-      "hit_rate": 0.4865,
-      "n": 148,
-      "mean_edge": 2.82,
-      "priority": 6
-    },
-    {
-      "sport": "NBA",
+      "sport": "NHL",
       "pick_type": "standard",
       "direction": "UNDER",
       "tier": "D",
-      "hit_rate": 0.5048,
-      "n": 105,
-      "mean_edge": -1.818,
+      "hit_rate": 0.5067,
+      "n": 75,
+      "mean_edge": -4.496,
+      "priority": 6
+    },
+    {
+      "sport": "CBB",
+      "pick_type": "goblin",
+      "direction": "OVER",
+      "tier": "D",
+      "hit_rate": 0.5196,
+      "n": 102,
+      "mean_edge": 2.326,
       "priority": 7
     },
     {
-      "sport": "NBA",
+      "sport": "NHL",
       "pick_type": "standard",
       "direction": "OVER",
       "tier": "D",
-      "hit_rate": 0.5278,
-      "n": 1455,
-      "mean_edge": 1.781,
+      "hit_rate": 0.5349,
+      "n": 129,
+      "mean_edge": 3.1,
       "priority": 8
     },
     {
       "sport": "NBA",
       "pick_type": "standard",
-      "direction": "UNDER",
-      "tier": "B",
-      "hit_rate": 0.541,
-      "n": 451,
-      "mean_edge": -1.132,
+      "direction": "OVER",
+      "tier": "D",
+      "hit_rate": 0.5517,
+      "n": 174,
+      "mean_edge": 1.251,
       "priority": 9
     },
     {
-      "sport": "NBA1H",
-      "pick_type": "standard",
-      "direction": "UNDER",
-      "tier": "A",
-      "hit_rate": 0.551,
-      "n": 98,
-      "mean_edge": -3.952,
+      "sport": "CBB",
+      "pick_type": "goblin",
+      "direction": "OVER",
+      "tier": "C",
+      "hit_rate": 0.5698,
+      "n": 86,
+      "mean_edge": 2.141,
       "priority": 10
     }
   ],
   "prop_type_rankings": [
     {
-      "prop_type": "Fantasy Score",
-      "direction": "OVER",
-      "hit_rate": 0.658,
-      "n": 193,
-      "mean_edge": 3.183
-    },
-    {
-      "prop_type": "Rebounds",
-      "direction": "UNDER",
-      "hit_rate": 0.6374,
-      "n": 91,
-      "mean_edge": -0.539
-    },
-    {
       "prop_type": "Pts+Rebs",
-      "direction": "UNDER",
-      "hit_rate": 0.6263,
-      "n": 99,
-      "mean_edge": -1.573
-    },
-    {
-      "prop_type": "Pts+Rebs+Asts",
-      "direction": "UNDER",
-      "hit_rate": 0.6259,
-      "n": 139,
-      "mean_edge": -1.95
+      "direction": "OVER",
+      "hit_rate": 0.6788,
+      "n": 137,
+      "mean_edge": 3.524
     },
     {
       "prop_type": "Pts+Asts",
-      "direction": "UNDER",
-      "hit_rate": 0.622,
-      "n": 82,
-      "mean_edge": -1.398
+      "direction": "OVER",
+      "hit_rate": 0.6609,
+      "n": 115,
+      "mean_edge": 3.247
+    },
+    {
+      "prop_type": "Pts+Rebs+Asts",
+      "direction": "OVER",
+      "hit_rate": 0.5775,
+      "n": 187,
+      "mean_edge": 3.48
+    },
+    {
+      "prop_type": "3-PT Made",
+      "direction": "OVER",
+      "hit_rate": 0.5484,
+      "n": 62,
+      "mean_edge": 0.636
     },
     {
       "prop_type": "Rebs+Asts",
       "direction": "OVER",
-      "hit_rate": 0.6166,
-      "n": 493,
-      "mean_edge": 2.064
-    },
-    {
-      "prop_type": "Personal Fouls",
-      "direction": "OVER",
-      "hit_rate": 0.6066,
-      "n": 61,
-      "mean_edge": 0.461
-    },
-    {
-      "prop_type": "Strikeouts",
-      "direction": "OVER",
-      "hit_rate": 0.5972,
-      "n": 216,
-      "mean_edge": 0.666
-    },
-    {
-      "prop_type": "Pts+Asts",
-      "direction": "OVER",
-      "hit_rate": 0.5961,
-      "n": 614,
-      "mean_edge": 4.024
+      "hit_rate": 0.5161,
+      "n": 62,
+      "mean_edge": 1.723
     },
     {
       "prop_type": "Rebounds",
       "direction": "OVER",
-      "hit_rate": 0.5891,
-      "n": 713,
-      "mean_edge": 1.206
-    },
-    {
-      "prop_type": "Turnovers",
-      "direction": "OVER",
-      "hit_rate": 0.5797,
+      "hit_rate": 0.5145,
       "n": 138,
-      "mean_edge": 0.471
-    },
-    {
-      "prop_type": "Pts+Rebs+Asts",
-      "direction": "OVER",
-      "hit_rate": 0.5778,
-      "n": 919,
-      "mean_edge": 4.307
-    },
-    {
-      "prop_type": "3-PT Made",
-      "direction": "OVER",
-      "hit_rate": 0.565,
-      "n": 377,
-      "mean_edge": 0.733
+      "mean_edge": 1.107
     },
     {
       "prop_type": "Points",
       "direction": "UNDER",
-      "hit_rate": 0.5606,
-      "n": 330,
-      "mean_edge": -1.61
+      "hit_rate": 0.4754,
+      "n": 61,
+      "mean_edge": -0.718
     },
     {
-      "prop_type": "Fantasy Score",
-      "direction": "UNDER",
-      "hit_rate": 0.5584,
-      "n": 154,
-      "mean_edge": -3.908
-    },
-    {
-      "prop_type": "Pts+Rebs",
+      "prop_type": "plus/minus",
       "direction": "OVER",
-      "hit_rate": 0.5574,
-      "n": 714,
-      "mean_edge": 4.128
-    },
-    {
-      "prop_type": "Free Throws Attempted",
-      "direction": "OVER",
-      "hit_rate": 0.5543,
-      "n": 92,
-      "mean_edge": 0.934
-    },
-    {
-      "prop_type": "Free Throws Made",
-      "direction": "OVER",
-      "hit_rate": 0.5429,
-      "n": 105,
-      "mean_edge": 0.773
-    },
-    {
-      "prop_type": "Steals",
-      "direction": "OVER",
-      "hit_rate": 0.5417,
-      "n": 216,
-      "mean_edge": 0.55
+      "hit_rate": 0.4679,
+      "n": 109,
+      "mean_edge": -0.05
     },
     {
       "prop_type": "Points",
       "direction": "OVER",
-      "hit_rate": 0.5361,
-      "n": 1621,
-      "mean_edge": 2.296
-    },
-    {
-      "prop_type": "FG Attempted",
-      "direction": "OVER",
-      "hit_rate": 0.5195,
-      "n": 154,
-      "mean_edge": 1.352
-    },
-    {
-      "prop_type": "3-PT Made",
-      "direction": "UNDER",
-      "hit_rate": 0.5192,
-      "n": 52,
-      "mean_edge": -0.534
+      "hit_rate": 0.3065,
+      "n": 1005,
+      "mean_edge": 0.099
     },
     {
       "prop_type": "Assists",
       "direction": "OVER",
-      "hit_rate": 0.5177,
-      "n": 508,
-      "mean_edge": 0.503
-    },
-    {
-      "prop_type": "FG Made",
-      "direction": "OVER",
-      "hit_rate": 0.4602,
-      "n": 113,
-      "mean_edge": 0.873
-    },
-    {
-      "prop_type": "Blocks",
-      "direction": "OVER",
-      "hit_rate": 0.4419,
-      "n": 129,
-      "mean_edge": -0.081
+      "hit_rate": 0.2341,
+      "n": 615,
+      "mean_edge": -0.384
     },
     {
       "prop_type": "Goals",
       "direction": "OVER",
-      "hit_rate": 0.2388,
-      "n": 268,
-      "mean_edge": -0.683
+      "hit_rate": 0.2257,
+      "n": 1028,
+      "mean_edge": -0.935
     }
   ],
   "player_rankings": {
     "top_30": [
       {
-        "player": "Taylor Hendricks",
-        "sport": "NBA",
-        "hit_rate": 1.0,
-        "n": 24,
-        "primary_prop_type": "Points",
-        "consistency": 1.0
-      },
-      {
-        "player": "Kyle Kuzma",
-        "sport": "NBA",
-        "hit_rate": 0.9831,
-        "n": 59,
-        "primary_prop_type": "Pts+Rebs",
-        "consistency": 0.871
-      },
-      {
-        "player": "Quentin Grimes",
-        "sport": "NBA",
-        "hit_rate": 0.9464,
-        "n": 56,
-        "primary_prop_type": "Points",
-        "consistency": 0.775
-      },
-      {
-        "player": "Derrick Jones Jr.",
-        "sport": "NBA",
-        "hit_rate": 0.9444,
-        "n": 54,
-        "primary_prop_type": "Points",
-        "consistency": 0.771
-      },
-      {
-        "player": "Trey Murphy III",
-        "sport": "NBA",
-        "hit_rate": 0.9412,
-        "n": 68,
-        "primary_prop_type": "Points",
-        "consistency": 0.765
-      },
-      {
-        "player": "Coby White",
-        "sport": "NBA",
-        "hit_rate": 0.9365,
-        "n": 63,
-        "primary_prop_type": "Pts+Rebs+Asts",
-        "consistency": 0.756
-      },
-      {
-        "player": "Noah Clowney",
-        "sport": "NBA",
-        "hit_rate": 0.9318,
-        "n": 44,
-        "primary_prop_type": "Points",
-        "consistency": 0.748
-      },
-      {
-        "player": "P.J. Washington",
-        "sport": "NBA",
-        "hit_rate": 0.931,
-        "n": 58,
-        "primary_prop_type": "Points",
-        "consistency": 0.747
-      },
-      {
-        "player": "Landry Shamet",
-        "sport": "NBA",
-        "hit_rate": 0.9259,
-        "n": 27,
-        "primary_prop_type": "Pts+Rebs",
-        "consistency": 0.738
-      },
-      {
-        "player": "Aaron Wiggins",
-        "sport": "NBA",
-        "hit_rate": 0.913,
-        "n": 23,
-        "primary_prop_type": "Points",
-        "consistency": 0.718
-      },
-      {
-        "player": "Jeremiah Fears",
-        "sport": "NBA",
-        "hit_rate": 0.9091,
-        "n": 55,
-        "primary_prop_type": "Points",
-        "consistency": 0.713
-      },
-      {
-        "player": "Grant Williams",
-        "sport": "NBA",
-        "hit_rate": 0.9091,
-        "n": 22,
-        "primary_prop_type": "Points",
-        "consistency": 0.713
-      },
-      {
-        "player": "Cooper Flagg",
-        "sport": "NBA",
-        "hit_rate": 0.9016,
-        "n": 61,
-        "primary_prop_type": "Pts+Rebs+Asts",
-        "consistency": 0.702
-      },
-      {
-        "player": "Brook Lopez",
-        "sport": "NBA",
-        "hit_rate": 0.8936,
-        "n": 47,
-        "primary_prop_type": "Pts+Rebs+Asts",
-        "consistency": 0.692
-      },
-      {
-        "player": "Aday Mara",
-        "sport": "NBA",
-        "hit_rate": 0.8906,
-        "n": 64,
-        "primary_prop_type": "Points",
-        "consistency": 0.688
-      },
-      {
-        "player": "Kel'el Ware",
-        "sport": "NBA",
-        "hit_rate": 0.8772,
-        "n": 57,
-        "primary_prop_type": "Points",
-        "consistency": 0.672
-      },
-      {
-        "player": "Brady Koehler",
-        "sport": "CBB",
-        "hit_rate": 0.8696,
-        "n": 23,
-        "primary_prop_type": "Points",
-        "consistency": 0.663
-      },
-      {
-        "player": "Collin Gillespie",
-        "sport": "NBA",
-        "hit_rate": 0.8679,
-        "n": 53,
-        "primary_prop_type": "Points",
-        "consistency": 0.661
-      },
-      {
-        "player": "Tristan da Silva",
-        "sport": "NBA",
-        "hit_rate": 0.8444,
-        "n": 45,
-        "primary_prop_type": "Points",
-        "consistency": 0.638
-      },
-      {
-        "player": "Allen Graves",
+        "player": "Ausar Thompson",
         "sport": "NBA",
         "hit_rate": 0.8364,
         "n": 55,
-        "primary_prop_type": "Points",
+        "primary_prop_type": "Pts+Rebs+Asts",
         "consistency": 0.63
       },
       {
-        "player": "Mikal Bridges",
+        "player": "Kevin Huerter",
         "sport": "NBA",
-        "hit_rate": 0.8302,
-        "n": 53,
-        "primary_prop_type": "Points",
-        "consistency": 0.625
-      },
-      {
-        "player": "Saddiq Bey",
-        "sport": "NBA",
-        "hit_rate": 0.8298,
-        "n": 47,
-        "primary_prop_type": "Points",
-        "consistency": 0.624
-      },
-      {
-        "player": "Franz Wagner",
-        "sport": "NBA",
-        "hit_rate": 0.8269,
-        "n": 52,
-        "primary_prop_type": "Points",
-        "consistency": 0.622
-      },
-      {
-        "player": "Alex Caruso",
-        "sport": "NBA",
-        "hit_rate": 0.825,
-        "n": 40,
-        "primary_prop_type": "Points",
-        "consistency": 0.62
-      },
-      {
-        "player": "Dillon Brooks",
-        "sport": "NBA",
-        "hit_rate": 0.8222,
-        "n": 45,
-        "primary_prop_type": "Points",
-        "consistency": 0.618
-      },
-      {
-        "player": "Anthony Black",
-        "sport": "NBA",
-        "hit_rate": 0.8197,
-        "n": 61,
-        "primary_prop_type": "Pts+Asts",
-        "consistency": 0.616
-      },
-      {
-        "player": "Andrew Nembhard",
-        "sport": "NBA",
-        "hit_rate": 0.8158,
-        "n": 38,
-        "primary_prop_type": "Points",
-        "consistency": 0.612
-      },
-      {
-        "player": "Keon Ellis",
-        "sport": "NBA",
-        "hit_rate": 0.8,
-        "n": 25,
+        "hit_rate": 0.8333,
+        "n": 42,
         "primary_prop_type": "Pts+Rebs+Asts",
-        "consistency": 0.6
+        "consistency": 0.627
       },
       {
-        "player": "Moussa Diabaté",
+        "player": "Derrick White",
         "sport": "NBA",
-        "hit_rate": 0.7857,
-        "n": 56,
-        "primary_prop_type": "Points",
-        "consistency": 0.59
-      },
-      {
-        "player": "Jamal Murray",
-        "sport": "NBA",
-        "hit_rate": 0.7843,
+        "hit_rate": 0.8235,
         "n": 51,
+        "primary_prop_type": "Pts+Rebs+Asts",
+        "consistency": 0.619
+      },
+      {
+        "player": "Mason Falslev",
+        "sport": "CBB",
+        "hit_rate": 0.7826,
+        "n": 23,
         "primary_prop_type": "Points",
-        "consistency": 0.589
-      }
-    ],
-    "bottom_20": [
-      {
-        "player": "Naz Reid",
-        "sport": "NBA",
-        "hit_rate": 0.0909,
-        "n": 55,
-        "primary_prop_type": "Points"
+        "consistency": 0.588
       },
       {
-        "player": "Maxime Raynaud",
-        "sport": "NBA",
-        "hit_rate": 0.1333,
-        "n": 30,
-        "primary_prop_type": "Points"
+        "player": "Mercy Miller",
+        "sport": "CBB",
+        "hit_rate": 0.7619,
+        "n": 21,
+        "primary_prop_type": "Points",
+        "consistency": 0.574
       },
       {
-        "player": "Jalen Green",
+        "player": "Isaiah Joe",
         "sport": "NBA",
-        "hit_rate": 0.1556,
-        "n": 45,
-        "primary_prop_type": "Points"
+        "hit_rate": 0.7586,
+        "n": 58,
+        "primary_prop_type": "Pts+Asts",
+        "consistency": 0.572
       },
       {
-        "player": "Luguentz Dort",
-        "sport": "NBA",
-        "hit_rate": 0.1714,
-        "n": 35,
-        "primary_prop_type": "Pts+Rebs"
+        "player": "Joseph Tugler",
+        "sport": "CBB",
+        "hit_rate": 0.75,
+        "n": 20,
+        "primary_prop_type": "Pts+Rebs+Asts",
+        "consistency": 0.567
       },
       {
-        "player": "Jordan Poole",
+        "player": "Payton Pritchard",
         "sport": "NBA",
-        "hit_rate": 0.1724,
-        "n": 29,
-        "primary_prop_type": "3-PT Made"
-      },
-      {
-        "player": "Baylor Scheierman",
-        "sport": "NBA",
-        "hit_rate": 0.1786,
-        "n": 28,
-        "primary_prop_type": "Points"
-      },
-      {
-        "player": "Precious Achiuwa",
-        "sport": "NBA",
-        "hit_rate": 0.1833,
-        "n": 60,
-        "primary_prop_type": "Pts+Rebs+Asts"
-      },
-      {
-        "player": "Ayo Dosunmu",
-        "sport": "NBA",
-        "hit_rate": 0.1875,
-        "n": 48,
-        "primary_prop_type": "Points"
-      },
-      {
-        "player": "Jaime Jaquez Jr.",
-        "sport": "NBA",
-        "hit_rate": 0.2037,
-        "n": 54,
-        "primary_prop_type": "Points"
-      },
-      {
-        "player": "Egor Dëmin",
-        "sport": "NBA",
-        "hit_rate": 0.2174,
+        "hit_rate": 0.7391,
         "n": 46,
-        "primary_prop_type": "Points"
+        "primary_prop_type": "Pts+Asts",
+        "consistency": 0.561
       },
       {
         "player": "John Collins",
         "sport": "NBA",
-        "hit_rate": 0.2264,
-        "n": 53,
+        "hit_rate": 0.7031,
+        "n": 64,
+        "primary_prop_type": "Points",
+        "consistency": 0.543
+      },
+      {
+        "player": "Mitchell Robinson",
+        "sport": "NBA",
+        "hit_rate": 0.64,
+        "n": 25,
+        "primary_prop_type": "Pts+Rebs",
+        "consistency": 0.52
+      },
+      {
+        "player": "Daniss Jenkins",
+        "sport": "NBA",
+        "hit_rate": 0.6136,
+        "n": 44,
+        "primary_prop_type": "Pts+Rebs",
+        "consistency": 0.513
+      },
+      {
+        "player": "Neemias Queta",
+        "sport": "NBA",
+        "hit_rate": 0.6111,
+        "n": 54,
+        "primary_prop_type": "Points",
+        "consistency": 0.513
+      },
+      {
+        "player": "Paul George",
+        "sport": "NBA",
+        "hit_rate": 0.5192,
+        "n": 52,
+        "primary_prop_type": "Points",
+        "consistency": 0.5
+      },
+      {
+        "player": "Jayson Tatum",
+        "sport": "NBA",
+        "hit_rate": 0.5082,
+        "n": 61,
+        "primary_prop_type": "Points",
+        "consistency": 0.5
+      },
+      {
+        "player": "Duncan Robinson",
+        "sport": "NBA",
+        "hit_rate": 0.4545,
+        "n": 44,
+        "primary_prop_type": "Points",
+        "consistency": 0.502
+      },
+      {
+        "player": "Paul Reed",
+        "sport": "NBA",
+        "hit_rate": 0.0952,
+        "n": 63,
+        "primary_prop_type": "Pts+Rebs",
+        "consistency": 0.706
+      },
+      {
+        "player": "Sam Hauser",
+        "sport": "NBA",
+        "hit_rate": 0.0769,
+        "n": 26,
+        "primary_prop_type": "Points",
+        "consistency": 0.734
+      }
+    ],
+    "bottom_20": [
+      {
+        "player": "Sam Hauser",
+        "sport": "NBA",
+        "hit_rate": 0.0769,
+        "n": 26,
         "primary_prop_type": "Points"
       },
       {
-        "player": "Christian Braun",
+        "player": "Paul Reed",
         "sport": "NBA",
-        "hit_rate": 0.2281,
-        "n": 57,
-        "primary_prop_type": "Pts+Rebs+Asts"
+        "hit_rate": 0.0952,
+        "n": 63,
+        "primary_prop_type": "Pts+Rebs"
       },
       {
-        "player": "Oso Ighodaro",
+        "player": "Duncan Robinson",
         "sport": "NBA",
-        "hit_rate": 0.2286,
-        "n": 35,
+        "hit_rate": 0.4545,
+        "n": 44,
         "primary_prop_type": "Points"
       },
       {
-        "player": "Jake LaRavia",
+        "player": "Jayson Tatum",
         "sport": "NBA",
-        "hit_rate": 0.2286,
-        "n": 35,
+        "hit_rate": 0.5082,
+        "n": 61,
         "primary_prop_type": "Points"
       },
       {
-        "player": "Zaccharie Risacher",
+        "player": "Paul George",
         "sport": "NBA",
-        "hit_rate": 0.2286,
-        "n": 35,
+        "hit_rate": 0.5192,
+        "n": 52,
         "primary_prop_type": "Points"
       },
       {
-        "player": "Julian Champagnie",
+        "player": "Neemias Queta",
         "sport": "NBA",
-        "hit_rate": 0.2407,
+        "hit_rate": 0.6111,
         "n": 54,
         "primary_prop_type": "Points"
       },
       {
-        "player": "Ivica Zubac",
+        "player": "Daniss Jenkins",
         "sport": "NBA",
-        "hit_rate": 0.2439,
-        "n": 41,
-        "primary_prop_type": "Rebounds"
+        "hit_rate": 0.6136,
+        "n": 44,
+        "primary_prop_type": "Pts+Rebs"
       },
       {
-        "player": "Jared McCain",
+        "player": "Mitchell Robinson",
         "sport": "NBA",
-        "hit_rate": 0.2549,
-        "n": 51,
+        "hit_rate": 0.64,
+        "n": 25,
+        "primary_prop_type": "Pts+Rebs"
+      },
+      {
+        "player": "John Collins",
+        "sport": "NBA",
+        "hit_rate": 0.7031,
+        "n": 64,
         "primary_prop_type": "Points"
       },
       {
-        "player": "De'Andre Hunter",
+        "player": "Payton Pritchard",
         "sport": "NBA",
-        "hit_rate": 0.2826,
+        "hit_rate": 0.7391,
         "n": 46,
+        "primary_prop_type": "Pts+Asts"
+      },
+      {
+        "player": "Joseph Tugler",
+        "sport": "CBB",
+        "hit_rate": 0.75,
+        "n": 20,
+        "primary_prop_type": "Pts+Rebs+Asts"
+      },
+      {
+        "player": "Isaiah Joe",
+        "sport": "NBA",
+        "hit_rate": 0.7586,
+        "n": 58,
+        "primary_prop_type": "Pts+Asts"
+      },
+      {
+        "player": "Mercy Miller",
+        "sport": "CBB",
+        "hit_rate": 0.7619,
+        "n": 21,
         "primary_prop_type": "Points"
       },
       {
-        "player": "Aaron Gordon",
-        "sport": "NBA",
-        "hit_rate": 0.2895,
-        "n": 38,
+        "player": "Mason Falslev",
+        "sport": "CBB",
+        "hit_rate": 0.7826,
+        "n": 23,
         "primary_prop_type": "Points"
+      },
+      {
+        "player": "Derrick White",
+        "sport": "NBA",
+        "hit_rate": 0.8235,
+        "n": 51,
+        "primary_prop_type": "Pts+Rebs+Asts"
+      },
+      {
+        "player": "Kevin Huerter",
+        "sport": "NBA",
+        "hit_rate": 0.8333,
+        "n": 42,
+        "primary_prop_type": "Pts+Rebs+Asts"
+      },
+      {
+        "player": "Ausar Thompson",
+        "sport": "NBA",
+        "hit_rate": 0.8364,
+        "n": 55,
+        "primary_prop_type": "Pts+Rebs+Asts"
       }
     ]
   },
   "edge_correlations": {
     "per_sport": {
-      "CBB": 0.07546199779638967,
-      "NBA": 0.15426488971303817,
-      "NBA1H": -0.014194545291688124,
-      "NBA1Q": 0.06253370635707989,
-      "NHL": 0.047754395371961
+      "CBB": 0.04932642317769806,
+      "NBA": 0.27438073186213485,
+      "NBA1H": -0.035310163356080594,
+      "NBA1Q": 0.3521065696059616,
+      "NHL": 0.02432508570328347
     },
-    "strongest_sport": "NBA",
-    "strongest_r": 0.15426488971303817,
+    "strongest_sport": "NBA1Q",
+    "strongest_r": 0.3521065696059616,
     "monotonic": false,
-    "avg_r": 0.06516408878935612,
+    "avg_r": 0.13296572939859946,
     "verdict": "WEAK"
   },
   "streak_signals": {
     "verdict": "YES",
-    "hot_hr": 0.8526907870810309,
-    "cold_hr": 0.2110629756934708,
-    "best_streak_signal": "NBA UNDER"
+    "hot_hr": 0.5638561096307575,
+    "cold_hr": 0.033367760387701596,
+    "best_streak_signal": "NBA OVER"
   },
   "deviation_hit_rates": []
 }
