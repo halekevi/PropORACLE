@@ -140,8 +140,19 @@ _FOOTBALL_BOX: dict[str, tuple[str, ...]] = {
     "rush_rec_yds": ("RUSH_YDS", "REC_YDS"),
     "kick_pts": ("KICK_PTS",),
     "kicking_points": ("KICK_PTS",),
+    "fg_made": ("KICK_FG",),
     "tackles": ("TACK_TOT",),
     "sacks": ("SACK",),
+    # Long / volume props — only map when the football cache has a real column.
+    # Do NOT map longest_completion→PASS_LONG or sacks_taken→PASS_SACKS until
+    # those cache fields are non-zero (currently empty / all-zero).
+    "longest_reception": ("REC_LONG",),
+    "longest_rush": ("RUSH_LONG",),
+    "rec_tgt": ("REC_TGT",),
+    "rec_targets": ("REC_TGT",),
+    "player_tds": ("RUSH_TD", "REC_TD"),
+    "anytime_tds": ("RUSH_TD", "REC_TD"),
+    "interceptions": ("PASS_INT",),
 }
 
 _SOCCER_BOX: dict[str, tuple[str, ...]] = {
@@ -483,6 +494,7 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
             "rush_att",
             "rush_attempts",
             "rush_rec_yds",
+            "longest_rush",
         }:
             att = (
                 pd.to_numeric(df["RUSH_ATT"], errors="coerce")
@@ -508,6 +520,9 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
             "rec_td",
             "rec_tds",
             "receiving_tds",
+            "rec_tgt",
+            "rec_targets",
+            "longest_reception",
         }:
             tgt = (
                 pd.to_numeric(df["REC_TGT"], errors="coerce")
@@ -531,6 +546,55 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
                 m = m | rec.fillna(0).gt(0)
             if yds is not None:
                 m = m | yds.fillna(0).gt(0)
+            return m | confirmed_zero
+        if p in {"fg_made", "kick_pts", "kicking_points"}:
+            pts = (
+                pd.to_numeric(df["KICK_PTS"], errors="coerce")
+                if "KICK_PTS" in df.columns
+                else None
+            )
+            fg = (
+                pd.to_numeric(df["KICK_FG"], errors="coerce")
+                if "KICK_FG" in df.columns
+                else None
+            )
+            xp = (
+                pd.to_numeric(df["KICK_XP"], errors="coerce")
+                if "KICK_XP" in df.columns
+                else None
+            )
+            m = pd.Series(False, index=df.index)
+            if pts is not None:
+                m = m | pts.fillna(0).gt(0)
+            if fg is not None:
+                m = m | fg.notna()
+            if xp is not None:
+                m = m | xp.fillna(0).gt(0)
+            return m | confirmed_zero
+        if p in {"player_tds", "anytime_tds"}:
+            # Offensive skill snap: rush or target/catch volume (not pass TD thrown).
+            rush = (
+                pd.to_numeric(df["RUSH_ATT"], errors="coerce")
+                if "RUSH_ATT" in df.columns
+                else None
+            )
+            tgt = (
+                pd.to_numeric(df["REC_TGT"], errors="coerce")
+                if "REC_TGT" in df.columns
+                else None
+            )
+            rec = (
+                pd.to_numeric(df["REC"], errors="coerce")
+                if "REC" in df.columns
+                else None
+            )
+            m = pd.Series(False, index=df.index)
+            if rush is not None:
+                m = m | rush.fillna(0).gt(0)
+            if tgt is not None:
+                m = m | tgt.fillna(0).gt(0)
+            if rec is not None:
+                m = m | rec.fillna(0).gt(0)
             return m | confirmed_zero
     if family in {"NBA", "WNBA", "CBB"}:
         if "minutes" in df.columns:
