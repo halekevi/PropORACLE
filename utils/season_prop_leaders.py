@@ -459,9 +459,11 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
             "pass_completions",
             "pass_int",
             "pass_ints",
+            "interceptions",
             "pass_rush_yds",
         }:
-            # PASS_ATT is often blank on older cache rows — accept yards/comps too.
+            # PASS_ATT notna (incl. 0) = recorded pass line on the card/box.
+            # Do not use PASS_YDS==0 alone — many non-QB rows are zero-filled.
             att = (
                 pd.to_numeric(df["PASS_ATT"], errors="coerce")
                 if "PASS_ATT" in df.columns
@@ -479,7 +481,7 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
             )
             m = pd.Series(False, index=df.index)
             if att is not None:
-                m = m | att.fillna(0).gt(0)
+                m = m | att.notna()
             if yds is not None:
                 m = m | yds.fillna(0).gt(0)
             if cmp_ is not None:
@@ -496,6 +498,8 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
             "rush_rec_yds",
             "longest_rush",
         }:
+            # RUSH_ATT notna (incl. 0) keeps PP-facing 0-yard games (e.g. White
+            # vs CIN). RUSH_YDS==0 with ATT NaN is a WR-style pad — skip those.
             att = (
                 pd.to_numeric(df["RUSH_ATT"], errors="coerce")
                 if "RUSH_ATT" in df.columns
@@ -508,7 +512,7 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
             )
             m = pd.Series(False, index=df.index)
             if att is not None:
-                m = m | att.fillna(0).gt(0)
+                m = m | att.notna()
             if yds is not None:
                 m = m | yds.fillna(0).abs().gt(0)
             return m | confirmed_zero
@@ -524,6 +528,7 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
             "rec_targets",
             "longest_reception",
         }:
+            # REC_TGT/REC notna (incl. 0) = recorded target/catch line.
             tgt = (
                 pd.to_numeric(df["REC_TGT"], errors="coerce")
                 if "REC_TGT" in df.columns
@@ -541,9 +546,9 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
             )
             m = pd.Series(False, index=df.index)
             if tgt is not None:
-                m = m | tgt.fillna(0).gt(0)
+                m = m | tgt.notna()
             if rec is not None:
-                m = m | rec.fillna(0).gt(0)
+                m = m | rec.notna()
             if yds is not None:
                 m = m | yds.fillna(0).gt(0)
             return m | confirmed_zero
@@ -572,7 +577,7 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
                 m = m | xp.fillna(0).gt(0)
             return m | confirmed_zero
         if p in {"player_tds", "anytime_tds"}:
-            # Offensive skill snap: rush or target/catch volume (not pass TD thrown).
+            # Offensive skill snap: recorded rush att or target/catch (incl. 0s).
             rush = (
                 pd.to_numeric(df["RUSH_ATT"], errors="coerce")
                 if "RUSH_ATT" in df.columns
@@ -590,11 +595,11 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
             )
             m = pd.Series(False, index=df.index)
             if rush is not None:
-                m = m | rush.fillna(0).gt(0)
+                m = m | rush.notna()
             if tgt is not None:
-                m = m | tgt.fillna(0).gt(0)
+                m = m | tgt.notna()
             if rec is not None:
-                m = m | rec.fillna(0).gt(0)
+                m = m | rec.notna()
             return m | confirmed_zero
     if family in {"NBA", "WNBA", "CBB"}:
         if "minutes" in df.columns:
