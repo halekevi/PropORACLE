@@ -52,13 +52,22 @@ def _first_col(df: pd.DataFrame, *names: str) -> pd.Series:
     return pd.Series(np.nan, index=df.index)
 
 
+def _unsupported_mask(df: pd.DataFrame) -> pd.Series:
+    """Period / 2H / prop rows must not get full-game L5 or line≈proj proxies."""
+    if "stat_status" not in df.columns:
+        return pd.Series(False, index=df.index)
+    st = df["stat_status"].astype(str).str.strip().str.upper()
+    return st.str.startswith("UNSUPPORTED")
+
+
 def _attach_boxscore_hit_rates(df: pd.DataFrame) -> pd.DataFrame:
     out = df.copy()
+    unsup = _unsupported_mask(out)
     hr5 = _first_col(out, "line_hit_rate_over_ou_5", "line_hit_rate_over_5")
     hr10 = _first_col(out, "line_hit_rate_over_ou_10", "line_hit_rate_over_10")
     hr10 = hr10.fillna(hr5)
     composite = (0.5 * hr5.fillna(0.5) + 0.5 * hr10.fillna(0.5)).clip(0.0, 1.0)
-    has_real = hr5.notna()
+    has_real = hr5.notna() & ~unsup
 
     if has_real.any():
         out.loc[has_real, "hit_rate"] = composite.loc[has_real]
@@ -88,10 +97,30 @@ def _attach_boxscore_hit_rates(df: pd.DataFrame) -> pd.DataFrame:
         out["stat_season_avg"] = seas
 
     proj = l5.fillna(l10).fillna(seas)
+    # Never fall back to the line itself for unsupported period/2H rows — that
+    # manufactures a fake 50/50 "hit" and a 0 gap on the Props Board.
     if "projection" not in out.columns:
-        out["projection"] = proj.where(proj.notna(), line)
+        out["projection"] = proj
     else:
         out["projection"] = _num(out["projection"]).where(_num(out["projection"]).notna(), proj)
+    out.loc[unsup, "projection"] = np.nan
+    for c in (
+        "l5_avg",
+        "l5_over",
+        "l5_under",
+        "last5_over",
+        "last5_under",
+        "l10_over",
+        "l10_under",
+        "hit_rate",
+        "composite_hit_rate",
+        "stat_last5_avg",
+        "stat_last10_avg",
+        "stat_season_avg",
+        "season_avg",
+    ):
+        if c in out.columns:
+            out.loc[unsup, c] = np.nan
 
     for c in _HIT_COLS:
         if c not in out.columns:
@@ -102,6 +131,7 @@ def _attach_boxscore_hit_rates(df: pd.DataFrame) -> pd.DataFrame:
 
 def _attach_proxy_hit_rates(df: pd.DataFrame) -> pd.DataFrame:
     out = _attach_boxscore_hit_rates(df)
+    unsup = _unsupported_mask(out)
     if out.get("hit_rate") is not None and pd.to_numeric(out["hit_rate"], errors="coerce").notna().any():
         return out
 
@@ -109,7 +139,7 @@ def _attach_proxy_hit_rates(df: pd.DataFrame) -> pd.DataFrame:
     proj = _first_col(out, "projection")
     over_proxy = np.where(line.notna() & proj.notna(), (proj >= line).astype(float), np.nan)
     over_proxy = pd.Series(over_proxy, index=out.index).clip(0.05, 0.95)
-    has_proxy = proj.notna() & line.notna()
+    has_proxy = proj.notna() & line.notna() & ~unsup
     if has_proxy.any():
         out.loc[has_proxy, "line_hit_rate_over_ou_5"] = over_proxy.loc[has_proxy]
         out.loc[has_proxy, "line_hit_rate_over_5"] = over_proxy.loc[has_proxy]

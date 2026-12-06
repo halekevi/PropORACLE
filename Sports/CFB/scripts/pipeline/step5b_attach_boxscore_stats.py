@@ -1208,6 +1208,39 @@ def main():
     if "espn_athlete_id" not in df.columns:
         df["espn_athlete_id"] = ""
 
+    # ── NFL 1H/1Q (and kin): whole board is period lines, cache is full-game ──
+    # Same lie as duration=2nd Half, but every row — skip box attach entirely.
+    def _period_board_tag(input_path: str, output_path: str, frame: pd.DataFrame) -> str:
+        import re as _re
+
+        hint = f"{input_path} {output_path}".replace("\\", "/").lower()
+        for tag in ("nfl1q", "nfl1h", "nfl2h", "nfl4q"):
+            if _re.search(rf"(?:^|/){tag}(?:/|$|_|\.)", hint):
+                return tag.upper()
+        for col in ("sport", "Sport", "League", "league"):
+            if col not in frame.columns:
+                continue
+            vals = {str(v).strip().upper() for v in frame[col].tolist() if str(v).strip()}
+            hit = vals & {"NFL1Q", "NFL1H", "NFL2H", "NFL4Q"}
+            if hit and not (vals & {"NFL", "NFLP"}):
+                return sorted(hit)[0]
+        return ""
+
+    period_tag = _period_board_tag(str(args.input), str(args.output), df)
+    if period_tag:
+        print(
+            f"  ⚠️  {period_tag} period board — skipping full-game ESPN box attach "
+            f"({len(df)} rows → UNSUPPORTED_PERIOD_BOARD)"
+        )
+        df["stat_status"] = "UNSUPPORTED_PERIOD_BOARD"
+        df["sport"] = period_tag
+        Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(args.output, index=False)
+        print(f"✅ Saved → {args.output} | rows={len(df)}")
+        print("stat_status breakdown:")
+        print(df["stat_status"].value_counts().to_string())
+        return
+
     # ── Flag 2nd-half props before any stat attachment ────────────────────────
     # ESPN boxscores are full-game only. Props with duration="2nd Half" need a
     # separate data source — attaching full-game stats produces wrong averages
