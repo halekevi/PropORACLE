@@ -10403,17 +10403,17 @@
     "date": "2026-12-05",
     "track": "high_prob_std_gob",
     "n_tickets": 8,
-    "wins": 2,
+    "wins": 5,
     "guarantees": 1,
-    "losses": 5,
-    "void_loss_ct": 3,
-    "win_rate": 0.375,
+    "losses": 2,
+    "void_loss_ct": 0,
+    "win_rate": 0.75,
     "avg_ev_predicted": 0.5619,
-    "net_per_10": -5.39,
-    "roi_pct": -53.86,
+    "net_per_10": 0.61,
+    "roi_pct": 6.14,
     "strong_tickets": {
       "count": 5,
-      "wins": 1
+      "wins": 4
     },
     "ok_tickets": {
       "count": 2,
@@ -10435,7 +10435,7 @@
     "wins": 0,
     "guarantees": 0,
     "losses": 4,
-    "void_loss_ct": 3,
+    "void_loss_ct": 1,
     "win_rate": 0.0,
     "avg_ev_predicted": 1.322,
     "net_per_10": -10.0,
