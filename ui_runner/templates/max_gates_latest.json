@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T06:05:51.199247-05:00",
+ "generated_at": "2026-12-07T10:59:35.704817-05:00",
  "legs": [
   {
    "sport": "NHL",
@@ -236,7 +236,7 @@
    "season_avg": 8.25,
    "l5": 5,
    "l5_vals": "8/9/8/9/12",
-   "own_off_rank": 17,
+   "own_off_rank": 15,
    "opp_def_rank": 2
   },
   {
@@ -253,7 +253,7 @@
    "season_avg": 8.25,
    "l5": 5,
    "l5_vals": "8/9/8/9/12",
-   "own_off_rank": 17,
+   "own_off_rank": 15,
    "opp_def_rank": 2
   },
   {
@@ -270,7 +270,7 @@
    "season_avg": 14.667,
    "l5": 5,
    "l5_vals": "15/5/26/20/31",
-   "own_off_rank": 13,
+   "own_off_rank": 12,
    "opp_def_rank": 2
   },
   {
@@ -281,6 +281,23 @@
    "pick_type": "Goblin",
    "side": "OVER",
    "line": 19.5,
+   "hold_hit": 83.9,
+   "hold_n": 56,
+   "gate": "L5 5/5",
+   "season_avg": 37.833,
+   "l5": 5,
+   "l5_vals": "33/38/22/35/30",
+   "own_off_rank": 3,
+   "opp_def_rank": 5
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-12-10",
+   "player": "Hunter Henry",
+   "prop": "receiving_yards",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 14.5,
    "hold_hit": 83.9,
    "hold_n": 56,
    "gate": "L5 5/5",
@@ -338,7 +355,7 @@
    "season_avg": 8.25,
    "l5": 5,
    "l5_vals": "8/9/8/9/12",
-   "own_off_rank": 17,
+   "own_off_rank": 15,
    "opp_def_rank": 2
   },
   {
@@ -355,7 +372,7 @@
    "season_avg": 8.25,
    "l5": 5,
    "l5_vals": "8/9/8/9/12",
-   "own_off_rank": 17,
+   "own_off_rank": 15,
    "opp_def_rank": 2
   },
   {
@@ -425,6 +442,23 @@
    "l5_vals": "0/0/0/0/1",
    "own_off_rank": 30,
    "opp_def_rank": 9
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-12-10",
+   "player": "Hunter Henry",
+   "prop": "receptions",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 3.5,
+   "hold_hit": 59.2,
+   "hold_n": 49,
+   "gate": "opp weak vs stat",
+   "season_avg": 3.417,
+   "l5": 4,
+   "l5_vals": "2/5/2/3/3",
+   "own_off_rank": 8,
+   "opp_def_rank": 1
   },
   {
    "sport": "SOCCER",
