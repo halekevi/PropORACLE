@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T16:56:10.023981-05:00",
+ "generated_at": "2026-12-07T17:08:36.486673-05:00",
  "legs": [
   {
    "sport": "NHL",
@@ -595,40 +595,6 @@
    "l5_vals": "84/62/21/85/37",
    "own_off_rank": 14,
    "opp_def_rank": 13
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-12-13",
-   "player": "George Kittle",
-   "prop": "receiving_yards",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 29.5,
-   "hold_hit": 82.0,
-   "hold_n": 89,
-   "gate": "L5 5/5",
-   "season_avg": 58.667,
-   "l5": 5,
-   "l5_vals": "58/55/34/74/58",
-   "own_off_rank": 18,
-   "opp_def_rank": 6
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-12-13",
-   "player": "George Kittle",
-   "prop": "receiving_yards",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 19.5,
-   "hold_hit": 82.0,
-   "hold_n": 89,
-   "gate": "L5 5/5",
-   "season_avg": 58.667,
-   "l5": 5,
-   "l5_vals": "58/55/34/74/58",
-   "own_off_rank": 18,
-   "opp_def_rank": 6
   },
   {
    "sport": "NFL",
