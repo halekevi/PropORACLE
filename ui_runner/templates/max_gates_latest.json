@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T02:16:34.400856-05:00",
+ "generated_at": "2026-12-07T05:58:57.288721-05:00",
  "legs": [
   {
    "sport": "NHL",
@@ -32,6 +32,40 @@
    "season_avg": 2.292,
    "l5": 5,
    "l5_vals": "5/5/3/2/3",
+   "own_off_rank": 2,
+   "opp_def_rank": 22
+  },
+  {
+   "sport": "NHL",
+   "date": "2026-12-07",
+   "player": "Jaden Schwartz",
+   "prop": "Shots On Goal",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 75.9,
+   "hold_n": 158,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp not strong vs stat",
+   "season_avg": 1.821,
+   "l5": 5,
+   "l5_vals": "1/1/4/2/3",
+   "own_off_rank": 2,
+   "opp_def_rank": 22
+  },
+  {
+   "sport": "NHL",
+   "date": "2026-12-07",
+   "player": "Devon Toews",
+   "prop": "Shots On Goal",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 75.9,
+   "hold_n": 158,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp not strong vs stat",
+   "season_avg": 2.036,
+   "l5": 5,
+   "l5_vals": "4/1/4/3/1",
    "own_off_rank": 2,
    "opp_def_rank": 22
   },
@@ -83,6 +117,23 @@
    "season_avg": 1.773,
    "l5": 5,
    "l5_vals": "1/1/1/1/2",
+   "own_off_rank": 16,
+   "opp_def_rank": 29
+  },
+  {
+   "sport": "NHL",
+   "date": "2026-12-07",
+   "player": "Boone Jenner",
+   "prop": "Shots On Goal",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 75.9,
+   "hold_n": 158,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp not strong vs stat",
+   "season_avg": 2.296,
+   "l5": 5,
+   "l5_vals": "3/3/2/3/2",
    "own_off_rank": 16,
    "opp_def_rank": 29
   },
@@ -152,7 +203,7 @@
    "l5": 1,
    "l5_vals": "2/1/3/2/2",
    "own_off_rank": 178,
-   "opp_def_rank": 49
+   "opp_def_rank": 48
   },
   {
    "sport": "CBB",
@@ -355,6 +406,23 @@
    "season_avg": 1.7,
    "l5": 3,
    "l5_vals": "0/1/0/2/5",
+   "own_off_rank": 30,
+   "opp_def_rank": 9
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-12-07",
+   "player": "Emanuel Wilson",
+   "prop": "receptions",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 0.5,
+   "hold_hit": 59.2,
+   "hold_n": 49,
+   "gate": "opp weak vs stat",
+   "season_avg": 0.545,
+   "l5": 4,
+   "l5_vals": "0/0/0/0/1",
    "own_off_rank": 30,
    "opp_def_rank": 9
   },
