@@ -1474,11 +1474,27 @@ def merge_web_payload(
             print(f"web scrub: dropped stale period group {name!r} (no dated step8 for {date})")
     out = dict(main_payload) if main_payload else {}
     out.update({k: v for k, v in g70.items() if k != "groups"})
-    out["groups"] = g70_groups + mixer
 
     def _is_g70_name(name: object) -> bool:
         n = str(name or "")
         return ("Goblin-70" in n) or ("YOLO Goblin" in n)
+
+    # When the keep-gate pool is empty, still reserve a Goblin-70 header so
+    # Publish-LiveSite dual-card (G70 + mixer) can ship. Empty tickets[] is fine.
+    if mixer and not any(_is_g70_name(g.get("group_name")) for g in g70_groups):
+        g70_groups = [
+            {
+                "group_name": "X-Sport Goblin-70 Power 3",
+                "n_legs": 3,
+                "power_payout": None,
+                "flex_payout": None,
+                "tickets": [],
+                "empty_pool": True,
+                "note": "No Goblin-70 legs cleared gates tonight — mixer only below.",
+            }
+        ] + list(g70_groups)
+
+    out["groups"] = g70_groups + mixer
 
     has_g70 = any(_is_g70_name(g.get("group_name")) for g in g70_groups)
     has_mixer = bool(mixer)
