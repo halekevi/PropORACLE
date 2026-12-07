@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "generated_at": "2026-12-07T11:15:14-05:00",
+  "generated_at": "2026-12-07T16:55:04-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-11-30T10:32:12-05:00",
@@ -895,8 +895,213 @@
       "window": "10:30",
       "n_props": 64,
       "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-07T14:00:12-05:00",
+      "window": "14:00",
+      "n_props": 4063,
+      "n_moved": 282
+    },
+    {
+      "fetched_at": "2026-12-07T16:30:19-05:00",
+      "window": "4:30",
+      "n_props": 4077,
+      "n_moved": 138
+    },
+    {
+      "fetched_at": "2026-12-07T16:30:26-05:00",
+      "window": "4:30",
+      "n_props": 233,
+      "n_moved": 1
+    },
+    {
+      "fetched_at": "2026-12-07T16:30:33-05:00",
+      "window": "4:30",
+      "n_props": 361,
+      "n_moved": 12
+    },
+    {
+      "fetched_at": "2026-12-07T16:30:42-05:00",
+      "window": "4:30",
+      "n_props": 1019,
+      "n_moved": 14
+    },
+    {
+      "fetched_at": "2026-12-07T16:30:48-05:00",
+      "window": "4:30",
+      "n_props": 212,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-07T16:31:11-05:00",
+      "window": "4:30",
+      "n_props": 3083,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-07T16:31:30-05:00",
+      "window": "4:30",
+      "n_props": 2490,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-07T16:32:31-05:00",
+      "window": "4:30",
+      "n_props": 218,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-07T16:33:08-05:00",
+      "window": "4:30",
+      "n_props": 202,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-07T16:33:35-05:00",
+      "window": "4:30",
+      "n_props": 964,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-07T16:33:41-05:00",
+      "window": "4:30",
+      "n_props": 5,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-07T16:36:40-05:00",
+      "window": "4:30",
+      "n_props": 75,
+      "n_moved": 0
     }
   ],
-  "payout_scrapes": [],
+  "payout_scrapes": [
+    {
+      "window": "14:02",
+      "n_scrapes": 1,
+      "median_power_x": 4.5,
+      "min_power_x": 4.5,
+      "max_power_x": 4.5,
+      "first_captured_at": "2026-12-07T14:02:13-05:00",
+      "last_captured_at": "2026-12-07T14:02:13-05:00"
+    },
+    {
+      "window": "14:09",
+      "n_scrapes": 1,
+      "median_power_x": 6.75,
+      "min_power_x": 6.75,
+      "max_power_x": 6.75,
+      "first_captured_at": "2026-12-07T14:09:35-05:00",
+      "last_captured_at": "2026-12-07T14:09:35-05:00"
+    },
+    {
+      "window": "14:11",
+      "n_scrapes": 1,
+      "median_power_x": 4.5,
+      "min_power_x": 4.5,
+      "max_power_x": 4.5,
+      "first_captured_at": "2026-12-07T14:11:18-05:00",
+      "last_captured_at": "2026-12-07T14:11:18-05:00"
+    },
+    {
+      "window": "14:13",
+      "n_scrapes": 1,
+      "median_power_x": 4.0,
+      "min_power_x": 4.0,
+      "max_power_x": 4.0,
+      "first_captured_at": "2026-12-07T14:13:05-05:00",
+      "last_captured_at": "2026-12-07T14:13:05-05:00"
+    },
+    {
+      "window": "14:18",
+      "n_scrapes": 1,
+      "median_power_x": 6.75,
+      "min_power_x": 6.75,
+      "max_power_x": 6.75,
+      "first_captured_at": "2026-12-07T14:18:08-05:00",
+      "last_captured_at": "2026-12-07T14:18:08-05:00"
+    },
+    {
+      "window": "14:21",
+      "n_scrapes": 1,
+      "median_power_x": 4.75,
+      "min_power_x": 4.75,
+      "max_power_x": 4.75,
+      "first_captured_at": "2026-12-07T14:21:41-05:00",
+      "last_captured_at": "2026-12-07T14:21:41-05:00"
+    },
+    {
+      "window": "14:26",
+      "n_scrapes": 1,
+      "median_power_x": 7.0,
+      "min_power_x": 7.0,
+      "max_power_x": 7.0,
+      "first_captured_at": "2026-12-07T14:26:54-05:00",
+      "last_captured_at": "2026-12-07T14:26:54-05:00"
+    },
+    {
+      "window": "14:28",
+      "n_scrapes": 1,
+      "median_power_x": 5.5,
+      "min_power_x": 5.5,
+      "max_power_x": 5.5,
+      "first_captured_at": "2026-12-07T14:28:35-05:00",
+      "last_captured_at": "2026-12-07T14:28:35-05:00"
+    },
+    {
+      "window": "14:30",
+      "n_scrapes": 1,
+      "median_power_x": 3.75,
+      "min_power_x": 3.75,
+      "max_power_x": 3.75,
+      "first_captured_at": "2026-12-07T14:30:20-05:00",
+      "last_captured_at": "2026-12-07T14:30:20-05:00"
+    },
+    {
+      "window": "14:32",
+      "n_scrapes": 1,
+      "median_power_x": 10.0,
+      "min_power_x": 10.0,
+      "max_power_x": 10.0,
+      "first_captured_at": "2026-12-07T14:32:49-05:00",
+      "last_captured_at": "2026-12-07T14:32:49-05:00"
+    },
+    {
+      "window": "14:38",
+      "n_scrapes": 1,
+      "median_power_x": 4.5,
+      "min_power_x": 4.5,
+      "max_power_x": 4.5,
+      "first_captured_at": "2026-12-07T14:38:53-05:00",
+      "last_captured_at": "2026-12-07T14:38:53-05:00"
+    },
+    {
+      "window": "14:41",
+      "n_scrapes": 1,
+      "median_power_x": 13.0,
+      "min_power_x": 13.0,
+      "max_power_x": 13.0,
+      "first_captured_at": "2026-12-07T14:41:22-05:00",
+      "last_captured_at": "2026-12-07T14:41:22-05:00"
+    },
+    {
+      "window": "14:43",
+      "n_scrapes": 1,
+      "median_power_x": 5.25,
+      "min_power_x": 5.25,
+      "max_power_x": 5.25,
+      "first_captured_at": "2026-12-07T14:43:58-05:00",
+      "last_captured_at": "2026-12-07T14:43:58-05:00"
+    },
+    {
+      "window": "14:46",
+      "n_scrapes": 1,
+      "median_power_x": 10.5,
+      "min_power_x": 10.5,
+      "max_power_x": 10.5,
+      "first_captured_at": "2026-12-07T14:46:04-05:00",
+      "last_captured_at": "2026-12-07T14:46:04-05:00"
+    }
+  ],
   "note": "N-correct / To Win only. Line pulls from line_history.db; payouts from CDP jsonl."
 }
