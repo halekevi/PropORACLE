@@ -4,10 +4,20 @@ from __future__ import annotations
 from utils.season_prop_leaders import (
     PlayerSeasonStat,
     _consistency,
+    _fold,
     annotate_rows,
     leader_flag,
     strip_full_game_proxy_period_stats,
 )
+
+
+def test_fold_strips_diacritics_to_ascii_base():
+    # Board names often keep accents; box logs are ASCII. Old fold dropped
+    # the base letter (Dončić → lukadoni) and left Sea as n/a.
+    assert _fold("Luka Dončić") == _fold("Luka Doncic") == "lukadoncic"
+    assert _fold("Alperen Şengün") == _fold("Alperen Sengun") == "alperensengun"
+    assert _fold("Alexis Lafrenière") == "alexislafreniere"
+    assert _fold("Jonathan Lekkerimäki") == "jonathanlekkerimaki"
 
 
 def test_leader_flag_bands():

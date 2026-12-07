@@ -18,6 +18,7 @@ from __future__ import annotations
 import math
 import re
 import sqlite3
+import unicodedata
 from dataclasses import dataclass
 from datetime import datetime
 from functools import lru_cache
@@ -44,7 +45,14 @@ _FOLD_RE = re.compile(r"[^a-z0-9]+")
 
 
 def _fold(s: object) -> str:
-    return _FOLD_RE.sub("", str(s or "").lower())
+    """ASCII fold for name join (Dončić→doncic, Şengün→sengun, Lafrenière→lafreniere).
+
+    Plain ``[^a-z0-9]`` stripping without NFKD drops the base letters too
+    (čić→∅ → lukadoni), so board diacritics never hit ASCII box names.
+    """
+    text = unicodedata.normalize("NFKD", str(s or ""))
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return _FOLD_RE.sub("", text.lower())
 
 
 def _f(raw: object) -> float | None:
