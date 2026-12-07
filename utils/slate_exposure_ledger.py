@@ -297,6 +297,10 @@ def trim_payload_slate_exposure(
         if not isinstance(g, dict):
             continue
         gname = str(g.get("group_name") or "")
+        # Preserve empty Goblin-70 header stubs (dual-card nights with 0 keep legs).
+        if g.get("empty_pool") and ("goblin-70" in gname.lower() or "yolo" in gname.lower()):
+            new_groups.append(dict(g))
+            continue
         kept: list[dict] = []
         for t in g.get("tickets") or []:
             if not isinstance(t, dict):

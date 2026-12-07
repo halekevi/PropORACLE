@@ -11057,6 +11057,13 @@ def scrub_payload_construction_hygiene(payload: dict) -> dict:
         if not isinstance(g, dict):
             continue
         gname = str(g.get("group_name") or "")
+        # Keep empty Goblin-70 header stubs so dual-card publish can ship
+        # nights with zero keep-gate legs above the mixer.
+        if g.get("empty_pool") and (
+            "GOBLIN-70" in gname.upper() or "YOLO" in gname.upper()
+        ):
+            new_groups.append(dict(g))
+            continue
         kept: list[dict] = []
         for t in g.get("tickets") or []:
             if not isinstance(t, dict):
@@ -11116,6 +11123,12 @@ def trim_payload_max_slips_per_player(
     dropped = 0
     for g in out.get("groups") or []:
         if not isinstance(g, dict):
+            continue
+        gname = str(g.get("group_name") or "")
+        if g.get("empty_pool") and (
+            "GOBLIN-70" in gname.upper() or "YOLO" in gname.upper()
+        ):
+            new_groups.append(dict(g))
             continue
         kept: list[dict] = []
         for t in g.get("tickets") or []:
