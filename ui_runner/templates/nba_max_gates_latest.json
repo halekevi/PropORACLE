@@ -1,7 +1,17 @@
 {
  "slate": "2026-12-07",
- "generated_at": "2026-12-07 03:17:29 UTC",
+ "generated_at": "2026-12-07 03:25:15 UTC",
  "legs": [
+  {
+   "player": "Day'Ron Sharpe",
+   "prop": "Steals",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 81.6,
+   "hold_n": 38,
+   "gate": "L5 4+ \u00b7 L10 8+ \u00b7 team not weak at stat \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
   {
    "player": "Zion Williamson",
    "prop": "Pts+Rebs+Asts",
@@ -103,6 +113,56 @@
    "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
   },
   {
+   "player": "Yaxel Lendeborg",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 4.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
+   "player": "Draymond Green",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 2.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
+   "player": "Brandin Podziemski",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 2.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
+   "player": "De'Anthony Melton",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 1.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
+   "player": "Stephen Curry",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 1.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
    "player": "Jeremiah Fears",
    "prop": "Assists",
    "pick_type": "Goblin",
@@ -193,6 +253,16 @@
    "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
   },
   {
+   "player": "Trey Murphy III",
+   "prop": "Pts+Rebs",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 14.5,
+   "hold_hit": 75.7,
+   "hold_n": 103,
+   "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
    "player": "Jalen Smith",
    "prop": "Pts+Rebs",
    "pick_type": "Goblin",
@@ -228,6 +298,26 @@
    "pick_type": "Standard",
    "side": "OVER",
    "line": 2.5,
+   "hold_hit": 60.7,
+   "hold_n": 28,
+   "gate": "L5 4+ \u00b7 team strong at stat"
+  },
+  {
+   "player": "Noah Clowney",
+   "prop": "3-PT Made",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 1.5,
+   "hold_hit": 60.7,
+   "hold_n": 28,
+   "gate": "L5 4+ \u00b7 team strong at stat"
+  },
+  {
+   "player": "Noa Essengue",
+   "prop": "3-PT Made",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 0.5,
    "hold_hit": 60.7,
    "hold_n": 28,
    "gate": "L5 4+ \u00b7 team strong at stat"
