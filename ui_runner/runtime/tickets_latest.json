@@ -1703,9 +1703,13 @@
             "audit_all_hit_x": 6.0,
             "entry_10_to_win_sweep": 16.0,
             "payout_confidence_score": 1.3718,
-            "payout_source": "pending_live",
+            "payout_source": "live_cdp",
             "ev_formula": "EV = P(all)*1.60 - 1.0",
-            "model_min_payout_x": 1.6
+            "model_min_payout_x": 1.6,
+            "power_min_x": 1.6,
+            "display_min_x": 1.6,
+            "power_first_x": 6.0,
+            "captured_at": "2026-12-08T17:10:39-05:00"
           },
           "p_win": 0.373248,
           "expected_wins_per_100": 37.3,
@@ -1713,7 +1717,8 @@
           "run_id": "20261208_024654_681377",
           "first_seen_run_id": "20261208_024654_681377",
           "run_archived_at": "2026-12-08T02:46:54.686197+00:00",
-          "playable": true
+          "playable": true,
+          "display_min_x": 1.6
         },
         {
           "web_group_name": "STRONG 3-Leg",
