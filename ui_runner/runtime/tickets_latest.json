@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08 02:52:06 UTC",
+  "generated_at": "2026-12-08 03:23:10 UTC",
   "date": "2026-12-08",
   "tennis_date": "2026-12-08",
   "filters": {
@@ -5169,9 +5169,10 @@
   "run_archived_at": "2026-12-08T02:46:54.686197+00:00",
   "grade_pool": true,
   "run_ids": [
-    "20261208_024654_681377"
+    "20261208_024654_681377",
+    "20261208_032025_065978"
   ],
-  "latest_run_id": "20261208_024654_681377",
+  "latest_run_id": "20261208_032025_065978",
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "step8_root": "H:\\PropORACLE_main_cp",
   "pool": {
