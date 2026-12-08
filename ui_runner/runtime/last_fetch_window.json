@@ -1,48 +1,31 @@
 {
   "date": "2026-12-08",
-  "window": "9PM",
-  "generated_at": "2026-12-07T23:22:41-05:00",
-  "n_pulls_this_window": 6,
-  "n_moved_this_window": 3,
-  "n_moved_from_initial": 3,
+  "window": "1AM",
+  "generated_at": "2026-12-08T02:09:41-05:00",
+  "n_pulls_this_window": 9,
+  "n_moved_this_window": 25,
+  "n_moved_from_initial": 28,
   "is_initial_stamp": false,
   "force_payout": true,
   "rebuild_tickets": true,
   "new_by_sport": {
     "NBA": {
-      "new_rows": 1389,
-      "new_prop_types": [
-        "3-PT Made",
-        "Assists",
-        "Blks+Stls",
-        "Blocked Shots",
-        "Double-Double",
-        "Points",
-        "Pts+Asts",
-        "Pts+Rebs",
-        "Pts+Rebs+Asts",
-        "Rebounds",
-        "Rebs+Asts",
-        "Steals",
-        "Triple-Double",
-        "Turnovers"
-      ]
+      "new_rows": 481,
+      "new_prop_types": []
     },
     "NBA1Q": {
-      "new_rows": 158,
-      "new_prop_types": [
-        "Assists",
-        "Points",
-        "Rebounds"
-      ]
+      "new_rows": 13,
+      "new_prop_types": []
     },
     "NHL": {
-      "new_rows": 1591,
+      "new_rows": 497,
       "new_prop_types": [
-        "Assists",
-        "Goals",
-        "Points",
-        "Shots On Goal"
+        "Blocked Shots",
+        "Faceoffs Won",
+        "Hits",
+        "Plus/Minus",
+        "Power Play Points",
+        "Time On Ice"
       ]
     },
     "SOCCER": {
@@ -52,13 +35,12 @@
   },
   "sport_rebuild_triggered": [
     "NBA",
-    "NBA1Q",
     "NHL"
   ],
   "sport_rebuild_enabled": [
     "TENNIS"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-12-07T21:56:46-05:00",
+  "latest_fetched_at": "2026-12-08T01:28:29-05:00",
   "initial_fetched_at": "2026-12-07T16:31:11-05:00"
 }
