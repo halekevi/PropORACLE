@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T22:24:09.380878-05:00",
+ "generated_at": "2026-12-07T23:23:29.115983-05:00",
  "legs": [
   {
    "sport": "NHL",
@@ -123,23 +123,6 @@
   {
    "sport": "NHL",
    "date": "2026-12-08",
-   "player": "Pavel Zacha",
-   "prop": "Shots On Goal",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 0.5,
-   "hold_hit": 76.1,
-   "hold_n": 159,
-   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp not strong vs stat",
-   "season_avg": 1.692,
-   "l5": 5,
-   "l5_vals": "2/1/2/3/1",
-   "own_off_rank": 21,
-   "opp_def_rank": 14
-  },
-  {
-   "sport": "NHL",
-   "date": "2026-12-08",
    "player": "Erik Karlsson",
    "prop": "Shots On Goal",
    "pick_type": "Goblin",
@@ -165,9 +148,9 @@
    "hold_hit": 76.1,
    "hold_n": 159,
    "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp not strong vs stat",
-   "season_avg": 2.292,
+   "season_avg": 2.32,
    "l5": 5,
-   "l5_vals": "5/5/3/2/3",
+   "l5_vals": "3/5/5/3/2",
    "own_off_rank": 2,
    "opp_def_rank": 25
   },
@@ -182,26 +165,26 @@
    "hold_hit": 76.1,
    "hold_n": 159,
    "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp not strong vs stat",
-   "season_avg": 2.321,
+   "season_avg": 2.31,
    "l5": 5,
-   "l5_vals": "2/2/3/4/5",
+   "l5_vals": "2/2/2/3/4",
    "own_off_rank": 2,
    "opp_def_rank": 25
   },
   {
    "sport": "NHL",
    "date": "2026-12-08",
-   "player": "Devon Toews",
+   "player": "Cale Makar",
    "prop": "Shots On Goal",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 0.5,
+   "line": 1.5,
    "hold_hit": 76.1,
    "hold_n": 159,
    "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp not strong vs stat",
-   "season_avg": 2.036,
+   "season_avg": 3.04,
    "l5": 5,
-   "l5_vals": "4/1/4/3/1",
+   "l5_vals": "7/4/2/4/4",
    "own_off_rank": 2,
    "opp_def_rank": 25
   },
@@ -390,7 +373,7 @@
    "l5": 4,
    "l5_vals": "1/0/1/2/0",
    "own_off_rank": 10,
-   "opp_def_rank": 187
+   "opp_def_rank": 189
   },
   {
    "sport": "CBB",
@@ -423,7 +406,7 @@
    "season_avg": 14.6,
    "l5": 3,
    "l5_vals": "14/16/17/14/22",
-   "own_off_rank": 181,
+   "own_off_rank": 182,
    "opp_def_rank": 57
   },
   {
@@ -440,8 +423,8 @@
    "season_avg": 17.8,
    "l5": 2,
    "l5_vals": "18/20/25/15/24",
-   "own_off_rank": 227,
-   "opp_def_rank": 56
+   "own_off_rank": 231,
+   "opp_def_rank": 55
   },
   {
    "sport": "CBB",
@@ -457,8 +440,8 @@
    "season_avg": 17.4,
    "l5": 3,
    "l5_vals": "20/14/12/17/8",
-   "own_off_rank": 227,
-   "opp_def_rank": 56
+   "own_off_rank": 231,
+   "opp_def_rank": 55
   },
   {
    "sport": "CBB",
@@ -474,8 +457,8 @@
    "season_avg": 12.1,
    "l5": 2,
    "l5_vals": "13/15/15/12/20",
-   "own_off_rank": 202,
-   "opp_def_rank": 54
+   "own_off_rank": 203,
+   "opp_def_rank": 53
   },
   {
    "sport": "CBB",
@@ -491,8 +474,8 @@
    "season_avg": 12.3,
    "l5": 4,
    "l5_vals": "17/9/8/8/6",
-   "own_off_rank": 202,
-   "opp_def_rank": 54
+   "own_off_rank": 203,
+   "opp_def_rank": 53
   },
   {
    "sport": "CBB",
@@ -508,7 +491,7 @@
    "season_avg": 5.429,
    "l5": 1,
    "l5_vals": "7/9/6/6/3",
-   "own_off_rank": 52,
+   "own_off_rank": 51,
    "opp_def_rank": 2
   },
   {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08 03:23:10 UTC",
+  "generated_at": "2026-12-08 03:43:48 UTC",
   "date": "2026-12-08",
   "tennis_date": "2026-12-08",
   "filters": {
@@ -156,7 +156,7 @@
             "p_all_win": 0.444,
             "p_miss_1": 0.0,
             "ev": 0.022,
-            "recommendation": "HOLD",
+            "recommendation": "MARGINAL",
             "entry_10_to_win_guarantee": 23.0,
             "entry_20_to_win_guarantee": 46.0,
             "audit_all_hit_x": 2.3,
@@ -167,7 +167,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "MARGINAL"
         }
       ]
     },
@@ -311,7 +312,7 @@
             "p_all_win": 0.444,
             "p_miss_1": 0.0,
             "ev": 0.022,
-            "recommendation": "HOLD",
+            "recommendation": "MARGINAL",
             "entry_10_to_win_guarantee": 23.0,
             "entry_20_to_win_guarantee": 46.0,
             "audit_all_hit_x": 2.3,
@@ -322,7 +323,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "MARGINAL"
         }
       ]
     },
@@ -4341,33 +4343,38 @@
           "cold_legs": 0,
           "payout": {
             "ticket_type": "power",
-            "payout": 1.0414,
-            "min_guarantee": 1.0414,
-            "min_payout_x": 1.0414,
+            "payout": 1.2,
+            "min_guarantee": 1.2,
+            "min_payout_x": 1.2,
             "min_guarantee_adjustment": 0.9918,
             "payout_adjustment": 1.0,
             "p_all_win": 0.9025,
             "p_miss_1": 0.095,
-            "ev": -0.0601,
-            "recommendation": "SKIP",
-            "entry_10_to_win_guarantee": 10.41,
-            "entry_20_to_win_guarantee": 20.83,
-            "sweep_payout": 1.0414,
-            "sweep_payout_x": 1.0414,
+            "ev": 0.083,
+            "recommendation": "MARGINAL",
+            "entry_10_to_win_guarantee": 12.0,
+            "entry_20_to_win_guarantee": 24.0,
+            "sweep_payout": 1.2,
+            "sweep_payout_x": 1.2,
             "audit_all_hit_x": 1.05,
-            "entry_10_to_win_sweep": 10.41,
+            "entry_10_to_win_sweep": 12.0,
             "payout_confidence_score": 0.9399,
-            "payout_source": "pending_live",
-            "ev_formula": "EV = P(all)*1.04 - 1.0",
-            "model_min_payout_x": 1.0414
+            "payout_source": "live_cdp",
+            "ev_formula": "EV = P(all)*1.20 - 1.0",
+            "model_min_payout_x": 1.0414,
+            "power_min_x": 1.2,
+            "display_min_x": 1.2,
+            "power_first_x": 3.0,
+            "captured_at": "2026-12-07T22:59:47-05:00"
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
-          "empirical_recommendation": "SKIP",
+          "empirical_recommendation": "MARGINAL",
           "run_id": "20261208_024654_681377",
           "first_seen_run_id": "20261208_024654_681377",
           "run_archived_at": "2026-12-08T02:46:54.686197+00:00",
-          "playable": true
+          "playable": true,
+          "display_min_x": 1.2
         }
       ],
       "hot_legs": 2,
@@ -4843,20 +4850,20 @@
   "hot_legs": 11,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 1.4,
-    "ok": 1.15,
-    "marginal": 1.0
+    "strong": 0.4296,
+    "ok": 0.30354,
+    "marginal": 0.022
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.4296,
+      "ok": 0.30354,
+      "marginal": 0.022
     },
     "3": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.4296,
+      "ok": 0.3543,
+      "marginal": 0.022
     }
   },
   "tier_ev_percentiles": {
@@ -4879,7 +4886,7 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 0,
+    "legs_checked": 24,
     "failed_goblin": 0,
     "failed_tier": 0,
     "failed_streak": 0
