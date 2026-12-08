@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07 11:00:21 UTC",
+  "generated_at": "2026-12-08 06:53:34 UTC",
   "layout": "graded_props/graded_props_<YYYY-MM-DD>.json",
   "raw_base": "https://raw.githubusercontent.com/halekevi/PropORACLE/graded-data/graded_props",
   "dates": [
@@ -158,7 +158,8 @@
     "2026-12-03",
     "2026-12-04",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-07"
   ],
-  "n": 156
+  "n": 157
 }
