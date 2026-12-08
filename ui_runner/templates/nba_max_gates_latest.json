@@ -1,6 +1,6 @@
 {
  "slate": "2026-12-08",
- "generated_at": "2026-12-08 07:50:09 UTC",
+ "generated_at": "2026-12-08 11:19:59 UTC",
  "legs": [
   {
    "player": "Derrick White",
@@ -53,6 +53,16 @@
    "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
   },
   {
+   "player": "Payton Pritchard",
+   "prop": "Pts+Rebs+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 15.5,
+   "hold_hit": 79.0,
+   "hold_n": 124,
+   "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
    "player": "Derrick White",
    "prop": "Pts+Rebs+Asts",
    "pick_type": "Goblin",
@@ -63,31 +73,11 @@
    "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
   },
   {
-   "player": "Payton Pritchard",
-   "prop": "Pts+Rebs+Asts",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 14.5,
-   "hold_hit": 79.0,
-   "hold_n": 124,
-   "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
-  },
-  {
    "player": "Neemias Queta",
    "prop": "Pts+Rebs+Asts",
    "pick_type": "Goblin",
    "side": "OVER",
    "line": 11.5,
-   "hold_hit": 79.0,
-   "hold_n": 124,
-   "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
-  },
-  {
-   "player": "Baylor Scheierman",
-   "prop": "Pts+Rebs+Asts",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 4.5,
    "hold_hit": 79.0,
    "hold_n": 124,
    "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
@@ -187,7 +177,7 @@
    "prop": "Pts+Asts",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 6.5,
+   "line": 7.5,
    "hold_hit": 76.5,
    "hold_n": 85,
    "gate": "L5 5/5 \u00b7 L10 8+ \u00b7 opp not strong vs stat"
@@ -197,7 +187,7 @@
    "prop": "Pts+Asts",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 5.5,
+   "line": 6.5,
    "hold_hit": 76.5,
    "hold_n": 85,
    "gate": "L5 5/5 \u00b7 L10 8+ \u00b7 opp not strong vs stat"
@@ -248,6 +238,16 @@
    "pick_type": "Goblin",
    "side": "OVER",
    "line": 9.5,
+   "hold_hit": 75.7,
+   "hold_n": 103,
+   "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Mitchell Robinson",
+   "prop": "Pts+Rebs",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 6.5,
    "hold_hit": 75.7,
    "hold_n": 103,
    "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"

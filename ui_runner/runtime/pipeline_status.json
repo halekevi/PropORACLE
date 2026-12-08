@@ -2,28 +2,28 @@
   "nba": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-08 06:51:45",
+      "modified": "2026-12-08 11:17:38",
       "no_slate": false
     }
   },
   "nba1h": {
     "slate": {
-      "exists": false,
-      "modified": "",
-      "no_slate": true
+      "exists": true,
+      "modified": "2026-12-08 11:17:38",
+      "no_slate": false
     }
   },
   "nba1q": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-08 06:51:45",
+      "modified": "2026-12-08 11:17:38",
       "no_slate": false
     }
   },
   "cbb": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-08 06:51:45",
+      "modified": "2026-12-08 11:17:38",
       "no_slate": false
     }
   },
@@ -37,14 +37,14 @@
   "nhl": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-08 06:51:45",
+      "modified": "2026-12-08 11:17:38",
       "no_slate": false
     }
   },
   "soccer": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-08 06:51:45",
+      "modified": "2026-12-08 11:17:38",
       "no_slate": false
     }
   },
@@ -58,7 +58,7 @@
   "nfl": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-08 06:51:45",
+      "modified": "2026-12-08 11:17:38",
       "no_slate": false
     }
   },
@@ -100,7 +100,7 @@
   "combined": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-08 06:51:45",
+      "modified": "2026-12-08 11:17:38",
       "no_slate": false
     }
   }
