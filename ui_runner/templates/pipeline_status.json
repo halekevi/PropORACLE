@@ -23,7 +23,7 @@
   "cbb": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-09 14:18:49",
+      "modified": "2026-12-09 15:39:23",
       "no_slate": false
     }
   },
@@ -37,14 +37,14 @@
   "nhl": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-09 14:18:49",
+      "modified": "2026-12-09 15:39:23",
       "no_slate": false
     }
   },
   "soccer": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-09 14:18:49",
+      "modified": "2026-12-09 15:39:23",
       "no_slate": false
     }
   },
@@ -65,7 +65,7 @@
   "tennis": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-09 14:18:49",
+      "modified": "2026-12-09 15:39:23",
       "no_slate": false
     }
   },
@@ -100,7 +100,7 @@
   "combined": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-09 14:18:49",
+      "modified": "2026-12-09 15:39:23",
       "no_slate": false
     }
   }
