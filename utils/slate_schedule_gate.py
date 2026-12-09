@@ -895,10 +895,10 @@ def filter_payload_to_espn_schedule(
                     "opp": str(hit_leg.get("opp") or hit_leg.get("board_opponent") or ""),
                     "reason": hit,
                     "slate": slate,
-                    "espn_games": espn_by_sport.get(rec_sport)
-                    or espn_by_sport.get("NBA")
-                    or espn_by_sport.get("SOCCER")
-                    or [],
+                    # Sport's own board only. An empty list is real (no NFL games
+                    # that day). Do not fall through to soccer/NBA — that list is
+                    # falsy and was printing another league next to the block.
+                    "espn_games": _espn_labels_for_sport(espn_by_sport, rec_sport),
                 }
                 blocked_rows.append(rec)
                 board_s = ", ".join((rec["espn_games"] or [])[:8])
@@ -928,6 +928,29 @@ def _game_labels(games: set[frozenset[str]]) -> list[str]:
         elif g:
             labels.append("@".join(sorted(str(x) for x in g)[:2]))
     return sorted(set(labels))
+
+
+def _espn_labels_for_sport(espn_by_sport: dict[str, list[str]], sport: str) -> list[str]:
+    """Labels for this sport's scoreboard. Empty stays empty.
+
+    Period slates share the parent league board. A missing key is not another
+    sport's games.
+    """
+    sp = sport_family(sport)
+    if sp in espn_by_sport:
+        return list(espn_by_sport.get(sp) or [])
+    parent = ""
+    if sp in {"NBA1Q", "NBA1H"}:
+        parent = "NBA"
+    elif sp in {"WNBA1Q", "WNBA1H"}:
+        parent = "WNBA"
+    elif sp == "NFLP":
+        parent = "NFL"
+    elif sp == "CFB1H":
+        parent = "CFB"
+    if parent and parent in espn_by_sport:
+        return list(espn_by_sport.get(parent) or [])
+    return []
 
 
 def _espn_board_labels(

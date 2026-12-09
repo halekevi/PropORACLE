@@ -165,29 +165,11 @@ def extra_match_dates_for_sport(sport: str, args) -> list[str]:
         nxt = default_day_ahead_match_date(target)
         if nxt and nxt != target and nxt not in extras:
             extras.append(nxt)
-    # NFL week board tips Thu / Sun / Mon (sometimes Tue). Keep a 7-day horizon
-    # so Sat publish does not drop Sunday–Thursday games (NFL / NFL1Q / NFL1H).
-    if su in {"NFL", "NFL1Q", "NFL1H"} and target:
-        try:
-            base = datetime.strptime(target, "%Y-%m-%d").date()
-        except ValueError:
-            base = None
-        if base is not None:
-            for i in range(1, 8):
-                nxt = (base + timedelta(days=i)).strftime("%Y-%m-%d")
-                if nxt not in extras:
-                    extras.append(nxt)
-    # CFB midweek boards are mostly Fri/Sat tips; keep today..+2 like step6.
-    if su in {"CFB", "CFB1H"} and target:
-        try:
-            base = datetime.strptime(target, "%Y-%m-%d").date()
-        except ValueError:
-            base = None
-        if base is not None:
-            for i in (1, 2):
-                nxt = (base + timedelta(days=i)).strftime("%Y-%m-%d")
-                if nxt not in extras:
-                    extras.append(nxt)
+    # NFL and CFB boards are fetched a few days ahead (Thu/Sun/Mon, Fri/Sat).
+    # The ticket pool for --date keeps that calendar day only. Day-ahead
+    # already sets --date to the day being ticketed, so Thursday's card is
+    # built on Wednesday night with date=Thursday. A Wednesday card must not
+    # carry Sunday legs.
     return extras
 
 
@@ -17193,6 +17175,12 @@ CORE_PIPELINE_RECIPES: dict[str, list[dict[str, object]]] = {
         {"structure": "flex", "label": "Core Flex 3", "variants": 2},
         {"structure": "power", "label": "Core Power 2", "variants": 2},
     ],
+    # Weekday boards are CBB. Without a recipe the eligible pool was only
+    # used as filler on cross-sport slips (and those died with off-date NFL).
+    "CBB": [
+        {"structure": "flex", "label": "Core Flex 3", "variants": 2},
+        {"structure": "power", "label": "Core Power 2", "variants": 2},
+    ],
 }
 
 CORE_BUILD_FIRST_DEFAULT: bool = os.getenv(
@@ -22480,7 +22468,8 @@ def main():
         gd_str = df["game_date"].astype(str).str[:10]
         keep_extra = {str(d).strip()[:10] for d in (extra_dates or []) if str(d).strip()[:10]}
         keep_extra.discard("")
-        # WNBA/MLB day-ahead + NFL week (Thu/Sun/Mon) + CFB midweek: keep --date plus extras.
+        # WNBA/MLB day-ahead: keep --date plus an explicit extra match day.
+        # NFL and CFB stay on --date only (see extra_match_dates_for_sport).
         if sport_label in ("WNBA", "MLB", "NFL", "NFL1Q", "NFL1H", "CFB", "CFB1H") and keep_extra:
             keep = {td} | keep_extra
             stale = dated & ~gd_str.isin(keep)
@@ -22553,7 +22542,8 @@ def main():
         elif sport_label == "Combined" and "sport" in df.columns:
             # Tennis allows future ET days; other sports (incl. Soccer) must match target.
             su = df["sport"].astype(str).str.upper()
-            is_roll = su.isin(["TENNIS", "NBA", "NFL", "WNBA", "WNBA1H", "WNBA1Q", "MLB"])
+            # NFL is not a roll sport. A future kickoff is a different slate.
+            is_roll = su.isin(["TENNIS", "NBA", "WNBA", "WNBA1H", "WNBA1Q", "MLB"])
             stale = dated & ((gd_str < td) | (~is_roll & (gd_str != td)))
         else:
             stale = dated & (gd_str != td)
@@ -24285,6 +24275,8 @@ def main():
             ("WNBA", wnba),
             ("WNBA1H", wnba1h),
             ("WNBA1Q", wnba1q),
+            ("NFL", nfl),
+            ("CFB", cfb),
             ("Combined", combined),
         ]
         mixed = []
@@ -24306,7 +24298,7 @@ def main():
                 bad = sdf[dated & ~gd.isin(keep)]
             elif label == "Combined" and "sport" in sdf.columns:
                 su = sdf["sport"].astype(str).str.upper()
-                is_roll = su.isin(["TENNIS", "SOCCER", "SOC", "NBA", "NFL", "WNBA", "WNBA1H", "WNBA1Q", "MLB"])
+                is_roll = su.isin(["TENNIS", "SOCCER", "SOC", "NBA", "WNBA", "WNBA1H", "WNBA1Q", "MLB"])
                 bad = sdf[dated & ((gd < td) | (~is_roll & (gd != td)))]
             else:
                 bad = sdf[dated & (gd != td)]

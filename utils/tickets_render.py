@@ -8,8 +8,9 @@ import math
 import os
 import re
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 REPO_ROOT = str(Path(__file__).resolve().parents[1])
 
@@ -1652,6 +1653,36 @@ def _ticket_group_platforms_attr(group: dict) -> str:
     return " ".join(sorted(slugs))
 
 
+def live_slate_date(now: datetime | None = None) -> str:
+    """Date /tickets is for. After 8PM Eastern, day-ahead owns tomorrow."""
+    et = now or datetime.now(ZoneInfo("America/New_York"))
+    if et.tzinfo is None:
+        et = et.replace(tzinfo=ZoneInfo("America/New_York"))
+    else:
+        et = et.astimezone(ZoneInfo("America/New_York"))
+    day = et.date()
+    if et.hour >= 20:
+        day = day + timedelta(days=1)
+    return day.isoformat()
+
+
+def stale_card_banner(card_date: str, generated_at: str = "", *, now: datetime | None = None) -> str:
+    """Visible note when the served card is not the live slate.
+
+    Empty when the card date is the live slate (including a successful day-ahead).
+    """
+    card = str(card_date or "").strip()[:10]
+    live = live_slate_date(now)
+    if len(card) != 10 or card >= live:
+        return ""
+    as_of = str(generated_at or "").strip()
+    as_of_bit = f" as of {as_of}" if as_of else ""
+    return (
+        f"No slate for {live}. Showing the {card} card{as_of_bit}. "
+        "Those games have already started or finished."
+    )
+
+
 def render_tickets_body_html(
     payload: dict,
     *,
@@ -1774,6 +1805,14 @@ def render_tickets_body_html(
     <span class="hero-meta-counts" id="ticket-hero-counts">{counts_line}</span>
   </div>
 </div>''')
+    stale_note = stale_card_banner(date_declared, str(generated_at or ""))
+    if stale_note:
+        parts.append(
+            '<div class="tickets-stale-banner" role="status" '
+            'style="margin:0 0 18px;padding:12px 14px;border:1px solid #c9a227;'
+            'background:#3a2f0b;color:#f3e2a2;font-size:15px;line-height:1.35;">'
+            f"{_h(stale_note)}</div>"
+        )
 
     if not groups:
         exclude = [

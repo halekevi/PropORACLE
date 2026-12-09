@@ -241,9 +241,19 @@ function Ensure-DualCardTickets {
     }
     if ($g70Exit -ne 0) {
         Write-Host ('[PUBLISH] FAILED: Goblin-70 rebuild exit {0}' -f $g70Exit) -ForegroundColor Red
-        $tail = ""
-        try { $tail = ((Get-Content -LiteralPath $g70Log -Tail 3 -ErrorAction Stop) -join ' | ').Trim() } catch { }
-        $script:G70FailReason = ('Goblin-70 rebuild exit {0} for {1}; log {2}; tail: {3}' -f $g70Exit, $slateDate, $g70Log, $tail)
+        $named = ""
+        try {
+            $hit = Select-String -LiteralPath $g70Log -Pattern "WRITE_WEB_NOT_DUAL" | Select-Object -Last 1
+            if ($hit) { $named = [string]$hit.Line }
+        } catch { }
+        if ($named.Trim()) {
+            $script:G70FailReason = $named.Trim()
+        }
+        else {
+            $tail = ""
+            try { $tail = ((Get-Content -LiteralPath $g70Log -Tail 3 -ErrorAction Stop) -join ' | ').Trim() } catch { }
+            $script:G70FailReason = ('Goblin-70 rebuild exit {0} for {1}; log {2}; tail: {3}' -f $g70Exit, $slateDate, $g70Log, $tail)
+        }
         return $false
     }
     if ((Test-Path -LiteralPath $tpl) -and (Test-Path -LiteralPath (Split-Path $rt -Parent))) {
@@ -252,6 +262,32 @@ function Ensure-DualCardTickets {
     $kind2 = Get-TicketsCardKind -TicketsPath $tpl
     if ($kind2 -ne "dual") {
         Write-Host ('[PUBLISH] FAILED: after rebuild card is still ''{0}'' (need Goblin-70 + mixer)' -f $kind2) -ForegroundColor Red
+        $names = @()
+        try {
+            $j2 = Get-Content -LiteralPath $tpl -Raw -Encoding utf8 | ConvertFrom-Json
+            foreach ($g in @($j2.groups)) { $names += [string]$g.group_name }
+        } catch { }
+        $gateNote = "schedule-gate report missing"
+        $gatePath = Join-Path $RepoRoot ("data\reports\schedule_gate_blocked_{0}.json" -f $slateDate)
+        if (Test-Path -LiteralPath $gatePath) {
+            try {
+                $gate = Get-Content -LiteralPath $gatePath -Raw -Encoding utf8 | ConvertFrom-Json
+                $bits = @()
+                foreach ($p in @($gate.by_sport.PSObject.Properties)) {
+                    $reasons = @($p.Value.reasons.PSObject.Properties | ForEach-Object { "{0}={1}" -f $_.Name, $_.Value }) -join ","
+                    $bits += ("{0}:{1} ({2})" -f $p.Name, $p.Value.n, $reasons)
+                }
+                $gateNote = ("schedule-gate blocked {0} [{1}]" -f $gate.n_blocked, ($bits -join "; "))
+            } catch {
+                $gateNote = "schedule-gate report unreadable"
+            }
+        }
+        $nba8 = Join-Path $RepoRoot ("outputs\{0}\nba\step8_all_direction_clean.xlsx" -f $slateDate)
+        $nbaNote = if (Test-Path -LiteralPath $nba8) { "NBA step8 present" } else { "NBA step8 missing for $slateDate" }
+        $script:G70FailReason = (
+            "after rebuild card is still '{0}' for {1}; groups=[{2}]; {3}; {4}. log {5}" -f `
+                $kind2, $slateDate, ($names -join " | "), $gateNote, $nbaNote, $g70Log
+        )
         return $false
     }
     Write-Host ('[PUBLISH] dual card OK ({0})' -f $slateDate) -ForegroundColor Green

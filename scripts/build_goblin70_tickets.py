@@ -18,6 +18,7 @@ NFLP stays on its own playing-time track. N-correct / To Win only.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
 import json
 import math
@@ -1514,6 +1515,68 @@ def merge_web_payload(
     return out
 
 
+def _payload_card_kind(payload: dict | None) -> str:
+    """Same rule as Publish-LiveSite Get-TicketsCardKind. Mode is not trusted."""
+    groups = (payload or {}).get("groups") or []
+    has_g70 = False
+    has_mixer = False
+    for g in groups:
+        if not isinstance(g, dict):
+            continue
+        n = str(g.get("group_name") or "")
+        if ("Goblin-70" in n) or ("YOLO Goblin" in n):
+            has_g70 = True
+        elif n:
+            has_mixer = True
+    if has_g70 and has_mixer:
+        return "dual"
+    if has_g70:
+        return "goblin70_only"
+    if has_mixer:
+        return "mixer_only"
+    return "empty"
+
+
+def _schedule_block_summary(blocked: list[dict] | None) -> str:
+    counts: Counter[str] = Counter()
+    for row in blocked or []:
+        if not isinstance(row, dict):
+            continue
+        sport = str(row.get("sport") or "?").strip() or "?"
+        reason = str(row.get("reason") or "?").split(":", 1)[0].strip() or "?"
+        counts[f"{sport} {reason}"] += 1
+    if not counts:
+        return "schedule-gate blocked 0"
+    bits = ", ".join(f"{k}={v}" for k, v in sorted(counts.items()))
+    return f"schedule-gate blocked {sum(counts.values())} ({bits})"
+
+
+def _not_dual_reason(
+    payload: dict,
+    *,
+    date: str,
+    blocked: list[dict] | None,
+) -> str:
+    kind = _payload_card_kind(payload)
+    names = [
+        str(g.get("group_name") or "")
+        for g in (payload.get("groups") or [])
+        if isinstance(g, dict)
+    ]
+    nba8 = _REPO / "outputs" / date / "nba" / "step8_all_direction_clean.xlsx"
+    nba_note = (
+        f"NBA step8 present ({nba8})"
+        if nba8.is_file()
+        else f"NBA step8 missing for {date} (outputs/{date}/nba/step8_all_direction_clean.xlsx)"
+    )
+    return (
+        f"WRITE_WEB_NOT_DUAL kind={kind} date={date} "
+        f"groups=[{' | '.join(names) or '(none)'}] "
+        f"{_schedule_block_summary(blocked)}; {nba_note}. "
+        "Half card refused; last good publish stays on the site."
+    )
+
+
 def write_web(payload: dict, board: list[dict] | None = None) -> list[Path]:
     g70 = to_web_payload(payload)
     date = str(g70.get("date") or "")[:10]
@@ -1584,10 +1647,6 @@ def write_web(payload: dict, board: list[dict] | None = None) -> list[Path]:
             payload["tracks"] = []
 
     _retag_mode_from_groups(web)
-    print(
-        f"web merge goblin70_groups={len(g70.get('groups') or [])} "
-        f"graded_main_groups={len(main_groups)} final_mode={web.get('mode')!r}"
-    )
     # Dual-card pool_mode=goblin70 must not disable CORE/mixer keep hygiene.
     # Scrub construction bans + enforce MAIN player-slip cap on every merge.
     try:
@@ -1608,6 +1667,11 @@ def write_web(payload: dict, board: list[dict] | None = None) -> list[Path]:
                 f"pool_mode={web.get('pool_mode')!r} preserved"
             )
         _retag_mode_from_groups(web)
+        print(
+            f"web merge goblin70_groups={len(g70.get('groups') or [])} "
+            f"graded_main_groups={len(main_groups)} "
+            f"final_mode={web.get('mode')!r} card_kind={_payload_card_kind(web)}"
+        )
     except Exception as exc:
         print(f"WARN: dual-card hygiene skipped ({exc})")
     try:
@@ -1667,6 +1731,8 @@ def write_web(payload: dict, board: list[dict] | None = None) -> list[Path]:
                 )
             except Exception:
                 pass
+            if _payload_card_kind(old) != "dual":
+                print(_not_dual_reason(old, date=date, blocked=blocked))
             return []
         print("web WARN: writing empty tickets_latest (no prior non-empty card to keep)")
     text = json.dumps(web, ensure_ascii=False, indent=2, allow_nan=False)
@@ -1707,6 +1773,8 @@ def write_web(payload: dict, board: list[dict] | None = None) -> list[Path]:
             refresh_pipeline_status_from_slate(main_cp)
     except Exception as sync_exc:
         print(f"WARN: live JSON sync skipped ({sync_exc})")
+    if _payload_card_kind(web) != "dual":
+        print(_not_dual_reason(web, date=date, blocked=blocked))
     return written
 
 
@@ -2178,6 +2246,18 @@ def main() -> int:
         print(f"WARN: real_quote coverage log skipped ({exc})")
     if args.write_web and not args.l5_eq_5:
         write_web(payload, board=board)
+        kind = "missing"
+        for cand in WEB_JSON_PATHS:
+            if not cand.is_file():
+                continue
+            try:
+                kind = _payload_card_kind(json.loads(cand.read_text(encoding="utf-8")))
+            except (OSError, json.JSONDecodeError):
+                kind = "missing"
+            break
+        if kind != "dual":
+            print(f"write-web exit: card_kind={kind} (need Goblin-70 and mixer)")
+            return 2
         if args.publish_live:
             rc = publish_live(args.date)
             if rc != 0:
