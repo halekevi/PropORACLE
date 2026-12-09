@@ -6,14 +6,25 @@ Mirrors home-page /api/pipeline/status freshness signals:
   - generated_at / date wall-clock converted to US Eastern calendar day
   - strict game_day props for MLB/WNBA/Soccer/Tennis (+ NBA1H/1Q/NHL/NFL when in season)
 
-"Active / expected" uses pipeline_slate_status.json first:
+"Active / expected" uses pipeline_slate_status.json first, then whether
+that sport has a board for the target date:
   - off_season  → skip (not expected; e.g. summer NBA/NHL)
-  - no_slate    → skip when step1 fetch is empty (intentional empty PP board)
-  - complete    → must be FRESH on published slate
-  - failed      → FAIL (sport was supposed to run)
-  - missing status for an in-season summer sport → expected (catch partial publish)
+  - no_slate    → skip. Does not count against the gate, even if a leftover
+                  step1 file still has rows.
+  - complete / failed with a step1 that is empty, or whose dates are all
+    other days → skip. The pipeline ran, but this date has no slate
+    (Wednesday NBA, or NFL inside the 7-day board window).
+  - A period board (nba1h / nba1q) whose parent is no_slate or off_season
+    and which has no target-date rows → skip. A failed empty fetch is not
+    a slate.
+  - complete or failed WITH a target-date board → must be FRESH. A stale or
+    missing published slate still fails the gate.
+  - missing status for an in-season core sport, and no step1 to prove the
+    board was empty → expected (catch a partial publish)
 
-Also expect a sport when step1 CSV has props, even if status is missing.
+Also expect a sport when step1 has rows on the target date, even if status
+is missing. Undated step1 rows still count as a slate. Rows dated only on
+other days do not.
 
 Exit codes:
   0  at least 60% of expected sports FRESH and tickets have slips (or none expected)
@@ -48,6 +59,15 @@ WNBA_SEASON_RESUME = "2026-07-28"
 SUMMER_CORE = ("mlb", "soccer", "tennis", "wnba")
 # Added only after season resume dates (not summer scaffolding).
 WINTER_CORE = ("nba", "nba1h", "nba1q", "nhl")
+# Period slates follow the parent league. A failed empty 1H/1Q fetch is not
+# its own slate when the parent board was no_slate or off_season.
+PERIOD_PARENT = {
+    "nba1h": "nba",
+    "nba1q": "nba",
+    "wnba1h": "wnba",
+    "wnba1q": "wnba",
+    "cfb1h": "cfb",
+}
 
 # Site SLATE_STRICT_GAME_DAY_SPORTS + tennis.
 STRICT_GAME_DAY = frozenset({"nhl", "nfl", "mlb", "nba1h", "nba1q", "soccer", "wnba", "tennis"})
@@ -79,7 +99,14 @@ STEP1_CANDIDATES: dict[str, tuple[str, ...]] = {
         "outputs/{d}/nhl/step1_nhl_props.csv",
         "Sports/NHL/outputs/step1_nhl_props.csv",
     ),
+    "nba1h": (
+        "outputs/{d}/nba1h/step1_nba1h_props.csv",
+    ),
+    "nba1q": (
+        "outputs/{d}/nba1q/step1_nba1q_props.csv",
+    ),
     "nfl": (
+        "outputs/{d}/nfl/step1_pp_props_today.csv",
         "outputs/{d}/nfl/step1_nfl_props.csv",
         "Sports/NFL/outputs/step1_nfl_props.csv",
     ),
@@ -163,6 +190,63 @@ def step1_has_props(repo: Path, sport: str, run_date: str) -> bool:
         if _csv_has_data_rows(p):
             return True
     return False
+
+
+def _row_board_ymd(row: dict[str, Any], today: str) -> str | None:
+    """Calendar day on a step1 row. start_time covers boards that omit game_date."""
+    ymd = row_game_date_et(row, today)
+    if ymd:
+        return ymd
+    import re
+
+    raw = str(row.get("start_time") or row.get("Start Time") or row.get("game_start") or "").strip()
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})", raw)
+    return m.group(1) if m else None
+
+
+def step1_board_for_date(repo: Path, sport: str, run_date: str) -> str:
+    """How the first existing step1 file relates to run_date.
+
+    missing — no candidate file
+    empty   — header only
+    target  — at least one row on run_date
+    undated — data rows, but no date column (legacy boards still count)
+    other   — data rows, and every dated row is a different day
+    """
+    existing: list[Path] = []
+    for rel in STEP1_CANDIDATES.get(sport, ()):
+        p = repo / rel.format(d=run_date)
+        if p.is_file():
+            existing.append(p)
+            break
+    if not existing:
+        return "missing"
+    path = existing[0]
+    saw_row = False
+    saw_date = False
+    saw_target = False
+    try:
+        with path.open(newline="", encoding="utf-8-sig") as fh:
+            reader = csv.DictReader(fh)
+            for row in reader:
+                if not isinstance(row, dict):
+                    continue
+                saw_row = True
+                ymd = _row_board_ymd(row, run_date)
+                if ymd:
+                    saw_date = True
+                    if ymd == run_date:
+                        saw_target = True
+                        break
+    except Exception:
+        return "missing"
+    if not saw_row:
+        return "empty"
+    if saw_target:
+        return "target"
+    if not saw_date:
+        return "undated"
+    return "other"
 
 
 def in_season_candidates(today: str) -> list[str]:
@@ -273,21 +357,32 @@ def resolve_expected(
 
     for sport in candidates:
         st = status.get(sport, "")
-        has_props = step1_has_props(repo, sport, today)
+        board = step1_board_for_date(repo, sport, today)
+        has_target_slate = board in {"target", "undated"}
 
         if st == "off_season":
             skipped.append((sport, "off_season"))
             continue
         if st == "no_slate":
-            # Intentional empty after successful fetch — do not require FRESH,
-            # unless step1 actually has props (status/fetch mismatch).
-            if has_props:
-                expected.append(sport)
-            else:
-                skipped.append((sport, "no_slate (empty PP board after fetch)"))
+            # Pipeline already decided this date has no board. Leftover rows
+            # in step1 do not put the sport back on the gate.
+            skipped.append((sport, "no_slate (empty PP board after fetch)"))
+            continue
+        if board == "empty":
+            skipped.append((sport, "no target-date slate (empty step1)"))
+            continue
+        if board == "other":
+            skipped.append((sport, "no target-date slate (step1 dates are other days)"))
             continue
         if st == "failed":
-            if sport in core_fail_set or has_props:
+            parent = PERIOD_PARENT.get(sport, "")
+            parent_st = status.get(parent, "") if parent else ""
+            if board == "missing" and parent_st in {"no_slate", "off_season"}:
+                skipped.append(
+                    (sport, f"no target-date slate (parent {parent} is {parent_st})")
+                )
+                continue
+            if sport in core_fail_set or has_target_slate:
                 failed_pipeline.append(sport)
                 expected.append(sport)
             else:
@@ -296,8 +391,9 @@ def resolve_expected(
         if st == "complete":
             expected.append(sport)
             continue
-        # Missing / unknown status: expect summer/winter core in-season, or any with props.
-        if has_props or sport in SUMMER_CORE or sport in WINTER_CORE:
+        # Missing / unknown status: expect core sports, or a step1 that is
+        # actually dated today. Other-day rows were skipped above.
+        if has_target_slate or sport in SUMMER_CORE or sport in WINTER_CORE:
             expected.append(sport)
         else:
             skipped.append((sport, "not_in_status_and_no_props"))
@@ -527,8 +623,10 @@ def main(argv: list[str] | None = None) -> int:
         help=(
             "Comma-separated sports that must be FRESH (overrides auto active set / "
             "off_season+no_slate skips). Example: mlb,soccer,tennis,wnba. "
-            "Default auto: summer core WNBA+MLB+Soccer+Tennis; skip off_season or "
-            "intentional empty fetch (pipeline status no_slate with empty step1)."
+            "Default auto: in-season core sports that have a slate for --today. "
+            "no_slate and off_season do not count. An empty step1, or a step1 "
+            "whose games are all other days, does not count. A sport that does "
+            "have today's board still has to be FRESH."
         ),
     )
     p.add_argument(
