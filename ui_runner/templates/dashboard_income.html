@@ -467,7 +467,7 @@
           <p class="panel-note" id="chart-scope-note">Playable card · day rollup</p>
         </div>
         <div class="toolbar" role="group" aria-label="Track scope">
-          <button type="button" class="chip active" data-scope="card">Card</button>
+          <button type="button" class="chip active" data-scope="card" title="Graded playable track, including early paper volume">Card · paper</button>
           <button type="button" class="chip" data-scope="g70">G70 era</button>
           <button type="button" class="chip" data-scope="manual">Manual</button>
           <button type="button" class="chip" data-scope="all">All tracks</button>
@@ -848,7 +848,7 @@
             ? 'G70 era (Aug 26+)'
             : (trackScope === 'manual'
               ? 'your Manual slips'
-              : (trackScope === 'all' ? 'all tracks' : 'playable card'));
+              : (trackScope === 'all' ? 'all tracks' : 'Card incl. paper'));
           note.textContent = rangeDays === 'all'
             ? `Day rollup · ${scopeLabel}`
             : `Last ${rangeDays} days · ${scopeLabel}`;
@@ -1115,7 +1115,7 @@
             ? 'G70 era'
             : (trackScope === 'manual'
               ? 'Manual'
-              : (trackScope === 'all' ? 'All tracks' : 'Card'));
+              : (trackScope === 'all' ? 'All tracks' : 'Card (incl. paper)'));
           if (!rows.length) {
             note.textContent = scopeLabel + ' · no rows in this range';
           } else {

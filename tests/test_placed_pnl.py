@@ -146,13 +146,17 @@ def test_flex_haircut_without_quote_stays_pending(tmp_path):
     assert row["multiplier"] is None
 
 
-def test_power_base_table_settles_without_n_correct(tmp_path):
+def test_power_base_table_settles_only_when_all_standard(tmp_path):
+    std_legs = [
+        {**leg, "pick_type": "Standard"}
+        for leg in _power_ticket()["legs"][:2]
+    ]
     ticket = {
         "power_payout": 0.48,
         "base_power_payout": 3.0,
-        "legs": _power_ticket()["legs"][:2],
+        "legs": std_legs,
     }
-    snap = snapshot_from_ticket(ticket, group_name="NFL Core Power 2 #1", stake=20)
+    snap = snapshot_from_ticket(ticket, group_name="NBA Core Power 2 #1", stake=20)
     grades = {
         ("a", "points", "10.50", "OVER"): "HIT",
         ("b", "points", "8.50", "OVER"): "HIT",
@@ -168,3 +172,28 @@ def test_power_base_table_settles_without_n_correct(tmp_path):
     assert win["result"] == "WIN"
     assert win["multiplier"] == 3.0
     assert win["net"] == 40.0
+
+
+def test_goblin_power_without_quote_stays_pending(tmp_path):
+    ticket = {
+        "power_payout": 2.33,
+        "base_power_payout": 6.0,
+        "legs": _power_ticket()["legs"],
+    }
+    snap = snapshot_from_ticket(ticket, group_name="NBA1Q 3-Leg Goblin OVER", stake=20)
+    grades = {
+        ("a", "points", "10.50", "OVER"): "HIT",
+        ("b", "points", "8.50", "OVER"): "HIT",
+        ("c", "assists", "2.50", "OVER"): "HIT",
+    }
+    row = settle_snapshot(
+        snap,
+        fingerprint=snap["fingerprint"],
+        slate_date="2026-12-10",
+        stake=20,
+        grades=grades,
+        root=tmp_path,
+    )
+    assert row["status"] == "pending"
+    assert row["net"] is None
+    assert row["multiplier"] is None

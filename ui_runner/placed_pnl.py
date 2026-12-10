@@ -450,15 +450,38 @@ def _positive_x(raw: Any) -> float | None:
     return xf
 
 
+def _legs_are_all_standard(snap: dict[str, Any]) -> bool:
+    legs = snap.get("legs") if isinstance(snap.get("legs"), list) else []
+    found = False
+    for leg in legs:
+        if not isinstance(leg, dict):
+            continue
+        player = str(leg.get("player") or "").strip()
+        if not player:
+            continue
+        found = True
+        pt = str(leg.get("pick_type") or "").strip().lower()
+        if pt in ("goblin", "demon") or "goblin" in pt or "demon" in pt:
+            return False
+        if pt and pt not in ("standard", "std", ""):
+            # Unknown non-standard face — do not invent a Standard table payout.
+            return False
+    return found
+
+
 def _settlement_fallback_x(snap: dict[str, Any], product: str) -> float | None:
     """Board quote for settlement when n_correct is missing.
 
-    Prefer display_min_x. Then the pre-haircut base table for that product.
-    Never use calc_adjusted_payout haircut fields (power_payout / flex_payout).
+    Prefer display_min_x (verified / stored quote). The all-Standard Power/Flex
+    table (base_power_payout / base_flex_payout) is only safe when every leg is
+    Standard. Goblin/Demon slips without an N-correct quote stay pending —
+    never use calc_adjusted_payout haircut fields (power_payout / flex_payout).
     """
     x = _positive_x(snap.get("display_min_x"))
     if x is not None:
         return x
+    if not _legs_are_all_standard(snap):
+        return None
     if str(product).lower() == "flex":
         return _positive_x(snap.get("base_flex_payout"))
     return _positive_x(snap.get("base_power_payout"))
