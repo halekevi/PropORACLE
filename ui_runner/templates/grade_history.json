@@ -10688,5 +10688,34 @@
       "count": 0,
       "wins": 0
     }
+  },
+  {
+    "date": "2026-12-09",
+    "track": "high_prob_std_gob",
+    "n_tickets": 2,
+    "wins": 1,
+    "guarantees": 1,
+    "losses": 0,
+    "void_loss_ct": 0,
+    "win_rate": 1.0,
+    "avg_ev_predicted": 1.0154,
+    "net_per_10": 1.71,
+    "roi_pct": 17.15,
+    "strong_tickets": {
+      "count": 0,
+      "wins": 0
+    },
+    "ok_tickets": {
+      "count": 1,
+      "wins": 1
+    },
+    "marginal_tickets": {
+      "count": 0,
+      "wins": 0
+    },
+    "skip_tickets": {
+      "count": 1,
+      "wins": 1
+    }
   }
 ]
