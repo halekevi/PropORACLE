@@ -12,8 +12,11 @@
     1) Aborts leftover merge/rebase/cherry-pick when safe
     2) Clears orphaned unmerged entries on known generated publish paths
     3) Optionally stashes WIP, ff-only pulls, stash-pops
-    4) On pull failure: continues with local tree (same policy as run_payout_cdp)
+    4) On pull failure: continues with local tree when the stash holds no publish-path code
     5) On stash-pop conflicts limited to generated paths: resets them and continues
+    6) If the pop (or a failed pull) leaves publish-path code in the stash, exit 2
+       and send a critical ntfy alert. A retry with -SkipPull sees the same flag
+       and exits 2, so the window stops instead of publishing a clean-looking tree.
 
 .PARAMETER RepoRoot
   Git worktree root (defaults to current location).
@@ -29,7 +32,8 @@
 
 .OUTPUTS
   Exit code 0 = safe to run daily (pull may have been skipped/failed).
-  Exit code 2 = real source-code unmerged conflict remains (caller should abort).
+  Exit code 2 = source conflict remains, or a failed stash pop hid publish-path
+  code. Callers abort. A -SkipPull retry within 20 minutes also exits 2.
 #>
 param(
     [string]$RepoRoot = "",
@@ -305,12 +309,123 @@ function Repair-RepoForScheduledPull {
     return 0
 }
 
+function Get-PublishPathRelSet {
+    param([string]$Root)
+    $pyPath = Join-Path $Root "scripts\check_publish_tree.py"
+    if (-not (Test-Path -LiteralPath $pyPath)) { return $null }
+    $code = @'
+import importlib.util, json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+p = root / "scripts" / "check_publish_tree.py"
+spec = importlib.util.spec_from_file_location("check_publish_tree", p)
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+files, _missing = mod.closure(root)
+ps_files, _notes = getattr(mod, "ps1" + "_closure")(root)
+rels = sorted({f.relative_to(root).as_posix() for f in (files | ps_files)})
+print(json.dumps(rels))
+'@
+    $raw = & py -3.14 -X utf8 -c $code $Root 2>&1 | Out-String
+    $global:LASTEXITCODE = 0
+    try {
+        $parsed = $raw | ConvertFrom-Json
+        return @($parsed | ForEach-Object { "$_".Trim() } | Where-Object { $_ })
+    } catch {
+        Write-PullHost "Could not list publish-path files ($($raw.Trim()))." "Yellow"
+        return $null
+    }
+}
+
+function Get-StashRefForMessage {
+    param([string]$Root, [string]$Message)
+    if (-not $Message) { return $null }
+    $lines = @(git -C $Root stash list 2>$null)
+    foreach ($line in $lines) {
+        $text = "$line"
+        if ($text -match '^(stash@\{\d+\})' -and $text.Contains($Message)) {
+            return $Matches[1]
+        }
+    }
+    return $null
+}
+
+function Get-HiddenPublishPaths {
+    <#
+      Publish-path files whose stashed bytes are not in the worktree (still at HEAD,
+      missing, or unmerged). A pull that already brought the same bytes is not hidden.
+      Data files and generated JSON are ignored: those are not the tree-check leak.
+      $null publish set means the list itself failed.
+    #>
+    param([string]$Root, [string]$StashRef, $PublishRels)
+    if ($null -eq $PublishRels) { return @("__publish_path_list_unavailable__") }
+    $publish = @{}
+    foreach ($r in $PublishRels) { if ($r) { $publish[$r] = $true } }
+    $unmerged = @{}
+    foreach ($u in @(Get-UnmergedPaths -Root $Root)) { $unmerged[$u] = $true }
+    $tracked = @(git -C $Root diff --name-only "${StashRef}^1" $StashRef 2>$null)
+    $untracked = @(git -C $Root ls-tree -r --name-only "${StashRef}^3" 2>$null)
+    $hidden = @()
+    foreach ($n in $tracked) {
+        $p = ("$n".Trim() -replace "\\", "/")
+        if (-not $p -or -not $publish.ContainsKey($p)) { continue }
+        if ($unmerged.ContainsKey($p)) { $hidden += $p; continue }
+        git -C $Root diff --quiet $StashRef -- $p 2>$null | Out-Null
+        if ($LASTEXITCODE -ne 0) { $hidden += $p }
+    }
+    foreach ($n in $untracked) {
+        $p = ("$n".Trim() -replace "\\", "/")
+        if (-not $p -or -not $publish.ContainsKey($p)) { continue }
+        $full = Join-Path $Root ($p -replace "/", [IO.Path]::DirectorySeparatorChar)
+        if (-not (Test-Path -LiteralPath $full)) { $hidden += $p; continue }
+        $stashHash = (git -C $Root rev-parse "${StashRef}^3:${p}" 2>$null | Out-String).Trim()
+        $workHash = (git -C $Root hash-object -- $p 2>$null | Out-String).Trim()
+        if (-not $stashHash -or $stashHash -ne $workHash) { $hidden += $p }
+    }
+    return $hidden
+}
+
+function Stop-WindowForHiddenStash {
+    param([string]$Root, [string]$Reason)
+    Write-PullHost $Reason "Red"
+    $flag = Join-Path $Root "logs\ensure_cleanpull_pop_blocked.flag"
+    try {
+        $logsDir = Split-Path $flag -Parent
+        if (-not (Test-Path -LiteralPath $logsDir)) {
+            New-Item -ItemType Directory -Path $logsDir -Force | Out-Null
+        }
+        Set-Content -LiteralPath $flag -Value ("{0}`n{1}" -f (Get-Date).ToString("o"), $Reason) -Encoding utf8
+    } catch { }
+    try {
+        $env:PROPORACLE_STASH_POP_REASON = $Reason
+        & py -3.14 -X utf8 -c "import os, sys; sys.path.insert(0, r'$Root'); from utils.pipeline_alerts import emit_pipeline_alert; print(emit_pipeline_alert('pre-pull-stash', os.environ.get('PROPORACLE_STASH_POP_REASON', ''), critical=True))" 2>&1 |
+            ForEach-Object { Write-PullHost "  $_" }
+    } catch {
+        Write-PullHost "ntfy alert failed: $($_.Exception.Message)" "Yellow"
+    }
+    exit 2
+}
+
 # ---- main ----
 if (-not $RepoRoot) {
     $RepoRoot = (Get-Location).Path
 }
 $RepoRoot = (Resolve-Path -LiteralPath $RepoRoot).Path
 Set-Location $RepoRoot
+
+# A failed pop writes this and exits 2. Callers then retry with -SkipPull, which
+# used to repair a clean tree and let the window continue with the code still
+# stashed. A fresh flag makes that retry exit 2 as well. Older than 20 minutes
+# is a previous window; drop it so the next run can start.
+$popBlockFlag = Join-Path $RepoRoot "logs\ensure_cleanpull_pop_blocked.flag"
+if (Test-Path -LiteralPath $popBlockFlag) {
+    $ageMin = ((Get-Date) - (Get-Item -LiteralPath $popBlockFlag).LastWriteTime).TotalMinutes
+    if ($ageMin -ge 0 -and $ageMin -lt 20) {
+        Write-PullHost "Stopping: a stash pop failed earlier this window. Not repairing and not continuing." "Red"
+        exit 2
+    }
+    Remove-Item -LiteralPath $popBlockFlag -Force -ErrorAction SilentlyContinue
+}
 
 $repairCode = Repair-RepoForScheduledPull -Root $RepoRoot
 if ($repairCode -ne 0) {
@@ -337,7 +452,20 @@ $pullExit = $LASTEXITCODE
 if ($pullExit -ne 0) {
     Write-PullHost "git pull failed (exit $pullExit)." "Yellow"
     if ($didStash) {
-        Write-PullHost "Leaving pre-pull stash intact for manual recovery." "Yellow"
+        $stashRef = Get-StashRefForMessage -Root $RepoRoot -Message $StashMessage
+        $publishRels = Get-PublishPathRelSet -Root $RepoRoot
+        if ($null -eq $publishRels) {
+            Stop-WindowForHiddenStash -Root $RepoRoot -Reason "git pull failed after a stash, and the publish-path file list could not be read. Window stopped."
+        }
+        $hidden = @()
+        if ($stashRef) {
+            $hidden = @(Get-HiddenPublishPaths -Root $RepoRoot -StashRef $stashRef -PublishRels $publishRels)
+        }
+        if ($hidden.Count -gt 0) {
+            $shown = ($hidden | Select-Object -First 12) -join ", "
+            Stop-WindowForHiddenStash -Root $RepoRoot -Reason "git pull failed and publish-path code is still in the pre-pull stash '$StashMessage' ($shown). Window stopped. Pop or commit that stash before the next run."
+        }
+        Write-PullHost "Leaving pre-pull stash intact for manual recovery (no publish-path code in it)." "Yellow"
     }
     if ($ContinueOnPullFail) {
         Write-PullHost "Continuing with local tree (scheduled run must not abort on pull)." "Yellow"
@@ -360,32 +488,54 @@ if ($didStash) {
         Write-PullHost "  index busy; retry $attempt/6 in 10s..." "Yellow"
         Start-Sleep -Seconds 10
     }
-    $stillStashed = @(git -C $RepoRoot stash list 2>$null | Where-Object { $_ -match [regex]::Escape($StashMessage) })
-    if ($stillStashed.Count -gt 0 -and @(Get-UnmergedPaths -Root $RepoRoot).Count -eq 0) {
-        Write-PullHost "STASH NOT RESTORED: '$StashMessage' still holds local changes; tracked files are at HEAD." "Red"
-        try {
-            & py -3.14 -c "import sys; sys.path.insert(0, r'$RepoRoot'); from utils.pipeline_alerts import emit_pipeline_alert; emit_pipeline_alert('pre-pull-stash', 'stash pop failed; $StashMessage not restored (tracked caches reverted to HEAD)', critical=True)" 2>&1 | Out-Null
-        } catch { }
-    }
+    $stashRef = Get-StashRefForMessage -Root $RepoRoot -Message $StashMessage
     $unmergedAfter = @(Get-UnmergedPaths -Root $RepoRoot)
-    if ($popExit -ne 0 -or $unmergedAfter.Count -gt 0) {
-        Write-PullHost "Stash pop conflicts — repairing generated paths..." "Yellow"
-        $repair2 = Repair-RepoForScheduledPull -Root $RepoRoot
+    $popFailed = ($popExit -ne 0) -or ($unmergedAfter.Count -gt 0) -or ($null -ne $stashRef)
+    if ($popFailed) {
+        if ($unmergedAfter.Count -gt 0) {
+            Write-PullHost "Stash pop conflicts — repairing generated paths..." "Yellow"
+            [void](Repair-RepoForScheduledPull -Root $RepoRoot)
+        }
+        $publishRels = Get-PublishPathRelSet -Root $RepoRoot
+        if ($null -eq $publishRels) {
+            Stop-WindowForHiddenStash -Root $RepoRoot -Reason "stash pop failed and the publish-path file list could not be read. Window stopped."
+        }
+        $hidden = @()
+        if ($stashRef) {
+            $hidden = @(Get-HiddenPublishPaths -Root $RepoRoot -StashRef $stashRef -PublishRels $publishRels)
+        }
+        if ($hidden.Count -gt 0) {
+            $shown = ($hidden | Select-Object -First 12) -join ", "
+            Stop-WindowForHiddenStash -Root $RepoRoot -Reason "stash pop failed; publish-path code is still hidden in '$StashMessage' ($shown). Window stopped. Pop or commit that stash before the next run."
+        }
+        $publishLookup = @{}
+        if ($publishRels) {
+            foreach ($r in $publishRels) { if ($r) { $publishLookup[$r] = $true } }
+        }
         $left = @(Get-UnmergedPaths -Root $RepoRoot)
-        if ($repair2 -ne 0 -or $left.Count -gt 0) {
-            # Last resort for scheduled: drop conflicted generated state to HEAD; keep stash.
-            Write-PullHost "Resetting remaining conflicted paths to HEAD so the run can proceed..." "Yellow"
-            foreach ($p in $left) {
+        $leftCode = @($left | Where-Object { $publishLookup.ContainsKey($_) })
+        if ($leftCode.Count -gt 0) {
+            Stop-WindowForHiddenStash -Root $RepoRoot -Reason ("stash pop left publish-path files unmerged ({0}). Window stopped." -f (($leftCode | Select-Object -First 12) -join ", "))
+        }
+        $leftSafe = @($left | Where-Object { -not $publishLookup.ContainsKey($_) })
+        if ($leftSafe.Count -gt 0) {
+            Write-PullHost "Resetting conflicted data/generated paths to HEAD so the run can proceed..." "Yellow"
+            foreach ($p in $leftSafe) {
                 Reset-PathToHead -Root $RepoRoot -RelPath $p
             }
-            $left2 = @(Get-UnmergedPaths -Root $RepoRoot)
-            if ($left2.Count -gt 0) {
-                Write-PullHost "Source conflicts after stash pop; stash kept. Abort." "Red"
-                $left2 | ForEach-Object { Write-PullHost "  $_" "Red" }
-                exit 2
-            }
         }
-        Write-PullHost "Stash conflicts cleared (stash entry may still exist)." "Yellow"
+        $left2 = @(Get-UnmergedPaths -Root $RepoRoot)
+        if ($left2.Count -gt 0) {
+            Write-PullHost "Conflicts remain after stash pop. Abort." "Red"
+            $left2 | ForEach-Object { Write-PullHost "  $_" "Red" }
+            exit 2
+        }
+        if ($stashRef) {
+            Write-PullHost "Stash '$StashMessage' still exists. Publish-path code was restored; generated/data conflicts were cleared." "Yellow"
+        }
+        else {
+            Write-PullHost "Stash conflicts cleared." "Yellow"
+        }
     }
 }
 

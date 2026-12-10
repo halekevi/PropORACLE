@@ -90,6 +90,49 @@ if (-not $MainRoot) {
 }
 Write-Host "Publishing into main worktree: $MainRoot" -ForegroundColor Cyan
 
+function Get-PublishTreeRefusal {
+    param([string]$RepoRoot)
+    $strictEnv = "$($env:PROPORACLE_PUBLISH_STRICT_TREE)".Trim().ToLowerInvariant()
+    $strict = $strictEnv -notin @("0", "false", "no", "off")
+    $treePy = Join-Path $RepoRoot "scripts\check_publish_tree.py"
+    if (-not (Test-Path -LiteralPath $treePy)) {
+        return "scripts/check_publish_tree.py is missing"
+    }
+    $prevNative = $PSNativeCommandUseErrorActionPreference
+    $PSNativeCommandUseErrorActionPreference = $false
+    try {
+        $treeRaw = & py -3.14 -X utf8 $treePy --root $RepoRoot --json 2>&1 | Out-String
+    } finally {
+        $PSNativeCommandUseErrorActionPreference = $prevNative
+        $global:LASTEXITCODE = 0
+    }
+    $tree = $null
+    try { $tree = $treeRaw | ConvertFrom-Json } catch { }
+    if ($null -eq $tree) { return "check_publish_tree.py gave no JSON" }
+    $missing = @($tree.missing | Where-Object { $_ })
+    if ($missing.Count -gt 0) {
+        return ("publish-path code has unresolved imports / syntax errors: " + ($missing -join "; "))
+    }
+    $dirty = @($tree.dirty | Where-Object { $_ })
+    if ($dirty.Count -gt 0) {
+        $why = ("{0} publish-path code file(s) differ from git: {1}" -f $dirty.Count, (($dirty | ForEach-Object { "$_".Trim() }) -join "; "))
+        if ($strict) { return $why }
+        Write-Host "WARN (strict off): $why" -ForegroundColor Yellow
+    }
+    return ""
+}
+
+$checkRoots = @($MainRoot)
+if ($Root -ne $MainRoot) { $checkRoots += $Root }
+foreach ($checkRoot in $checkRoots) {
+    $refusal = Get-PublishTreeRefusal -RepoRoot $checkRoot
+    if ($refusal) {
+        Write-Host "REFUSED: $refusal" -ForegroundColor Red
+        Write-Host "Not stashing and not pushing. Commit the publish-path files, then retry." -ForegroundColor Red
+        exit 1
+    }
+}
+
 $stashed = $false
 try {
     Push-Location $MainRoot

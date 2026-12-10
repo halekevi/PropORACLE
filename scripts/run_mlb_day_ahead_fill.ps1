@@ -105,6 +105,10 @@ if (Test-Path -LiteralPath $EnsurePull) {
     Write-Host "[MLB FILL $Window] Pulling latest main..." -ForegroundColor DarkGray
     & pwsh -NoProfile -File $EnsurePull -RepoRoot $Root -Label "[MLB FILL $Window]" `
         -StashMessage ("proporacle-mlb-fill-pre-pull-{0:yyyyMMdd_HHmmss}" -f (Get-Date))
+    if ($LASTEXITCODE -eq 2) {
+        Write-Host "[MLB FILL $Window] FAILED: stash pop left publish-path code hidden. Window stopped." -ForegroundColor Red
+        exit 128
+    }
 }
 
 $SportsRoot = Join-Path $Root "Sports"
