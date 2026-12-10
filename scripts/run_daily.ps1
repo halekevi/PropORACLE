@@ -2230,6 +2230,64 @@ else {
         return $null
     }
 
+    function Get-PublishTreeRefusal {
+        # Same gate as Publish-LiveSite.ps1. STEP E used to stash dirty publish-path
+        # code and still commit the card (2026-12-10 5AM: tree-check refused at 07:07,
+        # Daily slate [auto] pushed the card at 07:09).
+        param([string]$RepoRoot)
+        $strictEnv = "$($env:PROPORACLE_PUBLISH_STRICT_TREE)".Trim().ToLowerInvariant()
+        $strict = $strictEnv -notin @("0", "false", "no", "off")
+        $treePy = Join-Path $RepoRoot "scripts\check_publish_tree.py"
+        if (-not (Test-Path -LiteralPath $treePy)) { return "" }
+        $treeRaw = & py -3.14 -X utf8 $treePy --root $RepoRoot --json 2>&1 | Out-String
+        # Exit 1 means "dirty", which we already read from the JSON. Do not leave it
+        # for the next step's $LASTEXITCODE check.
+        $global:LASTEXITCODE = 0
+        $tree = $null
+        try { $tree = $treeRaw | ConvertFrom-Json } catch { }
+        if ($null -eq $tree) {
+            Write-Log "STEP E - tree-check WARN: check_publish_tree.py gave no JSON"
+            return ""
+        }
+        $missing = @($tree.missing | Where-Object { $_ })
+        $dirty = @($tree.dirty | Where-Object { $_ })
+        if ($missing.Count -gt 0) {
+            return ("publish-path code has unresolved imports / syntax errors (build would fail): " + ($missing -join "; "))
+        }
+        if ($dirty.Count -gt 0) {
+            $why = ("{0} publish-path code file(s) differ from git: {1}" -f $dirty.Count, (($dirty | ForEach-Object { "$_".Trim() }) -join "; "))
+            if ($strict) { return $why }
+            Write-Log "STEP E - tree-check WARN (strict off): $why"
+        }
+        $buildBranch = (git -C $RepoRoot rev-parse --abbrev-ref HEAD 2>$null | Out-String).Trim()
+        if ($buildBranch -and $buildBranch -ne "main" -and $strict) {
+            return ("building from checkout '{0}' on branch '{1}', not main (its code is what the card is built with)" -f $RepoRoot, $buildBranch)
+        }
+        return ""
+    }
+
+    function Write-StepERefusal {
+        param([string]$Reason)
+        $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+        $line = "$ts - STEP E REFUSED: tree-check: $Reason"
+        Write-Host "[STEP E] REFUSED tree-check — not committing or pushing the card" -ForegroundColor Red
+        Write-Host "[STEP E] $Reason" -ForegroundColor Red
+        Write-Warning "STEP E refused by tree check. Card stays off origin/main."
+        Write-Log "STEP E - REFUSED tree-check: $Reason (not committing or pushing the card)"
+        foreach ($path in @(
+            (Join-Path $Root "git_push_log.txt"),
+            (Join-Path $Root "logs\git_push_log.txt")
+        )) {
+            try {
+                $dir = Split-Path -Parent $path
+                if ($dir -and -not (Test-Path -LiteralPath $dir)) {
+                    New-Item -ItemType Directory -Path $dir -Force | Out-Null
+                }
+                Add-Content -LiteralPath $path -Value $line -Encoding utf8
+            } catch { }
+        }
+    }
+
     $MainRoot = Get-MainWorktreeRoot-Daily
     if (-not $MainRoot) {
         Write-Log "STEP E - FAILED: no worktree has main checked out — Railway would stay STALE"
@@ -2240,6 +2298,11 @@ else {
         if ($MainRoot -ne $Root) {
             Write-Log "STEP E - publishing via main worktree: $MainRoot"
         }
+        $stepETreeRefusal = Get-PublishTreeRefusal -RepoRoot $Root
+        if ($stepETreeRefusal) {
+            Write-StepERefusal -Reason $stepETreeRefusal
+        }
+        else {
         $stepELiveRels = @(
             "ui_runner/runtime/tickets_latest.json",
             "ui_runner/templates/tickets_latest.json",
@@ -2531,6 +2594,7 @@ else {
             if ($stepELiveSnap -and (Test-Path -LiteralPath $stepELiveSnap)) {
                 Remove-Item -LiteralPath $stepELiveSnap -Recurse -Force -ErrorAction SilentlyContinue
             }
+        }
         }
 
         # Hard gate after publish: every active sport for today must be FRESH on
