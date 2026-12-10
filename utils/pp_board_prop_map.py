@@ -539,6 +539,39 @@ MLB_CATEGORIES: tuple[PropCategory, ...] = (
     ),
 )
 
+GOLF_CATEGORIES: tuple[PropCategory, ...] = (
+    _cat(
+        "strokes",
+        "Strokes",
+        aliases=("Round Strokes", "Score"),
+        box=("strokes",),
+    ),
+    _cat(
+        "birdies_or_better",
+        "Birdies Or Better",
+        aliases=("Birdies or Better", "Birdies+"),
+        box=("birdies_or_better",),
+    ),
+    _cat(
+        "bogeys_or_worse",
+        "Bogeys or Worse",
+        aliases=("Bogeys Or Worse", "Bogeys+"),
+        box=("bogeys_or_worse",),
+    ),
+    _cat(
+        "pars",
+        "Pars",
+        aliases=("Par",),
+        box=("pars",),
+    ),
+    _cat(
+        "holes_played",
+        "Holes Played",
+        aliases=("Holes",),
+        box=("holes_played",),
+    ),
+)
+
 SPORT_CATEGORIES: dict[str, tuple[PropCategory, ...]] = {
     "NBA": NBA_CATEGORIES,
     "NBAP": NBA_CATEGORIES,
@@ -550,6 +583,11 @@ SPORT_CATEGORIES: dict[str, tuple[PropCategory, ...]] = {
     "NFL": NFL_CATEGORIES,
     "NFLP": NFL_CATEGORIES,
     "MLB": MLB_CATEGORIES,
+    "GOLF": GOLF_CATEGORIES,
+    "PGA": GOLF_CATEGORIES,
+    "EUROGOLF": GOLF_CATEGORIES,
+    "LPGA": GOLF_CATEGORIES,
+    "LIVGOLF": GOLF_CATEGORIES,
 }
 
 

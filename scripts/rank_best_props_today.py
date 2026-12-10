@@ -96,6 +96,7 @@ from utils.cfb_keep_gates import (  # noqa: E402
     cfb_pass_yards_goblin_skip_d,
 )
 from utils.tennis_keep_gates import tennis_list_eligible  # noqa: E402
+from utils.golf_keep_gates import golf_list_eligible  # noqa: E402
 from utils.l5_push_aware import is_clean_l5_five  # noqa: E402
 from utils.stat_attach_guard import row_qualifies_for_list  # noqa: E402
 from utils.season_prop_leaders import annotate_rows as annotate_season_leaders  # noqa: E402
@@ -1664,6 +1665,8 @@ def _clears_list_gate(r: dict) -> bool:
         return tennis_list_eligible(r)
     if sport_u in {"SOCCER", "SOC"}:
         return soccer_list_eligible(r)
+    if sport_u in {"GOLF", "PGA"} and not golf_list_eligible(r):
+        return False
     if sport_u in {"CFB", "CFB1H"} and not cfb_list_eligible(r):
         return False
     if str(r.get("sport") or "").upper() == "NFL" and is_nflp(r.get("league")):
