@@ -19,7 +19,7 @@
          11:00 / 15:00 Payout CDP tasks are catchup only.
          Tennis: -TennisDate defaults to same day as -Date (9PM day-ahead + 1AM/8AM+ refreshes); override when needed.
          Set env PROPORACLE_PAYOUT_EXPORT_URL (e.g. https://<app>.up.railway.app/api/payout/export-log-hand) to merge Railway volume logs into data\payout_samples\payout_log_hand.csv after STEP E.
-         Combined slate (STEP D via run_pipeline.ps1) fetches Underdog + DraftKings by default and always fetches Vegas player props (PP vs sharp). Set PROPORACLE_SKIP_ALT_BOOKS=1 or -SkipAltBooks to skip UD/DK. Set PROPORACLE_SKIP_VEGAS=1 or -SkipVegas to skip Odds API.
+         Combined slate (STEP D via run_pipeline.ps1) fetches Underdog + DraftKings by default. The missing Odds API player-prop script is not called. Set PROPORACLE_SKIP_ALT_BOOKS=1 or -SkipAltBooks to skip UD/DK. -SkipVegas is kept so old callers do not fail.
          Use -SkipFetch to skip A1 and C0b. -SkipGameLines skips C0. -SkipPeriodHistorySync skips C0b only.
          Use -PollHistoricalActuals to re-run fetch_historical_actuals.py every 90 min (4 passes) after 21:00 ET (see -PollSkip9pmWait).
          -WeeklyAnalysis runs synthetic + full consistency rebuild after analyze_grader.
@@ -68,6 +68,8 @@ param(
 
 $ErrorActionPreference = "Continue"
 $Root = Split-Path $PSScriptRoot -Parent
+$env:PROPORACLE_REPO = $Root
+$inheritedRunId = "$($env:PROPORACLE_RUN_ID)".Trim()
 # Fail before STEP A grader if live-tree utils are missing (role_from_snap class).
 & (Join-Path $Root "scripts\Invoke-SmokeImport.ps1") -Root $Root -Label "smoke-import/daily"
 $envFile = Join-Path $Root ".env"
@@ -78,6 +80,9 @@ if (Test-Path $envFile) {
         }
     }
 }
+# A parent run id wins. A value loaded from .env does not. A new window gets a new id.
+if ($inheritedRunId) { $env:PROPORACLE_RUN_ID = $inheritedRunId }
+else { $env:PROPORACLE_RUN_ID = (Get-Date).ToString("yyyyMMdd-HHmmss") }
 $SportsRoot = Join-Path $Root "Sports"
 # WNBA: must match $WNBA_SEASON_START / All-Star pause in repo-root run_pipeline.ps1.
 $WNBA_SEASON_START = "2026-05-01"
@@ -2780,15 +2785,18 @@ if ($MonthlyRetrain) {
 }
 
 # =============================================================================
-# Late slate refresh — PrizePicks posts NBA props mid-morning (often ~10–11 ET).
-# 7AM daily may have a thin NBA board; scripts\run_nba_late_fetch.ps1 (Refresh 945AM /
-# 1030AM / 1PM / 430PM) re-fetches plus other sports, then full pipeline -SkipFetch.
-# If you run run_daily.ps1 manually after ~10:00 local, the same multi-sport refresh runs here.
+# Late slate refresh — a second full pipeline inside this same daily run.
+# Judge it by when the job STARTED, not by the clock after the first pass.
+# A 9 PM day-ahead starts at hour 21 and used to finish the first pass at ~22:04,
+# which tripped "hour >= 10" and ran the pipeline again for about an hour.
+# The 10:30 / 1 PM / 4:30 refresh tasks still catch props that post late.
+# This block runs only when the daily itself started at or after 10 PM (hour >= 22).
+# A morning run (start hour < 10) with an empty slate still does the pre-10 catchup below.
 # =============================================================================
 # Optional standalone (prefer Register_Daily_Task Refresh 1030AM):
 # schtasks /Create /TN "PropORACLE_NBA_LateFetch" /TR "powershell.exe -ExecutionPolicy Bypass -NoProfile -File <REPO>\scripts\run_nba_late_fetch.ps1" /SC DAILY /ST 10:30 /F
 # =============================================================================
-$NowHour = (Get-Date).Hour
+$NowHour = $script:DailyStart.Hour
 $refreshRunning = $false
 try {
     $refreshRunning = @(Get-ScheduledTask -TaskName "*Refresh*" -ErrorAction Stop |
@@ -2859,7 +2867,7 @@ catch {
     $todaySlateNeedsCatchup = $true
 }
 
-if ($NowHour -ge 10) {
+if ($NowHour -ge 22) {
     # Only skip when a refresh is actually in flight. Never skip solely because hour>=10
     # (that old refreshSoon bug deferred forever to hung/soft-skipped scheduled tasks).
     if ($refreshRunning -or $refreshLockBlocks) {
@@ -2880,7 +2888,7 @@ if ($NowHour -ge 10) {
             Write-Log "[NBA_LATE_FETCH] CATCHUP: slate incomplete; running inline late-fetch"
         }
         Write-Host "[LATE_FETCH] Re-fetching in-season sports (fail-fast HTTP, no off-season boards)..." -ForegroundColor Cyan
-        Write-Log "[NBA_LATE_FETCH] Hour=$NowHour >= 10: late slate refresh (in-season step1 20-page HTTP + pipeline -SkipFetch)"
+        Write-Log "[NBA_LATE_FETCH] StartHour=$NowHour >= 22: late slate refresh (in-season step1 20-page HTTP + pipeline -SkipFetch)"
 
     if (Test-SportOn "NBA" ($Today -ge $NBA_SEASON_RESUME)) {
     $NBADir = Join-Path $SportsRoot "NBA"
@@ -3052,9 +3060,9 @@ if ($NowHour -ge 10) {
     }
 }
 else {
-    if ($todaySlateNeedsCatchup -and -not $refreshRunning -and -not $refreshLockBlocks) {
-        Write-Host "[LATE_FETCH] Hour=$NowHour < 10 but in-season sports still incomplete — catchup (do not wait for 10:30)" -ForegroundColor Yellow
-        Write-Log "[NBA_LATE_FETCH] CATCHUP hour=${NowHour}: in-season slate incomplete; running scripts\run_nba_late_fetch.ps1"
+    if ($NowHour -lt 10 -and $todaySlateNeedsCatchup -and -not $refreshRunning -and -not $refreshLockBlocks) {
+        Write-Host "[LATE_FETCH] StartHour=$NowHour < 10 but in-season sports still incomplete — catchup (do not wait for 10:30)" -ForegroundColor Yellow
+        Write-Log "[NBA_LATE_FETCH] CATCHUP startHour=${NowHour}: in-season slate incomplete; running scripts\run_nba_late_fetch.ps1"
         $lateScript = Join-Path $Root "scripts\run_nba_late_fetch.ps1"
         if (Test-Path -LiteralPath $lateScript) {
             & pwsh -NoProfile -File $lateScript -RunLabel "DAILY_PRE10_CATCHUP"
@@ -3068,8 +3076,8 @@ else {
         }
     }
     else {
-        Write-Host "[NBA_LATE_FETCH] Hour=$NowHour < 10, skipping NBA re-fetch (use Refresh 1030AM / 1PM)" -ForegroundColor DarkGray
-        Write-Log "[NBA_LATE_FETCH] Hour=$NowHour < 10: skipped (scheduled refresh handles late fetch)"
+        Write-Host "[NBA_LATE_FETCH] StartHour=$NowHour is before 10 PM, skipping the second pipeline (10:30 / 1PM / 4:30 refresh late props)" -ForegroundColor DarkGray
+        Write-Log "[NBA_LATE_FETCH] StartHour=$NowHour < 22: skipped second pipeline (9PM day-ahead is one pass; 10:30 / 1PM / 4:30 refresh late props)"
     }
 }
 

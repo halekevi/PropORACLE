@@ -42,8 +42,12 @@ function Invoke-SoftPy {
     param([string]$Label, [string[]]$PyArgs)
     Write-Host "[BOOK-LINES] $Label ..." -ForegroundColor Cyan
     try {
-        & py -3.14 -u -X utf8 @PyArgs
+        # Capture first so the function returns only the exit code.
+        # A bare call also returns Python's prints, and ($code -eq 0) is then false.
+        $pyOut = & py -3.14 -u -X utf8 @PyArgs 2>&1
         $code = $LASTEXITCODE
+        if ($null -eq $code) { $code = 1 }
+        $pyOut | Out-Host
         if ($code -ne 0) {
             Write-Host "[BOOK-LINES] WARN: $Label exit $code (non-blocking)" -ForegroundColor Yellow
         }
@@ -116,6 +120,11 @@ if (-not $SeedOnly) {
         )
         if (($code -eq 0) -and (Test-Path -LiteralPath $part)) {
             $dkParts.Add($part) | Out-Null
+        }
+        # Exit 3 is the first 403. The fetcher marks a 12h block; do not call the next league.
+        if ($code -eq 3) {
+            Write-Host "[BOOK-LINES] DraftKings 403 — skipping remaining leagues" -ForegroundColor Yellow
+            break
         }
     }
     $dkAll = Join-Path $Root "outputs\$Date\draftkings_props_all.csv"

@@ -1666,6 +1666,25 @@ def live_slate_date(now: datetime | None = None) -> str:
     return day.isoformat()
 
 
+def _sport_boards_banner(rows: object) -> str:
+    """One line naming each sport's board date. Prior means the last posted board."""
+    if not isinstance(rows, list) or not rows:
+        return ""
+    bits: list[str] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        sport = str(row.get("sport") or "").strip()
+        board_date = str(row.get("date") or "").strip()[:10]
+        if not sport or len(board_date) != 10:
+            continue
+        prior = " prior" if row.get("fallback") else ""
+        bits.append(f"{sport} {board_date}{prior}")
+    if not bits:
+        return ""
+    return "Boards: " + ", ".join(bits)
+
+
 def stale_card_banner(card_date: str, generated_at: str = "", *, now: datetime | None = None) -> str:
     """Visible note when the served card is not the live slate.
 
@@ -1805,6 +1824,14 @@ def render_tickets_body_html(
     <span class="hero-meta-counts" id="ticket-hero-counts">{counts_line}</span>
   </div>
 </div>''')
+    board_line = _sport_boards_banner(payload.get("sport_boards"))
+    if board_line:
+        parts.append(
+            '<div class="tickets-sport-boards" role="status" '
+            'style="margin:0 0 18px;padding:10px 14px;border:1px solid #3d4a44;'
+            'background:#1c2420;color:#d5e0da;font-size:14px;line-height:1.4;">'
+            f"{_h(board_line)}</div>"
+        )
     stale_note = stale_card_banner(date_declared, str(generated_at or ""))
     if stale_note:
         parts.append(
@@ -1949,7 +1976,12 @@ def render_tickets_body_html(
         elif power_pay:
             pay_label = f"{_fmt(power_pay, 1)}×"
 
-        group_meta_html = f'{n_legs}-leg{(" &nbsp;·&nbsp; " + pay_label) if pay_label else ""}'
+        board_date = str(group.get("board_date") or "")[:10]
+        board_bit = ""
+        if board_date:
+            prior = " prior" if group.get("board_fallback") else ""
+            board_bit = f" &nbsp;·&nbsp; board {board_date}{prior}"
+        group_meta_html = f'{n_legs}-leg{(" &nbsp;·&nbsp; " + pay_label) if pay_label else ""}{board_bit}'
         ev_badge_html = _group_ev_badge_summary_html(tickets)
         d_sport = ent["sport"]
         d_type = ent["type"]

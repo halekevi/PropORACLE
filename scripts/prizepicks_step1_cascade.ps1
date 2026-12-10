@@ -4,6 +4,32 @@
 
 $script:PrizePicksCascadeDir = $PSScriptRoot
 
+function Add-PropOracleStepTiming {
+    param(
+        [string]$Label,
+        [string]$Script,
+        [double]$Seconds,
+        [int]$ExitCode
+    )
+    # Write the log in PowerShell. A Python subprocess inside Start-Job was failing
+    # with the error hidden, so the timing file stayed empty.
+    $repo = if ("$($env:PROPORACLE_REPO)".Trim()) { "$env:PROPORACLE_REPO" } else { Split-Path -Parent $PSScriptRoot }
+    $path = Join-Path $repo "data\cache\step_timings.jsonl"
+    $dir = Split-Path -Parent $path
+    if (-not (Test-Path -LiteralPath $dir)) {
+        New-Item -ItemType Directory -Path $dir -Force | Out-Null
+    }
+    $rec = [ordered]@{
+        ts        = (Get-Date).ToString("yyyy-MM-ddTHH:mm:ss")
+        run_id    = "$($env:PROPORACLE_RUN_ID)"
+        label     = "$Label"
+        script    = "$Script"
+        seconds   = [math]::Round($Seconds, 2)
+        exit_code = [int]$ExitCode
+    }
+    ($rec | ConvertTo-Json -Compress) + "`n" | Add-Content -LiteralPath $path -Encoding utf8
+}
+
 function ConvertTo-PyArgArray {
     param([string]$Arguments = "")
     if (-not $Arguments -or -not "$Arguments".Trim()) { return [string[]]@() }

@@ -84,6 +84,14 @@ if (-not (Test-Path -LiteralPath $LogsDir)) {
 $RefreshLog = Join-Path $LogsDir ("task_refresh_{0}_{1:yyyy-MM-dd_HHmmss}.log" -f $RunLabel, (Get-Date))
 try { Start-Transcript -Path $RefreshLog -Append | Out-Null } catch { }
 
+function Write-RefreshStep {
+    param(
+        [Parameter(Mandatory = $true)][string]$Message,
+        [ConsoleColor]$Color = [ConsoleColor]::Gray
+    )
+    Write-Host ("[{0}] [REFRESH {1}] {2}" -f (Get-Date -Format "HH:mm:ss"), $RunLabel, $Message) -ForegroundColor $Color
+}
+
 function Get-RefreshLockInfo {
     if (-not (Test-Path -LiteralPath $LockFile)) { return $null }
     $lockAge = (Get-Date) - (Get-Item -LiteralPath $LockFile).LastWriteTime
@@ -294,67 +302,86 @@ try {
             $refreshExit = $LASTEXITCODE
         }
 
+        Write-RefreshStep "LATE_FETCH returned exit=$refreshExit" -Color Cyan
+        Write-RefreshStep "POST snapshot: START"
         & pwsh -NoProfile -File $Snapshot -Label "$RunLabel POST" -CompareToState -WriteState
         if ($LASTEXITCODE -ne 0) {
-            Write-Host "[REFRESH $RunLabel] POST snapshot logging failed" -ForegroundColor Yellow
+            Write-RefreshStep "POST snapshot logging failed" -Color Yellow
+        }
+        else {
+            Write-RefreshStep "POST snapshot: OK"
         }
 
         $stampPy = Join-Path $Root "scripts\stamp_fetch_window.py"
         if (Test-Path -LiteralPath $stampPy) {
+            Write-RefreshStep "line stamp: START"
             $stampArgs = @("-3.14", $stampPy, "--date", $todayEt, "--window", $RunLabel, "--write-stamp")
             if ($refreshExit -ne 0) { $stampArgs += "--restamp-csvs" }
             & py @stampArgs
+            Write-RefreshStep ("line stamp: DONE exit={0}" -f $LASTEXITCODE)
         }
 
         if ($refreshExit -ne 0) {
-            Write-Host "[REFRESH $RunLabel] Refresh failed (exit $refreshExit) — still publishing this window" -ForegroundColor Red
+            Write-RefreshStep "Refresh failed (exit $refreshExit) — still publishing this window" -Color Red
             $scriptExit = $refreshExit
         }
         else {
-            Write-Host "[REFRESH $RunLabel] Fetch complete" -ForegroundColor Green
+            Write-RefreshStep "Fetch complete" -Color Green
         }
 
         $assertFresh = Join-Path $Root "scripts\Assert-ActiveSportsFresh.ps1"
         if (Test-Path -LiteralPath $assertFresh) {
             $freshJson = Join-Path $Root "logs\LAST_ACTIVE_SPORTS_FRESH.json"
-            Write-Host "[REFRESH $RunLabel] Asserting active sports FRESH..." -ForegroundColor Cyan
+            Write-RefreshStep "Assert active sports FRESH: START" -Color Cyan
             & pwsh -NoProfile -File $assertFresh -RepoRoot $Root -Today $todayEt -JsonOut $freshJson
             if ($LASTEXITCODE -ne 0) {
-                Write-Host "[REFRESH $RunLabel] ACTIVE SPORTS FRESHNESS GATE FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
+                Write-RefreshStep "ACTIVE SPORTS FRESHNESS GATE FAILED (exit $LASTEXITCODE)" -Color Red
                 if ($scriptExit -eq 0) { $scriptExit = $LASTEXITCODE }
+            }
+            else {
+                Write-RefreshStep "Assert active sports FRESH: OK"
             }
         }
 
+        Write-RefreshStep "Publish-LiveSite (post-fetch): START" -Color Cyan
         Publish-RefreshWindow -Date $todayEt -Label $RunLabel
+        Write-RefreshStep ("Publish-LiveSite (post-fetch): DONE exit={0}" -f $LASTEXITCODE)
 
         # Default Auto: only Force when today's stamp says lines moved / initial.
         # Stale last_line_window.json (wrong date / window=other) must not Force.
         $forcePayout = $false
         $deltaPath = Join-Path $Root "data\cache\last_line_window.json"
+        $rebuildTickets = $true
         if (Test-Path -LiteralPath $deltaPath) {
             try {
                 $delta = Get-Content -LiteralPath $deltaPath -Raw | ConvertFrom-Json
                 $stampDate = [string]$delta.date
                 $stampWin = [string]$delta.window
+                if ($null -ne $delta.rebuild_tickets) {
+                    $rebuildTickets = [bool]$delta.rebuild_tickets
+                }
                 if ($stampDate -eq $todayEt -and $stampWin -and $stampWin -ne "other") {
                     $forcePayout = [bool]$delta.force_payout
                 }
                 else {
-                    Write-Host ("[REFRESH $RunLabel] ignoring stale/other line stamp date={0} window={1} — Auto payout" -f `
-                        $stampDate, $stampWin) -ForegroundColor Yellow
+                    Write-RefreshStep ("ignoring stale/other line stamp date={0} window={1} — Auto payout" -f `
+                        $stampDate, $stampWin) -Color Yellow
                 }
-                Write-Host ("[REFRESH $RunLabel] line stamp window={0} moved_this={1} from_initial={2} force_payout={3}" -f `
-                    $delta.window, $delta.n_moved_this_window, $delta.n_moved_from_initial, $forcePayout) -ForegroundColor DarkGray
+                Write-RefreshStep ("line stamp window={0} moved_this={1} from_initial={2} rebuild_tickets={3} force_payout={4}" -f `
+                    $delta.window, $delta.n_moved_this_window, $delta.n_moved_from_initial, $rebuildTickets, $forcePayout)
             } catch { }
+        }
+        if (-not $rebuildTickets) {
+            Write-RefreshStep "No moved lines and no new props — ticket rebuild already skipped in LATE_FETCH" -Color DarkGray
         }
         $bookLines = Join-Path $Root "scripts\run_book_line_capture.ps1"
         if (Test-Path -LiteralPath $bookLines) {
-            Write-Host "[REFRESH $RunLabel] Book line capture (FD/DK/UD, non-blocking)" -ForegroundColor Cyan
+            Write-RefreshStep "Book line capture: START" -Color Cyan
             try {
                 & pwsh -NoProfile -File $bookLines -Date $todayEt -Root $Root -Window $RunLabel
-                Write-Host "[REFRESH $RunLabel] Book line capture exit $LASTEXITCODE" -ForegroundColor DarkGray
+                Write-RefreshStep ("Book line capture: DONE exit={0}" -f $LASTEXITCODE)
             } catch {
-                Write-Host "[REFRESH $RunLabel] WARN: book line capture failed: $($_.Exception.Message)" -ForegroundColor Yellow
+                Write-RefreshStep ("WARN: book line capture failed: {0}" -f $_.Exception.Message) -Color Yellow
             }
         }
 
@@ -362,7 +389,7 @@ try {
         if (Test-Path -LiteralPath $livePayScript) {
             # Auto: missing live_cdp + slips whose lines/types moved. Force only when stamp says so.
             $rescrapeMode = if ($forcePayout) { "Force" } else { "Auto" }
-            Write-Host "[REFRESH $RunLabel] Payout CDP after fetch (RescrapeMode=$rescrapeMode)" -ForegroundColor Cyan
+            Write-RefreshStep "Payout CDP: START (RescrapeMode=$rescrapeMode)" -Color Cyan
             $dualTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
             try {
                 $liveSrc = Get-Content -LiteralPath $livePayScript -Raw -ErrorAction SilentlyContinue
@@ -377,14 +404,16 @@ try {
                     $payArgs += "-Force"
                 }
                 & pwsh -NoProfile -File $livePayScript @payArgs
-                Write-Host "[REFRESH $RunLabel] Payout scrape exit $LASTEXITCODE" -ForegroundColor DarkGray
+                Write-RefreshStep ("Payout scrape: DONE exit={0}" -f $LASTEXITCODE)
             } catch {
-                Write-Host "[REFRESH $RunLabel] WARN: payout scrape failed: $($_.Exception.Message)" -ForegroundColor Yellow
+                Write-RefreshStep ("WARN: payout scrape failed: {0}" -f $_.Exception.Message) -Color Yellow
             }
+            Write-RefreshStep "Publish-LiveSite (payout): START" -Color Cyan
             Publish-RefreshWindow -Date $todayEt -Label $RunLabel -Suffix "payout"
+            Write-RefreshStep ("Publish-LiveSite (payout): DONE exit={0}" -f $LASTEXITCODE)
         }
         else {
-            Write-Host "[REFRESH $RunLabel] WARN: run_live_payout_capture.ps1 missing — skip payout" -ForegroundColor Yellow
+            Write-RefreshStep "WARN: run_live_payout_capture.ps1 missing — skip payout" -Color Yellow
         }
     }
 }

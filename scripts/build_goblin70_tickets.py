@@ -1551,6 +1551,162 @@ def _schedule_block_summary(blocked: list[dict] | None) -> str:
     return f"schedule-gate blocked {sum(counts.values())} ({bits})"
 
 
+def _board_sports(group: dict) -> set[str]:
+    """Sports on a ticket group, from the ticket and from each leg."""
+    out: set[str] = set()
+    for ticket in group.get("tickets") or []:
+        if not isinstance(ticket, dict):
+            continue
+        raw_ticket = str(ticket.get("sport") or "").strip().upper()
+        if raw_ticket:
+            out.add(raw_ticket.split()[0])
+        for leg in ticket.get("legs") or []:
+            if not isinstance(leg, dict):
+                continue
+            raw = str(leg.get("sport") or leg.get("League") or "").strip().upper()
+            if raw:
+                out.add(raw.split()[0])
+    return out
+
+
+def _payload_sports(payload: dict | None) -> set[str]:
+    found: set[str] = set()
+    for group in (payload or {}).get("groups") or []:
+        if isinstance(group, dict):
+            found |= _board_sports(group)
+    return found
+
+
+def carry_unposted_sport_boards(web: dict, previous: dict | None) -> list[dict]:
+    """Keep each sport's last board until that sport's next board is on the card.
+
+    A sport with no games, or a board PrizePicks has not posted yet, stays on the
+    card from the previous publish. Those groups are marked prior so a later
+    schedule gate does not drop them and refuse the card.
+    """
+    slate = str((web or {}).get("date") or "")[:10]
+    fresh = _payload_sports(web)
+    carried: list[dict] = []
+    if isinstance(previous, dict):
+        for group in previous.get("groups") or []:
+            if not isinstance(group, dict):
+                continue
+            sports = _board_sports(group)
+            if not sports or (sports & fresh):
+                continue
+            tickets = [t for t in (group.get("tickets") or []) if isinstance(t, dict)]
+            if not tickets:
+                continue
+            nxt = dict(group)
+            nxt["tickets"] = tickets
+            prev_date = str(group.get("board_date") or previous.get("date") or "")[:10]
+            nxt["board_date"] = prev_date
+            nxt["board_fallback"] = True
+            carried.append(nxt)
+    if carried:
+        web["groups"] = list(web.get("groups") or []) + carried
+        names = sorted({s for g in carried for s in _board_sports(g)})
+        print(
+            "sport boards kept: "
+            + ", ".join(names)
+            + " (no new board; prior groups stay on the card)"
+        )
+    for group in web.get("groups") or []:
+        if not isinstance(group, dict):
+            continue
+        if not _board_sports(group):
+            continue
+        if not str(group.get("board_date") or "")[:10]:
+            group["board_date"] = slate
+            group["board_fallback"] = False
+    rows = _sport_board_rows(web, slate)
+    web["sport_boards"] = rows
+    return rows
+
+
+def _sport_board_rows(payload: dict, slate: str) -> list[dict]:
+    by: dict[str, dict] = {}
+    for group in payload.get("groups") or []:
+        if not isinstance(group, dict):
+            continue
+        board_date = str(group.get("board_date") or slate or "")[:10]
+        fallback = bool(group.get("board_fallback"))
+        for sport in sorted(_board_sports(group)):
+            rec = by.get(sport)
+            if rec is None or (rec.get("fallback") and not fallback):
+                by[sport] = {"sport": sport, "date": board_date, "fallback": fallback}
+    return [by[key] for key in sorted(by)]
+
+
+def _served_card_path() -> Path:
+    return _REPO / "logs" / "LAST_SERVED_CARD.json"
+
+
+def freeze_served_card() -> None:
+    """Keep the last dual card for this run, before a writer replaces tickets_latest.
+
+    The first ticket write of a run copies the card already on disk when that card
+    is dual. Later writes in the same run keep that copy, so a sport missing from
+    tonight's board can stay on the card.
+    """
+    dest = _served_card_path()
+    run_id = str(os.environ.get("PROPORACLE_RUN_ID") or "").strip() or "manual"
+    if dest.is_file():
+        try:
+            held = json.loads(dest.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            held = None
+        if isinstance(held, dict) and str(held.get("_frozen_run") or "") == run_id:
+            return
+    current = _read_tickets_file()
+    if _payload_card_kind(current or {}) != "dual":
+        return
+    stamped = dict(current or {})
+    stamped["_frozen_run"] = run_id
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(stamped, ensure_ascii=False), encoding="utf-8")
+
+
+def _read_tickets_file(path: Path | None = None) -> dict | None:
+    from utils.ui_live_json import existing_path
+
+    target = path or existing_path("tickets_latest.json", _REPO)
+    if target is None or not target.is_file():
+        return None
+    try:
+        data = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _previous_tickets_payload() -> dict | None:
+    held = _read_tickets_file(_served_card_path())
+    if isinstance(held, dict) and (held.get("groups") or []):
+        held = dict(held)
+        held.pop("_frozen_run", None)
+        return held
+    return _read_tickets_file()
+
+
+def _write_sport_board_log(slate: str, rows: list[dict]) -> None:
+    dest = _REPO / "logs" / "LAST_CARD_SPORTS.json"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "slate_date": slate,
+        "written_at": datetime.now(ZoneInfo("America/New_York")).isoformat(timespec="seconds"),
+        "sports": rows,
+    }
+    dest.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    bits = []
+    for row in rows:
+        bit = f"{row.get('sport')}={row.get('date')}"
+        if row.get("fallback"):
+            bit += " prior"
+        bits.append(bit)
+    print("card sports: " + (", ".join(bits) if bits else "(none)"))
+
+
 def _not_dual_reason(
     payload: dict,
     *,
@@ -1578,6 +1734,10 @@ def _not_dual_reason(
 
 
 def write_web(payload: dict, board: list[dict] | None = None) -> list[Path]:
+    try:
+        freeze_served_card()
+    except Exception as exc:
+        print(f"WARN: served-card freeze skipped ({exc})")
     g70 = to_web_payload(payload)
     date = str(g70.get("date") or "")[:10]
     main_payload, main_groups = load_graded_main(date)
@@ -1735,6 +1895,12 @@ def write_web(payload: dict, board: list[dict] | None = None) -> list[Path]:
                 print(_not_dual_reason(old, date=date, blocked=blocked))
             return []
         print("web WARN: writing empty tickets_latest (no prior non-empty card to keep)")
+    try:
+        board_rows = carry_unposted_sport_boards(web, _previous_tickets_payload())
+        _retag_mode_from_groups(web)
+        _write_sport_board_log(date, board_rows)
+    except Exception as exc:
+        print(f"WARN: sport-board carry skipped ({exc})")
     text = json.dumps(web, ensure_ascii=False, indent=2, allow_nan=False)
     written: list[Path] = []
     paths = list(WEB_JSON_PATHS)

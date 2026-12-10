@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -26,6 +27,7 @@ ensure_local_cache(str(Path(__file__).resolve().parents[1]))
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = REPO_ROOT / "data" / "cache" / "player_consistency.db"
+CACHE_STAMP_PATH = REPO_ROOT / "data" / "cache" / "player_consistency_stamp.json"
 
 GRADED_GLOBS: list[tuple[str, str]] = [
     ("NBA", "graded_nba_*.xlsx"),
@@ -1087,6 +1089,71 @@ def upsert_cell(
     )
 
 
+def _source_fingerprint(*, sport: str | None, sources: str, include_xlsx: bool) -> dict[str, Any]:
+    """Hash of graded source file mtimes so a second daily build can skip."""
+    import hashlib
+
+    paths: list[Path] = []
+    www = REPO_ROOT / "mobile" / "www"
+    if www.is_dir():
+        paths.extend(sorted(www.glob("graded_props_*.json")))
+    if include_xlsx:
+        out = REPO_ROOT / "outputs"
+        if out.is_dir():
+            for root, _dirs, files in os.walk(out):
+                for name in files:
+                    low = name.lower()
+                    if not (low.startswith("graded_") and low.endswith(".xlsx")):
+                        continue
+                    if sport and sport.lower() not in low:
+                        continue
+                    paths.append(Path(root) / name)
+    if sources in ("all", "synthetic") and SYNTHETIC_GRADED_DB.is_file():
+        paths.append(SYNTHETIC_GRADED_DB)
+    dig = hashlib.sha1()
+    entries: list[dict[str, Any]] = []
+    for path in paths:
+        try:
+            st = path.stat()
+        except OSError:
+            continue
+        rel = str(path.relative_to(REPO_ROOT)).replace("\\", "/")
+        dig.update(rel.encode("utf-8", errors="replace"))
+        dig.update(str(int(st.st_mtime_ns)).encode("ascii"))
+        dig.update(str(int(st.st_size)).encode("ascii"))
+        entries.append({"path": rel, "mtime_ns": int(st.st_mtime_ns), "size": int(st.st_size)})
+    return {
+        "sha1": dig.hexdigest(),
+        "n_files": len(entries),
+        "sport": sport or "",
+        "sources": sources,
+        "include_xlsx": bool(include_xlsx),
+        "db_path": str(DB_PATH.relative_to(REPO_ROOT)).replace("\\", "/"),
+        "db_exists": DB_PATH.is_file(),
+        "db_mtime_ns": int(DB_PATH.stat().st_mtime_ns) if DB_PATH.is_file() else 0,
+    }
+
+
+def _cache_hit(fp: dict[str, Any]) -> bool:
+    if not DB_PATH.is_file() or not CACHE_STAMP_PATH.is_file():
+        return False
+    try:
+        prev = json.loads(CACHE_STAMP_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, TypeError):
+        return False
+    if not isinstance(prev, dict):
+        return False
+    keys = ("sha1", "sport", "sources", "include_xlsx")
+    return all(prev.get(k) == fp.get(k) for k in keys)
+
+
+def _write_cache_stamp(fp: dict[str, Any]) -> None:
+    payload = dict(fp)
+    payload["built_at"] = _now_iso()
+    CACHE_STAMP_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CACHE_STAMP_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build player_consistency.db from graded workbooks.")
     ap.add_argument("--sport", default=None, help="NBA, CBB, NHL, Soccer, WNBA, MLB, Tennis, NFL, CFB")
@@ -1103,11 +1170,23 @@ def main() -> None:
         default="real",
         help="Data sources: real graded xlsx only (default), synthetic only, or all (real+synthetic+entry legs)",
     )
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="Rebuild even when the graded-source fingerprint matches the cache stamp",
+    )
     args = ap.parse_args()
 
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     include_xlsx = bool(args.include_xlsx or not args.rebuild)
+    fp = _source_fingerprint(sport=args.sport, sources=args.sources, include_xlsx=include_xlsx)
+    if (not args.rebuild) and (not args.force) and (not args.since) and _cache_hit(fp):
+        print(
+            "Player consistency cache hit — "
+            f"sha1={fp['sha1'][:12]} n_files={fp['n_files']} db={DB_PATH}"
+        )
+        return
     print("Loading graded history...")
     if args.rebuild and not include_xlsx:
         print("  Source: mobile/www graded_props_*.json only (use --include-xlsx to add workbooks)")
@@ -1223,6 +1302,8 @@ def main() -> None:
                     f"{str(di)[:5]:<6} {str(bk)[:11]:<12} {int(dc):4d} {float(hr):6.3f} {str(gr):>3}"
                 )
         print(f"  Database: {DB_PATH}")
+        _write_cache_stamp(fp)
+        print(f"  Cache stamp: {CACHE_STAMP_PATH}")
     finally:
         conn.close()
 

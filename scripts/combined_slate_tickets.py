@@ -14,7 +14,7 @@ Cross-book lines (optional):
     outputs/<date>/underdog_props.csv   ← fetch_underdog_pickem.py --output ...
     outputs/<date>/draftkings_props_all.csv ← merge_draftkings_pickem_csvs.py, or
     outputs/<date>/draftkings_props_nba.csv ← fetch_draftkings_player_props.py --league nba -o ...
-    outputs/<date>/vegas_props.csv ← fetch_vegas_player_props.py (Odds API Pinnacle/Circa/DK)
+    outputs/<date>/vegas_props.csv ← optional file if present. scripts/fetch_vegas_player_props.py is not in the repo and is not called.
   Join is on sport + team + normalized player + prop. The nearest book line for that player/prop
   fills ``line_underdog`` / ``line_draftkings`` / ``line_vegas`` (no same-number requirement).
   UD/DK ladder rows with no matching PP player/prop are appended as extra slate rows
@@ -13403,6 +13403,13 @@ def write_web_outputs(
     skip_ui_filters: bool = False,
 ):
     """Write tickets_latest.json for /tickets; graded HTML is build_ticket_eval.py → ticket_eval_<date>.html."""
+    if Path(str(json_filename or "tickets_latest.json")).name == "tickets_latest.json":
+        try:
+            from build_goblin70_tickets import freeze_served_card
+
+            freeze_served_card()
+        except Exception as exc:
+            print(f"  [web] WARN: served-card freeze skipped ({exc})")
     from utils.stale_board_tickets import annotate_ticket_payload
 
     n_stale = annotate_ticket_payload(payload)

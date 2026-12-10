@@ -422,6 +422,10 @@ def _alert_odds(reason: str) -> None:
 
 def _http_get_json(url: str, timeout: int = 25) -> Any:
     global _ODDS_API_REMAINING
+    from utils.odds_api_guard import OddsApiSkipped, quota_blocked
+
+    if quota_blocked():
+        raise OddsApiSkipped("Odds API 401 already recorded today")
     req = urllib.request.Request(url, headers={"User-Agent": "PropOracle/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -440,11 +444,10 @@ def _http_get_json(url: str, timeout: int = 25) -> Any:
         except Exception:
             pass
         if exc.code in (401, 403) or "OUT_OF_USAGE" in body.upper() or "quota" in body.lower():
-            _alert_odds(
-                f"Odds API HTTP {exc.code} — {body or 'auth/quota failure'}. "
-                "Totals/line movement fall back to PrizePicks history when available. "
-                "Top up or rotate ODDS_API_KEY at https://the-odds-api.com"
-            )
+            from utils.odds_api_guard import alert_once
+
+            if "quota marked earlier today" not in str(exc.reason or ""):
+                alert_once(exc.code, body, "line_movement")
         raise
 
 
@@ -898,6 +901,15 @@ def fetch_line_snapshot(
     if not api_key:
         _log.info("line_movement: ODDS_API_KEY missing — skipping fetch")
         return {}
+
+    from utils.odds_api_guard import quota_blocked
+
+    if quota_blocked():
+        _log.info("line_movement: Odds API skipped; 401 already recorded today")
+        cached = _load_cache(sport_key, today)
+        if cached is not None:
+            return {k: _snapshot_row_defaults(v) for k, v in cached.items()}
+        return _stale_snapshot_or_empty(sport_key, today)
 
     _probe_odds_quota(api_key)
 

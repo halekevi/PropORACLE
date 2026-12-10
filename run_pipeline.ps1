@@ -262,6 +262,10 @@ $Root = $PSScriptRoot
 if ((Split-Path -Leaf $Root) -eq "scripts") {
     $Root = Split-Path -Parent $Root
 }
+$env:PROPORACLE_REPO = $Root
+if (-not "$($env:PROPORACLE_RUN_ID)".Trim()) {
+    $env:PROPORACLE_RUN_ID = (Get-Date).ToString("yyyyMMdd-HHmmss")
+}
 # All sport trees live under <repo>\Sports\ (not repo root).
 . (Join-Path $Root "scripts\prizepicks_step1_cascade.ps1")
 if (-not "$OddsApiKey".Trim()) {
@@ -522,8 +526,11 @@ function Run-Step {
                     Exit   = $LASTEXITCODE
                 }
             } -ArgumentList @{ Script = $Script; Args = $argArray; Dir = (Get-Location).Path }
+            $__stepSw = [Diagnostics.Stopwatch]::StartNew()
             $completed = Wait-Job -Job $job -Timeout $TimeoutSeconds
+            $__stepSw.Stop()
             if (-not $completed) {
+                try { Add-PropOracleStepTiming -Label $Label -Script $Script -Seconds ([math]::Round($__stepSw.Elapsed.TotalSeconds, 2)) -ExitCode 124 } catch {}
                 Stop-Job -Job $job -ErrorAction SilentlyContinue
                 Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
                 Write-Host "      FAILED (timeout after ${TimeoutSeconds}s)" -ForegroundColor Red
@@ -533,13 +540,17 @@ function Run-Step {
             Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
             $output = @($result.Output)
             $exit   = [int]$result.Exit
+            try { Add-PropOracleStepTiming -Label $Label -Script $Script -Seconds ([math]::Round($__stepSw.Elapsed.TotalSeconds, 2)) -ExitCode $exit } catch {}
         } else {
+            $__stepSw = [Diagnostics.Stopwatch]::StartNew()
             if ($argArray.Count -gt 0) {
                 $output = & py -3.14 $Script @argArray 2>&1
             } else {
                 $output = & py -3.14 $Script 2>&1
             }
             $exit   = $LASTEXITCODE
+            $__stepSw.Stop()
+            try { Add-PropOracleStepTiming -Label $Label -Script $Script -Seconds ([math]::Round($__stepSw.Elapsed.TotalSeconds, 2)) -ExitCode $exit } catch {}
         }
         foreach ($line in $output) { Write-Host "        $line" -ForegroundColor DarkGray }
         if ($exit -ne 0) {
@@ -1792,6 +1803,11 @@ function Invoke-AltBookFetches {
     $skipAlt = $SkipAltBooks -or ($skipEnv -in @("1", "true", "yes"))
     $skipVegasEnv = "$($env:PROPORACLE_SKIP_VEGAS)".Trim().ToLowerInvariant()
     $skipVegas = $SkipVegas -or ($skipVegasEnv -in @("1", "true", "yes"))
+    if ($skipVegas) {
+        Write-Host "  [alt-books] -SkipVegas set. Odds API player-prop fetch is not called." -ForegroundColor DarkGray
+    } else {
+        Write-Host "  [alt-books] scripts/fetch_vegas_player_props.py is not in the repo — not called. An existing vegas_props.csv is still passed through." -ForegroundColor DarkGray
+    }
     $UdScript    = Join-Path $Root "scripts\fetch_underdog_pickem.py"
     $DkScript    = Join-Path $Root "scripts\fetch_draftkings_player_props.py"
     $MergeScript = Join-Path $Root "scripts\merge_draftkings_pickem_csvs.py"
@@ -2122,7 +2138,8 @@ function Run-Combined {
 function Print-Done {
     $Elapsed = (Get-Date) - $StartTime
     Write-Host "======================================================" -ForegroundColor Cyan
-    Write-Host ("  DONE  -- Elapsed: {0}" -f $Elapsed.ToString("mm\:ss")) -ForegroundColor Cyan
+    $elapsedText = "{0:00}:{1:00}:{2:00}" -f [int]$Elapsed.TotalHours, $Elapsed.Minutes, $Elapsed.Seconds
+    Write-Host ("  DONE  -- Elapsed: {0}" -f $elapsedText) -ForegroundColor Cyan
     Write-Host "======================================================" -ForegroundColor Cyan
     Write-Host ""
 }
@@ -3123,12 +3140,15 @@ $NBAJob = Start-Job -ScriptBlock {
         try {
             $argArray = @(ConvertTo-PyArgArray $Arguments)
             Write-Output "        CMD: py -3.14 $Script $($argArray -join ' ')"
+            $__stepSw = [Diagnostics.Stopwatch]::StartNew()
             if ($argArray.Count -gt 0) {
                 $output = & py -3.14 $Script @argArray 2>&1
             } else {
                 $output = & py -3.14 $Script 2>&1
             }
             $exit = $LASTEXITCODE
+            $__stepSw.Stop()
+            try { Add-PropOracleStepTiming -Label $Label -Script $Script -Seconds ([math]::Round($__stepSw.Elapsed.TotalSeconds, 2)) -ExitCode $exit } catch {}
             foreach ($line in $output) { Write-Output "        $line" }
             if ($exit -ne 0) { Write-Output "[NBA] FAILED: $Label (exit $exit)"; return $false }
             Write-Output "[NBA] OK: $Label"; return $true
@@ -3322,12 +3342,15 @@ $CBBJob = Start-Job -ScriptBlock {
         try {
             $argArray = @(ConvertTo-PyArgArray $Arguments)
             Write-Output "        CMD: py -3.14 $Script $($argArray -join ' ')"
+            $__stepSw = [Diagnostics.Stopwatch]::StartNew()
             if ($argArray.Count -gt 0) {
                 $output = & py -3.14 $Script @argArray 2>&1
             } else {
                 $output = & py -3.14 $Script 2>&1
             }
             $exit = $LASTEXITCODE
+            $__stepSw.Stop()
+            try { Add-PropOracleStepTiming -Label $Label -Script $Script -Seconds ([math]::Round($__stepSw.Elapsed.TotalSeconds, 2)) -ExitCode $exit } catch {}
             foreach ($line in $output) { Write-Output "        $line" }
             if ($exit -ne 0) { Write-Output "[CBB] FAILED: $Label (exit $exit)"; return $false }
             Write-Output "[CBB] OK: $Label"; return $true
@@ -3405,12 +3428,15 @@ $CFBJob = Start-Job -ScriptBlock {
         try {
             $argArray = @(ConvertTo-PyArgArray $Arguments)
             Write-Output "        CMD: py -3.14 $Script $($argArray -join ' ')"
+            $__stepSw = [Diagnostics.Stopwatch]::StartNew()
             if ($argArray.Count -gt 0) {
                 $output = & py -3.14 $Script @argArray 2>&1
             } else {
                 $output = & py -3.14 $Script 2>&1
             }
             $exit = $LASTEXITCODE
+            $__stepSw.Stop()
+            try { Add-PropOracleStepTiming -Label $Label -Script $Script -Seconds ([math]::Round($__stepSw.Elapsed.TotalSeconds, 2)) -ExitCode $exit } catch {}
             foreach ($line in $output) { Write-Output "        $line" }
             if ($exit -ne 0) { Write-Output "[CFB] FAILED: $Label (exit $exit)"; return $false }
             Write-Output "[CFB] OK: $Label"; return $true
@@ -3502,12 +3528,15 @@ $NHLJob = Start-Job -ScriptBlock {
         try {
             $argArray = @(ConvertTo-PyArgArray $Arguments)
             Write-Output "        CMD: py -3.14 $Script $($argArray -join ' ')"
+            $__stepSw = [Diagnostics.Stopwatch]::StartNew()
             if ($argArray.Count -gt 0) {
                 $output = & py -3.14 $Script @argArray 2>&1
             } else {
                 $output = & py -3.14 $Script 2>&1
             }
             $exit = $LASTEXITCODE
+            $__stepSw.Stop()
+            try { Add-PropOracleStepTiming -Label $Label -Script $Script -Seconds ([math]::Round($__stepSw.Elapsed.TotalSeconds, 2)) -ExitCode $exit } catch {}
             foreach ($line in $output) { Write-Output "        $line" }
             if ($exit -ne 0) { Write-Output "[NHL] FAILED: $Label (exit $exit)"; return $false }
             Write-Output "[NHL] OK: $Label"; return $true
@@ -3677,12 +3706,15 @@ $SoccerJob = Start-Job -ScriptBlock {
         try {
             $argArray = @(ConvertTo-PyArgArray $Arguments)
             Write-Output "        CMD: py -3.14 $Script $($argArray -join ' ')"
+            $__stepSw = [Diagnostics.Stopwatch]::StartNew()
             if ($argArray.Count -gt 0) {
                 $output = & py -3.14 $Script @argArray 2>&1
             } else {
                 $output = & py -3.14 $Script 2>&1
             }
             $exit = $LASTEXITCODE
+            $__stepSw.Stop()
+            try { Add-PropOracleStepTiming -Label $Label -Script $Script -Seconds ([math]::Round($__stepSw.Elapsed.TotalSeconds, 2)) -ExitCode $exit } catch {}
             foreach ($line in $output) { Write-Output "        $line" }
             if ($exit -ne 0) { Write-Output "[SOCCER] FAILED: $Label (exit $exit)"; return $false }
             Write-Output "[SOCCER] OK: $Label"; return $true
@@ -3770,12 +3802,15 @@ $TennisJob = Start-Job -ScriptBlock {
         try {
             $argArray = @($ArgList | Where-Object { $_ -ne $null -and "$_" -ne "" })
             Write-Output "        CMD: py -3.14 $Script $($argArray -join ' ')"
+            $__stepSw = [Diagnostics.Stopwatch]::StartNew()
             if ($argArray.Count -gt 0) {
                 $output = & py -3.14 $Script @argArray 2>&1
             } else {
                 $output = & py -3.14 $Script 2>&1
             }
             $exit = $LASTEXITCODE
+            $__stepSw.Stop()
+            try { Add-PropOracleStepTiming -Label $Label -Script $Script -Seconds ([math]::Round($__stepSw.Elapsed.TotalSeconds, 2)) -ExitCode $exit } catch {}
             foreach ($line in $output) { Write-Output "        $line" }
             $script:LastTennisStepOk = ($exit -eq 0)
             if (-not $script:LastTennisStepOk) { Write-Output "[TENNIS] FAILED: $Label (exit $exit)" }
@@ -3851,12 +3886,15 @@ $GolfJob = Start-Job -ScriptBlock {
         try {
             $argArray = @(ConvertTo-PyArgArray $Arguments)
             Write-Output "        CMD: py -3.14 $Script $($argArray -join ' ')"
+            $__stepSw = [Diagnostics.Stopwatch]::StartNew()
             if ($argArray.Count -gt 0) {
                 $output = & py -3.14 $Script @argArray 2>&1
             } else {
                 $output = & py -3.14 $Script 2>&1
             }
             $exit = $LASTEXITCODE
+            $__stepSw.Stop()
+            try { Add-PropOracleStepTiming -Label $Label -Script $Script -Seconds ([math]::Round($__stepSw.Elapsed.TotalSeconds, 2)) -ExitCode $exit } catch {}
             foreach ($line in $output) { Write-Output "        $line" }
             if ($exit -ne 0) { Write-Output "[GOLF] FAILED: $Label (exit $exit)"; return $false }
             Write-Output "[GOLF] OK: $Label"; return $true
@@ -3977,12 +4015,15 @@ $MLBJob = Start-Job -ScriptBlock {
         try {
             $argArray = @(ConvertTo-PyArgArray $Arguments)
             Write-Output "        CMD: py -3.14 $Script $($argArray -join ' ')"
+            $__stepSw = [Diagnostics.Stopwatch]::StartNew()
             if ($argArray.Count -gt 0) {
                 $output = & py -3.14 $Script @argArray 2>&1
             } else {
                 $output = & py -3.14 $Script 2>&1
             }
             $exit = $LASTEXITCODE
+            $__stepSw.Stop()
+            try { Add-PropOracleStepTiming -Label $Label -Script $Script -Seconds ([math]::Round($__stepSw.Elapsed.TotalSeconds, 2)) -ExitCode $exit } catch {}
             foreach ($line in $output) { Write-Output "        $line" }
             if ($exit -ne 0) { Write-Output "[MLB] FAILED: $Label (exit $exit)"; return $false }
             Write-Output "[MLB] OK: $Label"; return $true

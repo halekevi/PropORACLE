@@ -73,7 +73,15 @@ function Copy-Step1Mirror {
     Copy-Item -LiteralPath $Source -Destination $MirrorPath -Force
 }
 
-Write-Host "[LATE_FETCH] Starting full slate re-fetch $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+function Write-LateFetch {
+    param(
+        [Parameter(Mandatory = $true)][string]$Message,
+        [ConsoleColor]$Color = [ConsoleColor]::Gray
+    )
+    Write-Host ("[{0}] [LATE_FETCH] {1}" -f (Get-Date -Format "HH:mm:ss"), $Message) -ForegroundColor $Color
+}
+
+Write-LateFetch "Starting full slate re-fetch $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -Color Cyan
 
 $PipeDate = if ($Date -and $Date.Trim()) { $Date.Trim() } else { Resolve-PipelineSlateDate }
 Write-Host "[LATE_FETCH] Pipeline slate date: $PipeDate" -ForegroundColor Cyan
@@ -506,6 +514,7 @@ function Invoke-TimedCommand {
         [int]$TimeoutSec
     )
     Write-Host "[LATE_FETCH] $Label (timeout ${TimeoutSec}s)..." -ForegroundColor DarkGray
+    $sw = [Diagnostics.Stopwatch]::StartNew()
     $p = Start-Process -FilePath $FilePath `
         -ArgumentList $ArgumentList `
         -WorkingDirectory $WorkingDirectory `
@@ -515,13 +524,19 @@ function Invoke-TimedCommand {
         return 1
     }
     $finished = $p.WaitForExit([Math]::Max(5, $TimeoutSec) * 1000)
+    $sw.Stop()
+    $exit = 124
     if (-not $finished) {
         Write-Host "[LATE_FETCH] $Label timed out after ${TimeoutSec}s — killing process tree" -ForegroundColor Yellow
         Stop-ProcessTree -ProcessId $p.Id
         try { $p.Refresh() } catch { }
-        return 124
+    } else {
+        $exit = [int]$p.ExitCode
     }
-    return [int]$p.ExitCode
+    try {
+        Add-PropOracleStepTiming -Label $Label -Script $FilePath -Seconds ([math]::Round($sw.Elapsed.TotalSeconds, 2)) -ExitCode $exit
+    } catch {}
+    return $exit
 }
 
 
@@ -1240,35 +1255,35 @@ $rebuildSportsReq = @()
 $pipeScopes = @("")
 $rebuildMode = "full"
 if (Test-Path -LiteralPath $stampPy) {
-    Write-Host "[LATE_FETCH] Stamping this window into line_history (even if n_moved=0)..." -ForegroundColor Cyan
+    Write-LateFetch "Stamping this window into line_history (even if n_moved=0)..." -Color Cyan
     & py -3.14 $stampPy --date $PipeDate --window $RunLabel --write-stamp --restamp-csvs
     $deltaPath = Join-Path $Root "data\cache\last_line_window.json"
     if (Test-Path -LiteralPath $deltaPath) {
         try {
             $delta = Get-Content -LiteralPath $deltaPath -Raw | ConvertFrom-Json
-            Write-Host ("[LATE_FETCH] window={0} moved_this={1} from_initial={2} rebuild={3}" -f `
-                $delta.window, $delta.n_moved_this_window, $delta.n_moved_from_initial, $delta.rebuild_tickets) -ForegroundColor DarkGray
+            Write-LateFetch ("window={0} moved_this={1} from_initial={2} rebuild={3}" -f `
+                $delta.window, $delta.n_moved_this_window, $delta.n_moved_from_initial, $delta.rebuild_tickets)
             $ticketsNow = Join-Path $Root "ui_runner\templates\tickets_latest.json"
             if (($delta.rebuild_tickets -eq $false) -and (Test-Path -LiteralPath $ticketsNow)) {
                 $rebuildTickets = $false
                 $rebuildMode = "none"
                 if ($delta.sport_rebuild_triggered) {
-                    Write-Host ("[LATE_FETCH] new props by sport (triggered={0}, enabled={1}): {2}" -f `
+                    Write-LateFetch ("new props by sport (triggered={0}, enabled={1}): {2}" -f `
                         (($delta.sport_rebuild_triggered) -join ","), (($delta.sport_rebuild_enabled) -join ","), `
-                        (($delta.new_by_sport | ConvertTo-Json -Compress -Depth 4))) -ForegroundColor DarkGray
+                        (($delta.new_by_sport | ConvertTo-Json -Compress -Depth 4)))
                 }
                 if ($delta.rebuild_sports) {
                     $rebuildSportsReq = @($delta.rebuild_sports | ForEach-Object { "$_".ToUpper() })
                     $scopes = @($rebuildSportsReq | Where-Object { $sportRebuildSwitch.ContainsKey($_) } | ForEach-Object { $sportRebuildSwitch[$_] })
                     $unsupported = @($rebuildSportsReq | Where-Object { -not $sportRebuildSwitch.ContainsKey($_) })
                     if ($unsupported.Count -gt 0) {
-                        Write-Host ("[LATE_FETCH] per-sport rebuild not wired for: {0}" -f ($unsupported -join ",")) -ForegroundColor Yellow
+                        Write-LateFetch ("per-sport rebuild not wired for: {0}" -f ($unsupported -join ",")) -Color Yellow
                     }
                     if ($scopes.Count -gt 0) {
                         $rebuildTickets = $true
                         $pipeScopes = $scopes
                         $rebuildMode = "sport"
-                        Write-Host ("[LATE_FETCH] New props posted - per-sport rebuild: {0}" -f ($rebuildSportsReq -join ",")) -ForegroundColor Cyan
+                        Write-LateFetch ("New props posted - per-sport rebuild: {0}" -f ($rebuildSportsReq -join ",")) -Color Cyan
                     }
                 }
             }
@@ -1294,7 +1309,7 @@ if (-not $rebuildTickets) {
     if (Test-Path -LiteralPath $logSportPy) {
         & py -3.14 $logSportPy --date $PipeDate --window $RunLabel --mode none --rebuilt "" --outcome "skipped_no_move_no_new_props"
     }
-    Write-Host "[LATE_FETCH] Lines unchanged vs previous stamp — skip pipeline rebuild (timestamps + publish still run)" -ForegroundColor DarkGray
+    Write-LateFetch "Lines unchanged vs previous stamp — skip pipeline + ticket rebuild (timestamps + publish still run)" -Color DarkGray
     # Football may still need step8 when morning STEP C failed at step5.
     $nflStep1Final = Join-Path $Root "outputs\$PipeDate\nfl\step1_pp_props_today.csv"
     $cfbStep1Final = Join-Path $Root "outputs\$PipeDate\cfb\step1_cfb.csv"
@@ -1313,15 +1328,17 @@ if (-not $rebuildTickets) {
     Invoke-NBAPeriodStep8RebuildIfNeeded
 }
 else {
-Write-Host "[LATE_FETCH] NBA sequential rebuild first (parallel job skipped steps 2-4 at 10:30)..." -ForegroundColor Cyan
+Write-LateFetch "Ticket rebuild START (lines moved or new props)" -Color Cyan
+Write-LateFetch "NBA sequential rebuild first (parallel job skipped steps 2-4 at 10:30)..." -Color Cyan
 & pwsh -NoProfile -File $pipeScript -Date $PipeDate -NBAOnly -SkipFetch -SkipCombined -SkipLivePayoutCapture -SkipPush -SkipDailyGrader
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "[LATE_FETCH] NBA sequential failed (exit $LASTEXITCODE)" -ForegroundColor Red
+    Write-LateFetch "NBA sequential failed (exit $LASTEXITCODE)" -Color Red
     exit 1
 }
+Write-LateFetch ("NBA sequential DONE exit={0}" -f $LASTEXITCODE)
 $nbaPubExit = Publish-NbaSlateAfterRebuild -Date $PipeDate
 if ($nbaPubExit -ne 0) {
-    Write-Host "[LATE_FETCH] HIGH: NBA slate publish/verify failed (exit $nbaPubExit) — board may miss games vs PP" -ForegroundColor Red
+    Write-LateFetch "HIGH: NBA slate publish/verify failed (exit $nbaPubExit) — board may miss games vs PP" -Color Red
 }
 foreach ($tag in @("nba1h", "nba1q")) {
     $s1 = Join-Path $Root "outputs\$PipeDate\$tag\step1_${tag}_props.csv"
@@ -1332,7 +1349,7 @@ foreach ($tag in @("nba1h", "nba1q")) {
     }
 }
 $env:PROPORACLE_SKIP_NBA_JOB = "1"
-Write-Host "[LATE_FETCH] Running full pipeline -SkipFetch -SkipLivePayoutCapture -TicketGenStarts $middayTicketStarts -Date $PipeDate..."
+Write-LateFetch "Running full pipeline -SkipFetch -SkipLivePayoutCapture -TicketGenStarts $middayTicketStarts -Date $PipeDate..." -Color Cyan
 # Pipeline skips embedded CDP (keeps rebuild fast). Parent publishes then scrapes
 # payouts while still holding refresh.lock so 9AM cannot fetch during 8AM CDP.
 if ($NoOverwrite) {
@@ -1382,7 +1399,7 @@ if ($nbaPubExit2 -ne 0) {
 
 $goblin70 = Join-Path $Root "scripts\build_goblin70_tickets.py"
 if (Test-Path -LiteralPath $goblin70) {
-    Write-Host "[LATE_FETCH] Rebuilding Goblin-70 + patching mixer from this fetch..." -ForegroundColor Cyan
+    Write-LateFetch "Rebuilding Goblin-70 + patching mixer from this fetch..." -Color Cyan
     $logsDir = Join-Path $Root "logs"
     if (-not (Test-Path -LiteralPath $logsDir)) {
         New-Item -ItemType Directory -Path $logsDir -Force | Out-Null
@@ -1463,13 +1480,13 @@ if ((Test-IsLastAfternoonFetch) -and -not $NBAOffSeason) {
     }
 }
 
-Write-Host "[LATE_FETCH] Done $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Green
+Write-LateFetch "Done $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -Color Green
 if ($script:CbbBoardStale) {
-    Write-Host "[LATE_FETCH] FAIL: CBB board stale — current-date props were not published" -ForegroundColor Red
+    Write-LateFetch "FAIL: CBB board stale — current-date props were not published" -Color Red
     exit 1
 }
 if ($script:Nba1hBoardStale) {
-    Write-Host "[LATE_FETCH] FAIL: NBA1H missing from board after last fetch — step1 had rows but step8/slate empty" -ForegroundColor Red
+    Write-LateFetch "FAIL: NBA1H missing from board after last fetch — step1 had rows but step8/slate empty" -Color Red
     exit 1
 }
 exit 0

@@ -581,7 +581,8 @@ $Elapsed = (Get-Date) - $StartTime
 Write-Host ""
 Write-Host "======================================================" -ForegroundColor Cyan
 if ($ok) {
-    Write-Host "  WNBA DONE  |  $Date  |  Elapsed: $($Elapsed.ToString('mm\:ss'))" -ForegroundColor Cyan
+    $elapsedText = "{0:00}:{1:00}:{2:00}" -f [int]$Elapsed.TotalHours, $Elapsed.Minutes, $Elapsed.Seconds
+    Write-Host "  WNBA DONE  |  $Date  |  Elapsed: $elapsedText" -ForegroundColor Cyan
     Write-Host "  Canonical runtime → $WnbaRunOutDir  |  Dated step8 mirror → $DateDir" -ForegroundColor Green
 } else {
     Write-Host "  WNBA FAILED  |  Check output above" -ForegroundColor Red
