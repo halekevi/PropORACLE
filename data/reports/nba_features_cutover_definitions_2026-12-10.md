@@ -35,15 +35,18 @@ All compared columns **100.00%** on rows both fill (n=10,677 for L-windows; n=11
 
 **First-night plan (option 2):** cutover overlays only rows with `join_via` in {id, name} and `l5_n>0`. Combo / DD / TD stay on the old step4–8 chain. Helper: `utils/nba_features_cutover.py` (env `PROPORACLE_NBA_FEATURES_CUTOVER`, default **OFF**). Combo parity is reported under `combo_no_prop_parity` in the parity JSON.
 
-## 11,344 vs 9,695 row count
+## Parity grain (face)
 
-No missing slate. Same 9,695 `projection_id`s on both sides.
+All coverage / combo / cutover counts in the parity JSON use **face grain** = step5 = features OVER (one row per `projection_id`).
 
-| Frame | Rows | Why |
+| Label | Count (2026-12-10) | Meaning |
 |---|---:|---|
-| step5 / cutover dry-run input | 9,695 | one row per prop face (Goblin/Demon/Standard) |
-| features parquet | 11,344 | +1,649 Standard **UNDER** copies (`9,695 + 1,649 = 11,344`) |
+| slate faces | 9,695 | step5 rows / features OVER |
+| overlay eligible | 9,294 | id\|name + l5_n>0 |
+| kept_old / combo faces | 401 | `no_prop` OVER faces (same as cutover kept_old) |
+| side_expanded footnote | 667 | 401 faces + Standard UNDER copies — **do not add to 401** |
+| features parquet total | 11,344 | 9,695 + 1,649 Standard Unders |
 
-Dry-run `overlaid=9,294` / `kept_old=401` is the **OVER** (step5) grain: 9,294 filled + 401 `no_prop` = 9,695. Features also store Standard UNDER for those same Standard faces; cutover matches side when overlaying, so Unders are not dropped — they are just not a second step5 row.
+`9,294 + 401 = 9,695`. The old 401 vs 667 confusion was face vs side-expanded.
 
 Cutover still waits on tonight’s run.

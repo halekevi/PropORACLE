@@ -205,20 +205,40 @@ def main() -> int:
             }
         )
 
-    # Coverage
-    new_over = new[new["side"] == "OVER"]
+    # Coverage — primary grain = step5 face (one row per projection_id = features OVER).
+    # Features also store Standard UNDER (+1,649 on this slate); that is side_expanded only.
+    new_over = new[new["side"].astype(str).str.upper() == "OVER"].copy()
     old_pids = set(old["projection_id"].astype(str))
     new_pids = set(new_over["projection_id"].astype(str))
+    via_face = (
+        new_over["join_via"].astype(str).value_counts().to_dict()
+        if "join_via" in new_over.columns
+        else {}
+    )
+    via_expanded = (
+        new["join_via"].astype(str).value_counts().to_dict() if "join_via" in new.columns else {}
+    )
     cover = {
+        "grain": "face",
+        "grain_note": (
+            "face = step5 / features OVER (one row per projection_id). "
+            "side_expanded = features OVER+UNDER (Standard Unders add rows)."
+        ),
         "old_rows": int(len(old)),
-        "new_rows": int(len(new)),
-        "joined_rows": int(len(both)),
+        "new_face_rows": int(len(new_over)),
+        "new_side_expanded_rows": int(len(new)),
+        "joined_side_expanded_rows": int(len(both)),
         "old_proj": len(old_pids),
         "new_over_proj": len(new_pids),
         "proj_both": len(old_pids & new_pids),
         "only_old": len(old_pids - new_pids),
         "only_new": len(new_pids - old_pids),
-        "join_via": new["join_via"].astype(str).value_counts().to_dict() if "join_via" in new.columns else {},
+        "join_via_face": via_face,
+        "join_via_side_expanded": via_expanded,
+        # Back-compat aliases (face grain) so tomorrow's readers don't mix 401 vs 667.
+        "join_via": via_face,
+        "new_rows": int(len(new_over)),
+        "joined_rows": int(len(new_over)),
     }
 
     # Cutover bar = ranker/ticket definitions (incl. n + OVERALL_DEF_RANK).
@@ -238,13 +258,25 @@ def main() -> int:
     ]
     under_all = [c for c in col_reports if c["match_pct"] is None or c["match_pct"] < 99.0]
 
-    # --- Combo / no_prop slice (reported separately; not in cutover overlay) ---
+    # --- Combo / no_prop slice (face grain = cutover kept_old) ---
     prop_col = "prop_new" if "prop_new" in both.columns else "prop"
-    via = both["join_via"].astype(str) if "join_via" in both.columns else pd.Series("", index=both.index)
-    combo_mask = via.eq("no_prop")
-    combo = both.loc[combo_mask].copy()
+    both_over = both[both["side"].astype(str).str.upper() == "OVER"].copy()
+    via_over = (
+        both_over["join_via"].astype(str)
+        if "join_via" in both_over.columns
+        else pd.Series("", index=both_over.index)
+    )
+    combo_face = both_over.loc[via_over.eq("no_prop")].copy()
+    # Expanded count kept only as a footnote (Standard Unders on the same faces).
+    via_all = both["join_via"].astype(str) if "join_via" in both.columns else pd.Series("", index=both.index)
+    combo_expanded_n = int(via_all.eq("no_prop").sum())
+
     points_group = {"Pts+Rebs", "Pts+Asts", "Pts+Rebs+Asts", "Rebs+Asts", "Points"}
-    pg = both[both[prop_col].astype(str).isin(points_group)] if prop_col in both.columns else both.iloc[0:0]
+    pg = (
+        both_over[both_over[prop_col].astype(str).isin(points_group)]
+        if prop_col in both_over.columns
+        else both_over.iloc[0:0]
+    )
 
     def _slice_col(frame: pd.DataFrame, new_c: str, old_c: str, atol: float) -> dict:
         if frame.empty or new_c not in frame.columns or old_c not in frame.columns:
@@ -270,17 +302,26 @@ def main() -> int:
         }
 
     combo_prop_counts = (
-        combo[prop_col].astype(str).value_counts().to_dict() if prop_col in combo.columns else {}
+        combo_face[prop_col].astype(str).value_counts().to_dict()
+        if prop_col in combo_face.columns
+        else {}
     )
     # Features leave L-windows empty on no_prop; defense still attaches via opp.
     combo_cols = []
     for new_c, old_c, atol in cols:
         if new_c == "opp_def_rank":
-            combo_cols.append(_slice_col(combo, new_c, old_c, atol))
+            combo_cols.append(_slice_col(combo_face, new_c, old_c, atol))
         else:
-            # New side is empty (0/NaN) — report fill on OLD only vs new empty rate.
-            aa = pd.to_numeric(combo[new_c], errors="coerce") if new_c in combo.columns else pd.Series(dtype=float)
-            bb = pd.to_numeric(combo[old_c], errors="coerce") if old_c in combo.columns else pd.Series(dtype=float)
+            aa = (
+                pd.to_numeric(combo_face[new_c], errors="coerce")
+                if new_c in combo_face.columns
+                else pd.Series(dtype=float)
+            )
+            bb = (
+                pd.to_numeric(combo_face[old_c], errors="coerce")
+                if old_c in combo_face.columns
+                else pd.Series(dtype=float)
+            )
             old_fill = int(bb.notna().sum())
             new_fill = int((aa.notna() & aa.gt(0)).sum()) if len(aa) else 0
             both_pos = int((aa.notna() & aa.gt(0) & bb.notna()).sum()) if len(aa) else 0
@@ -304,22 +345,52 @@ def main() -> int:
             )
 
     pg_via = (
-        pg["join_via"].astype(str).value_counts().to_dict() if "join_via" in pg.columns and len(pg) else {}
+        pg["join_via"].astype(str).value_counts().to_dict()
+        if "join_via" in pg.columns and len(pg)
+        else {}
     )
+    face_total = int(len(both_over)) if len(both_over) else int(len(old))
+    overlay_eligible_face = int(via_over.isin({"id", "name"}).sum()) if len(via_over) else 0
+    # Match cutover dry-run: filled features rows among faces.
+    if "l5_n" in both_over.columns and len(both_over):
+        overlay_eligible_face = int(
+            (
+                via_over.isin({"id", "name"})
+                & pd.to_numeric(both_over["l5_n"], errors="coerce").fillna(0).gt(0)
+            ).sum()
+        )
     combo_report = {
-        "rows": int(len(combo)),
-        "share_of_joined_pct": round(100.0 * len(combo) / len(both), 2) if len(both) else None,
-        "prop_counts": combo_prop_counts,
+        "grain": "face",
+        "faces": int(len(combo_face)),
+        "share_of_faces_pct": round(100.0 * len(combo_face) / face_total, 2) if face_total else None,
+        "side_expanded_rows_footnote": combo_expanded_n,
+        "side_expanded_note": (
+            f"{combo_expanded_n} = same {len(combo_face)} faces with Standard UNDER copies; "
+            "do not add to faces."
+        ),
+        "prop_counts_face": combo_prop_counts,
         "clarification": (
             "no_prop is two-player * (Combo) faces plus Double-Double / Triple-Double — "
-            "NOT Pts+Rebs / Pts+Asts / Pts+Rebs+Asts (those already map to pr/pa/pra)."
+            "NOT Pts+Rebs / Pts+Asts / Pts+Rebs+Asts (those already map to pr/pa/pra). "
+            "Primary count is face grain (matches cutover kept_old)."
         ),
+        "cutover_face_math": {
+            "slate_faces": face_total,
+            "overlay_eligible_faces": overlay_eligible_face,
+            "kept_old_faces": int(len(combo_face)),
+            "check": (
+                f"{overlay_eligible_face}+{len(combo_face)}={overlay_eligible_face + len(combo_face)} "
+                f"(expect {face_total})"
+            ),
+        },
         "points_group_mapped": {
+            "grain": "face",
             "props": sorted(points_group),
-            "rows": int(len(pg)),
+            "faces": int(len(pg)),
             "join_via": pg_via,
             "l5_n_gt0_pct": round(
-                100.0 * float(pd.to_numeric(pg.get("l5_n"), errors="coerce").fillna(0).gt(0).mean()),
+                100.0
+                * float(pd.to_numeric(pg.get("l5_n"), errors="coerce").fillna(0).gt(0).mean()),
                 2,
             )
             if len(pg)
@@ -346,7 +417,8 @@ def main() -> int:
             "l5_n/l10_n vs line_games_played_5/10 (played games incl. pushes).",
             "opp_def_rank vs OVERALL_DEF_RANK from defense_team_summary.csv (not DEF_RANK, not L10 pts-allowed).",
             "Day-as-of L10 pts-allowed kept on features as opp_pts_def_rank_l10 for research only.",
-            "Mapped-row bar excludes join_via=no_prop; combo parity is reported separately.",
+            "Mapped-row bar excludes join_via=no_prop; combo parity is reported separately on face grain.",
+            "Coverage + combo counts use face grain (step5 / OVER); side_expanded is footnote only.",
             "First-night cutover plan: option 2 — overlay only filled features rows; combos stay on old chain.",
         ],
         "cutover": "OFF",
@@ -354,6 +426,7 @@ def main() -> int:
             "l5_l10_n": "played_first_like_step4",
             "def_rank": "step3_OVERALL_DEF_RANK",
             "combo_rows": "keep_old_chain_option_2",
+            "parity_grain": "face",
         },
     }
     out = _REPO / "data" / "reports" / f"nba_features_parity_{day}.json"
@@ -366,25 +439,28 @@ def main() -> int:
             f"  [{flag}] {c['column']} vs {c['vs']}: "
             f"{c['match']}/{c['both_filled']} = {c['match_pct']}%"
         )
+    cm = combo_report["cutover_face_math"]
     print(
-        f"  [COMBO] rows={combo_report['rows']} "
-        f"({combo_report['share_of_joined_pct']}%) props={combo_prop_counts}"
+        f"  [COMBO face] faces={combo_report['faces']} "
+        f"({combo_report['share_of_faces_pct']}%) props={combo_prop_counts} "
+        f"| overlay+kept={cm['check']} "
+        f"| side_expanded_footnote={combo_report['side_expanded_rows_footnote']}"
     )
     print(
-        f"  [COMBO] Points-group mapped rows={combo_report['points_group_mapped']['rows']} "
+        f"  [COMBO face] Points-group mapped faces={combo_report['points_group_mapped']['faces']} "
         f"l5_fill={combo_report['points_group_mapped']['l5_n_gt0_pct']}% "
         f"via={combo_report['points_group_mapped']['join_via']}"
     )
     for c in combo_cols:
         if "new_filled_gt0" in c:
             print(
-                f"  [COMBO] {c['column']}: old_filled={c['old_filled']} "
+                f"  [COMBO face] {c['column']}: old_filled={c['old_filled']} "
                 f"new_gt0={c['new_filled_gt0']} both_gt0={c['both_filled_gt0']} "
                 f"match_pct={c['match_pct']}"
             )
         else:
             print(
-                f"  [COMBO] {c['column']}: {c['match']}/{c['both_filled']} = {c['match_pct']}%"
+                f"  [COMBO face] {c['column']}: {c['match']}/{c['both_filled']} = {c['match_pct']}%"
             )
     print(f"WROTE {out}")
     return 0 if report["all_pass"] else 1

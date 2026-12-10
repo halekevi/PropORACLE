@@ -13,19 +13,34 @@
   "all_pass_primary": true,
   "all_pass": true,
   "coverage": {
+    "grain": "face",
+    "grain_note": "face = step5 / features OVER (one row per projection_id). side_expanded = features OVER+UNDER (Standard Unders add rows).",
     "old_rows": 9695,
-    "new_rows": 11344,
-    "joined_rows": 11344,
+    "new_face_rows": 9695,
+    "new_side_expanded_rows": 11344,
+    "joined_side_expanded_rows": 11344,
     "old_proj": 9695,
     "new_over_proj": 9695,
     "proj_both": 9695,
     "only_old": 0,
     "only_new": 0,
-    "join_via": {
+    "join_via_face": {
+      "id": 7842,
+      "name": 1452,
+      "no_prop": 401
+    },
+    "join_via_side_expanded": {
       "id": 9042,
       "name": 1635,
       "no_prop": 667
-    }
+    },
+    "join_via": {
+      "id": 7842,
+      "name": 1452,
+      "no_prop": 401
+    },
+    "new_rows": 9695,
+    "joined_rows": 9695
   },
   "columns": [
     {
@@ -102,18 +117,28 @@
   "under_99_primary": [],
   "under_99": [],
   "combo_no_prop_parity": {
-    "rows": 667,
-    "share_of_joined_pct": 5.88,
-    "prop_counts": {
-      "Points (Combo)": 208,
-      "3-PT Made (Combo)": 134,
+    "grain": "face",
+    "faces": 401,
+    "share_of_faces_pct": 4.14,
+    "side_expanded_rows_footnote": 667,
+    "side_expanded_note": "667 = same 401 faces with Standard UNDER copies; do not add to faces.",
+    "prop_counts_face": {
       "Double-Double": 124,
-      "Assists (Combo)": 96,
-      "Rebounds (Combo)": 94,
+      "Points (Combo)": 104,
+      "3-PT Made (Combo)": 67,
+      "Assists (Combo)": 48,
+      "Rebounds (Combo)": 47,
       "Triple-Double": 11
     },
-    "clarification": "no_prop is two-player * (Combo) faces plus Double-Double / Triple-Double \u2014 NOT Pts+Rebs / Pts+Asts / Pts+Rebs+Asts (those already map to pr/pa/pra).",
+    "clarification": "no_prop is two-player * (Combo) faces plus Double-Double / Triple-Double \u2014 NOT Pts+Rebs / Pts+Asts / Pts+Rebs+Asts (those already map to pr/pa/pra). Primary count is face grain (matches cutover kept_old).",
+    "cutover_face_math": {
+      "slate_faces": 9695,
+      "overlay_eligible_faces": 9294,
+      "kept_old_faces": 401,
+      "check": "9294+401=9695 (expect 9695)"
+    },
     "points_group_mapped": {
+      "grain": "face",
       "props": [
         "Points",
         "Pts+Asts",
@@ -121,10 +146,10 @@
         "Pts+Rebs+Asts",
         "Rebs+Asts"
       ],
-      "rows": 5718,
+      "faces": 4943,
       "join_via": {
-        "id": 4738,
-        "name": 980
+        "id": 4097,
+        "name": 846
       },
       "l5_n_gt0_pct": 100.0
     },
@@ -132,7 +157,7 @@
       {
         "column": "l5_hits",
         "vs": "old_l5_hits",
-        "old_filled": 532,
+        "old_filled": 266,
         "new_filled_gt0": 0,
         "both_filled_gt0": 0,
         "match": 0,
@@ -143,7 +168,7 @@
       {
         "column": "l5_avg",
         "vs": "old_l5_avg",
-        "old_filled": 532,
+        "old_filled": 266,
         "new_filled_gt0": 0,
         "both_filled_gt0": 0,
         "match": 0,
@@ -154,7 +179,7 @@
       {
         "column": "l10_hits",
         "vs": "old_l10_hits",
-        "old_filled": 532,
+        "old_filled": 266,
         "new_filled_gt0": 0,
         "both_filled_gt0": 0,
         "match": 0,
@@ -176,15 +201,15 @@
       {
         "column": "opp_def_rank",
         "vs": "old_def_rank",
-        "both_filled": 667,
-        "match": 667,
+        "both_filled": 401,
+        "match": 401,
         "match_pct": 100.0,
         "pass_99": true
       },
       {
         "column": "l5_n",
         "vs": "old_l5_n",
-        "old_filled": 532,
+        "old_filled": 266,
         "new_filled_gt0": 0,
         "both_filled_gt0": 0,
         "match": 0,
@@ -195,7 +220,7 @@
       {
         "column": "l10_n",
         "vs": "old_l10_n",
-        "old_filled": 532,
+        "old_filled": 266,
         "new_filled_gt0": 0,
         "both_filled_gt0": 0,
         "match": 0,
@@ -212,13 +237,15 @@
     "l5_n/l10_n vs line_games_played_5/10 (played games incl. pushes).",
     "opp_def_rank vs OVERALL_DEF_RANK from defense_team_summary.csv (not DEF_RANK, not L10 pts-allowed).",
     "Day-as-of L10 pts-allowed kept on features as opp_pts_def_rank_l10 for research only.",
-    "Mapped-row bar excludes join_via=no_prop; combo parity is reported separately.",
+    "Mapped-row bar excludes join_via=no_prop; combo parity is reported separately on face grain.",
+    "Coverage + combo counts use face grain (step5 / OVER); side_expanded is footnote only.",
     "First-night cutover plan: option 2 \u2014 overlay only filled features rows; combos stay on old chain."
   ],
   "cutover": "OFF",
   "decision": {
     "l5_l10_n": "played_first_like_step4",
     "def_rank": "step3_OVERALL_DEF_RANK",
-    "combo_rows": "keep_old_chain_option_2"
+    "combo_rows": "keep_old_chain_option_2",
+    "parity_grain": "face"
   }
 }
