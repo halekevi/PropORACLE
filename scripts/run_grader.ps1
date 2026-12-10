@@ -1810,11 +1810,11 @@ if ($env:PROPORACLE_SKIP_GRADES_GIT_PUSH -ne "1") {
             if (Test-Path $TeLongHtml) { git add -f -- $teLongRel 2>$null | Out-Null; $evalStaged += $teLongRel }
             if (Test-Path $TeHighHtml) { git add -f -- $teHighRel 2>$null | Out-Null; $evalStaged += $teHighRel }
             if (Test-Path $SeHtml) { git add -f -- $seRel 2>$null | Out-Null; $evalStaged += $seRel }
-            if (Test-Path $GhJson) { git add -f -- "ui_runner/templates/grade_history.json" 2>$null | Out-Null }
-            if (Test-Path $GpJson) { git add -f -- "ui_runner/templates/graded_props_$Date.json" 2>$null | Out-Null }
-            git diff --cached --quiet
+            if (Test-Path $GhJson) { git add -f -- "ui_runner/templates/grade_history.json" 2>$null | Out-Null; $evalStaged += "ui_runner/templates/grade_history.json" }
+            if (Test-Path $GpJson) { git add -f -- "ui_runner/templates/graded_props_$Date.json" 2>$null | Out-Null; $evalStaged += "ui_runner/templates/graded_props_$Date.json" }
+            git diff --cached --quiet -- @evalStaged
             if ($LASTEXITCODE -ne 0) {
-                git commit -m "data: ticket eval + slate eval + grade_history $Date"
+                git commit -m "data: ticket eval + slate eval + grade_history $Date" -- @evalStaged
                 if ($LASTEXITCODE -eq 0) {
                     if (Push-PropOracleToMainIfOnMain -Context "ticket/slate eval") {
                         Write-Host "[GRADER] Grades ticket/slate HTML pushed for $Date" -ForegroundColor Green
