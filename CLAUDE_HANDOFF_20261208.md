@@ -194,4 +194,12 @@ Compared outputs/2026-12-10/soccer/features_soccer_2026-12-10.parquet (new join)
   - `line_events` **4,248,597** rows (~0.62 GB est. payload).
   - `line_partial_snapshots` **572** rows (noise).
   - Prune/rollup decision still Claude's after reviewing keep window; nothing runs until after tonight + NBA attach + ticket fix.
+- 2026-12-10 Claude prune notes + Cursor index/readers check (no prune yet):
+  - Index gap ~3 GB is real. Five indexes (no dbstat; key-width × rows, ×2 as B-tree guess):
+    - `idx_line_history_player_sport` (player, sport, fetched_at) ~0.76–1.53 GB
+    - `idx_line_history_proj_fetch` (sport, projection_id, fetched_at) ~0.70–1.39 GB
+    - `idx_line_history_sport_fetch` (sport, fetched_at) ~0.57–1.14 GB
+    - `idx_line_events_fetch` ~0.19–0.38 GB; `idx_line_events_player` ~0.13–0.25 GB
+  - **Readers (confirm before prune):** nightly open-line backfill is `utils/line_movement.py` filtered to **sport + slate `game_date`** (does not need months of MLB). `utils/bet_windows.py` filters to one `game_date`. Archive writer `scripts/line_history_archive.py` diffs consecutive fetches (needs recent prior pull). Offline masters `build_master_graded_nba.py` / `build_master_graded_sport.py` need **full history** for first/last/line_move. `line_events` readers: archive, `report_line_events.py`, `payout_rescrape.py`. Grader / `fetch_actuals` do **not** read line_history. Odds API / H2H are separate; PP history is the open-line fallback only.
+  - **Later prune plan (Claude):** keep every snapshot 14–30 days; older → one row per player+prop with first/last/high/low; archive full history to a file first. Vacuum useless (freelist 0). MLB off-season bulk is prune-candidate once masters have their rollup. Dropping an unused index is separate and also later — `player_sport` looks least tied to nightly SQL (nightly uses sport+date / sport+fetched); do not drop until a query plan review.
 - Correction accepted (Cursor): step 5 hit math is already vectorized; its ~7.8 min is H2H iterrows, Odds API line movement and CSV copy. Real attach cost is step 4 (log attach) and step 8 (Excel).
