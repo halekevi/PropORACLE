@@ -1,0 +1,91 @@
+{
+  "CBB": {
+    "path": "master_graded_CBB_2026-12-10.parquet",
+    "rows": 49054,
+    "checked_prior": 2000,
+    "prior_max_ge_prop_date": 0,
+    "same_day_examples": [],
+    "tip_checked": 0,
+    "tip_day_in_prior_n": 0,
+    "tip_examples": [],
+    "has_start_time": false,
+    "notes": "tip_day_in_prior means prop tip ET date appears in L-window prior \u2014 true own-game leak if cut used prop game_date > tip or failed to exclude tip day"
+  },
+  "NBA": {
+    "status": "no_boxes",
+    "path": "master_graded_2026-12-08.parquet",
+    "rows": 459526
+  },
+  "NHL": {
+    "path": "master_graded_NHL_2026-12-09.parquet",
+    "rows": 151281,
+    "checked_prior": 2000,
+    "prior_max_ge_prop_date": 0,
+    "same_day_examples": [],
+    "tip_checked": 0,
+    "tip_day_in_prior_n": 0,
+    "tip_examples": [],
+    "has_start_time": false,
+    "notes": "tip_day_in_prior means prop tip ET date appears in L-window prior \u2014 true own-game leak if cut used prop game_date > tip or failed to exclude tip day"
+  },
+  "NFL": {
+    "path": "master_graded_NFL_2026-12-09.parquet",
+    "rows": 23616,
+    "checked_prior": 2000,
+    "prior_max_ge_prop_date": 0,
+    "same_day_examples": [],
+    "tip_checked": 0,
+    "tip_day_in_prior_n": 0,
+    "tip_examples": [],
+    "has_start_time": false,
+    "notes": "tip_day_in_prior means prop tip ET date appears in L-window prior \u2014 true own-game leak if cut used prop game_date > tip or failed to exclude tip day"
+  },
+  "CFB": {
+    "path": "master_graded_CFB_2026-12-09.parquet",
+    "rows": 51297,
+    "checked_prior": 2000,
+    "prior_max_ge_prop_date": 0,
+    "same_day_examples": [],
+    "tip_checked": 0,
+    "tip_day_in_prior_n": 0,
+    "tip_examples": [],
+    "has_start_time": false,
+    "notes": "tip_day_in_prior means prop tip ET date appears in L-window prior \u2014 true own-game leak if cut used prop game_date > tip or failed to exclude tip day"
+  },
+  "WNBA": {
+    "path": "master_graded_WNBA_2026-12-09.parquet",
+    "rows": 27008,
+    "checked_prior": 2000,
+    "prior_max_ge_prop_date": 0,
+    "same_day_examples": [],
+    "tip_checked": 0,
+    "tip_day_in_prior_n": 0,
+    "tip_examples": [],
+    "has_start_time": false,
+    "notes": "tip_day_in_prior means prop tip ET date appears in L-window prior \u2014 true own-game leak if cut used prop game_date > tip or failed to exclude tip day"
+  },
+  "MLB": {
+    "path": "master_graded_MLB_2026-12-09.parquet",
+    "rows": 185401,
+    "checked_prior": 2000,
+    "prior_max_ge_prop_date": 0,
+    "same_day_examples": [],
+    "tip_checked": 0,
+    "tip_day_in_prior_n": 0,
+    "tip_examples": [],
+    "has_start_time": false,
+    "notes": "tip_day_in_prior means prop tip ET date appears in L-window prior \u2014 true own-game leak if cut used prop game_date > tip or failed to exclude tip day"
+  },
+  "SOCCER": {
+    "path": "master_graded_SOCCER_2026-12-09.parquet",
+    "rows": 206263,
+    "checked_prior": 1997,
+    "prior_max_ge_prop_date": 0,
+    "same_day_examples": [],
+    "tip_checked": 0,
+    "tip_day_in_prior_n": 0,
+    "tip_examples": [],
+    "has_start_time": false,
+    "notes": "tip_day_in_prior means prop tip ET date appears in L-window prior \u2014 true own-game leak if cut used prop game_date > tip or failed to exclude tip day"
+  }
+}

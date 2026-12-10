@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-10",
+  "et_written": "2026-12-10T11:31:56-05:00",
+  "1_date_stamp_audit": {
+    "summary": "CBB live cache is the clear UTC tip+1 offender. Ref DB / most ISO game_logs stamp tip ET day. Tennis uses match_date_utc by design.",
+    "CBB_cache": "ESPN event.date \u2192 YYYYMMDD UTC. Late tips (hour>=19 ET): 7/7 stamped tip+1 only. Fixed live+features cut on tip ET from start_time.",
+    "CBB_ref_db": "proporacle_ref.db cbb: 7/7 late tips stamp tip ET day (not tip+1).",
+    "WCBB_cache": "Same YYYYMMDD ESPN path as CBB; no late tips on 2026-12-09 board sample to measure tip+1 rate.",
+    "NHL_NFL_CFB_WNBA_MLB_SOCCER_ref": "load_boxes game_date is ISO YYYY-MM-DD. Strictly-before prior_games(prop_date) holds (0/2000 prior_max>=prop_date on masters). Evening UTC roll risk is lower when stamps are tip-local; MNF/late soccer still worth tip-ET cut on live attaches that use ESPN event.date raw.",
+    "NBA": "load_boxes empty in this tree today; NBA master uses its own box path with strictly-before prop game_date.",
+    "TENNIS": "master sets game_date from match_date_utc[:10] \u2014 UTC calendar by design.",
+    "live_runs_affected": "Props still on board after tip (1AM/5AM refreshes) when cache already has the final box. Graded history may hold leaked L5/L10 for those rows. Not bettable after tip."
+  },
+  "2_masters": {
+    "probe": "data/reports/master_leak_probe_2026-12-10.json",
+    "result": "All sampled sports: prior_max_ge_prop_date = 0 (strictly-before on prop game_date works against ref boxes). CBB master uses ref DB tip-ET stamps, not the UTC cache \u2014 residual risk only if prop game_date is slate tip+1 while box is tip ET (own game enters as D-1). D-1=actual heuristic was noisy (~0.8%) and not confirmed as tip+1 pattern (0% when requiring no box on D). Recommend rebuild CBB master with tip-ET prop_date before Goblin re-run for peace of mind; not a confirmed mass leak in masters.",
+    "goblin_rerun": "Safe to re-run after optional CBB master rebuild with tip-ET dates; other masters look clean on the same-calendar cut."
+  },
+  "3_nfl_stub_fix": {
+    "root_cause": "CFB/NFL step5b _pass_count returned 0 for 0-att rows; MIN stamped 1.0 so DNP filter did not drop them. Cousins Pass Attempts L5 was 21.8 (zeros in window) \u2192 34.4 after fix.",
+    "fix": "Sports/CFB/scripts/pipeline/step5b_attach_boxscore_stats.py \u2014 skip att/cmp/yards when PASS_ATT<=0.",
+    "rebuilt": "outputs/2026-12-10/nfl/step5_nfl_with_stats.csv (+ copied to Sports/NFL/data/outputs/). Pass att/cmp L5 zeros: 0/232.",
+    "parity": "Live Pass Att/Cmp faces now exclude stubs; join keep-old for those props can stay until features rebuild matches."
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "caches": {
+    "CBB": {
+      "cache": "Sports\\CBB\\cbb_boxscore_cache.csv",
+      "exists": true,
+      "n": 200000,
+      "fmt": {
+        "YYYYMMDD": 20000
+      },
+      "sample": [
+        "20260313",
+        "20260313",
+        "20260313"
+      ]
+    },
+    "WCBB": {
+      "cache": "Sports\\CBB\\data\\cache\\wcbb_boxscore_cache.csv",
+      "exists": true,
+      "n": 63073,
+      "fmt": {
+        "YYYYMMDD": 20000
+      },
+      "sample": [
+        "20260329",
+        "20260329",
+        "20260329"
+      ]
+    },
+    "CFB": {
+      "cache": "Sports\\CFB\\data\\cache\\cfb_boxscore_cache.csv",
+      "exists": true,
+      "n": 181758,
+      "fmt": {
+        "ISO": 20000
+      },
+      "sample": [
+        "2025-11-29",
+        "2025-11-29",
+        "2025-11-29"
+      ]
+    },
+    "NFL": {
+      "cache": "data\\game_logs\\nfl_player_games.parquet",
+      "exists": true,
+      "n": 36327,
+      "fmt": {
+        "ISO": 20000
+      },
+      "sample": [
+        "2025-09-07",
+        "2025-09-14",
+        "2025-09-21"
+      ]
+    }
+  },
+  "tip_vs_box": [
+    {
+      "sport": "CBB",
+      "board": "outputs\\2026-12-10\\cbb\\step1_cbb.csv",
+      "late_tips_sampled": 10,
+      "checked_with_box": 7,
+      "ok_has_tip_day": 7,
+      "mismatch_n": 0,
+      "mismatch_sample": [],
+      "cache_tip_plus_1_only_n": 7,
+      "cache_tip_plus_1_sample": [
+        {
+          "player": "Mason Falslev",
+          "tip_et": "2026-12-09",
+          "hour": 22,
+          "box_dates": [
+            "2026-12-10"
+          ]
+        },
+        {
+          "player": "Robert Wright III",
+          "tip_et": "2026-12-09",
+          "hour": 22,
+          "box_dates": [
+            "2026-12-10"
+          ]
+        },
+        {
+          "player": "Dallin Hall",
+          "tip_et": "2026-12-09",
+          "hour": 22,
+          "box_dates": [
+            "2026-12-10"
+          ]
+        },
+        {
+          "player": "Bruce Branch III",
+          "tip_et": "2026-12-09",
+          "hour": 22,
+          "box_dates": [
+            "2026-12-10"
+          ]
+        },
+        {
+          "player": "Karson Templin",
+          "tip_et": "2026-12-09",
+          "hour": 22,
+          "box_dates": [
+            "2026-12-10"
+          ]
+        }
+      ],
+      "box_notes": [
+        "CBB box is proporacle_ref.db cbb (minutes, starter, shooting). Pace is own points L10 plus points allowed L10.",
+        "starter_l5_rate uses a top-5 minutes proxy because the cbb starter column is null."
+      ]
+    },
+    {
+      "sport": "NHL",
+      "status": "no_start_time",
+      "board": "outputs\\2026-12-10\\nhl\\step1_nhl_props.csv",
+      "cols": [
+        "projection_id",
+        "player_id",
+        "player_name",
+        "team",
+        "position",
+        "stat_type",
+        "line_score",
+        "standard_line",
+        "flash_sale_line",
+        "original_line",
+        "discounted_line",
+        "is_promo",
+        "is_discount",
+        "promo_text",
+        "pick_type"
+      ]
+    },
+    {
+      "sport": "NBA",
+      "status": "no_boxes"
+    },
+    {
+      "sport": "NFL",
+      "board": "outputs\\2026-12-10\\nfl\\step1_pp_props_today.csv",
+      "late_tips_sampled": 100,
+      "checked_with_box": 0,
+      "ok_has_tip_day": 0,
+      "mismatch_n": 0,
+      "mismatch_sample": [],
+      "cache_tip_plus_1_only_n": 0,
+      "cache_tip_plus_1_sample": [],
+      "box_notes": [
+        "NFL box is data/game_logs/nfl_player_games.parquet (2025-09-04 through the file max).",
+        "Snap share is not on that log, so vol_snap_share_l5 is empty. Targets=REC_TGT, carries=rush_att."
+      ]
+    },
+    {
+      "sport": "CFB",
+      "board": "outputs\\2026-12-10\\cfb\\step1_cfb.csv",
+      "late_tips_sampled": 62,
+      "checked_with_box": 0,
+      "ok_has_tip_day": 0,
+      "mismatch_n": 0,
+      "mismatch_sample": [],
+      "cache_tip_plus_1_only_n": 0,
+      "cache_tip_plus_1_sample": [],
+      "box_notes": [
+        "CFB box is data/game_logs/cfb_player_games_v2.parquet.",
+        "No targets, snap share, longest play, INT, or field-goal-made column on that log. Those props are left out."
+      ]
+    },
+    {
+      "sport": "WNBA",
+      "board": "Sports\\WNBA\\step1_wnba_props.csv",
+      "late_tips_sampled": 8,
+      "checked_with_box": 7,
+      "ok_has_tip_day": 7,
+      "mismatch_n": 0,
+      "mismatch_sample": [],
+      "cache_tip_plus_1_only_n": 0,
+      "cache_tip_plus_1_sample": [],
+      "box_notes": [
+        "WNBA box is proporacle_ref.db wnba. starter_l5_rate uses top-5 minutes when starter is null."
+      ]
+    },
+    {
+      "sport": "MLB",
+      "board": "Sports\\MLB\\step1_mlb_props.csv",
+      "late_tips_sampled": 150,
+      "checked_with_box": 0,
+      "ok_has_tip_day": 0,
+      "mismatch_n": 0,
+      "mismatch_sample": [],
+      "cache_tip_plus_1_only_n": 0,
+      "cache_tip_plus_1_sample": [],
+      "box_notes": [
+        "MLB box is mlb_gamelog, keyed by MLB Stats API id. Board and export names join through Sports/MLB/mlb_id_cache.csv. Lineup spot is not on the log. Team abbreviations come from the Stats API team ids."
+      ]
+    },
+    {
+      "sport": "SOCCER",
+      "board": "outputs\\2026-12-10\\soccer\\step1_soccer_props.csv",
+      "late_tips_sampled": 33,
+      "checked_with_box": 0,
+      "ok_has_tip_day": 0,
+      "mismatch_n": 0,
+      "mismatch_sample": [],
+      "cache_tip_plus_1_only_n": 0,
+      "cache_tip_plus_1_sample": [],
+      "box_notes": [
+        "Soccer box is proporacle_ref.db soccer. Shots=sh, SOT=sog, fouls=fc.",
+        "starter_l5_rate uses top-5 minutes proxy (no official lineup starter flag)."
+      ]
+    },
+    {
+      "sport": "WCBB",
+      "board": "outputs\\2026-12-09\\wcbb\\step1_wcbb.csv",
+      "late_tips_sampled": 26,
+      "checked_with_box": 0,
+      "ok_has_tip_day": 0,
+      "mismatch_n": 0,
+      "mismatch_sample": [],
+      "cache_tip_plus_1_only_n": 0,
+      "cache_tip_plus_1_sample": [],
+      "box_notes": [
+        "WCBB is its own file. Box is the women's college-basketball cache, not the men's cbb table.",
+        "Team is the ESPN team id. Opponent is the abbreviation. starter_l5_rate uses top-5 minutes proxy."
+      ]
+    }
+  ]
+}

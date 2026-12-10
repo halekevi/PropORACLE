@@ -1,0 +1,75 @@
+{
+  "CBB_cache": {
+    "late_checked": 7,
+    "stamp_tip_plus_1_only": 7,
+    "stamp_has_tip_day": 0,
+    "sample": [
+      {
+        "player": "Mason Falslev",
+        "tip_et": "2026-12-09",
+        "hour": 22,
+        "stamps": [
+          "2026-12-10"
+        ]
+      },
+      {
+        "player": "Robert Wright III",
+        "tip_et": "2026-12-09",
+        "hour": 22,
+        "stamps": [
+          "2026-12-10"
+        ]
+      },
+      {
+        "player": "Dallin Hall",
+        "tip_et": "2026-12-09",
+        "hour": 22,
+        "stamps": [
+          "2026-12-10"
+        ]
+      },
+      {
+        "player": "Bruce Branch III",
+        "tip_et": "2026-12-09",
+        "hour": 22,
+        "stamps": [
+          "2026-12-10"
+        ]
+      },
+      {
+        "player": "Karson Templin",
+        "tip_et": "2026-12-09",
+        "hour": 22,
+        "stamps": [
+          "2026-12-10"
+        ]
+      }
+    ],
+    "cache_fmt": {
+      "YYYYMMDD": 5000
+    }
+  },
+  "WCBB_cache": {
+    "late_checked": 0,
+    "stamp_tip_plus_1_only": 0,
+    "stamp_has_tip_day": 0,
+    "sample": [],
+    "cache_fmt": {
+      "YYYYMMDD": 5000
+    }
+  },
+  "CBB_ref_db": {
+    "late_checked": 7,
+    "stamp_tip_plus_1_only": 0,
+    "stamp_has_tip_day": 7
+  },
+  "TENNIS": {
+    "note": "build_master_graded_sport sets game_date from match_date_utc \u2014 UTC calendar day by design"
+  },
+  "sources": {
+    "CBB_cache": "ESPN scoreboard event.date \u2192 YYYYMMDD (UTC). Live step5b used this without tip-ET cut until today.",
+    "CBB_ref_db": "proporacle_ref.db cbb \u2014 sampled late tips stamp tip ET day (not tip+1).",
+    "NBA_master": "prior_games(before=prop game_date); prop game_date from graded file_date / slate \u2014 need leak probe",
+    "TENNIS": "match_date_utc truncated to date \u2014 UTC day"
+  }
+}

@@ -467,12 +467,34 @@ def _box_float(r: dict, key: str) -> Optional[float]:
 
 
 def _pass_count(r: dict, key: str) -> Optional[float]:
-    """Completions or attempts. A 0 beside real pass yards is a blank, not a game."""
+    """Completions or attempts for L-windows.
+
+    A 0 beside real pass yards is a blank ESPN fill, not a game.
+    A 0/0 (or missing att) row is a non-passer stub — NFL/CFB caches often
+    stamp MIN=1.0 on those, so they must not enter Pass Attempts/Completions
+    averages or hit rates (Willis-style 25-yard L5 vs 150+ without stubs).
+    """
     v = _box_float(r, key)
     yds = _box_float(r, "PASS_YDS")
     if v == 0 and yds is not None and yds > 0:
         return None
+    if v is None or v <= 0:
+        return None
     return v
+
+
+def _pass_yards(r: dict) -> Optional[float]:
+    """Pass yards; skip non-passer stubs (0 att) so volume zeros do not drag L5."""
+    att = _box_float(r, "PASS_ATT")
+    yds = _box_float(r, "PASS_YDS")
+    if att is not None and att <= 0:
+        return None
+    # Missing att but explicit 0 yards on a MIN=1 stub — still skip.
+    if (att is None or att <= 0) and yds is not None and yds <= 0:
+        cmp_v = _box_float(r, "PASS_CMP")
+        if cmp_v is None or cmp_v <= 0:
+            return None
+    return yds
 
 
 def _rush_yards_per_carry(r: dict) -> Optional[float]:
@@ -508,7 +530,7 @@ def prop_value(prop_norm: str, r: dict) -> Optional[float]:
     if is_football_period_split_prop(p):
         return None
     m = {
-        "pass_yds": r.get("PASS_YDS"),
+        "pass_yds": _pass_yards(r),
         "rush_yds": r.get("RUSH_YDS"),
         "rec_yds": r.get("REC_YDS"),
         "pass_td": r.get("PASS_TD"),
@@ -516,7 +538,7 @@ def prop_value(prop_norm: str, r: dict) -> Optional[float]:
         "rec_td": r.get("REC_TD"),
         "rec": r.get("REC"),
         "int": r.get("PASS_INT") or r.get("DEF_INT"),
-        "passing_yards": r.get("PASS_YDS"),
+        "passing_yards": _pass_yards(r),
         "rushing_yards": r.get("RUSH_YDS"),
         "receiving_yards": r.get("REC_YDS"),
         "passing_tds": r.get("PASS_TD"),
