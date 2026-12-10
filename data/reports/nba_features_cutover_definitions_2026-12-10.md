@@ -24,4 +24,15 @@ Decision: **step3 `OVERALL_DEF_RANK` is the correct live source.** The 9.59% mat
 
 All compared columns **100.00%** on rows both fill (n=10,677 for L-windows; n=11,344 for defense). Combo / unmapped props (`join_via=no_prop`, 667 rows) are out of the n-bar until a combo box path exists.
 
+## Combo / no_prop gap (option 2 for first night)
+
+`join_via=no_prop` (~667 rows, ~6%) is **not** Pts+Rebs / Pts+Asts / Pts+Rebs+Asts. Those Points-group props already map (`pr`/`pa`/`pra`) with l5 fill 100%.
+
+`no_prop` is:
+
+- two-player faces: `Points (Combo)`, `Assists (Combo)`, `Rebounds (Combo)`, `3-PT Made (Combo)`
+- `Double-Double` / `Triple-Double`
+
+**First-night plan (option 2):** cutover overlays only rows with `join_via` in {id, name} and `l5_n>0`. Combo / DD / TD stay on the old step4–8 chain. Helper: `utils/nba_features_cutover.py` (env `PROPORACLE_NBA_FEATURES_CUTOVER`, default **OFF**). Combo parity is reported under `combo_no_prop_parity` in the parity JSON.
+
 Cutover still waits on tonight’s run.

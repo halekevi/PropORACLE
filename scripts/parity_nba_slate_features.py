@@ -237,6 +237,99 @@ def main() -> int:
         if c["column"] in primary and (c["match_pct"] is None or c["match_pct"] < 99.0)
     ]
     under_all = [c for c in col_reports if c["match_pct"] is None or c["match_pct"] < 99.0]
+
+    # --- Combo / no_prop slice (reported separately; not in cutover overlay) ---
+    prop_col = "prop_new" if "prop_new" in both.columns else "prop"
+    via = both["join_via"].astype(str) if "join_via" in both.columns else pd.Series("", index=both.index)
+    combo_mask = via.eq("no_prop")
+    combo = both.loc[combo_mask].copy()
+    points_group = {"Pts+Rebs", "Pts+Asts", "Pts+Rebs+Asts", "Rebs+Asts", "Points"}
+    pg = both[both[prop_col].astype(str).isin(points_group)] if prop_col in both.columns else both.iloc[0:0]
+
+    def _slice_col(frame: pd.DataFrame, new_c: str, old_c: str, atol: float) -> dict:
+        if frame.empty or new_c not in frame.columns or old_c not in frame.columns:
+            return {
+                "column": new_c,
+                "vs": old_c,
+                "both_filled": 0,
+                "match": 0,
+                "match_pct": None,
+                "pass_99": False,
+            }
+        filled, ok = _close(frame[new_c], frame[old_c], atol)
+        n_fill = int(filled.sum())
+        n_ok = int(ok.sum())
+        pct = (100.0 * n_ok / n_fill) if n_fill else None
+        return {
+            "column": new_c,
+            "vs": old_c,
+            "both_filled": n_fill,
+            "match": n_ok,
+            "match_pct": None if pct is None else round(pct, 2),
+            "pass_99": bool(pct is not None and pct >= 99.0),
+        }
+
+    combo_prop_counts = (
+        combo[prop_col].astype(str).value_counts().to_dict() if prop_col in combo.columns else {}
+    )
+    # Features leave L-windows empty on no_prop; defense still attaches via opp.
+    combo_cols = []
+    for new_c, old_c, atol in cols:
+        if new_c == "opp_def_rank":
+            combo_cols.append(_slice_col(combo, new_c, old_c, atol))
+        else:
+            # New side is empty (0/NaN) — report fill on OLD only vs new empty rate.
+            aa = pd.to_numeric(combo[new_c], errors="coerce") if new_c in combo.columns else pd.Series(dtype=float)
+            bb = pd.to_numeric(combo[old_c], errors="coerce") if old_c in combo.columns else pd.Series(dtype=float)
+            old_fill = int(bb.notna().sum())
+            new_fill = int((aa.notna() & aa.gt(0)).sum()) if len(aa) else 0
+            both_pos = int((aa.notna() & aa.gt(0) & bb.notna()).sum()) if len(aa) else 0
+            match = 0
+            if both_pos:
+                filled, ok = _close(aa, bb, atol, require_positive=True)
+                match = int(ok.sum())
+            pct = (100.0 * match / both_pos) if both_pos else None
+            combo_cols.append(
+                {
+                    "column": new_c,
+                    "vs": old_c,
+                    "old_filled": old_fill,
+                    "new_filled_gt0": new_fill,
+                    "both_filled_gt0": both_pos,
+                    "match": match,
+                    "match_pct": None if pct is None else round(pct, 2),
+                    "pass_99": bool(pct is not None and pct >= 99.0),
+                    "note": "features join leaves these empty (no box prop map)",
+                }
+            )
+
+    pg_via = (
+        pg["join_via"].astype(str).value_counts().to_dict() if "join_via" in pg.columns and len(pg) else {}
+    )
+    combo_report = {
+        "rows": int(len(combo)),
+        "share_of_joined_pct": round(100.0 * len(combo) / len(both), 2) if len(both) else None,
+        "prop_counts": combo_prop_counts,
+        "clarification": (
+            "no_prop is two-player * (Combo) faces plus Double-Double / Triple-Double — "
+            "NOT Pts+Rebs / Pts+Asts / Pts+Rebs+Asts (those already map to pr/pa/pra)."
+        ),
+        "points_group_mapped": {
+            "props": sorted(points_group),
+            "rows": int(len(pg)),
+            "join_via": pg_via,
+            "l5_n_gt0_pct": round(
+                100.0 * float(pd.to_numeric(pg.get("l5_n"), errors="coerce").fillna(0).gt(0).mean()),
+                2,
+            )
+            if len(pg)
+            else None,
+        },
+        "columns": combo_cols,
+        "cutover_plan": "option_2_keep_old_chain",
+        "cutover_helper": "utils/nba_features_cutover.py (default OFF; overlays only id|name + l5_n>0)",
+    }
+
     report = {
         "date": day,
         "bar": 99.0,
@@ -247,17 +340,20 @@ def main() -> int:
         "columns": col_reports,
         "under_99_primary": under,
         "under_99": under_all,
+        "combo_no_prop_parity": combo_report,
         "notes": [
             "Cutover bar = step4 played-first L5/L10 (skip DNP-zero) + step3 OVERALL_DEF_RANK.",
             "l5_n/l10_n vs line_games_played_5/10 (played games incl. pushes).",
             "opp_def_rank vs OVERALL_DEF_RANK from defense_team_summary.csv (not DEF_RANK, not L10 pts-allowed).",
             "Day-as-of L10 pts-allowed kept on features as opp_pts_def_rank_l10 for research only.",
-            "l5_n/l10_n bar excludes join_via=no_prop (combo / unmapped props); both chains do not share a box column there yet.",
+            "Mapped-row bar excludes join_via=no_prop; combo parity is reported separately.",
+            "First-night cutover plan: option 2 — overlay only filled features rows; combos stay on old chain.",
         ],
         "cutover": "OFF",
         "decision": {
             "l5_l10_n": "played_first_like_step4",
             "def_rank": "step3_OVERALL_DEF_RANK",
+            "combo_rows": "keep_old_chain_option_2",
         },
     }
     out = _REPO / "data" / "reports" / f"nba_features_parity_{day}.json"
@@ -270,6 +366,26 @@ def main() -> int:
             f"  [{flag}] {c['column']} vs {c['vs']}: "
             f"{c['match']}/{c['both_filled']} = {c['match_pct']}%"
         )
+    print(
+        f"  [COMBO] rows={combo_report['rows']} "
+        f"({combo_report['share_of_joined_pct']}%) props={combo_prop_counts}"
+    )
+    print(
+        f"  [COMBO] Points-group mapped rows={combo_report['points_group_mapped']['rows']} "
+        f"l5_fill={combo_report['points_group_mapped']['l5_n_gt0_pct']}% "
+        f"via={combo_report['points_group_mapped']['join_via']}"
+    )
+    for c in combo_cols:
+        if "new_filled_gt0" in c:
+            print(
+                f"  [COMBO] {c['column']}: old_filled={c['old_filled']} "
+                f"new_gt0={c['new_filled_gt0']} both_gt0={c['both_filled_gt0']} "
+                f"match_pct={c['match_pct']}"
+            )
+        else:
+            print(
+                f"  [COMBO] {c['column']}: {c['match']}/{c['both_filled']} = {c['match_pct']}%"
+            )
     print(f"WROTE {out}")
     return 0 if report["all_pass"] else 1
 

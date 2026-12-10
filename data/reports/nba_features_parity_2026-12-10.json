@@ -101,16 +101,124 @@
   ],
   "under_99_primary": [],
   "under_99": [],
+  "combo_no_prop_parity": {
+    "rows": 667,
+    "share_of_joined_pct": 5.88,
+    "prop_counts": {
+      "Points (Combo)": 208,
+      "3-PT Made (Combo)": 134,
+      "Double-Double": 124,
+      "Assists (Combo)": 96,
+      "Rebounds (Combo)": 94,
+      "Triple-Double": 11
+    },
+    "clarification": "no_prop is two-player * (Combo) faces plus Double-Double / Triple-Double \u2014 NOT Pts+Rebs / Pts+Asts / Pts+Rebs+Asts (those already map to pr/pa/pra).",
+    "points_group_mapped": {
+      "props": [
+        "Points",
+        "Pts+Asts",
+        "Pts+Rebs",
+        "Pts+Rebs+Asts",
+        "Rebs+Asts"
+      ],
+      "rows": 5718,
+      "join_via": {
+        "id": 4738,
+        "name": 980
+      },
+      "l5_n_gt0_pct": 100.0
+    },
+    "columns": [
+      {
+        "column": "l5_hits",
+        "vs": "old_l5_hits",
+        "old_filled": 532,
+        "new_filled_gt0": 0,
+        "both_filled_gt0": 0,
+        "match": 0,
+        "match_pct": null,
+        "pass_99": false,
+        "note": "features join leaves these empty (no box prop map)"
+      },
+      {
+        "column": "l5_avg",
+        "vs": "old_l5_avg",
+        "old_filled": 532,
+        "new_filled_gt0": 0,
+        "both_filled_gt0": 0,
+        "match": 0,
+        "match_pct": null,
+        "pass_99": false,
+        "note": "features join leaves these empty (no box prop map)"
+      },
+      {
+        "column": "l10_hits",
+        "vs": "old_l10_hits",
+        "old_filled": 532,
+        "new_filled_gt0": 0,
+        "both_filled_gt0": 0,
+        "match": 0,
+        "match_pct": null,
+        "pass_99": false,
+        "note": "features join leaves these empty (no box prop map)"
+      },
+      {
+        "column": "minutes_l5",
+        "vs": "old_minutes_l5",
+        "old_filled": 0,
+        "new_filled_gt0": 0,
+        "both_filled_gt0": 0,
+        "match": 0,
+        "match_pct": null,
+        "pass_99": false,
+        "note": "features join leaves these empty (no box prop map)"
+      },
+      {
+        "column": "opp_def_rank",
+        "vs": "old_def_rank",
+        "both_filled": 667,
+        "match": 667,
+        "match_pct": 100.0,
+        "pass_99": true
+      },
+      {
+        "column": "l5_n",
+        "vs": "old_l5_n",
+        "old_filled": 532,
+        "new_filled_gt0": 0,
+        "both_filled_gt0": 0,
+        "match": 0,
+        "match_pct": null,
+        "pass_99": false,
+        "note": "features join leaves these empty (no box prop map)"
+      },
+      {
+        "column": "l10_n",
+        "vs": "old_l10_n",
+        "old_filled": 532,
+        "new_filled_gt0": 0,
+        "both_filled_gt0": 0,
+        "match": 0,
+        "match_pct": null,
+        "pass_99": false,
+        "note": "features join leaves these empty (no box prop map)"
+      }
+    ],
+    "cutover_plan": "option_2_keep_old_chain",
+    "cutover_helper": "utils/nba_features_cutover.py (default OFF; overlays only id|name + l5_n>0)"
+  },
   "notes": [
     "Cutover bar = step4 played-first L5/L10 (skip DNP-zero) + step3 OVERALL_DEF_RANK.",
     "l5_n/l10_n vs line_games_played_5/10 (played games incl. pushes).",
     "opp_def_rank vs OVERALL_DEF_RANK from defense_team_summary.csv (not DEF_RANK, not L10 pts-allowed).",
     "Day-as-of L10 pts-allowed kept on features as opp_pts_def_rank_l10 for research only.",
-    "l5_n/l10_n bar excludes join_via=no_prop (combo / unmapped props); both chains do not share a box column there yet."
+    "Mapped-row bar excludes join_via=no_prop; combo parity is reported separately.",
+    "First-night cutover plan: option 2 \u2014 overlay only filled features rows; combos stay on old chain."
   ],
   "cutover": "OFF",
   "decision": {
     "l5_l10_n": "played_first_like_step4",
-    "def_rank": "step3_OVERALL_DEF_RANK"
+    "def_rank": "step3_OVERALL_DEF_RANK",
+    "combo_rows": "keep_old_chain_option_2"
   }
 }
