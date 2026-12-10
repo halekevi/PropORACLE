@@ -80,6 +80,10 @@ _PERIOD_SPORTS = frozenset(
     }
 )
 
+# NBA period boards have a real segment history DB (proporacle_ref_nba1q.db).
+# Stamp Sea/GP from that tape — never from the full-game nba box table.
+_NBA_PERIOD_HISTORY_SPORTS = frozenset({"NBA1Q", "NBA1H"})
+
 # These period boards still run the full-game box L5 engine against 1H/1Q lines
 # (no period-history DB yet). Strip that proxy so Props Board does not show
 # fake 10/10 / full-game averages. NBA1Q/1H keep real period tape.
@@ -94,6 +98,59 @@ _FULL_GAME_PROXY_PERIOD_SPORTS = frozenset(
         "WNBA1H",
     }
 )
+
+# Slate prop labels → nba1q.prop_type (keep in sync with step4_db_reader._norm_nba1q_prop).
+_PERIOD_PROP_MAP: dict[str, str] = {
+    "points": "points",
+    "pts": "points",
+    "rebounds": "rebounds",
+    "reb": "rebounds",
+    "assists": "assists",
+    "ast": "assists",
+    "steals": "steals",
+    "stl": "steals",
+    "blocks": "blocked shots",
+    "blk": "blocked shots",
+    "turnovers": "turnovers",
+    "tov": "turnovers",
+    "to": "turnovers",
+    "fgm": "fg made",
+    "fg made": "fg made",
+    "fga": "fg attempted",
+    "fg attempted": "fg attempted",
+    "fg3m": "3-pt made",
+    "3pm": "3-pt made",
+    "3-pt made": "3-pt made",
+    "3pt made": "3-pt made",
+    "fg3a": "3-pt attempted",
+    "3pa": "3-pt attempted",
+    "3-pt attempted": "3-pt attempted",
+    "3pt attempted": "3-pt attempted",
+    "fg2m": "two pointers made",
+    "two pointers made": "two pointers made",
+    "fg2a": "two pointers attempted",
+    "two pointers attempted": "two pointers attempted",
+    "ftm": "free throws made",
+    "free throws made": "free throws made",
+    "fta": "free throws attempted",
+    "free throws attempted": "free throws attempted",
+    "pra": "pts+rebs+asts",
+    "pts+reb+ast": "pts+rebs+asts",
+    "pts+rebs+asts": "pts+rebs+asts",
+    "pr": "pts+rebs",
+    "pts+reb": "pts+rebs",
+    "pts+rebs": "pts+rebs",
+    "pa": "pts+asts",
+    "pts+ast": "pts+asts",
+    "pts+asts": "pts+asts",
+    "ra": "rebs+asts",
+    "reb+ast": "rebs+asts",
+    "rebs+asts": "rebs+asts",
+    "blks+stls": "blks+stls",
+    "bs": "blks+stls",
+    "fantasy": "fantasy score",
+    "fantasy score": "fantasy score",
+}
 
 # History / hit fields that are full-game when attached via the NFL/CFB/WNBA box path.
 _FULL_GAME_PROXY_HISTORY_KEYS: tuple[str, ...] = (
@@ -169,6 +226,44 @@ def _sport_family(sport: str) -> str:
 
 def _is_period_sport(sport: str) -> bool:
     return str(sport or "").strip().upper() in _PERIOD_SPORTS
+
+
+def _has_nba_period_history(sport: str) -> bool:
+    return str(sport or "").strip().upper() in _NBA_PERIOD_HISTORY_SPORTS
+
+
+def _period_segment(sport: str) -> str | None:
+    s = str(sport or "").strip().upper()
+    if s == "NBA1Q":
+        return "1Q"
+    if s == "NBA1H":
+        return "1H"
+    return None
+
+
+def _norm_period_prop(prop: object) -> str:
+    """Map board prop label → nba1q.prop_type."""
+    raw = str(prop or "").strip()
+    if not raw:
+        return ""
+    canon = str(canon_prop("NBA", raw) or "").strip().lower()
+    p = canon or raw.lower().strip().replace("(combo)", "").strip()
+    return _PERIOD_PROP_MAP.get(p, p)
+
+
+def _nba1q_db_path() -> Path | None:
+    """Prefer the nightly period sibling DB over the frozen main-ref copy."""
+    for root in (_MAIN, _REPO):
+        p = root / "Sports" / "NBA" / "data" / "cache" / "proporacle_ref_nba1q.db"
+        if p.is_file():
+            return p
+    try:
+        db = resolve_ref_db()
+    except Exception:
+        db = None
+    if db is not None and Path(db).is_file():
+        return Path(db)
+    return None
 
 
 def is_full_game_proxy_period_sport(sport: str) -> bool:
@@ -795,6 +890,69 @@ def _canon_for_family(family: str, prop: object) -> str:
     return str(canon_prop(sport, prop) or "").strip().lower()
 
 
+@lru_cache(maxsize=16)
+def _period_season_index(
+    segment: str, as_of: str
+) -> dict[str, dict[str, PlayerSeasonStat]]:
+    """nba1q prop_type → player_fold → PlayerSeasonStat (current season, before as_of)."""
+    path = _nba1q_db_path()
+    if path is None:
+        return {}
+    start = _season_start("NBA", as_of)
+    seg = str(segment or "").strip().upper()
+    if not seg:
+        return {}
+    con = sqlite3.connect(str(path))
+    try:
+        tables = {
+            r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")
+        }
+        if "nba1q" not in tables:
+            return {}
+        df = pd.read_sql_query(
+            """
+            SELECT player, prop_type, game_date, actual
+            FROM nba1q
+            WHERE upper(segment) = ?
+              AND game_date >= ?
+              AND game_date < ?
+              AND actual IS NOT NULL
+            """,
+            con,
+            params=(seg, start, as_of),
+        )
+    finally:
+        con.close()
+    if df.empty:
+        return {}
+    df["game_date"] = df["game_date"].astype(str).str.slice(0, 10)
+    df["actual"] = pd.to_numeric(df["actual"], errors="coerce")
+    df = df.dropna(subset=["actual"])
+    df["prop_key"] = df["prop_type"].astype(str).str.lower().str.strip()
+    df["player_fold"] = df["player"].map(_fold)
+    by_prop: dict[str, dict[str, PlayerSeasonStat]] = {}
+    for prop_key, gprop in df.groupby("prop_key", sort=False):
+        series: dict[str, PlayerSeasonStat] = {}
+        for pf, g in gprop.groupby("player_fold", sort=False):
+            g2 = g.sort_values("game_date")
+            vals = [float(v) for v in g2["actual"].tolist()]
+            if not vals:
+                continue
+            dates = [str(d)[:10] for d in g2["game_date"].tolist()]
+            name = str(g2["player"].iloc[-1])
+            series[str(pf)] = PlayerSeasonStat(
+                player_fold=str(pf),
+                player=name,
+                n=len(vals),
+                avg=sum(vals) / len(vals),
+                values=tuple(vals),
+                dates=tuple(dates),
+            )
+        if series:
+            by_prop[str(prop_key)] = series
+    return by_prop
+
+
 @lru_cache(maxsize=32)
 def _season_index(family: str, as_of: str) -> dict[str, dict[str, PlayerSeasonStat]]:
     """prop_canon → player_fold → PlayerSeasonStat."""
@@ -953,6 +1111,86 @@ def _stamp_sea_from_stat(r: dict[str, Any], stat: PlayerSeasonStat, *, line: flo
         r["l20_games_played"] = int(w_n)
 
 
+_SEA_CLEAR_KEYS = (
+    "season_n",
+    "season_over_hits",
+    "season_under_hits",
+    "season_hit_pct_over",
+    "season_hit_pct_under",
+    "intel_season_games",
+    "intel_season_hit_rate",
+    "intel_season_avg",
+    "l20_over",
+    "l20_under",
+    "l20_games_played",
+    "games_played",
+)
+
+
+def _apply_season_tags(
+    r: dict[str, Any],
+    *,
+    stat: PlayerSeasonStat,
+    ranks: dict[str, tuple[int, int]],
+    pf: str,
+    line: float | None,
+    side: str,
+) -> bool:
+    """Stamp Sea + leader fields. Returns True when the row was tagged."""
+    rank_t = ranks.get(pf)
+    rank = rank_t[0] if rank_t else None
+    pool = rank_t[1] if rank_t else 0
+    hits, n_c, rate = (0, 0, None)
+    if line is not None:
+        hits, n_c, rate = _consistency(stat, line=line, side=side)
+        _stamp_sea_from_stat(r, stat, line=line)
+    flag = leader_flag(rank)
+    consistent = bool(
+        rate is not None and n_c >= MIN_GAMES_CONSIST and rate >= CONSIST_RATE
+    )
+    r["season_prop_rank"] = rank
+    r["season_prop_pool"] = pool or None
+    r["season_prop_n"] = stat.n
+    r["season_prop_avg"] = round(stat.avg, 2)
+    r["season_line_hits"] = hits
+    r["season_line_n"] = n_c
+    r["season_line_hit_rate"] = None if rate is None else round(rate, 4)
+    r["season_leader_flag"] = flag or None
+    r["season_consistent"] = consistent
+    bits: list[str] = []
+    if flag and rank is not None:
+        bits.append(f"{flag}#{rank}/{pool}" if pool else f"{flag}#{rank}")
+    if consistent and rate is not None:
+        bits.append(f"CONSIST {hits}/{n_c}")
+    elif n_c >= MIN_GAMES_CONSIST and rate is not None:
+        bits.append(f"sznLine {hits}/{n_c}")
+    r["season_leader_tag"] = " ".join(bits) if bits else None
+    return bool(bits or r.get("season_n"))
+
+
+def _trim_stat_before(
+    stat: PlayerSeasonStat, row_as_of: str
+) -> PlayerSeasonStat | None:
+    if not (stat.dates and any(d >= row_as_of for d in stat.dates)):
+        return stat
+    keep_vals: list[float] = []
+    keep_dates: list[str] = []
+    for v, d in zip(stat.values, stat.dates):
+        if d < row_as_of:
+            keep_vals.append(v)
+            keep_dates.append(d)
+    if not keep_vals:
+        return None
+    return PlayerSeasonStat(
+        player_fold=stat.player_fold,
+        player=stat.player,
+        n=len(keep_vals),
+        avg=sum(keep_vals) / len(keep_vals),
+        values=tuple(keep_vals),
+        dates=tuple(keep_dates),
+    )
+
+
 def annotate_rows(rows: Iterable[dict[str, Any]], *, as_of: str) -> int:
     """Stamp season leader / consistency fields onto board rows. Returns # tagged."""
     tagged = 0
@@ -960,23 +1198,53 @@ def annotate_rows(rows: Iterable[dict[str, Any]], *, as_of: str) -> int:
     cache_ranks: dict[tuple[str, str, str], dict[str, tuple[int, int]]] = {}
     for r in rows:
         sport = str(r.get("sport") or "")
+        sport_u = sport.strip().upper()
         if _is_period_sport(sport):
-            # Full-game season tape is the wrong sample for period lines.
-            for k in (
-                "season_n",
-                "season_over_hits",
-                "season_under_hits",
-                "season_hit_pct_over",
-                "season_hit_pct_under",
-                "intel_season_games",
-                "intel_season_hit_rate",
-                "intel_season_avg",
-                "l20_over",
-                "l20_under",
-                "l20_games_played",
-                "games_played",
-            ):
+            # Never keep full-game Sea on a period line.
+            for k in _SEA_CLEAR_KEYS:
                 r.pop(k, None)
+            segment = _period_segment(sport_u) if _has_nba_period_history(sport_u) else None
+            if not segment:
+                # Other period boards still lack a period-history Sea path.
+                continue
+            prop = _norm_period_prop(r.get("prop") or r.get("prop_type"))
+            if not prop:
+                continue
+            row_as_of = str(r.get("game_date") or "")[:10]
+            if len(row_as_of) != 10:
+                row_as_of = default_as_of
+            if len(row_as_of) != 10:
+                continue
+            idx = _period_season_index(segment, row_as_of)
+            series = idx.get(prop) or {}
+            pf = _fold(r.get("player"))
+            stat = series.get(pf)
+            used_segment = segment
+            if stat is None and segment == "1H":
+                # Same fallback as step4 get_vals_nba1h: 2Q often stores cumulative 1H.
+                series2 = (_period_season_index("2Q", row_as_of).get(prop) or {})
+                stat = series2.get(pf)
+                if stat is not None:
+                    series = series2
+                    used_segment = "2Q"
+            if stat is None or not series:
+                continue
+            rank_key = (f"PERIOD:{used_segment}", prop, row_as_of)
+            if rank_key not in cache_ranks:
+                cache_ranks[rank_key] = _ranks_for_prop(series)
+            ranks = cache_ranks[rank_key]
+            trimmed = _trim_stat_before(stat, row_as_of)
+            if trimmed is None:
+                continue
+            if _apply_season_tags(
+                r,
+                stat=trimmed,
+                ranks=ranks,
+                pf=pf,
+                line=_f(r.get("line")),
+                side=_row_side(r),
+            ):
+                tagged += 1
             continue
         family = _sport_family(sport)
         if family in {"GOLF", "TENNIS"}:
@@ -1008,55 +1276,17 @@ def annotate_rows(rows: Iterable[dict[str, Any]], *, as_of: str) -> int:
                 stat = series.get(mid)
         if stat is None:
             continue
-        # Drop any values on/after this tip (index uses < as_of, but be safe).
-        if stat.dates and any(d >= row_as_of for d in stat.dates):
-            keep_vals = []
-            keep_dates = []
-            for v, d in zip(stat.values, stat.dates):
-                if d < row_as_of:
-                    keep_vals.append(v)
-                    keep_dates.append(d)
-            if not keep_vals:
-                continue
-            stat = PlayerSeasonStat(
-                player_fold=stat.player_fold,
-                player=stat.player,
-                n=len(keep_vals),
-                avg=sum(keep_vals) / len(keep_vals),
-                values=tuple(keep_vals),
-                dates=tuple(keep_dates),
-            )
-        rank_t = ranks.get(pf)
-        rank = rank_t[0] if rank_t else None
-        pool = rank_t[1] if rank_t else 0
-        line = _f(r.get("line"))
-        side = _row_side(r)
-        hits, n_c, rate = (0, 0, None)
-        if line is not None:
-            hits, n_c, rate = _consistency(stat, line=line, side=side)
-            _stamp_sea_from_stat(r, stat, line=line)
-        flag = leader_flag(rank)
-        consistent = bool(
-            rate is not None and n_c >= MIN_GAMES_CONSIST and rate >= CONSIST_RATE
-        )
-        r["season_prop_rank"] = rank
-        r["season_prop_pool"] = pool or None
-        r["season_prop_n"] = stat.n
-        r["season_prop_avg"] = round(stat.avg, 2)
-        r["season_line_hits"] = hits
-        r["season_line_n"] = n_c
-        r["season_line_hit_rate"] = None if rate is None else round(rate, 4)
-        r["season_leader_flag"] = flag or None
-        r["season_consistent"] = consistent
-        bits: list[str] = []
-        if flag and rank is not None:
-            bits.append(f"{flag}#{rank}/{pool}" if pool else f"{flag}#{rank}")
-        if consistent and rate is not None:
-            bits.append(f"CONSIST {hits}/{n_c}")
-        elif n_c >= MIN_GAMES_CONSIST and rate is not None:
-            bits.append(f"sznLine {hits}/{n_c}")
-        r["season_leader_tag"] = " ".join(bits) if bits else None
-        if bits or r.get("season_n"):
+        trimmed = _trim_stat_before(stat, row_as_of)
+        if trimmed is None:
+            continue
+        if _apply_season_tags(
+            r,
+            stat=trimmed,
+            ranks=ranks,
+            pf=pf,
+            line=_f(r.get("line")),
+            side=_row_side(r),
+        ):
             tagged += 1
     return tagged
 
@@ -1068,3 +1298,4 @@ def stamp_board_sea(rows: Iterable[dict[str, Any]], *, as_of: str) -> int:
 
 def clear_caches() -> None:
     _season_index.cache_clear()
+    _period_season_index.cache_clear()
