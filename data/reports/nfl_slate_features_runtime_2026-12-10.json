@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-10",
+  "sport": "NFL",
+  "rows": 8428,
+  "elapsed_sec": 18.69,
+  "out": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\nfl\\features_nfl_2026-12-10.parquet",
+  "join_via": {
+    "id": 4597,
+    "name_empty": 2593,
+    "no_prop": 649,
+    "id_empty": 443,
+    "name": 146
+  },
+  "l5_fill_pct": 56.28,
+  "cutover": "OFF",
+  "old_chain_seconds_ref": {
+    "note": "NFL full-game step timings sparse in step_timings.jsonl; use pipeline wall if available",
+    "step1_recent_fail_s": 0.92
+  }
+}
