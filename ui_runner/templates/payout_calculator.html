@@ -1635,8 +1635,12 @@ function setLogSlateMsg(txt,isErr){
   el.style.color=isErr?'var(--amber)':'var(--muted)';
 }
 function formatSlateOptionLabel(t){
-  const name=String(t.group_name||'Ticket');
-  const no=(t.ticket_no!=null&&t.ticket_no!=='')?(' #'+t.ticket_no):'';
+  const name=String(t.group_name||'Ticket').trim();
+  // Group names often already end with "#1" (e.g. "NBA Core Flex 3 #1").
+  // Don't append ticket_no again → "… #1 #1".
+  const tno=(t.ticket_no!=null&&t.ticket_no!=='')?String(t.ticket_no).trim():'';
+  const alreadyNumbered=/#\d+\s*$/.test(name);
+  const no=(!alreadyNumbered&&tno!=='')?(' #'+tno):'';
   const ev=Number(t.ev);
   const evBit=(!isNaN(ev)&&isFinite(ev))?(' (EV '+ev.toFixed(2)+')'):'';
   return name+no+evBit;

@@ -375,6 +375,52 @@ def hot_players_track_record():
     )
 
 
+# Home badge matcher only needs these match_index fields (not full leader dumps).
+_CONS_MATCH_KEYS = (
+    "sport",
+    "player",
+    "player_norm",
+    "prop",
+    "prop_key",
+    "pick_class",
+    "pick_type",
+    "direction",
+    "badge_prefix",
+    "line",
+    "reference_line",
+    "line_band",
+    "hit_rate",
+    "sample_n",
+    "score",
+    "l5_avg",
+    "l10_avg",
+)
+
+
+def _slim_consistency_leaders_payload(data: dict) -> dict:
+    """Drop duplicate leaders + unused columns for /api/consistency-leaders."""
+    if not isinstance(data, dict):
+        return {"generated_at": None, "match_index": [], "sports": {}, "note": "invalid"}
+    rows = data.get("match_index") or data.get("leaders") or []
+    slim_rows: list[dict] = []
+    if isinstance(rows, list):
+        for r in rows:
+            if not isinstance(r, dict) or not r.get("player"):
+                continue
+            slim_rows.append({k: r[k] for k in _CONS_MATCH_KEYS if k in r and r.get(k) is not None})
+    sports = data.get("sports") if isinstance(data.get("sports"), dict) else {}
+    return {
+        "generated_at": data.get("generated_at"),
+        "line_band": data.get("line_band"),
+        "n_match_index": len(slim_rows),
+        "sports": {str(k): True for k in sports.keys()},
+        "match_index": slim_rows,
+        # Keep empty leaders so older clients that prefer leaders still work after fallback.
+        "leaders": [],
+        "note": data.get("note"),
+    }
+
+
 @consistency_bp.route("/api/consistency-leaders")
 def consistency_leaders():
     """Season-window line-class consistency leaders (GOB / STD / UND)."""
@@ -387,7 +433,8 @@ def consistency_leaders():
     for path in candidates:
         if path.is_file():
             try:
-                return jsonify(json.loads(path.read_text(encoding="utf-8")))
+                raw = json.loads(path.read_text(encoding="utf-8"))
+                return jsonify(_slim_consistency_leaders_payload(raw if isinstance(raw, dict) else {}))
             except (OSError, json.JSONDecodeError):
                 continue
     return jsonify(

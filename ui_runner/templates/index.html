@@ -2575,7 +2575,7 @@ body > nav.snav.glass-card {
 
 <script src="/static/site-nav-chrome.js?v=20260412" defer></script>
 <script src="/static/matchup-edge.js?v=20261128gameline2" defer></script>
-<script src="/static/top_edges_badge_board.js?v=20261020l5eq5b" defer></script>
+<script src="/static/top_edges_badge_board.js?v=20261210nba1" defer></script>
 <script>
 // ── Real PLAYER_DATA (last 10 games) ──────────────────────
 let ALL_SLATE = [];
@@ -4943,6 +4943,7 @@ function renderBadgeTopEdges(board) {
   const pool = (Array.isArray(TOP_EDGES_POOL) && TOP_EDGES_POOL.length) ? TOP_EDGES_POOL : ALL_SLATE;
   const ranked = TopEdgesBadgeBoard.rankFromSlate(pool);
   const notes = {
+    NBA: "Weak/Below Avg overs · Elite/Above Avg unders",
     WNBA: "Weak D overs · Elite D unders",
     MLB: "Weak D overs · Elite D unders",
     SOCCER: "Weak/Below Avg overs · Elite/Above Avg unders",

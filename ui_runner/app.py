@@ -6577,7 +6577,11 @@ def api_slate():
 
 
 # Home page cards and Top Edges. Counts and a small L5 subset — not full boards.
-_HOME_HIGHLIGHT_SPORTS = frozenset({"wnba", "mlb", "soccer", "tennis"})
+# NBA is in-season; keep period boards (nba1q/nba1h) out of Top Edges (own cards).
+_HOME_HIGHLIGHT_SPORTS = frozenset({"nba", "wnba", "mlb", "soccer", "tennis"})
+# Cap per sport so adding NBA does not re-bloat the home payload.
+_HOME_HIGHLIGHT_PER_SPORT = 200
+# Board-facing keys only — drop game tapes / series (charts load from sport boards).
 _SLATE_HIGHLIGHT_KEYS = (
     "player",
     "team",
@@ -6609,12 +6613,7 @@ _SLATE_HIGHLIGHT_KEYS = (
     "sport",
     "game_time",
     "game_date",
-    "actual_series",
-    "line_series",
     "pick_platform",
-    *(f"g{i}" for i in range(1, 11)),
-    *(f"stat_g{i}" for i in range(1, 11)),
-    *(f"line_g{i}" for i in range(1, 11)),
 )
 
 
@@ -6696,11 +6695,22 @@ def _slate_summary_from_payload(payload: dict | None) -> dict:
     }
 
 
+def _highlight_abs_edge(row: dict) -> float:
+    for key in ("abs_edge", "edge"):
+        try:
+            v = float(row.get(key))
+        except (TypeError, ValueError):
+            continue
+        if math.isfinite(v):
+            return abs(v)
+    return 0.0
+
+
 def _slate_highlights_from_payload(payload: dict | None) -> dict:
     """
     Rows the home Top Edges and L5 streak sections actually render.
 
-    WNBA, MLB, soccer, and tennis only, and only when one side is L5 >= 4.
+    NBA + WNBA/MLB/Soccer/Tennis, and only when one side is L5 >= 4.
     Full boards stay on /api/slate-sport/<sport>, loaded when a card opens.
     """
     payload = payload if isinstance(payload, dict) else {}
@@ -6710,6 +6720,7 @@ def _slate_highlights_from_payload(payload: dict | None) -> dict:
         key = str(k).strip().lower()
         if key not in _HOME_HIGHLIGHT_SPORTS or not isinstance(rows, list):
             continue
+        sport_rows: list[dict[str, Any]] = []
         for r in _filter_slate_explorer_rows(rows):
             if not isinstance(r, dict):
                 continue
@@ -6718,7 +6729,9 @@ def _slate_highlights_from_payload(payload: dict | None) -> dict:
                 continue
             if not _row_has_l5_side(r, 4):
                 continue
-            rows_out.append(_highlight_row(r, key))
+            sport_rows.append(_highlight_row(r, key))
+        sport_rows.sort(key=_highlight_abs_edge, reverse=True)
+        rows_out.extend(sport_rows[: int(_HOME_HIGHLIGHT_PER_SPORT)])
     return {
         "date": payload.get("date"),
         "generated_at": payload.get("generated_at"),
@@ -6764,7 +6777,7 @@ def api_slate_highlights():
 
     try:
         return _gz_json_response(
-            f"slate-highlights-v1:{_explorer_json_gz_bust_token()}",
+            f"slate-highlights-v2:{_explorer_json_gz_bust_token()}",
             _build,
             ttl=60.0,
         )

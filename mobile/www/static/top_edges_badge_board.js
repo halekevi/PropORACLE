@@ -1,6 +1,6 @@
 /** Top Edges badge board — same filters as scripts/rank_best_props_today.py */
 (function (root) {
-  const SPORTS = ["WNBA", "MLB", "SOCCER", "TENNIS"];
+  const SPORTS = ["NBA", "WNBA", "MLB", "SOCCER", "TENNIS"];
   const SKIP_PROPS = /fantasy(\s+score)?/i;
   const ATP_ELITE = 10;
   const ATP_ABOVE = 25;
@@ -91,12 +91,17 @@
   }
   function overDOk(sport, tier) {
     if (sport === "WNBA" || sport === "MLB") return tier === "Weak";
-    if (sport === "SOCCER" || sport === "TENNIS") return tier === "Weak" || tier === "Below Avg";
+    // NBA / Soccer / Tennis: Weak | Below Avg overs (badge board D align).
+    if (sport === "NBA" || sport === "SOCCER" || sport === "TENNIS") {
+      return tier === "Weak" || tier === "Below Avg";
+    }
     return false;
   }
   function underDOk(sport, tier) {
     if (sport === "WNBA" || sport === "MLB") return tier === "Elite";
-    if (sport === "SOCCER" || sport === "TENNIS") return tier === "Elite" || tier === "Above Avg";
+    if (sport === "NBA" || sport === "SOCCER" || sport === "TENNIS") {
+      return tier === "Elite" || tier === "Above Avg";
+    }
     return false;
   }
   function dAligns(tier, over) {
