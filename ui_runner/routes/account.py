@@ -40,35 +40,53 @@ def accounts_enabled() -> bool:
 
 
 def signup_code_required() -> str:
-    """Primary env code (empty means create/reset UI stays closed unless a temp unlock exists)."""
+    """Primary env code (empty means create-account UI stays closed)."""
     return (os.environ.get("PROPORACLE_SIGNUP_CODE") or "").strip()
 
 
-def _signup_codes() -> list[str]:
+def _env_codes(*keys: str) -> list[str]:
     codes: list[str] = []
-    for key in ("PROPORACLE_SIGNUP_CODE", "PROPORACLE_SIGNUP_CODE_ALT"):
+    for key in keys:
         val = (os.environ.get(key) or "").strip()
         if val and val not in codes:
             codes.append(val)
-    # Temporary owner unlock — remove once password is recovered.
-    temp = "proporacle-temp-reset"
-    if temp not in codes:
-        codes.append(temp)
     return codes
+
+
+def _signup_codes() -> list[str]:
+    """Codes that may create accounts. Never used for password reset."""
+    return _env_codes("PROPORACLE_SIGNUP_CODE", "PROPORACLE_SIGNUP_CODE_ALT")
+
+
+def _password_reset_codes() -> list[str]:
+    """Owner-only reset codes. Keep these off the Android / friend handout list."""
+    return _env_codes("PROPORACLE_PASSWORD_RESET_CODE", "PROPORACLE_PASSWORD_RESET_CODE_ALT")
 
 
 def signup_open() -> bool:
     return bool(_signup_codes())
 
 
-def signup_code_ok(got: str) -> bool:
+def password_reset_open() -> bool:
+    return bool(_password_reset_codes())
+
+
+def _code_matches(got: str, expected_list: list[str]) -> bool:
     got_s = str(got or "").strip()
     if not got_s:
         return False
-    for expected in _signup_codes():
+    for expected in expected_list:
         if len(got_s) == len(expected) and secrets.compare_digest(got_s, expected):
             return True
     return False
+
+
+def signup_code_ok(got: str) -> bool:
+    return _code_matches(got, _signup_codes())
+
+
+def password_reset_code_ok(got: str) -> bool:
+    return _code_matches(got, _password_reset_codes())
 
 
 def _safe_next(raw: str | None) -> str:
@@ -148,6 +166,7 @@ def _account_page(*, error: str = "", message: str = "", status: int = 200):
         group_choices=_GROUP_CHOICES,
         extra_groups=extra_groups,
         signup_open=signup_open(),
+        password_reset_open=password_reset_open(),
         ui_build_id=current_app.config.get("UI_BUILD_ID", ""),
         accounts_enabled=accounts_enabled(),
         pnl=_pnl_for_user(user),
@@ -183,7 +202,7 @@ def page_account_post():
     if action == "signup":
         if not signup_open():
             return redirect(
-                url_for("account.page_account", err="Sign-up is closed. Set PROPORACLE_SIGNUP_CODE.")
+                url_for("account.page_account", err="Sign-up is closed. Configure a sign-up code on the server.")
             )
         if not signup_code_ok(str(request.form.get("signup_code") or "")):
             return redirect(url_for("account.page_account", err="Sign-up code is incorrect.", next=next_url))
@@ -206,17 +225,20 @@ def page_account_post():
         return redirect(dest)
 
     if action == "reset_password":
-        if not signup_open():
+        if not password_reset_open():
             return redirect(
                 url_for(
                     "account.page_account",
-                    err="Password reset needs PROPORACLE_SIGNUP_CODE on the server.",
+                    err="Password reset is closed. Set a password-reset code on the server (separate from sign-up).",
                     next=next_url,
                 )
             )
-        if not signup_code_ok(str(request.form.get("signup_code") or "")):
+        # Sign-up code must never reset passwords — friends/testers may hold that.
+        if not password_reset_code_ok(
+            str(request.form.get("reset_code") or request.form.get("signup_code") or "")
+        ):
             return redirect(
-                url_for("account.page_account", err="Sign-up code is incorrect.", next=next_url)
+                url_for("account.page_account", err="Reset code is incorrect.", next=next_url)
             )
         try:
             user = store.set_password(

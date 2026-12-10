@@ -6,9 +6,11 @@ from __future__ import annotations
 def test_account_http_flow(tmp_path, monkeypatch):
     monkeypatch.setenv("PROPORACLE_ACCOUNTS_DB", str(tmp_path / "acct.db"))
     monkeypatch.setenv("PROPORACLE_SIGNUP_CODE", "letmein")
+    monkeypatch.setenv("PROPORACLE_PASSWORD_RESET_CODE", "owner-reset-only")
     monkeypatch.setenv("PROPORACLE_SECRET_KEY", "test-secret-key-not-for-prod")
     monkeypatch.delenv("RAILWAY_ENVIRONMENT", raising=False)
     monkeypatch.delenv("SECRET_KEY", raising=False)
+    monkeypatch.delenv("PROPORACLE_PASSWORD_RESET_CODE_ALT", raising=False)
 
     from ui_runner.app import app
 
@@ -48,14 +50,25 @@ def test_account_http_flow(tmp_path, monkeypatch):
     assert body["email"] == "me@x.com"
 
     client.post("/account", data={"action": "logout"}, follow_redirects=True)
-    # Temp unlock code works even when env code is wrong.
+    # Sign-up code must not reset passwords (friends/testers may hold it).
+    bad_signup = client.post(
+        "/account",
+        data={
+            "action": "reset_password",
+            "email": "me@x.com",
+            "password": "newpass456",
+            "reset_code": "letmein",
+        },
+        follow_redirects=True,
+    )
+    assert b"incorrect" in bad_signup.data.lower()
     bad_temp = client.post(
         "/account",
         data={
             "action": "reset_password",
             "email": "me@x.com",
             "password": "newpass456",
-            "signup_code": "nope",
+            "reset_code": "proporacle-temp-reset",
         },
         follow_redirects=True,
     )
@@ -66,7 +79,7 @@ def test_account_http_flow(tmp_path, monkeypatch):
             "action": "reset_password",
             "email": "me@x.com",
             "password": "newpass456",
-            "signup_code": "proporacle-temp-reset",
+            "reset_code": "owner-reset-only",
             "next": "/tickets",
         },
         follow_redirects=False,

@@ -240,13 +240,13 @@
       <button class="acct-btn" type="submit">Create account</button>
     </form>
     {% else %}
-    <p class="acct-note">Sign-up is closed until <code>PROPORACLE_SIGNUP_CODE</code> is set on the server.</p>
+    <p class="acct-note">Sign-up is closed until a sign-up code is configured on the server.</p>
     {% endif %}
   </div>
-  {% if signup_open %}
+  {% if password_reset_open %}
   <div class="acct-card">
     <h2>Reset password</h2>
-    <p class="acct-note">Forgot the password? Use the Railway <code>PROPORACLE_SIGNUP_CODE</code> (or the temporary unlock if you were given one), then pick a new password (8+). Signs you in after.</p>
+    <p class="acct-note">Forgot the password? Use the owner password-reset code (not the sign-up code), then pick a new password (8+). Signs you in after.</p>
     <form method="post" action="/account">
       <input type="hidden" name="action" value="reset_password"/>
       <input type="hidden" name="next" value="{{ next_url }}"/>
@@ -259,8 +259,8 @@
         <input id="reset_password" name="password" type="password" autocomplete="new-password" minlength="8" required/>
       </div>
       <div class="acct-field">
-        <label for="reset_code">Sign-up code</label>
-        <input id="reset_code" name="signup_code" type="password" autocomplete="off" required/>
+        <label for="reset_code">Password-reset code</label>
+        <input id="reset_code" name="reset_code" type="password" autocomplete="off" required/>
       </div>
       <button class="acct-btn" type="submit">Reset password</button>
     </form>
