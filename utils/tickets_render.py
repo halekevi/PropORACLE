@@ -1836,13 +1836,15 @@ def render_tickets_body_html(
     parts.append(_TICKETS_BUILT_PAYOUT_CSS)
 
     # ── Hero ──────────────────────────────────────────────────────────────────
+    group_word = "group" if n_groups == 1 else "groups"
+    slip_word = "slip" if n_slips == 1 else "slips"
     if _non_ev_slips_removed > 0:
         counts_line = (
-            f"{n_groups} groups &nbsp;·&nbsp; {n_slips} +EV slips "
+            f"{n_groups} {group_word} &nbsp;·&nbsp; {n_slips} +EV {slip_word} "
             f"&nbsp;·&nbsp; <span style=\"color:var(--muted);\">{_non_ev_slips_removed} non-EV filtered</span>"
         )
     else:
-        counts_line = f"{n_groups} groups &nbsp;·&nbsp; {n_slips} slips"
+        counts_line = f"{n_groups} {group_word} &nbsp;·&nbsp; {n_slips} {slip_word}"
     counts_line += _ui_cap_note
     parts.append(f'''
 <div class="hero tickets-hero" style="margin-bottom:24px;">
@@ -2565,7 +2567,9 @@ def render_tickets_body_html(
       skipHidden: skipHidden
     };
     if(el){
-      var line = visible.length + ' groups \\u00a0·\\u00a0 ' + slips + ' slips';
+      var gWord = visible.length === 1 ? 'group' : 'groups';
+      var sWord = slips === 1 ? 'slip' : 'slips';
+      var line = visible.length + ' ' + gWord + ' \\u00a0·\\u00a0 ' + slips + ' ' + sWord;
       if(skipHidden) line += ' (' + skipHidden + ' SKIP hidden)';
       el.textContent = line;
     }

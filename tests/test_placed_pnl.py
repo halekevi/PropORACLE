@@ -116,3 +116,55 @@ def test_custom_snapshot_drops_first_place():
     assert snap["product"] == "Power"
     assert snap["n_correct"] == {"3": 2.0}
     assert parse_n_correct({"first_place": 37.5}) == {}
+
+
+def test_flex_haircut_without_quote_stays_pending(tmp_path):
+    """Goblin-adjusted flex_payout 0.35 must not settle a Flex win."""
+    ticket = {
+        "flex_payout": 0.35,
+        "power_payout": 0.7,
+        "base_power_payout": 6.0,
+        "legs": _power_ticket()["legs"],
+    }
+    snap = snapshot_from_ticket(ticket, group_name="NBA Core Flex 3 #1", stake=20)
+    assert snap["product"] == "Flex"
+    grades = {
+        ("a", "points", "10.50", "OVER"): "HIT",
+        ("b", "points", "8.50", "OVER"): "HIT",
+        ("c", "assists", "2.50", "OVER"): "HIT",
+    }
+    row = settle_snapshot(
+        snap,
+        fingerprint=snap["fingerprint"],
+        slate_date="2026-12-10",
+        stake=20,
+        grades=grades,
+        root=tmp_path,
+    )
+    assert row["status"] == "pending"
+    assert row["net"] is None
+    assert row["multiplier"] is None
+
+
+def test_power_base_table_settles_without_n_correct(tmp_path):
+    ticket = {
+        "power_payout": 0.48,
+        "base_power_payout": 3.0,
+        "legs": _power_ticket()["legs"][:2],
+    }
+    snap = snapshot_from_ticket(ticket, group_name="NFL Core Power 2 #1", stake=20)
+    grades = {
+        ("a", "points", "10.50", "OVER"): "HIT",
+        ("b", "points", "8.50", "OVER"): "HIT",
+    }
+    win = settle_snapshot(
+        snap,
+        fingerprint=snap["fingerprint"],
+        slate_date="2026-12-10",
+        stake=20,
+        grades=grades,
+        root=tmp_path,
+    )
+    assert win["result"] == "WIN"
+    assert win["multiplier"] == 3.0
+    assert win["net"] == 40.0

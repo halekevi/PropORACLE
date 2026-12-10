@@ -7869,6 +7869,8 @@ def _load_sport_breakdown_rows(*, stake_per_pick: float = 10.0) -> list[dict[str
 @app.get("/income")
 def page_income():
     rows_asc = _load_grade_history_rows()
+    # First paint matches the default Card chip. Client refreshView() rewrites the
+    # headline when the user switches to G70 / Manual / All tracks.
     card_rows = [r for r in rows_asc if is_card_track(r.get("track"))]
     summary = _income_summary_from_rows(card_rows or rows_asc)
     rows_desc = list(reversed(rows_asc))

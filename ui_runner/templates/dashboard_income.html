@@ -439,7 +439,7 @@
       <div class="sum-card featured {{ 'sum-card-neg' if summary.net_pnl < 0 else '' }}">
         <div class="sum-label">Net</div>
         <div class="sum-value {{ 'sum-pos' if summary.net_pnl >= 0 else 'sum-neg' }}" data-k="net">${{ '%.2f'|format(summary.net_pnl) }}</div>
-        <div class="sum-sub">ROI {{ '%.1f%%'|format(summary.roi_pct) }} · {{ summary.total_tickets }} tickets</div>
+        <div class="sum-sub" data-k="net-sub">ROI {{ '%.1f%%'|format(summary.roi_pct) }} · {{ summary.total_tickets }} tickets</div>
       </div>
       <div class="sum-card">
         <div class="sum-label">Win</div>
@@ -489,7 +489,7 @@
         <div class="panel-head">
           <div>
             <h2>Daily P&amp;L</h2>
-            <p class="panel-note">Card / Manual rolled into one row per date. All tracks shows shadows.</p>
+            <p class="panel-note">Totals in the footer match the headline for the selected track and range. The first page is the newest days only — use Show more for the rest. Card is the graded playable track (including early paper volume); G70 era starts Aug 26; Manual is placed slips.</p>
           </div>
           <div class="toolbar" role="group" aria-label="Daily view mode">
             <button type="button" class="chip active" data-daily-mode="rollup">By day</button>
@@ -804,9 +804,15 @@
         const slice = rows.slice(0, dailyShown);
         tbody.innerHTML = slice.map(rowHtml).join('');
         if (meta) {
-          meta.textContent = rows.length
-            ? `Showing ${slice.length} of ${rows.length} rows`
-            : 'No rows in this range';
+          if (!rows.length) {
+            meta.textContent = 'No rows in this range';
+          } else {
+            const tickets = rows.reduce((s, r) => s + (Number(r.tickets) || 0), 0);
+            const net = rows.reduce((s, r) => s + (Number(r.net_dollars) || 0), 0);
+            meta.textContent =
+              tickets + ' tickets · ' + money(net) +
+              ' · Showing ' + slice.length + ' of ' + rows.length + ' rows';
+          }
         }
         if (more) {
           const hasMore = slice.length < rows.length;
@@ -1087,6 +1093,8 @@
         const featured = document.querySelector('.sum-card.featured');
         if (featured) featured.classList.toggle('sum-card-neg', net < 0);
         set('net', money(net), numCls(net).replace('num-', 'sum-'));
+        const netSub = document.querySelector('[data-k="net-sub"]');
+        if (netSub) netSub.textContent = 'ROI ' + pct(roi) + ' · ' + tickets + ' tickets';
         const wrText = winRate == null ? '—' : (winRate.toFixed(1) + '%' + (decided > 0 ? ' (' + paid + '/' + decided + ')' : ''));
         set('winrate', wrText);
         const sub = document.querySelector('[data-k="winrate-sub"]');
@@ -1102,9 +1110,18 @@
         renderDaily(true);
         drawChart();
         const note = document.getElementById('income-range-note');
-        if (note && rows.length) {
-          const dates = rows.map((r) => String(r.date || '')).filter(Boolean).sort();
-          note.textContent = 'Log ' + dates[0] + ' → ' + dates[dates.length - 1];
+        if (note) {
+          const scopeLabel = trackScope === 'g70'
+            ? 'G70 era'
+            : (trackScope === 'manual'
+              ? 'Manual'
+              : (trackScope === 'all' ? 'All tracks' : 'Card'));
+          if (!rows.length) {
+            note.textContent = scopeLabel + ' · no rows in this range';
+          } else {
+            const dates = rows.map((r) => String(r.date || '')).filter(Boolean).sort();
+            note.textContent = scopeLabel + ' · ' + dates[0] + ' → ' + dates[dates.length - 1];
+          }
         }
       }
 

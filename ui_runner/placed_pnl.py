@@ -125,13 +125,20 @@ def snapshot_from_ticket(
         display_f = float(display) if display is not None else None
     except (TypeError, ValueError):
         display_f = None
+    # Keep haircut power_payout/flex_payout for product detection only.
+    # Settlement must use N-correct, display_min_x, or the pre-haircut base table —
+    # never the goblin-adjusted 0.70 / 0.35 fields as a PrizePicks quote.
+    base_power = ticket.get("base_power_payout")
+    base_flex = ticket.get("base_flex_payout")
     return {
         "group_name": gname,
         "product": product_from_group(gname, ticket),
         "n_legs": len(legs),
         "n_correct": {str(k): v for k, v in sorted(table.items())},
         "display_min_x": display_f,
-        "power_payout": ticket.get("power_payout") or ticket.get("base_power_payout"),
+        "base_power_payout": base_power,
+        "base_flex_payout": base_flex,
+        "power_payout": ticket.get("power_payout"),
         "flex_payout": ticket.get("flex_payout"),
         "stake": float(stake),
         "legs": legs,
@@ -433,18 +440,36 @@ def _mult_from_table(table: dict[int, float], n: int, fallback: float | None) ->
     return 0.0
 
 
+def _positive_x(raw: Any) -> float | None:
+    try:
+        xf = float(raw) if raw is not None else None
+    except (TypeError, ValueError):
+        return None
+    if xf is None or not math.isfinite(xf) or xf <= 0:
+        return None
+    return xf
+
+
+def _settlement_fallback_x(snap: dict[str, Any], product: str) -> float | None:
+    """Board quote for settlement when n_correct is missing.
+
+    Prefer display_min_x. Then the pre-haircut base table for that product.
+    Never use calc_adjusted_payout haircut fields (power_payout / flex_payout).
+    """
+    x = _positive_x(snap.get("display_min_x"))
+    if x is not None:
+        return x
+    if str(product).lower() == "flex":
+        return _positive_x(snap.get("base_flex_payout"))
+    return _positive_x(snap.get("base_power_payout"))
+
+
 def _has_payout_ladder(snap: dict[str, Any]) -> bool:
     raw = snap.get("n_correct")
     if isinstance(raw, dict) and raw:
         return True
-    for key in ("display_min_x", "power_payout", "flex_payout"):
-        try:
-            xf = float(snap.get(key)) if snap.get(key) is not None else 0.0
-        except (TypeError, ValueError):
-            continue
-        if math.isfinite(xf) and xf > 0:
-            return True
-    return False
+    product = str(snap.get("product") or product_from_group(str(snap.get("group_name") or "")))
+    return _settlement_fallback_x(snap, product) is not None
 
 
 def payout_text(table: dict[int, float], product: str, n_legs: int) -> str:
@@ -500,15 +525,7 @@ def settle_snapshot(
                 table[int(k)] = float(v)
             except (TypeError, ValueError):
                 continue
-    try:
-        fallback = float(snap.get("display_min_x")) if snap.get("display_min_x") is not None else None
-    except (TypeError, ValueError):
-        fallback = None
-    if fallback is None:
-        try:
-            fallback = float(snap.get("power_payout")) if product != "Flex" else float(snap.get("flex_payout"))
-        except (TypeError, ValueError):
-            fallback = None
+    fallback = _settlement_fallback_x(snap, product)
 
     grade_map = grades if grades is not None else load_grades(slate_date, root=root)
 
