@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10 03:43:07 UTC",
+  "generated_at": "2026-12-10 07:27:49 UTC",
   "date": "2026-12-10",
   "tennis_date": "2026-12-10",
   "filters": {
@@ -5920,20 +5920,20 @@
   "hot_legs": 11,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 0.5525,
-    "ok": 0.41803999999999997,
-    "marginal": 0.3543
+    "strong": 1.4,
+    "ok": 1.15,
+    "marginal": 1.0
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 0.5525,
-      "ok": 0.41803999999999997,
-      "marginal": 0.3543
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     },
     "3": {
-      "strong": 0.5525,
-      "ok": 0.4296,
-      "marginal": 0.36917500000000003
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     }
   },
   "tier_ev_percentiles": {
@@ -5956,9 +5956,9 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 33,
+    "legs_checked": 0,
     "failed_goblin": 0,
-    "failed_tier": 1,
+    "failed_tier": 0,
     "failed_streak": 0
   },
   "max_legs": 3,
@@ -5990,35 +5990,12 @@
   "allow_standard": true,
   "strong_builder_count": 25,
   "core_build_count": 10,
-  "slate_exposure_dropped": 25,
+  "slate_exposure_dropped": 2,
   "slate_exposure_reasons": [
-    "2026-12-10|STRONG 2-Leg|1:nonanchor_cap:donovan mitchell:1>=1",
-    "2026-12-10|STRONG 2-Leg|2:anchor_cap:tristan da silva:1>=1",
-    "2026-12-10|STRONG 2-Leg|3:same_prop:noah clowney::pts+rebs+asts::OVER",
-    "2026-12-10|STRONG 2-Leg|4:nonanchor_cap:jabari smith:1>=1",
-    "2026-12-10|STRONG 2-Leg|5:nonanchor_cap:jeremiah fears:1>=1",
-    "2026-12-10|STRONG 2-Leg|6:anchor_cap:franz wagner:1>=1",
-    "2026-12-10|STRONG 2-Leg|7:anchor_cap:julius randle:1>=1",
-    "2026-12-10|STRONG 2-Leg|8:anchor_cap:brandin podziemski:1>=1",
-    "2026-12-10|STRONG 2-Leg|9:anchor_cap:dillon brooks:1>=1",
-    "2026-12-10|STRONG 2-Leg|10:nonanchor_cap:alperen sengun:1>=1",
-    "2026-12-10|STRONG 2-Leg|11:anchor_cap:vj edgecombe:1>=1",
-    "2026-12-10|STRONG 2-Leg|12:nonanchor_cap:amen thompson:1>=1",
-    "2026-12-10|STRONG 2-Leg|13:nonanchor_cap:shai gilgeous-alexander:1>=1",
-    "2026-12-10|STRONG 2-Leg|14:nonanchor_cap:lebron james:1>=1",
-    "2026-12-10|STRONG 2-Leg|15:nonanchor_cap:anthony davis:1>=1",
-    "2026-12-10|NBA Core Power 2 #1|1:nonanchor_cap:derrick jones:1>=1",
-    "2026-12-10|NBA Core Flex 3 #2|1:nonanchor_cap:scottie barnes:1>=1",
-    "2026-12-10|NBA Core Power 2 #2|1:same_prop:de'anthony melton::pts+rebs+asts::OVER",
-    "2026-12-10|SOCCER Core Flex 3 #2|1:anchor_cap:dean henderson:1>=1",
-    "2026-12-10|SOCCER Core Power 2 #2|1:anchor_cap:amine gouiri:1>=1",
-    "2026-12-10|NFL Core Power 2 #2|1:nonanchor_cap:corey kiner:1>=1",
-    "2026-12-10|NBA1Q 3-Leg Goblin OVER|1:same_prop:brandin podziemski::points::OVER",
-    "2026-12-10|NBA1Q 3-Leg Goblin OVER|1:nonanchor_cap:jabari smith:1>=1",
-    "2026-12-10|SOCCER 2-Leg Goblin OVER|1:anchor_cap:dean henderson:1>=1",
-    "2026-12-10|SOCCER 3-Leg Goblin OVER|1:anchor_cap:dean henderson:1>=1"
+    "2026-12-10|STRONG 3-Leg|11:anchor_cap:derik queen:1>=1",
+    "2026-12-10|NBA Core Power 2 #1|1:anchor_cap:aday mara:1>=1"
   ],
-  "player_slip_cap_dropped": 25,
+  "player_slip_cap_dropped": 2,
   "slate_exposure_snapshot": {
     "aday mara": {
       "anchor_tickets": 1,
@@ -6272,9 +6249,10 @@
   "run_archived_at": "2026-12-10T03:30:48.726201+00:00",
   "grade_pool": true,
   "run_ids": [
-    "20261210_033048_719879"
+    "20261210_033048_719879",
+    "20261210_071918_555174"
   ],
-  "latest_run_id": "20261210_033048_719879",
+  "latest_run_id": "20261210_071918_555174",
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "step8_root": "H:\\PropORACLE_main_cp",
   "pool": {
@@ -6293,7 +6271,7 @@
     "goblin70",
     "graded_main"
   ],
-  "schedule_gate_blocked": 5,
+  "schedule_gate_blocked": 4,
   "sport_boards": [
     {
       "sport": "CBB",
