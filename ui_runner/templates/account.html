@@ -29,16 +29,25 @@
   .acct-stat .l { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, rgba(255,255,255,.6)); margin-top: 2px; }
   .acct-stat.pos .n { color: #39ff6e; }
   .acct-stat.neg .n { color: #ff7f7f; }
-  .acct-slips { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .acct-slips-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 0 4px; }
+  .acct-slips { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 12px; }
   .acct-slips th { text-align: left; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, rgba(255,255,255,.55)); padding: 6px 8px 6px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
-  .acct-slips td { padding: 8px 8px 8px 0; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+  .acct-slips td { padding: 10px 8px 10px 0; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+  .acct-slips td:first-child { white-space: nowrap; width: 6.5rem; color: var(--muted, rgba(255,255,255,.7)); }
+  .acct-slips td:nth-child(3),
+  .acct-slips td:nth-child(4) { white-space: nowrap; width: 1%; }
   .acct-slips .money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .acct-slip-title { font-weight: 600; line-height: 1.35; }
+  .acct-slip-meta { margin-top: 4px; font-size: 11px; color: var(--muted, rgba(255,255,255,.62)); }
   .acct-pill { display: inline-block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); }
   .acct-pill.win { color: #39ff6e; border-color: rgba(57,255,110,.35); }
   .acct-pill.loss { color: #ff7f7f; border-color: rgba(255,127,127,.35); }
   .acct-pill.pending { color: #d4af37; border-color: rgba(212,175,55,.35); }
   .acct-pill.cash { color: #c8ff00; border-color: rgba(200,255,0,.3); }
-  .acct-fix { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+  .acct-fix { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.06); }
+  .acct-fix-legs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .acct-fix-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .acct-fix-actions label { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted, rgba(255,255,255,.7)); }
   .acct-fix input[type="number"] {
     width: 72px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.14);
     border-radius: 8px; color: inherit; font: inherit; padding: 6px 8px;
@@ -118,23 +127,30 @@
       </div>
     </div>
     {% if pnl.rows %}
+    <div class="acct-slips-wrap">
     <table class="acct-slips">
       <thead><tr><th>Date</th><th>Slip</th><th>Result</th><th>Net</th></tr></thead>
       <tbody>
       {% for r in pnl.rows[:40] %}
+        {% set n_legs = (r.picks|length) if r.picks else (r.n_legs or 0) %}
         <tr class="acct-slip-row" data-fp="{{ r.fingerprint }}" data-slate="{{ r.slate_date }}" data-product="{{ r.product or 'Power' }}">
           <td>{{ r.slate_date }}</td>
           <td>
-            {{ r.label }}{% if r.product %} · {{ r.product }}{% endif %} · ${{ '%.0f'|format(r.stake or 0) }}
+            <div class="acct-slip-title">{{ r.label }}</div>
+            <div class="acct-slip-meta">{% if n_legs %}{{ n_legs }}-leg · {% endif %}{{ r.product or 'Power' }} · ${{ '%.0f'|format(r.stake or 0) }}</div>
             {% if (r.status or 'pending') == 'pending' %}
             <div class="acct-fix">
-              {% for p in r.picks or [] %}
-              <button type="button" class="acct-dir {% if p.direction == 'UNDER' %}is-under{% else %}is-over{% endif %}" data-i="{{ loop.index0 }}">{{ p.player }} {{ p.direction }}</button>
-              {% endfor %}
+              <div class="acct-fix-legs">
+                {% for p in r.picks or [] %}
+                <button type="button" class="acct-dir {% if p.direction == 'UNDER' %}is-under{% else %}is-over{% endif %}" data-i="{{ loop.index0 }}">{{ p.player }} {{ p.direction }}</button>
+                {% endfor %}
+              </div>
               <script type="application/json" class="acct-picks-json">{{ r.picks|tojson }}</script>
-              <label>To Win x <input type="number" min="0.01" max="100" step="0.01" class="acct-towin" value="{{ r.quoted_x if r.quoted_x is not none else '' }}"/></label>
-              <button type="button" class="acct-mini acct-save-fix">Save</button>
-              <button type="button" class="acct-mini acct-mini-ghost acct-remove">Remove</button>
+              <div class="acct-fix-actions">
+                <label>To Win x <input type="number" min="0.01" max="100" step="0.01" class="acct-towin" value="{{ r.quoted_x if r.quoted_x is not none else '' }}" inputmode="decimal"/></label>
+                <button type="button" class="acct-mini acct-save-fix">Save</button>
+                <button type="button" class="acct-mini acct-mini-ghost acct-remove">Remove</button>
+              </div>
             </div>
             {% endif %}
           </td>
@@ -147,6 +163,7 @@
       {% endfor %}
       </tbody>
     </table>
+    </div>
     {% else %}
     <p class="acct-note">No placed slips yet. Open tickets, copy a slip into PrizePicks, then check <strong>Placed</strong>.</p>
     {% endif %}
