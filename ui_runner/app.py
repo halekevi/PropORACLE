@@ -1548,6 +1548,7 @@ def _slim_slate_sport_cell(key: str, v: Any) -> Any:
         "projection",
         "standard_line",
         "season_avg",
+        "l5_avg",
     )
     if key in _NUMERIC_KEYS and not isinstance(v, (int, float)):
         try:
@@ -1583,10 +1584,14 @@ def _slim_slate_sport_cell(key: str, v: Any) -> Any:
             "projection",
             "standard_line",
             "season_avg",
+            "l5_avg",
         ):
             fv = float(v)
             if fv.is_integer():
                 return int(fv)
+            # Board averages use 2 decimals (not 3).
+            if key in ("season_avg", "l5_avg"):
+                return round(fv, 2)
             return round(fv, 3)
         return v
     return v
@@ -1660,6 +1665,11 @@ def _slim_slate_sport_row(r: dict) -> dict:
         # Sea stamp writes intel_season_avg; board slim only keeps season_avg.
         if r.get("season_avg") in (None, "") and r.get("intel_season_avg") not in (None, ""):
             r["season_avg"] = r.get("intel_season_avg")
+        if r.get("season_avg") not in (None, ""):
+            try:
+                r["season_avg"] = round(float(r["season_avg"]), 2)
+            except (TypeError, ValueError):
+                pass
         try:
             for kk, vv in _overall_line_hit_stats(r).items():
                 if r.get(kk) is None or r.get(kk) == "":
@@ -1884,7 +1894,12 @@ def _slim_slate_sport_payload(payload: dict) -> dict:
                     continue
                 if not r.get("sport"):
                     r["sport"] = str(sk).upper()
-                if r.get("season_n") not in (None, ""):
+                sk_u = str(r.get("sport") or sk).strip().upper()
+                missing_sea = r.get("season_n") in (None, "")
+                missing_period_l5 = sk_u in {"NBA1Q", "NBA1H"} and (
+                    r.get("l5_avg") in (None, "") or r.get("season_avg") in (None, "")
+                )
+                if not (missing_sea or missing_period_l5):
                     continue
                 need.append(r)
         if need:
@@ -6848,7 +6863,12 @@ def api_slate_sport_single(sport: str):
             for r in dict_rows:
                 if not r.get("sport"):
                     r["sport"] = str(sport_key).upper()
-                if r.get("season_n") not in (None, ""):
+                sk_u = str(r.get("sport") or sport_key).strip().upper()
+                missing_sea = r.get("season_n") in (None, "")
+                missing_period_l5 = sk_u in {"NBA1Q", "NBA1H"} and (
+                    r.get("l5_avg") in (None, "") or r.get("season_avg") in (None, "")
+                )
+                if not (missing_sea or missing_period_l5):
                     continue
                 need.append(r)
             if need:
@@ -6877,7 +6897,7 @@ def api_slate_sport_single(sport: str):
 
     try:
         return _gz_json_response(
-            f"slate-sport-single-v9:{sport_key}:{_explorer_json_gz_bust_token()}",
+            f"slate-sport-single-v10:{sport_key}:{_explorer_json_gz_bust_token()}",
             _build,
             ttl=60.0,
         )

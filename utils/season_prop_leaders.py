@@ -1084,6 +1084,45 @@ def _row_side(r: dict[str, Any]) -> str:
     return side if side in {"OVER", "UNDER"} else "OVER"
 
 
+def _blank(v: object) -> bool:
+    return v in (None, "")
+
+
+def _stamp_window_hits(
+    r: dict[str, Any],
+    vals: list[float],
+    *,
+    line: float,
+    prefix: str,
+    also_last: bool = False,
+) -> None:
+    """Fill L5/L10/L20 hit windows when blank (period accent backfill)."""
+    if not vals:
+        return
+    over = int(sum(1 for v in vals if v > line))
+    under = int(sum(1 for v in vals if v < line))
+    gp = len(vals)
+    avg = round(sum(vals) / gp, 2)
+    if _blank(r.get(f"{prefix}_over")):
+        r[f"{prefix}_over"] = over
+    if _blank(r.get(f"{prefix}_under")):
+        r[f"{prefix}_under"] = under
+    if _blank(r.get(f"{prefix}_games_played")):
+        r[f"{prefix}_games_played"] = gp
+    if prefix == "l5" and _blank(r.get("l5_avg")):
+        r["l5_avg"] = avg
+    if prefix == "l10" and _blank(r.get("l10_avg")):
+        r["l10_avg"] = avg
+    if also_last:
+        # Board also reads last5_* / last10_* aliases.
+        last = "last5" if prefix == "l5" else "last10" if prefix == "l10" else ""
+        if last:
+            if _blank(r.get(f"{last}_over")):
+                r[f"{last}_over"] = over
+            if _blank(r.get(f"{last}_under")):
+                r[f"{last}_under"] = under
+
+
 def _stamp_sea_from_stat(r: dict[str, Any], stat: PlayerSeasonStat, *, line: float) -> None:
     """Props Board Sea/GP/L20 from current-season values vs tonight's line."""
     over_hits = sum(1 for v in stat.values if v > line)
@@ -1093,27 +1132,39 @@ def _stamp_sea_from_stat(r: dict[str, Any], stat: PlayerSeasonStat, *, line: flo
         return
     over_pct = 100.0 * over_hits / n
     under_pct = 100.0 * under_hits / n
-    avg = round(stat.avg, 3)
+    avg = round(stat.avg, 2)
     r["intel_season_games"] = n
     r["intel_season_hit_rate"] = round(over_pct, 1)  # OVER% (same as NBA step6e)
     r["intel_season_avg"] = avg
     # Board/UI slim keeps season_avg (not intel_*). Accented names often miss
     # step4 season_avg when the period DB stores ASCII — fill from this tape.
-    if r.get("season_avg") in (None, ""):
+    if _blank(r.get("season_avg")):
         r["season_avg"] = avg
+    else:
+        # Keep existing avg but enforce board 2-decimal display rule.
+        try:
+            r["season_avg"] = round(float(r["season_avg"]), 2)
+        except (TypeError, ValueError):
+            r["season_avg"] = avg
     r["season_n"] = n
     r["season_over_hits"] = int(over_hits)
     r["season_under_hits"] = int(under_hits)
     r["season_hit_pct_over"] = round(over_pct, 1)
     r["season_hit_pct_under"] = round(under_pct, 1)
     r["games_played"] = float(n)
-    # values are oldest→newest; L20 = most recent 20
-    window = list(stat.values[-20:])
+    # values are oldest→newest; L5/L10/L20 = most recent windows.
+    recent = list(stat.values)
+    _stamp_window_hits(r, recent[-5:], line=line, prefix="l5", also_last=True)
+    _stamp_window_hits(r, recent[-10:], line=line, prefix="l10", also_last=True)
+    window = recent[-20:]
     w_n = len(window)
     if w_n:
-        r["l20_over"] = int(sum(1 for v in window if v > line))
-        r["l20_under"] = int(sum(1 for v in window if v < line))
-        r["l20_games_played"] = int(w_n)
+        if _blank(r.get("l20_over")):
+            r["l20_over"] = int(sum(1 for v in window if v > line))
+        if _blank(r.get("l20_under")):
+            r["l20_under"] = int(sum(1 for v in window if v < line))
+        if _blank(r.get("l20_games_played")):
+            r["l20_games_played"] = int(w_n)
 
 
 _SEA_CLEAR_KEYS = (

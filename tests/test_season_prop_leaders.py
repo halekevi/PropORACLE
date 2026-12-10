@@ -148,6 +148,11 @@ def test_annotate_nba1q_stamps_sea_from_period_db():
     # Accented names previously got hits but not season_avg (UI field).
     assert sea.get("season_avg") not in (None, "")
     assert float(sea["season_avg"]) == float(sea["intel_season_avg"])
+    assert round(float(sea["season_avg"]), 2) == float(sea["season_avg"])
+    # Same period tape fills L5 when step4 accent join missed.
+    assert sea.get("l5_avg") not in (None, "")
+    assert sea.get("l5_over") not in (None, "")
+    assert sea.get("l5_under") not in (None, "")
     # Other period boards without history stay cleared.
     assert "season_n" not in rows[1]
     assert "intel_season_games" not in rows[1]
