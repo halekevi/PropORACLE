@@ -145,6 +145,9 @@ def test_annotate_nba1q_stamps_sea_from_period_db():
     assert sea.get("intel_season_games") == sea["season_n"]
     assert sea.get("intel_season_hit_rate") is not None
     assert sea.get("season_hit_pct_over") is not None
+    # Accented names previously got hits but not season_avg (UI field).
+    assert sea.get("season_avg") not in (None, "")
+    assert float(sea["season_avg"]) == float(sea["intel_season_avg"])
     # Other period boards without history stay cleared.
     assert "season_n" not in rows[1]
     assert "intel_season_games" not in rows[1]

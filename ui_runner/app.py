@@ -1657,6 +1657,9 @@ def _slim_slate_sport_row(r: dict) -> dict:
             stamp_prop_tier_on_slate_row(r, sport_hint=sport_hint)
         except Exception:
             pass
+        # Sea stamp writes intel_season_avg; board slim only keeps season_avg.
+        if r.get("season_avg") in (None, "") and r.get("intel_season_avg") not in (None, ""):
+            r["season_avg"] = r.get("intel_season_avg")
         try:
             for kk, vv in _overall_line_hit_stats(r).items():
                 if r.get(kk) is None or r.get(kk) == "":

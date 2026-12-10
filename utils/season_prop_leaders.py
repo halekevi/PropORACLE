@@ -1093,9 +1093,14 @@ def _stamp_sea_from_stat(r: dict[str, Any], stat: PlayerSeasonStat, *, line: flo
         return
     over_pct = 100.0 * over_hits / n
     under_pct = 100.0 * under_hits / n
+    avg = round(stat.avg, 3)
     r["intel_season_games"] = n
     r["intel_season_hit_rate"] = round(over_pct, 1)  # OVER% (same as NBA step6e)
-    r["intel_season_avg"] = round(stat.avg, 3)
+    r["intel_season_avg"] = avg
+    # Board/UI slim keeps season_avg (not intel_*). Accented names often miss
+    # step4 season_avg when the period DB stores ASCII — fill from this tape.
+    if r.get("season_avg") in (None, ""):
+        r["season_avg"] = avg
     r["season_n"] = n
     r["season_over_hits"] = int(over_hits)
     r["season_under_hits"] = int(under_hits)

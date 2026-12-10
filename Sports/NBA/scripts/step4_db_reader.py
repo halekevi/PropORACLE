@@ -45,8 +45,14 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 from utils.dnp_zero_void import is_dnp_zero_actual
+from utils.player_name_utils import normalize_player_name
 from utils.proporacle_ref_db import connect_ref_db, log_ref_db, resolve_ref_db
 from utils.stat_attach_guard import decide_attach
+
+
+def _period_player_key(name: str) -> str:
+    """ASCII-fold slate names so accented PP labels hit ASCII period-DB players."""
+    return normalize_player_name(str(name or "")).strip().lower()
 
 # ── Default DB path ────────────────────────────────────────────────────────────
 _HERE = Path(__file__).resolve().parent
@@ -640,21 +646,30 @@ def get_vals_nba_period(
             ).fetchall()
             vals = [float(r[0]) for r in rows if r[0] is not None]
         if not vals and player_name:
-            rows = con.execute(
-                f"""
-                SELECT actual
-                FROM {_nba1q_table(con)}
-                WHERE lower(player) = ?
-                  AND lower(prop_type) = ?
-                  AND segment = ?
-                  AND actual IS NOT NULL
-                  {ceil_sql}
-                ORDER BY game_date DESC
-                LIMIT ?
-                """,
-                (str(player_name).strip().lower(), prop_key, str(segment).strip().upper()) + ceil_params + (int(n),),
-            ).fetchall()
-            vals = [float(r[0]) for r in rows if r[0] is not None]
+            name_key = _period_player_key(player_name)
+            # Period DB stores ASCII names (Alperen Sengun); also try espn_player_id
+            # which is often the same folded lowercase name.
+            if name_key:
+                rows = con.execute(
+                    f"""
+                    SELECT actual
+                    FROM {_nba1q_table(con)}
+                    WHERE (
+                            lower(player) = ?
+                         OR lower(espn_player_id) = ?
+                          )
+                      AND lower(prop_type) = ?
+                      AND segment = ?
+                      AND actual IS NOT NULL
+                      {ceil_sql}
+                    ORDER BY game_date DESC
+                    LIMIT ?
+                    """,
+                    (name_key, name_key, prop_key, str(segment).strip().upper())
+                    + ceil_params
+                    + (int(n),),
+                ).fetchall()
+                vals = [float(r[0]) for r in rows if r[0] is not None]
         return vals
     except Exception:
         return []
@@ -746,11 +761,15 @@ def get_vals_nba1h(
             vals = [float(r[1]) for r in rows if r[1] is not None]
 
         if not vals and player_name:
+            name_key = _period_player_key(player_name)
             rows = con.execute(
                 f"""
                 SELECT game_date, SUM(actual) AS first_half_actual
                 FROM {_nba1q_table(con)}
-                WHERE lower(player) = ?
+                WHERE (
+                        lower(player) = ?
+                     OR lower(espn_player_id) = ?
+                      )
                   AND lower(prop_type) = ?
                   AND segment IN ('1Q', '2Q')
                   AND actual IS NOT NULL
@@ -760,7 +779,14 @@ def get_vals_nba1h(
                 ORDER BY game_date DESC
                 LIMIT ?
                 """,
-                (str(player_name).strip().lower(), prop_key, str(max_game_date or ""), str(max_game_date or ""), int(n)),
+                (
+                    name_key,
+                    name_key,
+                    prop_key,
+                    str(max_game_date or ""),
+                    str(max_game_date or ""),
+                    int(n),
+                ),
             ).fetchall()
             vals = [float(r[1]) for r in rows if r[1] is not None]
 
