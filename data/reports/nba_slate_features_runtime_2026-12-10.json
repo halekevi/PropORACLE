@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-10",
+  "rows": 11344,
+  "elapsed_sec": 17.48,
+  "out": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\nba\\features_nba_2026-12-10.parquet",
+  "id_mapped_pct": 80.7,
+  "l5_fill_pct": 94.12,
+  "join_via": {
+    "id": 9042,
+    "name": 1635,
+    "no_prop": 667
+  },
+  "cutover": "OFF",
+  "old_chain_seconds_ref": {
+    "note": "from data/cache/step_timings.jsonl run 20261209-210033 (full-game NBA)",
+    "step4": 31.23,
+    "step4b": 105.17,
+    "step6": 1.19,
+    "step6a": 73.05,
+    "step6d": 67.01,
+    "step6e": 160.36,
+    "step8": 39.81,
+    "steps_4_6_8_sum": 477.82
+  }
+}
