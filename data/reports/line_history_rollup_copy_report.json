@@ -1,0 +1,19 @@
+{
+  "keep_from": "2026-11-19",
+  "copy_gb_before": 7.42,
+  "copy_gb_after": 4.61,
+  "size_drop_gb": 2.81,
+  "line_history_rows_after": 10667601,
+  "rollup_rows": 578227,
+  "live_db_untouched": "data\\line_history.db",
+  "copy_db": "data\\cache\\line_history_rollup_copy.db",
+  "nba_before_after_match_pct": {
+    "first_line": 100.0,
+    "last_line": 100.0,
+    "line_move": 100.0,
+    "n_first": 103880,
+    "n_last": 103880,
+    "n_move": 103880,
+    "key": "player|prop|pick|date"
+  }
+}

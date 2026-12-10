@@ -1,0 +1,62 @@
+{
+  "asof": "2026-12-10",
+  "results": [
+    {
+      "sport": "NBA1Q",
+      "status": "blocked",
+      "reason": "no overlapping dates: line_history NBA1Q vs frozen boxes (box_max=2026-10-24). Frozen table needs refresh past 2026-10-24.",
+      "box_max_date": "2026-10-24",
+      "line_rows": 4405
+    },
+    {
+      "sport": "NBA1H",
+      "status": "blocked",
+      "reason": "lines exist but no period box/actuals table wired yet",
+      "line_rows": 7480,
+      "period": "1H"
+    },
+    {
+      "sport": "NFL1H",
+      "status": "blocked",
+      "reason": "no line_history rows (board not archived under this sport key)",
+      "period": "1H"
+    },
+    {
+      "sport": "NFL1Q",
+      "status": "blocked",
+      "reason": "no line_history rows (board not archived under this sport key)",
+      "period": "1Q"
+    },
+    {
+      "sport": "CFB1H",
+      "status": "blocked",
+      "reason": "lines exist but no period box/actuals table wired yet",
+      "line_rows": 3244,
+      "period": "1H"
+    },
+    {
+      "sport": "CBB1H",
+      "status": "blocked",
+      "reason": "no line_history rows (board not archived under this sport key)",
+      "period": "1H"
+    },
+    {
+      "sport": "SOCCER1H",
+      "status": "blocked",
+      "reason": "no line_history rows (board not archived under this sport key)",
+      "period": "1H"
+    },
+    {
+      "sport": "SOCCER2H",
+      "status": "blocked",
+      "reason": "no line_history rows (board not archived under this sport key)",
+      "period": "2H"
+    },
+    {
+      "sport": "SOCCER_HALVES",
+      "status": "partial",
+      "reason": "Full soccer master already has period Full/1H/2H from board id (master_graded_SOCCER_*). Separate SOCCER1H/2H line_history sports are empty.",
+      "path": "H:\\PropORACLE_main_cp\\data\\training\\master_graded_SOCCER_2026-12-09.parquet"
+    }
+  ]
+}
