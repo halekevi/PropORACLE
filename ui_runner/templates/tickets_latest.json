@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10 03:40:34 UTC",
+  "generated_at": "2026-12-10 03:43:07 UTC",
   "date": "2026-12-10",
   "tennis_date": "2026-12-10",
   "filters": {
@@ -5920,20 +5920,20 @@
   "hot_legs": 11,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 1.4,
-    "ok": 1.15,
-    "marginal": 1.0
+    "strong": 0.5525,
+    "ok": 0.41803999999999997,
+    "marginal": 0.3543
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.5525,
+      "ok": 0.41803999999999997,
+      "marginal": 0.3543
     },
     "3": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.5525,
+      "ok": 0.4296,
+      "marginal": 0.36917500000000003
     }
   },
   "tier_ev_percentiles": {
@@ -5956,9 +5956,9 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 0,
+    "legs_checked": 33,
     "failed_goblin": 0,
-    "failed_tier": 0,
+    "failed_tier": 1,
     "failed_streak": 0
   },
   "max_legs": 3,
