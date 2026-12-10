@@ -45,6 +45,43 @@ ESPN_SUMMARY_URL    = "https://site.web.api.espn.com/apis/site/v2/sports/basketb
 ESPN_LEAGUE = "mens-college-basketball"
 
 
+def _iso_day(raw: object) -> str:
+    """Normalize cache YYYYMMDD / ISO / timestamps to YYYY-MM-DD."""
+    s = str(raw or "").strip()
+    if not s or s.lower() in {"nan", "none"}:
+        return ""
+    if len(s) == 8 and s.isdigit():
+        return f"{s[0:4]}-{s[4:6]}-{s[6:8]}"
+    try:
+        ts = pd.to_datetime(s, errors="coerce")
+        if pd.notna(ts):
+            return str(ts.date())
+    except Exception:
+        pass
+    return s[:10]
+
+
+def _tip_et_date(start_time: object, fallback: str = "") -> str:
+    """ET calendar date of the tip. L-windows must be strictly before this day."""
+    fb = _iso_day(fallback)
+    raw = str(start_time or "").strip()
+    if not raw or raw.lower() in {"nan", "none"}:
+        return fb
+    ts = pd.to_datetime(raw, errors="coerce", utc=True)
+    if pd.isna(ts):
+        ts = pd.to_datetime(raw, errors="coerce")
+    if pd.isna(ts):
+        return fb
+    try:
+        if getattr(ts, "tzinfo", None) is not None:
+            ts = ts.tz_convert("America/New_York")
+        else:
+            ts = ts.tz_localize("UTC").tz_convert("America/New_York")
+    except Exception:
+        pass
+    return str(ts.date())
+
+
 def norm(s: str) -> str:
     """Canonical player name normalizer — matches cbb_step2_normalize.norm_str()."""
     s = (s or "")
@@ -591,7 +628,10 @@ def main():
         if not games:
             stat_status.append("NO_BOX_HISTORY"); out_rows.append({}); continue
         # Newest-first + dedupe event_id when merging transfer history.
+        # Normalize cache YYYYMMDD → ISO so date cuts compare correctly.
         try:
+            for g in games:
+                g["game_date"] = _iso_day(g.get("game_date"))
             games = sorted(
                 games,
                 key=lambda g: str(g.get("game_date") or ""),
@@ -608,6 +648,12 @@ def main():
             games = deduped
         except Exception:
             pass
+
+        # Strictly before the tip's ET calendar date (not slate folder day).
+        # Without this, a final box stamped tip-day / tip+1 leaks into L5/L10.
+        cut = _tip_et_date(row.get("start_time"), row.get("game_date") or "")
+        if cut:
+            games = [g for g in games if str(g.get("game_date") or "") < cut]
 
         played = [g for g in games if float(g.get("MIN", 0) or 0) > 0]
         vals = [float(v) for g in played

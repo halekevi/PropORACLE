@@ -3,7 +3,7 @@
   "sport": "NHL",
   "bar": 99.0,
   "all_pass": true,
-  "old_path": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\step5_nhl_hit_rates.csv",
+  "old_path": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\nhl\\step5_nhl_hit_rates.csv",
   "coverage": {
     "grain": "face",
     "old_rows": 2513,
@@ -19,17 +19,30 @@
     {
       "column": "l5_avg",
       "vs": "old_l5_avg",
-      "both_filled": 2415,
-      "match": 2415,
-      "match_pct": 100.0,
+      "both_filled": 2599,
+      "match": 2597,
+      "match_pct": 99.92,
       "pass_99": true,
-      "miss_sample": []
+      "miss_sample": [
+        {
+          "side": "OVER",
+          "join_via": "id",
+          "l5_avg": "0.4",
+          "old_l5_avg": "0.2"
+        },
+        {
+          "side": "UNDER",
+          "join_via": "id",
+          "l5_avg": "0.4",
+          "old_l5_avg": "0.2"
+        }
+      ]
     },
     {
       "column": "l10_hits",
       "vs": "old_l10_hits",
-      "both_filled": 2416,
-      "match": 2415,
+      "both_filled": 2600,
+      "match": 2599,
       "match_pct": 99.96,
       "pass_99": true,
       "miss_sample": [
@@ -44,17 +57,33 @@
     {
       "column": "opp_def_rank",
       "vs": "old_def_rank",
-      "both_filled": 2573,
-      "match": 2573,
+      "both_filled": 2762,
+      "match": 2762,
       "match_pct": 100.0,
       "pass_99": true,
       "miss_sample": []
     },
     {
+      "column": "l5_n",
+      "vs": "old_l5_n",
+      "both_filled": 2600,
+      "match": 2599,
+      "match_pct": 99.96,
+      "pass_99": true,
+      "miss_sample": [
+        {
+          "side": "OVER",
+          "join_via": "id",
+          "l5_n": "2.0",
+          "old_l5_n": "1.0"
+        }
+      ]
+    },
+    {
       "column": "l10_n",
       "vs": "old_l10_n",
-      "both_filled": 2416,
-      "match": 2415,
+      "both_filled": 2600,
+      "match": 2599,
       "match_pct": 99.96,
       "pass_99": true,
       "miss_sample": [
@@ -69,27 +98,31 @@
   ],
   "under_99": [],
   "worst": {
-    "column": "l10_hits",
-    "vs": "old_l10_hits",
-    "both_filled": 2416,
-    "match": 2415,
-    "match_pct": 99.96,
+    "column": "l5_avg",
+    "vs": "old_l5_avg",
+    "both_filled": 2599,
+    "match": 2597,
+    "match_pct": 99.92,
     "pass_99": true,
     "miss_sample": [
       {
         "side": "OVER",
         "join_via": "id",
-        "l10_hits": "1.0",
-        "old_l10_hits": "0.0"
+        "l5_avg": "0.4",
+        "old_l5_avg": "0.2"
+      },
+      {
+        "side": "UNDER",
+        "join_via": "id",
+        "l5_avg": "0.4",
+        "old_l5_avg": "0.2"
       }
     ]
   },
   "kept_old": {
-    "overlay_eligible_faces": 2246,
-    "kept_old_faces": 267,
-    "configured_keep_props": [
-      "hits"
-    ],
+    "overlay_eligible_faces": 2354,
+    "kept_old_faces": 159,
+    "configured_keep_props": [],
     "auto_keep_candidates": [],
     "no_prop_faces": 0
   },

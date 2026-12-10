@@ -28,8 +28,7 @@ KEEP_OLD_PROPS: dict[str, frozenset[str]] = {
         }
     ),
     # Hits: live L10 n = over+under+push hit-sum; features counts played boxes (often +1..4).
-    "NHL": frozenset({"hits"}),
-    # Points: live card-window L5 vs features played-first on a thin WCBB slate.
+    # WCBB Points: thin slate; not a real pass yet.
     "WCBB": frozenset({"points"}),
 }
 
@@ -197,8 +196,10 @@ def main() -> int:
     l10u_c = _col(old, "l10_under", "L10 Under", "line_hits_under_10")
     l5p_c = _col(old, "line_hits_push_5", "last5_push")
     l10p_c = _col(old, "line_hits_push_10", "last10_push")
-    l5n_c = _col(old, "line_games_played_5", "l5_n", "Games (5g)")
-    l10n_c = _col(old, "line_games_played_10", "l10_games_played", "l10_n", "Games (10g)")
+    # Prefer explicit sample/games-played counts over over+under(+push) hit-sum.
+    # NHL Hits: l10_over+l10_under can drop pushes / disagree with sample_L10.
+    l5n_c = _col(old, "line_games_played_5", "sample_L5", "l5_n", "Games (5g)")
+    l10n_c = _col(old, "line_games_played_10", "sample_L10", "l10_games_played", "l10_n", "Games (10g)")
     avg_c = _col(old, "stat_last5_avg", "l5_avg", "Last 5 Avg", "L5 Avg")
     min_c = _col(old, "min_last5_avg", "minutes_l5", "Minutes L5", "min_per_game")
     def_c = _col(old, "OVERALL_DEF_RANK", "opp_def_rank_prop", "Def Rank", "def_rank")

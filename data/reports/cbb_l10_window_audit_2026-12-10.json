@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-10",
+  "sport": "CBB",
+  "question": "features l10_n=9 vs live=10 \u2014 which window is wrong?",
+  "answer": {
+    "differing_game": "For Mason Falslev PRA, both chains included prop event 401921743 (PRA 46). Cache dated it 2026-12-10; ref DB dated it 2026-12-09. Tip was 2026-12-09 22:00 ET. Features used slate folder date 2026-12-10 as cut, so the Dec-9-stamped box looked prior \u2014 leak. Live step5b had no date cut at all \u2014 also leak. Live L10 also included older cache game 401922020 (2026-11-03 PRA 21) missing from ref DB (box starts 2026-11-02 / thin).",
+    "strictly_before": "Neither obeyed tip-ET strictly-before before the fix. After fix: both exclude 401921743; Falslev L5 avg 27.6 on both.",
+    "fix": "Cut L-windows on tip ET calendar date from start_time in live step5b (pipeline+root) and features _board_rows. Normalize cache YYYYMMDD to ISO."
+  },
+  "falslev_before": {
+    "tip": "2026-12-09T22:00:00.000-05:00",
+    "event": "401921743",
+    "live_l10_stats": [
+      46,
+      31,
+      16,
+      32,
+      28,
+      31,
+      49,
+      36,
+      39,
+      21
+    ],
+    "feat_l10_stats": [
+      46,
+      31,
+      16,
+      32,
+      28,
+      31,
+      49,
+      36,
+      39
+    ]
+  },
+  "falslev_after": {
+    "feat_game_date": "2026-12-09",
+    "feat_l5_avg": 27.6,
+    "feat_l10_n": 8,
+    "live_l5_avg": 27.6,
+    "live_l10_hit_sum": 10,
+    "note": "L10_n can still differ \u2014 ref DB thinner than cbb_boxscore_cache (missing Nov 3 etc)."
+  },
+  "nhl_hits": {
+    "verdict": "Not a window leak. Features L10 dates are all strictly before prop day. Parity l10_n fail was old_n=over+under missing pushes; sample_L10 matches features ~97\u2013100%. Hits removed from keep-old; NHL all_pass with sample_L10."
+  },
+  "nfl_stub": {
+    "units": "absolute pass-yards average (not percent). Malik Willis 25.6\u2192153.8 yards.",
+    "movers_with_live_pass_att_cmp": 14,
+    "names": [
+      "Andy Dalton",
+      "Anthony Richardson Sr.",
+      "Baker Mayfield",
+      "Brock Purdy",
+      "Fernando Mendoza",
+      "J.J. McCarthy",
+      "Jacoby Brissett",
+      "Jayden Daniels",
+      "Joe Milton III",
+      "Justin Herbert",
+      "Kirk Cousins",
+      "Mason Rudolph",
+      "Shedeur Sanders",
+      "Tommy DeVito"
+    ],
+    "without": [
+      "Malik Willis"
+    ],
+    "note": "Pass Att/Cmp stay on old chain; those faces still use live averages (stub policy unchanged on live)."
+  }
+}

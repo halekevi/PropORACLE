@@ -118,6 +118,27 @@ def _enrich_defense(sport: str, day: str, board: pd.DataFrame) -> pd.DataFrame:
     return board
 
 
+def _tip_et_date(start_time: object, fallback: str) -> str:
+    """ET calendar date of the tip. L-windows must be strictly before this day."""
+    fb = str(fallback or "")[:10]
+    raw = str(start_time or "").strip()
+    if not raw or raw.lower() in {"nan", "none"}:
+        return fb
+    ts = pd.to_datetime(raw, errors="coerce", utc=True)
+    if pd.isna(ts):
+        ts = pd.to_datetime(raw, errors="coerce")
+    if pd.isna(ts):
+        return fb
+    try:
+        if getattr(ts, "tzinfo", None) is not None:
+            ts = ts.tz_convert("America/New_York")
+        else:
+            ts = ts.tz_localize("UTC").tz_convert("America/New_York")
+    except Exception:
+        pass
+    return str(ts.date())
+
+
 def _board_rows(sport: str, day: str, board: pd.DataFrame) -> pd.DataFrame:
     id_map = load_sport_map(sport)
     pcol = next((c for c in ("player_name", "player", "Player") if c in board.columns), None)
@@ -126,6 +147,7 @@ def _board_rows(sport: str, day: str, board: pd.DataFrame) -> pd.DataFrame:
     pickcol = next((c for c in ("pick_type", "odds_type", "Pick Type") if c in board.columns), None)
     idcol = next((c for c in ("player_id", "pp_player_id") if c in board.columns), None)
     gcol = next((c for c in ("game_date", "Game Date", "match_date") if c in board.columns), None)
+    startcol = next((c for c in ("start_time", "Start Time", "commence_time", "tip") if c in board.columns), None)
     if not all([pcol, propcol, linecol, pickcol]):
         raise ValueError(f"{sport} board missing columns: {list(board.columns)[:20]}")
 
@@ -158,9 +180,13 @@ def _board_rows(sport: str, day: str, board: pd.DataFrame) -> pd.DataFrame:
                     break
         team = str(getattr(r, "team", "") or getattr(r, "Team", "") or "")
         opp = str(getattr(r, "opp_team", "") or getattr(r, "Opp", "") or getattr(r, "pp_opp_team", "") or "")
-        gd = str(getattr(r, gcol) or day)[:10] if gcol else day
+        gd = str(getattr(r, gcol) or "")[:10] if gcol else ""
         if not gd or gd.lower() in {"nan", "none"}:
             gd = day
+        # Prefer tip ET date so prior_games excludes the prop's own box
+        # (slate folder date can be tip+1 when tip is late ET).
+        if startcol:
+            gd = _tip_et_date(getattr(r, startcol, None), gd)
         sides = ("OVER",) if pick in {"Goblin", "Demon", "Discount"} else ("OVER", "UNDER")
         for side in sides:
             rows.append(

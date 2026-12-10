@@ -16,7 +16,6 @@ KEEP_OLD_PROPS: dict[str, frozenset[str]] = {
     "NFL": frozenset(
         {"pass attempts", "pass_attempts", "pass completions", "pass_completions", "completions"}
     ),
-    "NHL": frozenset({"hits"}),
     "WCBB": frozenset({"points"}),
 }
 

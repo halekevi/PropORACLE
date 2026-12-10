@@ -38,45 +38,45 @@
       "column": "l10_hits",
       "vs": "old_l10_hits",
       "both_filled": 317,
-      "match": 224,
-      "match_pct": 70.66,
+      "match": 172,
+      "match_pct": 54.26,
       "pass_99": false,
       "miss_sample": [
         {
+          "side": "OVER",
+          "join_via": "id",
+          "l10_hits": "1.0",
+          "old_l10_hits": "2.0"
+        },
+        {
+          "side": "OVER",
+          "join_via": "id",
+          "l10_hits": "1.0",
+          "old_l10_hits": "2.0"
+        },
+        {
           "side": "UNDER",
+          "join_via": "id",
+          "l10_hits": "2.0",
+          "old_l10_hits": "6.0"
+        },
+        {
+          "side": "OVER",
+          "join_via": "id",
+          "l10_hits": "1.0",
+          "old_l10_hits": "2.0"
+        },
+        {
+          "side": "OVER",
           "join_via": "id",
           "l10_hits": "3.0",
-          "old_l10_hits": "7.0"
+          "old_l10_hits": "4.0"
         },
         {
           "side": "UNDER",
           "join_via": "id",
           "l10_hits": "2.0",
-          "old_l10_hits": "3.0"
-        },
-        {
-          "side": "UNDER",
-          "join_via": "id",
-          "l10_hits": "4.0",
-          "old_l10_hits": "8.0"
-        },
-        {
-          "side": "UNDER",
-          "join_via": "id",
-          "l10_hits": "5.0",
-          "old_l10_hits": "9.0"
-        },
-        {
-          "side": "UNDER",
-          "join_via": "id",
-          "l10_hits": "2.0",
-          "old_l10_hits": "3.0"
-        },
-        {
-          "side": "UNDER",
-          "join_via": "id",
-          "l10_hits": "2.0",
-          "old_l10_hits": "3.0"
+          "old_l10_hits": "4.0"
         }
       ]
     },
@@ -111,44 +111,44 @@
       "column": "l10_n",
       "vs": "old_l10_n",
       "both_filled": 317,
-      "match": 47,
-      "match_pct": 14.83,
+      "match": 0,
+      "match_pct": 0.0,
       "pass_99": false,
       "miss_sample": [
         {
           "side": "OVER",
           "join_via": "id",
-          "l10_n": "9.0",
+          "l10_n": "8.0",
           "old_l10_n": "10.0"
         },
         {
           "side": "OVER",
           "join_via": "id",
-          "l10_n": "9.0",
+          "l10_n": "8.0",
           "old_l10_n": "10.0"
         },
         {
           "side": "OVER",
           "join_via": "id",
-          "l10_n": "6.0",
+          "l10_n": "5.0",
           "old_l10_n": "10.0"
         },
         {
           "side": "OVER",
           "join_via": "id",
-          "l10_n": "6.0",
+          "l10_n": "5.0",
           "old_l10_n": "10.0"
         },
         {
           "side": "OVER",
           "join_via": "id",
-          "l10_n": "9.0",
+          "l10_n": "8.0",
           "old_l10_n": "10.0"
         },
         {
           "side": "OVER",
           "join_via": "id",
-          "l10_n": "9.0",
+          "l10_n": "8.0",
           "old_l10_n": "10.0"
         }
       ]
@@ -159,45 +159,45 @@
       "column": "l10_hits",
       "vs": "old_l10_hits",
       "both_filled": 317,
-      "match": 224,
-      "match_pct": 70.66,
+      "match": 172,
+      "match_pct": 54.26,
       "pass_99": false,
       "miss_sample": [
         {
+          "side": "OVER",
+          "join_via": "id",
+          "l10_hits": "1.0",
+          "old_l10_hits": "2.0"
+        },
+        {
+          "side": "OVER",
+          "join_via": "id",
+          "l10_hits": "1.0",
+          "old_l10_hits": "2.0"
+        },
+        {
           "side": "UNDER",
+          "join_via": "id",
+          "l10_hits": "2.0",
+          "old_l10_hits": "6.0"
+        },
+        {
+          "side": "OVER",
+          "join_via": "id",
+          "l10_hits": "1.0",
+          "old_l10_hits": "2.0"
+        },
+        {
+          "side": "OVER",
           "join_via": "id",
           "l10_hits": "3.0",
-          "old_l10_hits": "7.0"
+          "old_l10_hits": "4.0"
         },
         {
           "side": "UNDER",
           "join_via": "id",
           "l10_hits": "2.0",
-          "old_l10_hits": "3.0"
-        },
-        {
-          "side": "UNDER",
-          "join_via": "id",
-          "l10_hits": "4.0",
-          "old_l10_hits": "8.0"
-        },
-        {
-          "side": "UNDER",
-          "join_via": "id",
-          "l10_hits": "5.0",
-          "old_l10_hits": "9.0"
-        },
-        {
-          "side": "UNDER",
-          "join_via": "id",
-          "l10_hits": "2.0",
-          "old_l10_hits": "3.0"
-        },
-        {
-          "side": "UNDER",
-          "join_via": "id",
-          "l10_hits": "2.0",
-          "old_l10_hits": "3.0"
+          "old_l10_hits": "4.0"
         }
       ]
     },
@@ -205,44 +205,44 @@
       "column": "l10_n",
       "vs": "old_l10_n",
       "both_filled": 317,
-      "match": 47,
-      "match_pct": 14.83,
+      "match": 0,
+      "match_pct": 0.0,
       "pass_99": false,
       "miss_sample": [
         {
           "side": "OVER",
           "join_via": "id",
-          "l10_n": "9.0",
+          "l10_n": "8.0",
           "old_l10_n": "10.0"
         },
         {
           "side": "OVER",
           "join_via": "id",
-          "l10_n": "9.0",
+          "l10_n": "8.0",
           "old_l10_n": "10.0"
         },
         {
           "side": "OVER",
           "join_via": "id",
-          "l10_n": "6.0",
+          "l10_n": "5.0",
           "old_l10_n": "10.0"
         },
         {
           "side": "OVER",
           "join_via": "id",
-          "l10_n": "6.0",
+          "l10_n": "5.0",
           "old_l10_n": "10.0"
         },
         {
           "side": "OVER",
           "join_via": "id",
-          "l10_n": "9.0",
+          "l10_n": "8.0",
           "old_l10_n": "10.0"
         },
         {
           "side": "OVER",
           "join_via": "id",
-          "l10_n": "9.0",
+          "l10_n": "8.0",
           "old_l10_n": "10.0"
         }
       ]
@@ -252,44 +252,44 @@
     "column": "l10_n",
     "vs": "old_l10_n",
     "both_filled": 317,
-    "match": 47,
-    "match_pct": 14.83,
+    "match": 0,
+    "match_pct": 0.0,
     "pass_99": false,
     "miss_sample": [
       {
         "side": "OVER",
         "join_via": "id",
-        "l10_n": "9.0",
+        "l10_n": "8.0",
         "old_l10_n": "10.0"
       },
       {
         "side": "OVER",
         "join_via": "id",
-        "l10_n": "9.0",
+        "l10_n": "8.0",
         "old_l10_n": "10.0"
       },
       {
         "side": "OVER",
         "join_via": "id",
-        "l10_n": "6.0",
+        "l10_n": "5.0",
         "old_l10_n": "10.0"
       },
       {
         "side": "OVER",
         "join_via": "id",
-        "l10_n": "6.0",
+        "l10_n": "5.0",
         "old_l10_n": "10.0"
       },
       {
         "side": "OVER",
         "join_via": "id",
-        "l10_n": "9.0",
+        "l10_n": "8.0",
         "old_l10_n": "10.0"
       },
       {
         "side": "OVER",
         "join_via": "id",
-        "l10_n": "9.0",
+        "l10_n": "8.0",
         "old_l10_n": "10.0"
       }
     ]

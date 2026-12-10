@@ -2,7 +2,7 @@
   "date": "2026-12-10",
   "sport": "CBB",
   "rows": 434,
-  "elapsed_sec": 15.46,
+  "elapsed_sec": 18.2,
   "out": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\cbb\\features_cbb_2026-12-10.parquet",
   "step1": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\cbb\\step1_cbb.csv",
   "join_via": {

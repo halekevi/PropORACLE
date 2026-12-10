@@ -489,6 +489,49 @@ def main():
         if not games:
             stat_status.append("NO_BOX_HISTORY"); out_rows.append({}); continue
 
+        # Normalize dates + strictly before tip ET day (same rule as pipeline step5b).
+        def _iso_day(raw: object) -> str:
+            s = str(raw or "").strip()
+            if len(s) == 8 and s.isdigit():
+                return f"{s[0:4]}-{s[4:6]}-{s[6:8]}"
+            ts = pd.to_datetime(s, errors="coerce")
+            return str(ts.date()) if pd.notna(ts) else s[:10]
+
+        def _tip_et_date(start_time: object, fallback: str = "") -> str:
+            fb = _iso_day(fallback)
+            raw = str(start_time or "").strip()
+            if not raw or raw.lower() in {"nan", "none"}:
+                return fb
+            ts = pd.to_datetime(raw, errors="coerce", utc=True)
+            if pd.isna(ts):
+                ts = pd.to_datetime(raw, errors="coerce")
+            if pd.isna(ts):
+                return fb
+            try:
+                if getattr(ts, "tzinfo", None) is not None:
+                    ts = ts.tz_convert("America/New_York")
+                else:
+                    ts = ts.tz_localize("UTC").tz_convert("America/New_York")
+            except Exception:
+                pass
+            return str(ts.date())
+
+        for g in games:
+            g["game_date"] = _iso_day(g.get("game_date"))
+        games = sorted(games, key=lambda g: str(g.get("game_date") or ""), reverse=True)
+        seen_e, deduped = set(), []
+        for g in games:
+            eid = str(g.get("event_id") or "")
+            if eid and eid in seen_e:
+                continue
+            if eid:
+                seen_e.add(eid)
+            deduped.append(g)
+        games = deduped
+        cut = _tip_et_date(row.get("start_time"), row.get("game_date") or "")
+        if cut:
+            games = [g for g in games if str(g.get("game_date") or "") < cut]
+
         played = [g for g in games if float(g.get("MIN", 0) or 0) > 0]
         vals = [float(v) for g in played
                 if (v := prop_value(prop, g)) is not None]
