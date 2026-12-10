@@ -6579,8 +6579,18 @@ def api_slate():
 # Home page cards and Top Edges. Counts and a small L5 subset — not full boards.
 # NBA is in-season; keep period boards (nba1q/nba1h) out of Top Edges (own cards).
 _HOME_HIGHLIGHT_SPORTS = frozenset({"nba", "wnba", "mlb", "soccer", "tennis"})
-# Cap per sport so adding NBA does not re-bloat the home payload.
+# Soft sport ceiling after stratified caps (badge board: Std O / Std U / Goblin O).
 _HOME_HIGHLIGHT_PER_SPORT = 200
+# Seats per Home-card cell (pick family × side × scoring/other). Sums to 200.
+# Mirrors top_edges_badge_board.js buckets so Points Goblins cannot wipe Unders.
+_HOME_HIGHLIGHT_CELL_CAPS: dict[tuple[str, str, str], int] = {
+    ("standard", "OVER", "scoring"): 35,
+    ("standard", "OVER", "other"): 35,
+    ("standard", "UNDER", "scoring"): 35,
+    ("standard", "UNDER", "other"): 35,
+    ("goblin", "OVER", "scoring"): 30,
+    ("goblin", "OVER", "other"): 30,
+}
 # Board-facing keys only — drop game tapes / series (charts load from sport boards).
 _SLATE_HIGHLIGHT_KEYS = (
     "player",
@@ -6595,6 +6605,8 @@ _SLATE_HIGHLIGHT_KEYS = (
     "direction",
     "edge",
     "abs_edge",
+    "gap",
+    "sd",
     "hit_rate",
     "l5_over",
     "l5_under",
@@ -6695,16 +6707,152 @@ def _slate_summary_from_payload(payload: dict | None) -> dict:
     }
 
 
-def _highlight_abs_edge(row: dict) -> float:
-    for key in ("abs_edge", "edge"):
+def _highlight_pick_family(row: dict) -> str:
+    pt = str(row.get("pick_type") or row.get("pick") or "").strip().lower()
+    if "gob" in pt:
+        return "goblin"
+    return "standard"
+
+
+def _highlight_side(row: dict) -> str:
+    side = str(row.get("dir") or row.get("direction") or "").strip().upper()
+    if side in {"U", "UNDER", "LOWER", "LESS"}:
+        return "UNDER"
+    return "OVER"
+
+
+def _highlight_is_scoring_prop(row: dict) -> bool:
+    """Points + Points combos (PRA / Pts+Rebs / combo Points) vs everything else."""
+    prop = str(row.get("prop") or row.get("prop_type") or "").strip().lower()
+    if not prop or "fantasy" in prop:
+        return False
+    if "pra" in prop:
+        return True
+    if prop == "points" or prop.startswith("points"):
+        return True
+    if prop.startswith("pts") or "pts+" in prop:
+        return True
+    return False
+
+
+def _highlight_num(row: dict, *keys: str) -> float | None:
+    for key in keys:
+        raw = row.get(key)
+        if raw in (None, ""):
+            continue
         try:
-            v = float(row.get(key))
+            v = float(raw)
         except (TypeError, ValueError):
             continue
         if math.isfinite(v):
-            return abs(v)
-    return 0.0
+            return v
+    return None
 
+
+def _highlight_dir_l10(row: dict) -> int:
+    """Directional L10 hits (0..10). NBA boards store plain counts."""
+    side = _highlight_side(row)
+    raw = row.get("l10_over") if side == "OVER" else row.get("l10_under")
+    if raw in (None, ""):
+        return 0
+    if isinstance(raw, str):
+        s = raw.strip()
+        frac = re.match(r"^(\d+(?:\.\d+)?)\s*/\s*10$", s)
+        if frac:
+            return max(0, min(10, int(round(float(frac.group(1))))))
+        try:
+            raw = float(s)
+        except ValueError:
+            return 0
+    try:
+        x = float(raw)
+    except (TypeError, ValueError):
+        return 0
+    if not math.isfinite(x):
+        return 0
+    if 0 < x <= 1:
+        return max(0, min(10, int(round(x * 10))))
+    if 10 < x <= 100:
+        return max(0, min(10, int(round((x / 100.0) * 10))))
+    return max(0, min(10, int(round(x))))
+
+
+def _highlight_play_side_cover(row: dict) -> float:
+    """Play-side cover in raw units (bigger is better on both sides).
+
+    Prefer stored ``gap`` when present. Else l5/season avg vs line. Fall back
+    to signed edge (OVER keeps edge; UNDER uses -edge).
+    """
+    side = _highlight_side(row)
+    gap = _highlight_num(row, "gap")
+    if gap is not None:
+        if side == "UNDER" and gap < 0:
+            return -gap
+        return float(gap)
+    line = _highlight_num(row, "line")
+    # Prefer L5 avg for cover (matches ticket pack); season as fallback.
+    avg = _highlight_num(row, "l5_avg", "season_avg", "projection")
+    if avg is not None and line is not None:
+        return (avg - line) if side == "OVER" else (line - avg)
+    edge = _highlight_num(row, "edge")
+    if edge is None:
+        return float(_highlight_num(row, "abs_edge") or 0.0)
+    return float(edge) if side == "OVER" else -float(edge)
+
+
+def _highlight_rel_gap(row: dict) -> float:
+    """Scale-free cover: cover/sd when possible, else cover/|line|.
+
+    Raw edge is in stat units (Points 15 beats Rebounds 1.5). Relative gap
+    lets small-line props compete inside each Top Edges cell.
+    """
+    cover = _highlight_play_side_cover(row)
+    sd = _highlight_num(row, "sd", "distribution_std")
+    if sd is not None and abs(sd) >= 0.25:
+        return cover / abs(sd)
+    line = _highlight_num(row, "line")
+    denom = abs(line) if line is not None and abs(line) >= 0.5 else 1.0
+    return cover / denom
+
+
+def _highlight_rank_key(row: dict) -> tuple:
+    """L10 hits first, then relative gap — not raw edge."""
+    return (_highlight_dir_l10(row), _highlight_rel_gap(row))
+
+
+def _highlight_bucket_key(row: dict) -> tuple[str, str, str]:
+    """Match Home Top Edges blocks: Std O / Std U / Goblin O."""
+    family = _highlight_pick_family(row)
+    side = _highlight_side(row)
+    scoring = "scoring" if _highlight_is_scoring_prop(row) else "other"
+    return (family, side, scoring)
+
+
+def _cap_highlight_sport_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Stratified cap so Points Goblins cannot crowd out Standard Unders.
+
+    Hard seats per Home-card cell (Std O/U × scoring/other, Goblin O ×
+    scoring/other). Empty cells stay empty — surplus from Goblin PRA must
+    not steal Standard Under / non-scoring seats.
+    """
+    buckets: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+    for r in rows:
+        buckets.setdefault(_highlight_bucket_key(r), []).append(r)
+
+    out: list[dict[str, Any]] = []
+    seen: set[int] = set()
+    for key, cap in _HOME_HIGHLIGHT_CELL_CAPS.items():
+        cell = buckets.get(key) or []
+        cell.sort(key=_highlight_rank_key, reverse=True)
+        for r in cell[: max(0, int(cap))]:
+            i = id(r)
+            if i in seen:
+                continue
+            seen.add(i)
+            out.append(r)
+            if len(out) >= int(_HOME_HIGHLIGHT_PER_SPORT):
+                return out
+    return out
 
 def _slate_highlights_from_payload(payload: dict | None) -> dict:
     """
@@ -6730,8 +6878,7 @@ def _slate_highlights_from_payload(payload: dict | None) -> dict:
             if not _row_has_l5_side(r, 4):
                 continue
             sport_rows.append(_highlight_row(r, key))
-        sport_rows.sort(key=_highlight_abs_edge, reverse=True)
-        rows_out.extend(sport_rows[: int(_HOME_HIGHLIGHT_PER_SPORT)])
+        rows_out.extend(_cap_highlight_sport_rows(sport_rows))
     return {
         "date": payload.get("date"),
         "generated_at": payload.get("generated_at"),
@@ -6777,7 +6924,7 @@ def api_slate_highlights():
 
     try:
         return _gz_json_response(
-            f"slate-highlights-v2:{_explorer_json_gz_bust_token()}",
+            f"slate-highlights-v3:{_explorer_json_gz_bust_token()}",
             _build,
             ttl=60.0,
         )

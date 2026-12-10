@@ -78,11 +78,14 @@ def test_summary_counts_and_highlights_drop_full_boards(monkeypatch):
 
     highlights = appmod._slate_highlights_from_payload(_payload())
     players = [r["player"] for r in highlights["rows"]]
-    assert players == ["C"]
-    assert highlights["rows"][0]["sport"] == "TENNIS"
-    assert highlights["rows"][0]["g1"] == 10
-    assert "unused_model_blob" not in highlights["rows"][0]
-    assert "nba" not in {str(r.get("sport") or "").lower() for r in highlights["rows"]}
+    # NBA is in-season on Home Top Edges; fantasy/Demon/L5<4 still drop.
+    assert set(players) == {"A", "C"}
+    tennis = next(r for r in highlights["rows"] if r["player"] == "C")
+    assert tennis["sport"] == "TENNIS"
+    assert "g1" not in tennis  # slim keys only
+    assert "unused_model_blob" not in tennis
+    nba = next(r for r in highlights["rows"] if r["player"] == "A")
+    assert nba["sport"] == "NBA"
 
     client = appmod.app.test_client()
     res = client.get("/api/slate-summary")
@@ -94,4 +97,4 @@ def test_summary_counts_and_highlights_drop_full_boards(monkeypatch):
     hres = client.get("/api/slate-highlights")
     assert hres.status_code == 200
     hbody = hres.get_json()
-    assert [r["player"] for r in hbody["rows"]] == ["C"]
+    assert set(r["player"] for r in hbody["rows"]) == {"A", "C"}
