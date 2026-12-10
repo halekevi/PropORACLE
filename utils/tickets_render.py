@@ -1090,6 +1090,38 @@ def _group_payout_confidence_score(tickets: list) -> float:
 
 
 
+def _group_header_pay_label(tickets: list) -> str:
+    """Board N-correct for the group line, at 2 decimals.
+
+    ``power_payout`` / ``flex_payout`` are the standard Power/Flex table after
+    ``calc_adjusted_payout`` (goblin line-discount haircut). On a 3-leg Flex
+    that turns Power 6.00 / Flex 3.00 into 0.70 / 0.35. ``base_power_payout``
+    is that table before the haircut. ``est_multiplier`` is expected return.
+    None of those is the PrizePicks N-correct quote. This label uses the same
+    resolver as the ticket PAYOUT cell, so a pending live scrape shows nothing
+    instead of the haircut.
+    """
+    labels: list[str] = []
+    seen: set[str] = set()
+    for ticket in tickets:
+        if not isinstance(ticket, dict):
+            continue
+        payout = ticket.get("payout") if isinstance(ticket.get("payout"), dict) else None
+        display_x = _resolve_ticket_display_min_x(payout, ticket)
+        if display_x is None:
+            continue
+        text = f"{display_x:.2f}×"
+        kind = str(ticket.get("ticket_type") or "").strip().lower()
+        if kind == "flex":
+            text = f"Flex {text}"
+        elif kind == "power":
+            text = f"Power {text}"
+        if text not in seen:
+            seen.add(text)
+            labels.append(text)
+    return " &nbsp;·&nbsp; ".join(labels)
+
+
 def _group_payout_rate_score(group: dict) -> float:
     """N-correct board payout x for /tickets sort (never 1st-place sweep)."""
     tickets = group.get("tickets") or []
@@ -1963,18 +1995,12 @@ def render_tickets_body_html(
         group = ent["group"]
         group_name = group.get("group_name") or "Tickets"
         n_legs = group.get("n_legs") or 0
-        power_pay = group.get("power_payout")
-        flex_pay = group.get("flex_payout")
         tickets = group.get("tickets") or []
 
         sport_key = _group_sport(group_name, tickets)
         accent = _sport_accent(sport_key)
 
-        pay_label = ""
-        if power_pay and flex_pay and abs(float(power_pay) - float(flex_pay)) > 0.01:
-            pay_label = f"Power {_fmt(power_pay, 1)}× &nbsp;·&nbsp; Flex {_fmt(flex_pay, 1)}×"
-        elif power_pay:
-            pay_label = f"{_fmt(power_pay, 1)}×"
+        pay_label = _group_header_pay_label(tickets)
 
         board_date = str(group.get("board_date") or "")[:10]
         board_bit = ""
@@ -2509,23 +2535,41 @@ def render_tickets_body_html(
     updateVisibleCounts(visible, allGroups);
   }
 
+  function slipCount(group){
+    return group.querySelectorAll(':scope > .ticket-group-body > .ticket').length;
+  }
+
   function updateVisibleCounts(visible, allGroups){
     var el = document.getElementById('ticket-hero-counts');
-    if(!el) return;
     var slips = 0;
+    var strongSlips = 0;
     visible.forEach(function(g){
-      slips += g.querySelectorAll(':scope > .ticket-group-body > .ticket').length;
+      var n = slipCount(g);
+      slips += n;
+      if((g.getAttribute('data-ev') || '').toLowerCase() === 'strong') strongSlips += n;
     });
     var skipHidden = 0;
-    if(hideSkip){
-      (allGroups || []).forEach(function(g){
+    var totalSlips = 0;
+    (allGroups || []).forEach(function(g){
+      totalSlips += slipCount(g);
+      if(hideSkip){
         var rec = (g.getAttribute('data-ev') || '').toLowerCase();
         if(rec === 'skip' || rec === 'low') skipHidden += 1;
-      });
+      }
+    });
+    window.__ticketVisibleCounts = {
+      groups: visible.length,
+      slips: slips,
+      strong: strongSlips,
+      totalSlips: totalSlips,
+      skipHidden: skipHidden
+    };
+    if(el){
+      var line = visible.length + ' groups \\u00a0·\\u00a0 ' + slips + ' slips';
+      if(skipHidden) line += ' (' + skipHidden + ' SKIP hidden)';
+      el.textContent = line;
     }
-    var line = visible.length + ' groups \\u00a0·\\u00a0 ' + slips + ' slips';
-    if(skipHidden) line += ' (' + skipHidden + ' SKIP hidden)';
-    el.textContent = line;
+    if(typeof window.__paintTicketSummary === 'function') window.__paintTicketSummary();
   }
 
   var filterBar = document.querySelector('.ticket-filter-bar');
