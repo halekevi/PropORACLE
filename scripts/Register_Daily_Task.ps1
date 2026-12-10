@@ -55,8 +55,9 @@ $ScriptRefresh = Join-Path $PipelineRoot "scripts\run_refresh_with_log.ps1"
 $ScriptInjuries = Join-Path $PipelineRoot "scripts\run_injuries.ps1"
 $ScriptInjuryRefresh = Join-Path $PipelineRoot "scripts\run_injury_refresh.ps1"
 $ScriptLadderFill = Join-Path $PipelineRoot "scripts\run_ladder_fill.ps1"
+$ScriptPromoWatch = Join-Path $PipelineRoot "scripts\run_promo_watcher.ps1"
 
-foreach ($s in @($ScriptDayAhead, $ScriptMlbFill, $Script1, $ScriptGrader, $Script5, $Script8, $ScriptRefresh, $ScriptInjuries, $ScriptInjuryRefresh, $ScriptLadderFill, (Join-Path $PipelineRoot "scripts\Publish-LiveSite.ps1"))) {
+foreach ($s in @($ScriptDayAhead, $ScriptMlbFill, $Script1, $ScriptGrader, $Script5, $Script8, $ScriptRefresh, $ScriptInjuries, $ScriptInjuryRefresh, $ScriptLadderFill, $ScriptPromoWatch, (Join-Path $PipelineRoot "scripts\Publish-LiveSite.ps1"))) {
     if (-not (Test-Path $s)) {
         Write-Error "Required script missing: $s"
         exit 1
@@ -250,6 +251,43 @@ foreach ($retired in @("PropOracle - MLB Fill 11PM", "PropOracle - MLB Fill 12AM
     }
 }
 
+# Hidden lightweight promo/taco watcher — every 45 minutes, one CDP session.
+# Does not use Launch_Scheduled_OnSecondary (would spam visible windows).
+if (Test-Path -LiteralPath $ScriptPromoWatch) {
+    $promoName = "PropOracle - Promo Watcher"
+    $existingPromo = Get-ScheduledTask -TaskName $promoName -ErrorAction SilentlyContinue
+    if ($existingPromo) {
+        Unregister-ScheduledTask -TaskName $promoName -Confirm:$false
+    }
+    $promoAction = New-ScheduledTaskAction `
+        -Execute $PowerShellExe `
+        -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$ScriptPromoWatch`"" `
+        -WorkingDirectory $PipelineRoot
+    $promoTrigger = New-ScheduledTaskTrigger -Daily -At "00:15"
+    $promoTrigger.Repetition = (New-ScheduledTaskTrigger -Once -At "00:15" `
+        -RepetitionInterval (New-TimeSpan -Minutes 45) `
+        -RepetitionDuration (New-TimeSpan -Hours 23 -Minutes 55)).Repetition
+    $promoSettings = New-ScheduledTaskSettingsSet `
+        -AllowStartIfOnBatteries `
+        -DontStopIfGoingOnBatteries `
+        -StartWhenAvailable `
+        -ExecutionTimeLimit (New-TimeSpan -Minutes 25) `
+        -MultipleInstances IgnoreNew
+    $promoPrincipal = New-ScheduledTaskPrincipal `
+        -UserId $env:USERNAME `
+        -LogonType Interactive `
+        -RunLevel Limited
+    Register-ScheduledTask `
+        -TaskName $promoName `
+        -Description "Light Discount/taco scan every 45m. One CDP session + cooldown. Skips when refresh.lock is held. Alerts once on new Discount." `
+        -Action $promoAction `
+        -Trigger $promoTrigger `
+        -Settings $promoSettings `
+        -Principal $promoPrincipal `
+        -Force | Out-Null
+    Write-Host "  Registered: $promoName every 45m from 00:15 (hidden)" -ForegroundColor DarkGray
+}
+
 Write-Host ""
 Write-Host "Scheduler tasks registered (visible PowerShell windows)." -ForegroundColor Green
 Write-Host "  - PropOracle - DayAhead 9PM (soccer/tennis/etc. tomorrow card)"
@@ -260,9 +298,11 @@ Write-Host "  - PropOracle - Ladder Fill (6AM morning backup + 2PM after origina
 Write-Host "  - PropOracle - Refresh 1030AM (PP morning move + ticket patch + publish)"
 Write-Host "  - PropOracle - Refresh 430PM (evening 7pm slate + publish)"
 Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM / 6PM (collect + re-attach + ticket rebuild + publish; no PP fetch)"
+Write-Host "  - PropOracle - Promo Watcher (every 45m, hidden; Discount/taco first-seen alert)"
 Write-Host ""
 Write-Host "CDP payout scrape: 9PM + 1AM + 5AM + 10:30 + 4:30; Goblin ladder fill: after 5AM fetch + 6AM backup + 2PM line-move pass." -ForegroundColor Yellow
 Write-Host "Injuries: also runs inside 5AM daily + each refresh (10:30 / 4:30). OUT hard-drops from tickets." -ForegroundColor Yellow
+Write-Host "Promo watcher: scans live leagues for flash_sale/is_promo; skips during refresh.lock; 4s cooldown between boards." -ForegroundColor Yellow
 Write-Host "Removed: Tennis Early 3AM, Grader 1AM (now Grader 3AM), Daily 8AM, Payout CDP 11AM/3PM, extra graders 7PM–12AM" -ForegroundColor Yellow
 Write-Host ""
 Write-Host "Quick checks:"
@@ -270,9 +310,11 @@ Write-Host "  Get-ScheduledTask | Where-Object TaskName -like 'PropOracle -*' | 
 Write-Host "  Get-ScheduledTaskInfo -TaskName 'PropOracle - Daily 1AM' | Select LastRunTime, LastTaskResult, NextRunTime"
 Write-Host "  Get-ScheduledTaskInfo -TaskName 'PropOracle - Daily 5AM' | Select LastRunTime, LastTaskResult, NextRunTime"
 Write-Host "  Get-ScheduledTaskInfo -TaskName 'PropOracle - Grader 3AM' | Select LastRunTime, LastTaskResult, NextRunTime"
+Write-Host "  Get-ScheduledTaskInfo -TaskName 'PropOracle - Promo Watcher' | Select LastRunTime, LastTaskResult, NextRunTime"
 Write-Host ""
 Write-Host "Manual 1AM catchup:  pwsh -File scripts\Launch_Scheduled_OnSecondary.ps1 -File scripts\run_daily_1am.ps1 -WindowTitle 'PropOracle - Daily 1AM'" -ForegroundColor Cyan
 Write-Host "Manual day-ahead:   pwsh -File scripts\Launch_DayAhead_Visible.ps1" -ForegroundColor Cyan
 Write-Host "Manual MLB fill:    pwsh -File scripts\Launch_MlbDayAheadFill_Visible.ps1 -Window 11PM" -ForegroundColor Cyan
 Write-Host "Manual payout CDP:  pwsh -File scripts\run_payout_cdp.ps1" -ForegroundColor Cyan
 Write-Host "Manual FillMissing: pwsh -File scripts\run_payout_cdp_update.ps1" -ForegroundColor Cyan
+Write-Host "Manual promo watch: pwsh -File scripts\run_promo_watcher.ps1" -ForegroundColor Cyan
