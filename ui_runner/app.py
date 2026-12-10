@@ -420,6 +420,26 @@ def _mobile_www_bundle_fingerprint() -> tuple[str, bool]:
 # ── Response compression + static caching ─────────────────────────────────────
 _COMPRESSIBLE = ("text/", "application/json", "application/javascript")
 _STATIC_EXTS  = (".css", ".js", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".woff", ".woff2")
+# Versioned static URLs (?v=…) change with content — safe for a year + immutable.
+_STATIC_VERSIONED_MAX_AGE = 31_536_000
+_STATIC_JS_CSS_MAX_AGE = 3_600
+_STATIC_ASSET_MAX_AGE = 86_400
+
+
+def _is_static_asset_path(path: str) -> bool:
+    if not path.startswith("/static/"):
+        return False
+    return any(path.endswith(ext) for ext in _STATIC_EXTS)
+
+
+def _static_cache_control(path: str, args) -> str:
+    """Cache-Control for /static — overwrite Flask's default no-cache."""
+    if args.get("v"):
+        return f"public, max-age={_STATIC_VERSIONED_MAX_AGE}, immutable"
+    if path.endswith((".css", ".js")):
+        return f"public, max-age={_STATIC_JS_CSS_MAX_AGE}"
+    return f"public, max-age={_STATIC_ASSET_MAX_AGE}"
+
 
 @app.after_request
 def post_process_response(response):
@@ -428,13 +448,10 @@ def post_process_response(response):
         response.headers.setdefault("Access-Control-Allow-Origin", "*")
         response.headers.setdefault("Access-Control-Allow-Methods", "GET, OPTIONS")
         response.headers.setdefault("Access-Control-Allow-Headers", "*")
-    # Cache static CSS/JS for 1 hour (images/fonts keep same policy)
-    if request.path.startswith("/static/") and any(request.path.endswith(e) for e in _STATIC_EXTS):
-        if "Cache-Control" not in response.headers:
-            if request.path.endswith((".css", ".js")):
-                response.headers["Cache-Control"] = "public, max-age=3600"
-            else:
-                response.headers["Cache-Control"] = "public, max-age=86400"
+    # Versioned JS/CSS (?v=) are content-addressed in the HTML; cache hard.
+    # Must overwrite Flask/Werkzeug's default Cache-Control: no-cache.
+    if response.status_code == 200 and _is_static_asset_path(request.path):
+        response.headers["Cache-Control"] = _static_cache_control(request.path, request.args)
 
     # Gzip compress eligible text responses (skip if flask-compress handles it)
     if (
@@ -930,12 +947,15 @@ def _gz_json_response(key: str, build_fn, ttl: float = 300.0):
     Build must run under the same lock as the cache check: with gthread, several
     threads could otherwise miss cache together and each load multi‑MB JSON → OOM
     (Railway 502 / worker SIGKILL).
+
+    ETag is a hash of the gzip body so repeat visits can 304 without re-download.
     """
     now = time.time()
     with _GZ_CACHE_LOCK:
         entry = _gz_cache.get(key)
         if entry and now - entry[1] < ttl:
             gz_bytes = entry[0]
+            etag = entry[2] if len(entry) > 2 else None
         else:
             data = _json_browser_safe(build_fn())
             raw = json.dumps(data, separators=(",", ":"), allow_nan=False).encode("utf-8")
@@ -943,23 +963,35 @@ def _gz_json_response(key: str, build_fn, ttl: float = 300.0):
             with gzip.GzipFile(mode="wb", fileobj=buf, compresslevel=6) as f:
                 f.write(raw)
             gz_bytes = buf.getvalue()
-            _gz_cache[key] = (gz_bytes, time.time())
+            etag = hashlib.sha1(gz_bytes).hexdigest()
+            _gz_cache[key] = (gz_bytes, time.time(), etag)
+        if not etag:
+            etag = hashlib.sha1(gz_bytes).hexdigest()
+            stamped = _gz_cache.get(key)
+            _gz_cache[key] = (gz_bytes, stamped[1] if stamped else time.time(), etag)
 
+    # Strong etag on the gzip body; suffix by encoding so Accept-Encoding variants
+    # do not share a validator (Vary: Accept-Encoding is set below).
+    wants_gzip = "gzip" in request.headers.get("Accept-Encoding", "")
+    etag_value = f"{etag}-gzip" if wants_gzip else f"{etag}-identity"
     _JSON_CC = "no-cache, must-revalidate, max-age=0"
-    if "gzip" in request.headers.get("Accept-Encoding", ""):
+
+    if wants_gzip:
         resp = app.response_class(gz_bytes, status=200, mimetype="application/json")
         resp.headers["Content-Encoding"] = "gzip"
-        resp.headers["Content-Length"]   = len(gz_bytes)
-        resp.headers["Vary"]             = "Accept-Encoding"
-        resp.headers["Cache-Control"]    = _JSON_CC
-        resp.headers["Pragma"]           = "no-cache"
-        return resp
-    # Non-gzip client: decompress inline (rare — all modern browsers support gzip)
-    with gzip.GzipFile(fileobj=io.BytesIO(gz_bytes)) as f:
-        resp = app.response_class(f.read(), status=200, mimetype="application/json")
-        resp.headers["Cache-Control"] = _JSON_CC
-        resp.headers["Pragma"]        = "no-cache"
-        return resp
+        resp.headers["Content-Length"] = len(gz_bytes)
+    else:
+        with gzip.GzipFile(fileobj=io.BytesIO(gz_bytes)) as f:
+            plain = f.read()
+        resp = app.response_class(plain, status=200, mimetype="application/json")
+        resp.headers["Content-Length"] = len(plain)
+
+    resp.headers["Vary"] = "Accept-Encoding"
+    resp.headers["Cache-Control"] = _JSON_CC
+    resp.headers["Pragma"] = "no-cache"
+    resp.set_etag(etag_value)
+    # 304 when If-None-Match matches; keeps ETag / Cache-Control / Vary.
+    return resp.make_conditional(request)
 
 
 def safe_tail(lines: List[str], max_lines: int = 2500) -> List[str]:
