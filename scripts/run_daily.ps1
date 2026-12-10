@@ -684,6 +684,8 @@ if (-not $SkipGrader) {
         $graderScript = Join-Path $Root "scripts\run_grader.ps1"
         # Grader -Date is the slate/match day; run_grader.ps1 resolves step8 from outputs/(Date - 1) for Tennis.
         $graderDate = $Yesterday
+        $graderSw = [Diagnostics.Stopwatch]::StartNew()
+        $graderExit = 0
         try {
             & pwsh -NoProfile -File $graderScript -Date $graderDate
             $graderExit = $LASTEXITCODE
@@ -732,9 +734,17 @@ if (-not $SkipGrader) {
             }
         }
         catch {
+            $graderExit = 1
             Write-Warning "Grader failed for $graderDate — check logs"
             Write-Log "STEP A - Grader ($graderDate): FAILED (exception: $($_.Exception.Message))"
             $script:PipelineFailed = $true
+        }
+        finally {
+            $graderSw.Stop()
+            try {
+                . (Join-Path $Root "scripts\prizepicks_step1_cascade.ps1")
+                Add-PropOracleStepTiming -Label "Grader" -Script $graderScript -Seconds ([math]::Round($graderSw.Elapsed.TotalSeconds, 2)) -ExitCode ([int]$graderExit)
+            } catch { }
         }
     }
 }
@@ -1379,6 +1389,10 @@ if (-not $SkipPipeline) {
         }
     }
     $env:PROPORACLE_SKIP_NBA_JOB = "1"
+    # Sequential -NBAOnly already ran nba1h/nba1q (including step4). The full
+    # parallel wrap-up must not rebuild those period boards a second time.
+    # Pass -SkipNbaPeriod explicitly (env alone was not enough on Dec 9 9PM —
+    # the gate lived only as uncommitted WIP on disk).
     $pipeArgs = @("-File", $pipeScript, "-Date", $Today, "-TennisDate", $TennisDate)
     if ($EffectiveOddsKey) {
         $pipeArgs += @("-OddsApiKey", $EffectiveOddsKey)
@@ -1387,6 +1401,11 @@ if (-not $SkipPipeline) {
     $pipeArgs += "-ForceAll"
     $pipeArgs += "-SkipCombined"
     $pipeArgs += "-SkipPush"
+    if ($nbaSeq -eq 0) {
+        $env:PROPORACLE_SKIP_NBA_PERIOD = "1"
+        $pipeArgs += "-SkipNbaPeriod"
+        Write-Log "STEP C - Pipeline: SkipNbaPeriod=1 (sequential NBAOnly already built 1H/1Q)"
+    }
     Push-Location $Root
     try {
         & pwsh -NoProfile @pipeArgs
@@ -2627,14 +2646,25 @@ else {
     }
     else {
         Write-Log "STEP D-payout - Live payout capture + verify: START (window=$($env:PROPORACLE_BET_WINDOW); post-publish)"
+        $payoutSw = [Diagnostics.Stopwatch]::StartNew()
+        $payoutExit = 0
         try {
             $fetchSince = $script:DailyStart.ToUniversalTime().ToString("o")
             & $livePayScript -Date $Today -Root $Root -TicketsPath $payoutTickets -RescrapeMode Auto -FetchSince $fetchSince -RebuildRateCard
-            Write-Log "STEP D-payout - Live payout capture + verify: DONE (exit $LASTEXITCODE)"
+            $payoutExit = $LASTEXITCODE
+            Write-Log "STEP D-payout - Live payout capture + verify: DONE (exit $payoutExit)"
         }
         catch {
+            $payoutExit = 1
             Write-Host "  [PAYOUT] WARN: payout capture error (non-blocking)" -ForegroundColor Yellow
             Write-Log "STEP D-payout - Live payout capture: WARN ($($_.Exception.Message))"
+        }
+        finally {
+            $payoutSw.Stop()
+            try {
+                . (Join-Path $Root "scripts\prizepicks_step1_cascade.ps1")
+                Add-PropOracleStepTiming -Label "Payout CDP scrape" -Script $livePayScript -Seconds ([math]::Round($payoutSw.Elapsed.TotalSeconds, 2)) -ExitCode ([int]$payoutExit)
+            } catch { }
         }
     }
     try {

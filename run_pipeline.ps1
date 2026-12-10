@@ -114,7 +114,11 @@ param(
     [int]$FetchStaggerSeconds = -1,
     [switch]$NoFetchStagger,
     # Chrome CDP URL for WNBA step1 (PrizePicks); parallel WNBA job receives this explicitly (env may not propagate).
-    [string]$WNBACdp = ""
+    [string]$WNBACdp = "",
+    # run_daily sets this after sequential -NBAOnly already built nba1h/nba1q (avoids ~9 min duplicate step4).
+    # Prefer the switch over env alone — child pwsh always sees -File args; env can be missed if the
+    # skip gate was only local WIP (Dec 9 9PM still double-ran period boards).
+    [switch]$SkipNbaPeriod
 )
 
 $ErrorActionPreference = "Continue"
@@ -4532,6 +4536,12 @@ $nba1hNoSlate = $false
 $nba1qNoSlate = $false
 $NBA1HSuccess = $false
 $NBA1QSuccess = $false
+# When run_daily already finished sequential -NBAOnly (with 1H/1Q), skip a second
+# period rebuild here (~9 min of duplicate nba1q/nba1h step4+).
+# Match SKIP_NBA_JOB's robust parse; also honor -SkipNbaPeriod from run_daily.
+$skipNbaPeriod = $SkipNbaPeriod -or (
+    "$($env:PROPORACLE_SKIP_NBA_PERIOD)".Trim().ToLower() -in @("1", "true", "yes", "on")
+)
 if ($NBAOffSeason) {
     $NBASuccess = $true
     $NBA1HSuccess = $true
@@ -4541,9 +4551,16 @@ if ($NBAOffSeason) {
     Write-Host "  [NBA] no slate for $Date — not a failure." -ForegroundColor DarkGray
     Clear-NBAGeneratedOutputs -BaseDir $NBARunOutDir
     $NBASuccess = $true
-    # Period boards are independent of full-game — still fetch/build 1H/1Q.
-    $NBA1HSuccess = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84" -SkipFetchStep:$SkipFetch
-    $NBA1QSuccess = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:$SkipFetch
+    # Period boards are independent of full-game — still fetch/build 1H/1Q
+    # unless sequential NBAOnly already wrote them this run.
+    if ($skipNbaPeriod) {
+        Write-Host "  [NBA period] skip — sequential NBAOnly already built 1H/1Q" -ForegroundColor DarkGray
+        $NBA1HSuccess = Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx")
+        $NBA1QSuccess = Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx")
+    } else {
+        $NBA1HSuccess = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84" -SkipFetchStep:$SkipFetch
+        $NBA1QSuccess = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:$SkipFetch
+    }
     $nba1hNoSlate = $NBA1HSuccess -and -not (Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx"))
     $nba1qNoSlate = $NBA1QSuccess -and -not (Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx"))
 } else {
@@ -4564,10 +4581,16 @@ if ($NBAOffSeason) {
 
     # NBA period sub-slates (soft-fail): full-game NBASuccess stays true if 1H/1Q die.
     if ($NBASuccess) {
-        $NBA1HSuccess = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84"  -SkipFetchStep:$SkipFetch
-        $NBA1QSuccess = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:$SkipFetch
-        if (-not $NBA1HSuccess -or -not $NBA1QSuccess) {
-            Write-Host "  [NBA period] WARN — period board failure (soft); full-game still OK" -ForegroundColor Yellow
+        if ($skipNbaPeriod) {
+            Write-Host "  [NBA period] skip — sequential NBAOnly already built 1H/1Q" -ForegroundColor DarkGray
+            $NBA1HSuccess = Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx")
+            $NBA1QSuccess = Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx")
+        } else {
+            $NBA1HSuccess = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84"  -SkipFetchStep:$SkipFetch
+            $NBA1QSuccess = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:$SkipFetch
+            if (-not $NBA1HSuccess -or -not $NBA1QSuccess) {
+                Write-Host "  [NBA period] WARN — period board failure (soft); full-game still OK" -ForegroundColor Yellow
+            }
         }
     }
     $nba1hNoSlate = $NBA1HSuccess -and -not (Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx"))

@@ -4,10 +4,10 @@
   Mid-day slate refresh: re-fetch props/lines (step1 --append), rebuild tickets, then re-scrape
   PrizePicks CDP payout floors for the new board.
 .NOTES
-  Cadence: Daily 8AM / Refresh 9AM / 1030AM / 1PM / 430PM (run_refresh_with_log.ps1).
-  1AM is the initial full daily (tickets + first N-correct scrape). These runs
-  re-fetch props/lines, rebuild tickets, then re-scrape only slips that are new
-  or whose legs had a line/type change.
+  Cadence: Daily 1AM (overnight update) + 1030AM / 430PM (run_refresh_with_log.ps1).
+  9PM day-ahead is the initial slate stamp. Later windows re-fetch, stamp, and
+  skip pipeline/tickets when lines and props are unchanged; rebuild only sports
+  that gained new props (or full rebuild when lines moved).
   Pipeline uses -SkipLivePayoutCapture so rebuild stays fast; CDP runs immediately after.
   Separate PropOracle - Payout CDP @ 11:00 / Update @ 15:00 are retired —
   CDP runs only after this fetch/rebuild (or manual run_payout_cdp.ps1).
@@ -1250,6 +1250,12 @@ $sportRebuildSwitch = @{
     CBB    = "-CBBOnly"
     WCBB   = "-CBBOnly"
     CFB    = "-CFBOnly"
+    # Overnight posters (1AM): NBA1H / NHL / soccer often appear after 9PM.
+    NBA    = "-NBAOnly"
+    NHL    = "-NHLOnly"
+    SOCCER = "-SoccerOnly"
+    NFL    = "-NFLOnly"
+    MLB    = "-MLBOnly"
 }
 $rebuildSportsReq = @()
 $pipeScopes = @("")

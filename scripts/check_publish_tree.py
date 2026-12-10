@@ -28,6 +28,7 @@ from pathlib import Path
 ENTRY_POINTS = (
     "scripts/build_goblin70_tickets.py",
     "scripts/assert_live_publish.py",
+    "scripts/check_publish_tree.py",
 )
 LOCAL_PREFIXES = ("utils", "scripts")
 
@@ -43,6 +44,8 @@ SCHEDULED_PS1 = (
     "scripts/run_grader_evening.ps1",
     "scripts/run_mlb_day_ahead_fill.ps1",
     "scripts/run_refresh_with_log.ps1",
+    "scripts/check_publish_tree_preflight.ps1",
+    "scripts/Register_Daily_Task.ps1",
     "scripts/Publish-LiveSite.ps1",
 )
 _PS1_REF = re.compile(r"[A-Za-z0-9_\-]+\.ps1", re.IGNORECASE)
@@ -131,11 +134,22 @@ def ps1_closure(root: Path) -> tuple[set[Path], list[str]]:
         for name in sorted(set(_PS1_REF.findall(text))):
             if name.lower() == f.name.lower():
                 continue
-            hit = next((c for c in (root / "scripts" / name, root / name) if c.is_file()), None)
-            if hit is None:
+            # Prefer both locations when they exist. scripts/run_pipeline.ps1 is a thin
+            # forwarder; the live body is repo-root run_pipeline.ps1. Taking only
+            # scripts/ first left the canonical file unwatched (Dec 9 NBA period skip
+            # lived only on root and never entered the publish-path dirty set).
+            hits = [c for c in (root / "scripts" / name, root / name) if c.is_file()]
+            # Dedupe when scripts/ and root resolve to the same path.
+            uniq: list[Path] = []
+            for h in hits:
+                if h.resolve() not in {u.resolve() for u in uniq}:
+                    uniq.append(h)
+            if not uniq:
                 unresolved.append(f"{f.relative_to(root).as_posix()} names {name} (no such file)")
-            elif hit not in seen:
-                stack.append(hit)
+            else:
+                for hit in uniq:
+                    if hit not in seen:
+                        stack.append(hit)
     return seen, unresolved
 
 

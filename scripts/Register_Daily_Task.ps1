@@ -2,7 +2,7 @@
 #  Register_Daily_Task.ps1
 #  PropOracle automation scheduler (five PrizePicks fetches a day):
 #   - 9:00 PM  day-ahead fetch + live /tickets for Eastern tomorrow (look / build tickets the night before)
-#   - 1:00 AM  overnight update fetch + publish (props ready before 5AM; no grader)
+#   - 1:00 AM  overnight update vs 9PM (skip rebuild when unchanged; no grader)
 #   - 3:00 AM  grader + A1 historical actuals (yesterday's games are final)
 #   - 5:00 AM  early-morning juice-window refetch + line snapshot + live payout CDP + Goblin ladder fill + publish
 #   - 6:00 AM  Goblin ladder-fill morning backup (skips if 5AM already ok)
@@ -56,8 +56,9 @@ $ScriptInjuries = Join-Path $PipelineRoot "scripts\run_injuries.ps1"
 $ScriptInjuryRefresh = Join-Path $PipelineRoot "scripts\run_injury_refresh.ps1"
 $ScriptLadderFill = Join-Path $PipelineRoot "scripts\run_ladder_fill.ps1"
 $ScriptPromoWatch = Join-Path $PipelineRoot "scripts\run_promo_watcher.ps1"
+$ScriptPublishPreflight = Join-Path $PipelineRoot "scripts\check_publish_tree_preflight.ps1"
 
-foreach ($s in @($ScriptDayAhead, $ScriptMlbFill, $Script1, $ScriptGrader, $Script5, $Script8, $ScriptRefresh, $ScriptInjuries, $ScriptInjuryRefresh, $ScriptLadderFill, $ScriptPromoWatch, (Join-Path $PipelineRoot "scripts\Publish-LiveSite.ps1"))) {
+foreach ($s in @($ScriptDayAhead, $ScriptMlbFill, $Script1, $ScriptGrader, $Script5, $Script8, $ScriptRefresh, $ScriptInjuries, $ScriptInjuryRefresh, $ScriptLadderFill, $ScriptPromoWatch, $ScriptPublishPreflight, (Join-Path $PipelineRoot "scripts\Publish-LiveSite.ps1"))) {
     if (-not (Test-Path $s)) {
         Write-Error "Required script missing: $s"
         exit 1
@@ -183,6 +184,15 @@ function Register-PropTask {
     }
 }
 
+# 8:30 PM: buzz if publish-path code is dirty so it can be committed before 9 PM.
+# Dec 9 + Dec 10 day-ahead publishes both died on tree-check from daytime Cursor WIP.
+Register-PropTask `
+    -TaskName "PropOracle - Publish Tree Preflight 830PM" `
+    -Description "8:30 PM check_publish_tree: alert (ntfy critical) when publish-path files are dirty so 9PM Publish-LiveSite is not refused." `
+    -ScriptPath $ScriptPublishPreflight `
+    -At "20:30" `
+    -ExecutionTimeLimit (New-TimeSpan -Minutes 15)
+
 Register-PropTask `
     -TaskName "PropOracle - DayAhead 9PM" `
     -Description "INITIAL scrape + live /tickets publish for Eastern tomorrow (soccer/tennis/etc.). MLB often empty until 11PM+. Opens visible PowerShell." `
@@ -191,7 +201,7 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - Daily 1AM" `
-    -Description "Overnight update fetch + publish so props/tickets are live before 5AM. Skips grader/A1 (Grader 3AM owns those). Opens visible PowerShell." `
+    -Description "Overnight update vs 9PM slate: fetch, skip rebuild when unchanged, per-sport when new props, payout CDP + publish. Opens visible PowerShell." `
     -ScriptPath $Script1 `
     -At "01:00"
 
@@ -290,8 +300,9 @@ if (Test-Path -LiteralPath $ScriptPromoWatch) {
 
 Write-Host ""
 Write-Host "Scheduler tasks registered (visible PowerShell windows)." -ForegroundColor Green
+Write-Host "  - PropOracle - Publish Tree Preflight 830PM (dirty publish-path alert before 9PM)"
 Write-Host "  - PropOracle - DayAhead 9PM (soccer/tennis/etc. tomorrow card)"
-Write-Host "  - PropOracle - Daily 1AM (overnight update fetch + publish; props ready before 5AM)"
+Write-Host "  - PropOracle - Daily 1AM (overnight update; skip rebuild when unchanged vs 9PM)"
 Write-Host "  - PropOracle - Grader 3AM (A1 + yesterday grades; unchanged)"
 Write-Host "  - PropOracle - Daily 5AM (juice-window update + live payout CDP + Goblin ladder fill + publish)"
 Write-Host "  - PropOracle - Ladder Fill (6AM morning backup + 2PM after original/Standard line moves)"
@@ -303,10 +314,12 @@ Write-Host ""
 Write-Host "CDP payout scrape: 9PM + 1AM + 5AM + 10:30 + 4:30; Goblin ladder fill: after 5AM fetch + 6AM backup + 2PM line-move pass." -ForegroundColor Yellow
 Write-Host "Injuries: also runs inside 5AM daily + each refresh (10:30 / 4:30). OUT hard-drops from tickets." -ForegroundColor Yellow
 Write-Host "Promo watcher: scans live leagues for flash_sale/is_promo; skips during refresh.lock; 4s cooldown between boards." -ForegroundColor Yellow
+Write-Host "8:30 PM preflight: ntfy critical when publish-path code is dirty (same guard as Publish-LiveSite tree-check)." -ForegroundColor Yellow
 Write-Host "Removed: Tennis Early 3AM, Grader 1AM (now Grader 3AM), Daily 8AM, Payout CDP 11AM/3PM, extra graders 7PM–12AM" -ForegroundColor Yellow
 Write-Host ""
 Write-Host "Quick checks:"
 Write-Host "  Get-ScheduledTask | Where-Object TaskName -like 'PropOracle -*' | Select-Object TaskName, State"
+Write-Host "  Get-ScheduledTaskInfo -TaskName 'PropOracle - Publish Tree Preflight 830PM' | Select LastRunTime, LastTaskResult, NextRunTime"
 Write-Host "  Get-ScheduledTaskInfo -TaskName 'PropOracle - Daily 1AM' | Select LastRunTime, LastTaskResult, NextRunTime"
 Write-Host "  Get-ScheduledTaskInfo -TaskName 'PropOracle - Daily 5AM' | Select LastRunTime, LastTaskResult, NextRunTime"
 Write-Host "  Get-ScheduledTaskInfo -TaskName 'PropOracle - Grader 3AM' | Select LastRunTime, LastTaskResult, NextRunTime"
