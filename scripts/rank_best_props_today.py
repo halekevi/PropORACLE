@@ -894,7 +894,15 @@ def load_sport(root: Path, date: str, sport: str, folder: str, fname: str) -> pd
     df["sport"] = sport
     if sport == "TENNIS":
         df = fill_tennis_opp_rank_from_slate(df)
-    return filter_step8_to_slate_date(df, date, sport)
+    df = filter_step8_to_slate_date(df, date, sport)
+    if sport in {"SOCCER", "SOC"} and not df.empty:
+        try:
+            from utils.soccer_features_cutover import overlay_soccer_features
+
+            df = overlay_soccer_features(df, date, repo=root)
+        except Exception as exc:
+            print(f"  [ranker soccer-features] overlay skipped ({exc})")
+    return df
 
 
 def load_mlb(root: Path, date: str) -> pd.DataFrame:

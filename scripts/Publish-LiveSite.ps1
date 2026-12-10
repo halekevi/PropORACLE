@@ -152,10 +152,21 @@ function Confirm-PublishedTickets {
     }
 }
 
+function Write-GitPushLogLine {
+    param([string]$Line)
+    # git_push_log.txt is gitignored. Success used to update LAST_PUBLISH_STATUS only,
+    # so a pushed 1AM card left no line and the next BLOCKED looked like the last publish.
+    try {
+        Add-Content -LiteralPath (Join-Path $Root "git_push_log.txt") -Value $Line -Encoding utf8
+    } catch { }
+}
+
 function Fail-Publish {
     param([string]$Stage, [string]$Reason)
     Write-Host ('[PUBLISH] FAILED ({0}): {1}' -f $Stage, $Reason) -ForegroundColor Red
     Write-PublishAlert -Level "FAIL" -Stage $Stage -Reason $Reason
+    $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+    Write-GitPushLogLine ("{0} - LIVE PUBLISH BLOCKED: {1}: {2}" -f $ts, $Stage, $Reason)
     exit 1
 }
 
@@ -492,6 +503,7 @@ try {
                 Fail-Publish "read-back" $rb.reason
             }
             Write-Host ('[PUBLISH] read-back OK - origin/main tickets generated_at={0} date={1} sha={2}' -f $rb.generated_at, $rb.date, $rb.sha) -ForegroundColor Green
+            Write-GitPushLogLine ("{0} - LIVE PUSHED: {1}" -f (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"), $msg)
             Write-PublishOk
             exit 0
         }
@@ -499,6 +511,7 @@ try {
         Fail-Publish "git-push" ('git push origin main failed: ' + $pushErr)
     }
     Write-Host '[PUBLISH] no JSON changes vs main' -ForegroundColor DarkGray
+    Write-GitPushLogLine ("{0} - LIVE NO CHANGES" -f (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"))
     Write-PublishOk
     exit 0
 } finally {

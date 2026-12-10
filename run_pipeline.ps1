@@ -1032,6 +1032,16 @@ function Clear-MLBGeneratedOutputs {
     }
 }
 
+# True when this invocation must not rebuild nba1h or nba1q.
+# run_daily and late_fetch set it on the follow-up pipeline after sequential -NBAOnly
+# already ran both period boards. Honored inside -NBAOnly too, so a second -NBAOnly
+# (per-sport rebuild) does not redo 1H after 1Q was the only one people noticed.
+function Test-SkipNbaPeriodRequested {
+    if ($SkipNbaPeriod) { return $true }
+    $raw = "$($env:PROPORACLE_SKIP_NBA_PERIOD)".Trim().ToLower()
+    return ($raw -in @("1", "true", "yes", "on"))
+}
+
 # -- Helper: NBA period sub-slate pipelines (NBA1H / NBA1Q) -------------------
 function Run-NBAPeriodPipeline {
     param(
@@ -1596,8 +1606,8 @@ function Publish-LiveSiteJsonToMain {
         $msg = if ($CommitMessage) { $CommitMessage } else { "chore: live tickets/slate $Date $(Get-Date -Format 'HH:mm')" }
         & pwsh -NoProfile -File $publishPs1 -RepoRoot $Root -CommitMessage $msg
         if ($LASTEXITCODE -ne 0) {
-            Write-Host "  FAILED: Publish-LiveSite.ps1 exit $LASTEXITCODE (mixer-only blocked)" -ForegroundColor Yellow
-            "$Date $(Get-Date -Format 'HH:mm:ss') - LIVE PUBLISH BLOCKED" | Out-File -FilePath (Join-Path $Root "git_push_log.txt") -Append -Encoding utf8
+            # Publish-LiveSite.ps1 already appended git_push_log.txt with the stage and reason.
+            Write-Host "  FAILED: Publish-LiveSite.ps1 exit $LASTEXITCODE (see git_push_log.txt and logs\publish_alerts.log)" -ForegroundColor Yellow
         }
         return
     }
@@ -2913,8 +2923,15 @@ if ($NBAOnly) {
         Write-Host "  [NBA] No slate today — skipping full-game steps 2-8." -ForegroundColor DarkGray
         Clear-NBAGeneratedOutputs -BaseDir $NBARunOutDir
         # Period boards post on their own schedule — still try 1H/1Q (do not stamp them no_slate blindly).
-        $p1h = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84" -SkipFetchStep:$SkipFetch
-        $p1q = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:$SkipFetch
+        # Skip both when a prior -NBAOnly in this daily already wrote them.
+        if (Test-SkipNbaPeriodRequested) {
+            Write-Host "  [NBA period] skip — nba1h and nba1q already built this run" -ForegroundColor DarkGray
+            $p1h = Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx")
+            $p1q = Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx")
+        } else {
+            $p1h = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84" -SkipFetchStep:$SkipFetch
+            $p1q = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:$SkipFetch
+        }
         $nba1hStatus = if (-not $p1h) { "failed" } elseif (Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx")) { "complete" } else { "no_slate" }
         $nba1qStatus = if (-not $p1q) { "failed" } elseif (Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx")) { "complete" } else { "no_slate" }
         Write-PipelineSlateStatusJson -RunDate $Date -Sports @{ nba = "no_slate"; nba1h = $nba1hStatus; nba1q = $nba1qStatus }
@@ -3022,9 +3039,17 @@ if ($NBAOnly) {
         }
     }
     # Period boards are soft-fail: do not demote full-game NBA when 1H/1Q dies at step4.
+    # -SkipNbaPeriod covers both tags. A 1Q-only skip left 1H to run a second time
+    # once the 1H board had rows (1AM and 5AM, Dec 10).
     if ($ok) {
-        $p1h = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84"  -SkipFetchStep:$SkipFetch
-        $p1q = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:$SkipFetch
+        if (Test-SkipNbaPeriodRequested) {
+            Write-Host "  [NBA period] skip — nba1h and nba1q already built this run" -ForegroundColor DarkGray
+            $p1h = Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx")
+            $p1q = Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx")
+        } else {
+            $p1h = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84"  -SkipFetchStep:$SkipFetch
+            $p1q = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:$SkipFetch
+        }
         if (-not $p1h -or -not $p1q) {
             Write-Host "  [NBA period] WARN — period board failure (soft); full-game still OK" -ForegroundColor Yellow
         }
@@ -4536,12 +4561,9 @@ $nba1hNoSlate = $false
 $nba1qNoSlate = $false
 $NBA1HSuccess = $false
 $NBA1QSuccess = $false
-# When run_daily already finished sequential -NBAOnly (with 1H/1Q), skip a second
-# period rebuild here (~9 min of duplicate nba1q/nba1h step4+).
-# Match SKIP_NBA_JOB's robust parse; also honor -SkipNbaPeriod from run_daily.
-$skipNbaPeriod = $SkipNbaPeriod -or (
-    "$($env:PROPORACLE_SKIP_NBA_PERIOD)".Trim().ToLower() -in @("1", "true", "yes", "on")
-)
+# When run_daily / late_fetch already finished sequential -NBAOnly (with 1H and 1Q),
+# skip a second period rebuild here (~9 min of duplicate nba1q/nba1h step4+).
+$skipNbaPeriod = Test-SkipNbaPeriodRequested
 if ($NBAOffSeason) {
     $NBASuccess = $true
     $NBA1HSuccess = $true

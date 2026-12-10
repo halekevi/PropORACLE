@@ -91,6 +91,7 @@ import math
 import os
 import re
 import sys
+import time
 import unicodedata
 import zipfile
 from collections import Counter, defaultdict
@@ -15194,6 +15195,19 @@ def load_soccer(path: str) -> pd.DataFrame:
             )
     _log_board_context_fill(df, "load_soccer")
     df = _retier_without_saturated_ml_prob(df, "soccer")
+    # Features-join cutover: prefer one-pass L5/L10 when parquet exists for the slate date.
+    try:
+        from utils.soccer_features_cutover import overlay_soccer_features
+
+        slate_day = ""
+        if "game_date" in df.columns and df["game_date"].notna().any():
+            slate_day = str(df["game_date"].dropna().astype(str).str[:10].mode().iloc[0])
+        if not slate_day:
+            slate_day = str(os.environ.get("PROPORACLE_SLATE_DATE") or "").strip()[:10]
+        if slate_day:
+            df = overlay_soccer_features(df, slate_day)
+    except Exception as _sfx:
+        print(f"  [load_soccer] features cutover skipped ({_sfx})")
     return df
 
 
@@ -22689,6 +22703,14 @@ def main():
         print("[OK] Slate web JSON only (skipped workbook + tickets).")
         return
 
+    _phase_t0 = time.time()
+    _phase_marks: list[tuple[str, float]] = []
+
+    def _phase(label: str) -> None:
+        elapsed = time.time() - _phase_t0
+        _phase_marks.append((label, elapsed))
+        print(f"  [PHASE] {label} at {elapsed:.1f}s")
+
     print("Building combined slate...")
     combined = build_combined_slate(nba, cbb, nhl, soccer,
                                     tennis=tennis,
@@ -22696,6 +22718,7 @@ def main():
                                     wnba=wnba,
                                     wcbb=wcbb, mlb=mlb, nba1q=nba1q, nba1h=nba1h,
                                     nfl=nfl, cfb=cfb, cfb1h=cfb1h, wnba1h=wnba1h, wnba1q=wnba1q)
+    _phase("combined_slate_built")
     reliability_index = _load_prop_reliability_index()
     if reliability_index:
         print(f"  [reliability] loaded {len(reliability_index)} prop-direction buckets from {PROP_RELIABILITY_LATEST_PATH}")
@@ -24167,12 +24190,155 @@ def main():
             for g in reversed(hpp_groups):
                 all_ticket_groups.insert(0, g)
 
+    _phase("ticket_gen_start")
+    # Per-sport fingerprint cache: reuse prior groups when the sport pool is unchanged.
+    _sport_cache_path = os.path.join(
+        REPO_ROOT, "outputs", str(args.date).strip()[:10], f"ticket_sport_cache_{str(args.date).strip()[:10]}.json"
+    )
+    _sport_cache: dict = {}
+    try:
+        if os.path.isfile(_sport_cache_path):
+            with open(_sport_cache_path, "r", encoding="utf-8") as _scf:
+                _sport_cache = json.load(_scf) or {}
+    except Exception:
+        _sport_cache = {}
+    _sport_cache_out: dict = {"date": str(args.date).strip()[:10], "sports": {}}
+
+    def _sport_pool_fp(label: str, frame: pd.DataFrame) -> str:
+        """Hash the ticketable pool so line/prop/injury/model flips bust cache.
+
+        Board inputs alone are not enough: identical props/lines with a new
+        L5/L10 or rank_score (after another game) must rebuild, or reused
+        groups keep stale picks. Row-count alone is never enough.
+        """
+        if frame is None or len(frame) == 0:
+            return f"{label}:empty:v3"
+        core = (
+            "player",
+            "prop_type",
+            "prop",
+            "line",
+            "pick_type",
+            "recommendation",
+            "side",
+            "over_under",
+            "direction",
+        )
+        injury = (
+            "player_injury_status",
+            "injury_status",
+            "player_status",
+            "inj_status",
+            "status",
+            "team_star_out",
+            "key_facilitator_out",
+            "injury_boost_candidate",
+        )
+        # Model / window outputs that change ticket selection without a line move.
+        model = (
+            "rank_score",
+            "Rank Score",
+            "rank",
+            "hit_rate",
+            "last5_hit_rate",
+            "hit_rate_l5",
+            "hit_rate_l10",
+            "hr_L5",
+            "hr_L10",
+            "Hit Rate L5",
+            "Hit Rate L10",
+            "l5_over",
+            "l5_under",
+            "l10_over",
+            "l10_under",
+            "last5_over",
+            "last5_under",
+            "L5 Over",
+            "L5 Under",
+            "L10 Over",
+            "L10 Under",
+            "stat_last5_avg",
+            "stat_last10_avg",
+            "L5 Avg",
+            "avg_L5",
+            "avg_L10",
+            "ml_prob",
+            "blended_score",
+            "edge_score",
+            "prop_quality_score",
+            "final_score",
+            "edge",
+            "Edge",
+            "abs_edge",
+        )
+        named = set((*core, *injury, *model))
+        extra = tuple(
+            c
+            for c in frame.columns
+            if c not in named
+            and any(
+                tok in str(c).lower()
+                for tok in (
+                    "injury",
+                    "inj_status",
+                    "player_status",
+                    "_out",
+                    "out_flag",
+                    "rank_score",
+                    "hit_rate",
+                    "ml_prob",
+                    "blended",
+                    "l5_over",
+                    "l10_over",
+                    "last5_over",
+                    "last10_over",
+                )
+            )
+        )
+        cols = [c for c in (*core, *injury, *model, *extra) if c in frame.columns]
+        if not cols:
+            # Refuse a count-only key — force rebuild rather than reuse on empty schema.
+            return f"{label}:nocols:{len(frame)}:v3"
+        sub = frame[cols].copy()
+        for c in sub.columns:
+            sub[c] = sub[c].astype(str)
+        blob = "v3\n" + sub.sort_values([c for c in cols if c in sub.columns]).to_csv(index=False)
+        return hashlib.sha1(blob.encode("utf-8", errors="replace")).hexdigest()
+
     for sport_label, sdf in sport_pool_map:
         if sdf is None or len(sdf) == 0:
             _zero_ticket_reasons[sport_label] = "empty eligible pool"
             continue
         if bool(getattr(args, "core_only", False)):
             print(f"  [core-only] skip spray for {sport_label}")
+            continue
+        _sp_t0 = time.time()
+        fp = _sport_pool_fp(sport_label, sdf)
+        prev = (_sport_cache.get("sports") or {}).get(sport_label) or {}
+        reuse = (
+            str(os.environ.get("PROPORACLE_TICKET_SPORT_CACHE") or "1").strip().lower()
+            not in {"0", "false", "no", "off"}
+            and prev.get("fp") == fp
+            and isinstance(prev.get("groups"), list)
+            and prev.get("groups")
+        )
+        if reuse:
+            n_reuse = 0
+            for g in prev["groups"]:
+                try:
+                    gname = str(g.get("name") or "")
+                    tickets = g.get("tickets") or []
+                    if not gname or not tickets:
+                        continue
+                    all_ticket_groups.append((gname, tickets, g.get("bg")))
+                    n_reuse += 1
+                except Exception:
+                    continue
+            print(
+                f"  [sport-cache] {sport_label} REUSE fp={fp[:8]} groups={n_reuse} "
+                f"({time.time() - _sp_t0:.2f}s)"
+            )
+            _sport_cache_out["sports"][sport_label] = prev
             continue
         s_pool = sdf.copy()
         if "pick_type" in s_pool.columns:
@@ -24188,6 +24354,7 @@ def main():
         _diagnose_2_4(f"{sport_label} Goblin", sport_label, gob_pool)
         _diagnose_2_4(f"{sport_label} Mixed", sport_label, mix_pool)
         bg = _header_for_sport(sport_label)
+        _before = len(all_ticket_groups)
         _emit_groups_for_pool(f"{sport_label} Standard", sport_label, std_pool, bg)
         _emit_groups_for_pool(f"{sport_label} Goblin", sport_label, gob_pool, bg)
         _emit_groups_for_pool(f"{sport_label} Mixed", sport_label, mix_pool, bg, require_picktype_mix=True)
@@ -24196,6 +24363,16 @@ def main():
         ) + sum(_group_counts_by_size.get(f"{sport_label} Mixed", Counter()).values())
         if made == 0:
             _zero_ticket_reasons[sport_label] = "no 2-6 leg ticket passed uniqueness/payout constraints"
+        # Persist serializable group stubs for next-run reuse (name + tickets only).
+        new_groups = []
+        for item in all_ticket_groups[_before:]:
+            try:
+                gname, tickets, gbg = item
+                new_groups.append({"name": gname, "tickets": tickets, "bg": gbg})
+            except Exception:
+                continue
+        _sport_cache_out["sports"][sport_label] = {"fp": fp, "groups": new_groups}
+        print(f"  [PHASE] ticket_gen_{sport_label} {time.time() - _sp_t0:.1f}s groups={len(new_groups)}")
 
     x_frames = [df for _, df in sport_pool_map if df is not None and len(df) > 0]
     if not x_frames:
@@ -24267,6 +24444,15 @@ def main():
                 )
             else:
                 print(f"  {gp} {sz}-Leg: {reason} (attempted={attempted})")
+
+    _phase("ticket_gen_done")
+    try:
+        os.makedirs(os.path.dirname(_sport_cache_path), exist_ok=True)
+        with open(_sport_cache_path, "w", encoding="utf-8") as _scf:
+            json.dump(_sport_cache_out, _scf, default=str)
+        print(f"  [sport-cache] wrote {_sport_cache_path}")
+    except Exception as _sce:
+        print(f"  [sport-cache] write skipped ({_sce})")
 
     print("Writing slate sheets...")
     # Strict-mode guardrail: fail if mixed dates survived filtering.
@@ -24522,6 +24708,10 @@ def main():
         wb.save(args.output)
         print(f"\n[OK] Saved -> {args.output}")
         print(f"   Sheets ({len(wb.sheetnames)}): {wb.sheetnames}")
+    try:
+        _phase("excel_written")
+    except Exception:
+        pass
 
     if args.write_web:
         print("\nWriting web outputs...")
@@ -24957,6 +25147,28 @@ def main():
     except Exception as _dex:
         print(f"[TICKETS] Discard sidecar WARN   : {_dex}")
     print("[TICKETS] ----------------------------------------------------")
+    try:
+        _phase("done")
+        prev = 0.0
+        timing_path = os.path.join(REPO_ROOT, "data", "cache", "step_timings.jsonl")
+        os.makedirs(os.path.dirname(timing_path), exist_ok=True)
+        for label, elapsed in _phase_marks:
+            delta = elapsed - prev
+            prev = elapsed
+            rec = {
+                "ts": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+                "run_id": str(os.environ.get("PROPORACLE_RUN_ID") or ""),
+                "label": f"Combined phase: {label}",
+                "script": "scripts/combined_slate_tickets.py",
+                "seconds": round(delta, 2),
+                "exit_code": 0,
+                "at_s": round(elapsed, 2),
+            }
+            with open(timing_path, "a", encoding="utf-8") as tf:
+                tf.write(json.dumps(rec) + "\n")
+            print(f"  [PHASE-DT] {label}: {delta:.1f}s (at {elapsed:.1f}s)")
+    except Exception as _pe:
+        print(f"  [PHASE] timing write skipped ({_pe})")
 
 
 

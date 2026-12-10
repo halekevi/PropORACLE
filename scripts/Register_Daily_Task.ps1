@@ -143,9 +143,12 @@ function Register-PropTask {
         -RunOnlyIfNetworkAvailable `
         -AllowStartIfOnBatteries `
         -DontStopIfGoingOnBatteries `
-        -MultipleInstances IgnoreNew
+        -MultipleInstances IgnoreNew `
+        -WakeToRun
 
-    # Interactive = show UI when user is logged on (required for visible window).
+    # Interactive keeps the visible PowerShell windows. "Run whether logged on
+    # or not" (S4U/Password) needs an elevated admin re-register — do that
+    # separately; a non-elevated S4U attempt unregisters then fails and drops the task.
     $principal = New-ScheduledTaskPrincipal `
         -UserId $env:USERNAME `
         -LogonType Interactive `
@@ -158,14 +161,31 @@ function Register-PropTask {
     }
 
     Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
-    Register-ScheduledTask `
-        -TaskName $TaskName `
-        -Description $Description `
-        -Action $action `
-        -Trigger $trigger `
-        -Settings $settings `
-        -Principal $principal `
-        -Force | Out-Null
+    try {
+        Register-ScheduledTask `
+            -TaskName $TaskName `
+            -Description $Description `
+            -Action $action `
+            -Trigger $trigger `
+            -Settings $settings `
+            -Principal $principal `
+            -Force | Out-Null
+    } catch {
+        # S4U often needs elevation; fall back to Interactive so the task still exists.
+        $principal = New-ScheduledTaskPrincipal `
+            -UserId $env:USERNAME `
+            -LogonType Interactive `
+            -RunLevel Limited
+        Register-ScheduledTask `
+            -TaskName $TaskName `
+            -Description $Description `
+            -Action $action `
+            -Trigger $trigger `
+            -Settings $settings `
+            -Principal $principal `
+            -Force | Out-Null
+        Write-Host "  WARN: $TaskName registered Interactive (S4U denied)" -ForegroundColor Yellow
+    }
 
     # Goblin ladder: keep afternoon (post line-move) AND morning backup after 5AM fetch.
     if ($TaskName -eq "PropOracle - Ladder Fill") {
@@ -282,20 +302,34 @@ if (Test-Path -LiteralPath $ScriptPromoWatch) {
         -DontStopIfGoingOnBatteries `
         -StartWhenAvailable `
         -ExecutionTimeLimit (New-TimeSpan -Minutes 25) `
-        -MultipleInstances IgnoreNew
+        -MultipleInstances IgnoreNew `
+        -WakeToRun
     $promoPrincipal = New-ScheduledTaskPrincipal `
         -UserId $env:USERNAME `
         -LogonType Interactive `
         -RunLevel Limited
     Register-ScheduledTask `
         -TaskName $promoName `
-        -Description "Light Discount/taco scan every 45m. One CDP session + cooldown. Skips when refresh.lock is held. Alerts once on new Discount." `
+        -Description "Light Discount/taco scan every 45m between fetch windows. One CDP session + cooldown. Skips when refresh.lock is held. Alerts once on new Discount." `
         -Action $promoAction `
         -Trigger $promoTrigger `
         -Settings $promoSettings `
         -Principal $promoPrincipal `
         -Force | Out-Null
-    Write-Host "  Registered: $promoName every 45m from 00:15 (hidden)" -ForegroundColor DarkGray
+    Write-Host "  Registered: $promoName every 45m from 00:15 (hidden, WakeToRun)" -ForegroundColor DarkGray
+}
+
+# Windows Update active hours covering 9PM–5AM so WU does not reboot mid-window.
+# Active hours max span is 18h on modern Windows — 21:00 → 15:00 next day covers 9PM–5AM.
+try {
+    $au = "HKLM:\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings"
+    if (-not (Test-Path $au)) { New-Item -Path $au -Force | Out-Null }
+    New-ItemProperty -Path $au -Name "IsActiveHoursEnabled" -PropertyType DWord -Value 1 -Force | Out-Null
+    New-ItemProperty -Path $au -Name "ActiveHoursStart" -PropertyType DWord -Value 21 -Force | Out-Null
+    New-ItemProperty -Path $au -Name "ActiveHoursEnd" -PropertyType DWord -Value 15 -Force | Out-Null
+    Write-Host "  Windows Update active hours set 21:00–15:00 (covers 9PM–5AM window)" -ForegroundColor DarkGray
+} catch {
+    Write-Host "  WARN: could not set WU active hours (need admin?): $($_.Exception.Message)" -ForegroundColor Yellow
 }
 
 Write-Host ""

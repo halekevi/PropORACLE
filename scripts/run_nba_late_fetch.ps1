@@ -1355,7 +1355,10 @@ foreach ($tag in @("nba1h", "nba1q")) {
     }
 }
 $env:PROPORACLE_SKIP_NBA_JOB = "1"
-Write-LateFetch "Running full pipeline -SkipFetch -SkipLivePayoutCapture -TicketGenStarts $middayTicketStarts -Date $PipeDate..." -Color Cyan
+# Sequential -NBAOnly above already ran nba1h and nba1q. The follow-up pipeline
+# (full, or a second -NBAOnly) must not rebuild either period board.
+$env:PROPORACLE_SKIP_NBA_PERIOD = "1"
+Write-LateFetch "Running full pipeline -SkipFetch -SkipNbaPeriod -SkipLivePayoutCapture -TicketGenStarts $middayTicketStarts -Date $PipeDate..." -Color Cyan
 # Pipeline skips embedded CDP (keeps rebuild fast). Parent publishes then scrapes
 # payouts while still holding refresh.lock so 9AM cannot fetch during 8AM CDP.
 if ($NoOverwrite) {
@@ -1383,7 +1386,7 @@ if ($NoOverwrite) {
 foreach ($scope in $pipeScopes) {
     $scopeArgs = @()
     if ($scope) { $scopeArgs += $scope }
-    & pwsh -NoProfile -File $pipeScript @scopeArgs -SkipFetch -SkipLivePayoutCapture -TicketGenStarts $middayTicketStarts -Date $PipeDate
+    & pwsh -NoProfile -File $pipeScript @scopeArgs -SkipFetch -SkipNbaPeriod -SkipLivePayoutCapture -TicketGenStarts $middayTicketStarts -Date $PipeDate
     if ($LASTEXITCODE -ne 0) {
         Write-Host "[LATE_FETCH] Pipeline failed (exit $LASTEXITCODE) scope='$scope'" -ForegroundColor Red
         if (Test-Path -LiteralPath $logSportPy) {
