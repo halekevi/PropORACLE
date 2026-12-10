@@ -2551,7 +2551,8 @@ def compute_ticket_ev(
     if tt == "power":
         ev = (p_all * adjusted_min_g) - 1.0
     else:
-        ev = (p_all * adjusted_first) + (p_miss_1 * adjusted_min_g) - p_lose
+        # EV = E[payout] - stake. Stake is $1, so subtract 1.0 (not p_lose).
+        ev = (p_all * adjusted_first) + (p_miss_1 * adjusted_min_g) - 1.0
     min_payout_x = float(adjusted_min_g)
     sweep_payout_x = float(adjusted_first)
     ev_formula = (

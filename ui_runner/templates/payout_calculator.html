@@ -1663,9 +1663,13 @@ function flattenTicketsLatest(data){
         ticket_no:tno,
         ticket_key:ticket_key,
       }));
-      let ev=t.ev_power;
-      if(ev==null&&t.payout&&typeof t.payout==='object')ev=t.payout.ev;
-      if(ev==null)ev=t.est_ev;
+      // Same order as Tickets KPI / utils.ticket_ev_tiers.ticket_board_ev:
+      // payout.ev first (never prefer haircut ev_power over board EV).
+      let ev=null;
+      if(t.payout&&typeof t.payout==='object'&&t.payout.ev!=null)ev=t.payout.ev;
+      else if(t.est_ev!=null)ev=t.est_ev;
+      else if(t.ev!=null)ev=t.ev;
+      else ev=t.ev_power;
       const nEv=Number(ev);
       out.push({
         group_name:groupName,

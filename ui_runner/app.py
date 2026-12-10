@@ -5686,13 +5686,19 @@ def api_slate_legs():
                 if key not in seen:
                     seen.add(key)
                     legs.append(item)
-            ev = t.get("ev_power")
-            if ev is None:
-                pay = t.get("payout")
-                if isinstance(pay, dict):
+            try:
+                from utils.ticket_ev_tiers import ticket_board_ev
+
+                ev = ticket_board_ev(t if isinstance(t, dict) else {})
+            except Exception:
+                ev = None
+                pay = t.get("payout") if isinstance(t, dict) else None
+                if isinstance(pay, dict) and pay.get("ev") is not None:
                     ev = pay.get("ev")
-            if ev is None:
-                ev = t.get("est_ev")
+                elif t.get("est_ev") is not None:
+                    ev = t.get("est_ev")
+                else:
+                    ev = t.get("ev_power")
             try:
                 ev_out = round(float(ev), 4) if ev is not None and str(ev).strip() != "" else None
             except (TypeError, ValueError):

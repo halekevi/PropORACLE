@@ -2052,17 +2052,9 @@ def render_tickets_body_html(
                 except (TypeError, ValueError):
                     p_win_val = None
             avg_hr = ticket.get("avg_hit_rate")
-            ev = ticket.get("ev_power")
             t_power_pay = ticket.get("power_payout") or ticket.get("base_power_payout")
             has_warn = ticket.get("has_data_warning", False)
             legs = ticket.get("legs") or []
-
-            ev_f = None
-            if ev is not None:
-                try:
-                    ev_f = float(ev)
-                except (TypeError, ValueError):
-                    ev_f = None
 
             payout = ticket.get("payout")
             hdr_brackets = ""
@@ -2075,7 +2067,20 @@ def render_tickets_body_html(
                 except (TypeError, ValueError):
                     ev_emp_f = None
                     payout_ok = False
-            ev_for_badge = ev_emp_f if payout_ok else ev_f
+            # Same canonical EV as /api/slate-legs + Payout dropdown.
+            try:
+                from utils.ticket_ev_tiers import ticket_board_ev
+
+                display_ev_raw = ticket_board_ev(ticket if isinstance(ticket, dict) else {})
+            except Exception:
+                display_ev_raw = ev_emp_f
+            try:
+                display_ev = float(display_ev_raw) if display_ev_raw is not None else 0.0
+                if not math.isfinite(display_ev):
+                    display_ev = 0.0
+            except (TypeError, ValueError):
+                display_ev = 0.0
+            ev_for_badge = display_ev if display_ev_raw is not None else None
             if ev_for_badge is not None and math.isfinite(ev_for_badge):
                 if ev_for_badge >= 1.50:
                     sig_cls, sig_lbl = "sig-strong", "STRONG"
@@ -2087,9 +2092,6 @@ def render_tickets_body_html(
                     sig_cls, sig_lbl = "sig-risk", "LOW"
             else:
                 sig_cls, sig_lbl = "sig-lean", "—"
-            display_ev = ev_emp_f if payout_ok else ev_f
-            if display_ev is None:
-                display_ev = 0.0
             board_pay_x = _resolve_ticket_display_min_x(
                 payout if isinstance(payout, dict) else None, ticket
             )
@@ -2107,7 +2109,7 @@ def render_tickets_body_html(
                 pre = _payout_rec_prefix(rec_s)
                 hdr_brackets = f'''
         <span class="ticket-hdr-bracket">[{_h(group_name)}]</span>
-        <span class="payout-rec-badge {ev_cls}">[{_h(pre)} {_h(rec_s)} — EV {_fmt(ev_emp_f, 2)}]</span>
+        <span class="payout-rec-badge {ev_cls}">[{_h(pre)} {_h(rec_s)} — EV {_fmt(display_ev, 2)}]</span>
         {_board_payout_badge_html(board_pay_x, board_pay_src, captured_at=board_captured_at)}
         <span class="{sig_cls}" title="Empirical EV tier (fallback to modeled EV when payout block is missing)">{sig_lbl}</span>'''
             if not hdr_brackets:
@@ -2315,10 +2317,12 @@ def render_tickets_body_html(
                     p_all = 0.0
                 rec_s2 = str(payout.get("recommendation") or "")
                 ev_cls_row = _payout_ev_class(rec_s2)
+                ev_disp = display_ev
                 try:
-                    ev_disp = float(payout["ev"])
+                    if payout.get("ev") is not None:
+                        ev_disp = float(payout["ev"])
                 except (TypeError, ValueError):
-                    ev_disp = 0.0
+                    ev_disp = display_ev
                 psrc2 = str(payout.get("payout_source") or board_pay_src or "calibrated")
                 board_x = _resolve_ticket_display_min_x(payout, ticket)
                 if board_x is None:

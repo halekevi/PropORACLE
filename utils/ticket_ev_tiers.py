@@ -138,6 +138,37 @@ def recommendation_from_ev(
     return "SKIP"
 
 
+def ticket_board_ev(ticket: Mapping[str, Any]) -> float | None:
+    """Canonical slip EV for Tickets + Payout (per $1 stake).
+
+    Prefer ``payout.ev`` (empirical / N-correct formula shown on /tickets).
+    Do **not** prefer ``ev_power`` first — that field is often
+    ``est_win_prob * haircut power_payout`` and disagrees with the Tickets KPI
+    (e.g. 0.14 vs payout.ev 0.55 on the same STRONG slip).
+    """
+    if not isinstance(ticket, Mapping):
+        return None
+    pay = ticket.get("payout")
+    if isinstance(pay, Mapping) and pay.get("ev") is not None:
+        try:
+            v = float(pay["ev"])
+        except (TypeError, ValueError):
+            v = None
+        if v is not None and math.isfinite(v):
+            return float(v)
+    for key in ("est_ev", "ev", "ev_power"):
+        raw = ticket.get(key)
+        if raw is None or str(raw).strip() == "":
+            continue
+        try:
+            v = float(raw)
+        except (TypeError, ValueError):
+            continue
+        if math.isfinite(v):
+            return float(v)
+    return None
+
+
 def refresh_ticket_ev_from_min_guarantee(
     pay: MutableMapping[str, Any],
     min_x: float,
@@ -192,13 +223,8 @@ def refresh_ticket_ev_from_min_guarantee(
             p_miss = float(pay.get("p_miss_1") or 0.0)
         except (TypeError, ValueError):
             p_miss = 0.0
-        try:
-            p_lose = float(pay.get("p_lose"))
-        except (TypeError, ValueError):
-            p_lose = max(0.0, 1.0 - p_all - p_miss)
-        if not math.isfinite(p_lose):
-            p_lose = max(0.0, 1.0 - p_all - p_miss)
-        ev = (p_all * first) + (p_miss * floor) - p_lose
+        # EV = E[payout] - stake. Stake is $1, so subtract 1.0 (not p_lose).
+        ev = (p_all * first) + (p_miss * floor) - 1.0
         pay["ev_formula"] = (
             f"EV = P(all)*{first:.2f} + P(miss-1)*{floor:.2f} - 1.0"
         )
