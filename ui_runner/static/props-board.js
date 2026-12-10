@@ -1055,7 +1055,7 @@
       }
       render();
     });
-    await loadRows();
+    // The board is hidden until a sport card opens. setSport loads that board.
     render();
   }
 

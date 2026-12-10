@@ -1187,6 +1187,14 @@ body > nav.snav.glass-card {
     word-break:break-word;
     font-family:'Inter',sans-serif;
   }
+  .slate-panel-header-row .scard-count{
+    font-family:'Inter',sans-serif;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.04em;
+    color:var(--muted2);
+    line-height:1.2;
+  }
   .slate-panel-header-row .scard:hover{
     border-color:rgba(255,255,255,.2);
     background:rgba(255,255,255,.07);
@@ -1566,6 +1574,13 @@ body > nav.snav.glass-card {
       font-size:8px;
       letter-spacing:0;
       line-height:1;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .slate-panel-header-row .scard-count{
+      font-size:10px;
+      padding-right:56px;
       white-space:nowrap;
       overflow:hidden;
       text-overflow:ellipsis;
@@ -4027,15 +4042,14 @@ function getDefaultBootSlateSport() {
   return "mlb";
 }
 
-/** True when sport slate payload has at least one prop row. */
+/** True when the summary says this sport has prop rows. Does not download the board. */
 async function sportHasSlateProps(sport) {
   try {
-    let res = await fetch("/api/slate-sport/" + sport, { cache: "no-store" });
-    if (!res.ok) res = await fetch("slate_sport_" + sport + ".json", { cache: "no-store" });
-    if (!res.ok) return false;
-    const data = await res.json();
-    const rows = typeof slateRowsFromPayload === "function" ? slateRowsFromPayload(data) : (data && data.rows) || [];
-    return Array.isArray(rows) && rows.length > 0;
+    const d = await loadSlateSummary();
+    const sports = (d && d.sports) || {};
+    const key = String(sport || "").trim().toLowerCase();
+    const n = Number(sports[key] && sports[key].rows);
+    return Number.isFinite(n) && n > 0;
   } catch (_) {
     return false;
   }
@@ -4334,6 +4348,51 @@ async function refreshStatus() {
   if (typeof window.applyHomeSkewBanner === "function") {
     window.applyHomeSkewBanner(d);
   }
+}
+
+function applySlateSummary(d) {
+  const sports = (d && d.sports) || {};
+  const ids = [
+    "nba", "nba1h", "nba1q", "cbb", "wcbb", "cfb", "cfb1h",
+    "nhl", "nhl1p", "soccer", "mlb", "nfl", "nfl1q", "nfl1h",
+    "tennis", "golf", "wnba", "wnba1h", "wnba1q", "combined",
+  ];
+  const nOf = (key) => {
+    const v = sports[key] && sports[key].rows;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : 0;
+  };
+  for (const id of ids) {
+    const card = document.getElementById(`sc-${id}`);
+    if (!card) continue;
+    let el = document.getElementById(`sc-${id}-count`);
+    if (!el) {
+      el = document.createElement("div");
+      el.id = `sc-${id}-count`;
+      el.className = "scard-count";
+      card.appendChild(el);
+    }
+    const n = id === "combined" ? (Number(d && d.combined_rows) || 0) : nOf(id);
+    el.textContent = n > 0 ? `${n.toLocaleString()} props` : "";
+  }
+}
+
+async function loadSlateSummary() {
+  if (window.__slateSummaryPromise) return window.__slateSummaryPromise;
+  window.__slateSummaryPromise = (async () => {
+    try {
+      const res = await fetch("/api/slate-summary", { cache: "no-store" });
+      if (!res.ok) return null;
+      const d = await res.json();
+      window.SLATE_SUMMARY = d;
+      applySlateSummary(d);
+      return d;
+    } catch (e) {
+      console.warn("slate-summary:", e);
+      return null;
+    }
+  })();
+  return window.__slateSummaryPromise;
 }
 setInterval(refreshStatus, 60000);
 refreshStatus();
@@ -4819,19 +4878,6 @@ function pickPrimaryLineRows(rows) {
   return Array.from(out.values());
 }
 
-async function fetchTopEdgesSportRows(sport) {
-  const id = String(sport || "").toLowerCase();
-  try {
-    let res = await fetch(`/api/slate-sport/${encodeURIComponent(id)}`, { cache: "no-store" });
-    if (!res.ok) res = await fetch(`slate_sport_${id}.json`, { cache: "no-store" });
-    if (!res.ok) return [];
-    const d = await res.json();
-    return Array.isArray(d.rows) ? d.rows : [];
-  } catch (_) {
-    return [];
-  }
-}
-
 function pickFromTopEdgesSportRow(row, sportLabel) {
   if (!row || typeof row !== "object") return null;
   const l5o = row.l5_over != null ? row.l5_over : row.last5_over;
@@ -4857,18 +4903,28 @@ async function loadTopEdgesSportPool() {
   if (_topEdgesPoolPromise) return _topEdgesPoolPromise;
   _topEdgesPoolPromise = (async () => {
     const pool = [];
-    const candidates = ["wnba", "mlb", "soccer", "tennis"];
-    const sports = candidates.filter((sp) => homeSportIsActive(sp.toUpperCase()));
-    if (sports.length) {
-      await Promise.all(sports.map(async (sp) => {
-        const rows = await fetchTopEdgesSportRows(sp);
-        for (const r of rows) {
-          const p = pickFromTopEdgesSportRow(r, sp.toUpperCase());
-          if (p && p.player && p.prop) pool.push(p);
-        }
-      }));
+    let rows = [];
+    try {
+      const res = await fetch("/api/slate-highlights", { cache: "no-store" });
+      if (res.ok) {
+        const d = await res.json();
+        rows = Array.isArray(d.rows) ? d.rows : [];
+      }
+    } catch (e) {
+      console.warn("slate-highlights:", e);
+    }
+    for (const r of rows) {
+      const sport = String((r && r.sport) || "").toUpperCase();
+      if (sport && !homeSportIsActive(sport)) continue;
+      const p = pickFromTopEdgesSportRow(r, sport);
+      if (p && p.player && p.prop) pool.push(p);
     }
     TOP_EDGES_POOL = pool;
+    if (!SLATE_CARDS_POPULATED && pool.length) {
+      ALL_SLATE = pool;
+      SLATE_CARDS_POPULATED = true;
+      try { renderStreaks(); } catch (e) { console.warn("renderStreaks:", e); }
+    }
     renderEdges();
     return pool;
   })();
@@ -6391,37 +6447,12 @@ function sortSlateDynamic(sport, key) {
   scheduleRenderSlateTable(sport);
 }
 
-// Keep edge/streak sections populated; warm only the default sport (lazy-load others on tab open).
-// Defer full /api/slate (multi-MB) until idle — sport table uses /api/slate-sport first.
+// Home first paint: summary counts only. A full board loads when its card opens.
 (function bootHomeSlateUi() {
   try {
     injectSlatePlatformButtons();
     injectSlateL5Buttons();
-    (async function () {
-      let sport = getDefaultBootSlateSport();
-      try {
-        sport = await resolveBootSlateSport();
-      } catch (_) {}
-      fetchSlateSport(sport);
-      await autoOpenBootSlatePanel();
-    })();
-    const warmFullSlate = () => {
-      try {
-        loadSlateData().catch((e) => console.warn("deferred loadSlateData:", e));
-      } catch (e2) {
-        console.warn("deferred loadSlateData:", e2);
-      }
-    };
-    const skipHeavyCombinedSlate =
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
-    if (!skipHeavyCombinedSlate) {
-      if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(warmFullSlate, { timeout: 4000 });
-      } else {
-        window.setTimeout(warmFullSlate, 2500);
-      }
-    }
+    loadSlateSummary();
   } catch (e) {
     console.error("home slate UI boot:", e);
   }
@@ -6627,7 +6658,7 @@ function sortSlateDynamic(sport, key) {
 </script>
 
 <script src="/static/game-lines-board.js?v=20261130home1"></script>
-<script src="/static/props-board.js?v=20261205golf1"></script>
+<script src="/static/props-board.js?v=20261210lazy1"></script>
 
 <script>
 (function initHomeDeepLink() {

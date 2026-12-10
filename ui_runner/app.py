@@ -6552,12 +6552,202 @@ def api_slate():
         return jsonify({"error": str(e), "picks": []}), 500
 
 
-# ──────────────────────────────────────────────────────────────────────────────
-# API: Full per-sport slate from combined Excel (openpyxl, no pandas needed)
-# ──────────────────────────────────────────────────────────────────────────────
+# Home page cards and Top Edges. Counts and a small L5 subset — not full boards.
+_HOME_HIGHLIGHT_SPORTS = frozenset({"wnba", "mlb", "soccer", "tennis"})
+_SLATE_HIGHLIGHT_KEYS = (
+    "player",
+    "team",
+    "opp",
+    "opp_team",
+    "prop",
+    "prop_type",
+    "pick_type",
+    "line",
+    "dir",
+    "direction",
+    "edge",
+    "abs_edge",
+    "hit_rate",
+    "l5_over",
+    "l5_under",
+    "l10_over",
+    "l10_under",
+    "last5_over",
+    "last5_under",
+    "l5_avg",
+    "season_avg",
+    "projection",
+    "def_tier",
+    "stat_def_tier",
+    "opponent_def_rank",
+    "opponent_rank",
+    "model_dir",
+    "sport",
+    "game_time",
+    "game_date",
+    "actual_series",
+    "line_series",
+    "pick_platform",
+    *(f"g{i}" for i in range(1, 11)),
+    *(f"stat_g{i}" for i in range(1, 11)),
+    *(f"line_g{i}" for i in range(1, 11)),
+)
+
+
+def _l5_hit_count(raw: Any) -> int | None:
+    """Directional L5 hits, matching the home page streakHits() scale rules."""
+    if raw is None or raw == "":
+        return None
+    if isinstance(raw, str):
+        s = raw.strip()
+        if not s:
+            return None
+        frac = re.match(r"^(\d+(?:\.\d+)?)\s*/\s*5$", s)
+        if frac:
+            return max(0, min(5, int(round(float(frac.group(1))))))
+        try:
+            raw = float(s)
+        except ValueError:
+            return None
+    try:
+        x = float(raw)
+    except (TypeError, ValueError):
+        return None
+    if math.isnan(x) or math.isinf(x):
+        return None
+    xi = int(round(x))
+    if abs(x - xi) < 1e-6 and 0 <= xi <= 5:
+        return xi
+    if 0 < x <= 1:
+        return max(0, min(5, int(round(x * 5))))
+    if 5 < x <= 100:
+        return max(0, min(5, int(round((x / 100.0) * 5))))
+    return max(0, min(5, xi))
+
+
+def _row_has_l5_side(row: dict, minimum: int = 4) -> bool:
+    over_raw = row.get("l5_over") if row.get("l5_over") is not None else row.get("last5_over")
+    under_raw = row.get("l5_under") if row.get("l5_under") is not None else row.get("last5_under")
+    over = _l5_hit_count(over_raw)
+    under = _l5_hit_count(under_raw)
+    return (over is not None and over >= minimum) or (under is not None and under >= minimum)
+
+
+def _highlight_row(row: dict, sport_key: str) -> dict:
+    slim: dict[str, Any] = {}
+    for kk in _SLATE_HIGHLIGHT_KEYS:
+        if kk not in row:
+            continue
+        cv = _slim_slate_sport_cell(kk, row[kk])
+        if cv is None:
+            continue
+        slim[kk] = cv
+    if not slim.get("sport"):
+        slim["sport"] = sport_key.upper()
+    return slim
+
+
+def _slate_summary_from_payload(payload: dict | None) -> dict:
+    """Date, generated_at, and per-sport row counts. No prop bodies."""
+    payload = payload if isinstance(payload, dict) else {}
+    sports = payload.get("sports") if isinstance(payload.get("sports"), dict) else {}
+    out_sports: dict[str, dict[str, Any]] = {}
+    combined = 0
+    generated = payload.get("generated_at")
+    slate_date = payload.get("date")
+    for k, rows in sports.items():
+        key = str(k).strip().lower()
+        n = len(_filter_slate_explorer_rows(rows)) if isinstance(rows, list) else 0
+        entry: dict[str, Any] = {"rows": n}
+        if n > 0:
+            entry["date"] = slate_date
+            entry["generated_at"] = generated
+        out_sports[key] = entry
+        combined += n
+    return {
+        "date": slate_date,
+        "generated_at": generated,
+        "sports": out_sports,
+        "combined_rows": combined,
+    }
+
+
+def _slate_highlights_from_payload(payload: dict | None) -> dict:
+    """
+    Rows the home Top Edges and L5 streak sections actually render.
+
+    WNBA, MLB, soccer, and tennis only, and only when one side is L5 >= 4.
+    Full boards stay on /api/slate-sport/<sport>, loaded when a card opens.
+    """
+    payload = payload if isinstance(payload, dict) else {}
+    sports = payload.get("sports") if isinstance(payload.get("sports"), dict) else {}
+    rows_out: list[dict[str, Any]] = []
+    for k, rows in sports.items():
+        key = str(k).strip().lower()
+        if key not in _HOME_HIGHLIGHT_SPORTS or not isinstance(rows, list):
+            continue
+        for r in _filter_slate_explorer_rows(rows):
+            if not isinstance(r, dict):
+                continue
+            pt = str(r.get("pick_type") or r.get("pick") or "").strip().lower()
+            if "demon" in pt:
+                continue
+            if not _row_has_l5_side(r, 4):
+                continue
+            rows_out.append(_highlight_row(r, key))
+    return {
+        "date": payload.get("date"),
+        "generated_at": payload.get("generated_at"),
+        "sports": sorted(_HOME_HIGHLIGHT_SPORTS),
+        "rows": rows_out,
+    }
+
+
 # ──────────────────────────────────────────────────────────────────────────────
 # API: Full per-sport slate from slate_latest.json (written by pipeline)
 # ──────────────────────────────────────────────────────────────────────────────
+@app.get("/api/slate-summary")
+def api_slate_summary():
+    """Home explorer cards: date, freshness timestamp, and row counts. No prop rows."""
+
+    def _build():
+        try:
+            payload = _selected_slate_sport_payload()
+        except Exception:
+            payload = {}
+        return _slate_summary_from_payload(payload if isinstance(payload, dict) else {})
+
+    try:
+        return _gz_json_response(
+            f"slate-summary-v1:{_explorer_json_gz_bust_token()}",
+            _build,
+            ttl=60.0,
+        )
+    except Exception as e:
+        return jsonify({"error": str(e), "sports": {}, "combined_rows": 0}), 500
+
+
+@app.get("/api/slate-highlights")
+def api_slate_highlights():
+    """Small Top Edges / L5 streak payload. Does not include full sport boards."""
+
+    def _build():
+        try:
+            payload = _selected_slate_sport_payload()
+        except Exception:
+            payload = {}
+        return _slate_highlights_from_payload(payload if isinstance(payload, dict) else {})
+
+    try:
+        return _gz_json_response(
+            f"slate-highlights-v1:{_explorer_json_gz_bust_token()}",
+            _build,
+            ttl=60.0,
+        )
+    except Exception as e:
+        return jsonify({"error": str(e), "rows": []}), 500
+
+
 @app.get("/api/slate-sport")
 def api_slate_sport():
     if not (
