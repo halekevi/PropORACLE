@@ -1,0 +1,3097 @@
+{
+  "updated_at": "2026-12-10T09:43:25-05:00",
+  "harvest": {
+    "WNBA": {
+      "path": "Sports/WNBA/data/reference/pp_to_espn_id_map_wnba.csv",
+      "before": 73,
+      "harvested_new": 0,
+      "after": 73,
+      "harvest_keys": 47
+    },
+    "TENNIS": {
+      "path": "Sports/Tennis/data/reference/pp_to_espn_id_map_tennis.csv",
+      "before": 227,
+      "harvested_new": 0,
+      "after": 227,
+      "harvest_keys": 31
+    },
+    "NHL": {
+      "path": "Sports/NHL/data/reference/pp_to_nhl_id_map.csv",
+      "before": 735,
+      "harvested_new": 1,
+      "after": 736,
+      "harvest_keys": 655
+    },
+    "SOCCER": {
+      "path": "Sports/Soccer/data/reference/pp_to_espn_id_map_soccer.csv",
+      "before": 2659,
+      "harvested_new": 4,
+      "after": 2663,
+      "harvest_keys": 1718
+    },
+    "GOLF": {
+      "path": "Sports/Golf/data/reference/pp_to_espn_id_map_golf.csv",
+      "before": 0,
+      "harvested_new": 0,
+      "after": 0,
+      "harvest_keys": 0
+    }
+  },
+  "unified_rows": 7532,
+  "unified_path": "H:\\PropORACLE_main_cp\\data\\reference\\pp_player_id_map.csv",
+  "match_rates": [
+    {
+      "sport": "WNBA",
+      "n": 23,
+      "by_id": 23,
+      "by_name": 0,
+      "miss": 0,
+      "by_id_pct": 100.0,
+      "by_name_pct": 0.0,
+      "any_pct": 100.0
+    },
+    {
+      "sport": "TENNIS",
+      "n": 7,
+      "by_id": 7,
+      "by_name": 0,
+      "miss": 0,
+      "by_id_pct": 100.0,
+      "by_name_pct": 0.0,
+      "any_pct": 100.0
+    },
+    {
+      "sport": "GOLF",
+      "n": 21,
+      "by_id": 0,
+      "by_name": 0,
+      "miss": 21,
+      "by_id_pct": 0.0,
+      "by_name_pct": 0.0,
+      "any_pct": 0.0
+    },
+    {
+      "sport": "NHL",
+      "n": 540,
+      "by_id": 504,
+      "by_name": 10,
+      "miss": 26,
+      "by_id_pct": 93.33,
+      "by_name_pct": 1.85,
+      "any_pct": 95.19
+    },
+    {
+      "sport": "SOCCER",
+      "n": 2390,
+      "by_id": 1498,
+      "by_name": 16,
+      "miss": 876,
+      "by_id_pct": 62.68,
+      "by_name_pct": 0.67,
+      "any_pct": 63.35
+    }
+  ],
+  "unmatched_n": 923,
+  "unmatched": [
+    {
+      "sport": "GOLF",
+      "pp_player_id": "255012",
+      "player": "Akshay Bhatia",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "267944",
+      "player": "Si Woo Kim",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "273396",
+      "player": "Michael Brennan",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "267948",
+      "player": "Ryan Gerard",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "255033",
+      "player": "Sepp Straka",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "284270",
+      "player": "Robert MacIntyre",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "255014",
+      "player": "Jacob Bridgeman",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "255037",
+      "player": "J.J. Spaun",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "255013",
+      "player": "Chris Gotterup",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "255024",
+      "player": "Sam Burns",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "255026",
+      "player": "Keegan Bradley",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "298361",
+      "player": "Rickie Fowler",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "255029",
+      "player": "Justin Thomas",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "370119",
+      "player": "Tiger Woods",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "70184",
+      "player": "Tom Kim",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "255039",
+      "player": "Scottie Scheffler",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "338204",
+      "player": "Tom Kim",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "298362",
+      "player": "Matt Fitzpatrick",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "267953",
+      "player": "Xander Schauffele",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "255019",
+      "player": "Hideki Matsuyama",
+      "team": "PGA"
+    },
+    {
+      "sport": "GOLF",
+      "pp_player_id": "255028",
+      "player": "Cameron Young",
+      "team": "PGA"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372533",
+      "player": "Auston Matthews + Timo Meier",
+      "team": "TOR/NJ"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "364314",
+      "player": "Jack Hughes + Jason Robertson",
+      "team": "NJ/DAL"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "353445",
+      "player": "Alex DeBrincat + Auston Matthews",
+      "team": "DET/TOR"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372532",
+      "player": "Luke Hughes + Alex Laferriere",
+      "team": "NJ/LA"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372531",
+      "player": "Luke Evangelista + Adrian Kempe",
+      "team": "NJ/LA"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372536",
+      "player": "Jason Robertson + Jack Hughes",
+      "team": "DAL/NJ"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372539",
+      "player": "Adrian Kempe + Luke Hughes",
+      "team": "LA/NJ"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "367945",
+      "player": "Macklin Celebrini + Timo Meier",
+      "team": "SJ/NJ"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372530",
+      "player": "Viktor Arvidsson + Auston Matthews",
+      "team": "DET/TOR"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "362366",
+      "player": "Jack Hughes + Macklin Celebrini",
+      "team": "NJ/SJ"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372550",
+      "player": "Daniil Tarasov + Connor Hellebuyck",
+      "team": "DET/NJ"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372524",
+      "player": "Timo Meier + Alex DeBrincat",
+      "team": "NJ/DET"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "367939",
+      "player": "Alex DeBrincat + Timo Meier",
+      "team": "DET/NJ"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372538",
+      "player": "Nico Hischier + Luke Evangelista",
+      "team": "NJ"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372553",
+      "player": "Ben Steeves",
+      "team": "NJ"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372540",
+      "player": "Quinton Byfield + William Nylander",
+      "team": "LA/TOR"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372537",
+      "player": "Mikko Rantanen + Artemi Panarin",
+      "team": "DAL/LA"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372526",
+      "player": "Wyatt Johnston + Adrian Kempe",
+      "team": "DAL/LA"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372534",
+      "player": "John Tavares + Alex Laferriere",
+      "team": "TOR/LA"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372554",
+      "player": "Jake Oettinger + Sergei Bobrovsky",
+      "team": "DAL/TOR"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372525",
+      "player": "Auston Matthews + Wyatt Johnston",
+      "team": "TOR/DAL"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372582",
+      "player": "Darcy Kuemper + Yaroslav Askarov",
+      "team": "LA/SJ"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372527",
+      "player": "Adrian Kempe + Alex Laferriere",
+      "team": "LA"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372528",
+      "player": "Alex Laferriere + Artemi Panarin",
+      "team": "LA"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372529",
+      "player": "Artemi Panarin + Macklin Celebrini",
+      "team": "LA/SJ"
+    },
+    {
+      "sport": "NHL",
+      "pp_player_id": "372535",
+      "player": "Adrian Kempe + Will Smith",
+      "team": "LA/SJ"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335811",
+      "player": "Mohammed Al Dossary",
+      "team": "ABHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "218723",
+      "player": "Bernard Mensah",
+      "team": "RIYADH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "342447",
+      "player": "Georges-K\u00e9vin N'Koudou",
+      "team": "ABHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "210545",
+      "player": "Milan Borjan",
+      "team": "RIYADH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "333238",
+      "player": "Trezeguet",
+      "team": "RIYADH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "342690",
+      "player": "Mateo Borrell",
+      "team": "ABHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "337432",
+      "player": "Kader Keita",
+      "team": "RIYADH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335823",
+      "player": "Abdulbasit Hindi",
+      "team": "ABHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "369208",
+      "player": "Fl\u00e1vio",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "281372",
+      "player": "Anthony Moris",
+      "team": "KHALEEJ"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "357784",
+      "player": "Yaseen Barnawi",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "333657",
+      "player": "Mohammed Al Hasawi",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "333038",
+      "player": "Ahmed Abdu",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "333039",
+      "player": "Th\u00e9o Bongonda",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "332821",
+      "player": "Christian Bassogog",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335720",
+      "player": "Abdulrahman Al Sharif",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "333040",
+      "player": "Andr\u00e9-Jordy Ella",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "332230",
+      "player": "Angelo Fulgini",
+      "team": "KHALEEJ"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "289051",
+      "player": "Abdoulie Mboge",
+      "team": "KHALEEJ"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "333043",
+      "player": "Andrei Girotto",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335718",
+      "player": "Ayman Fallatah",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "333191",
+      "player": "Kiki Kouyat\u00e9",
+      "team": "KHALEEJ"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "298296",
+      "player": "Raed Al Shanqiti",
+      "team": "KHALEEJ"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "333845",
+      "player": "Khalid Al Harbi",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "341807",
+      "player": "Hussain Al Zarie",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "258622",
+      "player": "Majed Kanabah",
+      "team": "KHALEEJ"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "369426",
+      "player": "Mohammed Al Shammari",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "298593",
+      "player": "Thamer Al Khaibri",
+      "team": "KHALEEJ"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "333855",
+      "player": "Ali Al Shaafi",
+      "team": "KHALEEJ"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "315581",
+      "player": "Bader Munshi",
+      "team": "KHALEEJ"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "354341",
+      "player": "Saud Haddad",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "349655",
+      "player": "Abdulrahman Al Safari",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "298590",
+      "player": "Hussain Al Eissa",
+      "team": "KHALEEJ"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "289875",
+      "player": "Hamad Al Jayzani",
+      "team": "KHALEEJ"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "338057",
+      "player": "Mohammed Al Shanqiti",
+      "team": "FAISALY"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250865",
+      "player": "Luca Basceanu",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248822",
+      "player": "Assad Al Hamlawi",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335692",
+      "player": "Simon Elisor",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248587",
+      "player": "Stefan Baiaram",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250852",
+      "player": "Steven Nsimba",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250857",
+      "player": "David Matei",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335277",
+      "player": "Marc Gual",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "330157",
+      "player": "Oiva Jukkola",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248584",
+      "player": "Alexandru Cic\u00e2ldau",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "252691",
+      "player": "Azamat Tuyakbayev",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250875",
+      "player": "Tudor Baluta",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "251951",
+      "player": "Ismail Bekbolat",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "330966",
+      "player": "Mansur Birkurmanov",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "251949",
+      "player": "Erkin Tapalov",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "251955",
+      "player": "Olzhas Baybek",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250853",
+      "player": "Alexandru Cretu",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "296329",
+      "player": "Jaakko Oksanen",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "251944",
+      "player": "Adilet Sadybekov",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "251945",
+      "player": "Aleksandr Mrynskiy",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "266112",
+      "player": "Adrian Rus",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248586",
+      "player": "Nicusor Bancu",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "330156",
+      "player": "Mukhamedali Abish",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "252110",
+      "player": "Damir Kasabulat",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250893",
+      "player": "Nikola Stevanovic",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250870",
+      "player": "Oleksandr Romanchuk",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "252109",
+      "player": "Aleksandr Martynovich",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "251953",
+      "player": "Lev Kurgin",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "251946",
+      "player": "Aleksandr Shirobokov",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "272094",
+      "player": "Lu\u00eds Mata",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "266115",
+      "player": "Monday Etim",
+      "team": "U CRAIOVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "369427",
+      "player": "Karim Makhametzhan",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "252114",
+      "player": "Edmilson",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335276",
+      "player": "Gustavo Mendon\u00e7a",
+      "team": "KAIRAT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "182734",
+      "player": "Fashion Sakala",
+      "team": "FAYHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "337672",
+      "player": "Darwin N\u00fa\u00f1ez",
+      "team": "DIRIYAH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "216394",
+      "player": "Orlando Mosquera",
+      "team": "FAYHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "332786",
+      "player": "Nikola Vasilj",
+      "team": "DIRIYAH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "332784",
+      "player": "Ga\u00ebtan Laborde",
+      "team": "DIRIYAH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "332785",
+      "player": "Clayton Diandy",
+      "team": "DIRIYAH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "337673",
+      "player": "Adil Boulbina",
+      "team": "DIRIYAH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343547",
+      "player": "Lovro Chelfi",
+      "team": "DIRIYAH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "337671",
+      "player": "Enzo Millot",
+      "team": "DIRIYAH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "336503",
+      "player": "Mouath Al Habib",
+      "team": "FAYHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "256792",
+      "player": "Al Hussain Boulahrech",
+      "team": "FAYHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "256791",
+      "player": "Abdulhadi Al Harajin",
+      "team": "FAYHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "274901",
+      "player": "Alfa Semedo",
+      "team": "FAYHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "295625",
+      "player": "Danyal Aqeel Al Habeeb",
+      "team": "FAYHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335643",
+      "player": "Taher Wadi",
+      "team": "DIRIYAH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "258150",
+      "player": "Mansor Al Beshe",
+      "team": "FAYHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335623",
+      "player": "Fahad Majed Alhubayshi",
+      "team": "FAYHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335642",
+      "player": "Mohamed Hameran",
+      "team": "DIRIYAH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "271028",
+      "player": "Ahmed Bamasud",
+      "team": "FAYHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343261",
+      "player": "Turki Al Jaadi",
+      "team": "FAYHA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "340540",
+      "player": "Hussain Al Sibyani",
+      "team": "DIRIYAH"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "214900",
+      "player": "Colin Coosemans",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "253227",
+      "player": "Ionut Radu",
+      "team": "CELTA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "285651",
+      "player": "Slawomir Abramowicz",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "295012",
+      "player": "Andrews Tetteh",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "301001",
+      "player": "Adriano Jagusic",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335384",
+      "player": "Elmin Rastoder",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "264120",
+      "player": "Cyriel Dessers",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "264123",
+      "player": "Vicente Taborda",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "247997",
+      "player": "Facundo Pellistri",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "338020",
+      "player": "Iason Nempis",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "331576",
+      "player": "Kings Kangwa",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335391",
+      "player": "Panagiotis Biniaris",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "329349",
+      "player": "\u00c9tienne Camara",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "285659",
+      "player": "Sotiris Terzis",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335400",
+      "player": "Triantafyllos Tsapras",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "264121",
+      "player": "Davide Calabria",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248009",
+      "player": "Pedro Chirivella",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "295015",
+      "player": "Sotiris Kontouris",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "247996",
+      "player": "Erik Palmer-Brown",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "301638",
+      "player": "Giorgos Katris",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350694",
+      "player": "Anass Salah-Eddine",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "329999",
+      "player": "Rick van Drongelen",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "247999",
+      "player": "Georgios Kyriakopoulos",
+      "team": "PANATHINAIKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350663",
+      "player": "Gustav Engvall",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350710",
+      "player": "Ioannis Pittas",
+      "team": "CSKA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350662",
+      "player": "Piotr Parzyszek",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350713",
+      "player": "Jo\u00ebl Zwarts",
+      "team": "CSKA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350716",
+      "player": "Andrey Yordanov",
+      "team": "CSKA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350655",
+      "player": "Petteri Pennanen",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350709",
+      "player": "Stefano Sensi",
+      "team": "CSKA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350992",
+      "player": "Ayman Aiki",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350708",
+      "player": "Barry Cotter",
+      "team": "CSKA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350867",
+      "player": "Samuel Pasanen",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350652",
+      "player": "Tommi Jyry",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350711",
+      "player": "James Eto'o",
+      "team": "CSKA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350650",
+      "player": "Bob Armah",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350656",
+      "player": "Julius Eskesen",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350660",
+      "player": "Joslyn Luyeye-Lutumba",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350707",
+      "player": "Max Ebong",
+      "team": "CSKA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350717",
+      "player": "Mohamed Brahimi",
+      "team": "CSKA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350865",
+      "player": "Niilo Kujasalo",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350712",
+      "player": "Tamimou Ouorou",
+      "team": "CSKA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350657",
+      "player": "Valent\u00edn Gasc",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350720",
+      "player": "Dinis Almeida",
+      "team": "CSKA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350868",
+      "player": "Rasmus Tikkanen",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350648",
+      "player": "Saku Savolainen",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350861",
+      "player": "Teodor Ivanov",
+      "team": "CSKA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350719",
+      "player": "Catalin Itu",
+      "team": "CSKA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350864",
+      "player": "Arttu L\u00f6tj\u00f6nen",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350866",
+      "player": "Taneli H\u00e4m\u00e4l\u00e4inen",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350667",
+      "player": "Akseli Puukko",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "356366",
+      "player": "Pastor",
+      "team": "CSKA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "351016",
+      "player": "Saku Heiskanen",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "352864",
+      "player": "Arttu Heinonen",
+      "team": "KUPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350767",
+      "player": "Anton\u00edn Rusek",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350764",
+      "player": "Lamin Jawo",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350771",
+      "player": "Garang Kuol",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350763",
+      "player": "Saidou Alioum",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350761",
+      "player": "Dominik Holly",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350765",
+      "player": "Jan Suchan",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350768",
+      "player": "Matej Polidar",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350778",
+      "player": "Vakhtang Tchanturishvili",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350770",
+      "player": "Sebastian Nebyla",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350782",
+      "player": "Filip Zorvan",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350775",
+      "player": "Martin Cedidla",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350774",
+      "player": "Richard Sedl\u00e1cek",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350785",
+      "player": "Nemanja Tekijaski",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350773",
+      "player": "Nelson Okeke",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350783",
+      "player": "Roman Hor\u00e1k",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350762",
+      "player": "Filip Nov\u00e1k",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350766",
+      "player": "Jir\u00ed Sl\u00e1ma",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350779",
+      "player": "Jan Chramosta",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "353223",
+      "player": "David Nykr\u00edn",
+      "team": "JABLONEC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "265290",
+      "player": "Viktor Dadason",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335903",
+      "player": "Geovanni Vianney Ndjee",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "337628",
+      "player": "Thapelo Maseko",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "161523",
+      "player": "Mohamed Elyounoussi",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350678",
+      "player": "Beckham Castro",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350674",
+      "player": "Dereck Moncada",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350671",
+      "player": "Elias Pihlstr\u00f6m",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350295",
+      "player": "Albian Ajeti",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248543",
+      "player": "Anto Grgic",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248106",
+      "player": "Junnosuke Suzuki",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248087",
+      "player": "Thomas Delaney",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248826",
+      "player": "Ezgjan Alioski",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335316",
+      "player": "Felix Beijmo",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248079",
+      "player": "Rodrigo Huescas",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248551",
+      "player": "Uran Bislimi",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248081",
+      "player": "William Clem",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "161359",
+      "player": "Birger Meling",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248832",
+      "player": "Yanis Cimignani",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "351011",
+      "player": "Ahmed Kendouci",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350298",
+      "player": "Bekhruz Karimov",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "351025",
+      "player": "Hunor N\u00e9meth",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "253345",
+      "player": "Antonios Papadopoulos",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350672",
+      "player": "Joel Bichsel",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "351013",
+      "player": "Gjan Ajdin",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "336103",
+      "player": "Henrik Haraldsen",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335902",
+      "player": "Gunnar Olsen",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335905",
+      "player": "Marvin Nasnas",
+      "team": "K\u00d8BENHAVN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350675",
+      "player": "Damian Kelvin",
+      "team": "LUGANO"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "368873",
+      "player": "Arman Nersesyan",
+      "team": "ARARAT-ARMENIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335693",
+      "player": "Arayik Eloyan",
+      "team": "ARARAT-ARMENIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335749",
+      "player": "Artur Serobyan",
+      "team": "ARARAT-ARMENIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335699",
+      "player": "Zhirayr Shaghoyan",
+      "team": "ARARAT-ARMENIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335695",
+      "player": "Armen Ambartsumyan",
+      "team": "ARARAT-ARMENIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335691",
+      "player": "Alwyn Tera",
+      "team": "ARARAT-ARMENIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335688",
+      "player": "Edgar Grigoryan",
+      "team": "ARARAT-ARMENIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335690",
+      "player": "Karen Muradyan",
+      "team": "ARARAT-ARMENIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335748",
+      "player": "Maxence Carlier",
+      "team": "ARARAT-ARMENIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335697",
+      "player": "Kamo Hovhannisyan",
+      "team": "ARARAT-ARMENIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335689",
+      "player": "Alexandros Malis",
+      "team": "ARARAT-ARMENIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "344681",
+      "player": "Juan Balanta",
+      "team": "ARARAT-ARMENIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "344447",
+      "player": "Benny",
+      "team": "ARARAT-ARMENIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248136",
+      "player": "B\u00e5rd Finne",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248144",
+      "player": "Julian Laegreid",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248152",
+      "player": "Ulrik Mathisen",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "300967",
+      "player": "Kristall Ingason",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248142",
+      "player": "Joachim Soltvedt",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "330291",
+      "player": "Kristian Eriksen",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248137",
+      "player": "Eggert Gudmundsson",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248624",
+      "player": "Jonas Torsvik",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350890",
+      "player": "Leo Cornic",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248293",
+      "player": "Fredrik Knudsen",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350792",
+      "player": "Neraysho Kasanwirjo",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335265",
+      "player": "Brage Haugen",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "255439",
+      "player": "Vetle Dragsnes",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248149",
+      "player": "Niklas Jensen Wassberg",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335998",
+      "player": "Chinedu Cyprain Ononogbo",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "336168",
+      "player": "Sondre Vindenes",
+      "team": "BRANN"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "176417",
+      "player": "Konstantinos Fortounis",
+      "team": "OLYMPIAKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "360330",
+      "player": "Paschalis Toufakis",
+      "team": "OLYMPIAKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "276720",
+      "player": "Zan-Luk Leban",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248537",
+      "player": "Armandas Kucys",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343196",
+      "player": "Blaz Kramer",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "301022",
+      "player": "Svit Seslar",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334844",
+      "player": "Benjamin Verbic",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "330155",
+      "player": "Veton Tusha",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248540",
+      "player": "Mario Kvesic",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343212",
+      "player": "Christos Filis",
+      "team": "OLYMPIAKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "202882",
+      "player": "Mark Zabukovnik",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248863",
+      "player": "Milot Avdyli",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335278",
+      "player": "Matic Ivansek",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "344091",
+      "player": "Luka Ticic",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248852",
+      "player": "Darko Hrka",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343206",
+      "player": "Nayair Tiknizyan",
+      "team": "OLYMPIAKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248870",
+      "player": "Lukasz Bejger",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343210",
+      "player": "Zinedin Smajlovic",
+      "team": "OLYMPIAKOS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334837",
+      "player": "Alpha Diounkou",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334839",
+      "player": "Leon\u00e1rdo Ko\u00fatris",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334842",
+      "player": "Pijus Sirvys",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "277598",
+      "player": "Dejan Suhovrsnik",
+      "team": "CELJE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "254428",
+      "player": "Abdulrahman Taiwo",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350689",
+      "player": "Muhammed Badamosi",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350688",
+      "player": "Salah-Eddine Oulad",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350878",
+      "player": "Coli Saco",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "256595",
+      "player": "Ahmed Ankrah",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350877",
+      "player": "Antonijs Cernomordijs",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350684",
+      "player": "Baba Musah",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350686",
+      "player": "Raki Aouani",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350681",
+      "player": "Andr\u00e9s Salazar",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350687",
+      "player": "Orlando Galo",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350680",
+      "player": "Raivis Jurkovskis",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350679",
+      "player": "Maksims Tonisevs",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "351024",
+      "player": "Karl Wassom",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350683",
+      "player": "Emmanuel Maviram",
+      "team": "RIGA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250779",
+      "player": "Adriano Bertaccini",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "337652",
+      "player": "Tawfik Bentayeb",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "329193",
+      "player": "Danylo Sikan",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "336471",
+      "player": "Marten Winkler",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335457",
+      "player": "Jayden Onia-Seke",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248516",
+      "player": "Tristan Degreef",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "214107",
+      "player": "Mario Stroeykens",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335455",
+      "player": "Luk\u00e1s Ambros",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248495",
+      "player": "Enric Llansana",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "330982",
+      "player": "Oliver Antman",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250772",
+      "player": "Ali Maamar",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "214105",
+      "player": "Killian Sardella",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "249788",
+      "player": "Ludwig Augustinsson",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343195",
+      "player": "Oleg Reabciuk",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "354402",
+      "player": "Valentin L\u00e4ssig",
+      "team": "HOFFENHEIM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248506",
+      "player": "Marco Kana",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335456",
+      "player": "Noah Kalonji",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "360446",
+      "player": "Jykese Fields",
+      "team": "HOFFENHEIM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343193",
+      "player": "Romeo Aman\u00e9",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "329194",
+      "player": "Joshua-Williame Nga Kana",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335458",
+      "player": "Noa Cobiella",
+      "team": "ANDERLECHT"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "254940",
+      "player": "Jones El Abdellaoui",
+      "team": "CELTA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335518",
+      "player": "Stanley Iheanacho",
+      "team": "MIDTJYLLAND"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "306015",
+      "player": "Julius Emefile",
+      "team": "MIDTJYLLAND"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "253384",
+      "player": "Kike G\u00f3mez",
+      "team": "RED IMPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "296590",
+      "player": "Mikael Uhre",
+      "team": "MIDTJYLLAND"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "214221",
+      "player": "Denil Castillo",
+      "team": "MIDTJYLLAND"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350896",
+      "player": "Mileta Rajovic",
+      "team": "MIDTJYLLAND"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "263880",
+      "player": "Philip Billing",
+      "team": "MIDTJYLLAND"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248456",
+      "player": "Friday Etim",
+      "team": "MIDTJYLLAND"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248457",
+      "player": "Cho Gue-Sung",
+      "team": "MIDTJYLLAND"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "336489",
+      "player": "Kjell W\u00e4tjen",
+      "team": "MIDTJYLLAND"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350791",
+      "player": "Yussef Flalhi Idrissi",
+      "team": "RED IMPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "252117",
+      "player": "Martin Erlic",
+      "team": "MIDTJYLLAND"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "229076",
+      "player": "Pedro Bravo",
+      "team": "MIDTJYLLAND"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "256133",
+      "player": "Nano",
+      "team": "RED IMPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "266097",
+      "player": "Graeme Torrilla",
+      "team": "RED IMPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350646",
+      "player": "Andreas Maxs\u00f8",
+      "team": "MIDTJYLLAND"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "267034",
+      "player": "Joe",
+      "team": "RED IMPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350793",
+      "player": "Julliani Eersteling",
+      "team": "RED IMPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350787",
+      "player": "Gabri Cardozo",
+      "team": "RED IMPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "266096",
+      "player": "Christian Rutjens",
+      "team": "RED IMPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "352610",
+      "player": "Nico Pinto",
+      "team": "RED IMPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "214226",
+      "player": "Mads Bech",
+      "team": "MIDTJYLLAND"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "252129",
+      "player": "Lee Casciaro",
+      "team": "RED IMPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "352609",
+      "player": "Manuel Toledano",
+      "team": "RED IMPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "257260",
+      "player": "Ethan Britto",
+      "team": "RED IMPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "265480",
+      "player": "Toni Garc\u00eda",
+      "team": "RED IMPS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "264834",
+      "player": "Dion Beljo",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334741",
+      "player": "Smail Prevljak",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "228958",
+      "player": "Mousa Al Tamari",
+      "team": "RENNES"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "264832",
+      "player": "Arb\u00ebr Hoxha",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343198",
+      "player": "Iker Almena",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "221548",
+      "player": "Lukas Kacavenda",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "264839",
+      "player": "Mateo Lisica",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "263947",
+      "player": "Miha Zajc",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343283",
+      "player": "Kirill Kravtsov",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "264842",
+      "player": "Matteo P\u00e9rez Vinl\u00f6f",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "264844",
+      "player": "Scott McKenna",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "272185",
+      "player": "Niko Galesic",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "214894",
+      "player": "Josip Misic",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "264841",
+      "player": "Moris Valincic",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "331757",
+      "player": "Stjepan Radeljic",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "264845",
+      "player": "Sergi Dom\u00ednguez",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "264833",
+      "player": "Bruno Goda",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "277021",
+      "player": "Noa Mikic",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "372521",
+      "player": "Jona Benkotic",
+      "team": "DINAMO ZAGREB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "213479",
+      "player": "Mirko Ivanic",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "249204",
+      "player": "Marko Arnautovic",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335678",
+      "player": "Osman Bukari",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250476",
+      "player": "Vladimir Lucic",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335781",
+      "player": "Amiran Dzagania",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "330160",
+      "player": "Mohamed Abu Fani",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335680",
+      "player": "Loizos Loizou",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250475",
+      "player": "Vasilije Kostov",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "249436",
+      "player": "Aleksandar Katai",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "213481",
+      "player": "Rade Krunic",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250472",
+      "player": "Mahmudu Bajo",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "330965",
+      "player": "Matej Gashtarov",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335786",
+      "player": "Nikoloz Dadiani",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350755",
+      "player": "Giorgi Kobuladze",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350886",
+      "player": "Jean-Marc Tiboue",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350743",
+      "player": "Jemali-Giorgi Jinjolava",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350665",
+      "player": "Yuta Nakayama",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335776",
+      "player": "Zviad Natchkebia",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "330964",
+      "player": "Dimitrije Saric",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "249437",
+      "player": "Milos Veljkovic",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335785",
+      "player": "Giorgi Kutsia",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350752",
+      "player": "Bakar Kardava",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "213480",
+      "player": "Timi Max Elsnik",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335780",
+      "player": "Nika Sikharulashvili",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "265293",
+      "player": "Franklin Tebo Uchenna",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "332213",
+      "player": "Eldar Kuliiev",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "353201",
+      "player": "Kim Ye-Geon",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "331738",
+      "player": "Derrick Luckassen",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350757",
+      "player": "Vahid Selimovic",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335779",
+      "player": "Aleksandre Amisulashvili",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350884",
+      "player": "Daniel Kvartskhava",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335686",
+      "player": "Muhammed Cham",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350882",
+      "player": "Lado Chikhradze",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "354767",
+      "player": "Ibrahim Alhassan",
+      "team": "IBERIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335681",
+      "player": "Kristiyan Balov",
+      "team": "CRVENA ZVEZDA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "368351",
+      "player": "Michal Perchel",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "301017",
+      "player": "Kajetan Szmyt",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "330973",
+      "player": "Jeremy Agbonifo",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "266310",
+      "player": "Youssuf Sylla",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248432",
+      "player": "Jes\u00fas Imaz",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "265487",
+      "player": "Kamil J\u00f3zwiak",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343209",
+      "player": "Aleksandar Cirkovic",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250848",
+      "player": "Norbert Wojtuszek",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343202",
+      "player": "Hampus Finndell",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250784",
+      "player": "Bartlomiej Wdowik",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248437",
+      "player": "Taras Romanczuk",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335782",
+      "player": "Apostolos Konstantopoulos",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "357469",
+      "player": "George King",
+      "team": "PALACE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "250850",
+      "player": "Yuki Kobayashi",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "249626",
+      "player": "Dusan Stojinovic",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335778",
+      "player": "Guilherme Mont\u00f3ia",
+      "team": "JAGIELLONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "372067",
+      "player": "Charlie Walker-Smith",
+      "team": "PALACE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "368243",
+      "player": "Nathanael James Kalembo",
+      "team": "PALACE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248536",
+      "player": "Zahi Ahmed",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343285",
+      "player": "Adri\u00e1n Ugarriza",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334788",
+      "player": "Igor Zlatanovic",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334793",
+      "player": "Javon East",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335622",
+      "player": "Jonas Malede",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334801",
+      "player": "Muhammad Abu Rumi",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "242919",
+      "player": "Stefano Turco",
+      "team": "JUVENTUS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "248521",
+      "player": "Amir Ganah",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334783",
+      "player": "Amit Ohana",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "249531",
+      "player": "Mohammad Kna'an",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334803",
+      "player": "Niv Yehoshua",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334776",
+      "player": "Miguel V\u00edtor",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334786",
+      "player": "Djibril Diop",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334811",
+      "player": "Matan Baltaxa",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334790",
+      "player": "Guy Mizrahi",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334782",
+      "player": "Itay Rotman",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "334805",
+      "player": "Ofir Davidzada",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343197",
+      "player": "Idan Nachmias",
+      "team": "H BE'ER SHEVA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350668",
+      "player": "Juan C\u00e1mara",
+      "team": "INTER CLUB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "351041",
+      "player": "Faysal Chouaib",
+      "team": "INTER CLUB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "372196",
+      "player": "Marcos Pach\u00f3n",
+      "team": "GETAFE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "351043",
+      "player": "Souleymane Sidib\u00e9",
+      "team": "INTER CLUB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "149100",
+      "player": "Djen\u00e9 Dakonam",
+      "team": "GETAFE"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350971",
+      "player": "V\u00edctor Alonso",
+      "team": "INTER CLUB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "354422",
+      "player": "Alex Prelado",
+      "team": "INTER CLUB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "352759",
+      "player": "Pablo Molina",
+      "team": "INTER CLUB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "356159",
+      "player": "Ammar Helac",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343214",
+      "player": "Simon Seidl",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "174114",
+      "player": "Seedy Jatta",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "174020",
+      "player": "Otar Kiteishvili",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "253348",
+      "player": "Belmin Beganovic",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343219",
+      "player": "Valmir Matoshi",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "266191",
+      "player": "Luca Weinhandl",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "329023",
+      "player": "Gizo Mamageishvili",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343215",
+      "player": "Julian Halwachs",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "253247",
+      "player": "Arjan Malic",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "343767",
+      "player": "J\u00fcrgen Heil",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "253723",
+      "player": "Emran Soglo",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "174116",
+      "player": "Jon Gorenc Stankovic",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "332357",
+      "player": "Albert Vallci",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "351018",
+      "player": "Mate Grgic",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "253350",
+      "player": "Filip R\u00f3zga",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350916",
+      "player": "Jonas Peinhart",
+      "team": "STURM"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335634",
+      "player": "Jaden Montnor",
+      "team": "OMONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "265496",
+      "player": "Muamer Tankovic",
+      "team": "OMONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "296608",
+      "player": "Sean McArdle",
+      "team": "CELTIC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335630",
+      "player": "Andronikos Kakoullis",
+      "team": "OMONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "254684",
+      "player": "Angelos Neophytou",
+      "team": "OMONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335632",
+      "player": "Lo\u00efs Diony",
+      "team": "OMONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "344022",
+      "player": "Florin Tanase",
+      "team": "OMONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "344023",
+      "player": "Luuk Brouwers",
+      "team": "OMONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "249498",
+      "player": "Mateo Maric",
+      "team": "OMONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335710",
+      "player": "Panagiotis Christoforou",
+      "team": "OMONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "301013",
+      "player": "Jure Balkovec",
+      "team": "OMONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335717",
+      "player": "Jean-K\u00e9vin Duverne",
+      "team": "OMONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "256634",
+      "player": "Christos Konstantinidis",
+      "team": "OMONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "354361",
+      "player": "Liam Kennedy",
+      "team": "CELTIC"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "266196",
+      "player": "Vladimiros Savva",
+      "team": "OMONIA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "252663",
+      "player": "Florian Wiegele",
+      "team": "PLZE\u0147"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "331022",
+      "player": "Jakub Surovc\u00edk",
+      "team": "SPARTA"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "242974",
+      "player": "Christian Zawieschitzky",
+      "team": "SALZBURG"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350870",
+      "player": "Pavle Djajic",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350691",
+      "player": "Matej Deket",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350703",
+      "player": "Ante Roguljic",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350875",
+      "player": "David Vukovic",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350701",
+      "player": "Amer Hiros",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350874",
+      "player": "Stojan Vranjes",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350696",
+      "player": "Milos Jojic",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350697",
+      "player": "Luka Juricic",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "351014",
+      "player": "Amar Milak",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350695",
+      "player": "Sandi Ogrinec",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "352877",
+      "player": "Omar Sijaric",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350873",
+      "player": "Srdjan Grahovac",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "335263",
+      "player": "Malachi Fagan-Walcott",
+      "team": "HEARTS"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "353471",
+      "player": "Branimir Cipetic",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "353151",
+      "player": "Ivan Kukavica",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350704",
+      "player": "Viktor Rogan",
+      "team": "BORAC BB"
+    },
+    {
+      "sport": "SOCCER",
+      "pp_player_id": "350698",
+      "player": "Bart Meijers",
+      "team": "BORAC BB"
+    }
+  ]
+}
