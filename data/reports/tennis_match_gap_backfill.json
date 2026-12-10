@@ -1,0 +1,39 @@
+{
+  "before": {
+    "matches": 8322,
+    "with_aces": 0,
+    "with_double_faults": 0,
+    "dates": 87,
+    "date_min": "2026-09-12",
+    "date_max": "2026-12-09",
+    "gap_dates_present": 1,
+    "gap_dates_total": 22,
+    "gap_match_rows": 16
+  },
+  "after": {
+    "matches": 11186,
+    "with_aces": 0,
+    "with_double_faults": 0,
+    "dates": 109,
+    "date_min": "2026-08-22",
+    "date_max": "2026-12-10",
+    "gap_dates_present": 20,
+    "gap_dates_total": 22,
+    "gap_match_rows": 2696
+  },
+  "added_espn_gap_entries": 1432,
+  "ace_df_field_writes": 0,
+  "sackmann_date_max": "2026-05-25",
+  "sackmann_note": "Sackmann 2026 combined file ends before the Aug\u2013Dec cache window, so aces/DF stay empty on ESPN Sep\u2013Dec rows until a newer Sackmann dump or ESPN serve stats.",
+  "gap_ranges": [
+    [
+      "2026-08-24",
+      "2026-09-11"
+    ],
+    [
+      "2026-12-07",
+      "2026-12-09"
+    ]
+  ],
+  "cache": "H:\\PropORACLE_main_cp\\Sports\\Tennis\\cache\\tennis_match_games.json"
+}
