@@ -420,10 +420,43 @@ def _mobile_www_bundle_fingerprint() -> tuple[str, bool]:
 # ── Response compression + static caching ─────────────────────────────────────
 _COMPRESSIBLE = ("text/", "application/json", "application/javascript")
 _STATIC_EXTS  = (".css", ".js", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".woff", ".woff2")
-# Versioned static URLs (?v=…) change with content — safe for a year + immutable.
+# Content-stamped URLs (?v=<static_ver>) may use a year + immutable. Manual labels
+# like ?v=20261210nba1 do NOT — browsers would keep a stale file for up to a year.
 _STATIC_VERSIONED_MAX_AGE = 31_536_000
 _STATIC_JS_CSS_MAX_AGE = 3_600
 _STATIC_ASSET_MAX_AGE = 86_400
+# relpath -> (stamp, mtime_ns, size)
+_STATIC_VER_CACHE: dict[str, tuple[str, int, int]] = {}
+
+
+def _static_relpath(filename: str) -> str:
+    rel = str(filename or "").replace("\\", "/").lstrip("/")
+    if rel.startswith("static/"):
+        rel = rel[len("static/") :]
+    return rel
+
+
+def static_ver(filename: str) -> str:
+    """Content stamp for /static URLs: changes whenever the file mtime/size changes."""
+    rel = _static_relpath(filename)
+    if not rel:
+        return _UI_BUILD_ID
+    path = STATIC_DIR / rel
+    try:
+        st = path.stat()
+    except OSError:
+        return _UI_BUILD_ID
+    cached = _STATIC_VER_CACHE.get(rel)
+    if cached and cached[1] == st.st_mtime_ns and cached[2] == st.st_size:
+        return cached[0]
+    stamp = hashlib.sha1(f"{st.st_mtime_ns}:{st.st_size}:{rel}".encode("utf-8")).hexdigest()[:12]
+    _STATIC_VER_CACHE[rel] = (stamp, st.st_mtime_ns, st.st_size)
+    return stamp
+
+
+@app.template_global("static_ver")
+def _template_static_ver(filename: str) -> str:
+    return static_ver(filename)
 
 
 def _is_static_asset_path(path: str) -> bool:
@@ -433,8 +466,14 @@ def _is_static_asset_path(path: str) -> bool:
 
 
 def _static_cache_control(path: str, args) -> str:
-    """Cache-Control for /static — overwrite Flask's default no-cache."""
-    if args.get("v"):
+    """Cache-Control for /static — overwrite Flask's default no-cache.
+
+    Year + immutable only when ?v= matches the live file stamp from static_ver().
+    Manual labels and missing/stale stamps keep a short max-age.
+    """
+    v = str(args.get("v") or "").strip()
+    rel = path[len("/static/") :] if path.startswith("/static/") else ""
+    if v and rel and v == static_ver(rel):
         return f"public, max-age={_STATIC_VERSIONED_MAX_AGE}, immutable"
     if path.endswith((".css", ".js")):
         return f"public, max-age={_STATIC_JS_CSS_MAX_AGE}"
@@ -448,7 +487,7 @@ def post_process_response(response):
         response.headers.setdefault("Access-Control-Allow-Origin", "*")
         response.headers.setdefault("Access-Control-Allow-Methods", "GET, OPTIONS")
         response.headers.setdefault("Access-Control-Allow-Headers", "*")
-    # Versioned JS/CSS (?v=) are content-addressed in the HTML; cache hard.
+    # Content-stamped ?v= may be cached hard; manual labels stay short-lived.
     # Must overwrite Flask/Werkzeug's default Cache-Control: no-cache.
     if response.status_code == 200 and _is_static_asset_path(request.path):
         response.headers["Cache-Control"] = _static_cache_control(request.path, request.args)
@@ -960,7 +999,8 @@ def _gz_json_response(key: str, build_fn, ttl: float = 300.0):
             data = _json_browser_safe(build_fn())
             raw = json.dumps(data, separators=(",", ":"), allow_nan=False).encode("utf-8")
             buf = io.BytesIO()
-            with gzip.GzipFile(mode="wb", fileobj=buf, compresslevel=6) as f:
+            # mtime=0 keeps identical payloads byte-stable → stable content ETags.
+            with gzip.GzipFile(mode="wb", fileobj=buf, compresslevel=6, mtime=0) as f:
                 f.write(raw)
             gz_bytes = buf.getvalue()
             etag = hashlib.sha1(gz_bytes).hexdigest()

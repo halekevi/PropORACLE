@@ -12,13 +12,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/static/proporacle-page-shell.css?v=20261124navlock"/>
-  <link rel="stylesheet" href="/static/light-theme-dim-overrides.css?v=20260419perf2"/>
-  <link rel="stylesheet" href="/static/site-nav-unified.css?v=20261124navlock"/>
-  <link rel="stylesheet" href="/static/site-nav-datetime.css?v=20261124navlock"/>
-  <link rel="stylesheet" href="/static/nav-mobile-shared.css?v=20260418nav"/>
-  <link rel="stylesheet" href="/static/mobile-content-width.css?v=20260924phone1"/>
-  <link rel="stylesheet" href="/static/proporacle-glass-minimal.css?v=20261121herotitle1"/>
+  <link rel="stylesheet" href="/static/proporacle-page-shell.css?v={{ static_ver('proporacle-page-shell.css') }}"/>
+  <link rel="stylesheet" href="/static/light-theme-dim-overrides.css?v={{ static_ver('light-theme-dim-overrides.css') }}"/>
+  <link rel="stylesheet" href="/static/site-nav-unified.css?v={{ static_ver('site-nav-unified.css') }}"/>
+  <link rel="stylesheet" href="/static/site-nav-datetime.css?v={{ static_ver('site-nav-datetime.css') }}"/>
+  <link rel="stylesheet" href="/static/nav-mobile-shared.css?v={{ static_ver('nav-mobile-shared.css') }}"/>
+  <link rel="stylesheet" href="/static/mobile-content-width.css?v={{ static_ver('mobile-content-width.css') }}"/>
+  <link rel="stylesheet" href="/static/proporacle-glass-minimal.css?v={{ static_ver('proporacle-glass-minimal.css') }}"/>
   <style>
     /* Match Home / Tickets shell: same bg tokens, content band, Georgia hero. */
     body.page-income {
@@ -600,7 +600,7 @@
   <script id="income-daily-data" type="application/json">{{ daily_rows | tojson }}</script>
   <script id="income-monthly-data" type="application/json">{{ sport_monthly_rows | tojson }}</script>
 
-  <script src="/static/site-nav-chrome.js?v=20260412" defer></script>
+  <script src="/static/site-nav-chrome.js?v={{ static_ver('site-nav-chrome.js') }}" defer></script>
   <script defer>
     (function () {
       let dailyRaw = JSON.parse(document.getElementById('income-daily-data').textContent || '[]');

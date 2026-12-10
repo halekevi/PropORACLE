@@ -153,7 +153,7 @@ nav.snav .live-pill,nav.snav .live-pill .live-pill-brand{text-transform:none !im
   content:'';
   width:58px;
   height:58px;
-  background:url('/static/proporacle-logo-v3.png?v=20260320b') center/contain no-repeat;
+  background:url('/static/proporacle-logo-v3.png?v={{ static_ver('proporacle-logo-v3.png') }}') center/contain no-repeat;
   filter:drop-shadow(0 0 8px rgba(212,175,55,0.45));
   flex-shrink:0;
 }
@@ -944,13 +944,13 @@ body::before{
     linear-gradient(180deg,#050505 0%,#0a0a0a 52%,#111111 100%);
 }
 </style>
-<link rel="stylesheet" href="/static/global-scrollbar.css?v=20260517platform"/>
-<link rel="stylesheet" href="/static/light-theme-dim-overrides.css?v=20260419perf2"/>
-<link rel="stylesheet" href="/static/nav-mobile-shared.css?v=20260418nav"/>
-<link rel="stylesheet" href="/static/mobile-content-width.css?v=20260924phone1"/>
-<link rel="stylesheet" href="/static/site-nav-datetime.css?v=20261124navlock"/>
-<link rel="stylesheet" href="/static/site-nav-unified.css?v=20261124navlock"/>
-<link rel="stylesheet" href="/static/proporacle-glass-minimal.css?v=20261121herotitle1"/>
+<link rel="stylesheet" href="/static/global-scrollbar.css?v={{ static_ver('global-scrollbar.css') }}"/>
+<link rel="stylesheet" href="/static/light-theme-dim-overrides.css?v={{ static_ver('light-theme-dim-overrides.css') }}"/>
+<link rel="stylesheet" href="/static/nav-mobile-shared.css?v={{ static_ver('nav-mobile-shared.css') }}"/>
+<link rel="stylesheet" href="/static/mobile-content-width.css?v={{ static_ver('mobile-content-width.css') }}"/>
+<link rel="stylesheet" href="/static/site-nav-datetime.css?v={{ static_ver('site-nav-datetime.css') }}"/>
+<link rel="stylesheet" href="/static/site-nav-unified.css?v={{ static_ver('site-nav-unified.css') }}"/>
+<link rel="stylesheet" href="/static/proporacle-glass-minimal.css?v={{ static_ver('proporacle-glass-minimal.css') }}"/>
 </head>
 <body class="page-payout">
 <!-- Liquid Glass Orbs -->
@@ -2662,7 +2662,7 @@ try{
 }catch(_e){}
 </script>
 
-<script src="/static/site-nav-chrome.js?v=20260412" defer></script>
+<script src="/static/site-nav-chrome.js?v={{ static_ver('site-nav-chrome.js') }}" defer></script>
 
 <script>
 /* Mouse-tracking glow on all glass cards */

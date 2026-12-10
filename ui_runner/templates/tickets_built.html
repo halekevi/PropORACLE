@@ -22,15 +22,15 @@
   .logo-icon{height:36px;width:auto;display:inline-block;}
   .mesh-bg,.grain-layer,.orb-1,.orb-2{pointer-events:none;}
 </style>
-<link rel="stylesheet" href="/static/proporacle-page-shell.css?v=20261124navlock"/>
-<link rel="stylesheet" href="/static/light-theme-dim-overrides.css?v=20260714theme1"/>
-<link rel="stylesheet" href="/static/site-nav-unified.css?v=20261124navlock"/>
-<link rel="stylesheet" href="/static/nav-mobile-shared.css?v=20260714theme1"/>
-<link rel="stylesheet" href="/static/site-nav-datetime.css?v=20261124navlock"/>
-<link rel="stylesheet" href="/static/tickets-built-content.css?v=20260925filterscroll"/>
-<link rel="stylesheet" href="/static/mobile-content-width.css?v=20260925filterscroll"/>
-<link rel="stylesheet" href="/static/tickets-redesign.css?v=20260714theme1"/>
-<link rel="stylesheet" href="/static/proporacle-glass-minimal.css?v=20261121herotitle1"/>
+<link rel="stylesheet" href="/static/proporacle-page-shell.css?v={{ static_ver('proporacle-page-shell.css') }}"/>
+<link rel="stylesheet" href="/static/light-theme-dim-overrides.css?v={{ static_ver('light-theme-dim-overrides.css') }}"/>
+<link rel="stylesheet" href="/static/site-nav-unified.css?v={{ static_ver('site-nav-unified.css') }}"/>
+<link rel="stylesheet" href="/static/nav-mobile-shared.css?v={{ static_ver('nav-mobile-shared.css') }}"/>
+<link rel="stylesheet" href="/static/site-nav-datetime.css?v={{ static_ver('site-nav-datetime.css') }}"/>
+<link rel="stylesheet" href="/static/tickets-built-content.css?v={{ static_ver('tickets-built-content.css') }}"/>
+<link rel="stylesheet" href="/static/mobile-content-width.css?v={{ static_ver('mobile-content-width.css') }}"/>
+<link rel="stylesheet" href="/static/tickets-redesign.css?v={{ static_ver('tickets-redesign.css') }}"/>
+<link rel="stylesheet" href="/static/proporacle-glass-minimal.css?v={{ static_ver('proporacle-glass-minimal.css') }}"/>
 {# Late override — must win over cached/critical wrap on half-screen desktops. #}
 <style id="proporacle-halfnav-fix">
 @media (min-width: 769px) {
@@ -205,9 +205,9 @@
 {{ tickets_body|safe }}
 </div>
 
-<script src="/static/tickets-redesign.js?v=20261210counts1" defer></script>
+<script src="/static/tickets-redesign.js?v={{ static_ver('tickets-redesign.js') }}" defer></script>
 
-<script src="/static/site-nav-chrome.js?v=20260412" defer></script>
+<script src="/static/site-nav-chrome.js?v={{ static_ver('site-nav-chrome.js') }}" defer></script>
 <script>
 (function(){
   // Skip cosmetic DOM passes on coarse-pointer (touch) devices.

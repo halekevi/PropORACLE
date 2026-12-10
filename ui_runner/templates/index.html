@@ -12,10 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/static/global-scrollbar.css?v=20260531scroll"/>
-<link rel="stylesheet" href="/static/light-theme-dim-overrides.css?v=20260419perf2"/>
-<link rel="stylesheet" href="/static/proporacle-mobile-schema.css?v=20260617pillgrid"/>
-<link rel="stylesheet" href="/static/my-slip.css?v=20261202live1"/>
+<link rel="stylesheet" href="/static/global-scrollbar.css?v={{ static_ver('global-scrollbar.css') }}"/>
+<link rel="stylesheet" href="/static/light-theme-dim-overrides.css?v={{ static_ver('light-theme-dim-overrides.css') }}"/>
+<link rel="stylesheet" href="/static/proporacle-mobile-schema.css?v={{ static_ver('proporacle-mobile-schema.css') }}"/>
+<link rel="stylesheet" href="/static/my-slip.css?v={{ static_ver('my-slip.css') }}"/>
 <style>
 :root{
   /* Hybrid liquid-glass palette */
@@ -1068,13 +1068,13 @@ body > nav.snav.glass-card {
 }
 
 </style>
-<link rel="stylesheet" href="/static/nav-mobile-shared.css?v=20260430schemapage"/>
-<link rel="stylesheet" href="/static/mobile-content-width.css?v=20261121slate2col"/>
-<link rel="stylesheet" href="/static/matchup-edge.css?v=20261128gameline2"/>
+<link rel="stylesheet" href="/static/nav-mobile-shared.css?v={{ static_ver('nav-mobile-shared.css') }}"/>
+<link rel="stylesheet" href="/static/mobile-content-width.css?v={{ static_ver('mobile-content-width.css') }}"/>
+<link rel="stylesheet" href="/static/matchup-edge.css?v={{ static_ver('matchup-edge.css') }}"/>
 <style id="me-hide-legend">.me-legend,.wnba-me-legend,#wnba-me-legend,[id^="me-"][id$="-legend"]{display:none!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;font-size:0!important;}</style>
-<link rel="stylesheet" href="/static/site-nav-datetime.css?v=20261124navlock"/>
-<link rel="stylesheet" href="/static/player-consistency.css?v=20261121noslices"/>
-<link rel="stylesheet" href="/static/proporacle-glass-minimal.css?v=20261121herotitle1"/>
+<link rel="stylesheet" href="/static/site-nav-datetime.css?v={{ static_ver('site-nav-datetime.css') }}"/>
+<link rel="stylesheet" href="/static/player-consistency.css?v={{ static_ver('player-consistency.css') }}"/>
+<link rel="stylesheet" href="/static/proporacle-glass-minimal.css?v={{ static_ver('proporacle-glass-minimal.css') }}"/>
 <style id="proporacle-glass-critical">
   /* Critical glass-minimal — must win even if external CSS is cached/404 */
   .mesh-bg,.grain-layer,.po-orb{display:none!important;}
@@ -2573,9 +2573,9 @@ body > nav.snav.glass-card {
   </div>
 </div>
 
-<script src="/static/site-nav-chrome.js?v=20260412" defer></script>
-<script src="/static/matchup-edge.js?v=20261128gameline2" defer></script>
-<script src="/static/top_edges_badge_board.js?v=20261210nba1" defer></script>
+<script src="/static/site-nav-chrome.js?v={{ static_ver('site-nav-chrome.js') }}" defer></script>
+<script src="/static/matchup-edge.js?v={{ static_ver('matchup-edge.js') }}" defer></script>
+<script src="/static/top_edges_badge_board.js?v={{ static_ver('top_edges_badge_board.js') }}" defer></script>
 <script>
 // ── Real PLAYER_DATA (last 10 games) ──────────────────────
 let ALL_SLATE = [];
@@ -6658,8 +6658,8 @@ function sortSlateDynamic(sport, key) {
 })();
 </script>
 
-<script src="/static/game-lines-board.js?v=20261130home1"></script>
-<script src="/static/props-board.js?v=20261210lazy1"></script>
+<script src="/static/game-lines-board.js?v={{ static_ver('game-lines-board.js') }}"></script>
+<script src="/static/props-board.js?v={{ static_ver('props-board.js') }}"></script>
 
 <script>
 (function initHomeDeepLink() {
@@ -6681,7 +6681,7 @@ function sortSlateDynamic(sport, key) {
 })();
 </script>
 
-<script src="/static/my-slip.js?v=20261202openslip1"></script>
+<script src="/static/my-slip.js?v={{ static_ver('my-slip.js') }}"></script>
 
 </body>
 </html>

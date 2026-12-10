@@ -6,14 +6,14 @@
 <script>(function(){try{var t=localStorage.getItem('proporacle-theme')||localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');document.documentElement.classList.add('light-theme');}}catch(e){}})();</script>
 <meta name="theme-color" content="#050505"/>
 <title>PropOracle — Account</title>
-<link rel="stylesheet" href="/static/global-scrollbar.css?v=20260517platform"/>
-<link rel="stylesheet" href="/static/proporacle-page-shell.css?v=20261124navlock"/>
-<link rel="stylesheet" href="/static/light-theme-dim-overrides.css?v=20260416perf"/>
-<link rel="stylesheet" href="/static/site-nav-unified.css?v=20261124navlock"/>
-<link rel="stylesheet" href="/static/site-nav-datetime.css?v=20261124navlock"/>
-<link rel="stylesheet" href="/static/nav-mobile-shared.css?v=20260418nav"/>
-<link rel="stylesheet" href="/static/mobile-content-width.css?v=20260522gradesframe"/>
-<link rel="stylesheet" href="/static/proporacle-glass-minimal.css?v=20261121herotitle1"/>
+<link rel="stylesheet" href="/static/global-scrollbar.css?v={{ static_ver('global-scrollbar.css') }}"/>
+<link rel="stylesheet" href="/static/proporacle-page-shell.css?v={{ static_ver('proporacle-page-shell.css') }}"/>
+<link rel="stylesheet" href="/static/light-theme-dim-overrides.css?v={{ static_ver('light-theme-dim-overrides.css') }}"/>
+<link rel="stylesheet" href="/static/site-nav-unified.css?v={{ static_ver('site-nav-unified.css') }}"/>
+<link rel="stylesheet" href="/static/site-nav-datetime.css?v={{ static_ver('site-nav-datetime.css') }}"/>
+<link rel="stylesheet" href="/static/nav-mobile-shared.css?v={{ static_ver('nav-mobile-shared.css') }}"/>
+<link rel="stylesheet" href="/static/mobile-content-width.css?v={{ static_ver('mobile-content-width.css') }}"/>
+<link rel="stylesheet" href="/static/proporacle-glass-minimal.css?v={{ static_ver('proporacle-glass-minimal.css') }}"/>
 <style>
   body.page-account { font-family: Inter, system-ui, sans-serif; color: var(--text, rgba(255,255,255,.92)); }
   .acct-wrap { max-width: 860px; margin: 0 auto; padding: 16px 18px 40px; position: relative; z-index: 1; }
@@ -268,7 +268,7 @@
   {% endif %}
   {% endif %}
 </div>
-<script src="/static/site-nav-chrome.js?v=20260412" defer></script>
+<script src="/static/site-nav-chrome.js?v={{ static_ver('site-nav-chrome.js') }}" defer></script>
 <script>
 (function () {
   function picksFrom(row) {
