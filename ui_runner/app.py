@@ -6831,6 +6831,27 @@ def api_slate_sport_single(sport: str):
             rows = enriched + other
         except Exception:
             pass
+        # Same Sea/GP stamp as /api/slate-sport bulk (Props Board uses this single route).
+        try:
+            from utils.season_prop_leaders import (
+                stamp_board_sea,
+                strip_full_game_proxy_period_stats,
+            )
+
+            as_of = str((payload or {}).get("date") or "")[:10]
+            dict_rows = [r for r in rows if isinstance(r, dict)]
+            strip_full_game_proxy_period_stats(dict_rows, sport_key=sport_key)
+            need: list[dict] = []
+            for r in dict_rows:
+                if not r.get("sport"):
+                    r["sport"] = str(sport_key).upper()
+                if r.get("season_n") not in (None, ""):
+                    continue
+                need.append(r)
+            if need:
+                stamp_board_sea(need, as_of=as_of)
+        except Exception:
+            pass
         slim_rows = []
         for r in rows:
             if not isinstance(r, dict):
@@ -6853,7 +6874,7 @@ def api_slate_sport_single(sport: str):
 
     try:
         return _gz_json_response(
-            f"slate-sport-single-v8:{sport_key}:{_explorer_json_gz_bust_token()}",
+            f"slate-sport-single-v9:{sport_key}:{_explorer_json_gz_bust_token()}",
             _build,
             ttl=60.0,
         )
