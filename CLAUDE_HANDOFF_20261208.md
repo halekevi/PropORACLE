@@ -223,3 +223,27 @@ Compared outputs/2026-12-10/soccer/features_soccer_2026-12-10.parquet (new join)
 - 2026-12-10 Cursor side work item 6 — **line_history rollup COPY only.** Script `scripts/rollup_line_history_copy.py`. Copy `data/cache/line_history_rollup_copy.db`: **7.42 → 4.61 GB** (−2.81); rollup rows 578,227; live `data/line_history.db` untouched. NBA first/last/move vs source window (key player|prop|pick|date, n=103,880): **100.00% / 100.00% / 100.00%**. Report: `data/reports/line_history_rollup_copy_report.json`. No live prune.
 - 2026-12-10 Cursor side work item 7 — **Golf results source (report only, no build).** ESPN PGA scoreboard already used by `Sports/Golf/scripts/step4_attach_player_stats_golf.py` → `Sports/Golf/cache/golf_round_cache.csv` (strokes/birdies/bogeys family). Gaps: golf PP→ESPN map empty (board match 0%); GIR/fairways skipped. Findings: `data/reports/golf_results_source_findings.md`.
 - Correction accepted (Cursor): step 5 hit math is already vectorized; its ~7.8 min is H2H iterrows, Odds API line movement and CSV copy. Real attach cost is step 4 (log attach) and step 8 (Excel).
+
+## 5d. Cursor, 2026-12-10 daytime (publish leaks, NBA join, Season GP)
+
+Tonight's 9PM run is unchanged. NBA features cutover stays OFF. Nothing below is wired into the nightly path yet.
+
+Results:
+
+- STEP E now runs the tree check before any stash. A refusal logs `STEP E REFUSED`, skips stash, commit, and push. Commit `d812ae159`.
+- A failed stash pop that hides publish-path code now stops the window (exit 2), writes `logs/ensure_cleanpull_pop_blocked.flag`, and sends a critical ntfy. A `-SkipPull` retry inside 20 minutes also exits 2. Generated-JSON and data-only conflicts still continue. MLB fill honors exit 2. Commit `1f11c3f61`.
+- `push_live_to_main.ps1` now runs the same tree check before its stash. It is not on the schedule. Same commit.
+- The grader's ticket-eval commit is limited to the grade files (`git commit --` those paths). A file that was already staged cannot ride along. Commit `9285e9f56`.
+- NBA attach checked on the Dec 10 slate, cutover still OFF. Face grain is step5's 9,695 rows. `OVERALL_DEF_RANK` matches step3 and step5 on 9,695/9,695. `l5_n` and `l10_n` match on the 9,294 mapped faces. The 401 `no_prop` faces are combo / double-double / triple-double and stay on the old chain. Pts+Rebs, Pts+Asts, and Pts+Rebs+Asts are inside the 9,294.
+- Most of the old NBA chain stays. The join overlay writes eight things: L5 and L10 averages, L5 and L10 hit counts, games played in those windows, `min_last5_avg`, `OVERALL_DEF_RANK`, and `DEF_TIER`. It does not write season average, `stat_g1`–`stat_g10`, hit-rate percents, head-to-head, intel, rest, Vegas, or usage. Steps 4, 4b, 4d, 5, 6, 6b, 6c, 6d, and 6e still have to run. The "about 20s vs about 478s" figure compared the join with the full chain. As it stands the cutover makes those eight columns consistent. It does not make the run shorter. Ticket build (20.27–31.22 min) is the bigger target. Step 6e alone is 2.67–3.52 min (160s / 178s / 211s on the Dec 9 9PM, Dec 10 1AM, and Dec 10 5AM runs).
+- Step 8 Season GP fallback is a bug. On a full-game slate, blank `intel_season_games` is filled from `opp_games_played` (games against this opponent, usually 1–4). Dec 10: 391 of 9,695 step7 rows would fire; 345 of those are on the clean sheet with Season GP equal to that opponent count (184 Demon, 93 Standard, 68 Goblin, 106 players). None of the 33 NBA ticket legs are those faces. The other twelve step 6a columns are not read by step 7, the ranker, tickets, master_graded, the model tests, the site, or the app. The fix is to remove the fallback and leave the field blank.
+- The ticket builder never reads the season sample. It looks up `intel_season_games`, and step 8 has already renamed that column to Season GP, so the lookup is missing on every leg. Dec 10 ticket JSON has no `intel_season_games` and no `games_played`. Do not wire the right column in the same edit. That would change which legs make the tickets. It is a gate change for the model chat, with Goblin, Standard, Demon, and Discount each checked on their own.
+
+Model-chat note: the Season GP fallback can have fired on earlier dates, not only Dec 10. A test that took Season GP from a step 8 sheet as the season sample may have used games against this opponent. Tests built on master_graded `season_n` or on step 7's `intel_season_games` are on the real field.
+
+Tomorrow, in order (daytime edit committed before 8:30; the handoff and these scripts are the only intended edits, and only after the run check):
+
+1. Run check: 8:30 preflight with no alert, 9PM publish on the first try, the push log, and nba1q and nba1h once each.
+2. Ticket phase timings, read before any attach work.
+3. Daytime edit: remove the step 8 fallback from `opp_games_played` to `intel_season_games`; point step 6b at the step 6 file instead of `step6a_with_opp_stats.csv`; skip step 6a (saves 1.22–1.67 min); add the step 7 coverage line (percent of rows defaulted for minutes tier, intel, back-to-back, Vegas, and usage boost, plus the percent of blank `intel_season_games`); log the percent of builder legs with a missing season sample; fix the NBA docs so they no longer describe an `opp_l10_pts` signal for step 7.
+4. Read-only after that edit: what the builder does with a missing season sample (pass every leg, skip the check, or fill a default), and why 781 step 7 rows (8.06%) have blank intel (unmapped ids versus no season history). The step 7 coverage line tracks the blank rate from then on.
