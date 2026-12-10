@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-10",
+  "sport": "WCBB",
+  "rows": 53,
+  "elapsed_sec": 11.51,
+  "out": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\wcbb\\features_wcbb_2026-12-10.parquet",
+  "step1": "H:\\PropORACLE_main_cp\\outputs\\2026-12-09\\wcbb\\step1_wcbb.csv",
+  "join_via": {
+    "id": 48,
+    "name": 5
+  },
+  "l5_fill_pct": 100.0,
+  "cutover": "OFF"
+}

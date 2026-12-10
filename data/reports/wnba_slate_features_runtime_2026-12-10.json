@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-10",
+  "sport": "WNBA",
+  "rows": 172,
+  "elapsed_sec": 1.42,
+  "out": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\wnba\\features_wnba_2026-12-10.parquet",
+  "step1": "H:\\PropORACLE_main_cp\\Sports\\WNBA\\step1_wnba_props.csv",
+  "join_via": {
+    "id": 172
+  },
+  "l5_fill_pct": 100.0,
+  "cutover": "OFF"
+}

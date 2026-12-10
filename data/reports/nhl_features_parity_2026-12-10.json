@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-10",
+  "sport": "NHL",
+  "bar": 99.0,
+  "all_pass": true,
+  "old_path": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\step5_nhl_hit_rates.csv",
+  "coverage": {
+    "grain": "face",
+    "old_rows": 2513,
+    "new_face_rows": 2513,
+    "new_side_expanded_rows": 2762,
+    "joined_side_expanded": 2762,
+    "join_via_face": {
+      "id": 2354,
+      "id_empty": 159
+    }
+  },
+  "columns": [
+    {
+      "column": "l5_avg",
+      "vs": "old_l5_avg",
+      "both_filled": 2415,
+      "match": 2415,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
+    },
+    {
+      "column": "l10_hits",
+      "vs": "old_l10_hits",
+      "both_filled": 2416,
+      "match": 2415,
+      "match_pct": 99.96,
+      "pass_99": true,
+      "miss_sample": [
+        {
+          "side": "OVER",
+          "join_via": "id",
+          "l10_hits": "1.0",
+          "old_l10_hits": "0.0"
+        }
+      ]
+    },
+    {
+      "column": "opp_def_rank",
+      "vs": "old_def_rank",
+      "both_filled": 2573,
+      "match": 2573,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
+    },
+    {
+      "column": "l10_n",
+      "vs": "old_l10_n",
+      "both_filled": 2416,
+      "match": 2415,
+      "match_pct": 99.96,
+      "pass_99": true,
+      "miss_sample": [
+        {
+          "side": "OVER",
+          "join_via": "id",
+          "l10_n": "2.0",
+          "old_l10_n": "1.0"
+        }
+      ]
+    }
+  ],
+  "under_99": [],
+  "worst": {
+    "column": "l10_hits",
+    "vs": "old_l10_hits",
+    "both_filled": 2416,
+    "match": 2415,
+    "match_pct": 99.96,
+    "pass_99": true,
+    "miss_sample": [
+      {
+        "side": "OVER",
+        "join_via": "id",
+        "l10_hits": "1.0",
+        "old_l10_hits": "0.0"
+      }
+    ]
+  },
+  "kept_old": {
+    "overlay_eligible_faces": 2246,
+    "kept_old_faces": 267,
+    "configured_keep_props": [
+      "hits"
+    ],
+    "auto_keep_candidates": [],
+    "no_prop_faces": 0
+  },
+  "cutover": "OFF"
+}

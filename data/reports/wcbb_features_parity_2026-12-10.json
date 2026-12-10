@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-10",
+  "sport": "WCBB",
+  "bar": 99.0,
+  "all_pass": true,
+  "old_path": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\wcbb\\step5b_wcbb.csv",
+  "coverage": {
+    "grain": "face",
+    "old_rows": 37,
+    "new_face_rows": 37,
+    "new_side_expanded_rows": 53,
+    "joined_side_expanded": 53,
+    "join_via_face": {
+      "id": 32,
+      "name": 5
+    }
+  },
+  "columns": [
+    {
+      "column": "l5_hits",
+      "vs": "old_l5_hits",
+      "both_filled": 6,
+      "match": 6,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
+    },
+    {
+      "column": "l5_avg",
+      "vs": "old_l5_avg",
+      "both_filled": 6,
+      "match": 6,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
+    },
+    {
+      "column": "l10_hits",
+      "vs": "old_l10_hits",
+      "both_filled": 6,
+      "match": 6,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
+    },
+    {
+      "column": "minutes_l5",
+      "vs": "old_minutes_l5",
+      "both_filled": 6,
+      "match": 6,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
+    },
+    {
+      "column": "opp_def_rank",
+      "vs": "old_def_rank",
+      "both_filled": 0,
+      "match": 0,
+      "match_pct": null,
+      "pass_99": false,
+      "miss_sample": []
+    },
+    {
+      "column": "l5_n",
+      "vs": "old_l5_n",
+      "both_filled": 6,
+      "match": 6,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
+    },
+    {
+      "column": "l10_n",
+      "vs": "old_l10_n",
+      "both_filled": 6,
+      "match": 6,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
+    }
+  ],
+  "under_99": [],
+  "worst": {
+    "column": "l5_hits",
+    "vs": "old_l5_hits",
+    "both_filled": 6,
+    "match": 6,
+    "match_pct": 100.0,
+    "pass_99": true,
+    "miss_sample": []
+  },
+  "kept_old": {
+    "overlay_eligible_faces": 3,
+    "kept_old_faces": 34,
+    "configured_keep_props": [
+      "points"
+    ],
+    "auto_keep_candidates": [],
+    "no_prop_faces": 0
+  },
+  "cutover": "OFF"
+}

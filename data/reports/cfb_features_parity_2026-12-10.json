@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-10",
+  "sport": "CFB",
+  "bar": 99.0,
+  "all_pass": true,
+  "old_path": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\cfb\\step5b_cfb.csv",
+  "coverage": {
+    "grain": "face",
+    "old_rows": 1053,
+    "new_face_rows": 1053,
+    "new_side_expanded_rows": 1188,
+    "joined_side_expanded": 1180,
+    "join_via_face": {
+      "id": 891,
+      "id_empty": 84,
+      "name": 63,
+      "no_prop": 11,
+      "name_empty": 4
+    }
+  },
+  "columns": [
+    {
+      "column": "l5_hits",
+      "vs": "old_l5_hits",
+      "both_filled": 892,
+      "match": 892,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
+    },
+    {
+      "column": "l5_avg",
+      "vs": "old_l5_avg",
+      "both_filled": 894,
+      "match": 894,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
+    },
+    {
+      "column": "l10_hits",
+      "vs": "old_l10_hits",
+      "both_filled": 892,
+      "match": 892,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
+    },
+    {
+      "column": "minutes_l5",
+      "vs": "old_minutes_l5",
+      "both_filled": 0,
+      "match": 0,
+      "match_pct": null,
+      "pass_99": false,
+      "miss_sample": []
+    },
+    {
+      "column": "opp_def_rank",
+      "vs": "old_def_rank",
+      "both_filled": 0,
+      "match": 0,
+      "match_pct": null,
+      "pass_99": false,
+      "miss_sample": []
+    },
+    {
+      "column": "l5_n",
+      "vs": "old_l5_n",
+      "both_filled": 892,
+      "match": 892,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
+    },
+    {
+      "column": "l10_n",
+      "vs": "old_l10_n",
+      "both_filled": 892,
+      "match": 892,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
+    }
+  ],
+  "under_99": [],
+  "worst": {
+    "column": "l5_hits",
+    "vs": "old_l5_hits",
+    "both_filled": 892,
+    "match": 892,
+    "match_pct": 100.0,
+    "pass_99": true,
+    "miss_sample": []
+  },
+  "kept_old": {
+    "overlay_eligible_faces": 954,
+    "kept_old_faces": 99,
+    "configured_keep_props": [],
+    "auto_keep_candidates": [],
+    "no_prop_faces": 11
+  },
+  "cutover": "OFF"
+}

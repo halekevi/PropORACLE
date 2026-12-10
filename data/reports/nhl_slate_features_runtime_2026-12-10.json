@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-10",
+  "sport": "NHL",
+  "rows": 2762,
+  "elapsed_sec": 9.52,
+  "out": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\nhl\\features_nhl_2026-12-10.parquet",
+  "step1": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\nhl\\step1_nhl_props.csv",
+  "join_via": {
+    "id": 2600,
+    "id_empty": 162
+  },
+  "l5_fill_pct": 94.13,
+  "cutover": "OFF"
+}

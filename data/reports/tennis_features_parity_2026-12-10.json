@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-10",
+  "sport": "TENNIS",
+  "bar": 99.0,
+  "all_pass": false,
+  "old_path": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\tennis\\step6_tennis_role_context.csv",
+  "coverage": {
+    "grain": "face",
+    "old_rows": 33,
+    "new_face_rows": 20,
+    "new_side_expanded_rows": 28,
+    "joined_side_expanded": 24,
+    "join_via_face": {
+      "no_prop": 20
+    }
+  },
+  "columns": [
+    {
+      "column": "l5_hits",
+      "vs": "old_l5_hits",
+      "both_filled": 0,
+      "match": 0,
+      "match_pct": null,
+      "pass_99": false,
+      "miss_sample": []
+    },
+    {
+      "column": "l5_avg",
+      "vs": "old_l5_avg",
+      "both_filled": 0,
+      "match": 0,
+      "match_pct": null,
+      "pass_99": false,
+      "miss_sample": []
+    },
+    {
+      "column": "l10_hits",
+      "vs": "old_l10_hits",
+      "both_filled": 0,
+      "match": 0,
+      "match_pct": null,
+      "pass_99": false,
+      "miss_sample": []
+    },
+    {
+      "column": "l5_n",
+      "vs": "old_l5_n",
+      "both_filled": 0,
+      "match": 0,
+      "match_pct": null,
+      "pass_99": false,
+      "miss_sample": []
+    },
+    {
+      "column": "l10_n",
+      "vs": "old_l10_n",
+      "both_filled": 0,
+      "match": 0,
+      "match_pct": null,
+      "pass_99": false,
+      "miss_sample": []
+    }
+  ],
+  "under_99": [],
+  "worst": null,
+  "kept_old": {
+    "overlay_eligible_faces": 0,
+    "kept_old_faces": 18,
+    "configured_keep_props": [],
+    "auto_keep_candidates": [],
+    "no_prop_faces": 18
+  },
+  "cutover": "OFF"
+}

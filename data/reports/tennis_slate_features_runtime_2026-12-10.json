@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-10",
+  "sport": "TENNIS",
+  "rows": 28,
+  "elapsed_sec": 0.07,
+  "out": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\tennis\\features_tennis_2026-12-10.parquet",
+  "step1": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\tennis\\step1_tennis_props.csv",
+  "join_via": {
+    "no_prop": 28
+  },
+  "l5_fill_pct": 0.0,
+  "cutover": "OFF"
+}

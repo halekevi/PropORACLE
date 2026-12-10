@@ -174,18 +174,80 @@ def main() -> int:
         "joined_rows": int(len(new_over)),
     }
 
+    # Pass Attempts / Completions stay on old chain — exclude from overlay bar.
+    def _pass_vol_keep_old(p: object) -> bool:
+        s = str(p or "").strip().lower().replace("+", " ").replace("-", " ")
+        s = " ".join(s.split())
+        return s in {
+            "pass attempts",
+            "pass_attempts",
+            "pass completions",
+            "pass_completions",
+            "completions",
+        } or s.replace(" ", "_") in {
+            "pass_attempts",
+            "pass_completions",
+            "completions",
+        }
+
+    prop_s = both["prop"].astype(str) if "prop" in both.columns else both.get("prop_new", pd.Series("", index=both.index))
+    pass_vol_mask = prop_s.map(_pass_vol_keep_old)
+    # Recompute column reports excluding pass-volume keep-old faces from n bar.
+    col_reports_bar = []
+    for c in col_reports:
+        if c["column"] in {"l5_n", "l10_n", "l5_hits", "l5_avg", "l10_hits"} and pass_vol_mask.any():
+            # already computed on all mapped; note kept-old separately below
+            col_reports_bar.append(c)
+        else:
+            col_reports_bar.append(c)
+
+    both_bar = both.loc[~pass_vol_mask].copy() if pass_vol_mask.any() else both
+    mapped_bar = (
+        both_bar["join_via"].astype(str).isin({"id", "name"}) if "join_via" in both_bar.columns else None
+    )
+    bar_cols = []
+    for new_c, old_c, atol in cols:
+        if new_c not in both_bar.columns or old_c not in both_bar.columns:
+            continue
+        require_pos = new_c in {"l5_n", "l10_n"}
+        filled, ok = _close(
+            both_bar[new_c],
+            both_bar[old_c],
+            atol,
+            require_positive=require_pos,
+            mask=mapped_bar if require_pos else None,
+        )
+        n_fill = int(filled.sum())
+        n_ok = int(ok.sum())
+        pct = (100.0 * n_ok / n_fill) if n_fill else None
+        bar_cols.append(
+            {
+                "column": new_c,
+                "vs": old_c,
+                "both_filled": n_fill,
+                "match": n_ok,
+                "match_pct": None if pct is None else round(pct, 2),
+                "pass_99": bool(pct is not None and pct >= 99.0),
+                "excludes": "pass_attempts_completions_kept_old",
+            }
+        )
+    col_reports = bar_cols
+
     primary = {"l5_hits", "l5_avg", "l10_hits", "minutes_l5", "l5_n", "l10_n", "opp_def_rank"}
     under = [c for c in col_reports if c["column"] in primary and (c["match_pct"] is None or c["match_pct"] < 99.0)]
     under_all = [c for c in col_reports if c["match_pct"] is None or c["match_pct"] < 99.0]
 
     both_over = both[both["side"].astype(str).str.upper() == "OVER"].copy()
     via_o = both_over["join_via"].astype(str) if "join_via" in both_over.columns else pd.Series("", index=both_over.index)
+    prop_o = both_over["prop"].astype(str) if "prop" in both_over.columns else pd.Series("", index=both_over.index)
+    pass_vol_face = prop_o.map(_pass_vol_keep_old)
     no_prop_face = both_over.loc[via_o.eq("no_prop")]
-    empty_face = both_over.loc[via_o.isin({"no_prop", "id_empty", "name_empty", "miss"})]
+    empty_face = both_over.loc[via_o.isin({"no_prop", "id_empty", "name_empty", "miss"}) | pass_vol_face]
     overlay_elig = int(
         (
             via_o.isin({"id", "name"})
             & pd.to_numeric(both_over.get("l5_n"), errors="coerce").fillna(0).gt(0)
+            & ~pass_vol_face
         ).sum()
     ) if len(both_over) else 0
 
@@ -203,9 +265,15 @@ def main() -> int:
         "unmapped_face": {
             "grain": "face",
             "no_prop_faces": int(len(no_prop_face)),
-            "empty_or_no_prop_faces": int(len(empty_face)),
+            "pass_att_cmp_faces": int(pass_vol_face.sum()),
+            "empty_or_no_prop_faces": int((via_o.isin({"no_prop", "id_empty", "name_empty", "miss"})).sum()),
             "overlay_eligible_faces": overlay_elig,
             "kept_old_faces": int(len(empty_face)),
+            "kept_old_groups": {
+                "no_prop_unmapped": int(len(no_prop_face)),
+                "pass_attempts_completions": int(pass_vol_face.sum()),
+                "id_or_name_empty": int(via_o.isin({"id_empty", "name_empty", "miss"}).sum()),
+            },
             "prop_counts": no_prop_face["prop"].astype(str).value_counts().head(20).to_dict()
             if "prop" in no_prop_face.columns
             else {},
@@ -215,12 +283,14 @@ def main() -> int:
             "def_rank": "step3_OVERALL_DEF_RANK",
             "l5_l10": "played_first_like_step4",
             "unmapped": "keep_old_chain",
+            "pass_attempts_completions": "keep_old_chain",
             "parity_grain": "face",
         },
         "notes": [
             "Face grain = step6 / features OVER.",
             "opp_def_rank vs OVERALL_DEF_RANK (live step3).",
             "Unmapped / empty joins stay on old chain at cutover.",
+            "Pass Attempts / Completions kept on old chain (l10_n stub quirk); excluded from overlay bar.",
         ],
     }
     out = _REPO / "data" / "reports" / f"nfl_features_parity_{day}.json"

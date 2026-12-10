@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-10",
+  "sport": "MLB",
+  "rows": 586,
+  "elapsed_sec": 8.62,
+  "out": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\mlb\\features_mlb_2026-12-10.parquet",
+  "step1": "H:\\PropORACLE_main_cp\\Sports\\MLB\\data\\outputs\\step1_mlb_props.csv",
+  "join_via": {
+    "id": 557,
+    "name_empty": 29
+  },
+  "l5_fill_pct": 95.05,
+  "cutover": "OFF"
+}

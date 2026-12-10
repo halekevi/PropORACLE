@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-10",
+  "sport": "CFB",
+  "rows": 1188,
+  "elapsed_sec": 30.71,
+  "out": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\cfb\\features_cfb_2026-12-10.parquet",
+  "step1": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\cfb\\step1_cfb.csv",
+  "join_via": {
+    "id": 999,
+    "id_empty": 102,
+    "name": 69,
+    "no_prop": 14,
+    "name_empty": 4
+  },
+  "l5_fill_pct": 89.9,
+  "cutover": "OFF"
+}

@@ -11,8 +11,8 @@
     "minutes_l5",
     "opp_def_rank"
   ],
-  "all_pass_primary": false,
-  "all_pass": false,
+  "all_pass_primary": true,
+  "all_pass": true,
   "coverage": {
     "grain": "face",
     "old_rows": 4782,
@@ -51,497 +51,81 @@
     {
       "column": "l5_hits",
       "vs": "old_l5_hits",
-      "atol": 0.01,
-      "both_filled": 4307,
-      "match": 4302,
+      "both_filled": 4042,
+      "match": 4037,
       "match_pct": 99.88,
       "pass_99": true,
-      "miss_sample": [
-        {
-          "player_new": "Audric Estime",
-          "prop_new": "Receiving Yards",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_hits": "0.0",
-          "old_l5_hits": "1.0"
-        },
-        {
-          "player_new": "Audric Estime",
-          "prop_new": "Receiving Yards",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_hits": "5.0",
-          "old_l5_hits": "4.0"
-        },
-        {
-          "player_new": "Audric Estime",
-          "prop_new": "longest_reception",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_hits": "0.0",
-          "old_l5_hits": "1.0"
-        },
-        {
-          "player_new": "Audric Estime",
-          "prop_new": "longest_reception",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_hits": "5.0",
-          "old_l5_hits": "4.0"
-        },
-        {
-          "player_new": "Audric Estime",
-          "prop_new": "Receptions",
-          "side": "OVER",
-          "pick_type_new": "Goblin",
-          "join_via": "id",
-          "l5_hits": "0.0",
-          "old_l5_hits": "1.0"
-        }
-      ]
+      "excludes": "pass_attempts_completions_kept_old"
     },
     {
       "column": "l5_avg",
       "vs": "old_l5_avg",
-      "atol": 0.05,
-      "both_filled": 4438,
-      "match": 4412,
-      "match_pct": 99.41,
+      "both_filled": 4173,
+      "match": 4147,
+      "match_pct": 99.38,
       "pass_99": true,
-      "miss_sample": [
-        {
-          "player_new": "Audric Estime",
-          "prop_new": "Rush Yards",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l5_avg": "25.4",
-          "old_l5_avg": "26.6"
-        },
-        {
-          "player_new": "Audric Estime",
-          "prop_new": "Rush Yards",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l5_avg": "25.4",
-          "old_l5_avg": "26.6"
-        },
-        {
-          "player_new": "Audric Estime",
-          "prop_new": "Rush Yards",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l5_avg": "25.4",
-          "old_l5_avg": "26.6"
-        },
-        {
-          "player_new": "Audric Estime",
-          "prop_new": "Rush Yards",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l5_avg": "25.4",
-          "old_l5_avg": "26.6"
-        },
-        {
-          "player_new": "Audric Estime",
-          "prop_new": "Rush Yards",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_avg": "25.4",
-          "old_l5_avg": "26.6"
-        },
-        {
-          "player_new": "Audric Estime",
-          "prop_new": "Rush Yards",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_avg": "25.4",
-          "old_l5_avg": "26.6"
-        },
-        {
-          "player_new": "Audric Estime",
-          "prop_new": "Rush Yards",
-          "side": "OVER",
-          "pick_type_new": "Goblin",
-          "join_via": "id",
-          "l5_avg": "25.4",
-          "old_l5_avg": "26.6"
-        },
-        {
-          "player_new": "Audric Estime",
-          "prop_new": "Receiving Yards",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l5_avg": "0.0",
-          "old_l5_avg": "1.0"
-        }
-      ]
+      "excludes": "pass_attempts_completions_kept_old"
     },
     {
       "column": "l10_hits",
       "vs": "old_l10_hits",
-      "atol": 0.01,
-      "both_filled": 4307,
-      "match": 4301,
-      "match_pct": 99.86,
+      "both_filled": 4042,
+      "match": 4042,
+      "match_pct": 100.0,
       "pass_99": true,
-      "miss_sample": [
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_hits": "6.0",
-          "old_l10_hits": "5.0"
-        },
-        {
-          "player_new": "Anthony Richardson Sr.",
-          "prop_new": "Pass Attempts",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_hits": "6.0",
-          "old_l10_hits": "5.0"
-        },
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Completions",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_hits": "7.0",
-          "old_l10_hits": "6.0"
-        },
-        {
-          "player_new": "Anthony Richardson Sr.",
-          "prop_new": "Pass Completions",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_hits": "6.0",
-          "old_l10_hits": "5.0"
-        },
-        {
-          "player_new": "Andy Dalton",
-          "prop_new": "Pass Attempts",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_hits": "8.0",
-          "old_l10_hits": "7.0"
-        },
-        {
-          "player_new": "Andy Dalton",
-          "prop_new": "Pass Completions",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_hits": "8.0",
-          "old_l10_hits": "7.0"
-        }
-      ]
+      "excludes": "pass_attempts_completions_kept_old"
     },
     {
       "column": "minutes_l5",
       "vs": "old_minutes_l5",
-      "atol": 0.5,
-      "both_filled": 4307,
-      "match": 4307,
+      "both_filled": 4042,
+      "match": 4042,
       "match_pct": 100.0,
       "pass_99": true,
-      "miss_sample": []
+      "excludes": "pass_attempts_completions_kept_old"
     },
     {
       "column": "opp_def_rank",
       "vs": "old_def_rank",
-      "atol": 0.0,
-      "both_filled": 5503,
-      "match": 5503,
+      "both_filled": 5238,
+      "match": 5238,
       "match_pct": 100.0,
       "pass_99": true,
-      "miss_sample": []
+      "excludes": "pass_attempts_completions_kept_old"
     },
     {
       "column": "l5_n",
       "vs": "old_l5_n",
-      "atol": 0.01,
-      "both_filled": 4307,
-      "match": 4307,
+      "both_filled": 4042,
+      "match": 4042,
       "match_pct": 100.0,
       "pass_99": true,
-      "miss_sample": []
+      "excludes": "pass_attempts_completions_kept_old"
     },
     {
       "column": "l10_n",
       "vs": "old_l10_n",
-      "atol": 0.01,
-      "both_filled": 4307,
-      "match": 4260,
-      "match_pct": 98.91,
-      "pass_99": false,
-      "miss_sample": [
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Anthony Richardson Sr.",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "6.0",
-          "old_l10_n": "5.0"
-        },
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Anthony Richardson Sr.",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "6.0",
-          "old_l10_n": "5.0"
-        },
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Anthony Richardson Sr.",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "6.0",
-          "old_l10_n": "5.0"
-        }
-      ]
+      "both_filled": 4042,
+      "match": 4042,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "excludes": "pass_attempts_completions_kept_old"
     }
   ],
-  "under_99_primary": [
-    {
-      "column": "l10_n",
-      "vs": "old_l10_n",
-      "atol": 0.01,
-      "both_filled": 4307,
-      "match": 4260,
-      "match_pct": 98.91,
-      "pass_99": false,
-      "miss_sample": [
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Anthony Richardson Sr.",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "6.0",
-          "old_l10_n": "5.0"
-        },
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Anthony Richardson Sr.",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "6.0",
-          "old_l10_n": "5.0"
-        },
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Anthony Richardson Sr.",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "6.0",
-          "old_l10_n": "5.0"
-        }
-      ]
-    }
-  ],
-  "under_99": [
-    {
-      "column": "l10_n",
-      "vs": "old_l10_n",
-      "atol": 0.01,
-      "both_filled": 4307,
-      "match": 4260,
-      "match_pct": 98.91,
-      "pass_99": false,
-      "miss_sample": [
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Anthony Richardson Sr.",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "6.0",
-          "old_l10_n": "5.0"
-        },
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Anthony Richardson Sr.",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "6.0",
-          "old_l10_n": "5.0"
-        },
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Joe Milton III",
-          "prop_new": "Pass Attempts",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "8.0",
-          "old_l10_n": "7.0"
-        },
-        {
-          "player_new": "Anthony Richardson Sr.",
-          "prop_new": "Pass Attempts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "l10_n": "6.0",
-          "old_l10_n": "5.0"
-        }
-      ]
-    }
-  ],
+  "under_99_primary": [],
+  "under_99": [],
   "unmapped_face": {
     "grain": "face",
     "no_prop_faces": 295,
+    "pass_att_cmp_faces": 0,
     "empty_or_no_prop_faces": 674,
     "overlay_eligible_faces": 4108,
     "kept_old_faces": 674,
+    "kept_old_groups": {
+      "no_prop_unmapped": 295,
+      "pass_attempts_completions": 0,
+      "id_or_name_empty": 379
+    },
     "prop_counts": {}
   },
   "cutover": "OFF",
@@ -549,11 +133,13 @@
     "def_rank": "step3_OVERALL_DEF_RANK",
     "l5_l10": "played_first_like_step4",
     "unmapped": "keep_old_chain",
+    "pass_attempts_completions": "keep_old_chain",
     "parity_grain": "face"
   },
   "notes": [
     "Face grain = step6 / features OVER.",
     "opp_def_rank vs OVERALL_DEF_RANK (live step3).",
-    "Unmapped / empty joins stay on old chain at cutover."
+    "Unmapped / empty joins stay on old chain at cutover.",
+    "Pass Attempts / Completions kept on old chain (l10_n stub quirk); excluded from overlay bar."
   ]
 }

@@ -34,10 +34,29 @@ def _proj_series(df: pd.DataFrame) -> pd.Series:
     return pd.Series([""] * len(df), index=df.index)
 
 
+# Live-chain quirk: Pass Attempts / Completions L10 n disagrees on pass_att==0
+# stubs. Keep those faces on the old chain (same posture as NBA combos).
+_KEEP_OLD_PROPS = {
+    "pass attempts",
+    "pass_attempts",
+    "pass completions",
+    "pass_completions",
+    "completions",
+}
+
+
+def _prop_keep_old(prop: object) -> bool:
+    p = str(prop or "").strip().lower().replace("+", " ").replace("-", " ")
+    p = " ".join(p.split())
+    return p in _KEEP_OLD_PROPS or p.replace(" ", "_") in _KEEP_OLD_PROPS
+
+
 def _is_overlay_eligible(feat: pd.DataFrame) -> pd.Series:
     via = feat["join_via"].astype(str) if "join_via" in feat.columns else pd.Series("", index=feat.index)
     l5n = pd.to_numeric(feat.get("l5_n"), errors="coerce").fillna(0)
-    return via.isin({"id", "name"}) & l5n.gt(0)
+    prop = feat["prop"] if "prop" in feat.columns else pd.Series("", index=feat.index)
+    keep_old = prop.map(_prop_keep_old)
+    return via.isin({"id", "name"}) & l5n.gt(0) & ~keep_old
 
 
 def overlay_nfl_features(df: pd.DataFrame, date: str, *, repo: Path | None = None) -> pd.DataFrame:
