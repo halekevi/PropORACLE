@@ -167,16 +167,28 @@ def _attach_features_keyed(df: pd.DataFrame, boxes_idx: dict[str, dict]) -> pd.D
             continue
         line = float(lines[i])
         side = str(sides[i]).upper()
-        h5, n5, a5, g5, _sd5 = nba.window_hits(prior, col, line, side, 5)
-        h10, n10, a10, _, _ = nba.window_hits(prior, col, line, side, 10)
-        l5_hits[i], l5_n[i] = h5, n5
-        l10_hits[i], l10_n[i] = h10, n10
+        # Match step4: walk calendar DESC, skip DNP-zero, then take last N played.
+        # (window_hits alone does prior.tail(N) first — that is calendar-then-drop.)
+        played = prior
+        if "minutes" in prior.columns:
+            mins = pd.to_numeric(prior["minutes"], errors="coerce").fillna(0)
+            played = prior.loc[mins > 0]
+        h5, _dec5, a5, g5, _sd5 = nba.window_hits(played, col, line, side, 5)
+        h10, _dec10, a10, _, _ = nba.window_hits(played, col, line, side, 10)
+        # n = played games in the window (incl. pushes), matching step5 line_games_played_*.
+        # window_hits' second return is decided-only (excludes pushes).
+        def _played_n(frame: pd.DataFrame, c: str, k: int) -> float:
+            if frame.empty or c not in frame.columns:
+                return 0.0
+            vals = pd.to_numeric(frame.tail(k)[c], errors="coerce")
+            return float(vals.notna().sum())
+
+        l5_hits[i], l5_n[i] = h5, _played_n(played, col, 5)
+        l10_hits[i], l10_n[i] = h10, _played_n(played, col, 10)
         l5_avg[i], l10_avg[i] = a5, a10
         gap[i] = g5
-        last5 = prior.tail(5)
-        minutes_l5[i] = float(pd.to_numeric(last5["minutes"], errors="coerce").mean())
-        played = prior[pd.to_numeric(prior["minutes"], errors="coerce").fillna(0) > 0]
         last_played = played.tail(5)
+        minutes_l5[i] = float(pd.to_numeric(last_played["minutes"], errors="coerce").mean())
         if "starter_use" in last_played.columns and not last_played.empty:
             st = pd.to_numeric(last_played["starter_use"], errors="coerce")
             if st.notna().any():
@@ -195,6 +207,71 @@ def _attach_features_keyed(df: pd.DataFrame, boxes_idx: dict[str, dict]) -> pd.D
     out["starter_l5_rate"] = starter_l5
     out["join_via"] = join_via
     return out
+
+
+def _attach_step3_defense(feat: pd.DataFrame) -> pd.DataFrame:
+    """Overwrite opp_def_rank with the live step3 OVERALL_DEF_RANK.
+
+    Ranker / tickets / badges use Sports/NBA/data/cache/defense_team_summary.csv
+    via step3 (OVERALL_DEF_RANK + DEF_TIER), not day-as-of L10 pts-allowed.
+    """
+    path = _REPO / "Sports" / "NBA" / "data" / "cache" / "defense_team_summary.csv"
+    if not path.is_file():
+        path = _REPO / "Sports" / "NBA" / "data" / "defense_team_summary.csv"
+    if not path.is_file():
+        feat["opp_def_rank"] = np.nan
+        feat["opp_def_tier"] = ""
+        feat["def_rank_source"] = "missing_defense_csv"
+        return feat
+
+    # Canonicalize to the defense CSV abbreviations (BKN, GSW, …).
+    # step3's BRK↔BKN swap is applied to both sides; we fold to one key instead.
+    alias = {
+        "BRK": "BKN",
+        "GS": "GSW",
+        "NO": "NOP",
+        "NY": "NYK",
+        "SA": "SAS",
+        "PHO": "PHX",
+        "WSH": "WAS",
+        "UTAH": "UTA",
+    }
+
+    def _norm(t: object) -> str:
+        s = str(t or "").strip().upper()
+        if not s or s.lower() in {"nan", "none", "<na>"}:
+            return ""
+        return alias.get(s, s)
+
+    d = pd.read_csv(path, dtype=str, encoding="utf-8-sig").fillna("")
+    d["TEAM_ABBREVIATION"] = d["TEAM_ABBREVIATION"].map(_norm)
+    keep = ["TEAM_ABBREVIATION"]
+    for c in ("OVERALL_DEF_RANK", "DEF_TIER", "DEF_RANK"):
+        if c in d.columns:
+            keep.append(c)
+    d = d[keep].drop_duplicates("TEAM_ABBREVIATION")
+
+    out = feat.copy()
+    out["_opp_key"] = out["opp_team"].map(_norm) if "opp_team" in out.columns else ""
+    out = out.merge(
+        d.rename(
+            columns={
+                "TEAM_ABBREVIATION": "_opp_key",
+                "OVERALL_DEF_RANK": "opp_def_rank",
+                "DEF_TIER": "opp_def_tier",
+                "DEF_RANK": "opp_def_rank_alt_def_rank",
+            }
+        ),
+        on="_opp_key",
+        how="left",
+    )
+    out["opp_def_rank"] = pd.to_numeric(out.get("opp_def_rank"), errors="coerce")
+    if "opp_def_tier" not in out.columns:
+        out["opp_def_tier"] = ""
+    out["def_rank_source"] = np.where(
+        out["opp_def_rank"].notna(), "step3_overall_def_rank", "unmatched_opp"
+    )
+    return out.drop(columns=["_opp_key"], errors="ignore")
 
 
 def _board_rows(day: str, board: pd.DataFrame) -> pd.DataFrame:
@@ -272,9 +349,19 @@ def main() -> int:
     boxes_idx = _index_boxes_dual(boxes)
     feat = _attach_features_keyed(base, boxes_idx)
 
+    # Keep day-as-of L10 pts-allowed as a research column, but the live ranker /
+    # tickets read step3 OVERALL_DEF_RANK from defense_team_summary.csv.
     team_games = nba.build_team_games(boxes)
     team_idx = nba.index_team_games(team_games)
     feat = nba.attach_opp_context(feat, boxes, team_idx)
+    if "opp_def_rank" in feat.columns:
+        feat = feat.rename(
+            columns={
+                "opp_def_rank": "opp_pts_def_rank_l10",
+                "opp_def_tier": "opp_pts_def_tier_l10",
+            }
+        )
+    feat = _attach_step3_defense(feat)
 
     elapsed = time.perf_counter() - t0
     out_dir = _REPO / "outputs" / day / "nba"

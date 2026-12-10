@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
   "rows": 11344,
-  "elapsed_sec": 17.48,
+  "elapsed_sec": 22.13,
   "out": "H:\\PropORACLE_main_cp\\outputs\\2026-12-10\\nba\\features_nba_2026-12-10.parquet",
   "id_mapped_pct": 80.7,
   "l5_fill_pct": 94.12,

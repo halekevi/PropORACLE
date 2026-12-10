@@ -3,12 +3,15 @@
   "bar": 99.0,
   "primary_columns": [
     "l10_hits",
+    "l10_n",
     "l5_avg",
     "l5_hits",
-    "minutes_l5"
+    "l5_n",
+    "minutes_l5",
+    "opp_def_rank"
   ],
   "all_pass_primary": true,
-  "all_pass": false,
+  "all_pass": true,
   "coverage": {
     "old_rows": 9695,
     "new_rows": 11344,
@@ -70,491 +73,44 @@
       "vs": "old_def_rank",
       "atol": 0.0,
       "both_filled": 11344,
-      "match": 1088,
-      "match_pct": 9.59,
-      "pass_99": false,
-      "miss_sample": [
-        {
-          "player_new": "Anthony Davis",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "25.0",
-          "old_def_rank": "16.0"
-        },
-        {
-          "player_new": "Anthony Davis",
-          "prop_new": "Pts+Rebs",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "25.0",
-          "old_def_rank": "16.0"
-        },
-        {
-          "player_new": "Pascal Siakam",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "27.0",
-          "old_def_rank": "24.0"
-        },
-        {
-          "player_new": "Trae Young",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "25.0",
-          "old_def_rank": "16.0"
-        },
-        {
-          "player_new": "Tyrese Haliburton",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "27.0",
-          "old_def_rank": "24.0"
-        },
-        {
-          "player_new": "Pascal Siakam",
-          "prop_new": "Pts+Rebs",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "27.0",
-          "old_def_rank": "24.0"
-        },
-        {
-          "player_new": "Anthony Davis",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "25.0",
-          "old_def_rank": "16.0"
-        },
-        {
-          "player_new": "Anthony Davis",
-          "prop_new": "Pts+Rebs",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "25.0",
-          "old_def_rank": "16.0"
-        }
-      ]
+      "match": 11344,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
     },
     {
       "column": "l5_n",
-      "vs": "implied_5_when_old_l5_filled",
+      "vs": "old_l5_n",
       "atol": 0.01,
-      "both_filled": 11209,
-      "match": 10493,
-      "match_pct": 93.61,
-      "pass_99": false,
-      "miss_sample": [
-        {
-          "player_new": "Tyrese Haliburton",
-          "prop_new": "Assists",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Tyrese Haliburton",
-          "prop_new": "Assists",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Norman Powell",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Norman Powell",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Naz Reid",
-          "prop_new": "Points",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Naz Reid",
-          "prop_new": "Points",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Josh Hart",
-          "prop_new": "Points",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Josh Hart",
-          "prop_new": "Points",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        }
-      ]
+      "both_filled": 10677,
+      "match": 10677,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
     },
     {
       "column": "l10_n",
       "vs": "old_l10_n",
       "atol": 0.01,
-      "both_filled": 11209,
-      "match": 10388,
-      "match_pct": 92.68,
-      "pass_99": false,
-      "miss_sample": [
-        {
-          "player_new": "Aaron Nesmith",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "9.0",
-          "old_l10_n": "10.0"
-        },
-        {
-          "player_new": "Aaron Nesmith",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "9.0",
-          "old_l10_n": "10.0"
-        },
-        {
-          "player_new": "Trae Young",
-          "prop_new": "Pts+Rebs",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "9.0",
-          "old_l10_n": "10.0"
-        },
-        {
-          "player_new": "Trae Young",
-          "prop_new": "Pts+Rebs",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "9.0",
-          "old_l10_n": "10.0"
-        },
-        {
-          "player_new": "Tyrese Haliburton",
-          "prop_new": "Assists",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "5.0",
-          "old_l10_n": "6.0"
-        },
-        {
-          "player_new": "Tyrese Haliburton",
-          "prop_new": "Assists",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "5.0",
-          "old_l10_n": "6.0"
-        },
-        {
-          "player_new": "Norman Powell",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "7.0",
-          "old_l10_n": "10.0"
-        },
-        {
-          "player_new": "Norman Powell",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "7.0",
-          "old_l10_n": "10.0"
-        }
-      ]
+      "both_filled": 10677,
+      "match": 10677,
+      "match_pct": 100.0,
+      "pass_99": true,
+      "miss_sample": []
     }
   ],
   "under_99_primary": [],
-  "under_99": [
-    {
-      "column": "opp_def_rank",
-      "vs": "old_def_rank",
-      "atol": 0.0,
-      "both_filled": 11344,
-      "match": 1088,
-      "match_pct": 9.59,
-      "pass_99": false,
-      "miss_sample": [
-        {
-          "player_new": "Anthony Davis",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "25.0",
-          "old_def_rank": "16.0"
-        },
-        {
-          "player_new": "Anthony Davis",
-          "prop_new": "Pts+Rebs",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "25.0",
-          "old_def_rank": "16.0"
-        },
-        {
-          "player_new": "Pascal Siakam",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "27.0",
-          "old_def_rank": "24.0"
-        },
-        {
-          "player_new": "Trae Young",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "25.0",
-          "old_def_rank": "16.0"
-        },
-        {
-          "player_new": "Tyrese Haliburton",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "27.0",
-          "old_def_rank": "24.0"
-        },
-        {
-          "player_new": "Pascal Siakam",
-          "prop_new": "Pts+Rebs",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "27.0",
-          "old_def_rank": "24.0"
-        },
-        {
-          "player_new": "Anthony Davis",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "25.0",
-          "old_def_rank": "16.0"
-        },
-        {
-          "player_new": "Anthony Davis",
-          "prop_new": "Pts+Rebs",
-          "side": "OVER",
-          "pick_type_new": "Demon",
-          "join_via": "id",
-          "opp_def_rank": "25.0",
-          "old_def_rank": "16.0"
-        }
-      ]
-    },
-    {
-      "column": "l5_n",
-      "vs": "implied_5_when_old_l5_filled",
-      "atol": 0.01,
-      "both_filled": 11209,
-      "match": 10493,
-      "match_pct": 93.61,
-      "pass_99": false,
-      "miss_sample": [
-        {
-          "player_new": "Tyrese Haliburton",
-          "prop_new": "Assists",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Tyrese Haliburton",
-          "prop_new": "Assists",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Norman Powell",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Norman Powell",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Naz Reid",
-          "prop_new": "Points",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Naz Reid",
-          "prop_new": "Points",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Josh Hart",
-          "prop_new": "Points",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        },
-        {
-          "player_new": "Josh Hart",
-          "prop_new": "Points",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l5_n": "4.0"
-        }
-      ]
-    },
-    {
-      "column": "l10_n",
-      "vs": "old_l10_n",
-      "atol": 0.01,
-      "both_filled": 11209,
-      "match": 10388,
-      "match_pct": 92.68,
-      "pass_99": false,
-      "miss_sample": [
-        {
-          "player_new": "Aaron Nesmith",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "9.0",
-          "old_l10_n": "10.0"
-        },
-        {
-          "player_new": "Aaron Nesmith",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "9.0",
-          "old_l10_n": "10.0"
-        },
-        {
-          "player_new": "Trae Young",
-          "prop_new": "Pts+Rebs",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "9.0",
-          "old_l10_n": "10.0"
-        },
-        {
-          "player_new": "Trae Young",
-          "prop_new": "Pts+Rebs",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "9.0",
-          "old_l10_n": "10.0"
-        },
-        {
-          "player_new": "Tyrese Haliburton",
-          "prop_new": "Assists",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "5.0",
-          "old_l10_n": "6.0"
-        },
-        {
-          "player_new": "Tyrese Haliburton",
-          "prop_new": "Assists",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "5.0",
-          "old_l10_n": "6.0"
-        },
-        {
-          "player_new": "Norman Powell",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "OVER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "7.0",
-          "old_l10_n": "10.0"
-        },
-        {
-          "player_new": "Norman Powell",
-          "prop_new": "Pts+Rebs+Asts",
-          "side": "UNDER",
-          "pick_type_new": "Standard",
-          "join_via": "id",
-          "l10_n": "7.0",
-          "old_l10_n": "10.0"
-        }
-      ]
-    }
-  ],
+  "under_99": [],
   "notes": [
-    "Primary bar = l5_hits / l5_avg / l10_hits / minutes_l5 (same definition both sides).",
-    "l5_n/l10_n: old = calendar last-N; new = minutes>0 usable window (soccer same root cause).",
-    "opp_def_rank vs DEF_RANK: different sources (day-as-of L10 pts-allowed vs step3 defense table) \u2014 observe only, not a cutover gate."
+    "Cutover bar = step4 played-first L5/L10 (skip DNP-zero) + step3 OVERALL_DEF_RANK.",
+    "l5_n/l10_n vs line_games_played_5/10 (played games incl. pushes).",
+    "opp_def_rank vs OVERALL_DEF_RANK from defense_team_summary.csv (not DEF_RANK, not L10 pts-allowed).",
+    "Day-as-of L10 pts-allowed kept on features as opp_pts_def_rank_l10 for research only.",
+    "l5_n/l10_n bar excludes join_via=no_prop (combo / unmapped props); both chains do not share a box column there yet."
   ],
-  "cutover": "OFF"
+  "cutover": "OFF",
+  "decision": {
+    "l5_l10_n": "played_first_like_step4",
+    "def_rank": "step3_OVERALL_DEF_RANK"
+  }
 }

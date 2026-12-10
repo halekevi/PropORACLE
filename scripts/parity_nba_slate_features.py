@@ -83,15 +83,30 @@ def main() -> int:
             "old_l10_hits_under": float(pd.to_numeric(getattr(r, "l10_under"), errors="coerce"))
             if hasattr(r, "l10_under")
             else np.nan,
-            "old_l10_n": float(pd.to_numeric(getattr(r, "l10_games_played"), errors="coerce"))
-            if hasattr(r, "l10_games_played")
+            "old_l5_n": float(pd.to_numeric(getattr(r, "line_games_played_5"), errors="coerce"))
+            if hasattr(r, "line_games_played_5")
             else np.nan,
+            "old_l10_n": float(
+                pd.to_numeric(
+                    getattr(r, "line_games_played_10", None)
+                    if hasattr(r, "line_games_played_10")
+                    else getattr(r, "l10_games_played", None),
+                    errors="coerce",
+                )
+            ),
             "old_minutes_l5": float(pd.to_numeric(getattr(r, "min_last5_avg"), errors="coerce"))
             if hasattr(r, "min_last5_avg")
             else np.nan,
-            "old_def_rank": float(pd.to_numeric(getattr(r, "DEF_RANK"), errors="coerce"))
-            if hasattr(r, "DEF_RANK")
-            else np.nan,
+            # Live ranker/tickets use OVERALL_DEF_RANK (step3), not DEF_RANK.
+            "old_def_rank": float(
+                pd.to_numeric(getattr(r, "OVERALL_DEF_RANK"), errors="coerce")
+            )
+            if hasattr(r, "OVERALL_DEF_RANK")
+            else (
+                float(pd.to_numeric(getattr(r, "DEF_RANK"), errors="coerce"))
+                if hasattr(r, "DEF_RANK")
+                else np.nan
+            ),
         }
         old_rows.append({**base, "side": "OVER", "old_l5_hits": base["old_l5_hits_over"], "old_l10_hits": base["old_l10_hits_over"]})
         if pick == "Standard":
@@ -113,65 +128,70 @@ def main() -> int:
     )
     both = m.copy()
 
-    def _close(a: pd.Series, b: pd.Series, atol: float) -> pd.Series:
+    def _close(
+        a: pd.Series,
+        b: pd.Series,
+        atol: float,
+        *,
+        require_positive: bool = False,
+        mask: pd.Series | None = None,
+    ):
         aa = pd.to_numeric(a, errors="coerce")
         bb = pd.to_numeric(b, errors="coerce")
         filled = aa.notna() & bb.notna()
+        if require_positive:
+            filled = filled & (aa > 0) & (bb > 0)
+        if mask is not None:
+            filled = filled & mask.fillna(False)
         ok = pd.Series(False, index=a.index)
         ok.loc[filled] = np.isclose(aa[filled], bb[filled], atol=atol, rtol=0.0, equal_nan=False)
         return filled, ok
 
-    # Primary bar columns (hit/avg/minutes/defense). l5_n/l10_n are reported but
-    # old chain uses calendar last-N (incl. DNP slots); new uses minutes>0 usable
-    # values — same soccer root cause. Hits can still match when the extra slot
-    # is not a hit either.
+    # Cutover bar: same definitions as ranker/tickets (step4 played-first L5/L10 +
+    # step3 OVERALL_DEF_RANK).
     cols = [
         ("l5_hits", "old_l5_hits", 0.01),
         ("l5_avg", "old_l5_avg", 0.05),
         ("l10_hits", "old_l10_hits", 0.01),
         ("minutes_l5", "old_minutes_l5", 0.50),
         ("opp_def_rank", "old_def_rank", 0.0),
-        ("l5_n", None, 0.01),
+        ("l5_n", "old_l5_n", 0.01),
         ("l10_n", "old_l10_n", 0.01),
     ]
 
-    # For l5_n: old chain last5_over is a hit count out of ~5 decided; treat filled when old hits notna.
+    # Combo / unmapped props stay join_via=no_prop with l5_n=0 — exclude from n bar.
+    mapped = both["join_via"].astype(str).isin({"id", "name"}) if "join_via" in both.columns else None
+
     col_reports = []
     for new_c, old_c, atol in cols:
-        if new_c not in both.columns:
+        if new_c not in both.columns or old_c not in both.columns:
             continue
-        if old_c is None:
-            # compare l5_n to 5 when old_l5_hits filled (card window)
-            aa = pd.to_numeric(both[new_c], errors="coerce")
-            bb = pd.Series(5.0, index=both.index)
-            filled = aa.notna() & both["old_l5_hits"].notna()
-            ok = pd.Series(False, index=both.index)
-            ok.loc[filled] = np.isclose(aa[filled], bb[filled], atol=atol, rtol=0.0)
-            old_label = "implied_5_when_old_l5_filled"
-        else:
-            if old_c not in both.columns:
-                continue
-            filled, ok = _close(both[new_c], both[old_c], atol)
-            old_label = old_c
+        require_pos = new_c in {"l5_n", "l10_n"}
+        filled, ok = _close(
+            both[new_c],
+            both[old_c],
+            atol,
+            require_positive=require_pos,
+            mask=mapped if require_pos else None,
+        )
+        old_label = old_c
         n_fill = int(filled.sum())
         n_ok = int(ok.sum())
         pct = (100.0 * n_ok / n_fill) if n_fill else None
-        # root-cause sample for misses
         miss_idx = filled & ~ok
         sample = []
         if miss_idx.any():
-            sub = both.loc[miss_idx, [
+            prefer = [
                 "player_new" if "player_new" in both.columns else "player",
                 "prop" if "prop" in both.columns else "prop_new",
                 "side",
                 "pick_type" if "pick_type" in both.columns else "pick_type_new",
                 "join_via",
                 new_c,
-                old_label if old_label in both.columns else new_c,
-            ]].head(8)
-            # fix column presence
-            keep = [c for c in sub.columns if c in both.columns or c in sub.columns]
-            sample = sub[keep].astype(str).to_dict(orient="records")
+                old_label,
+            ]
+            keep = [c for c in prefer if c in both.columns]
+            sample = both.loc[miss_idx, keep].head(8).astype(str).to_dict(orient="records")
         col_reports.append(
             {
                 "column": new_c,
@@ -201,8 +221,16 @@ def main() -> int:
         "join_via": new["join_via"].astype(str).value_counts().to_dict() if "join_via" in new.columns else {},
     }
 
-    # Same-definition columns both chains fill (the cutover bar).
-    primary = {"l5_hits", "l5_avg", "l10_hits", "minutes_l5"}
+    # Cutover bar = ranker/ticket definitions (incl. n + OVERALL_DEF_RANK).
+    primary = {
+        "l5_hits",
+        "l5_avg",
+        "l10_hits",
+        "minutes_l5",
+        "l5_n",
+        "l10_n",
+        "opp_def_rank",
+    }
     under = [
         c
         for c in col_reports
@@ -220,11 +248,17 @@ def main() -> int:
         "under_99_primary": under,
         "under_99": under_all,
         "notes": [
-            "Primary bar = l5_hits / l5_avg / l10_hits / minutes_l5 (same definition both sides).",
-            "l5_n/l10_n: old = calendar last-N; new = minutes>0 usable window (soccer same root cause).",
-            "opp_def_rank vs DEF_RANK: different sources (day-as-of L10 pts-allowed vs step3 defense table) — observe only, not a cutover gate.",
+            "Cutover bar = step4 played-first L5/L10 (skip DNP-zero) + step3 OVERALL_DEF_RANK.",
+            "l5_n/l10_n vs line_games_played_5/10 (played games incl. pushes).",
+            "opp_def_rank vs OVERALL_DEF_RANK from defense_team_summary.csv (not DEF_RANK, not L10 pts-allowed).",
+            "Day-as-of L10 pts-allowed kept on features as opp_pts_def_rank_l10 for research only.",
+            "l5_n/l10_n bar excludes join_via=no_prop (combo / unmapped props); both chains do not share a box column there yet.",
         ],
         "cutover": "OFF",
+        "decision": {
+            "l5_l10_n": "played_first_like_step4",
+            "def_rank": "step3_OVERALL_DEF_RANK",
+        },
     }
     out = _REPO / "data" / "reports" / f"nba_features_parity_{day}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
