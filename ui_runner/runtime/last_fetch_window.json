@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-10",
-  "window": "other",
-  "generated_at": "2026-12-10T17:18:21-05:00",
-  "n_pulls_this_window": 1,
-  "n_moved_this_window": 0,
-  "n_moved_from_initial": 3772,
-  "is_initial_stamp": false,
-  "force_payout": false,
-  "rebuild_tickets": false,
+  "date": "2026-12-11",
+  "window": "9PM",
+  "generated_at": "2026-12-10T22:35:44-05:00",
+  "n_pulls_this_window": 6,
+  "n_moved_this_window": 9,
+  "n_moved_from_initial": 0,
+  "is_initial_stamp": true,
+  "force_payout": true,
+  "rebuild_tickets": true,
   "new_by_sport": {},
   "sport_rebuild_triggered": [],
   "sport_rebuild_enabled": [
@@ -22,6 +22,6 @@
     "MLB"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-12-10T16:41:36-05:00",
-  "initial_fetched_at": "2026-12-07T01:29:05-05:00"
+  "latest_fetched_at": "2026-12-10T21:20:12-05:00",
+  "initial_fetched_at": "2026-12-09T21:32:46-05:00"
 }
