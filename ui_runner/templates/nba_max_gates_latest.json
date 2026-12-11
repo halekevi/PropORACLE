@@ -1,13 +1,13 @@
 {
  "slate": "2026-12-11",
- "generated_at": "2026-12-11 07:57:21 UTC",
+ "generated_at": "2026-12-11 11:41:03 UTC",
  "legs": [
   {
    "player": "Mitchell Robinson",
    "prop": "Pts+Rebs+Asts",
    "pick_type": "Standard",
    "side": "UNDER",
-   "line": 14.5,
+   "line": 13.5,
    "hold_hit": 62.1,
    "hold_n": 29,
    "gate": "L10 8+ \u00b7 team not weak at stat"
