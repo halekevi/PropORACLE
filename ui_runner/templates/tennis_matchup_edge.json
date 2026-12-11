@@ -2,7 +2,7 @@
   "sport": "tennis",
   "display_name": "Tennis",
   "matchup_mode": "player",
-  "generated_at": "2026-12-11T02:50:52.231934+00:00",
+  "generated_at": "2026-12-11T02:53:27.142185+00:00",
   "slate_note": "Tennis match day 2026-12-10 ET (rows after date filter; source=step6_tennis_role_context.csv)",
   "tennis_match_date": "2026-12-10",
   "n_teams": 300,
