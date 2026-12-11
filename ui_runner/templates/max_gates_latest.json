@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T01:50:37.927586-05:00",
+ "generated_at": "2026-12-11T02:57:44.748880-05:00",
  "legs": [
   {
    "sport": "CBB",
@@ -16,7 +16,7 @@
    "l5": 3,
    "l5_vals": "4/8/7/5/3",
    "own_off_rank": 136,
-   "opp_def_rank": 116
+   "opp_def_rank": 117
   },
   {
    "sport": "CBB",
@@ -33,7 +33,7 @@
    "l5": 3,
    "l5_vals": "7/3/4/10/4",
    "own_off_rank": 136,
-   "opp_def_rank": 116
+   "opp_def_rank": 117
   },
   {
    "sport": "NFL",

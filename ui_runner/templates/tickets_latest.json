@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11 06:49:51 UTC",
+  "generated_at": "2026-12-11 07:33:24 UTC",
   "date": "2026-12-11",
   "tennis_date": "2026-12-11",
   "filters": {
@@ -690,7 +690,8 @@
             "model_min_payout_x": 1.2753,
             "power_min_x": 1.3,
             "display_min_x": 1.3,
-            "captured_at": "2026-12-10T22:09:02-05:00"
+            "captured_at": "2026-12-11T02:45:06-05:00",
+            "power_first_x": 3.0
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
@@ -1031,7 +1032,8 @@
             "model_min_payout_x": 1.8794,
             "power_min_x": 1.7,
             "display_min_x": 1.7,
-            "captured_at": "2026-12-10T22:09:55-05:00"
+            "captured_at": "2026-12-11T02:45:33-05:00",
+            "power_first_x": 3.0
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
@@ -1372,7 +1374,8 @@
             "model_min_payout_x": 1.3966,
             "power_min_x": 1.3,
             "display_min_x": 1.3,
-            "captured_at": "2026-12-10T22:30:41-05:00"
+            "captured_at": "2026-12-10T22:30:41-05:00",
+            "power_first_x": 3.0
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
@@ -1710,7 +1713,7 @@
             "p_all_win": 0.891,
             "p_miss_1": 0.108,
             "ev": 0.0692,
-            "recommendation": "SKIP",
+            "recommendation": "MARGINAL",
             "entry_10_to_win_guarantee": 12.0,
             "entry_20_to_win_guarantee": 24.0,
             "sweep_payout": 1.2,
@@ -1723,11 +1726,12 @@
             "model_min_payout_x": 1.2292,
             "power_min_x": 1.2,
             "display_min_x": 1.2,
-            "captured_at": "2026-12-10T22:16:16-05:00"
+            "captured_at": "2026-12-10T22:16:16-05:00",
+            "power_first_x": 3.0
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
-          "empirical_recommendation": "SKIP",
+          "empirical_recommendation": "MARGINAL",
           "run_id": "20261211_024840_519359",
           "first_seen_run_id": "20261211_024840_519359",
           "run_archived_at": "2026-12-11T02:48:40.522821+00:00",
@@ -3032,15 +3036,20 @@
   "hot_legs": 2,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 1.4,
-    "ok": 1.15,
-    "marginal": 1.0
+    "strong": 0.26824,
+    "ok": 0.12344,
+    "marginal": 0.02808
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.26824,
+      "ok": 0.12344,
+      "marginal": 0.02808
+    },
+    "3": {
+      "strong": 0.26824,
+      "ok": 0.12344,
+      "marginal": 0.02808
     }
   },
   "tier_ev_percentiles": {
@@ -3063,7 +3072,7 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 0,
+    "legs_checked": 8,
     "failed_goblin": 0,
     "failed_tier": 0,
     "failed_streak": 0
@@ -3200,7 +3209,7 @@
     "goblin70",
     "graded_main"
   ],
-  "schedule_gate_blocked": 2,
+  "schedule_gate_blocked": 5,
   "sport_boards": [
     {
       "sport": "CBB",
