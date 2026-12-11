@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11 11:42:18 UTC",
+  "generated_at": "2026-12-11 11:44:22 UTC",
   "date": "2026-12-11",
   "tennis_date": "2026-12-11",
   "filters": {
@@ -335,25 +335,29 @@
           "cold_legs": 0,
           "payout": {
             "ticket_type": "power",
-            "payout": 1.2089,
-            "min_guarantee": 1.2089,
-            "min_payout_x": 1.2089,
+            "payout": 1.2,
+            "min_guarantee": 1.2,
+            "min_payout_x": 1.2,
             "min_guarantee_adjustment": 1.0,
             "payout_adjustment": 1.0,
             "p_all_win": 0.9405,
             "p_miss_1": 0.059,
-            "ev": 0.137,
+            "ev": 0.1286,
             "recommendation": "STRONG",
-            "entry_10_to_win_guarantee": 12.09,
-            "entry_20_to_win_guarantee": 24.18,
-            "sweep_payout": 1.2089,
-            "sweep_payout_x": 1.2089,
+            "entry_10_to_win_guarantee": 12.0,
+            "entry_20_to_win_guarantee": 24.0,
+            "sweep_payout": 1.2,
+            "sweep_payout_x": 1.2,
             "audit_all_hit_x": 1.2089,
-            "entry_10_to_win_sweep": 12.09,
+            "entry_10_to_win_sweep": 12.0,
             "payout_confidence_score": 1.137,
-            "payout_source": "pending_live",
-            "ev_formula": "EV = P(all)*1.21 - 1.0",
-            "model_min_payout_x": 1.2089
+            "payout_source": "live_cdp",
+            "ev_formula": "EV = P(all)*1.20 - 1.0",
+            "model_min_payout_x": 1.2089,
+            "power_min_x": 1.2,
+            "display_min_x": 1.2,
+            "power_first_x": 3.0,
+            "captured_at": "2026-12-11T07:01:50-05:00"
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
@@ -361,7 +365,8 @@
           "run_id": "20261211_024840_519359",
           "first_seen_run_id": "20261211_024840_519359",
           "run_archived_at": "2026-12-11T02:48:40.522821+00:00",
-          "playable": true
+          "playable": true,
+          "display_min_x": 1.2
         },
         {
           "web_group_name": "STRONG 2-Leg",
@@ -690,7 +695,8 @@
             "model_min_payout_x": 1.2753,
             "power_min_x": 1.3,
             "display_min_x": 1.3,
-            "captured_at": "2026-12-10T22:09:02-05:00"
+            "captured_at": "2026-12-11T02:45:06-05:00",
+            "power_first_x": 3.0
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
@@ -1031,7 +1037,8 @@
             "model_min_payout_x": 1.8794,
             "power_min_x": 1.7,
             "display_min_x": 1.7,
-            "captured_at": "2026-12-10T22:09:55-05:00"
+            "captured_at": "2026-12-11T02:45:33-05:00",
+            "power_first_x": 3.0
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
@@ -1372,7 +1379,8 @@
             "model_min_payout_x": 1.3966,
             "power_min_x": 1.3,
             "display_min_x": 1.3,
-            "captured_at": "2026-12-10T22:30:41-05:00"
+            "captured_at": "2026-12-10T22:30:41-05:00",
+            "power_first_x": 3.0
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
@@ -1710,7 +1718,7 @@
             "p_all_win": 0.891,
             "p_miss_1": 0.108,
             "ev": 0.0692,
-            "recommendation": "SKIP",
+            "recommendation": "MARGINAL",
             "entry_10_to_win_guarantee": 12.0,
             "entry_20_to_win_guarantee": 24.0,
             "sweep_payout": 1.2,
@@ -1723,11 +1731,12 @@
             "model_min_payout_x": 1.2292,
             "power_min_x": 1.2,
             "display_min_x": 1.2,
-            "captured_at": "2026-12-10T22:16:16-05:00"
+            "captured_at": "2026-12-10T22:16:16-05:00",
+            "power_first_x": 3.0
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
-          "empirical_recommendation": "SKIP",
+          "empirical_recommendation": "MARGINAL",
           "run_id": "20261211_024840_519359",
           "first_seen_run_id": "20261211_024840_519359",
           "run_archived_at": "2026-12-11T02:48:40.522821+00:00",
@@ -2053,33 +2062,38 @@
           "cold_legs": 0,
           "payout": {
             "ticket_type": "power",
-            "payout": 1.8794,
-            "min_guarantee": 1.8794,
-            "min_payout_x": 1.8794,
+            "payout": 1.4,
+            "min_guarantee": 1.4,
+            "min_payout_x": 1.4,
             "min_guarantee_adjustment": 1.0,
             "payout_adjustment": 1.0,
             "p_all_win": 0.76,
             "p_miss_1": 0.23,
-            "ev": 0.4283,
-            "recommendation": "OK",
-            "entry_10_to_win_guarantee": 18.79,
-            "entry_20_to_win_guarantee": 37.59,
-            "sweep_payout": 1.8794,
-            "sweep_payout_x": 1.8794,
+            "ev": 0.064,
+            "recommendation": "MARGINAL",
+            "entry_10_to_win_guarantee": 14.0,
+            "entry_20_to_win_guarantee": 28.0,
+            "sweep_payout": 1.4,
+            "sweep_payout_x": 1.4,
             "audit_all_hit_x": 1.8794,
-            "entry_10_to_win_sweep": 18.79,
+            "entry_10_to_win_sweep": 14.0,
             "payout_confidence_score": 1.4283,
-            "payout_source": "pending_live",
-            "ev_formula": "EV = P(all)*1.88 - 1.0",
-            "model_min_payout_x": 1.8794
+            "payout_source": "live_cdp",
+            "ev_formula": "EV = P(all)*1.40 - 1.0",
+            "model_min_payout_x": 1.8794,
+            "power_min_x": 1.4,
+            "display_min_x": 1.4,
+            "power_first_x": 3.0,
+            "captured_at": "2026-12-11T06:57:25-05:00"
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
-          "empirical_recommendation": "OK",
+          "empirical_recommendation": "MARGINAL",
           "run_id": "20261211_113811_507163",
           "first_seen_run_id": "20261211_113811_507163",
           "run_archived_at": "2026-12-11T11:38:11.514336+00:00",
-          "playable": true
+          "playable": true,
+          "display_min_x": 1.4
         }
       ],
       "group_name": "CBB Core Power 2 #1",
@@ -2875,15 +2889,20 @@
   "hot_legs": 2,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 1.4,
-    "ok": 1.15,
-    "marginal": 1.0
+    "strong": 0.17097,
+    "ok": 0.08108000000000001,
+    "marginal": 0.045079999999999995
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.17097,
+      "ok": 0.08108000000000001,
+      "marginal": 0.045079999999999995
+    },
+    "3": {
+      "strong": 0.17097,
+      "ok": 0.08108000000000001,
+      "marginal": 0.045079999999999995
     }
   },
   "tier_ev_percentiles": {
@@ -2906,7 +2925,7 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 0,
+    "legs_checked": 8,
     "failed_goblin": 0,
     "failed_tier": 0,
     "failed_streak": 0

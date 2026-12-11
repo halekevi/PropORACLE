@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T06:41:43.824024-05:00",
+ "generated_at": "2026-12-11T07:48:46.529310-05:00",
  "legs": [
   {
    "sport": "NHL",
@@ -445,23 +445,6 @@
   },
   {
    "sport": "NFL",
-   "date": "2026-12-13",
-   "player": "Eddy Pineiro",
-   "prop": "kicking_points",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 6.5,
-   "hold_hit": 78.9,
-   "hold_n": 57,
-   "gate": "L5 4+",
-   "season_avg": 6.417,
-   "l5": 4,
-   "l5_vals": "9/8/5/8/8",
-   "own_off_rank": 19,
-   "opp_def_rank": 7
-  },
-  {
-   "sport": "NFL",
    "date": "2026-12-14",
    "player": "Cam Little",
    "prop": "kicking_points",
@@ -748,40 +731,6 @@
    "l5_vals": "5/10/11/3/13",
    "own_off_rank": 30,
    "opp_def_rank": 1
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-12-13",
-   "player": "Eddy Pineiro",
-   "prop": "kicking_points",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 7.5,
-   "hold_hit": 78.9,
-   "hold_n": 57,
-   "gate": "L5 4+",
-   "season_avg": 6.417,
-   "l5": 4,
-   "l5_vals": "9/8/5/8/8",
-   "own_off_rank": 19,
-   "opp_def_rank": 7
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-12-13",
-   "player": "Eddy Pineiro",
-   "prop": "kicking_points",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 5.5,
-   "hold_hit": 78.9,
-   "hold_n": 57,
-   "gate": "L5 4+",
-   "season_avg": 6.417,
-   "l5": 4,
-   "l5_vals": "9/8/5/8/8",
-   "own_off_rank": 19,
-   "opp_def_rank": 7
   },
   {
    "sport": "NFL",
