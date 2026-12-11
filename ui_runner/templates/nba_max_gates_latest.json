@@ -1,7 +1,27 @@
 {
  "slate": "2026-12-11",
- "generated_at": "2026-12-11 12:48:18 UTC",
+ "generated_at": "2026-12-11 16:09:39 UTC",
  "legs": [
+  {
+   "player": "Victor Wembanyama",
+   "prop": "Free Throws Attempted",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 8.0,
+   "hold_hit": 74.2,
+   "hold_n": 31,
+   "gate": "season avg on side \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Stephon Castle",
+   "prop": "3-PT Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 5.0,
+   "hold_hit": 62.5,
+   "hold_n": 24,
+   "gate": "L10 7+ \u00b7 season avg 10%+ past line \u00b7 minutes steady"
+  },
   {
    "player": "Mitchell Robinson",
    "prop": "Pts+Rebs+Asts",
@@ -31,6 +51,26 @@
    "hold_hit": 59.1,
    "hold_n": 22,
    "gate": "season avg 5%+ past line \u00b7 opp not strong vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Victor Wembanyama",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 20.0,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Neemias Queta",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 6.5,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
   },
   {
    "player": "Victor Wembanyama",
