@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T16:26:25.642978Z",
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T15:10:38.485424Z",
   "rows": [
     {
       "date": "2026-11-24",
@@ -7353,6 +7353,117 @@
       "notes": "ticket_id=2026-07-13|LADDER_VAL|discover|20; sports=WNBA; CDP power_min_x Min Guarantee",
       "ticket_id": "2026-07-13|LADDER_VAL|discover|20",
       "_dedupe_key": "2026-07-13|dearica hamby|points|over|14.500||kayla mcbride|points|over|15.500||naz hillmon|points|over|9.500||olivia miles|points|over|17.500||valeriane ayayi|points|over|9.500|5.0"
+    },
+    {
+      "date": "2026-12-12",
+      "n_legs": "5",
+      "leg_composition": "1S+4G+0D",
+      "goblin_deltas": [
+        "1.5",
+        "1.5",
+        "1.5",
+        "1.5"
+      ],
+      "demon_deltas": [],
+      "power_payout_x": "5.25",
+      "flex_payout_x": "4.0",
+      "flex_n_correct": {
+        "5": 4.0,
+        "4": 0.5,
+        "3": 0.25
+      },
+      "legs": [
+        {
+          "player": "Bobby Portis Jr.",
+          "prop": "Rebounds",
+          "sport": "NBA",
+          "pick_type": "Goblin",
+          "direction": "OVER",
+          "line": 3.5,
+          "standard_line": 5.0,
+          "gap": 1.5,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        },
+        {
+          "player": "Nate Ament",
+          "prop": "Rebounds",
+          "sport": "NBA",
+          "pick_type": "Goblin",
+          "direction": "OVER",
+          "line": 2.5,
+          "standard_line": 4.0,
+          "gap": 1.5,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        },
+        {
+          "player": "Dyson Daniels",
+          "prop": "Rebs+Asts",
+          "sport": "NBA",
+          "pick_type": "Goblin",
+          "direction": "OVER",
+          "line": 12.5,
+          "standard_line": 14.0,
+          "gap": 1.5,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        },
+        {
+          "player": "Gui Santos",
+          "prop": "Rebounds",
+          "sport": "NBA",
+          "pick_type": "Goblin",
+          "direction": "OVER",
+          "line": 2.5,
+          "standard_line": 4.0,
+          "gap": 1.5,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        },
+        {
+          "player": "Sidy Cissoko",
+          "prop": "Blks+Stls",
+          "sport": "NBA",
+          "pick_type": "Standard",
+          "direction": "OVER",
+          "line": 1.5,
+          "standard_line": 1.5,
+          "gap": 0.0,
+          "l5": null,
+          "l10": null,
+          "def_tier": "",
+          "role_tier": "",
+          "count_gate": null,
+          "goblin70": null
+        }
+      ],
+      "source": "live_cdp",
+      "notes": "ladder_fill probe (never submitted); ticket_id=LF-2026-12-12-19; sports=NBA; CDP power_min_x Min Guarantee",
+      "ticket_id": "LF-2026-12-12-19",
+      "captured_at": "2026-12-12T10:08:28-05:00",
+      "first_captured_at": "2026-12-12T10:08:28-05:00",
+      "last_captured_at": "2026-12-12T10:08:28-05:00",
+      "window": "5AM",
+      "_dedupe_key": "2026-12-12|bobby portis jr.|rebounds|over|3.500||dyson daniels|rebs+asts|over|12.500||gui santos|rebounds|over|2.500||nate ament|rebounds|over|2.500||sidy cissoko|blks+stls|over|1.500|5.25",
+      "probe": "ladder_fill",
+      "standard_line_source": "sibling"
     },
     {
       "date": "2026-07-13",
