@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "generated_at": "2026-12-12T23:17:14-05:00",
+  "generated_at": "2026-12-13T01:22:53-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-12-07T10:31:36-05:00",
@@ -528,6 +528,96 @@
       "fetched_at": "2026-12-12T21:24:37-05:00",
       "window": "9PM",
       "n_props": 1649,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-13T01:01:08-05:00",
+      "window": "1AM",
+      "n_props": 3093,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-13T01:01:20-05:00",
+      "window": "1AM",
+      "n_props": 334,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-13T01:01:29-05:00",
+      "window": "1AM",
+      "n_props": 773,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-13T01:01:40-05:00",
+      "window": "1AM",
+      "n_props": 115,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-13T01:01:47-05:00",
+      "window": "1AM",
+      "n_props": 79,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-13T01:01:55-05:00",
+      "window": "1AM",
+      "n_props": 16,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-13T01:02:02-05:00",
+      "window": "1AM",
+      "n_props": 35,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-13T01:02:21-05:00",
+      "window": "1AM",
+      "n_props": 9382,
+      "n_moved": 126
+    },
+    {
+      "fetched_at": "2026-12-13T01:03:38-05:00",
+      "window": "1AM",
+      "n_props": 1872,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-13T01:04:24-05:00",
+      "window": "1AM",
+      "n_props": 1807,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-13T01:04:59-05:00",
+      "window": "1AM",
+      "n_props": 533,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-13T01:07:27-05:00",
+      "window": "1AM",
+      "n_props": 1827,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-13T01:20:51-05:00",
+      "window": "1AM",
+      "n_props": 9381,
+      "n_moved": 10
+    },
+    {
+      "fetched_at": "2026-12-13T01:22:10-05:00",
+      "window": "1AM",
+      "n_props": 1870,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-13T01:22:53-05:00",
+      "window": "1AM",
+      "n_props": 1806,
       "n_moved": 0
     }
   ],

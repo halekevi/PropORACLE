@@ -1,56 +1,45 @@
 {
   "date": "2026-12-13",
-  "window": "9PM",
-  "generated_at": "2026-12-12T23:17:34-05:00",
-  "n_pulls_this_window": 22,
-  "n_moved_this_window": 785,
-  "n_moved_from_initial": 2586,
+  "window": "1AM",
+  "generated_at": "2026-12-13T01:09:17-05:00",
+  "n_pulls_this_window": 25,
+  "n_moved_this_window": 399,
+  "n_moved_from_initial": 2712,
   "is_initial_stamp": false,
   "force_payout": true,
   "rebuild_tickets": true,
   "new_by_sport": {
     "NBA": {
-      "new_rows": 1278,
+      "new_rows": 1944,
       "new_prop_types": [
-        "3-PT Made",
-        "Assists",
-        "Blks+Stls",
-        "Blocked Shots",
-        "Double-Double",
-        "Points",
-        "Pts+Asts",
-        "Pts+Rebs",
-        "Pts+Rebs+Asts",
-        "Rebounds",
-        "Rebs+Asts",
-        "Steals",
-        "Triple-Double",
-        "Turnovers"
+        "3-PT Made (Combo)",
+        "Assists (Combo)",
+        "Points (Combo)",
+        "Rebounds (Combo)"
       ]
     },
     "NBA1Q": {
-      "new_rows": 169,
-      "new_prop_types": [
-        "Assists",
-        "Points",
-        "Rebounds"
-      ]
+      "new_rows": 182,
+      "new_prop_types": []
     },
     "NHL": {
-      "new_rows": 630,
+      "new_rows": 157,
       "new_prop_types": [
-        "Assists",
-        "Blocked Shots",
-        "Goals",
-        "Plus/Minus",
-        "Points",
-        "Power Play Points",
-        "Shots On Goal"
+        "Faceoffs Won",
+        "Hits",
+        "Time On Ice"
       ]
     },
-    "NFL": {
-      "new_rows": 655,
+    "SOCCER": {
+      "new_rows": 1,
       "new_prop_types": []
+    },
+    "NFL": {
+      "new_rows": 155,
+      "new_prop_types": [
+        "halves_with_40_receiving_yards",
+        "quarters_with_20_rush_yards"
+      ]
     }
   },
   "sport_rebuild_triggered": [
@@ -60,9 +49,17 @@
     "NHL"
   ],
   "sport_rebuild_enabled": [
-    "TENNIS"
+    "TENNIS",
+    "NBA",
+    "NHL",
+    "SOCCER",
+    "CBB",
+    "WCBB",
+    "CFB",
+    "NFL",
+    "MLB"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-12-12T21:24:37-05:00",
+  "latest_fetched_at": "2026-12-13T01:07:27-05:00",
   "initial_fetched_at": "2026-12-07T10:31:36-05:00"
 }
