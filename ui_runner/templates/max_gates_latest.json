@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T02:20:14.558500-05:00",
+ "generated_at": "2026-12-13T03:34:05.392711-05:00",
  "legs": [
   {
    "sport": "NHL",
@@ -46,9 +46,9 @@
    "hold_hit": 60.0,
    "hold_n": 60,
    "gate": "season avg on side \u00b7 opp not strong vs stat",
-   "season_avg": 8.152,
+   "season_avg": 8.182,
    "l5": 3,
-   "l5_vals": "7/4/7/12/9",
+   "l5_vals": "8/4/7/12/9",
    "own_off_rank": 22,
    "opp_def_rank": 7
   },
