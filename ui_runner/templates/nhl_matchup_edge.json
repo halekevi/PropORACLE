@@ -2,7 +2,7 @@
   "sport": "nhl",
   "display_name": "NHL",
   "matchup_mode": "team",
-  "generated_at": "2026-12-13T06:21:05.072422+00:00",
+  "generated_at": "2026-12-13T11:49:51.574352+00:00",
   "season": 2026,
   "n_teams": 32,
   "elite_rank_cut": 6,
@@ -600,7 +600,7 @@
         {
           "player": "Cutter Gauthier",
           "player_norm": "cutter gauthier",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -625,7 +625,7 @@
         {
           "player": "Beckett Sennecke",
           "player_norm": "beckett sennecke",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -650,7 +650,7 @@
         {
           "player": "Stian Solberg",
           "player_norm": "stian solberg",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -675,7 +675,7 @@
         {
           "player": "Leo Carlsson",
           "player_norm": "leo carlsson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -700,7 +700,7 @@
         {
           "player": "Mikael Granlund",
           "player_norm": "mikael granlund",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -725,7 +725,7 @@
         {
           "player": "Ryan Poehling",
           "player_norm": "ryan poehling",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -750,7 +750,7 @@
         {
           "player": "A.J. Greer",
           "player_norm": "a.j. greer",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -775,7 +775,7 @@
         {
           "player": "Alex Killorn",
           "player_norm": "alex killorn",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -800,7 +800,7 @@
         {
           "player": "Judd Caulfield",
           "player_norm": "judd caulfield",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -825,7 +825,7 @@
         {
           "player": "Nikita Nesterenko",
           "player_norm": "nikita nesterenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -850,7 +850,7 @@
         {
           "player": "Tristan Luneau",
           "player_norm": "tristan luneau",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -875,7 +875,7 @@
         {
           "player": "Ian Moore",
           "player_norm": "ian moore",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -900,7 +900,7 @@
         {
           "player": "Jeff Malott",
           "player_norm": "jeff malott",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -925,7 +925,7 @@
         {
           "player": "Sam Colangelo",
           "player_norm": "sam colangelo",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -950,7 +950,7 @@
         {
           "player": "Jackson LaCombe",
           "player_norm": "jackson lacombe",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -975,7 +975,7 @@
         {
           "player": "Pavel Mintyukov",
           "player_norm": "pavel mintyukov",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -1000,7 +1000,7 @@
         {
           "player": "Drew Helleson",
           "player_norm": "drew helleson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -1737,7 +1737,7 @@
         {
           "player": "William Nylander",
           "player_norm": "william nylander",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -1762,7 +1762,7 @@
         {
           "player": "Auston Matthews",
           "player_norm": "auston matthews",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -1787,7 +1787,7 @@
         {
           "player": "John Tavares",
           "player_norm": "john tavares",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -1812,7 +1812,7 @@
         {
           "player": "Kirill Marchenko",
           "player_norm": "kirill marchenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -1837,7 +1837,7 @@
         {
           "player": "Jack Roslovic",
           "player_norm": "jack roslovic",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -1862,7 +1862,7 @@
         {
           "player": "Gavin McKenna",
           "player_norm": "gavin mckenna",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -1887,7 +1887,7 @@
         {
           "player": "Easton Cowan",
           "player_norm": "easton cowan",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -1912,7 +1912,7 @@
         {
           "player": "Dakota Joshua",
           "player_norm": "dakota joshua",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -1937,7 +1937,7 @@
         {
           "player": "Colton Sissons",
           "player_norm": "colton sissons",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -1962,7 +1962,7 @@
         {
           "player": "Teddy Blueger",
           "player_norm": "teddy blueger",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -1987,7 +1987,7 @@
         {
           "player": "Nick Blankenburg",
           "player_norm": "nick blankenburg",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -2012,7 +2012,7 @@
         {
           "player": "Morgan Rielly",
           "player_norm": "morgan rielly",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -2037,7 +2037,7 @@
         {
           "player": "Darren Raddysh",
           "player_norm": "darren raddysh",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -2062,7 +2062,7 @@
         {
           "player": "Jake McCabe",
           "player_norm": "jake mccabe",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -2087,7 +2087,7 @@
         {
           "player": "Troy Stecher",
           "player_norm": "troy stecher",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -2112,7 +2112,7 @@
         {
           "player": "Brandon Duhaime",
           "player_norm": "brandon duhaime",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -2137,7 +2137,7 @@
         {
           "player": "Dakota Mermis",
           "player_norm": "dakota mermis",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -3946,7 +3946,7 @@
         {
           "player": "Adam Fantilli",
           "player_norm": "adam fantilli",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -3971,7 +3971,7 @@
         {
           "player": "Matthew Knies",
           "player_norm": "matthew knies",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -3996,7 +3996,7 @@
         {
           "player": "Charlie Coyle",
           "player_norm": "charlie coyle",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -4021,7 +4021,7 @@
         {
           "player": "Kent Johnson",
           "player_norm": "kent johnson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -4046,7 +4046,7 @@
         {
           "player": "Zach Werenski",
           "player_norm": "zach werenski",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -4071,7 +4071,7 @@
         {
           "player": "Valeri Nichushkin",
           "player_norm": "valeri nichushkin",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4096,7 +4096,7 @@
         {
           "player": "Damon Severson",
           "player_norm": "damon severson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4121,7 +4121,7 @@
         {
           "player": "Denton Mateychuk",
           "player_norm": "denton mateychuk",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4146,7 +4146,7 @@
         {
           "player": "Conor Garland",
           "player_norm": "conor garland",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4171,7 +4171,7 @@
         {
           "player": "Luca Del Bel Belluz",
           "player_norm": "luca del bel belluz",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4196,7 +4196,7 @@
         {
           "player": "Cole Sillinger",
           "player_norm": "cole sillinger",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4221,7 +4221,7 @@
         {
           "player": "Isac Lundestrom",
           "player_norm": "isac lundestrom",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4246,7 +4246,7 @@
         {
           "player": "Ivan Provorov",
           "player_norm": "ivan provorov",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -4271,7 +4271,7 @@
         {
           "player": "Sean Monahan",
           "player_norm": "sean monahan",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -4296,7 +4296,7 @@
         {
           "player": "Jake Christiansen",
           "player_norm": "jake christiansen",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -4321,7 +4321,7 @@
         {
           "player": "Erik Gudbranson",
           "player_norm": "erik gudbranson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -4346,7 +4346,7 @@
         {
           "player": "Jack Williams",
           "player_norm": "jack williams",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -4391,7 +4391,7 @@
         {
           "player": "Alexis Lafreniere",
           "player_norm": "alexis lafreniere",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -4416,7 +4416,7 @@
         {
           "player": "Mika Zibanejad",
           "player_norm": "mika zibanejad",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -4441,7 +4441,7 @@
         {
           "player": "Will Cuylle",
           "player_norm": "will cuylle",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -4466,7 +4466,7 @@
         {
           "player": "Vladimir Tarasenko",
           "player_norm": "vladimir tarasenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -4491,7 +4491,7 @@
         {
           "player": "Tye Kartye",
           "player_norm": "tye kartye",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -4516,7 +4516,7 @@
         {
           "player": "J.T. Miller",
           "player_norm": "j.t. miller",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4541,7 +4541,7 @@
         {
           "player": "Max Sasson",
           "player_norm": "max sasson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4566,7 +4566,7 @@
         {
           "player": "Adam Fox",
           "player_norm": "adam fox",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4591,7 +4591,7 @@
         {
           "player": "Vladislav Gavrikov",
           "player_norm": "vladislav gavrikov",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4616,7 +4616,7 @@
         {
           "player": "Jaroslav Chmelar",
           "player_norm": "jaroslav chmelar",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4641,7 +4641,7 @@
         {
           "player": "Ryan McLeod",
           "player_norm": "ryan mcleod",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4666,7 +4666,7 @@
         {
           "player": "Noah Laba",
           "player_norm": "noah laba",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4691,7 +4691,7 @@
         {
           "player": "Matthew Robertson",
           "player_norm": "matthew robertson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -4716,7 +4716,7 @@
         {
           "player": "Scott Morrow",
           "player_norm": "scott morrow",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -4741,7 +4741,7 @@
         {
           "player": "Marcus Pettersson",
           "player_norm": "marcus pettersson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -4766,7 +4766,7 @@
         {
           "player": "Sean Durzi",
           "player_norm": "sean durzi",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -4791,7 +4791,7 @@
         {
           "player": "Taylor Raddysh",
           "player_norm": "taylor raddysh",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -4816,7 +4816,7 @@
         {
           "player": "Matt Rempe",
           "player_norm": "matt rempe",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 18,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -6101,7 +6101,7 @@
         {
           "player": "Jimmy Snuggerud",
           "player_norm": "jimmy snuggerud",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -6126,7 +6126,7 @@
         {
           "player": "Dylan Holloway",
           "player_norm": "dylan holloway",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -6151,7 +6151,7 @@
         {
           "player": "Pavel Buchnevich",
           "player_norm": "pavel buchnevich",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -6176,7 +6176,7 @@
         {
           "player": "Pius Suter",
           "player_norm": "pius suter",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -6201,7 +6201,7 @@
         {
           "player": "Mason McTavish",
           "player_norm": "mason mctavish",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -6226,7 +6226,7 @@
         {
           "player": "Philip Broberg",
           "player_norm": "philip broberg",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -6251,7 +6251,7 @@
         {
           "player": "Connor McMichael",
           "player_norm": "connor mcmichael",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -6276,7 +6276,7 @@
         {
           "player": "Jake Neighbours",
           "player_norm": "jake neighbours",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -6301,7 +6301,7 @@
         {
           "player": "Logan Mailloux",
           "player_norm": "logan mailloux",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -6326,7 +6326,7 @@
         {
           "player": "Colton Parayko",
           "player_norm": "colton parayko",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -6351,7 +6351,7 @@
         {
           "player": "Jonatan Berggren",
           "player_norm": "jonatan berggren",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -6376,7 +6376,7 @@
         {
           "player": "Justin Barron",
           "player_norm": "justin barron",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -6401,7 +6401,7 @@
         {
           "player": "Otto Stenberg",
           "player_norm": "otto stenberg",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -6426,7 +6426,7 @@
         {
           "player": "Aleksanteri Kaskimaki",
           "player_norm": "aleksanteri kaskimaki",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -6451,7 +6451,7 @@
         {
           "player": "Cam Fowler",
           "player_norm": "cam fowler",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -6476,7 +6476,7 @@
         {
           "player": "Brandon Carlo",
           "player_norm": "brandon carlo",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -6501,7 +6501,7 @@
         {
           "player": "Alexey Toropchenko",
           "player_norm": "alexey toropchenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -6526,7 +6526,7 @@
         {
           "player": "Ross Johnston",
           "player_norm": "ross johnston",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 18,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -12031,7 +12031,7 @@
         {
           "player": "Logan Stankoven",
           "player_norm": "logan stankoven",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -12056,7 +12056,7 @@
         {
           "player": "Andrei Svechnikov",
           "player_norm": "andrei svechnikov",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -12081,7 +12081,7 @@
         {
           "player": "Sebastian Aho",
           "player_norm": "sebastian aho",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -12106,7 +12106,7 @@
         {
           "player": "Nikolaj Ehlers",
           "player_norm": "nikolaj ehlers",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -12131,7 +12131,7 @@
         {
           "player": "Jackson Blake",
           "player_norm": "jackson blake",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -12156,7 +12156,7 @@
         {
           "player": "Mark Jankowski",
           "player_norm": "mark jankowski",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -12181,7 +12181,7 @@
         {
           "player": "Taylor Hall",
           "player_norm": "taylor hall",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -12206,7 +12206,7 @@
         {
           "player": "Seth Jarvis",
           "player_norm": "seth jarvis",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -12231,7 +12231,7 @@
         {
           "player": "Jordan Martinook",
           "player_norm": "jordan martinook",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -12256,7 +12256,7 @@
         {
           "player": "Sean Walker",
           "player_norm": "sean walker",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -12281,7 +12281,7 @@
         {
           "player": "Jordan Staal",
           "player_norm": "jordan staal",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -12306,7 +12306,7 @@
         {
           "player": "Shayne Gostisbehere",
           "player_norm": "shayne gostisbehere",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -12331,7 +12331,7 @@
         {
           "player": "Alexander Nikishin",
           "player_norm": "alexander nikishin",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -12356,7 +12356,7 @@
         {
           "player": "Eric Robinson",
           "player_norm": "eric robinson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -12381,7 +12381,7 @@
         {
           "player": "Nicolas Deslauriers",
           "player_norm": "nicolas deslauriers",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -12406,7 +12406,7 @@
         {
           "player": "Jalen Chatfield",
           "player_norm": "jalen chatfield",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -12431,7 +12431,7 @@
         {
           "player": "K'Andre Miller",
           "player_norm": "k'andre miller",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -12456,7 +12456,7 @@
         {
           "player": "Jaccob Slavin",
           "player_norm": "jaccob slavin",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 18,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -12481,7 +12481,7 @@
         {
           "player": "William Carrier",
           "player_norm": "william carrier",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 19,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -14838,7 +14838,7 @@
         {
           "player": "Jake Guentzel",
           "player_norm": "jake guentzel",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -14863,7 +14863,7 @@
         {
           "player": "Ilya Mikheyev",
           "player_norm": "ilya mikheyev",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -14888,7 +14888,7 @@
         {
           "player": "Brayden Point",
           "player_norm": "brayden point",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -14913,7 +14913,7 @@
         {
           "player": "John Carlson",
           "player_norm": "john carlson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -14938,7 +14938,7 @@
         {
           "player": "Gage Goncalves",
           "player_norm": "gage goncalves",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -14963,7 +14963,7 @@
         {
           "player": "Victor Hedman",
           "player_norm": "victor hedman",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -14988,7 +14988,7 @@
         {
           "player": "Charle-Edouard D'Astous",
           "player_norm": "charle-edouard d'astous",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -15013,7 +15013,7 @@
         {
           "player": "Yanni Gourde",
           "player_norm": "yanni gourde",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -15038,7 +15038,7 @@
         {
           "player": "J.J. Moser",
           "player_norm": "j.j. moser",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -15063,7 +15063,7 @@
         {
           "player": "Ryan McDonagh",
           "player_norm": "ryan mcdonagh",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -15088,7 +15088,7 @@
         {
           "player": "Zemgus Girgensons",
           "player_norm": "zemgus girgensons",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -15113,7 +15113,7 @@
         {
           "player": "Jansen Harkins",
           "player_norm": "jansen harkins",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -15138,7 +15138,7 @@
         {
           "player": "Erik Cernak",
           "player_norm": "erik cernak",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -15163,7 +15163,7 @@
         {
           "player": "Scott Sabourin",
           "player_norm": "scott sabourin",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -15188,7 +15188,7 @@
         {
           "player": "Max Crozier",
           "player_norm": "max crozier",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -18117,7 +18117,7 @@
         {
           "player": "Pavel Zacha",
           "player_norm": "pavel zacha",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -18142,7 +18142,7 @@
         {
           "player": "Morgan Geekie",
           "player_norm": "morgan geekie",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -18167,7 +18167,7 @@
         {
           "player": "James Hagens",
           "player_norm": "james hagens",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -18192,7 +18192,7 @@
         {
           "player": "Matthew Poitras",
           "player_norm": "matthew poitras",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -18217,7 +18217,7 @@
         {
           "player": "Casey Mittelstadt",
           "player_norm": "casey mittelstadt",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -18242,7 +18242,7 @@
         {
           "player": "JJ Peterka",
           "player_norm": "jj peterka",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -18267,7 +18267,7 @@
         {
           "player": "Fraser Minten",
           "player_norm": "fraser minten",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -18292,7 +18292,7 @@
         {
           "player": "Charlie McAvoy",
           "player_norm": "charlie mcavoy",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -18317,7 +18317,7 @@
         {
           "player": "Mark Kastelic",
           "player_norm": "mark kastelic",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -18342,7 +18342,7 @@
         {
           "player": "Marat Khusnutdinov",
           "player_norm": "marat khusnutdinov",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -18367,7 +18367,7 @@
         {
           "player": "Mason Lohrei",
           "player_norm": "mason lohrei",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -18392,7 +18392,7 @@
         {
           "player": "Sean Kuraly",
           "player_norm": "sean kuraly",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -18417,7 +18417,7 @@
         {
           "player": "Frederic Brunet",
           "player_norm": "frederic brunet",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -18442,7 +18442,7 @@
         {
           "player": "Tanner Jeannot",
           "player_norm": "tanner jeannot",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -18467,7 +18467,7 @@
         {
           "player": "Hampus Lindholm",
           "player_norm": "hampus lindholm",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -18492,7 +18492,7 @@
         {
           "player": "Connor Clifton",
           "player_norm": "connor clifton",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -18537,7 +18537,7 @@
         {
           "player": "Jackson LaCombe",
           "player_norm": "jackson lacombe",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -18562,7 +18562,7 @@
         {
           "player": "Stian Solberg",
           "player_norm": "stian solberg",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -18587,7 +18587,7 @@
         {
           "player": "Leo Carlsson",
           "player_norm": "leo carlsson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -18612,7 +18612,7 @@
         {
           "player": "Mikael Granlund",
           "player_norm": "mikael granlund",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -18637,7 +18637,7 @@
         {
           "player": "Tristan Luneau",
           "player_norm": "tristan luneau",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -18662,7 +18662,7 @@
         {
           "player": "Beckett Sennecke",
           "player_norm": "beckett sennecke",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -18687,7 +18687,7 @@
         {
           "player": "Cutter Gauthier",
           "player_norm": "cutter gauthier",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -18712,7 +18712,7 @@
         {
           "player": "Alex Killorn",
           "player_norm": "alex killorn",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -18737,7 +18737,7 @@
         {
           "player": "Judd Caulfield",
           "player_norm": "judd caulfield",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -18762,7 +18762,7 @@
         {
           "player": "Sam Colangelo",
           "player_norm": "sam colangelo",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -18787,7 +18787,7 @@
         {
           "player": "Drew Helleson",
           "player_norm": "drew helleson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -18812,7 +18812,7 @@
         {
           "player": "Ryan Poehling",
           "player_norm": "ryan poehling",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -18837,7 +18837,7 @@
         {
           "player": "Pavel Mintyukov",
           "player_norm": "pavel mintyukov",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -18862,7 +18862,7 @@
         {
           "player": "A.J. Greer",
           "player_norm": "a.j. greer",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -18887,7 +18887,7 @@
         {
           "player": "Ian Moore",
           "player_norm": "ian moore",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -18912,7 +18912,7 @@
         {
           "player": "Nikita Nesterenko",
           "player_norm": "nikita nesterenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -18937,7 +18937,7 @@
         {
           "player": "Jeff Malott",
           "player_norm": "jeff malott",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -19674,7 +19674,7 @@
         {
           "player": "Auston Matthews",
           "player_norm": "auston matthews",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -19699,7 +19699,7 @@
         {
           "player": "Darren Raddysh",
           "player_norm": "darren raddysh",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -19724,7 +19724,7 @@
         {
           "player": "Kirill Marchenko",
           "player_norm": "kirill marchenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -19749,7 +19749,7 @@
         {
           "player": "William Nylander",
           "player_norm": "william nylander",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -19774,7 +19774,7 @@
         {
           "player": "John Tavares",
           "player_norm": "john tavares",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -19799,7 +19799,7 @@
         {
           "player": "Gavin McKenna",
           "player_norm": "gavin mckenna",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -19824,7 +19824,7 @@
         {
           "player": "Jack Roslovic",
           "player_norm": "jack roslovic",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -19849,7 +19849,7 @@
         {
           "player": "Easton Cowan",
           "player_norm": "easton cowan",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -19874,7 +19874,7 @@
         {
           "player": "Morgan Rielly",
           "player_norm": "morgan rielly",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -19899,7 +19899,7 @@
         {
           "player": "Jake McCabe",
           "player_norm": "jake mccabe",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -19924,7 +19924,7 @@
         {
           "player": "Troy Stecher",
           "player_norm": "troy stecher",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -19949,7 +19949,7 @@
         {
           "player": "Colton Sissons",
           "player_norm": "colton sissons",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -19974,7 +19974,7 @@
         {
           "player": "Dakota Joshua",
           "player_norm": "dakota joshua",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -19999,7 +19999,7 @@
         {
           "player": "Dakota Mermis",
           "player_norm": "dakota mermis",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -20024,7 +20024,7 @@
         {
           "player": "Teddy Blueger",
           "player_norm": "teddy blueger",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -20049,7 +20049,7 @@
         {
           "player": "Brandon Duhaime",
           "player_norm": "brandon duhaime",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -20074,7 +20074,7 @@
         {
           "player": "Nick Blankenburg",
           "player_norm": "nick blankenburg",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -21883,7 +21883,7 @@
         {
           "player": "Zach Werenski",
           "player_norm": "zach werenski",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -21908,7 +21908,7 @@
         {
           "player": "Charlie Coyle",
           "player_norm": "charlie coyle",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -21933,7 +21933,7 @@
         {
           "player": "Kent Johnson",
           "player_norm": "kent johnson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -21958,7 +21958,7 @@
         {
           "player": "Damon Severson",
           "player_norm": "damon severson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -21983,7 +21983,7 @@
         {
           "player": "Matthew Knies",
           "player_norm": "matthew knies",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -22008,7 +22008,7 @@
         {
           "player": "Valeri Nichushkin",
           "player_norm": "valeri nichushkin",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22033,7 +22033,7 @@
         {
           "player": "Adam Fantilli",
           "player_norm": "adam fantilli",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22058,7 +22058,7 @@
         {
           "player": "Sean Monahan",
           "player_norm": "sean monahan",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22083,7 +22083,7 @@
         {
           "player": "Ivan Provorov",
           "player_norm": "ivan provorov",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22108,7 +22108,7 @@
         {
           "player": "Luca Del Bel Belluz",
           "player_norm": "luca del bel belluz",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22133,7 +22133,7 @@
         {
           "player": "Cole Sillinger",
           "player_norm": "cole sillinger",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22158,7 +22158,7 @@
         {
           "player": "Jack Williams",
           "player_norm": "jack williams",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22183,7 +22183,7 @@
         {
           "player": "Jake Christiansen",
           "player_norm": "jake christiansen",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -22208,7 +22208,7 @@
         {
           "player": "Denton Mateychuk",
           "player_norm": "denton mateychuk",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -22233,7 +22233,7 @@
         {
           "player": "Conor Garland",
           "player_norm": "conor garland",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -22258,7 +22258,7 @@
         {
           "player": "Isac Lundestrom",
           "player_norm": "isac lundestrom",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -22283,7 +22283,7 @@
         {
           "player": "Erik Gudbranson",
           "player_norm": "erik gudbranson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -22328,7 +22328,7 @@
         {
           "player": "Adam Fox",
           "player_norm": "adam fox",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -22353,7 +22353,7 @@
         {
           "player": "J.T. Miller",
           "player_norm": "j.t. miller",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -22378,7 +22378,7 @@
         {
           "player": "Mika Zibanejad",
           "player_norm": "mika zibanejad",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -22403,7 +22403,7 @@
         {
           "player": "Alexis Lafreniere",
           "player_norm": "alexis lafreniere",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -22428,7 +22428,7 @@
         {
           "player": "Vladimir Tarasenko",
           "player_norm": "vladimir tarasenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -22453,7 +22453,7 @@
         {
           "player": "Ryan McLeod",
           "player_norm": "ryan mcleod",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22478,7 +22478,7 @@
         {
           "player": "Tye Kartye",
           "player_norm": "tye kartye",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22503,7 +22503,7 @@
         {
           "player": "Vladislav Gavrikov",
           "player_norm": "vladislav gavrikov",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22528,7 +22528,7 @@
         {
           "player": "Sean Durzi",
           "player_norm": "sean durzi",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22553,7 +22553,7 @@
         {
           "player": "Taylor Raddysh",
           "player_norm": "taylor raddysh",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22578,7 +22578,7 @@
         {
           "player": "Noah Laba",
           "player_norm": "noah laba",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22603,7 +22603,7 @@
         {
           "player": "Marcus Pettersson",
           "player_norm": "marcus pettersson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22628,7 +22628,7 @@
         {
           "player": "Will Cuylle",
           "player_norm": "will cuylle",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -22653,7 +22653,7 @@
         {
           "player": "Max Sasson",
           "player_norm": "max sasson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -22678,7 +22678,7 @@
         {
           "player": "Matthew Robertson",
           "player_norm": "matthew robertson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -22703,7 +22703,7 @@
         {
           "player": "Scott Morrow",
           "player_norm": "scott morrow",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -22728,7 +22728,7 @@
         {
           "player": "Jaroslav Chmelar",
           "player_norm": "jaroslav chmelar",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -22753,7 +22753,7 @@
         {
           "player": "Matt Rempe",
           "player_norm": "matt rempe",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 18,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -24038,7 +24038,7 @@
         {
           "player": "Dylan Holloway",
           "player_norm": "dylan holloway",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -24063,7 +24063,7 @@
         {
           "player": "Jimmy Snuggerud",
           "player_norm": "jimmy snuggerud",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -24088,7 +24088,7 @@
         {
           "player": "Philip Broberg",
           "player_norm": "philip broberg",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -24113,7 +24113,7 @@
         {
           "player": "Jake Neighbours",
           "player_norm": "jake neighbours",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -24138,7 +24138,7 @@
         {
           "player": "Logan Mailloux",
           "player_norm": "logan mailloux",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -24163,7 +24163,7 @@
         {
           "player": "Connor McMichael",
           "player_norm": "connor mcmichael",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -24188,7 +24188,7 @@
         {
           "player": "Jonatan Berggren",
           "player_norm": "jonatan berggren",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -24213,7 +24213,7 @@
         {
           "player": "Cam Fowler",
           "player_norm": "cam fowler",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -24238,7 +24238,7 @@
         {
           "player": "Pavel Buchnevich",
           "player_norm": "pavel buchnevich",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -24263,7 +24263,7 @@
         {
           "player": "Justin Barron",
           "player_norm": "justin barron",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -24288,7 +24288,7 @@
         {
           "player": "Mason McTavish",
           "player_norm": "mason mctavish",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -24313,7 +24313,7 @@
         {
           "player": "Pius Suter",
           "player_norm": "pius suter",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -24338,7 +24338,7 @@
         {
           "player": "Aleksanteri Kaskimaki",
           "player_norm": "aleksanteri kaskimaki",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -24363,7 +24363,7 @@
         {
           "player": "Colton Parayko",
           "player_norm": "colton parayko",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -24388,7 +24388,7 @@
         {
           "player": "Brandon Carlo",
           "player_norm": "brandon carlo",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -24413,7 +24413,7 @@
         {
           "player": "Alexey Toropchenko",
           "player_norm": "alexey toropchenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -24438,7 +24438,7 @@
         {
           "player": "Otto Stenberg",
           "player_norm": "otto stenberg",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -24463,7 +24463,7 @@
         {
           "player": "Ross Johnston",
           "player_norm": "ross johnston",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 18,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -29968,7 +29968,7 @@
         {
           "player": "Sebastian Aho",
           "player_norm": "sebastian aho",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -29976,10 +29976,10 @@
           "bottom3_on_team": false,
           "season_avg": 0.68,
           "game_score": 1.11,
-          "pp_line": 0.5,
-          "pp_edge": 0.5,
-          "edge": "OK_EDGE",
-          "notes": "Team leader; PP edge +0.5.",
+          "pp_line": 1.5,
+          "pp_edge": -0.5,
+          "edge": "AVOID",
+          "notes": "PP edge -0.5 on board \u2014 skip OVER.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": 0.0407227517848643,
@@ -29993,7 +29993,7 @@
         {
           "player": "Seth Jarvis",
           "player_norm": "seth jarvis",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -30018,7 +30018,7 @@
         {
           "player": "Jackson Blake",
           "player_norm": "jackson blake",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -30043,7 +30043,7 @@
         {
           "player": "Taylor Hall",
           "player_norm": "taylor hall",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -30068,7 +30068,7 @@
         {
           "player": "Nikolaj Ehlers",
           "player_norm": "nikolaj ehlers",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -30093,7 +30093,7 @@
         {
           "player": "Shayne Gostisbehere",
           "player_norm": "shayne gostisbehere",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -30118,7 +30118,7 @@
         {
           "player": "K'Andre Miller",
           "player_norm": "k'andre miller",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -30143,7 +30143,7 @@
         {
           "player": "Andrei Svechnikov",
           "player_norm": "andrei svechnikov",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -30168,7 +30168,7 @@
         {
           "player": "Sean Walker",
           "player_norm": "sean walker",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -30193,7 +30193,7 @@
         {
           "player": "Logan Stankoven",
           "player_norm": "logan stankoven",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -30218,7 +30218,7 @@
         {
           "player": "William Carrier",
           "player_norm": "william carrier",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -30243,7 +30243,7 @@
         {
           "player": "Jordan Martinook",
           "player_norm": "jordan martinook",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -30268,7 +30268,7 @@
         {
           "player": "Jordan Staal",
           "player_norm": "jordan staal",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -30293,7 +30293,7 @@
         {
           "player": "Alexander Nikishin",
           "player_norm": "alexander nikishin",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -30318,7 +30318,7 @@
         {
           "player": "Eric Robinson",
           "player_norm": "eric robinson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -30343,7 +30343,7 @@
         {
           "player": "Jaccob Slavin",
           "player_norm": "jaccob slavin",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -30368,7 +30368,7 @@
         {
           "player": "Jalen Chatfield",
           "player_norm": "jalen chatfield",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -30393,7 +30393,7 @@
         {
           "player": "Mark Jankowski",
           "player_norm": "mark jankowski",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 18,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -30418,7 +30418,7 @@
         {
           "player": "Nicolas Deslauriers",
           "player_norm": "nicolas deslauriers",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 19,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -32775,7 +32775,7 @@
         {
           "player": "Jake Guentzel",
           "player_norm": "jake guentzel",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -32800,7 +32800,7 @@
         {
           "player": "John Carlson",
           "player_norm": "john carlson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -32825,7 +32825,7 @@
         {
           "player": "Brayden Point",
           "player_norm": "brayden point",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -32850,7 +32850,7 @@
         {
           "player": "Charle-Edouard D'Astous",
           "player_norm": "charle-edouard d'astous",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -32875,7 +32875,7 @@
         {
           "player": "Gage Goncalves",
           "player_norm": "gage goncalves",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -32900,7 +32900,7 @@
         {
           "player": "J.J. Moser",
           "player_norm": "j.j. moser",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -32925,7 +32925,7 @@
         {
           "player": "Erik Cernak",
           "player_norm": "erik cernak",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -32950,7 +32950,7 @@
         {
           "player": "Ryan McDonagh",
           "player_norm": "ryan mcdonagh",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -32975,7 +32975,7 @@
         {
           "player": "Ilya Mikheyev",
           "player_norm": "ilya mikheyev",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -33000,7 +33000,7 @@
         {
           "player": "Jansen Harkins",
           "player_norm": "jansen harkins",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -33025,7 +33025,7 @@
         {
           "player": "Yanni Gourde",
           "player_norm": "yanni gourde",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -33050,7 +33050,7 @@
         {
           "player": "Zemgus Girgensons",
           "player_norm": "zemgus girgensons",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -33075,7 +33075,7 @@
         {
           "player": "Victor Hedman",
           "player_norm": "victor hedman",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -33100,7 +33100,7 @@
         {
           "player": "Max Crozier",
           "player_norm": "max crozier",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -33125,7 +33125,7 @@
         {
           "player": "Scott Sabourin",
           "player_norm": "scott sabourin",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -36054,7 +36054,7 @@
         {
           "player": "Charlie McAvoy",
           "player_norm": "charlie mcavoy",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -36079,7 +36079,7 @@
         {
           "player": "Pavel Zacha",
           "player_norm": "pavel zacha",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -36104,7 +36104,7 @@
         {
           "player": "Morgan Geekie",
           "player_norm": "morgan geekie",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -36129,7 +36129,7 @@
         {
           "player": "Frederic Brunet",
           "player_norm": "frederic brunet",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -36154,7 +36154,7 @@
         {
           "player": "James Hagens",
           "player_norm": "james hagens",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -36179,7 +36179,7 @@
         {
           "player": "JJ Peterka",
           "player_norm": "jj peterka",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -36204,7 +36204,7 @@
         {
           "player": "Casey Mittelstadt",
           "player_norm": "casey mittelstadt",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -36229,7 +36229,7 @@
         {
           "player": "Mason Lohrei",
           "player_norm": "mason lohrei",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -36254,7 +36254,7 @@
         {
           "player": "Hampus Lindholm",
           "player_norm": "hampus lindholm",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -36279,7 +36279,7 @@
         {
           "player": "Fraser Minten",
           "player_norm": "fraser minten",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -36304,7 +36304,7 @@
         {
           "player": "Sean Kuraly",
           "player_norm": "sean kuraly",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -36329,7 +36329,7 @@
         {
           "player": "Matthew Poitras",
           "player_norm": "matthew poitras",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -36354,7 +36354,7 @@
         {
           "player": "Tanner Jeannot",
           "player_norm": "tanner jeannot",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -36379,7 +36379,7 @@
         {
           "player": "Marat Khusnutdinov",
           "player_norm": "marat khusnutdinov",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -36404,7 +36404,7 @@
         {
           "player": "Mark Kastelic",
           "player_norm": "mark kastelic",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -36429,7 +36429,7 @@
         {
           "player": "Connor Clifton",
           "player_norm": "connor clifton",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -36474,7 +36474,7 @@
         {
           "player": "Cutter Gauthier",
           "player_norm": "cutter gauthier",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -36499,7 +36499,7 @@
         {
           "player": "Stian Solberg",
           "player_norm": "stian solberg",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -36524,7 +36524,7 @@
         {
           "player": "Leo Carlsson",
           "player_norm": "leo carlsson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -36549,7 +36549,7 @@
         {
           "player": "Mikael Granlund",
           "player_norm": "mikael granlund",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -36574,7 +36574,7 @@
         {
           "player": "Jackson LaCombe",
           "player_norm": "jackson lacombe",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -36599,7 +36599,7 @@
         {
           "player": "Beckett Sennecke",
           "player_norm": "beckett sennecke",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -36624,7 +36624,7 @@
         {
           "player": "Tristan Luneau",
           "player_norm": "tristan luneau",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -36649,7 +36649,7 @@
         {
           "player": "Ryan Poehling",
           "player_norm": "ryan poehling",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -36674,7 +36674,7 @@
         {
           "player": "Alex Killorn",
           "player_norm": "alex killorn",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -36699,7 +36699,7 @@
         {
           "player": "Judd Caulfield",
           "player_norm": "judd caulfield",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -36724,7 +36724,7 @@
         {
           "player": "A.J. Greer",
           "player_norm": "a.j. greer",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -36749,7 +36749,7 @@
         {
           "player": "Sam Colangelo",
           "player_norm": "sam colangelo",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -36774,7 +36774,7 @@
         {
           "player": "Pavel Mintyukov",
           "player_norm": "pavel mintyukov",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -36799,7 +36799,7 @@
         {
           "player": "Nikita Nesterenko",
           "player_norm": "nikita nesterenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -36824,7 +36824,7 @@
         {
           "player": "Drew Helleson",
           "player_norm": "drew helleson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -36849,7 +36849,7 @@
         {
           "player": "Ian Moore",
           "player_norm": "ian moore",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -36874,7 +36874,7 @@
         {
           "player": "Jeff Malott",
           "player_norm": "jeff malott",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -37611,7 +37611,7 @@
         {
           "player": "Auston Matthews",
           "player_norm": "auston matthews",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -37636,7 +37636,7 @@
         {
           "player": "William Nylander",
           "player_norm": "william nylander",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -37661,7 +37661,7 @@
         {
           "player": "Kirill Marchenko",
           "player_norm": "kirill marchenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -37686,7 +37686,7 @@
         {
           "player": "John Tavares",
           "player_norm": "john tavares",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -37711,7 +37711,7 @@
         {
           "player": "Darren Raddysh",
           "player_norm": "darren raddysh",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -37736,7 +37736,7 @@
         {
           "player": "Gavin McKenna",
           "player_norm": "gavin mckenna",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -37761,7 +37761,7 @@
         {
           "player": "Jack Roslovic",
           "player_norm": "jack roslovic",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -37786,7 +37786,7 @@
         {
           "player": "Easton Cowan",
           "player_norm": "easton cowan",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -37811,7 +37811,7 @@
         {
           "player": "Morgan Rielly",
           "player_norm": "morgan rielly",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -37836,7 +37836,7 @@
         {
           "player": "Dakota Joshua",
           "player_norm": "dakota joshua",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -37861,7 +37861,7 @@
         {
           "player": "Colton Sissons",
           "player_norm": "colton sissons",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -37886,7 +37886,7 @@
         {
           "player": "Teddy Blueger",
           "player_norm": "teddy blueger",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -37911,7 +37911,7 @@
         {
           "player": "Jake McCabe",
           "player_norm": "jake mccabe",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -37936,7 +37936,7 @@
         {
           "player": "Troy Stecher",
           "player_norm": "troy stecher",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -37961,7 +37961,7 @@
         {
           "player": "Nick Blankenburg",
           "player_norm": "nick blankenburg",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -37986,7 +37986,7 @@
         {
           "player": "Brandon Duhaime",
           "player_norm": "brandon duhaime",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -38011,7 +38011,7 @@
         {
           "player": "Dakota Mermis",
           "player_norm": "dakota mermis",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -39820,7 +39820,7 @@
         {
           "player": "Zach Werenski",
           "player_norm": "zach werenski",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -39845,7 +39845,7 @@
         {
           "player": "Matthew Knies",
           "player_norm": "matthew knies",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -39870,7 +39870,7 @@
         {
           "player": "Adam Fantilli",
           "player_norm": "adam fantilli",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -39895,7 +39895,7 @@
         {
           "player": "Charlie Coyle",
           "player_norm": "charlie coyle",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -39920,7 +39920,7 @@
         {
           "player": "Kent Johnson",
           "player_norm": "kent johnson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -39945,7 +39945,7 @@
         {
           "player": "Damon Severson",
           "player_norm": "damon severson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -39970,7 +39970,7 @@
         {
           "player": "Valeri Nichushkin",
           "player_norm": "valeri nichushkin",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -39995,7 +39995,7 @@
         {
           "player": "Luca Del Bel Belluz",
           "player_norm": "luca del bel belluz",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -40020,7 +40020,7 @@
         {
           "player": "Ivan Provorov",
           "player_norm": "ivan provorov",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -40045,7 +40045,7 @@
         {
           "player": "Sean Monahan",
           "player_norm": "sean monahan",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -40070,7 +40070,7 @@
         {
           "player": "Cole Sillinger",
           "player_norm": "cole sillinger",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -40095,7 +40095,7 @@
         {
           "player": "Denton Mateychuk",
           "player_norm": "denton mateychuk",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -40120,7 +40120,7 @@
         {
           "player": "Conor Garland",
           "player_norm": "conor garland",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -40145,7 +40145,7 @@
         {
           "player": "Jake Christiansen",
           "player_norm": "jake christiansen",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -40170,7 +40170,7 @@
         {
           "player": "Isac Lundestrom",
           "player_norm": "isac lundestrom",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -40195,7 +40195,7 @@
         {
           "player": "Jack Williams",
           "player_norm": "jack williams",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -40220,7 +40220,7 @@
         {
           "player": "Erik Gudbranson",
           "player_norm": "erik gudbranson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -40265,7 +40265,7 @@
         {
           "player": "Adam Fox",
           "player_norm": "adam fox",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -40290,7 +40290,7 @@
         {
           "player": "Alexis Lafreniere",
           "player_norm": "alexis lafreniere",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -40315,7 +40315,7 @@
         {
           "player": "Mika Zibanejad",
           "player_norm": "mika zibanejad",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -40340,7 +40340,7 @@
         {
           "player": "J.T. Miller",
           "player_norm": "j.t. miller",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -40365,7 +40365,7 @@
         {
           "player": "Vladimir Tarasenko",
           "player_norm": "vladimir tarasenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -40390,7 +40390,7 @@
         {
           "player": "Tye Kartye",
           "player_norm": "tye kartye",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -40415,7 +40415,7 @@
         {
           "player": "Will Cuylle",
           "player_norm": "will cuylle",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -40440,7 +40440,7 @@
         {
           "player": "Vladislav Gavrikov",
           "player_norm": "vladislav gavrikov",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -40465,7 +40465,7 @@
         {
           "player": "Ryan McLeod",
           "player_norm": "ryan mcleod",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -40490,7 +40490,7 @@
         {
           "player": "Max Sasson",
           "player_norm": "max sasson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -40515,7 +40515,7 @@
         {
           "player": "Noah Laba",
           "player_norm": "noah laba",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -40540,7 +40540,7 @@
         {
           "player": "Sean Durzi",
           "player_norm": "sean durzi",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -40565,7 +40565,7 @@
         {
           "player": "Taylor Raddysh",
           "player_norm": "taylor raddysh",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -40590,7 +40590,7 @@
         {
           "player": "Marcus Pettersson",
           "player_norm": "marcus pettersson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -40615,7 +40615,7 @@
         {
           "player": "Jaroslav Chmelar",
           "player_norm": "jaroslav chmelar",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -40640,7 +40640,7 @@
         {
           "player": "Matthew Robertson",
           "player_norm": "matthew robertson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -40665,7 +40665,7 @@
         {
           "player": "Scott Morrow",
           "player_norm": "scott morrow",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -40690,7 +40690,7 @@
         {
           "player": "Matt Rempe",
           "player_norm": "matt rempe",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 18,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -41975,7 +41975,7 @@
         {
           "player": "Jimmy Snuggerud",
           "player_norm": "jimmy snuggerud",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -42000,7 +42000,7 @@
         {
           "player": "Dylan Holloway",
           "player_norm": "dylan holloway",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -42025,7 +42025,7 @@
         {
           "player": "Philip Broberg",
           "player_norm": "philip broberg",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -42050,7 +42050,7 @@
         {
           "player": "Jake Neighbours",
           "player_norm": "jake neighbours",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -42075,7 +42075,7 @@
         {
           "player": "Pavel Buchnevich",
           "player_norm": "pavel buchnevich",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -42100,7 +42100,7 @@
         {
           "player": "Logan Mailloux",
           "player_norm": "logan mailloux",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -42125,7 +42125,7 @@
         {
           "player": "Connor McMichael",
           "player_norm": "connor mcmichael",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -42150,7 +42150,7 @@
         {
           "player": "Mason McTavish",
           "player_norm": "mason mctavish",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -42175,7 +42175,7 @@
         {
           "player": "Pius Suter",
           "player_norm": "pius suter",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -42200,7 +42200,7 @@
         {
           "player": "Jonatan Berggren",
           "player_norm": "jonatan berggren",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -42225,7 +42225,7 @@
         {
           "player": "Justin Barron",
           "player_norm": "justin barron",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -42250,7 +42250,7 @@
         {
           "player": "Cam Fowler",
           "player_norm": "cam fowler",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -42275,7 +42275,7 @@
         {
           "player": "Aleksanteri Kaskimaki",
           "player_norm": "aleksanteri kaskimaki",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -42300,7 +42300,7 @@
         {
           "player": "Colton Parayko",
           "player_norm": "colton parayko",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -42325,7 +42325,7 @@
         {
           "player": "Otto Stenberg",
           "player_norm": "otto stenberg",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -42350,7 +42350,7 @@
         {
           "player": "Brandon Carlo",
           "player_norm": "brandon carlo",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -42375,7 +42375,7 @@
         {
           "player": "Alexey Toropchenko",
           "player_norm": "alexey toropchenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -42400,7 +42400,7 @@
         {
           "player": "Ross Johnston",
           "player_norm": "ross johnston",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 18,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -47905,7 +47905,7 @@
         {
           "player": "Sebastian Aho",
           "player_norm": "sebastian aho",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -47930,7 +47930,7 @@
         {
           "player": "Nikolaj Ehlers",
           "player_norm": "nikolaj ehlers",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -47955,7 +47955,7 @@
         {
           "player": "Jackson Blake",
           "player_norm": "jackson blake",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -47980,7 +47980,7 @@
         {
           "player": "Seth Jarvis",
           "player_norm": "seth jarvis",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -48005,7 +48005,7 @@
         {
           "player": "Taylor Hall",
           "player_norm": "taylor hall",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -48030,7 +48030,7 @@
         {
           "player": "Andrei Svechnikov",
           "player_norm": "andrei svechnikov",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -48055,7 +48055,7 @@
         {
           "player": "Logan Stankoven",
           "player_norm": "logan stankoven",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -48080,7 +48080,7 @@
         {
           "player": "Shayne Gostisbehere",
           "player_norm": "shayne gostisbehere",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -48105,7 +48105,7 @@
         {
           "player": "Sean Walker",
           "player_norm": "sean walker",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -48130,7 +48130,7 @@
         {
           "player": "K'Andre Miller",
           "player_norm": "k'andre miller",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -48155,7 +48155,7 @@
         {
           "player": "Jordan Martinook",
           "player_norm": "jordan martinook",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -48180,7 +48180,7 @@
         {
           "player": "Mark Jankowski",
           "player_norm": "mark jankowski",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -48205,7 +48205,7 @@
         {
           "player": "Jordan Staal",
           "player_norm": "jordan staal",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -48230,7 +48230,7 @@
         {
           "player": "Alexander Nikishin",
           "player_norm": "alexander nikishin",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -48255,7 +48255,7 @@
         {
           "player": "William Carrier",
           "player_norm": "william carrier",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -48280,7 +48280,7 @@
         {
           "player": "Eric Robinson",
           "player_norm": "eric robinson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -48305,7 +48305,7 @@
         {
           "player": "Jalen Chatfield",
           "player_norm": "jalen chatfield",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -48330,7 +48330,7 @@
         {
           "player": "Jaccob Slavin",
           "player_norm": "jaccob slavin",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 18,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -48355,7 +48355,7 @@
         {
           "player": "Nicolas Deslauriers",
           "player_norm": "nicolas deslauriers",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 19,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -50712,7 +50712,7 @@
         {
           "player": "Jake Guentzel",
           "player_norm": "jake guentzel",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -50737,7 +50737,7 @@
         {
           "player": "John Carlson",
           "player_norm": "john carlson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -50762,7 +50762,7 @@
         {
           "player": "Brayden Point",
           "player_norm": "brayden point",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -50787,7 +50787,7 @@
         {
           "player": "Charle-Edouard D'Astous",
           "player_norm": "charle-edouard d'astous",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -50812,7 +50812,7 @@
         {
           "player": "Ilya Mikheyev",
           "player_norm": "ilya mikheyev",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -50837,7 +50837,7 @@
         {
           "player": "Gage Goncalves",
           "player_norm": "gage goncalves",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -50862,7 +50862,7 @@
         {
           "player": "J.J. Moser",
           "player_norm": "j.j. moser",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -50887,7 +50887,7 @@
         {
           "player": "Ryan McDonagh",
           "player_norm": "ryan mcdonagh",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -50912,7 +50912,7 @@
         {
           "player": "Victor Hedman",
           "player_norm": "victor hedman",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -50937,7 +50937,7 @@
         {
           "player": "Erik Cernak",
           "player_norm": "erik cernak",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -50962,7 +50962,7 @@
         {
           "player": "Yanni Gourde",
           "player_norm": "yanni gourde",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -50987,7 +50987,7 @@
         {
           "player": "Jansen Harkins",
           "player_norm": "jansen harkins",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -51012,7 +51012,7 @@
         {
           "player": "Zemgus Girgensons",
           "player_norm": "zemgus girgensons",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -51037,7 +51037,7 @@
         {
           "player": "Scott Sabourin",
           "player_norm": "scott sabourin",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -51062,7 +51062,7 @@
         {
           "player": "Max Crozier",
           "player_norm": "max crozier",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -53991,7 +53991,7 @@
         {
           "player": "Pavel Zacha",
           "player_norm": "pavel zacha",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -54016,7 +54016,7 @@
         {
           "player": "Morgan Geekie",
           "player_norm": "morgan geekie",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -54041,7 +54041,7 @@
         {
           "player": "Charlie McAvoy",
           "player_norm": "charlie mcavoy",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -54066,7 +54066,7 @@
         {
           "player": "James Hagens",
           "player_norm": "james hagens",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -54091,7 +54091,7 @@
         {
           "player": "Casey Mittelstadt",
           "player_norm": "casey mittelstadt",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -54116,7 +54116,7 @@
         {
           "player": "JJ Peterka",
           "player_norm": "jj peterka",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -54141,7 +54141,7 @@
         {
           "player": "Frederic Brunet",
           "player_norm": "frederic brunet",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -54166,7 +54166,7 @@
         {
           "player": "Fraser Minten",
           "player_norm": "fraser minten",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -54191,7 +54191,7 @@
         {
           "player": "Matthew Poitras",
           "player_norm": "matthew poitras",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -54216,7 +54216,7 @@
         {
           "player": "Mason Lohrei",
           "player_norm": "mason lohrei",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -54241,7 +54241,7 @@
         {
           "player": "Mark Kastelic",
           "player_norm": "mark kastelic",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -54266,7 +54266,7 @@
         {
           "player": "Sean Kuraly",
           "player_norm": "sean kuraly",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -54291,7 +54291,7 @@
         {
           "player": "Hampus Lindholm",
           "player_norm": "hampus lindholm",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -54316,7 +54316,7 @@
         {
           "player": "Marat Khusnutdinov",
           "player_norm": "marat khusnutdinov",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -54341,7 +54341,7 @@
         {
           "player": "Tanner Jeannot",
           "player_norm": "tanner jeannot",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -54366,7 +54366,7 @@
         {
           "player": "Connor Clifton",
           "player_norm": "connor clifton",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -54411,7 +54411,7 @@
         {
           "player": "Cutter Gauthier",
           "player_norm": "cutter gauthier",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -54436,7 +54436,7 @@
         {
           "player": "Leo Carlsson",
           "player_norm": "leo carlsson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -54461,7 +54461,7 @@
         {
           "player": "Beckett Sennecke",
           "player_norm": "beckett sennecke",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -54486,7 +54486,7 @@
         {
           "player": "Stian Solberg",
           "player_norm": "stian solberg",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -54494,10 +54494,10 @@
           "bottom3_on_team": false,
           "season_avg": 2.08,
           "game_score": 1.0,
-          "pp_line": null,
-          "pp_edge": null,
-          "edge": "TOP_EDGE",
-          "notes": "Strong avg vs soft defense tier.",
+          "pp_line": 0.5,
+          "pp_edge": 1.3,
+          "edge": "OK_EDGE",
+          "notes": "PP edge +1.3 on board tonight.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -54511,7 +54511,7 @@
         {
           "player": "Mikael Granlund",
           "player_norm": "mikael granlund",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -54536,7 +54536,7 @@
         {
           "player": "Alex Killorn",
           "player_norm": "alex killorn",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -54544,10 +54544,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.62,
           "game_score": 0.54,
-          "pp_line": 1.5,
-          "pp_edge": -0.3,
-          "edge": "AVOID",
-          "notes": "PP edge -0.3 on board \u2014 skip OVER.",
+          "pp_line": 0.5,
+          "pp_edge": 0.7,
+          "edge": "TOP_EDGE",
+          "notes": "Strong avg vs soft defense tier.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -54561,7 +54561,7 @@
         {
           "player": "Ryan Poehling",
           "player_norm": "ryan poehling",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -54586,7 +54586,7 @@
         {
           "player": "A.J. Greer",
           "player_norm": "a.j. greer",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -54611,7 +54611,7 @@
         {
           "player": "Tristan Luneau",
           "player_norm": "tristan luneau",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -54619,10 +54619,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.46,
           "game_score": 0.66,
-          "pp_line": 1.5,
-          "pp_edge": -0.5,
-          "edge": "AVOID",
-          "notes": "PP edge -0.5 on board \u2014 skip OVER.",
+          "pp_line": 0.5,
+          "pp_edge": 0.5,
+          "edge": "TOP_EDGE",
+          "notes": "Strong avg vs soft defense tier.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -54636,7 +54636,7 @@
         {
           "player": "Jackson LaCombe",
           "player_norm": "jackson lacombe",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -54661,7 +54661,7 @@
         {
           "player": "Sam Colangelo",
           "player_norm": "sam colangelo",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -54686,7 +54686,7 @@
         {
           "player": "Ian Moore",
           "player_norm": "ian moore",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -54711,7 +54711,7 @@
         {
           "player": "Jeff Malott",
           "player_norm": "jeff malott",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -54736,7 +54736,7 @@
         {
           "player": "Judd Caulfield",
           "player_norm": "judd caulfield",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -54761,7 +54761,7 @@
         {
           "player": "Pavel Mintyukov",
           "player_norm": "pavel mintyukov",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -54786,7 +54786,7 @@
         {
           "player": "Nikita Nesterenko",
           "player_norm": "nikita nesterenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -54811,7 +54811,7 @@
         {
           "player": "Drew Helleson",
           "player_norm": "drew helleson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -55548,7 +55548,7 @@
         {
           "player": "Auston Matthews",
           "player_norm": "auston matthews",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -55573,7 +55573,7 @@
         {
           "player": "Darren Raddysh",
           "player_norm": "darren raddysh",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -55598,7 +55598,7 @@
         {
           "player": "William Nylander",
           "player_norm": "william nylander",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -55623,7 +55623,7 @@
         {
           "player": "Kirill Marchenko",
           "player_norm": "kirill marchenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -55648,7 +55648,7 @@
         {
           "player": "John Tavares",
           "player_norm": "john tavares",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -55673,7 +55673,7 @@
         {
           "player": "Jack Roslovic",
           "player_norm": "jack roslovic",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -55698,7 +55698,7 @@
         {
           "player": "Easton Cowan",
           "player_norm": "easton cowan",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -55723,7 +55723,7 @@
         {
           "player": "Gavin McKenna",
           "player_norm": "gavin mckenna",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -55748,7 +55748,7 @@
         {
           "player": "Morgan Rielly",
           "player_norm": "morgan rielly",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -55773,7 +55773,7 @@
         {
           "player": "Teddy Blueger",
           "player_norm": "teddy blueger",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -55798,7 +55798,7 @@
         {
           "player": "Jake McCabe",
           "player_norm": "jake mccabe",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -55823,7 +55823,7 @@
         {
           "player": "Colton Sissons",
           "player_norm": "colton sissons",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -55848,7 +55848,7 @@
         {
           "player": "Dakota Joshua",
           "player_norm": "dakota joshua",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -55873,7 +55873,7 @@
         {
           "player": "Troy Stecher",
           "player_norm": "troy stecher",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -55898,7 +55898,7 @@
         {
           "player": "Brandon Duhaime",
           "player_norm": "brandon duhaime",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -55923,7 +55923,7 @@
         {
           "player": "Nick Blankenburg",
           "player_norm": "nick blankenburg",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -55948,7 +55948,7 @@
         {
           "player": "Dakota Mermis",
           "player_norm": "dakota mermis",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -57757,7 +57757,7 @@
         {
           "player": "Zach Werenski",
           "player_norm": "zach werenski",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -57782,7 +57782,7 @@
         {
           "player": "Adam Fantilli",
           "player_norm": "adam fantilli",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -57807,7 +57807,7 @@
         {
           "player": "Charlie Coyle",
           "player_norm": "charlie coyle",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -57832,7 +57832,7 @@
         {
           "player": "Kent Johnson",
           "player_norm": "kent johnson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -57857,7 +57857,7 @@
         {
           "player": "Ivan Provorov",
           "player_norm": "ivan provorov",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -57865,10 +57865,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.78,
           "game_score": 0.36,
-          "pp_line": 1.5,
-          "pp_edge": -0.9,
-          "edge": "AVOID",
-          "notes": "PP edge -0.9 on board \u2014 skip OVER.",
+          "pp_line": 0.5,
+          "pp_edge": 0.1,
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -57882,7 +57882,7 @@
         {
           "player": "Valeri Nichushkin",
           "player_norm": "valeri nichushkin",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -57890,10 +57890,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.74,
           "game_score": 0.5,
-          "pp_line": 1.5,
-          "pp_edge": -0.3,
-          "edge": "AVOID",
-          "notes": "PP edge -0.3 on board \u2014 skip OVER.",
+          "pp_line": 0.5,
+          "pp_edge": 0.7,
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -57907,7 +57907,7 @@
         {
           "player": "Matthew Knies",
           "player_norm": "matthew knies",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -57915,10 +57915,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.71,
           "game_score": 0.71,
-          "pp_line": 1.5,
-          "pp_edge": 0.7,
-          "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
+          "pp_line": 0.5,
+          "pp_edge": 1.7,
+          "edge": "TOP_EDGE",
+          "notes": "PP edge +1.7 on board tonight.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -57932,7 +57932,7 @@
         {
           "player": "Cole Sillinger",
           "player_norm": "cole sillinger",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -57940,10 +57940,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.48,
           "game_score": 0.32,
-          "pp_line": 1.5,
-          "pp_edge": -0.5,
-          "edge": "AVOID",
-          "notes": "PP edge -0.5 on board \u2014 skip OVER.",
+          "pp_line": 0.5,
+          "pp_edge": 0.5,
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -57957,7 +57957,7 @@
         {
           "player": "Sean Monahan",
           "player_norm": "sean monahan",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -57982,7 +57982,7 @@
         {
           "player": "Conor Garland",
           "player_norm": "conor garland",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -58007,7 +58007,7 @@
         {
           "player": "Denton Mateychuk",
           "player_norm": "denton mateychuk",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -58032,7 +58032,7 @@
         {
           "player": "Damon Severson",
           "player_norm": "damon severson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -58057,7 +58057,7 @@
         {
           "player": "Jake Christiansen",
           "player_norm": "jake christiansen",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -58082,7 +58082,7 @@
         {
           "player": "Jack Williams",
           "player_norm": "jack williams",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -58107,7 +58107,7 @@
         {
           "player": "Erik Gudbranson",
           "player_norm": "erik gudbranson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -58132,7 +58132,7 @@
         {
           "player": "Isac Lundestrom",
           "player_norm": "isac lundestrom",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -58157,7 +58157,7 @@
         {
           "player": "Luca Del Bel Belluz",
           "player_norm": "luca del bel belluz",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -58202,7 +58202,7 @@
         {
           "player": "Alexis Lafreniere",
           "player_norm": "alexis lafreniere",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -58227,7 +58227,7 @@
         {
           "player": "Mika Zibanejad",
           "player_norm": "mika zibanejad",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -58252,7 +58252,7 @@
         {
           "player": "Will Cuylle",
           "player_norm": "will cuylle",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -58277,7 +58277,7 @@
         {
           "player": "J.T. Miller",
           "player_norm": "j.t. miller",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -58302,7 +58302,7 @@
         {
           "player": "Vladimir Tarasenko",
           "player_norm": "vladimir tarasenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -58310,10 +58310,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.74,
           "game_score": 0.61,
-          "pp_line": null,
-          "pp_edge": null,
-          "edge": "TOP_EDGE",
-          "notes": "Strong avg vs soft defense tier.",
+          "pp_line": 2.5,
+          "pp_edge": -1.5,
+          "edge": "AVOID",
+          "notes": "PP edge -1.5 on board \u2014 skip OVER.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -58327,7 +58327,7 @@
         {
           "player": "Scott Morrow",
           "player_norm": "scott morrow",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -58352,7 +58352,7 @@
         {
           "player": "Tye Kartye",
           "player_norm": "tye kartye",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -58360,10 +58360,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.59,
           "game_score": 0.55,
-          "pp_line": null,
-          "pp_edge": null,
+          "pp_line": 0.5,
+          "pp_edge": 1.5,
           "edge": "TOP_EDGE",
-          "notes": "Strong avg vs soft defense tier.",
+          "notes": "PP edge +1.5 on board tonight.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -58377,7 +58377,7 @@
         {
           "player": "Vladislav Gavrikov",
           "player_norm": "vladislav gavrikov",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -58385,10 +58385,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.46,
           "game_score": 0.44,
-          "pp_line": 1.5,
-          "pp_edge": -0.1,
-          "edge": "AVOID",
-          "notes": "PP edge -0.1 on board \u2014 skip OVER.",
+          "pp_line": 0.5,
+          "pp_edge": 0.9,
+          "edge": "TOP_EDGE",
+          "notes": "Strong avg vs soft defense tier.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -58402,7 +58402,7 @@
         {
           "player": "Adam Fox",
           "player_norm": "adam fox",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -58427,7 +58427,7 @@
         {
           "player": "Max Sasson",
           "player_norm": "max sasson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -58452,7 +58452,7 @@
         {
           "player": "Matthew Robertson",
           "player_norm": "matthew robertson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -58477,7 +58477,7 @@
         {
           "player": "Ryan McLeod",
           "player_norm": "ryan mcleod",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -58502,7 +58502,7 @@
         {
           "player": "Noah Laba",
           "player_norm": "noah laba",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -58527,7 +58527,7 @@
         {
           "player": "Sean Durzi",
           "player_norm": "sean durzi",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -58552,7 +58552,7 @@
         {
           "player": "Jaroslav Chmelar",
           "player_norm": "jaroslav chmelar",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -58577,7 +58577,7 @@
         {
           "player": "Marcus Pettersson",
           "player_norm": "marcus pettersson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -58602,7 +58602,7 @@
         {
           "player": "Taylor Raddysh",
           "player_norm": "taylor raddysh",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -58627,7 +58627,7 @@
         {
           "player": "Matt Rempe",
           "player_norm": "matt rempe",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 18,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -59912,7 +59912,7 @@
         {
           "player": "Dylan Holloway",
           "player_norm": "dylan holloway",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -59937,7 +59937,7 @@
         {
           "player": "Jimmy Snuggerud",
           "player_norm": "jimmy snuggerud",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -59962,7 +59962,7 @@
         {
           "player": "Mason McTavish",
           "player_norm": "mason mctavish",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -59987,7 +59987,7 @@
         {
           "player": "Logan Mailloux",
           "player_norm": "logan mailloux",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -60012,7 +60012,7 @@
         {
           "player": "Colton Parayko",
           "player_norm": "colton parayko",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -60037,7 +60037,7 @@
         {
           "player": "Connor McMichael",
           "player_norm": "connor mcmichael",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -60062,7 +60062,7 @@
         {
           "player": "Philip Broberg",
           "player_norm": "philip broberg",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -60087,7 +60087,7 @@
         {
           "player": "Pavel Buchnevich",
           "player_norm": "pavel buchnevich",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -60112,7 +60112,7 @@
         {
           "player": "Jake Neighbours",
           "player_norm": "jake neighbours",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -60120,10 +60120,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.38,
           "game_score": 0.6,
-          "pp_line": 1.5,
-          "pp_edge": 0.3,
-          "edge": "NEUTRAL",
-          "notes": "Elite opponent defense \u2014 no clear OVER edge on volume.",
+          "pp_line": 0.5,
+          "pp_edge": 1.3,
+          "edge": "OK_EDGE",
+          "notes": "PP edge +1.3 on board tonight.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -60137,7 +60137,7 @@
         {
           "player": "Pius Suter",
           "player_norm": "pius suter",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -60162,7 +60162,7 @@
         {
           "player": "Jonatan Berggren",
           "player_norm": "jonatan berggren",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -60187,7 +60187,7 @@
         {
           "player": "Justin Barron",
           "player_norm": "justin barron",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -60212,7 +60212,7 @@
         {
           "player": "Aleksanteri Kaskimaki",
           "player_norm": "aleksanteri kaskimaki",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -60237,7 +60237,7 @@
         {
           "player": "Brandon Carlo",
           "player_norm": "brandon carlo",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -60262,7 +60262,7 @@
         {
           "player": "Alexey Toropchenko",
           "player_norm": "alexey toropchenko",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -60287,7 +60287,7 @@
         {
           "player": "Otto Stenberg",
           "player_norm": "otto stenberg",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -60312,7 +60312,7 @@
         {
           "player": "Cam Fowler",
           "player_norm": "cam fowler",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -60337,7 +60337,7 @@
         {
           "player": "Ross Johnston",
           "player_norm": "ross johnston",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 18,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -65842,7 +65842,7 @@
         {
           "player": "Logan Stankoven",
           "player_norm": "logan stankoven",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -65867,7 +65867,7 @@
         {
           "player": "Andrei Svechnikov",
           "player_norm": "andrei svechnikov",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -65892,7 +65892,7 @@
         {
           "player": "Seth Jarvis",
           "player_norm": "seth jarvis",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -65917,7 +65917,7 @@
         {
           "player": "Sebastian Aho",
           "player_norm": "sebastian aho",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -65942,7 +65942,7 @@
         {
           "player": "Jackson Blake",
           "player_norm": "jackson blake",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -65967,7 +65967,7 @@
         {
           "player": "Nikolaj Ehlers",
           "player_norm": "nikolaj ehlers",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -65975,10 +65975,10 @@
           "bottom3_on_team": false,
           "season_avg": 2.44,
           "game_score": 0.98,
-          "pp_line": 2.5,
-          "pp_edge": -0.3,
-          "edge": "AVOID",
-          "notes": "PP edge -0.3 on board \u2014 skip OVER.",
+          "pp_line": 1.5,
+          "pp_edge": 0.7,
+          "edge": "OK_EDGE",
+          "notes": "Solid vs average-or-softer opponent defense.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -65992,7 +65992,7 @@
         {
           "player": "Taylor Hall",
           "player_norm": "taylor hall",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -66017,7 +66017,7 @@
         {
           "player": "Sean Walker",
           "player_norm": "sean walker",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -66025,10 +66025,10 @@
           "bottom3_on_team": false,
           "season_avg": 2.1,
           "game_score": 0.52,
-          "pp_line": 1.5,
-          "pp_edge": 0.1,
+          "pp_line": 0.5,
+          "pp_edge": 1.1,
           "edge": "OK_EDGE",
-          "notes": "Solid vs average-or-softer opponent defense.",
+          "notes": "PP edge +1.1 on board tonight.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -66042,7 +66042,7 @@
         {
           "player": "Shayne Gostisbehere",
           "player_norm": "shayne gostisbehere",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -66050,10 +66050,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.78,
           "game_score": 0.74,
-          "pp_line": 1.5,
-          "pp_edge": 0.5,
-          "edge": "OK_EDGE",
-          "notes": "Solid vs average-or-softer opponent defense.",
+          "pp_line": 0.5,
+          "pp_edge": 1.5,
+          "edge": "TOP_EDGE",
+          "notes": "PP edge +1.5 on board tonight.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -66067,7 +66067,7 @@
         {
           "player": "Jordan Martinook",
           "player_norm": "jordan martinook",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -66092,7 +66092,7 @@
         {
           "player": "Jaccob Slavin",
           "player_norm": "jaccob slavin",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -66117,7 +66117,7 @@
         {
           "player": "K'Andre Miller",
           "player_norm": "k'andre miller",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -66142,7 +66142,7 @@
         {
           "player": "Jalen Chatfield",
           "player_norm": "jalen chatfield",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -66167,7 +66167,7 @@
         {
           "player": "Jordan Staal",
           "player_norm": "jordan staal",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -66175,10 +66175,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.4,
           "game_score": 0.4,
-          "pp_line": 1.5,
-          "pp_edge": 0.9,
-          "edge": "OK_EDGE",
-          "notes": "Solid vs average-or-softer opponent defense.",
+          "pp_line": 0.5,
+          "pp_edge": 1.9,
+          "edge": "TOP_EDGE",
+          "notes": "PP edge +1.9 on board tonight.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -66192,7 +66192,7 @@
         {
           "player": "William Carrier",
           "player_norm": "william carrier",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -66217,7 +66217,7 @@
         {
           "player": "Eric Robinson",
           "player_norm": "eric robinson",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -66242,7 +66242,7 @@
         {
           "player": "Mark Jankowski",
           "player_norm": "mark jankowski",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 17,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -66267,7 +66267,7 @@
         {
           "player": "Alexander Nikishin",
           "player_norm": "alexander nikishin",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 18,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -66292,7 +66292,7 @@
         {
           "player": "Nicolas Deslauriers",
           "player_norm": "nicolas deslauriers",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 19,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -68649,7 +68649,7 @@
         {
           "player": "Jake Guentzel",
           "player_norm": "jake guentzel",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -68674,7 +68674,7 @@
         {
           "player": "John Carlson",
           "player_norm": "john carlson",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -68699,7 +68699,7 @@
         {
           "player": "Brayden Point",
           "player_norm": "brayden point",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -68724,7 +68724,7 @@
         {
           "player": "Max Crozier",
           "player_norm": "max crozier",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -68749,7 +68749,7 @@
         {
           "player": "Ilya Mikheyev",
           "player_norm": "ilya mikheyev",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -68774,7 +68774,7 @@
         {
           "player": "Gage Goncalves",
           "player_norm": "gage goncalves",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -68782,10 +68782,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.31,
           "game_score": 0.41,
-          "pp_line": 1.5,
-          "pp_edge": 0.5,
-          "edge": "OK_EDGE",
-          "notes": "Solid vs average-or-softer opponent defense.",
+          "pp_line": 0.5,
+          "pp_edge": 1.5,
+          "edge": "TOP_EDGE",
+          "notes": "PP edge +1.5 on board tonight.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -68799,7 +68799,7 @@
         {
           "player": "Charle-Edouard D'Astous",
           "player_norm": "charle-edouard d'astous",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -68807,10 +68807,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.3,
           "game_score": 0.47,
-          "pp_line": 1.5,
-          "pp_edge": 0.3,
+          "pp_line": 0.5,
+          "pp_edge": 1.3,
           "edge": "OK_EDGE",
-          "notes": "Solid vs average-or-softer opponent defense.",
+          "notes": "PP edge +1.3 on board tonight.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -68824,7 +68824,7 @@
         {
           "player": "Yanni Gourde",
           "player_norm": "yanni gourde",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -68849,7 +68849,7 @@
         {
           "player": "Victor Hedman",
           "player_norm": "victor hedman",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -68874,7 +68874,7 @@
         {
           "player": "J.J. Moser",
           "player_norm": "j.j. moser",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -68899,7 +68899,7 @@
         {
           "player": "Jansen Harkins",
           "player_norm": "jansen harkins",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -68924,7 +68924,7 @@
         {
           "player": "Zemgus Girgensons",
           "player_norm": "zemgus girgensons",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -68949,7 +68949,7 @@
         {
           "player": "Erik Cernak",
           "player_norm": "erik cernak",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -68974,7 +68974,7 @@
         {
           "player": "Ryan McDonagh",
           "player_norm": "ryan mcdonagh",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -68999,7 +68999,7 @@
         {
           "player": "Scott Sabourin",
           "player_norm": "scott sabourin",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
@@ -71928,7 +71928,7 @@
         {
           "player": "Morgan Geekie",
           "player_norm": "morgan geekie",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 1,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -71953,7 +71953,7 @@
         {
           "player": "JJ Peterka",
           "player_norm": "jj peterka",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 2,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -71978,7 +71978,7 @@
         {
           "player": "James Hagens",
           "player_norm": "james hagens",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 3,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -72003,7 +72003,7 @@
         {
           "player": "Pavel Zacha",
           "player_norm": "pavel zacha",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 4,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -72028,7 +72028,7 @@
         {
           "player": "Charlie McAvoy",
           "player_norm": "charlie mcavoy",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 5,
           "bottom_rank_on_team": null,
           "leader_slice": "top",
@@ -72036,10 +72036,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.76,
           "game_score": 0.76,
-          "pp_line": 1.5,
-          "pp_edge": 0.1,
-          "edge": "NEUTRAL",
-          "notes": "Elite opponent defense \u2014 no clear OVER edge on volume.",
+          "pp_line": 0.5,
+          "pp_edge": 1.1,
+          "edge": "OK_EDGE",
+          "notes": "PP edge +1.1 on board tonight.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -72053,7 +72053,7 @@
         {
           "player": "Fraser Minten",
           "player_norm": "fraser minten",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 6,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -72078,7 +72078,7 @@
         {
           "player": "Matthew Poitras",
           "player_norm": "matthew poitras",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -72103,7 +72103,7 @@
         {
           "player": "Hampus Lindholm",
           "player_norm": "hampus lindholm",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -72128,7 +72128,7 @@
         {
           "player": "Casey Mittelstadt",
           "player_norm": "casey mittelstadt",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -72153,7 +72153,7 @@
         {
           "player": "Sean Kuraly",
           "player_norm": "sean kuraly",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -72178,7 +72178,7 @@
         {
           "player": "Mark Kastelic",
           "player_norm": "mark kastelic",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
@@ -72203,7 +72203,7 @@
         {
           "player": "Mason Lohrei",
           "player_norm": "mason lohrei",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 12,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
@@ -72228,7 +72228,7 @@
         {
           "player": "Marat Khusnutdinov",
           "player_norm": "marat khusnutdinov",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 13,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
@@ -72253,7 +72253,7 @@
         {
           "player": "Tanner Jeannot",
           "player_norm": "tanner jeannot",
-          "pos": "F",
+          "pos": "",
           "rank_on_team": 14,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
@@ -72278,7 +72278,7 @@
         {
           "player": "Frederic Brunet",
           "player_norm": "frederic brunet",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 15,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
@@ -72303,7 +72303,7 @@
         {
           "player": "Connor Clifton",
           "player_norm": "connor clifton",
-          "pos": "D",
+          "pos": "",
           "rank_on_team": 16,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
