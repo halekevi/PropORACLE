@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 03:20:49 UTC",
+  "generated_at": "2026-12-13 03:22:26 UTC",
   "date": "2026-12-13",
   "tennis_date": "2026-12-13",
   "filters": {
@@ -6511,7 +6511,7 @@
     "goblin70",
     "graded_main"
   ],
-  "schedule_gate_blocked": 1,
+  "schedule_gate_blocked": 4,
   "sport_boards": [
     {
       "sport": "CBB",
