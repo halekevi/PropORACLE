@@ -1433,6 +1433,9 @@ _SLATE_SPORT_UI_KEYS = frozenset(
         "gap",
         "sd",
         "games_played",
+        "history_thin",
+        "l5_current_season_n",
+        "l10_current_season_n",
         "season_avg",
         # Overall (all games) hit% vs tonight's line — not L5/L10 windows.
         "intel_season_hit_rate",
@@ -1967,12 +1970,8 @@ def _slim_slate_sport_payload(payload: dict) -> dict:
                 if not r.get("sport"):
                     r["sport"] = str(sk).upper()
                 sk_u = str(r.get("sport") or sk).strip().upper()
-                missing_sea = r.get("season_n") in (None, "")
-                missing_period_l5 = sk_u in {"NBA1Q", "NBA1H"} and (
-                    r.get("l5_avg") in (None, "") or r.get("season_avg") in (None, "")
-                )
-                if not (missing_sea or missing_period_l5):
-                    continue
+                # Always restamp from the current-season box log. A present
+                # season_n can still be a name-split undercount (Milton 2 vs 4).
                 need.append(r)
         if need:
             stamp_board_sea(need, as_of=as_of)
@@ -2071,11 +2070,12 @@ def _sport_slate_status(
     direct = _file_info(path)
     if cnt > 0 and json_disp:
         if direct.get("exists"):
-            return {**direct, "modified": json_disp}
+            return {**direct, "modified": json_disp, "row_count": cnt, "size_kb": None}
         return {
             "exists": True,
             "modified": json_disp,
-            "size_kb": slate_disk_info.get("size_kb"),
+            "size_kb": None,
+            "row_count": cnt,
         }
 
     if direct.get("exists"):
@@ -2086,7 +2086,8 @@ def _sport_slate_status(
         return {
             "exists": True,
             "modified": json_disp or slate_disk_info.get("modified"),
-            "size_kb": slate_disk_info.get("size_kb"),
+            "size_kb": None,
+            "row_count": cnt,
         }
     return direct
 
@@ -2097,12 +2098,17 @@ def _sport_slate_status(
 @app.get("/")
 def home():
     _pipe_cfg = load_config()
+    try:
+        slate_summary = _slate_summary_from_payload(_selected_slate_sport_payload())
+    except Exception:
+        slate_summary = {}
     resp = make_response(
         render_template(
             "index.html",
             config=_pipe_cfg,
             ui_build_id=_UI_BUILD_ID,
             deploy_git_sha=(os.environ.get("RAILWAY_GIT_COMMIT_SHA") or os.environ.get("GIT_COMMIT") or "")[:40],
+            slate_summary=slate_summary if isinstance(slate_summary, dict) else {},
         )
     )
     resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
@@ -7102,12 +7108,6 @@ def api_slate_sport_single(sport: str):
                 if not r.get("sport"):
                     r["sport"] = str(sport_key).upper()
                 sk_u = str(r.get("sport") or sport_key).strip().upper()
-                missing_sea = r.get("season_n") in (None, "")
-                missing_period_l5 = sk_u in {"NBA1Q", "NBA1H"} and (
-                    r.get("l5_avg") in (None, "") or r.get("season_avg") in (None, "")
-                )
-                if not (missing_sea or missing_period_l5):
-                    continue
                 need.append(r)
             if need:
                 stamp_board_sea(need, as_of=as_of)
@@ -7126,16 +7126,32 @@ def api_slate_sport_single(sport: str):
             slim_rows = _wnba_slate_rows_from_step8_fallback()
         slim_rows = _filter_slate_explorer_rows(slim_rows)
         _stamp_max_gates(slim_rows)
-        return {
+        built = {
             "date": payload.get("date"),
             "generated_at": payload.get("generated_at"),
             "sport": sport_key,
             "rows": slim_rows,
         }
+        if str(request.args.get("view") or "").strip().lower() == "board":
+            from utils.props_board_query import query_board
+
+            cfg_path = BASE_DIR / "config" / "props_board.json"
+            try:
+                board_cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.is_file() else {}
+            except Exception:
+                board_cfg = {}
+            page = query_board(slim_rows, sport_key, board_cfg if isinstance(board_cfg, dict) else {}, request.args)
+            built.update(page)
+        return built
 
     try:
+        board_view = str(request.args.get("view") or "").strip().lower() == "board"
+        cache_key = f"slate-sport-single-v10:{sport_key}:{_explorer_json_gz_bust_token()}"
+        if board_view:
+            q = "&".join(f"{k}={request.args.get(k)}" for k in sorted(request.args.keys()))
+            cache_key = f"{cache_key}:board:{q}"
         return _gz_json_response(
-            f"slate-sport-single-v10:{sport_key}:{_explorer_json_gz_bust_token()}",
+            cache_key,
             _build,
             ttl=60.0,
         )

@@ -224,9 +224,17 @@
     });
   }
 
+  function thinSample(p) {
+    if (Number(p && p.history_thin) === 1) return true;
+    const g = Number(p && p.games);
+    return Number.isFinite(g) && g > 0 && g < 5;
+  }
+
   function filteredPlayers(players, view) {
-    const list = players || [];
-    if (view === "all") return list;
+    const list = (players || []).filter((p) => view === "all" || !thinSample(p));
+    if (view === "all") {
+      return list.slice().sort((a, b) => Number(thinSample(a)) - Number(thinSample(b)));
+    }
     if (view === "bottom") {
       const bot = list
         .filter((p) => leaderSlice(p) === "bottom")
@@ -347,7 +355,16 @@
     panel.className = "matchup-edge-panel me-sport-" + sport;
     panel.dataset.sport = sport;
     panel.open = true;
-    const label = sport.toUpperCase().replace("NBA1H", "NBA 1H").replace("NBA1Q", "NBA 1Q");
+    const label = sport
+      .toUpperCase()
+      .replace("NBA1H", "NBA 1H")
+      .replace("NBA1Q", "NBA 1Q")
+      .replace("NHL1P", "NHL 1P")
+      .replace("CFB1H", "CFB 1H")
+      .replace("NFL1Q", "NFL 1Q")
+      .replace("NFL1H", "NFL 1H")
+      .replace("WNBA1H", "WNBA 1H")
+      .replace("WNBA1Q", "WNBA 1Q");
     const isPlayer = sport === "tennis";
     const teamLbl = isPlayer ? "Player" : "Team";
     const oppLbl = isPlayer ? "Opponent player" : "Opponent";
@@ -1056,6 +1073,7 @@
           esc(p.player) +
           "</strong>" +
           rankBadge +
+          (thinSample(p) ? ' <span class="me-rank-badge" title="Under 5 current-season games">THIN</span>' : "") +
           "</td><td>" +
           esc(p.pos || "—") +
           "</td><td>" +
@@ -1515,8 +1533,27 @@
     return true;
   }
 
+  function sportEdgeLabel(sport) {
+    return String(sport || "")
+      .toUpperCase()
+      .replace("NBA1H", "NBA 1H")
+      .replace("NBA1Q", "NBA 1Q")
+      .replace("NHL1P", "NHL 1P")
+      .replace("CFB1H", "CFB 1H")
+      .replace("NFL1Q", "NFL 1Q")
+      .replace("NFL1H", "NFL 1H")
+      .replace("WNBA1H", "WNBA 1H")
+      .replace("WNBA1Q", "WNBA 1Q");
+  }
+
   function onPanelOpen(sport) {
     if (SKIP.has(sport)) return;
+    const panel = document.getElementById(panelId(sport));
+    const summary = panel && panel.querySelector("summary");
+    if (summary) {
+      summary.textContent =
+        "Matchup Edge — " + sportEdgeLabel(sport) + (sport === "tennis" ? " opponent player lookup" : " defense lookup");
+    }
     // If data already loaded (e.g. panel closed and reopened), skip fetch
     // but always re-populate in case DOM was rebuilt
     if (state[sport]?.ready) {

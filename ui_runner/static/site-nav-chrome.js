@@ -60,29 +60,55 @@
   // Backwards-compat: some page scripts call this directly.
   window.applyHeroSlateDate = applyHeroSlateDate;
 
-  function formatLocalDateTime(now) {
-    const dt = now || new Date();
-    // Force consistent navbar format: "Fri, Apr 24, 2026, 11:24:49 PM"
+  function formatUpdatedAt(raw) {
+    const text = String(raw || "").trim().replace(/\s+UTC$/i, "");
+    if (!text) return "";
+    const iso = text.includes("T") ? text : text.replace(" ", "T");
+    const stamped = /Z$|[+-]\d\d:\d\d$/.test(iso) ? iso : iso + "Z";
+    const dt = new Date(stamped);
+    if (Number.isNaN(dt.getTime())) return text;
     return new Intl.DateTimeFormat("en-US", {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-      year: "numeric",
       hour: "numeric",
       minute: "2-digit",
-      second: "2-digit",
       hour12: true,
     }).format(dt);
   }
 
-  function initLocalDateTime() {
+  function newestSlateModified(status) {
+    if (!status || typeof status !== "object") return "";
+    const keys = [
+      "nba", "nba1h", "nba1q", "cbb", "wcbb", "cfb", "cfb1h", "nhl", "nhl1p",
+      "soccer", "mlb", "nfl", "nfl1q", "nfl1h", "tennis", "golf", "wnba", "wnba1h", "wnba1q", "combined",
+    ];
+    let best = "";
+    for (const key of keys) {
+      const modified = status[key] && status[key].slate && status[key].slate.modified;
+      if (modified && String(modified) > best) best = String(modified);
+    }
+    return best || status.as_of || "";
+  }
+
+  async function initBoardFreshness() {
     const el = document.getElementById("nav-local-datetime");
     if (!el) return;
-    const tick = () => {
-      el.textContent = formatLocalDateTime(new Date());
-    };
-    tick();
-    setInterval(tick, 1000);
+    el.textContent = "Updated —";
+    try {
+      let status = null;
+      try {
+        const res = await fetch("/api/pipeline/status", { cache: "no-store" });
+        if (res.ok) status = await res.json();
+      } catch (e) {}
+      if (!status) {
+        try {
+          const fb = await fetch("pipeline_status.json", { cache: "no-store" });
+          if (fb.ok) status = await fb.json();
+        } catch (e2) {}
+      }
+      const stamp = formatUpdatedAt(newestSlateModified(status));
+      el.textContent = stamp ? "Updated " + stamp : "Updated —";
+    } catch (e) {
+      el.textContent = "Updated —";
+    }
   }
 
   window.ProporacleNav = {
@@ -175,7 +201,7 @@
     bindHamburger();
     bindNavScrollHide();
     applyHeroSlateDate();
-    initLocalDateTime();
+    initBoardFreshness();
   }
 
   if (document.readyState === "loading") {

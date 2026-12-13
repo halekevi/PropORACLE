@@ -75,22 +75,6 @@ body::before{content:'';position:fixed;inset:0;
 /* No star-field / grid — glass-minimal */
 body::after{content:none;display:none;}
 
-/* brain logo */
-.brain-wrap{position:relative;width:46px;height:46px;flex-shrink:0;}
-.brain-slate{position:absolute;inset:0;border-radius:7px;background:linear-gradient(145deg,#12122a 0%,#080818 100%);border:1px solid #252545;animation:slateBreak 3.5s ease-in-out infinite;}
-.brain-slate::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 47%,#c8ff0044 49%,transparent 51%),linear-gradient(to bottom left,transparent 44%,#c8ff0022 46%,transparent 48%);border-radius:7px;animation:crackGlow 3.5s ease-in-out infinite;}
-@keyframes slateBreak{0%,100%{transform:scale(1);box-shadow:0 0 0px #c8ff0000;}48%{transform:scale(1.06) rotate(-0.5deg);box-shadow:0 0 24px #c8ff0055;}50%{transform:scale(1.10) rotate(0.5deg);box-shadow:0 0 40px #c8ff0088;}52%{transform:scale(1.06);box-shadow:0 0 24px #c8ff0055;}}
-@keyframes crackGlow{0%,100%{opacity:0.2;}50%{opacity:1;}}
-.brain-svg-el{position:absolute;inset:3px;animation:brainBT 3.5s ease-in-out infinite;transform-origin:center bottom;}
-@keyframes brainBT{0%,100%{transform:scale(1) translateY(0px);filter:drop-shadow(0 0 5px #c8ff0099) drop-shadow(0 0 2px #00e5ff66);}48%{transform:scale(1.07) translateY(-1px);filter:drop-shadow(0 0 12px #c8ff00cc) drop-shadow(0 0 8px #00e5ffaa);}50%{transform:scale(1.18) translateY(-3px);filter:drop-shadow(0 0 20px #c8ff00ff) drop-shadow(0 0 14px #00e5ffcc);}52%{transform:scale(1.07) translateY(-1px);}}
-.bpr{position:absolute;border-radius:9px;border:1.5px solid #c8ff00;opacity:0;animation:bRing 3.5s ease-out infinite;inset:-3px;}
-.bpr:nth-child(2){border-color:#00e5ff;animation-delay:.15s;}.bpr:nth-child(3){border-color:#c8ff0088;animation-delay:.3s;}.bpr:nth-child(4){border-color:#00e5ff66;animation-delay:.45s;}
-@keyframes bRing{0%,48%{transform:scale(1);opacity:0;}50%{opacity:.9;}85%{transform:scale(2.4);opacity:0;}100%{transform:scale(2.4);opacity:0;}}
-.bsp{position:absolute;border-radius:50%;opacity:0;animation:bSpark 3.5s ease-out infinite;}
-.bsp.lg{width:4px;height:4px;background:#c8ff00;box-shadow:0 0 6px #c8ff00;}.bsp.md{width:3px;height:3px;background:#00e5ff;box-shadow:0 0 5px #00e5ff;}.bsp.sm{width:2px;height:2px;background:#c8ff00cc;}.bsp.cy{width:2px;height:2px;background:#00e5ffcc;}
-.bsp:nth-child(5){top:10%;left:5%;--tx:-16px;--ty:-14px;animation-delay:.50s;}.bsp:nth-child(6){top:5%;left:40%;--tx:2px;--ty:-20px;animation-delay:.52s;}.bsp:nth-child(7){top:8%;left:75%;--tx:14px;--ty:-16px;animation-delay:.54s;}.bsp:nth-child(8){top:30%;left:96%;--tx:20px;--ty:-8px;animation-delay:.51s;}.bsp:nth-child(9){top:55%;left:96%;--tx:18px;--ty:8px;animation-delay:.53s;}.bsp:nth-child(10){top:80%;left:85%;--tx:12px;--ty:14px;animation-delay:.55s;}.bsp:nth-child(11){top:92%;left:55%;--tx:4px;--ty:20px;animation-delay:.50s;}.bsp:nth-child(12){top:90%;left:25%;--tx:-10px;--ty:18px;animation-delay:.52s;}.bsp:nth-child(13){top:70%;left:2%;--tx:-18px;--ty:10px;animation-delay:.54s;}.bsp:nth-child(14){top:45%;left:0%;--tx:-20px;--ty:0px;animation-delay:.51s;}.bsp:nth-child(15){top:20%;left:2%;--tx:-16px;--ty:-10px;animation-delay:.56s;}.bsp:nth-child(16){top:15%;left:60%;--tx:8px;--ty:-18px;animation-delay:.53s;}.bsp:nth-child(17){top:18%;left:20%;--tx:-12px;--ty:-16px;animation-delay:.65s;}.bsp:nth-child(18){top:12%;left:55%;--tx:6px;--ty:-18px;animation-delay:.67s;}.bsp:nth-child(19){top:25%;left:88%;--tx:16px;--ty:-12px;animation-delay:.66s;}.bsp:nth-child(20){top:60%;left:93%;--tx:16px;--ty:10px;animation-delay:.68s;}
-@keyframes bSpark{0%,47%{opacity:0;transform:translate(0,0) scale(0);}50%{opacity:1;transform:translate(0,0) scale(1);}75%{opacity:.5;}95%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.2);}100%{opacity:0;}}
-
 /* nav — match shell content width so cards and bar share the same side gutters */
 .snav{position:sticky;top:1rem;z-index:200;width:var(--po-content-width);max-width:var(--po-content-max);margin:clamp(12px,2vh,20px) auto;background:var(--glass-bg);backdrop-filter:blur(40px) saturate(200%);-webkit-backdrop-filter:blur(40px) saturate(200%);border:1px solid var(--glass-border);box-shadow:0 1px 0 rgba(255,255,255,0.04),0 8px 32px rgba(0,0,0,0.4);padding:0 clamp(16px,2vw,40px);display:flex;align-items:center;height:72px;gap:0;border-radius:20px;transform:translateY(0);opacity:1;transition:transform .25s ease,opacity .2s ease;box-sizing:border-box;}
 .snav.nav-hidden{transform:translateY(calc(-100% - 10px));opacity:.96;}
@@ -685,16 +669,6 @@ body{
   border-color:rgba(26,140,69,0.30) !important;
   color:var(--green) !important;
 }
-/* Orbs - light mode */
-[data-theme="light"] .po-orb:nth-child(1) {
-  background:radial-gradient(circle,rgba(137,196,255,0.14) 0%,transparent 70%) !important;
-}
-[data-theme="light"] .po-orb:nth-child(2) {
-  background:radial-gradient(circle,rgba(169,220,255,0.11) 0%,transparent 70%) !important;
-}
-[data-theme="light"] .po-orb:nth-child(3) {
-  background:radial-gradient(circle,rgba(173,196,255,0.08) 0%,transparent 70%) !important;
-}
 /* Tables */
 [data-theme="light"] .slate-table th,
 [data-theme="light"] th,
@@ -860,9 +834,6 @@ nav.snav .live-pill .live-pill-brand {
   font-variant: normal !important;
 }
 
-/* Film grain layer removed (was animated noise over the whole viewport). */
-.grain-layer{display:none!important;}
-
 /* ── Chromatic Aberration border ── */
 .ca-border {
   position: relative;
@@ -933,29 +904,6 @@ nav.snav .live-pill .live-pill-brand {
   );
 }
 
-/* Glass-minimal: kill aurora mesh (was the purple/gold diagonal wash). */
-.mesh-bg {
-  display: none !important;
-}
-[data-theme="light"] .mesh-bg {
-  background:
-    conic-gradient(from 210deg at 20% 15%,
-      rgba(137,196,255,0.10) 0deg,
-      transparent 60deg,
-      transparent 300deg,
-      rgba(137,196,255,0.06) 360deg),
-    conic-gradient(from 140deg at 80% 20%,
-      rgba(169,220,255,0.08) 0deg,
-      transparent 60deg,
-      transparent 300deg,
-      rgba(169,220,255,0.05) 360deg),
-    conic-gradient(from 320deg at 50% 75%,
-      rgba(173,196,255,0.06) 0deg,
-      transparent 90deg,
-      transparent 270deg,
-      rgba(137,196,255,0.04) 360deg);
-}
-
 /* --- 2026-03 visual alignment pass (reference mockups) --- */
 .snav{
   top:0;
@@ -998,16 +946,8 @@ body::before{
   Mobile GPUs struggle → scroll/jank. Strip expensive effects; keep layout and readability.
 */
 @media (max-width: 900px), (pointer: coarse) {
-  .po-orb,
-  .grain-layer {
-    display: none !important;
-  }
   body::after {
     display: none !important;
-  }
-  .mesh-bg {
-    filter: blur(18px) !important;
-    opacity: 0.82;
   }
   .nav-accent {
     opacity: 0.7;
@@ -1077,7 +1017,6 @@ body > nav.snav.glass-card {
 <link rel="stylesheet" href="/static/proporacle-glass-minimal.css?v={{ static_ver('proporacle-glass-minimal.css') }}"/>
 <style id="proporacle-glass-critical">
   /* Critical glass-minimal — must win even if external CSS is cached/404 */
-  .mesh-bg,.grain-layer,.po-orb{display:none!important;}
   body{background:#0b0b0b!important;font-family:"Segoe UI",system-ui,sans-serif!important;}
   body::before{
     background-image:
@@ -1098,11 +1037,6 @@ body > nav.snav.glass-card {
 </style>
 </head>
 <body>
-
-<!-- Ambient orbs / mesh disabled for glass-minimal (kept as no-op hooks). -->
-<div class="po-orb" hidden aria-hidden="true"></div>
-<div class="mesh-bg" hidden aria-hidden="true"></div>
-<div class="grain-layer" hidden aria-hidden="true"></div>
 
 {% set nav_active = 'home' %}
 {% include '_site_nav.html' %}
@@ -1260,6 +1194,18 @@ body > nav.snav.glass-card {
   }
   #props-board.slate-props-board.is-sport-open{display:block;}
   #props-board.slate-props-board.me-slate-collapsed{display:none!important;}
+  .sport-card-source{display:none!important;}
+  .sport-picker{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;}
+  .sport-picker-sports,.sport-picker-periods{display:flex;flex-wrap:wrap;gap:8px;}
+  .sport-picker-btn,.sport-period-btn{
+    border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);
+    border-radius:999px;padding:8px 12px;font:600 11px/1.2 Inter,sans-serif;letter-spacing:.06em;
+    text-transform:uppercase;cursor:pointer;
+  }
+  .sport-picker-btn.active,.sport-period-btn.active{border-color:rgba(212,175,55,.55);color:var(--accent);background:rgba(212,175,55,.12);}
+  .sport-picker-meta{font-size:11px;color:var(--muted);}
+  .pb-pager{display:flex;align-items:center;gap:10px;margin-top:10px;}
+  [data-theme="light"] .sport-picker-btn,[data-theme="light"] .sport-period-btn{border-color:rgba(70,100,130,.22);background:rgba(255,255,255,.7);}
   /* Matchup Edge: DOM is Team|Opponent|Category — 2-up then Category full */
   .me-body,.wnba-me-body{container-type:inline-size;container-name:me-panel;}
   .me-controls,.wnba-me-controls{
@@ -1401,6 +1347,7 @@ body > nav.snav.glass-card {
 @media(max-width:768px){ #slate-panel-header-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;}}
 @media(max-width:640px){ #slate-panel-header-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
 @media(max-width:480px){ #slate-panel-header-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+#slate-panel-header-row.sport-card-source{display:none!important;}
   @media(max-width:900px){
     .slate-table-wrap{
       max-height:68vh;
@@ -1624,7 +1571,12 @@ body > nav.snav.glass-card {
     <div class="slate-explorer-toolbar">
       <button type="button" class="pipeline-offseason-toggle" id="pipeline-offseason-toggle">Show off-season</button>
     </div>
-    <div class="slate-panel-header-row" id="slate-panel-header-row">
+    <div class="sport-picker" id="sport-picker">
+      <div class="sport-picker-sports" id="sport-picker-sports"></div>
+      <div class="sport-picker-periods" id="sport-picker-periods" hidden></div>
+      <div class="sport-picker-meta" id="sport-picker-meta"></div>
+    </div>
+    <div class="slate-panel-header-row sport-card-source" id="slate-panel-header-row" hidden style="display:none!important">
 
       <div class="scard loading" id="sc-nba" data-offseason-resume="2026-10-01" onclick="toggleSlatePanel('nba')">
         <div class="scard-head">
@@ -1995,7 +1947,7 @@ body > nav.snav.glass-card {
 
     <div class="slate-expand" id="sp-wnba">
       <details class="wnba-me-panel" id="wnba-matchup-edge-panel">
-        <summary>Matchup Edge — WNBA defense lookup</summary>
+        <summary>Matchup Edge — defense lookup</summary>
         <div class="wnba-me-body">
           <div class="wnba-me-loading" id="wnba-me-loading">Loading matchup data…</div>
           <div id="wnba-me-content" style="display:none">
@@ -2366,7 +2318,7 @@ body > nav.snav.glass-card {
           <label><input type="checkbox" id="pb-l10-10"> L10 = 10</label>
         </div>
         <div class="pb-filters-row">
-          <label><input type="checkbox" id="pb-flag-thin"> Flag &lt;15 games</label>
+          <label><input type="checkbox" id="pb-flag-thin"> Flag &lt;5 current-season games, and &lt;15</label>
           <label><input type="checkbox" id="pb-flag-multi"> Flag multi-line</label>
         </div>
       </div>
@@ -2403,6 +2355,7 @@ body > nav.snav.glass-card {
           <tbody id="pb-tbody"></tbody>
         </table>
       </div>
+      <div class="pb-pager" id="pb-pager"></div>
     </div>
 
   </div><!-- /slate-panel-wrap -->
@@ -2410,7 +2363,7 @@ body > nav.snav.glass-card {
   </details>
 
   <!-- GAME LINES (info only; moved from /game-lines) -->
-  <details class="home-cat" id="game-lines-cat" open>
+  <details class="home-cat" id="game-lines-cat">
     <summary><span class="home-cat-title">Game <span>Lines</span></span></summary>
     <div class="home-cat-body">
       <style>
@@ -2573,6 +2526,7 @@ body > nav.snav.glass-card {
   </div>
 </div>
 
+<script>window.SLATE_SUMMARY = {{ (slate_summary or {})|tojson }};</script>
 <script src="/static/site-nav-chrome.js?v={{ static_ver('site-nav-chrome.js') }}" defer></script>
 <script src="/static/matchup-edge.js?v={{ static_ver('matchup-edge.js') }}" defer></script>
 <script src="/static/top_edges_badge_board.js?v={{ static_ver('top_edges_badge_board.js') }}" defer></script>
@@ -4345,10 +4299,140 @@ async function refreshStatus() {
   applyStatusCard("wnba1q",   d.wnba1q?.slate,   "WNBA 1Q Slate", statusOpts("wnba1q"));
   applyStatusCard("combined", d.combined?.slate, "Combined Tickets");
   applyOffseasonSportCards(d);
+  if (typeof window.renderSportPicker === "function") window.renderSportPicker();
+  if (typeof window.openDefaultSportBoard === "function") window.openDefaultSportBoard();
   if (typeof window.applyHomeSkewBanner === "function") {
     window.applyHomeSkewBanner(d);
   }
 }
+
+const SPORT_PICKER_GROUPS = [
+  { id: "nba", label: "NBA", periods: [["nba", "Full"], ["nba1h", "1H"], ["nba1q", "1Q"]] },
+  { id: "cbb", label: "CBB", periods: [["cbb", "Full"], ["wcbb", "WCBB"]] },
+  { id: "cfb", label: "CFB", periods: [["cfb", "Full"], ["cfb1h", "1H"]] },
+  { id: "nhl", label: "NHL", periods: [["nhl", "Full"], ["nhl1p", "1P"]] },
+  { id: "soccer", label: "Soccer", periods: [["soccer", "Full"]] },
+  { id: "mlb", label: "MLB", periods: [["mlb", "Full"]] },
+  { id: "nfl", label: "NFL", periods: [["nfl", "Full"], ["nfl1q", "1Q"], ["nfl1h", "1H"]] },
+  { id: "tennis", label: "Tennis", periods: [["tennis", "Full"]] },
+  { id: "golf", label: "Golf", periods: [["golf", "Full"]] },
+  { id: "wnba", label: "WNBA", periods: [["wnba", "Full"], ["wnba1h", "1H"], ["wnba1q", "1Q"]] },
+];
+
+function sportCardVisible(id) {
+  const card = document.getElementById("sc-" + id);
+  const row = document.getElementById("slate-panel-header-row");
+  if (!card) return false;
+  const showInactive = !!(row && row.classList.contains("show-inactive"));
+  if (showInactive) return true;
+  if (card.classList.contains("inactive-sport") || card.classList.contains("empty-board")) return false;
+  return true;
+}
+
+function sportCardMeta(id) {
+  const val = document.getElementById("sc-" + id + "-val");
+  const count = document.getElementById("sc-" + id + "-count");
+  const badge = document.getElementById("sc-" + id + "-badge");
+  const bits = [];
+  if (count && count.textContent) bits.push(count.textContent);
+  if (val && val.textContent && val.textContent !== "Checking...") bits.push(val.textContent);
+  if (badge && badge.textContent && badge.textContent !== "—") bits.push(badge.textContent);
+  return bits.join(" · ");
+}
+
+function renderSportPicker() {
+  const sportsHost = document.getElementById("sport-picker-sports");
+  const periodsHost = document.getElementById("sport-picker-periods");
+  const metaHost = document.getElementById("sport-picker-meta");
+  if (!sportsHost || !periodsHost) return;
+  const open = typeof openSlatePanel === "string" ? openSlatePanel : "";
+  sportsHost.innerHTML = "";
+  let activeGroup = null;
+  for (const group of SPORT_PICKER_GROUPS) {
+    const visiblePeriods = group.periods.filter(([id]) => sportCardVisible(id));
+    if (!visiblePeriods.length) continue;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sport-picker-btn";
+    btn.dataset.sportGroup = group.id;
+    const countText = visiblePeriods.map(([id]) => {
+      const el = document.getElementById("sc-" + id + "-count");
+      return el && el.textContent ? el.textContent.replace(" props", "") : "";
+    }).filter(Boolean)[0];
+    btn.textContent = countText ? `${group.label} · ${countText}` : group.label;
+    const groupOpen = visiblePeriods.some(([id]) => id === open);
+    if (groupOpen) {
+      btn.classList.add("active");
+      activeGroup = group;
+    }
+    btn.addEventListener("click", () => {
+      if (visiblePeriods.some(([id]) => id === open)) {
+        renderSportPicker();
+        return;
+      }
+      const target = visiblePeriods[0];
+      if (typeof toggleSlatePanel === "function") toggleSlatePanel(target[0]);
+      renderSportPicker();
+    });
+    sportsHost.appendChild(btn);
+  }
+  const combinedVisible = sportCardVisible("combined");
+  if (combinedVisible) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sport-picker-btn" + (open === "combined" ? " active" : "");
+    btn.textContent = "Combined";
+    btn.addEventListener("click", () => {
+      if (open === "combined") {
+        renderSportPicker();
+        return;
+      }
+      if (typeof toggleSlatePanel === "function") toggleSlatePanel("combined");
+      renderSportPicker();
+    });
+    sportsHost.appendChild(btn);
+  }
+  if (!activeGroup && open) {
+    activeGroup = SPORT_PICKER_GROUPS.find((g) => g.periods.some(([id]) => id === open)) || null;
+  }
+  periodsHost.innerHTML = "";
+  if (activeGroup && activeGroup.periods.length > 1) {
+    periodsHost.hidden = false;
+    for (const [id, label] of activeGroup.periods) {
+      if (!sportCardVisible(id)) continue;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sport-period-btn" + (id === open ? " active" : "");
+      btn.textContent = label;
+      btn.addEventListener("click", () => {
+        if (id === open) {
+          renderSportPicker();
+          return;
+        }
+        if (typeof toggleSlatePanel === "function") toggleSlatePanel(id);
+        renderSportPicker();
+      });
+      periodsHost.appendChild(btn);
+    }
+  } else {
+    periodsHost.hidden = true;
+  }
+  if (metaHost) metaHost.textContent = open ? sportCardMeta(open) : "Choose a sport to open the props board.";
+}
+window.renderSportPicker = renderSportPicker;
+
+function openDefaultSportBoard() {
+  if (typeof openSlatePanel === "string" && openSlatePanel) return;
+  for (const group of SPORT_PICKER_GROUPS) {
+    for (const [id] of group.periods) {
+      if (!sportCardVisible(id)) continue;
+      if (typeof toggleSlatePanel === "function") toggleSlatePanel(id);
+      renderSportPicker();
+      return;
+    }
+  }
+}
+window.openDefaultSportBoard = openDefaultSportBoard;
 
 function applySlateSummary(d) {
   const sports = (d && d.sports) || {};
@@ -4375,6 +4459,7 @@ function applySlateSummary(d) {
     const n = id === "combined" ? (Number(d && d.combined_rows) || 0) : nOf(id);
     el.textContent = n > 0 ? `${n.toLocaleString()} props` : "";
   }
+  if (typeof window.renderSportPicker === "function") window.renderSportPicker();
 }
 
 async function loadSlateSummary() {
@@ -5615,6 +5700,7 @@ function toggleSlatePanel(sport) {
     }
     syncPropsBoardWithSlate(sport);
   }
+  if (typeof window.renderSportPicker === "function") window.renderSportPicker();
 }
 
 function showSlateSportLoading(sport, msg = 'Loading...') {
@@ -6453,6 +6539,7 @@ function sortSlateDynamic(sport, key) {
   try {
     injectSlatePlatformButtons();
     injectSlateL5Buttons();
+    if (window.SLATE_SUMMARY) applySlateSummary(window.SLATE_SUMMARY);
     loadSlateSummary();
   } catch (e) {
     console.error("home slate UI boot:", e);
@@ -6476,6 +6563,7 @@ function sortSlateDynamic(sport, key) {
       e.stopPropagation();
       headerRow.classList.toggle("show-inactive");
       syncText();
+      if (typeof window.renderSportPicker === "function") window.renderSportPicker();
     });
     syncText();
   }

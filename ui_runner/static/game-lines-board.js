@@ -96,7 +96,7 @@
         " games";
     }
     if (bt) bt.textContent = btLine(sport);
-    if (note && data && data.note) note.textContent = data.note;
+    if (note && !String(note.textContent || "").trim() && data && data.note) note.textContent = data.note;
     const body = el("gl-body");
     const empty = el("gl-empty");
     if (!body) return;

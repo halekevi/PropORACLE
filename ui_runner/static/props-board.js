@@ -13,7 +13,14 @@
     sortKey: "gap",
     sortDir: "desc",
     selected: new Set(),
+    selectedRows: {},
     rowByKey: {},
+    page: 1,
+    pageSize: 75,
+    total: 0,
+    pages: 1,
+    facets: null,
+    periodPending: false,
   };
 
   const SORT_LABELS = {
@@ -85,6 +92,7 @@
     else if (side === "UNDER") hits = under;
     else hits = over;
     if (hits == null || gp == null) return null;
+    if (hits > gp) hits = gp;
     return { hits, gp, text: Math.round(hits) + "/" + Math.round(gp), rate: gp > 0 ? hits / gp : null };
   }
 
@@ -138,7 +146,7 @@
     }
 
     if (n != null && n > 0 && (overH != null || pctOver != null)) {
-      const hits =
+      let hits =
         side === "UNDER"
           ? underH != null
             ? underH
@@ -148,6 +156,7 @@
           : overH != null
             ? overH
             : (pctOver / 100) * n;
+      if (hits > n) hits = n;
       const pct =
         side === "UNDER"
           ? pctUnder != null
@@ -254,7 +263,16 @@
     }
   }
 
+  function thinCurrent(r) {
+    if (Number(r.history_thin) === 1) return true;
+    const gp = gamesPlayed(r);
+    return gp != null && gp < 5;
+  }
+
   function cmpSort(a, b) {
+    const aThin = thinCurrent(a);
+    const bThin = thinCurrent(b);
+    if (aThin !== bThin) return aThin ? 1 : -1;
     const key = state.sortKey || "gap";
     const va = sortValue(a, key);
     const vb = sortValue(b, key);
@@ -311,8 +329,9 @@
     host.querySelectorAll(".pb-group").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.groupIdx = Number(btn.getAttribute("data-gi") || 0);
+        state.page = 1;
         fillGroups();
-        render();
+        reloadBoard();
       });
     });
   }
@@ -341,16 +360,46 @@
     });
   }
 
-  async function fetchSportRows(sport) {
-    const res = await fetch("/api/slate-sport/" + encodeURIComponent(sport), { cache: "no-store" });
-    if (!res.ok) return [];
+  function boardQuery(extra) {
+    const params = new URLSearchParams();
+    params.set("view", "board");
+    params.set("tab", state.tab || "Goblin");
+    params.set("group", String(state.groupIdx || 0));
+    if (state.side) params.set("side", state.side);
+    if (document.getElementById("pb-l5-5")?.checked) params.set("l5_5", "1");
+    if (document.getElementById("pb-l5-4")?.checked) params.set("l5_4", "1");
+    if (document.getElementById("pb-l10-8")?.checked) params.set("l10_8", "1");
+    if (document.getElementById("pb-l10-10")?.checked) params.set("l10_10", "1");
+    params.set("sort", state.sortKey || "gap");
+    params.set("sort_dir", state.sortDir || "desc");
+    params.set("page", String(state.page || 1));
+    params.set("page_size", String(state.pageSize || 75));
+    if (extra && typeof extra === "object") {
+      Object.keys(extra).forEach((k) => params.set(k, String(extra[k])));
+    }
+    return params.toString();
+  }
+
+  async function fetchSportRows(sport, extra) {
+    const res = await fetch(
+      "/api/slate-sport/" + encodeURIComponent(sport) + "?" + boardQuery(extra),
+      { cache: "no-store" }
+    );
+    if (!res.ok) return { rows: [] };
     const payload = await res.json();
     const sports = payload.sports || payload;
     let rows = sports[sport] || payload.rows || [];
     if (!Array.isArray(rows) && sports && typeof sports === "object") {
       rows = sports[sport] || [];
     }
-    return Array.isArray(rows) ? rows : [];
+    return {
+      rows: Array.isArray(rows) ? rows : [],
+      total: Number(payload.total),
+      page: Number(payload.page),
+      pages: Number(payload.pages),
+      facets: payload.facets || null,
+      periodPending: !!payload.period_pending,
+    };
   }
 
   function rowsHaveProjectionIds(rows) {
@@ -369,14 +418,16 @@
     const force = !!(opts && opts.force);
     const sport = state.sport;
     let rows = [];
-    // Always prefer a fresh API payload for PrizePicks deep links. Home SLATE_DATA
-    // can be an older in-memory load from before projection IDs were backfilled.
+    let pageInfo = {};
+    // Board view is already filtered and paged. Do not copy it onto SLATE_DATA:
+    // charts still need the full slim row, including game series.
     try {
-      rows = await fetchSportRows(sport);
+      pageInfo = await fetchSportRows(sport);
+      rows = pageInfo.rows || [];
     } catch (_e) {
       rows = [];
     }
-    if (!rows.length || (!force && !rowsHaveProjectionIds(rows))) {
+    if (!rows.length && force) {
       try {
         if (typeof ensureSlateSportLoaded === "function") {
           await ensureSlateSportLoaded(sport);
@@ -384,64 +435,30 @@
           await Promise.resolve(loadSlateSport(sport));
         }
       } catch (_e) {}
-      const fallback = (window.SLATE_DATA && window.SLATE_DATA[sport]) || [];
-      if ((!rows.length && fallback.length) || (fallback.length && rowsHaveProjectionIds(fallback) && !rowsHaveProjectionIds(rows))) {
-        rows = fallback;
-      }
     }
     state.rows = Array.isArray(rows) ? rows : [];
-    if (window.SLATE_DATA && state.rows.length && rowsHaveProjectionIds(state.rows)) {
-      window.SLATE_DATA[sport] = state.rows;
-    }
+    state.total = Number.isFinite(pageInfo.total) ? pageInfo.total : state.rows.length;
+    state.page = Number.isFinite(pageInfo.page) && pageInfo.page > 0 ? pageInfo.page : state.page;
+    state.pages = Number.isFinite(pageInfo.pages) && pageInfo.pages > 0 ? pageInfo.pages : 1;
+    state.facets = pageInfo.facets || state.facets;
+    state.periodPending = !!pageInfo.periodPending;
   }
 
   function filtered() {
-    const sportCfg = (state.cfg && state.cfg.sports[state.sport]) || {};
-    const groups = sportCfg.groups || [{ name: "All", props: sportCfg.props_catalog || [] }];
-    const group = groups[state.groupIdx] || groups[0];
-    const tab = String(state.tab || "").toLowerCase();
-    const want5 = document.getElementById("pb-l5-5")?.checked;
-    const want4 = document.getElementById("pb-l5-4")?.checked;
-    const wantL10_8 = document.getElementById("pb-l10-8")?.checked;
-    const wantL10_10 = document.getElementById("pb-l10-10")?.checked;
     const out = [];
+    const multi = new Set();
     for (const r of state.rows) {
-      if (pickTypeOf(r) !== tab) continue;
-      if (!propAllowed(r.prop || r.prop_type, group)) continue;
-      if (state.side && sideOf(r) !== state.side) continue;
-      const l5 = l5Hits(r);
-      if (want5 || want4) {
-        let ok = false;
-        if (want5 && l5 != null && Math.round(l5) === 5) ok = true;
-        if (want4 && l5 != null && Math.round(l5) === 4) ok = true;
-        if (!ok) continue;
-      }
-      if (wantL10_8 || wantL10_10) {
-        const l10 = hitsFrac(r, "l10");
-        let okL10 = false;
-        if (wantL10_8 && l10 && l10.hits != null && Math.round(l10.hits) >= 8) okL10 = true;
-        if (wantL10_10 && l10 && l10.hits != null && Math.round(l10.hits) === 10) okL10 = true;
-        if (!okL10) continue;
-      }
       const keyed = { ...r, sport: r.sport || state.sport };
       out.push(keyed);
+      if (r.pb_multi) multi.add(String(r.player || ""));
     }
-    const multi = new Set();
-    const byPlayer = {};
-    for (const r of out) {
-      const p = String(r.player || "");
-      byPlayer[p] = (byPlayer[p] || 0) + 1;
-    }
-    for (const [p, n] of Object.entries(byPlayer)) if (n > 1) multi.add(p);
-
-    out.sort(cmpSort);
     return { rows: out, multi };
   }
 
   function selectedRows() {
     const out = [];
     for (const k of state.selected) {
-      const r = state.rowByKey[k];
+      const r = state.selectedRows[k] || state.rowByKey[k];
       if (r) out.push(r);
     }
     return out;
@@ -707,14 +724,17 @@
     for (const r of rows) state.rowByKey[rowKey(r)] = r;
 
     const sideLbl = state.side ? ` · ${state.side}` : "";
-    const periodPending = (state.rows || []).some(
-      (r) => String(r.history_scope || "") === "period_pending" || String(r.l5_note || "") === "full_game_proxy_cleared"
-    );
+    const periodPending = !!state.periodPending;
     if (countEl) {
       countEl.textContent =
-        `${rows.length} rows · ${state.tab}${sideLbl} · ${state.sport.toUpperCase()}` +
+        `${state.total || rows.length} rows · page ${state.page}/${state.pages} · ${state.tab}${sideLbl} · ${state.sport.toUpperCase()}` +
         ` · sort ${SORT_LABELS[state.sortKey] || state.sortKey} ${state.sortDir === "asc" ? "↑" : "↓"}` +
         (periodPending ? " · L5/Sea n/a until period history (was full-game proxy)" : "");
+    }
+    try {
+      renderPager();
+    } catch (err) {
+      if (countEl) countEl.textContent = "Pager failed: " + (err && err.message ? err.message : err);
     }
     syncSideButtons();
     updateSortHeaders();
@@ -722,7 +742,7 @@
       .map((r) => {
         const key = rowKey(r);
         const gp = gamesPlayed(r);
-        const thin = flagThin && gp != null && gp < 15;
+        const thin = thinCurrent(r) || (flagThin && gp != null && gp < 15);
         const isMulti = flagMulti && multi.has(String(r.player || ""));
         const season = seasonHits(r);
         const l10 = hitsFrac(r, "l10");
@@ -762,8 +782,13 @@
       box.addEventListener("change", () => {
         const k = box.getAttribute("data-key") || "";
         if (!k) return;
-        if (box.checked) state.selected.add(k);
-        else state.selected.delete(k);
+        if (box.checked) {
+          state.selected.add(k);
+          if (state.rowByKey[k]) state.selectedRows[k] = state.rowByKey[k];
+        } else {
+          state.selected.delete(k);
+          delete state.selectedRows[k];
+        }
         const tr = box.closest("tr");
         if (tr) tr.classList.toggle("pb-selected", box.checked);
         updateActionBar(rows);
@@ -831,8 +856,14 @@
     });
   }
 
-  function exportCsv() {
-    const { rows } = filtered();
+  async function exportCsv() {
+    let rows = [];
+    try {
+      const page = await fetchSportRows(state.sport, { page_size: "all", page: "1" });
+      rows = page.rows || [];
+    } catch (_e) {
+      rows = filtered().rows;
+    }
     const headers = ["side", "player", "team", "prop", "line", "proj", "l5_avg", "gap", "sd", "season", "season_pct", "l10", "l20", "games_played"];
     const lines = [headers.join(",")];
     for (const r of rows) {
@@ -881,9 +912,36 @@
           const textKeys = new Set(["side", "player", "team", "prop"]);
           state.sortDir = textKeys.has(key) ? "asc" : "desc";
         }
-        render();
+        state.page = 1;
+        reloadBoard();
       });
     });
+  }
+
+  function renderPager() {
+    const host = document.getElementById("pb-pager");
+    if (!host) return;
+    const pages = Math.max(1, state.pages || 1);
+    const page = Math.min(pages, Math.max(1, state.page || 1));
+    host.innerHTML =
+      `<button type="button" class="hero-btn hero-btn-ghost" id="pb-prev" ${page <= 1 ? "disabled" : ""}>Previous</button>` +
+      `<span class="pb-meta">Page ${page} of ${pages}</span>` +
+      `<button type="button" class="hero-btn hero-btn-ghost" id="pb-next" ${page >= pages ? "disabled" : ""}>Next</button>`;
+    host.querySelector("#pb-prev")?.addEventListener("click", () => {
+      if (state.page <= 1) return;
+      state.page -= 1;
+      reloadBoard();
+    });
+    host.querySelector("#pb-next")?.addEventListener("click", () => {
+      if (state.page >= pages) return;
+      state.page += 1;
+      reloadBoard();
+    });
+  }
+
+  async function reloadBoard() {
+    await loadRows({ force: true });
+    render();
   }
 
   function syncTabButtons() {
@@ -907,8 +965,13 @@
     const groups = sportCfg.groups || [{ name: "All", props: sportCfg.props_catalog || [] }];
     const period = !!sportCfg.period;
     const rowsFor = (tab, gi) => {
-      const g = groups[gi] || groups[0];
       const t = String(tab || "").toLowerCase();
+      const groupCounts = state.facets && state.facets.groups && state.facets.groups[t];
+      if (Array.isArray(groupCounts)) {
+        const n = Number(groupCounts[gi] || 0);
+        return n > 0 ? new Array(n) : [];
+      }
+      const g = groups[gi] || groups[0];
       return state.rows.filter(
         (r) => pickTypeOf(r) === t && propAllowed(r.prop || r.prop_type, g)
       );
@@ -975,12 +1038,23 @@
     }
     state.sport = next;
     state.groupIdx = 0;
+    state.page = 1;
     state.selected.clear();
+    state.selectedRows = {};
     const sel = document.getElementById("pb-sport");
     if (sel) sel.value = next;
     fillGroups();
     await loadRows({ force: true });
     preferVisibleTabAndGroup();
+    await loadRows({ force: true });
+    if (!state.total) {
+      const tabs = (state.facets && state.facets.tabs) || {};
+      const any = Object.keys(tabs).some((k) => Number(tabs[k]) > 0);
+      if (any) {
+        clearStickyHitFilters();
+        await loadRows({ force: true });
+      }
+    }
     render();
     if (!silent && typeof toggleSlatePanel === "function") {
       const open = document.getElementById("sp-" + next);
@@ -1024,19 +1098,29 @@
         });
         btn.classList.add("active", "on");
         state.tab = btn.getAttribute("data-tab") || "Goblin";
+        state.page = 1;
         state.selected.clear();
-        render();
+        state.selectedRows = {};
+        reloadBoard();
       });
     });
     document.querySelectorAll("#props-board .pb-side").forEach((btn) => {
       btn.addEventListener("click", () => {
         const side = String(btn.getAttribute("data-side") || "").toUpperCase();
         state.side = state.side === side ? "" : side;
-        render();
+        state.page = 1;
+        reloadBoard();
       });
     });
     ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-l10-10", "pb-flag-thin", "pb-flag-multi"].forEach((id) => {
-      document.getElementById(id)?.addEventListener("change", render);
+      document.getElementById(id)?.addEventListener("change", () => {
+        if (id === "pb-flag-thin" || id === "pb-flag-multi") {
+          render();
+          return;
+        }
+        state.page = 1;
+        reloadBoard();
+      });
     });
     document.getElementById("pb-export")?.addEventListener("click", exportCsv);
     document.getElementById("pb-add-slip")?.addEventListener("click", addSelectedToSlip);
@@ -1050,8 +1134,13 @@
       const { rows } = filtered();
       for (const r of rows) {
         const k = rowKey(r);
-        if (on) state.selected.add(k);
-        else state.selected.delete(k);
+        if (on) {
+          state.selected.add(k);
+          state.selectedRows[k] = r;
+        } else {
+          state.selected.delete(k);
+          delete state.selectedRows[k];
+        }
       }
       render();
     });
@@ -1066,6 +1155,9 @@
   window.PropsBoard = {
     setSport: setSport,
     getSport: function () { return state.sport; },
+    debug: function () {
+      return { rows: state.rows.length, total: state.total, tab: state.tab, page: state.page, sport: state.sport };
+    },
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
