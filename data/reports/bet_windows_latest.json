@@ -1,347 +1,491 @@
 {
-  "date": "2026-12-12",
-  "generated_at": "2026-12-12T21:24:37-05:00",
+  "date": "2026-12-13",
+  "generated_at": "2026-12-12T23:17:14-05:00",
   "line_pulls": [
     {
-      "fetched_at": "2026-12-10T21:20:12-05:00",
-      "window": "9PM",
-      "n_props": 5314,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-11T01:02:44-05:00",
-      "window": "1AM",
-      "n_props": 6127,
-      "n_moved": 72
-    },
-    {
-      "fetched_at": "2026-12-11T06:09:50-05:00",
-      "window": "06:09",
-      "n_props": 5684,
-      "n_moved": 14
-    },
-    {
-      "fetched_at": "2026-12-11T10:35:26-05:00",
+      "fetched_at": "2026-12-07T10:31:36-05:00",
       "window": "10:30",
-      "n_props": 5575,
-      "n_moved": 14
+      "n_props": 352,
+      "n_moved": 0
     },
     {
-      "fetched_at": "2026-12-11T16:36:35-05:00",
+      "fetched_at": "2026-12-07T16:31:30-05:00",
       "window": "4:30",
-      "n_props": 5583,
-      "n_moved": 14
-    },
-    {
-      "fetched_at": "2026-12-11T21:09:04-05:00",
-      "window": "9PM",
-      "n_props": 3203,
+      "n_props": 1358,
       "n_moved": 0
     },
     {
-      "fetched_at": "2026-12-11T21:18:49-05:00",
+      "fetched_at": "2026-12-07T21:28:11-05:00",
       "window": "9PM",
-      "n_props": 313,
+      "n_props": 2376,
       "n_moved": 0
     },
     {
-      "fetched_at": "2026-12-11T21:26:12-05:00",
+      "fetched_at": "2026-12-07T21:29:53-05:00",
       "window": "9PM",
-      "n_props": 1947,
+      "n_props": 16,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-07T21:58:52-05:00",
+      "window": "21:58",
+      "n_props": 2375,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-07T22:00:38-05:00",
+      "window": "22:00",
+      "n_props": 16,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T01:23:46-05:00",
+      "window": "1AM",
+      "n_props": 2848,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T01:25:25-05:00",
+      "window": "1AM",
+      "n_props": 32,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T05:46:56-05:00",
+      "window": "5AM",
+      "n_props": 1175,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T05:48:42-05:00",
+      "window": "5AM",
+      "n_props": 33,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T10:31:36-05:00",
+      "window": "10:30",
+      "n_props": 2918,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T10:32:42-05:00",
+      "window": "10:30",
+      "n_props": 12,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T10:33:18-05:00",
+      "window": "10:30",
+      "n_props": 115,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T16:31:57-05:00",
+      "window": "4:30",
+      "n_props": 3604,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T16:33:06-05:00",
+      "window": "4:30",
+      "n_props": 58,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T16:33:41-05:00",
+      "window": "4:30",
+      "n_props": 242,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T21:18:51-05:00",
+      "window": "9PM",
+      "n_props": 4074,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T21:20:06-05:00",
+      "window": "9PM",
+      "n_props": 207,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T21:20:43-05:00",
+      "window": "9PM",
+      "n_props": 299,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T22:09:49-05:00",
+      "window": "22:09",
+      "n_props": 4230,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T22:12:01-05:00",
+      "window": "22:12",
+      "n_props": 237,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-08T22:13:32-05:00",
+      "window": "22:13",
+      "n_props": 336,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-09T09:05:52-05:00",
+      "window": "9AM",
+      "n_props": 4795,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-09T09:07:00-05:00",
+      "window": "9AM",
+      "n_props": 305,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-09T09:07:36-05:00",
+      "window": "9AM",
+      "n_props": 380,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-09T10:32:44-05:00",
+      "window": "10:30",
+      "n_props": 5128,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-09T10:33:55-05:00",
+      "window": "10:30",
+      "n_props": 426,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-09T10:34:29-05:00",
+      "window": "10:30",
+      "n_props": 470,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-09T16:32:20-05:00",
+      "window": "4:30",
+      "n_props": 5311,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-09T16:33:32-05:00",
+      "window": "4:30",
+      "n_props": 591,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-09T16:35:59-05:00",
+      "window": "4:30",
+      "n_props": 689,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-09T21:37:32-05:00",
+      "window": "9PM",
+      "n_props": 5849,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-09T21:39:14-05:00",
+      "window": "9PM",
+      "n_props": 726,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-09T21:40:11-05:00",
+      "window": "9PM",
+      "n_props": 773,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-10T01:32:26-05:00",
+      "window": "1AM",
+      "n_props": 5952,
+      "n_moved": 80
+    },
+    {
+      "fetched_at": "2026-12-10T01:33:34-05:00",
+      "window": "1AM",
+      "n_props": 736,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-10T01:34:08-05:00",
+      "window": "1AM",
+      "n_props": 782,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-10T05:51:20-05:00",
+      "window": "05:51",
+      "n_props": 6107,
+      "n_moved": 71
+    },
+    {
+      "fetched_at": "2026-12-10T05:52:38-05:00",
+      "window": "05:52",
+      "n_props": 869,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-10T05:53:23-05:00",
+      "window": "05:53",
+      "n_props": 1032,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-10T10:31:26-05:00",
+      "window": "10:30",
+      "n_props": 913,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-10T10:32:06-05:00",
+      "window": "10:30",
+      "n_props": 1119,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-10T16:33:29-05:00",
+      "window": "4:30",
+      "n_props": 6435,
+      "n_moved": 315
+    },
+    {
+      "fetched_at": "2026-12-10T16:35:04-05:00",
+      "window": "4:30",
+      "n_props": 982,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-10T16:36:08-05:00",
+      "window": "4:30",
+      "n_props": 1217,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-10T21:24:50-05:00",
+      "window": "9PM",
+      "n_props": 6507,
+      "n_moved": 211
+    },
+    {
+      "fetched_at": "2026-12-10T21:26:17-05:00",
+      "window": "9PM",
+      "n_props": 1264,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-10T21:27:05-05:00",
+      "window": "9PM",
+      "n_props": 1441,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-11T01:04:23-05:00",
+      "window": "1AM",
+      "n_props": 6659,
+      "n_moved": 92
+    },
+    {
+      "fetched_at": "2026-12-11T01:05:57-05:00",
+      "window": "1AM",
+      "n_props": 1267,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-11T01:06:48-05:00",
+      "window": "1AM",
+      "n_props": 1441,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-11T01:24:57-05:00",
+      "window": "1AM",
+      "n_props": 6662,
+      "n_moved": 10
+    },
+    {
+      "fetched_at": "2026-12-11T01:26:32-05:00",
+      "window": "1AM",
+      "n_props": 1272,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-11T01:27:09-05:00",
+      "window": "1AM",
+      "n_props": 1445,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-11T06:16:01-05:00",
+      "window": "06:16",
+      "n_props": 6666,
+      "n_moved": 92
+    },
+    {
+      "fetched_at": "2026-12-11T06:17:29-05:00",
+      "window": "06:17",
+      "n_props": 1340,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-11T06:18:11-05:00",
+      "window": "06:18",
+      "n_props": 1491,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-11T10:37:41-05:00",
+      "window": "10:30",
+      "n_props": 6746,
+      "n_moved": 164
+    },
+    {
+      "fetched_at": "2026-12-11T10:39:54-05:00",
+      "window": "10:30",
+      "n_props": 1342,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-11T10:41:27-05:00",
+      "window": "10:30",
+      "n_props": 1496,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-11T16:39:13-05:00",
+      "window": "4:30",
+      "n_props": 7301,
+      "n_moved": 309
+    },
+    {
+      "fetched_at": "2026-12-11T16:42:01-05:00",
+      "window": "4:30",
+      "n_props": 1486,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-11T16:43:51-05:00",
+      "window": "4:30",
+      "n_props": 1544,
       "n_moved": 0
     },
     {
       "fetched_at": "2026-12-11T21:26:32-05:00",
       "window": "9PM",
-      "n_props": 5459,
-      "n_moved": 10
-    },
-    {
-      "fetched_at": "2026-12-12T01:01:25-05:00",
-      "window": "1AM",
-      "n_props": 5315,
+      "n_props": 118,
       "n_moved": 0
     },
     {
-      "fetched_at": "2026-12-12T01:02:14-05:00",
-      "window": "1AM",
-      "n_props": 469,
+      "fetched_at": "2026-12-11T21:32:19-05:00",
+      "window": "9PM",
+      "n_props": 7732,
+      "n_moved": 195
+    },
+    {
+      "fetched_at": "2026-12-11T21:34:15-05:00",
+      "window": "9PM",
+      "n_props": 1485,
       "n_moved": 0
     },
     {
-      "fetched_at": "2026-12-12T01:02:26-05:00",
-      "window": "1AM",
-      "n_props": 2374,
-      "n_moved": 29
+      "fetched_at": "2026-12-11T21:35:03-05:00",
+      "window": "9PM",
+      "n_props": 1553,
+      "n_moved": 0
     },
     {
       "fetched_at": "2026-12-12T01:02:46-05:00",
       "window": "1AM",
-      "n_props": 5270,
-      "n_moved": 11
-    },
-    {
-      "fetched_at": "2026-12-12T01:03:31-05:00",
-      "window": "1AM",
-      "n_props": 26,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T01:03:42-05:00",
-      "window": "1AM",
-      "n_props": 16,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T01:03:50-05:00",
-      "window": "1AM",
-      "n_props": 31,
+      "n_props": 118,
       "n_moved": 0
     },
     {
       "fetched_at": "2026-12-12T01:04:12-05:00",
       "window": "1AM",
-      "n_props": 8239,
-      "n_moved": 92
-    },
-    {
-      "fetched_at": "2026-12-12T06:54:58-05:00",
-      "window": "06:54",
-      "n_props": 6141,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T07:06:27-05:00",
-      "window": "07:06",
-      "n_props": 53,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T07:08:59-05:00",
-      "window": "07:08",
-      "n_props": 770,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T07:16:58-05:00",
-      "window": "8AM",
-      "n_props": 2126,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T07:17:19-05:00",
-      "window": "8AM",
-      "n_props": 2981,
-      "n_moved": 43
+      "n_props": 7799,
+      "n_moved": 91
     },
     {
       "fetched_at": "2026-12-12T07:17:38-05:00",
       "window": "8AM",
-      "n_props": 4269,
-      "n_moved": 20
-    },
-    {
-      "fetched_at": "2026-12-12T07:18:21-05:00",
-      "window": "8AM",
-      "n_props": 16,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T07:20:08-05:00",
-      "window": "8AM",
-      "n_props": 13,
+      "n_props": 118,
       "n_moved": 0
     },
     {
       "fetched_at": "2026-12-12T07:23:44-05:00",
       "window": "8AM",
-      "n_props": 8293,
-      "n_moved": 76
+      "n_props": 7852,
+      "n_moved": 72
     },
     {
       "fetched_at": "2026-12-12T07:25:16-05:00",
       "window": "8AM",
-      "n_props": 1572,
+      "n_props": 1491,
       "n_moved": 0
     },
     {
       "fetched_at": "2026-12-12T07:26:01-05:00",
       "window": "8AM",
-      "n_props": 1656,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T09:25:22-05:00",
-      "window": "9:45",
-      "n_props": 6521,
-      "n_moved": 237
-    },
-    {
-      "fetched_at": "2026-12-12T10:30:28-05:00",
-      "window": "10:30",
-      "n_props": 7076,
-      "n_moved": 146
-    },
-    {
-      "fetched_at": "2026-12-12T10:30:40-05:00",
-      "window": "10:30",
-      "n_props": 275,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T10:30:51-05:00",
-      "window": "10:30",
-      "n_props": 783,
-      "n_moved": 17
-    },
-    {
-      "fetched_at": "2026-12-12T10:31:06-05:00",
-      "window": "10:30",
-      "n_props": 3187,
-      "n_moved": 24
-    },
-    {
-      "fetched_at": "2026-12-12T10:31:21-05:00",
-      "window": "10:30",
-      "n_props": 943,
+      "n_props": 1565,
       "n_moved": 0
     },
     {
       "fetched_at": "2026-12-12T10:31:33-05:00",
       "window": "10:30",
-      "n_props": 815,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T10:31:43-05:00",
-      "window": "10:30",
-      "n_props": 26,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T10:31:52-05:00",
-      "window": "10:30",
-      "n_props": 16,
+      "n_props": 118,
       "n_moved": 0
     },
     {
       "fetched_at": "2026-12-12T10:32:15-05:00",
       "window": "10:30",
-      "n_props": 8253,
-      "n_moved": 100
+      "n_props": 7814,
+      "n_moved": 99
     },
     {
       "fetched_at": "2026-12-12T10:33:38-05:00",
       "window": "10:30",
-      "n_props": 1569,
+      "n_props": 1489,
       "n_moved": 0
     },
     {
       "fetched_at": "2026-12-12T10:34:28-05:00",
       "window": "10:30",
-      "n_props": 1653,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T10:35:16-05:00",
-      "window": "10:30",
-      "n_props": 6601,
-      "n_moved": 343
-    },
-    {
-      "fetched_at": "2026-12-12T10:35:27-05:00",
-      "window": "10:30",
-      "n_props": 25,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T10:45:05-05:00",
-      "window": "10:30",
-      "n_props": 2289,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T14:00:15-05:00",
-      "window": "14:00",
-      "n_props": 7317,
-      "n_moved": 313
-    },
-    {
-      "fetched_at": "2026-12-12T16:30:32-05:00",
-      "window": "4:30",
-      "n_props": 7538,
-      "n_moved": 353
-    },
-    {
-      "fetched_at": "2026-12-12T16:30:46-05:00",
-      "window": "4:30",
-      "n_props": 458,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T16:30:59-05:00",
-      "window": "4:30",
-      "n_props": 776,
-      "n_moved": 18
-    },
-    {
-      "fetched_at": "2026-12-12T16:31:14-05:00",
-      "window": "4:30",
-      "n_props": 2771,
-      "n_moved": 64
-    },
-    {
-      "fetched_at": "2026-12-12T16:31:27-05:00",
-      "window": "4:30",
-      "n_props": 802,
+      "n_props": 1562,
       "n_moved": 0
     },
     {
       "fetched_at": "2026-12-12T16:31:38-05:00",
       "window": "4:30",
-      "n_props": 480,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T16:31:55-05:00",
-      "window": "4:30",
-      "n_props": 39,
+      "n_props": 131,
       "n_moved": 0
     },
     {
       "fetched_at": "2026-12-12T16:32:19-05:00",
       "window": "4:30",
-      "n_props": 8870,
-      "n_moved": 431
+      "n_props": 8338,
+      "n_moved": 406
     },
     {
       "fetched_at": "2026-12-12T16:33:55-05:00",
       "window": "4:30",
-      "n_props": 1724,
+      "n_props": 1616,
       "n_moved": 0
     },
     {
       "fetched_at": "2026-12-12T16:34:49-05:00",
       "window": "4:30",
-      "n_props": 1721,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T16:35:39-05:00",
-      "window": "4:30",
-      "n_props": 2195,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T16:35:49-05:00",
-      "window": "4:30",
-      "n_props": 7,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T16:41:13-05:00",
-      "window": "4:30",
-      "n_props": 1922,
+      "n_props": 1599,
       "n_moved": 0
     },
     {
@@ -357,12 +501,6 @@
       "n_moved": 0
     },
     {
-      "fetched_at": "2026-12-12T21:16:32-05:00",
-      "window": "9PM",
-      "n_props": 1844,
-      "n_moved": 0
-    },
-    {
       "fetched_at": "2026-12-12T21:16:52-05:00",
       "window": "9PM",
       "n_props": 630,
@@ -375,57 +513,33 @@
       "n_moved": 0
     },
     {
-      "fetched_at": "2026-12-12T21:17:14-05:00",
-      "window": "9PM",
-      "n_props": 849,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T21:17:29-05:00",
-      "window": "9PM",
-      "n_props": 53,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T21:19:21-05:00",
-      "window": "9PM",
-      "n_props": 16,
-      "n_moved": 0
-    },
-    {
-      "fetched_at": "2026-12-12T21:21:07-05:00",
-      "window": "9PM",
-      "n_props": 39,
-      "n_moved": 0
-    },
-    {
       "fetched_at": "2026-12-12T21:22:42-05:00",
       "window": "9PM",
-      "n_props": 9284,
-      "n_moved": 397
+      "n_props": 8724,
+      "n_moved": 379
     },
     {
       "fetched_at": "2026-12-12T21:23:55-05:00",
       "window": "9PM",
-      "n_props": 1851,
+      "n_props": 1743,
       "n_moved": 0
     },
     {
       "fetched_at": "2026-12-12T21:24:37-05:00",
       "window": "9PM",
-      "n_props": 1769,
+      "n_props": 1649,
       "n_moved": 0
     }
   ],
   "payout_scrapes": [
     {
-      "window": "5AM",
+      "window": "9PM",
       "n_scrapes": 1,
-      "median_power_x": 5.25,
-      "min_power_x": 5.25,
-      "max_power_x": 5.25,
-      "first_captured_at": "2026-12-12T10:08:28-05:00",
-      "last_captured_at": "2026-12-12T10:08:28-05:00"
+      "median_power_x": 1.5,
+      "min_power_x": 1.5,
+      "max_power_x": 1.5,
+      "first_captured_at": "2026-12-12T22:37:43-05:00",
+      "last_captured_at": "2026-12-12T22:37:43-05:00"
     }
   ],
   "note": "N-correct / To Win only. Line pulls from line_history.db; payouts from CDP jsonl."
