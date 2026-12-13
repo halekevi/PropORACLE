@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 11:52:46 UTC",
+  "generated_at": "2026-12-13 12:10:41 UTC",
   "date": "2026-12-13",
   "tennis_date": "2026-12-13",
   "filters": {
@@ -4038,7 +4038,7 @@
             "p_all_win": 0.9025,
             "p_miss_1": 0.095,
             "ev": 0.1732,
-            "recommendation": "OK",
+            "recommendation": "MARGINAL",
             "entry_10_to_win_guarantee": 13.0,
             "entry_20_to_win_guarantee": 26.0,
             "sweep_payout": 1.3,
@@ -4051,11 +4051,12 @@
             "model_min_payout_x": 1.5482,
             "power_min_x": 1.3,
             "display_min_x": 1.3,
-            "captured_at": "2026-12-12T22:56:19-05:00"
+            "captured_at": "2026-12-13T03:16:27-05:00",
+            "power_first_x": 3.0
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
-          "empirical_recommendation": "OK",
+          "empirical_recommendation": "MARGINAL",
           "run_id": "20261213_031806_102544",
           "first_seen_run_id": "20261213_031806_102544",
           "run_archived_at": "2026-12-13T03:18:06.107699+00:00",
@@ -4863,37 +4864,38 @@
           "cold_legs": 0,
           "payout": {
             "ticket_type": "power",
-            "payout": 1.5,
-            "min_guarantee": 1.5,
-            "min_payout_x": 1.5,
+            "payout": 1.2,
+            "min_guarantee": 1.2,
+            "min_payout_x": 1.2,
             "min_guarantee_adjustment": 1.0,
             "payout_adjustment": 1.0,
             "p_all_win": 0.8415,
             "p_miss_1": 0.157,
-            "ev": 0.2623,
-            "recommendation": "OK",
-            "entry_10_to_win_guarantee": 15.0,
-            "entry_20_to_win_guarantee": 30.0,
-            "sweep_payout": 1.5,
-            "sweep_payout_x": 1.5,
+            "ev": 0.0098,
+            "recommendation": "SKIP",
+            "entry_10_to_win_guarantee": 12.0,
+            "entry_20_to_win_guarantee": 24.0,
+            "sweep_payout": 1.2,
+            "sweep_payout_x": 1.2,
             "audit_all_hit_x": 1.769,
-            "entry_10_to_win_sweep": 15.0,
+            "entry_10_to_win_sweep": 12.0,
             "payout_confidence_score": 1.4886,
             "payout_source": "live_cdp",
-            "ev_formula": "EV = P(all)*1.50 - 1.0",
+            "ev_formula": "EV = P(all)*1.20 - 1.0",
             "model_min_payout_x": 1.769,
-            "power_min_x": 1.5,
-            "display_min_x": 1.5,
-            "captured_at": "2026-12-12T22:37:43-05:00"
+            "power_min_x": 1.2,
+            "display_min_x": 1.2,
+            "captured_at": "2026-12-13T03:05:14-05:00",
+            "power_first_x": 3.0
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
-          "empirical_recommendation": "OK",
+          "empirical_recommendation": "SKIP",
           "run_id": "20261213_031806_102544",
           "first_seen_run_id": "20261213_031806_102544",
           "run_archived_at": "2026-12-13T03:18:06.107699+00:00",
           "playable": true,
-          "display_min_x": 1.5
+          "display_min_x": 1.2
         }
       ],
       "hot_legs": 2,
@@ -5222,7 +5224,7 @@
             "p_all_win": 0.8075,
             "p_miss_1": 0.185,
             "ev": -0.031,
-            "recommendation": "MARGINAL",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 12.0,
             "entry_20_to_win_guarantee": 24.0,
             "sweep_payout": 1.2,
@@ -5240,7 +5242,7 @@
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
-          "empirical_recommendation": "MARGINAL",
+          "empirical_recommendation": "SKIP",
           "run_id": "20261213_071733_769708",
           "first_seen_run_id": "20261213_071733_769708",
           "run_archived_at": "2026-12-13T07:17:33.775789+00:00",
@@ -5571,7 +5573,7 @@
             "p_all_win": 0.7225,
             "p_miss_1": 0.255,
             "ev": 0.3579,
-            "recommendation": "SKIP",
+            "recommendation": "OK",
             "entry_10_to_win_guarantee": 18.79,
             "entry_20_to_win_guarantee": 37.59,
             "sweep_payout": 1.8794,
@@ -5587,7 +5589,7 @@
           "expected_wins_per_100": 51.8,
           "win_rate_score": 0.276463,
           "floor_ev": -0.723537,
-          "empirical_recommendation": "SKIP",
+          "empirical_recommendation": "OK",
           "run_id": "20261213_071733_769708",
           "first_seen_run_id": "20261213_071733_769708",
           "run_archived_at": "2026-12-13T07:17:33.775789+00:00",
@@ -6413,20 +6415,20 @@
   "hot_legs": 5,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 1.4,
-    "ok": 1.15,
-    "marginal": 1.0
+    "strong": 0.47475,
+    "ok": 0.3579,
+    "marginal": 0.09534999999999999
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.47475,
+      "ok": 0.3579,
+      "marginal": 0.09534999999999999
     },
     "3": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.53996,
+      "ok": 0.4296,
+      "marginal": 0.40359999999999996
     }
   },
   "tier_ev_percentiles": {
@@ -6449,7 +6451,7 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 0,
+    "legs_checked": 27,
     "failed_goblin": 0,
     "failed_tier": 0,
     "failed_streak": 0
