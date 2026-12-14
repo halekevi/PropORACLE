@@ -53,6 +53,25 @@ def _norm(s: Any) -> str:
     return " ".join(str(s or "").strip().lower().split())
 
 
+# NFL grade exports use snake_case (rushing_yards). Account slips use the
+# PrizePicks label (Rushing Yards). CFB slips say Rush Yards. One key covers both.
+_PROP_ALIASES = {
+    "rushing yards": "rush yards",
+    "passing yards": "pass yards",
+    "rushing attempts": "rush attempts",
+    "passing attempts": "pass attempts",
+    "passing tds": "pass tds",
+    "passing touchdowns": "pass tds",
+    "interceptions": "int",
+    "ints": "int",
+}
+
+
+def _prop_key(s: Any) -> str:
+    text = _norm(str(s or "").replace("_", " "))
+    return _PROP_ALIASES.get(text, text)
+
+
 def _dir(s: Any) -> str:
     u = str(s or "").strip().upper()
     if u == "LOWER":
@@ -297,6 +316,7 @@ class GradeBook(dict):
     def __init__(self) -> None:
         super().__init__()
         self.actuals: dict[tuple[str, str, str], float] = {}
+        self.voids: set[tuple[str, str, str]] = set()
 
 
 @lru_cache(maxsize=16)
@@ -316,6 +336,7 @@ def _load_grade_index(path_str: str, mtime: float) -> GradeBook:
             continue
         player = _norm(row.get("player"))
         prop = _norm(row.get("prop") or row.get("prop_type"))
+        prop_key = _prop_key(prop)
         line = _line_key(row.get("line"))
         direction = _dir(row.get("direction") or row.get("over_under"))
         sport = _norm(row.get("sport") or row.get("league") or "")
@@ -326,20 +347,30 @@ def _load_grade_index(path_str: str, mtime: float) -> GradeBook:
         except (TypeError, ValueError):
             act = float("nan")
         if math.isfinite(act):
-            if sport:
-                out.actuals[(player, prop, sport)] = act
-            # Full-game actual is the default when a leg omits sport.
-            if not _is_period_sport(sport):
-                out.actuals.setdefault((player, prop, ""), act)
+            for prop_name in {prop, prop_key}:
+                if sport:
+                    out.actuals[(player, prop_name, sport)] = act
+                # Full-game actual is the default when a leg omits sport.
+                if not _is_period_sport(sport):
+                    out.actuals.setdefault((player, prop_name, ""), act)
+        if grade == "VOID":
+            note = str(row.get("void_reason") or "").strip().lower()
+            if note in {"dnp", "no contest", "no_contest", "no_game", "no game"} or "roster" in note or "dnp" in note or "no_game" in note or "no game" in note:
+                for prop_name in {prop, prop_key}:
+                    out.voids.add((player, prop_name, sport))
+                    if not _is_period_sport(sport):
+                        out.voids.add((player, prop_name, ""))
         if not grade:
             continue
-        if sport:
-            out[(player, prop, line, direction, sport)] = grade
-        if _is_period_sport(sport):
-            # Never let NBA1H/1Q overwrite a full-game HIT/MISS on the bare key.
-            out.setdefault(key4, grade)
-        else:
-            out[key4] = grade
+        for prop_name in {prop, prop_key}:
+            keyed = (player, prop_name, line, direction)
+            if sport:
+                out[(player, prop_name, line, direction, sport)] = grade
+            if _is_period_sport(sport):
+                # Never let NBA1H/1Q overwrite a full-game HIT/MISS on the bare key.
+                out.setdefault(keyed, grade)
+            else:
+                out[keyed] = grade
     return out
 
 
@@ -410,25 +441,37 @@ def _grade_from_actual(actual: float, line: Any, direction: str) -> str:
 def _lookup_leg_grade(leg: dict[str, Any], grades: dict) -> str:
     player = _norm(leg.get("player"))
     prop = _norm(leg.get("prop_type") or leg.get("prop"))
+    prop_key = _prop_key(prop)
     line = _line_key(leg.get("line"))
     direction = _dir(leg.get("direction") or leg.get("dir"))
     sport = _norm(leg.get("sport"))
-    if sport:
-        hit = grades.get((player, prop, line, direction, sport))
+    for prop_name in (prop, prop_key):
+        if sport:
+            hit = grades.get((player, prop_name, line, direction, sport))
+            if hit:
+                return str(hit)
+        hit = grades.get((player, prop_name, line, direction))
         if hit:
             return str(hit)
-    hit = grades.get((player, prop, line, direction))
-    if hit:
-        return str(hit)
     # Ticket line may be missing from graded_props while the same player/prop/sport
     # has an actual (e.g. NBA1H PRA 9.5 ticket vs graded 10.5 row with actual=4).
     actuals = getattr(grades, "actuals", None)
     if isinstance(actuals, dict):
-        act = actuals.get((player, prop, sport)) if sport else None
-        if act is None:
-            act = actuals.get((player, prop, ""))
-        if act is not None:
-            return _grade_from_actual(float(act), leg.get("line"), direction)
+        for prop_name in (prop, prop_key):
+            act = actuals.get((player, prop_name, sport)) if sport else None
+            if act is None:
+                act = actuals.get((player, prop_name, ""))
+            if act is not None:
+                return _grade_from_actual(float(act), leg.get("line"), direction)
+    # A DNP / no-game void on another line of the same player+prop still voids
+    # an off-board manual line. Blank actuals cannot score that line.
+    voids = getattr(grades, "voids", None)
+    if isinstance(voids, set):
+        for prop_name in (prop, prop_key):
+            if sport and (player, prop_name, sport) in voids:
+                return "VOID"
+            if (player, prop_name, "") in voids:
+                return "VOID"
     return ""
 
 
