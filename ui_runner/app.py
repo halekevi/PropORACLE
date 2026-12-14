@@ -346,6 +346,25 @@ def _register_account_blueprint() -> None:
 _register_account_blueprint()
 
 
+def _register_scout_blueprint() -> None:
+    log = logging.getLogger(__name__)
+    last_err: Exception | None = None
+    for import_path in ("ui_runner.routes.scout", "routes.scout"):
+        try:
+            import importlib
+
+            mod = importlib.import_module(import_path)
+            app.register_blueprint(mod.scout_bp)
+            log.info("Scout routes loaded from %s", import_path)
+            return
+        except Exception as exc:
+            last_err = exc
+    log.warning("Scout routes not loaded: %s", last_err)
+
+
+_register_scout_blueprint()
+
+
 def _register_live_progress_blueprint() -> None:
     log = logging.getLogger(__name__)
     last_err: Exception | None = None

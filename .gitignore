@@ -58,6 +58,7 @@ Sports/*/logs/
 # Environment / secrets
 .env
 .env.*
+!.env.example
 *.env
 
 # Databases
