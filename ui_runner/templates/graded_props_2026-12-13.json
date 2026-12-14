@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "count": 5862,
+  "count": 5864,
   "props": [
     {
       "sport": "NBA",
@@ -369307,6 +369307,37 @@
       "on_shadow_ticket": false,
       "hit": null,
       "graded_at": ""
+    }
+,
+    {
+      "sport": "NFL",
+      "player": "Tank Dell",
+      "team": "HOU",
+      "opp_team": "WAS",
+      "league": "",
+      "prop": "receiving_yards",
+      "line": "14.5",
+      "direction": "OVER",
+      "pick_type": "Goblin",
+      "actual_value": "30.0",
+      "result": "HIT",
+      "void_reason": "",
+      "over_under": "OVER"
+    },
+    {
+      "sport": "NFL",
+      "player": "Devaughn Vele",
+      "team": "NO",
+      "opp_team": "CAR",
+      "league": "",
+      "prop": "receiving_yards",
+      "line": "9.5",
+      "direction": "OVER",
+      "pick_type": "Goblin",
+      "actual_value": "31.0",
+      "result": "HIT",
+      "void_reason": "",
+      "over_under": "OVER"
     }
   ],
   "prop_breakdown_rows": [

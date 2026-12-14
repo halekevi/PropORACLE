@@ -1,6 +1,9 @@
 """Personal P&L for placed slips (N-correct only)."""
 
+import json
+
 from ui_runner.placed_pnl import (
+    load_grades,
     parse_n_correct,
     settle_snapshot,
     snapshot_from_custom,
@@ -197,3 +200,67 @@ def test_goblin_power_without_quote_stays_pending(tmp_path):
     assert row["status"] == "pending"
     assert row["net"] is None
     assert row["multiplier"] is None
+
+
+def test_manual_slip_matches_snake_case_and_dnp_void(tmp_path):
+    grade_dir = tmp_path / "ui_runner" / "templates"
+    grade_dir.mkdir(parents=True)
+    (grade_dir / "graded_props_2026-12-13.json").write_text(
+        json.dumps(
+            {
+                "props": [
+                    {
+                        "sport": "NFL",
+                        "player": "Kaelon Black",
+                        "prop": "rushing_yards",
+                        "line": "19.5",
+                        "direction": "OVER",
+                        "actual_value": "54.0",
+                        "result": "HIT",
+                    },
+                    {
+                        "sport": "NFL",
+                        "player": "Tank Dell",
+                        "prop": "receiving_yards",
+                        "line": "14.5",
+                        "direction": "OVER",
+                        "actual_value": "30.0",
+                        "result": "HIT",
+                    },
+                    {
+                        "sport": "CFB",
+                        "player": "Tayven Jackson",
+                        "prop": "Pass Yards",
+                        "line": "124.5",
+                        "direction": "OVER",
+                        "actual_value": "",
+                        "result": "VOID",
+                        "void_reason": "NOT_ON_GAME_ROSTER",
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    grades = load_grades("2026-12-13", root=tmp_path)
+    snap = snapshot_from_custom(
+        [
+            {"player": "Kaelon Black", "prop_type": "Rushing Yards", "line": 4.5, "direction": "OVER", "sport": "NFL"},
+            {"player": "Tank Dell", "prop_type": "Receiving Yards", "line": 14.5, "direction": "OVER", "sport": "NFL"},
+            {"player": "Tayven Jackson", "prop_type": "Pass Yards", "line": 12.5, "direction": "OVER", "sport": "CFB"},
+        ],
+        product="Power",
+        n_correct={"2": 2.0, "3": 2.3},
+        stake=6,
+    )
+    row = settle_snapshot(
+        snap,
+        fingerprint=snap["fingerprint"],
+        slate_date="2026-12-13",
+        stake=6,
+        grades=grades,
+        root=tmp_path,
+    )
+    assert row["legs"] == ["HIT", "HIT", "VOID"]
+    assert row["result"] == "WIN"
+    assert row["status"] != "pending"
