@@ -9,11 +9,45 @@
   const sourcesEl = document.getElementById("scout-sources");
   const propsBody = document.querySelector("#scout-props tbody");
 
-  function openDrawer() { drawer.hidden = false; }
-  function closeDrawer() { drawer.hidden = true; }
-  document.getElementById("scout-open")?.addEventListener("click", openDrawer);
-  document.getElementById("scout-open-mobile")?.addEventListener("click", openDrawer);
+  const openButtons = [
+    document.getElementById("scout-open"),
+    document.getElementById("scout-open-mobile"),
+  ].filter(Boolean);
+
+  function setExpanded(open) {
+    openButtons.forEach((btn) => btn.setAttribute("aria-expanded", open ? "true" : "false"));
+  }
+
+  function placeBelowNav() {
+    const nav = document.querySelector("nav.snav");
+    const top = nav ? Math.max(0, Math.round(nav.getBoundingClientRect().bottom)) : 0;
+    drawer.style.top = `${top}px`;
+  }
+
+  function openDrawer() {
+    placeBelowNav();
+    drawer.hidden = false;
+    setExpanded(true);
+  }
+
+  function closeDrawer() {
+    drawer.hidden = true;
+    setExpanded(false);
+  }
+
+  function toggleDrawer() {
+    if (drawer.hidden) openDrawer();
+    else closeDrawer();
+  }
+
+  openButtons.forEach((btn) => {
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", toggleDrawer);
+  });
   document.getElementById("scout-close")?.addEventListener("click", closeDrawer);
+  window.addEventListener("resize", () => {
+    if (!drawer.hidden) placeBelowNav();
+  });
 
   fetch("/api/scout/sports").then((r) => r.json()).then((data) => {
     const sports = data.sports || [];

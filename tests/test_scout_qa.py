@@ -67,6 +67,21 @@ def test_board_filter_caps_at_50():
     assert len(matched) == 50
 
 
+def test_ask_scout_button_toggles_the_drawer():
+    sys.path.insert(0, str(ROOT))
+    from ui_runner.app import app
+
+    client = app.test_client()
+    home = client.get("/")
+    assert home.status_code == 200
+    assert b'id="scout-open"' in home.data
+    assert b'aria-expanded="false"' in home.data
+    js = client.get("/static/scout-drawer.js")
+    assert js.status_code == 200
+    assert b"toggleDrawer" in js.data
+    assert b"placeBelowNav" in js.data
+
+
 def test_unauthenticated_ask_is_401():
     os.environ.setdefault("PROPORACLE_ACCOUNTS_ENABLED", "0")
     sys.path.insert(0, str(ROOT))
