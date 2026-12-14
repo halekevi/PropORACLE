@@ -2127,9 +2127,18 @@ def build_takeaways(
     insights: list[str] = []
     alerts: list[str] = []
 
+    insight_icons = {
+        "📋": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.2" width="12" height="15.4" rx="1.4"/><path d="M9 4.2h6v2.2H9zM9 10h6M9 13.2h6M9 16.4h4"/></svg>',
+        "✅": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="m8.2 12.2 2.5 2.5 5.1-5.4"/></svg>',
+        "🚨": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 20.2 18.4H3.8z"/><path d="M12 9.2v4.2M12 16.2v.2"/></svg>',
+        "📈": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5 9.2 12l3.2 3.1L20 7.4"/><path d="M14.6 7.4H20v5.2"/></svg>',
+        "📊": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18V11M10 18V7M15 18v-4M20 18V9"/></svg>',
+        "⚠️": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 20.2 18.4H3.8z"/><path d="M12 9.2v4.2M12 16.2v.2"/></svg>',
+    }
+
     def add_insight(icon: str, title: str, body: str) -> None:
         insights.append(f"""<div class="insight-card">
-      <div class="insight-icon">{icon}</div>
+      <div class="insight-icon">{insight_icons.get(icon, icon)}</div>
       <div class="insight-title">{h(title)}</div>
       <div class="insight-body">{body}</div>
     </div>""")
@@ -2139,7 +2148,7 @@ def build_takeaways(
         insights_html = "\n".join(insights)
         return f"""<details class="sport-section grades-sport-bucket" id="slate-sport-takeaways">
     <summary>
-      <span>📋 TAKEAWAYS</span>
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.2" width="12" height="15.4" rx="1.4"/><path d="M9 4.2h6v2.2H9zM9 10h6M9 13.2h6M9 16.4h4"/></svg> TAKEAWAYS</span>
       <span class="grades-sport-meta">insights</span>
     </summary>
     <div class="grades-sport-bucket-body">
@@ -2197,7 +2206,7 @@ def build_takeaways(
                 demon_str + " Demon hit rate is well below breakeven — monitor before including in slips.",
             )
             alerts.append(
-                f'<div class="alert alert-red"><div class="alert-title">🚨 Demon lines (all sports) — '
+                f'<div class="alert alert-red"><div class="alert-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 20.2 18.4H3.8z"/><path d="M12 9.2v4.2M12 16.2v.2"/></svg> Demon lines (all sports) — '
                 f'{pct(dem_all["hit_rate"])} on {fmt_num(dem_all["decided"])} decided</div>'
                 f"Demon hit rate is well below breakeven. Exclude from slips until further notice.</div>"
             )
@@ -2228,7 +2237,7 @@ def build_takeaways(
 
     return f"""<details class="sport-section grades-sport-bucket" id="slate-sport-takeaways">
     <summary>
-      <span>📋 TAKEAWAYS</span>
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.2" width="12" height="15.4" rx="1.4"/><path d="M9 4.2h6v2.2H9zM9 10h6M9 13.2h6M9 16.4h4"/></svg> TAKEAWAYS</span>
       <span class="grades-sport-meta">insights</span>
     </summary>
     <div class="grades-sport-bucket-body">
@@ -2654,7 +2663,7 @@ background:rgba(255,255,255,0.04);backdrop-filter:none;-webkit-backdrop-filter:n
 /* Last card is alone on its row when count is 1,4,7,… — span full width instead of a narrow left column */
 .insight-grid>.insight-card:last-child:nth-child(3n+1){grid-column:1 / -1}
 .insight-card{background:rgba(18,18,20,0.96);backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--glass-bd);border-radius:12px;padding:14px 16px;box-shadow:0 4px 20px rgba(0,0,0,.15);min-width:0;box-sizing:border-box}
-.insight-icon{font-size:22px;margin-bottom:8px}
+.insight-icon{display:flex;align-items:center;margin-bottom:8px;color:var(--gold,#d4af37)}.insight-icon svg{width:18px;height:18px}
 .insight-title{font-weight:700;font-size:14px;margin-bottom:6px;font-family:'Bebas Neue',sans-serif;letter-spacing:1px;color:var(--gold)}
 .insight-body{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted2);line-height:1.6}
 .insight-body strong{color:var(--text)}

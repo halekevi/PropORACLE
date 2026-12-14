@@ -187,6 +187,7 @@ nav.snav .live-pill,nav.snav .live-pill .live-pill-brand{text-transform:none !im
 .hero::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--cyan));opacity:.9;}
 .hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,5vw,52px);letter-spacing:.08em;line-height:1;color:var(--accent);position:relative;z-index:1;}
 .hero h1 span{color:var(--cyan);}
+.hero h1 svg,.card-title svg{width:.72em;height:.72em;vertical-align:-.08em;margin-right:.28em;}
 .hero-sub{color:var(--muted);font-size:12px;margin-top:6px;letter-spacing:.06em;position:relative;z-index:1;}
 
 /* ── TABS ── */
@@ -973,7 +974,7 @@ body::before{
 
 <!-- ── HERO ── -->
 <div class="hero">
-  <h1>💰 Payout <span>Tools</span></h1>
+  <h1><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.2v9.6M9.2 9.4c0-1.1 1.2-2 2.8-2s2.8.9 2.8 2-1.3 1.8-2.8 2-2.8.9-2.8 2 1.2 2 2.8 2 2.8-.9 2.8-2"/></svg> Payout <span>Tools</span></h1>
   <div class="hero-sub">Build an EV slip or composition ticket, capture ladder rows from screenshots, and check rates.</div>
 </div>
 
@@ -986,7 +987,7 @@ body::before{
 
   <div id="builder-mode-ev">
   <div class="card accent">
-    <div class="card-title">💰 Slip Builder + EV</div>
+    <div class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.2v9.6M9.2 9.4c0-1.1 1.2-2 2.8-2s2.8.9 2.8 2-1.3 1.8-2.8 2-2.8.9-2.8 2 1.2 2 2.8 2 2.8-.9 2.8-2"/></svg> Slip Builder + EV</div>
     <p class="hint hint-compact">Add legs, set lines + hit %, enter the multiplier PrizePicks shows, then Calculate EV. Screenshot import works on phone or desktop.</p>
 
     <div class="builder-toolbar">
@@ -1093,7 +1094,7 @@ body::before{
 <!-- ═══════════ TAB 2: LOG (hidden leftover; live logger is /payout/log) ═══════════ -->
 <div id="tab-log" class="tab-panel" style="display:none!important" aria-hidden="true">
   <div class="card accent">
-    <div class="card-title">🎟 Log a Full Ticket</div>
+    <div class="card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="6" width="17.6" height="12" rx="1.6"/><path d="M9 6v12" stroke-dasharray="1.6 1.5"/></svg> Log a Full Ticket</div>
     <p class="hint hint-compact">Log standard vs played lines; type auto-classifies from delta. Flex: log sweep + optional min guarantee.</p>
     <details class="import-details" id="import-panel-log">
       <summary>Import · screenshot / slate</summary>

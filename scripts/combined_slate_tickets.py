@@ -13078,7 +13078,7 @@ html[data-theme="light"] .ticket{
 
 <div class="hero">
   <div>
-    <h1>🎟 Latest <span>Tickets</span></h1>
+    <h1><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="6" width="17.6" height="12" rx="1.6"/><path d="M9 6v12" stroke-dasharray="1.6 1.5"/></svg> Latest <span>Tickets</span></h1>
     <div class="meta">Generated: {gen_at} &nbsp;|&nbsp; Slate date: <strong>{date_pretty}</strong> <span style="opacity:.72">({date_eff})</span>{date_mismatch_html}</div>
   </div>
   """)

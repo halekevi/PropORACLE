@@ -954,6 +954,8 @@ html.page-grades-root body.page-grades .iframe-shell-stage[data-grades-tab="tick
   box-shadow:none;
 }
 .tab-icon{width:14px;height:14px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;opacity:.9;}
+.tab-icon svg,.empty-icon svg{width:100%;height:100%;display:block;}
+.empty-icon svg{width:42px;height:42px;}
 .tab-btn.active .tab-icon{filter:none;opacity:1;}
 .tab-label-full{display:inline;}
 .tab-label-short{display:none;}
@@ -1796,16 +1798,16 @@ select option,
           </div>
           <div class="tabs-bar">
             <button type="button" class="tab-btn active" id="tab-slate" onclick="switchTab('slate')" title="Slate evaluation">
-              <span class="tab-icon">📋</span><span class="tab-label-full">SLATE EVALUATION</span><span class="tab-label-short">SLATE</span>
+              <span class="tab-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.2" width="12" height="15.4" rx="1.4"/><path d="M9 4.2h6v2.2H9zM9 10h6M9 13.2h6M9 16.4h4"/></svg></span><span class="tab-label-full">SLATE EVALUATION</span><span class="tab-label-short">SLATE</span>
             </button>
             <button type="button" class="tab-btn" id="tab-props" onclick="switchTab('props')" title="Prop evaluation">
-              <span class="tab-icon">🎯</span><span class="tab-label-full">PROP EVALUATION</span><span class="tab-label-short">PROPS</span>
+              <span class="tab-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1.2"/></svg></span><span class="tab-label-full">PROP EVALUATION</span><span class="tab-label-short">PROPS</span>
             </button>
             <button type="button" class="tab-btn" id="tab-tickets" onclick="switchTab('tickets')" title="Ticket evaluation">
-              <span class="tab-icon">🎟</span><span class="tab-label-full">TICKET EVALUATION</span><span class="tab-label-short">TICKETS</span>
+              <span class="tab-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="6" width="17.6" height="12" rx="1.6"/><path d="M9 6v12" stroke-dasharray="1.6 1.5"/></svg></span><span class="tab-label-full">TICKET EVALUATION</span><span class="tab-label-short">TICKETS</span>
             </button>
             <button type="button" class="tab-btn" id="tab-players" onclick="switchTab('players')" title="Players">
-              <span class="tab-icon">📊</span><span class="tab-label-full">PLAYERS</span><span class="tab-label-short">PLAYERS</span>
+              <span class="tab-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18V11M10 18V7M15 18v-4M20 18V9"/></svg></span><span class="tab-label-full">PLAYERS</span><span class="tab-label-short">PLAYERS</span>
             </button>
           </div>
           <div class="ticket-track-bar" id="ticket-track-bar" hidden aria-label="Ticket evaluation track">
@@ -1826,7 +1828,7 @@ select option,
     <div class="load-date" id="load-date-text"></div>
   </div>
   <div class="empty-state" id="empty-state" hidden>
-    <div class="empty-icon">📊</div>
+    <div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18V11M10 18V7M15 18v-4M20 18V9"/></svg></div>
     <div class="empty-title">No Report Found</div>
     <div class="empty-sub">No slate evaluation is available for <strong><span id="empty-date-label"></span></strong>. Pick another date from the pills, or open the latest report that is on the server.</div>
     <div class="empty-actions" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
@@ -1835,7 +1837,7 @@ select option,
     <div class="empty-hint">Looking for slate_eval_<span id="empty-date"></span>.html</div>
   </div>
   <div class="empty-state" id="ticket-empty-state" hidden>
-    <div class="empty-icon">🎟</div>
+    <div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="6" width="17.6" height="12" rx="1.6"/><path d="M9 6v12" stroke-dasharray="1.6 1.5"/></svg></div>
     <div class="empty-title">No ticket evaluation</div>
     <div class="empty-sub">Nothing is available for <strong><span id="ticket-empty-date-label"></span></strong> yet. Use the report date pills or <strong>Jump to date</strong> to pick a day that already has graded tickets.</div>
     <div class="empty-actions" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
