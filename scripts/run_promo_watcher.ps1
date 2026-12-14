@@ -1,6 +1,5 @@
-# Light PrizePicks Discount / taco watcher (every 30-60 min between fetch windows).
-# Skips when a full refresh holds data/cache/refresh.lock.
-# One CDP session, cooldown between leagues. Hidden console OK.
+# Discount watcher. Reads boards already saved by the line tracker and pipeline.
+# Makes no PrizePicks /leagues or /projections calls. Hidden console OK.
 
 param(
     [double]$CooldownSeconds = 180.0,
