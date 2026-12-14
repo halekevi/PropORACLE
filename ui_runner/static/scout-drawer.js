@@ -26,20 +26,34 @@
     localStorage.setItem("proporacle-scout-sport", sportSel.value);
   });
 
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[ch]));
+  }
+
+  function safeHref(uri) {
+    const href = String(uri || "");
+    return /^https?:\/\//i.test(href) ? href : "#";
+  }
+
   function render(payload) {
     const injuries = payload.local_injuries || [];
     injuriesEl.innerHTML = injuries.length
-      ? injuries.map((row) => `<p>${row.player} · ${row.team} · ${row.status} · ${row.detail}<br><small>${row.file} · ${row.file_timestamp}</small></p>`).join("")
+      ? injuries.map((row) => `<p>${esc(row.player)} · ${esc(row.team)} · ${esc(row.status)} · ${esc(row.detail)}<br><small>${esc(row.file)} · ${esc(row.file_timestamp)}</small></p>`).join("")
       : "<p>No local injury rows matched.</p>";
     answerEl.textContent = payload.answer || payload.error || "";
     stampEl.textContent = payload.generated_at ? `Checked ${payload.generated_at}` : "";
     sourcesEl.innerHTML = (payload.sources || []).map((src) => {
       const title = src.title || src.uri || "source";
-      const href = src.uri || "#";
-      return `<li><a href="${href}" target="_blank" rel="noopener noreferrer">${title}</a> · unverified</li>`;
+      return `<li><a href="${esc(safeHref(src.uri))}" target="_blank" rel="noopener noreferrer">${esc(title)}</a> · unverified</li>`;
     }).join("");
     propsBody.innerHTML = (payload.matched_props || []).map((row) =>
-      `<tr><td>${row.player || ""}</td><td>${row.team || ""}</td><td>${row.prop || ""}</td><td>${row.line ?? ""}</td><td>${row.dir || ""}</td></tr>`
+      `<tr><td>${esc(row.player)}</td><td>${esc(row.team)}</td><td>${esc(row.prop)}</td><td>${esc(row.line)}</td><td>${esc(row.dir)}</td></tr>`
     ).join("");
   }
 

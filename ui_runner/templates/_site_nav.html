@@ -112,8 +112,8 @@
   <a href="/account" class="{{ 'active' if _na == 'account' else '' }}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="4.5" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 12c.6-2.2 2.2-3.4 4.5-3.4s3.9 1.2 4.5 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> Account</a>
   <button type="button" id="scout-open-mobile">Ask Scout</button>
 </div>
-<link rel="stylesheet" href="/static/scout-drawer.css"/>
-<script src="/static/scout-drawer.js" defer></script>
+<link rel="stylesheet" href="/static/scout-drawer.css?v={{ static_ver('scout-drawer.css') }}"/>
+<script src="/static/scout-drawer.js?v={{ static_ver('scout-drawer.js') }}" defer></script>
 <div id="scout-drawer" class="scout-drawer" hidden role="dialog" aria-label="Ask Scout">
   <div class="scout-drawer-panel">
     <header class="scout-drawer-head">

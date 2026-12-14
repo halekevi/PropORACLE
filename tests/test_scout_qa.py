@@ -11,6 +11,31 @@ sys.path.insert(0, str(ROOT / "ui_runner"))
 import scout_qa  # noqa: E402
 
 
+def test_local_env_fills_unset_keys_only(tmp_path, monkeypatch):
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "GEMINI_API_KEY=from-file\nGEMINI_MODEL=studio-model\nSCOUT_ACCESS_TOKEN=file-token\n",
+        encoding="utf-8",
+    )
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_MODEL", "already-set")
+    monkeypatch.delenv("SCOUT_ACCESS_TOKEN", raising=False)
+    scout_qa.load_local_env(env_file)
+    assert os.environ["GEMINI_API_KEY"] == "from-file"
+    assert os.environ["GEMINI_MODEL"] == "already-set"
+    assert os.environ["SCOUT_ACCESS_TOKEN"] == "file-token"
+
+
+def test_gemini_key_falls_back_to_existing_google_key(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("GOOGLE_API_KEY", "google-key")
+    monkeypatch.setenv("GEMINI_MODEL", "studio-model")
+    key, model, err = scout_qa.gemini_settings()
+    assert err == ""
+    assert key == "google-key"
+    assert model == "studio-model"
+
+
 def test_token_header_only(monkeypatch):
     monkeypatch.setenv("SCOUT_ACCESS_TOKEN", "secret-token")
     assert scout_qa.header_token_matches("secret-token")

@@ -19,6 +19,24 @@ RATE_LIMIT = 30
 RATE_WINDOW_SEC = 3600
 _RATE: dict[str, list[float]] = {}
 _RATE_LOCK = threading.Lock()
+def load_local_env(env_path: Path | None = None) -> None:
+    """Fill unset process env from repo-root .env. Existing values win."""
+    path = env_path or (REPO_ROOT / ".env")
+    if not path.is_file():
+        return
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return
+    for raw in lines:
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, val = line.partition("=")
+        key = key.strip()
+        if not key or key in os.environ:
+            continue
+        os.environ[key] = val.strip().strip('"').strip("'")
 
 _INJURY_HINTS = (
     "start",
@@ -36,6 +54,7 @@ _INJURY_HINTS = (
 
 
 def scout_token_configured() -> str:
+    load_local_env()
     return (os.environ.get("SCOUT_ACCESS_TOKEN") or "").strip()
 
 
@@ -228,7 +247,13 @@ def load_local_injuries(sport: str, slate_date: str, question: str) -> list[dict
 
 
 def gemini_settings() -> tuple[str, str, str]:
-    key = (os.environ.get("GEMINI_API_KEY") or "").strip()
+    load_local_env()
+    key = (
+        os.environ.get("GEMINI_API_KEY")
+        or os.environ.get("GOOGLE_API_KEY")
+        or os.environ.get("Google Screenshot API")
+        or ""
+    ).strip()
     model = (os.environ.get("GEMINI_MODEL") or "").strip()
     if not key:
         return "", "", "GEMINI_API_KEY is not set"
