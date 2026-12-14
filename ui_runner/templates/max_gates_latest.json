@@ -1,23 +1,6 @@
 {
- "generated_at": "2026-12-14T15:36:55.258803-05:00",
+ "generated_at": "2026-12-14T17:46:14.337747-05:00",
  "legs": [
-  {
-   "sport": "CFB",
-   "date": "2026-12-16",
-   "player": "Bishop Davenport",
-   "prop": "Pass+Rush Yds",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 159.5,
-   "hold_hit": 86.7,
-   "hold_n": 30,
-   "gate": "season avg 5%+ past line \u00b7 opp not strong vs stat",
-   "season_avg": 215.429,
-   "l5": 4,
-   "l5_vals": "251/306/161/267/0",
-   "own_off_rank": 36,
-   "opp_def_rank": 111
-  },
   {
    "sport": "CFB",
    "date": "2026-12-18",
