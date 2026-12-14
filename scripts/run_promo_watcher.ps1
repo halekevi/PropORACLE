@@ -3,13 +3,26 @@
 # One CDP session, cooldown between leagues. Hidden console OK.
 
 param(
-    [double]$CooldownSeconds = 4.0,
+    [double]$CooldownSeconds = 180.0,
     [switch]$DryRun
 )
 
 $ErrorActionPreference = "Continue"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $Root
+
+$stamp = Join-Path $Root "data\cache\pp_datadome_cooldown.stamp"
+if (Test-Path -LiteralPath $stamp) {
+    $raw = (Get-Content -LiteralPath $stamp -Raw).Trim()
+    $until = 0.0
+    if ([double]::TryParse($raw, [ref]$until)) {
+        $left = $until - [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+        if ($left -gt 0) {
+            Write-Host "[promo-watch] SKIP DataDome cooldown ${left}s left"
+            exit 0
+        }
+    }
+}
 
 $lockFile = Join-Path $Root "data\cache\refresh.lock"
 if (Test-Path -LiteralPath $lockFile) {
