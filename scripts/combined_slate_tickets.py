@@ -272,6 +272,7 @@ from utils.slate_context_fill import (
     fill_cv_pct_if_missing,
     fill_min_tier_labels,
     flip_tennis_total_games_all_under,
+    collapse_latest_projection_rows,
     overlay_live_step1_board,
     strip_pitcher_ks_hitter_defense,
     summarize_board_context_fill,
@@ -12277,7 +12278,42 @@ def dataframe_to_slate_sport_rows(df: Optional[pd.DataFrame]) -> List[dict]:
     except Exception as exc:
         print(f"  [season-sea] WARN skip: {exc}")
 
-    return rows
+    return _dedupe_slate_projection_rows(rows)
+
+
+def _dedupe_slate_projection_rows(rows: List[dict]) -> List[dict]:
+    """One slate row per projection id and side. Prefer the projection edge that matches the line."""
+    if not rows:
+        return rows
+    best: dict[tuple[str, str], tuple[float, int, dict]] = {}
+    passthrough: list[tuple[int, dict]] = []
+    for i, row in enumerate(rows):
+        if not isinstance(row, dict):
+            passthrough.append((i, row))
+            continue
+        pid = str(row.get("pp_projection_id") or row.get("projection_id") or "").strip()
+        if not pid or pid.lower() in {"nan", "none"}:
+            passthrough.append((i, row))
+            continue
+        side = str(row.get("dir") or row.get("direction") or "").strip().upper()
+        key = (pid, side)
+        score = 1.0
+        try:
+            proj = float(row.get("projection"))
+            line = float(row.get("line"))
+            edge = row.get("abs_edge")
+            if edge is None:
+                edge = row.get("edge")
+            score = abs(abs(proj - line) - abs(float(edge)))
+        except (TypeError, ValueError):
+            score = 1.0
+        prev = best.get(key)
+        if prev is None or score < prev[0] - 1e-9 or (abs(score - prev[0]) <= 1e-9 and i > prev[1]):
+            best[key] = (score, i, row)
+    kept = [(idx, row) for _score, idx, row in best.values()]
+    kept.extend(passthrough)
+    kept.sort(key=lambda item: item[0])
+    return [row for _idx, row in kept]
 
 
 def resolve_default_wnba_step8_path(date_str: str) -> str:
@@ -13687,6 +13723,28 @@ def _apply_l5_truth_from_stat_games(
     return df
 
 
+def _refresh_projection_edge(df: pd.DataFrame) -> pd.DataFrame:
+    """Signed projection edge against the line currently on the row."""
+    if df is None or df.empty or "line" not in df.columns:
+        return df
+    proj_col = "projection" if "projection" in df.columns else ""
+    if not proj_col:
+        return df
+    proj = pd.to_numeric(df[proj_col], errors="coerce")
+    line = pd.to_numeric(df["line"], errors="coerce")
+    ok = proj.notna() & line.notna()
+    if not bool(ok.any()):
+        return df
+    signed = proj - line
+    if "edge" not in df.columns:
+        df["edge"] = np.nan
+    if "abs_edge" not in df.columns:
+        df["abs_edge"] = np.nan
+    df.loc[ok, "edge"] = signed[ok]
+    df.loc[ok, "abs_edge"] = signed[ok].abs()
+    return df
+
+
 def _apply_l10_truth_from_stat_games(
     df: pd.DataFrame, sport_label: str, *, min_stat_games: int = 6
 ) -> pd.DataFrame:
@@ -13820,7 +13878,19 @@ def _merge_step1_pp_metadata(df: pd.DataFrame, board_path: str, sport: str) -> p
     meta_cols = [c for c in ("image_url", "player_id", "nba_player_id") if c in s1.columns]
     if not meta_cols:
         return df
-    s1_sub = s1[key_cols + meta_cols].drop_duplicates(subset=key_cols, keep="first")
+    s1_meta = s1
+    if "fetched_at" in s1_meta.columns:
+        s1_meta = s1_meta.assign(
+            _fts=pd.to_datetime(s1_meta["fetched_at"], errors="coerce", utc=True)
+        ).sort_values("_fts", kind="mergesort", na_position="first")
+    # One metadata row per projection id. Including line kept both the old
+    # and new lines, and the projection_id merge below then cloned every board row.
+    if "projection_id" in s1_meta.columns:
+        s1_sub = s1_meta.drop_duplicates(subset=["projection_id"], keep="last")
+    elif "pp_projection_id" in s1_meta.columns:
+        s1_sub = s1_meta.drop_duplicates(subset=["pp_projection_id"], keep="last")
+    else:
+        s1_sub = s1_meta[key_cols + meta_cols].drop_duplicates(subset=key_cols, keep="last")
     out = df.copy()
     if "image_url" not in out.columns:
         out["image_url"] = ""
@@ -14021,6 +14091,10 @@ def load_nba(path: str) -> pd.DataFrame:
 
     df = _board_history_enrichment(df, "NBA")
     df = _merge_step1_pp_metadata(df, path, "NBA")
+    df = collapse_latest_projection_rows(df)
+    # Overlay can move the displayed line after the first L5/L10 pass.
+    df = _board_history_enrichment(df, "NBA")
+    df = _refresh_projection_edge(df)
     df = add_l5_play_side_columns(df)
     if "abs_edge" not in df.columns and "edge" in df.columns:
         df["abs_edge"] = pd.to_numeric(df["edge"], errors="coerce").abs()
@@ -15000,10 +15074,12 @@ def _load_step8_board_like(
         df["season_avg"] = np.nan
 
     df = _merge_step1_pp_metadata(df, path, sport)
+    df = collapse_latest_projection_rows(df)
     df = _ensure_stat_g_columns(df)
     df = _apply_l5_truth_from_stat_games(df, sport, min_stat_games=int(min_stat_games_l5))
     df = _apply_l10_truth_from_stat_games(df, sport, min_stat_games=6)
     df = _fill_projection_from_avgs(df)
+    df = _refresh_projection_edge(df)
 
     # Hit-rate × 5 fallback invents 5/5 when logs are incomplete (Semenyo 4/5).
     # Only fill rows with no numeric game-log values.

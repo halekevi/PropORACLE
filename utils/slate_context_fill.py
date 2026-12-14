@@ -230,7 +230,12 @@ def overlay_live_step1_board(df: pd.DataFrame, step1: pd.DataFrame) -> pd.DataFr
     live_by_id: dict[str, pd.Series] = {}
     id_col = next((c for c in ("projection_id", "pp_projection_id") if c in s1.columns), None)
     if id_col:
-        for _, r in s1.iterrows():
+        s1_live = s1
+        if "fetched_at" in s1.columns:
+            s1_live = s1.assign(
+                _fts=pd.to_datetime(s1["fetched_at"], errors="coerce", utc=True)
+            ).sort_values("_fts", kind="mergesort", na_position="first")
+        for _, r in s1_live.iterrows():
             kid = str(r.get(id_col) or "").strip()
             if kid and kid.lower() not in {"nan", "none", ""}:
                 live_by_id[kid] = r
@@ -282,9 +287,52 @@ def overlay_live_step1_board(df: pd.DataFrame, step1: pd.DataFrame) -> pd.DataFr
             out.at[idx, "line"] = float(live_line)
         if live_pt:
             out.at[idx, "pick_type"] = live_pt
+        if live_pt == "Standard" and "standard_line" in out.columns:
+            live_std = pd.to_numeric(pd.Series([live.get("standard_line")]), errors="coerce").iloc[0]
+            if pd.notna(live_std):
+                out.at[idx, "standard_line"] = float(live_std)
+            elif pd.notna(live_line):
+                out.at[idx, "standard_line"] = float(live_line)
         if live_pt in ("Goblin", "Demon"):
             out.at[idx, "direction"] = "OVER"
-    return out
+    return collapse_latest_projection_rows(out)
+
+
+def collapse_latest_projection_rows(df: pd.DataFrame) -> pd.DataFrame:
+    """Keep one row per projection id and side, preferring the newest fetch.
+
+    Mid-day ``--append`` used to leave the pre-move line beside the new line.
+    Overlay then stamped the live line onto both snapshots, and a metadata
+    merge on projection_id cloned each snapshot. The older snapshot still
+    carried L10, hit rate, and model probability from the previous line.
+    """
+    if df is None or df.empty:
+        return df
+    id_col = next((c for c in ("projection_id", "pp_projection_id") if c in df.columns), None)
+    if id_col is None:
+        return df
+    out = df.copy()
+    ids = out[id_col].map(_cell_text)
+    has_id = ids.ne("")
+    if not bool(has_id.any()):
+        return out.reset_index(drop=True)
+    keyed = out.loc[has_id].copy()
+    keyed["_pid"] = ids.loc[has_id]
+    if "fetched_at" in keyed.columns:
+        keyed["_fts"] = pd.to_datetime(keyed["fetched_at"], errors="coerce", utc=True)
+        keyed = keyed.sort_values("_fts", kind="mergesort", na_position="first")
+    subset = ["_pid"]
+    dir_col = "direction" if "direction" in keyed.columns else ("dir" if "dir" in keyed.columns else "")
+    if dir_col:
+        keyed["_dir"] = keyed[dir_col].astype(str).str.strip().str.upper()
+        subset.append("_dir")
+    kept = keyed.drop_duplicates(subset=subset, keep="last")
+    drop_cols = [c for c in ("_pid", "_fts", "_dir") if c in kept.columns]
+    kept = kept.drop(columns=drop_cols)
+    blank = out.loc[~has_id]
+    if blank.empty:
+        return kept.reset_index(drop=True)
+    return pd.concat([kept, blank], ignore_index=True)
 
 
 def _is_tennis_match_total_games(prop: object) -> bool:

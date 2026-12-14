@@ -44,15 +44,23 @@ TOP10 = 10
 _FOLD_RE = re.compile(r"[^a-z0-9]+")
 
 
+_NAME_SUFFIXES = frozenset({"jr", "sr", "ii", "iii", "iv", "v"})
+
+
 def _fold(s: object) -> str:
     """ASCII fold for name join (Dončić→doncic, Şengün→sengun, Lafrenière→lafreniere).
 
     Plain ``[^a-z0-9]`` stripping without NFKD drops the base letters too
     (čić→∅ → lukadoni), so board diacritics never hit ASCII box names.
+    Generational suffixes are dropped so ``Joe Milton III`` matches box
+    rows stored as ``joe milton``.
     """
     text = unicodedata.normalize("NFKD", str(s or ""))
-    text = "".join(c for c in text if not unicodedata.combining(c))
-    return _FOLD_RE.sub("", text.lower())
+    text = "".join(c for c in text if not unicodedata.combining(c)).lower()
+    parts = [p for p in re.split(r"[^a-z0-9]+", text) if p]
+    if len(parts) > 1 and parts[-1] in _NAME_SUFFIXES:
+        parts = parts[:-1]
+    return "".join(parts)
 
 
 def _f(raw: object) -> float | None:
@@ -220,7 +228,7 @@ def _sport_family(sport: str) -> str:
     if s in {"WNBA1Q", "WNBA1H"}:
         return "WNBA"
     if s in {"WCBB"}:
-        return "CBB"
+        return "WCBB"
     return s
 
 
@@ -316,10 +324,12 @@ def _season_start(family: str, as_of: str) -> str:
         m = int(str(as_of)[5:7])
     except (TypeError, ValueError):
         return f"{datetime.now().year}-01-01"
-    if family in {"NFL", "CFB"}:
-        # Football season spans calendar years; Aug 1 start.
+    if family == "NFL":
+        # Regular season only. Preseason boxes are not the PrizePicks card window.
+        return f"{y}-09-01" if m >= 9 else f"{y - 1}-09-01"
+    if family == "CFB":
         return f"{y}-08-01" if m >= 8 else f"{y - 1}-08-01"
-    if family in {"NBA", "WNBA", "CBB", "NHL"}:
+    if family in {"NBA", "WNBA", "CBB", "WCBB", "NHL"}:
         return f"{y}-10-01" if m >= 10 else f"{y - 1}-10-01"
     if family == "MLB":
         return f"{y}-03-01"
@@ -442,7 +452,7 @@ def _box_cols(family: str, prop_canon: str) -> tuple[str, ...]:
     if family == "NHL":
         return _NHL_BOX.get(prop_canon) or box_cols_for("NHL", prop_canon) or ()
     # Hoops / default — lower cols from map.
-    sport = {"WNBA": "WNBA", "CBB": "CBB", "NBA": "NBA"}.get(family, family)
+    sport = {"WNBA": "WNBA", "CBB": "CBB", "WCBB": "CBB", "NBA": "NBA"}.get(family, family)
     return box_cols_for(sport, prop_canon) or (prop_canon,)
 
 
@@ -480,36 +490,65 @@ class PlayerSeasonStat:
     dates: tuple[str, ...]
 
 
-def _load_football_logs(
-    family: str, *, start: str, as_of: str
-) -> pd.DataFrame:
-    path = _football_cache(family)
-    df = pd.DataFrame()
-    if path is not None and path.is_file():
-        df = pd.read_csv(path, low_memory=False)
+def _normalize_football_dates(df: pd.DataFrame) -> pd.DataFrame:
     if df.empty or "game_date" not in df.columns:
-        # Prefer parquet game logs when CSV cache is missing/stale.
-        pq_name = (
-            "nfl_player_games.parquet"
-            if family == "NFL"
-            else "cfb_player_games_v2.parquet"
-        )
-        for root in (_MAIN, _REPO):
-            pq = root / "data" / "game_logs" / pq_name
-            if pq.is_file():
-                df = pd.read_parquet(pq)
-                break
-    if df.empty or "game_date" not in df.columns:
-        return pd.DataFrame()
+        return df
     df = df.copy()
     g = df["game_date"].astype(str).str.replace("-", "", regex=False)
-    # caches sometimes store YYYYMMDD
     if g.str.len().median() == 8:
         df["game_date"] = (
             g.str.slice(0, 4) + "-" + g.str.slice(4, 6) + "-" + g.str.slice(6, 8)
         )
     else:
         df["game_date"] = df["game_date"].astype(str).str.slice(0, 10)
+    return df
+
+
+def _football_parquet(family: str) -> pd.DataFrame:
+    pq_name = (
+        "nfl_player_games.parquet"
+        if family == "NFL"
+        else "cfb_player_games_v2.parquet"
+    )
+    for root in (_MAIN, _REPO):
+        pq = root / "data" / "game_logs" / pq_name
+        if pq.is_file():
+            try:
+                return pd.read_parquet(pq)
+            except Exception:
+                continue
+    return pd.DataFrame()
+
+
+def _load_football_logs(
+    family: str, *, start: str, as_of: str
+) -> pd.DataFrame:
+    """Box games from the CSV cache and the parquet tape.
+
+    A game counts even when that stat was not posted on PrizePicks that night.
+    Either source alone can miss a name variant or a later week.
+    """
+    frames: list[pd.DataFrame] = []
+    path = _football_cache(family)
+    if path is not None and path.is_file():
+        try:
+            csv_df = pd.read_csv(path, low_memory=False)
+        except Exception:
+            csv_df = pd.DataFrame()
+        if not csv_df.empty:
+            frames.append(csv_df)
+    pq_df = _football_parquet(family)
+    if not pq_df.empty:
+        frames.append(pq_df)
+    if not frames:
+        return pd.DataFrame()
+    df = pd.concat(frames, ignore_index=True, sort=False)
+    if "game_date" not in df.columns and "GAME_DATE" in df.columns:
+        df["game_date"] = df["GAME_DATE"]
+    df = _normalize_football_dates(df)
+    if df.empty or "game_date" not in df.columns:
+        return pd.DataFrame()
+    df = df.copy()
     # Normalize lower-case parquet cols to UPPER box names used by _FOOTBALL_BOX.
     # Never upper-case identity/date columns (game_date → GAME_DATE breaks filters).
     rename = {}
@@ -530,6 +569,14 @@ def _load_football_logs(
         df["player"] = df["PLAYER"]
     if "GAME_DATE" in df.columns and "game_date" not in df.columns:
         df["game_date"] = df["GAME_DATE"]
+    df = _normalize_football_dates(df)
+    # One player-date after suffix fold. CSV and parquet can spell the same
+    # player two ways (Milton / Milton III) and still describe one game.
+    name_src = "player_norm" if "player_norm" in df.columns else "player"
+    if name_src in df.columns:
+        df["_fold"] = df[name_src].map(_fold)
+        df = df.drop_duplicates(["_fold", "game_date"], keep="last")
+        df = df.drop(columns=["_fold"])
     df = df[
         (df["game_date"].astype(str) >= start)
         & (df["game_date"].astype(str) < as_of)
@@ -631,6 +678,40 @@ def _load_mlb_prop_series(
         if series:
             by_prop[prop_s] = series
     return by_prop
+
+
+_WCBB_COLMAP = {
+    "PTS": "pts",
+    "REB": "reb",
+    "AST": "ast",
+    "STL": "stl",
+    "BLK": "blk",
+    "TO": "tov",
+    "3PM": "fg3m",
+    "MIN": "minutes",
+}
+
+
+def _load_wcbb_logs(*, start: str, as_of: str) -> pd.DataFrame:
+    """Women's college boxes. The men's CBB ref table does not contain these names."""
+    path = None
+    for root in (_MAIN, _REPO):
+        cand = root / "Sports" / "CBB" / "data" / "cache" / "wcbb_boxscore_cache.csv"
+        if cand.is_file():
+            path = cand
+            break
+    if path is None:
+        return pd.DataFrame()
+    df = pd.read_csv(path, low_memory=False)
+    if df.empty or "game_date" not in df.columns:
+        return pd.DataFrame()
+    df = df.rename(columns={k: v for k, v in _WCBB_COLMAP.items() if k in df.columns})
+    raw = df["game_date"].astype(str).str.replace("-", "", regex=False).str.slice(0, 8)
+    df["game_date"] = raw.str.slice(0, 4) + "-" + raw.str.slice(4, 6) + "-" + raw.str.slice(6, 8)
+    if "player" not in df.columns and "player_norm" in df.columns:
+        df["player"] = df["player_norm"]
+    df = df[(df["game_date"] >= start) & (df["game_date"] < as_of)]
+    return df
 
 
 def _load_ref_logs(table: str, *, start: str, as_of: str) -> pd.DataFrame:
@@ -821,9 +902,10 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
             if rec is not None:
                 m = m | rec.notna()
             return m | confirmed_zero
-    if family in {"NBA", "WNBA", "CBB"}:
-        if "minutes" in df.columns:
-            return pd.to_numeric(df["minutes"], errors="coerce").fillna(0) > 0
+    if family in {"NBA", "WNBA", "CBB", "WCBB"}:
+        mins = "minutes" if "minutes" in df.columns else "MIN" if "MIN" in df.columns else ""
+        if mins:
+            return pd.to_numeric(df[mins], errors="coerce").fillna(0) > 0
     if family == "NHL" and "toi" in df.columns:
         # toi often "12:34"
         return df["toi"].astype(str).str.len() > 0
@@ -859,15 +941,21 @@ def _player_series(
         present = present | pd.to_numeric(work[c], errors="coerce").notna()
     work = work[present]
     work = work.sort_values("game_date")
-    for player, g in work.groupby(player_col, sort=False):
+    work["_fold"] = work[player_col].map(_fold)
+    work = work[work["_fold"].astype(str).str.len() > 0]
+    # One row per player-game. Suffix variants (Milton / Milton III) share a fold.
+    if "event_id" in work.columns:
+        work = work.drop_duplicates(["_fold", "event_id"], keep="last")
+    else:
+        work = work.drop_duplicates(["_fold", "game_date"], keep="last")
+    for key, g in work.groupby("_fold", sort=False):
         vals = [float(v) for v in g["_stat"].tolist() if v == v]
         if not vals:
             continue
         dates = [str(d)[:10] for d in g["game_date"].tolist()][: len(vals)]
-        key = _fold(player)
-        out[key] = PlayerSeasonStat(
-            player_fold=key,
-            player=str(player),
+        out[str(key)] = PlayerSeasonStat(
+            player_fold=str(key),
+            player=str(g[player_col].iloc[-1]),
             n=len(vals),
             avg=sum(vals) / len(vals),
             values=tuple(vals),
@@ -881,6 +969,7 @@ def _canon_for_family(family: str, prop: object) -> str:
         "NBA": "NBA",
         "WNBA": "WNBA",
         "CBB": "NBA",  # CBB aliases NBA prop map
+        "WCBB": "NBA",
         "NHL": "NHL",
         "SOCCER": "Soccer",
         "NFL": "NFL",
@@ -961,6 +1050,27 @@ def _season_index(family: str, as_of: str) -> dict[str, dict[str, PlayerSeasonSt
 
     if family == "MLB":
         return _load_mlb_prop_series(start=start, as_of=as_of)
+
+    if family == "WCBB":
+        df = _load_wcbb_logs(start=start, as_of=as_of)
+        if df.empty:
+            return {}
+        from utils.pp_board_prop_map import categories_for_sport
+
+        props = [c.key for c in categories_for_sport("NBA")]
+        player_col = "player_norm" if "player_norm" in df.columns else "player"
+        for prop in props:
+            series = _player_series(
+                df, family="WCBB", prop_canon=prop, player_col=player_col
+            )
+            if not series:
+                continue
+            key = _canon_for_family("WCBB", prop) or str(prop).strip().lower()
+            by_prop[key] = series
+            raw = str(prop).strip().lower()
+            if raw and raw != key:
+                by_prop[raw] = series
+        return by_prop
 
     if family in {"NFL", "CFB"}:
         df = _load_football_logs(family, start=start, as_of=as_of)
@@ -1102,31 +1212,34 @@ def _stamp_window_hits(
     over = int(sum(1 for v in vals if v > line))
     under = int(sum(1 for v in vals if v < line))
     gp = len(vals)
+    # Hits cannot exceed the games in this window.
+    over = min(over, gp)
+    under = min(under, gp)
     avg = round(sum(vals) / gp, 2)
-    if _blank(r.get(f"{prefix}_over")):
-        r[f"{prefix}_over"] = over
-    if _blank(r.get(f"{prefix}_under")):
-        r[f"{prefix}_under"] = under
-    if _blank(r.get(f"{prefix}_games_played")):
-        r[f"{prefix}_games_played"] = gp
-    if prefix == "l5" and _blank(r.get("l5_avg")):
+    # Current-season tape wins over a pipeline window that padded prior years
+    # or counted hits against a shorter GP.
+    r[f"{prefix}_over"] = over
+    r[f"{prefix}_under"] = under
+    r[f"{prefix}_games_played"] = gp
+    if prefix == "l5":
         r["l5_avg"] = avg
-    if prefix == "l10" and _blank(r.get("l10_avg")):
+        side = _row_side(r)
+        gap = (line - avg) if side == "UNDER" else (avg - line)
+        r["avg_vs_line"] = round(gap, 2)
+        r["edge"] = round(gap, 2)
+    if prefix == "l10":
         r["l10_avg"] = avg
     if also_last:
-        # Board also reads last5_* / last10_* aliases.
         last = "last5" if prefix == "l5" else "last10" if prefix == "l10" else ""
         if last:
-            if _blank(r.get(f"{last}_over")):
-                r[f"{last}_over"] = over
-            if _blank(r.get(f"{last}_under")):
-                r[f"{last}_under"] = under
+            r[f"{last}_over"] = over
+            r[f"{last}_under"] = under
 
 
 def _stamp_sea_from_stat(r: dict[str, Any], stat: PlayerSeasonStat, *, line: float) -> None:
     """Props Board Sea/GP/L20 from current-season values vs tonight's line."""
-    over_hits = sum(1 for v in stat.values if v > line)
-    under_hits = sum(1 for v in stat.values if v < line)
+    over_hits = min(int(sum(1 for v in stat.values if v > line)), int(stat.n))
+    under_hits = min(int(sum(1 for v in stat.values if v < line)), int(stat.n))
     n = int(stat.n)
     if n <= 0:
         return
@@ -1136,35 +1249,29 @@ def _stamp_sea_from_stat(r: dict[str, Any], stat: PlayerSeasonStat, *, line: flo
     r["intel_season_games"] = n
     r["intel_season_hit_rate"] = round(over_pct, 1)  # OVER% (same as NBA step6e)
     r["intel_season_avg"] = avg
-    # Board/UI slim keeps season_avg (not intel_*). Accented names often miss
-    # step4 season_avg when the period DB stores ASCII — fill from this tape.
-    if _blank(r.get("season_avg")):
-        r["season_avg"] = avg
-    else:
-        # Keep existing avg but enforce board 2-decimal display rule.
-        try:
-            r["season_avg"] = round(float(r["season_avg"]), 2)
-        except (TypeError, ValueError):
-            r["season_avg"] = avg
+    # Current-season tape is the board average. A pipeline avg can include
+    # last season when the current sample is short.
+    r["season_avg"] = avg
     r["season_n"] = n
     r["season_over_hits"] = int(over_hits)
     r["season_under_hits"] = int(under_hits)
     r["season_hit_pct_over"] = round(over_pct, 1)
     r["season_hit_pct_under"] = round(under_pct, 1)
     r["games_played"] = float(n)
-    # values are oldest→newest; L5/L10/L20 = most recent windows.
+    r["history_thin"] = int(n < 5)
+    r["l5_current_season_n"] = int(min(5, n))
+    r["l10_current_season_n"] = int(min(10, n))
+    # values are oldest→newest; L5/L10/L20 = most recent current-season windows.
+    # Do not pad from a prior season when n < 5.
     recent = list(stat.values)
     _stamp_window_hits(r, recent[-5:], line=line, prefix="l5", also_last=True)
     _stamp_window_hits(r, recent[-10:], line=line, prefix="l10", also_last=True)
     window = recent[-20:]
     w_n = len(window)
     if w_n:
-        if _blank(r.get("l20_over")):
-            r["l20_over"] = int(sum(1 for v in window if v > line))
-        if _blank(r.get("l20_under")):
-            r["l20_under"] = int(sum(1 for v in window if v < line))
-        if _blank(r.get("l20_games_played")):
-            r["l20_games_played"] = int(w_n)
+        r["l20_over"] = min(int(sum(1 for v in window if v > line)), w_n)
+        r["l20_under"] = min(int(sum(1 for v in window if v < line)), w_n)
+        r["l20_games_played"] = int(w_n)
 
 
 _SEA_CLEAR_KEYS = (
@@ -1347,9 +1454,48 @@ def annotate_rows(rows: Iterable[dict[str, Any]], *, as_of: str) -> int:
     return tagged
 
 
+def clamp_hit_counts(rows: Iterable[dict[str, Any]]) -> int:
+    """Hits cannot exceed the games in the same window. Returns rows touched."""
+    touched = 0
+    pairs = (
+        ("l5_over", "l5_games_played"),
+        ("l5_under", "l5_games_played"),
+        ("l10_over", "l10_games_played"),
+        ("l10_under", "l10_games_played"),
+        ("l20_over", "l20_games_played"),
+        ("l20_under", "l20_games_played"),
+        ("last5_over", "l5_games_played"),
+        ("last5_under", "l5_games_played"),
+        ("last10_over", "l10_games_played"),
+        ("last10_under", "l10_games_played"),
+        ("season_over_hits", "season_n"),
+        ("season_under_hits", "season_n"),
+    )
+    for r in rows:
+        changed = False
+        for hit_k, n_k in pairs:
+            hits = _f(r.get(hit_k))
+            n = _f(r.get(n_k))
+            if hits is None or n is None or n < 0:
+                continue
+            if hits > n:
+                r[hit_k] = int(n)
+                changed = True
+        gp = _f(r.get("season_n"))
+        if gp is None:
+            gp = _f(r.get("games_played"))
+        if gp is not None:
+            r["history_thin"] = int(gp < 5)
+        if changed:
+            touched += 1
+    return touched
+
+
 def stamp_board_sea(rows: Iterable[dict[str, Any]], *, as_of: str) -> int:
     """Alias for Props Board: season Sea/GP/L20 (+ leader tags)."""
-    return annotate_rows(rows, as_of=as_of)
+    n = annotate_rows(rows, as_of=as_of)
+    clamp_hit_counts(rows)
+    return n
 
 
 def clear_caches() -> None:

@@ -963,13 +963,14 @@ def full_rotation_stat_ranks(
     teams: Iterable[str],
     *,
     as_of: date | None = None,
+    require_fresh: bool = True,
 ) -> tuple[dict[tuple[str, str, str], int], dict[tuple[str, str], int]]:
     """Full 1..N ranks for every rotation player (blended RS + preseason)."""
-    df = load_nba_box_frame()
+    df = load_nba_box_frame(require_fresh=require_fresh)
     if df.empty:
         return {}, {}
     as_of = as_of or date.today()
-    profiles = player_minutes_profiles(as_of=as_of)
+    profiles = player_minutes_profiles(as_of=as_of, require_fresh=require_fresh)
     roster = current_roster_by_team(as_of=as_of)
     want = {_norm_team(t) for t in teams if _norm_team(t)}
     pre, rs = _season_pre_frames(as_of)
@@ -1003,12 +1004,15 @@ def team_stat_rank_for_player(
     stat_key: str,
     *,
     as_of: date | None = None,
+    require_fresh: bool = True,
 ) -> tuple[int | None, int | None]:
     """Return (rank, team_n) from the full rotation set for this stat."""
     label = dict(LEADER_STATS).get(stat_key, "")
     if not label:
         return None, None
-    ranks, team_ns = full_rotation_stat_ranks([team], as_of=as_of)
+    ranks, team_ns = full_rotation_stat_ranks(
+        [team], as_of=as_of, require_fresh=require_fresh
+    )
     tm = _norm_team(team)
     pn = _norm_name(player)
     return ranks.get((tm, label, pn)), team_ns.get((tm, label))
