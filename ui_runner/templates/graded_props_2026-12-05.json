@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "count": 5689,
+  "count": 5692,
   "props": [
     {
       "sport": "NBA",
@@ -357496,6 +357496,52 @@
       "pick_type": "Standard",
       "actual_value": "25.0",
       "result": "HIT",
+      "void_reason": "",
+      "over_under": "UNDER"
+    }
+,
+    {
+      "sport": "CFB",
+      "player": "Gunner Stockton",
+      "team": "UGA",
+      "opp_team": "TEX",
+      "league": "",
+      "prop": "Pass Completions",
+      "line": "18.0",
+      "direction": "UNDER",
+      "pick_type": "Standard",
+      "actual_value": "20.0",
+      "result": "MISS",
+      "void_reason": "",
+      "over_under": "UNDER"
+    },
+    {
+      "sport": "CFB",
+      "player": "Gunner Stockton",
+      "team": "UGA",
+      "opp_team": "TEX",
+      "league": "",
+      "prop": "Pass+Rush Yds",
+      "line": "240.5",
+      "direction": "UNDER",
+      "pick_type": "Standard",
+      "actual_value": "298.0",
+      "result": "MISS",
+      "void_reason": "",
+      "over_under": "UNDER"
+    },
+    {
+      "sport": "CFB",
+      "player": "Gunner Stockton",
+      "team": "UGA",
+      "opp_team": "TEX",
+      "league": "",
+      "prop": "Rush Attempts",
+      "line": "8.0",
+      "direction": "UNDER",
+      "pick_type": "Standard",
+      "actual_value": "10.0",
+      "result": "MISS",
       "void_reason": "",
       "over_under": "UNDER"
     }
