@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One paced line-tracker tick.
 
-/leagues every 12–15 minutes, plus 30–90 seconds of jitter, from 3 PM to 2 AM.
+/leagues every 15 minutes, shifted by 1–2 minutes, from 3 PM to 2 AM.
 A failed /leagues tick does not fetch any board. One league board per later tick.
 
   py -3.14 scripts/line_tracker_pace.py --dry-run

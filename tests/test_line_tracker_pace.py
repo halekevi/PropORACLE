@@ -116,8 +116,9 @@ def test_promo_shares_the_rolling_cap_and_yields_before_opening():
 def test_leagues_jitter_stays_inside_the_drop_clock_gap():
     rng = random.Random(7)
     gaps = [next_leagues_gap(rng) for _ in range(40)]
-    assert min(gaps) >= 12 * 60 - 90
-    assert max(gaps) <= 15 * 60 + 90
+    assert min(gaps) >= 15 * 60 - 120
+    assert max(gaps) <= 15 * 60 + 120
+    assert all(gap != 15 * 60 for gap in gaps)
     assert len(set(gaps)) > 1
 
 
@@ -126,6 +127,22 @@ def test_dead_pid_lock_is_free(tmp_path):
     lock.write_text("captcha hold | PID 23048 | 2026-12-14 16:17:16", encoding="utf-8")
     assert refresh_lock_reason(lock, pid_alive=lambda pid: False) == ""
     assert refresh_lock_reason(lock, pid_alive=lambda pid: True)
+
+
+def test_opening_board_is_pulled_once_until_morning():
+    state = empty_state()
+    units = [{"key": "NBA", "league_id": "7", "family": "NBA"}]
+    apply_leagues(state, now=_at(18, 0), counts={"7": 40}, ok=True)
+    state["last_request_at"] = _at(18, 0).timestamp() - MIN_GAP_SECONDS
+    plan = plan_tick(now=_at(18, 4), state=state, units=units)
+    assert plan["action"] == "board"
+    apply_board(state, now=_at(18, 4), unit_key="NBA", mode="opening", row_count=40)
+    state["last_request_at"] = _at(18, 4).timestamp() - MIN_GAP_SECONDS
+    state["last_leagues_at"] = _at(18, 4).timestamp()
+    state["leagues_gap_s"] = 15 * 60
+    plan = plan_tick(now=_at(18, 8), state=state, units=units)
+    assert plan["action"] == "skip"
+    assert plan["reason"] == "nothing_due"
 
 
 def test_drop_clock_logs_count_changes(tmp_path):

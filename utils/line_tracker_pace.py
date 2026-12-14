@@ -17,9 +17,8 @@ from utils.active_sports import active_entries
 ET_NAME = "America/New_York"
 MIN_GAP_SECONDS = 180
 MAX_REQUESTS_PER_HOUR = 20
-LEAGUES_INTERVAL_SECONDS = 12 * 60
-LEAGUES_INTERVAL_MAX_SECONDS = 15 * 60
-LEAGUES_JITTER_SECONDS = (30, 90)
+LEAGUES_INTERVAL_SECONDS = 15 * 60
+LEAGUES_JITTER_SECONDS = (60, 120)
 OPEN_START = time(15, 0)
 OPEN_END = time(2, 0)
 # Day-ahead owns tomorrow after 5 PM. The 3 PM start still watches today's board.
@@ -218,13 +217,12 @@ def note_request(state: dict[str, Any], now: datetime) -> None:
 
 
 def next_leagues_gap(rng: random.Random | None = None) -> int:
-    """12–15 minutes, then ±30–90 seconds. Never under the 3-minute request gap."""
+    """15 minutes, shifted by a random 1–2 minutes so checks miss exact clock times."""
     rng = rng or random.Random()
-    base = rng.randint(LEAGUES_INTERVAL_SECONDS, LEAGUES_INTERVAL_MAX_SECONDS)
     jitter = rng.randint(LEAGUES_JITTER_SECONDS[0], LEAGUES_JITTER_SECONDS[1])
     if rng.random() < 0.5:
         jitter = -jitter
-    return max(MIN_GAP_SECONDS, base + jitter)
+    return max(MIN_GAP_SECONDS, LEAGUES_INTERVAL_SECONDS + jitter)
 
 
 def refresh_lock_reason(path: Path, *, pid_alive: Callable[[int], bool] | None = None) -> str:

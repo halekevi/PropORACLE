@@ -371,6 +371,10 @@ def fetch_league_projection_counts_inpage(page: Any) -> dict[str, int]:
         print(f"  [leagues] count lookup failed ({type(exc).__name__}: {exc}) — fetching every board")
         return {}
     status = int((raw or {}).get("status") or 0)
+    if status in (401, 403, 429):
+        mark_datadome_cooldown(minutes=240)
+        print(f"  [leagues] count lookup status={status} — stopping")
+        return {}
     counts = projection_counts_from_leagues_payload((raw or {}).get("body"))
     if status != 200 or not counts or not any(n > 0 for n in counts.values()):
         print(f"  [leagues] count lookup status={status} leagues={len(counts)} — fetching every board")
