@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "count": 5692,
+  "count": 5696,
   "props": [
     {
       "sport": "NBA",
@@ -357544,6 +357544,67 @@
       "result": "MISS",
       "void_reason": "",
       "over_under": "UNDER"
+    }
+,
+    {
+      "sport": "CFB",
+      "player": "Terrance Shelton Jr.",
+      "team": "BUFF",
+      "opp_team": "TOL",
+      "league": "",
+      "prop": "Rush Yards",
+      "line": "9.5",
+      "direction": "OVER",
+      "pick_type": "Goblin",
+      "actual_value": "-5.0",
+      "result": "MISS",
+      "void_reason": "",
+      "over_under": "OVER"
+    },
+    {
+      "sport": "CFB",
+      "player": "Terrance Shelton Jr.",
+      "team": "BUFF",
+      "opp_team": "TOL",
+      "league": "",
+      "prop": "Rush Attempts",
+      "line": "9.5",
+      "direction": "OVER",
+      "pick_type": "Standard",
+      "actual_value": "3.0",
+      "result": "MISS",
+      "void_reason": "",
+      "over_under": "OVER"
+    },
+    {
+      "sport": "CFB",
+      "player": "Terrance Shelton Jr.",
+      "team": "BUFF",
+      "opp_team": "TOL",
+      "league": "",
+      "prop": "Longest Rush",
+      "line": "11.5",
+      "direction": "OVER",
+      "pick_type": "Standard",
+      "actual_value": "0.0",
+      "result": "MISS",
+      "void_reason": "",
+      "over_under": "OVER"
+    },
+    {
+      "sport": "CFB",
+      "player": "Terrance Shelton Jr.",
+      "team": "BUFF",
+      "opp_team": "TOL",
+      "league": "",
+      "prop": "Anytime TDs",
+      "line": "0.5",
+      "direction": "OVER",
+      "pick_type": "Standard",
+      "actual_value": "0.0",
+      "result": "MISS",
+      "void_reason": "",
+      "over_under": "OVER"
     }
   ],
   "prop_breakdown_rows": [
