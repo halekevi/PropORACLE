@@ -56,6 +56,58 @@ def test_power_win_and_loss():
     assert loss["net"] == -20.0
 
 
+def _two_leg_power_ticket():
+    return {
+        "web_group_name": "Power 2",
+        "power_payout": 3.0,
+        "payout": {"n_correct": {"2": 3.0}},
+        "legs": [
+            {"player": "A", "prop_type": "Points", "line": 10.5, "direction": "OVER", "pick_type": "Goblin"},
+            {"player": "B", "prop_type": "Points", "line": 8.5, "direction": "OVER", "pick_type": "Goblin"},
+        ],
+    }
+
+
+def test_two_leg_void_plus_hit_is_refund_not_loss():
+    """PrizePicks refunds when voids leave fewer than 2 playable legs."""
+    snap = snapshot_from_ticket(_two_leg_power_ticket(), group_name="Power 2", stake=10)
+    grades = {
+        ("a", "points", "10.50", "OVER"): "VOID",
+        ("b", "points", "8.50", "OVER"): "HIT",
+    }
+    row = settle_snapshot(snap, fingerprint=snap["fingerprint"], slate_date="2026-08-28", stake=10, grades=grades)
+    assert row["result"] == "REFUND"
+    assert row["status"] == "void"
+    assert row["net"] == 0.0
+    assert row["returned"] == 10.0
+
+
+def test_two_leg_void_plus_miss_is_refund_not_loss():
+    snap = snapshot_from_ticket(_two_leg_power_ticket(), group_name="Power 2", stake=10)
+    grades = {
+        ("a", "points", "10.50", "OVER"): "VOID",
+        ("b", "points", "8.50", "OVER"): "MISS",
+    }
+    row = settle_snapshot(snap, fingerprint=snap["fingerprint"], slate_date="2026-08-28", stake=10, grades=grades)
+    assert row["result"] == "REFUND"
+    assert row["status"] == "void"
+    assert row["net"] == 0.0
+    assert row["returned"] == 10.0
+    assert row["net"] != -10.0
+
+
+def test_three_leg_two_voids_one_miss_is_refund():
+    snap = snapshot_from_ticket(_power_ticket(), group_name="Power 3", stake=10)
+    grades = {
+        ("a", "points", "10.50", "OVER"): "VOID",
+        ("b", "points", "8.50", "OVER"): "VOID",
+        ("c", "assists", "2.50", "OVER"): "MISS",
+    }
+    row = settle_snapshot(snap, fingerprint=snap["fingerprint"], slate_date="2026-08-28", stake=10, grades=grades)
+    assert row["result"] == "REFUND"
+    assert row["net"] == 0.0
+
+
 def test_flex_partial_cash():
     ticket = {
         "flex_payout": 0.5,
