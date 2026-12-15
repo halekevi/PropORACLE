@@ -23,6 +23,26 @@ $LogsDir = Join-Path $Root "logs"
 New-Item -ItemType Directory -Path $LogsDir -Force | Out-Null
 try { Start-Transcript -Path (Join-Path $LogsDir ("task_ladder_fill_{0:yyyy-MM-dd_HHmmss}.log" -f (Get-Date))) -Append | Out-Null } catch { }
 
+# Preflight: central PrizePicks gate (cooldown + refresh.lock) before any PP work.
+$gatePy = @"
+from utils.prizepicks_cdp import prizepicks_fetch_gate_status
+import json
+print(json.dumps(prizepicks_fetch_gate_status()))
+"@
+$gateJson = & py -3.14 -X utf8 -c $gatePy 2>$null
+$gateOk = $false
+try {
+    $gate = $gateJson | ConvertFrom-Json
+    $gateOk = [bool]$gate.ok
+    if (-not $gateOk) {
+        Write-Host ("[LADDER-FILL] SKIP prizepicks_fetch_gate: {0} (0 PrizePicks calls)" -f $gate.reason) -ForegroundColor Yellow
+        try { Stop-Transcript | Out-Null } catch { }
+        exit 0
+    }
+} catch {
+    Write-Host "[LADDER-FILL] WARN: gate preflight parse failed — continuing to Python gate" -ForegroundColor DarkYellow
+}
+
 $pyArgs = @("-3.14", "-X", "utf8", (Join-Path $Root "scripts\ladder_fill_capture.py"), "--max-slips", $MaxSlips, "--cdp-url", $CdpUrl)
 if ($DryRun) { $pyArgs += "--dry-run" }
 & py @pyArgs

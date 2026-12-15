@@ -478,6 +478,46 @@ def main() -> int:
     date_str = (args.date or now.astimezone(ET).strftime("%Y-%m-%d"))[:10]
     max_slips = max(1, min(int(args.max_slips), 25))
 
+    # Central PrizePicks gate (cooldown stamp + refresh.lock) — 0 PP calls when blocked.
+    try:
+        from utils.prizepicks_cdp import assert_prizepicks_fetch_allowed, prizepicks_fetch_gate_status
+
+        gate = prizepicks_fetch_gate_status()
+        if not gate.get("ok"):
+            write_status(
+                {
+                    "status": "skipped",
+                    "reason": f"prizepicks_fetch_gate: {gate.get('reason')}",
+                    "date": date_str,
+                    "gate": gate,
+                }
+            )
+            print(f"[ladder-fill] SKIP gate blocked: {gate.get('reason')} (0 PrizePicks calls)")
+            return 0
+        if not args.dry_run:
+            assert_prizepicks_fetch_allowed()
+    except Exception as exc:
+        name = type(exc).__name__
+        if name == "PrizePicksFetchBlocked" or "cooldown" in str(exc).lower() or "refresh.lock" in str(exc).lower():
+            write_status(
+                {
+                    "status": "skipped",
+                    "reason": f"prizepicks_fetch_gate: {exc}",
+                    "date": date_str,
+                }
+            )
+            print(f"[ladder-fill] SKIP gate blocked: {exc} (0 PrizePicks calls)")
+            return 0
+        write_status(
+            {
+                "status": "skipped",
+                "reason": f"prizepicks_fetch_gate_error: {exc}",
+                "date": date_str,
+            }
+        )
+        print(f"[ladder-fill] SKIP gate error: {exc} (0 PrizePicks calls)")
+        return 0
+
     if not args.force and not args.dry_run and STATUS_PATH.is_file():
         try:
             prev = json.loads(STATUS_PATH.read_text(encoding="utf-8"))

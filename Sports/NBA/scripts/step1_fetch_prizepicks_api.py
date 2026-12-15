@@ -32,8 +32,10 @@ replace same projection_id; rows only in the old file (IDs not returned today) a
 Use **--replace** to write **only** this fetch (full overwrite, no carry-over).
 
 Use **--append** to concatenate this fetch after existing rows and deduplicate
-(keep='last') on player + prop_type + line + pp_game_id + pick_type so a later
-run wins line updates without dropping non-returned projection_ids from the file.
+(keep='last') on player + prop_type + line + pp_game_id + pick_type, then keep
+only the newest row for each projection_id. A moved line replaces the earlier
+snapshot instead of leaving both lines on the board. Projection ids that this
+fetch did not return stay in the file.
 """
 
 from __future__ import annotations
@@ -400,17 +402,16 @@ def _api_get(
         fail_fast=fail_fast, forbid_max_cooldown_windows=forbid_max_cooldown_windows
     )
     try:
-        from utils.prizepicks_cdp import datadome_cooldown_active
+        from utils.prizepicks_cdp import assert_prizepicks_fetch_allowed
 
-        _cd_active, _cd_secs = datadome_cooldown_active()
-        if _cd_active:
-            raise RuntimeError(
-                f"HTTP_403_COOLDOWN_ACTIVE: ~{_cd_secs}s left — skipping PrizePicks GET"
-            )
-    except RuntimeError:
-        raise
-    except Exception:
-        pass
+        assert_prizepicks_fetch_allowed()
+    except Exception as _gate_exc:
+        # PrizePicksFetchBlocked and import errors: never start HTTP into a block.
+        name = type(_gate_exc).__name__
+        if name in {"PrizePicksFetchBlocked", "RuntimeError"} or "cooldown" in str(_gate_exc).lower() or "refresh.lock" in str(_gate_exc).lower():
+            raise RuntimeError(f"HTTP_403_COOLDOWN_ACTIVE: {_gate_exc}") from _gate_exc
+        # Unexpected import/helper failure — fail closed for scheduled fetches.
+        raise RuntimeError(f"HTTP_403_COOLDOWN_ACTIVE: fetch gate failed ({_gate_exc})") from _gate_exc
     for attempt in range(1, retries + 1):
         try:
             if attempt > 1:
@@ -907,6 +908,30 @@ def build_rows(
     return rows
 
 
+def collapse_append_projection_ids(df: pd.DataFrame) -> pd.DataFrame:
+    """Keep the newest appended row for each PrizePicks projection id.
+
+    ``--append`` concatenates the new fetch after the prior CSV. A line move
+    keeps the same projection_id, so a dedupe that includes ``line`` leaves the
+    old snapshot in the file. Later slate joins then stamp the live line onto
+    both snapshots and fan the rows out again.
+    """
+    if df is None or df.empty:
+        return df
+    id_col = next((c for c in ("projection_id", "pp_projection_id") if c in df.columns), None)
+    if id_col is None:
+        return df
+    ids = df[id_col].astype(str).str.strip()
+    has_id = ids.ne("") & ~ids.str.lower().isin({"nan", "none", "<na>"})
+    if not bool(has_id.any()):
+        return df
+    kept = df.loc[has_id].drop_duplicates(subset=[id_col], keep="last")
+    blank = df.loc[~has_id]
+    if blank.empty:
+        return kept.reset_index(drop=True)
+    return pd.concat([kept, blank], ignore_index=True)
+
+
 # ── main ──────────────────────────────────────────────────────────────────────
 
 def main() -> None:
@@ -1129,10 +1154,13 @@ def main() -> None:
             dedup_cols = [c for c in dedup_candidates if c in combined.columns]
             if dedup_cols:
                 combined = combined.drop_duplicates(subset=dedup_cols, keep="last")
+            # A line move keeps the same projection_id. The line key above would
+            # retain the old snapshot beside the new line; drop the older id.
+            combined = collapse_append_projection_ids(combined)
             df = combined
             print(
                 f"\n[step1 append] {len(existing)} existing + {n_fetched} new → {len(df)} "
-                f"after dedup (subset={dedup_cols})"
+                f"after dedup (subset={dedup_cols}, projection_id keep=last)"
             )
         except Exception as e:
             print(f"\n  [WARN] --append merge skipped: {e}")

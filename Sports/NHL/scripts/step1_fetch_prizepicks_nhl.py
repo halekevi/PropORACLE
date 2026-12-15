@@ -312,6 +312,13 @@ def fetch_via_direct_api(
 
 def fetch_via_requests(game_mode: str, league_id: str = NHL_LEAGUE_ID) -> list:
     """Try plain requests — works if the endpoint isn't bot-protected."""
+    try:
+        from utils.prizepicks_cdp import assert_prizepicks_fetch_allowed
+
+        assert_prizepicks_fetch_allowed()
+    except Exception as _gate_exc:
+        print(f"  ✗ PrizePicks fetch gate blocked — skipping HTTP ({_gate_exc})")
+        return []
     lid = str(league_id or NHL_LEAGUE_ID).strip() or str(NHL_LEAGUE_ID)
     print(f"  Trying requests ({game_mode} mode, league_id={lid})...")
     session = requests.Session()
@@ -524,6 +531,16 @@ def _write_nhl_output(rows: list, out_path: Path, append: bool) -> None:
             ]
             if dedup_cols:
                 combined = combined.drop_duplicates(subset=dedup_cols, keep="last")
+            if "projection_id" in combined.columns:
+                ids = combined["projection_id"].astype(str).str.strip()
+                has_id = ids.ne("") & ~ids.str.lower().isin(["nan", "none", "<na>"])
+                combined = pd.concat(
+                    [
+                        combined.loc[has_id].drop_duplicates(subset=["projection_id"], keep="last"),
+                        combined.loc[~has_id],
+                    ],
+                    ignore_index=True,
+                )
             combined.to_csv(out_path, index=False, encoding="utf-8-sig")
             print(
                 f"[step1 NHL append] {n_existing} existing + {n_new} new → "

@@ -271,17 +271,14 @@ def _api_get(
     last_exc = None
     consecutive_403 = 0
     try:
-        from utils.prizepicks_cdp import datadome_cooldown_active
+        from utils.prizepicks_cdp import assert_prizepicks_fetch_allowed
 
-        _cd_active, _cd_secs = datadome_cooldown_active()
-        if _cd_active:
-            raise RuntimeError(
-                f"HTTP_403_COOLDOWN_ACTIVE: ~{_cd_secs}s left — skipping PrizePicks GET"
-            )
-    except RuntimeError:
-        raise
-    except Exception:
-        pass
+        assert_prizepicks_fetch_allowed()
+    except Exception as _gate_exc:
+        name = type(_gate_exc).__name__
+        if name in {"PrizePicksFetchBlocked", "RuntimeError"} or "cooldown" in str(_gate_exc).lower() or "refresh.lock" in str(_gate_exc).lower():
+            raise RuntimeError(f"HTTP_403_COOLDOWN_ACTIVE: {_gate_exc}") from _gate_exc
+        raise RuntimeError(f"HTTP_403_COOLDOWN_ACTIVE: fetch gate failed ({_gate_exc})") from _gate_exc
     for attempt in range(1, retries + 1):
         try:
             if attempt > 1:

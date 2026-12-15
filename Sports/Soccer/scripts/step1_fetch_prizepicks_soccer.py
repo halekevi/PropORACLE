@@ -137,6 +137,13 @@ def fetch_board(
     fail_fast: bool = False,
 ) -> tuple[list, list]:
     """Fetch props for a board — HTTP (curl_cffi) first, urllib fallback."""
+    try:
+        from utils.prizepicks_cdp import assert_prizepicks_fetch_allowed
+
+        assert_prizepicks_fetch_allowed()
+    except Exception as _gate_exc:
+        print(f"    PrizePicks fetch gate blocked — skipping {league_name} ({_gate_exc})")
+        return [], []
     all_data: list = []
     all_included: list = []
     seen: set[str] = set()
@@ -574,6 +581,17 @@ def main():
             ]
             if dedup_cols:
                 combined = combined.drop_duplicates(subset=dedup_cols, keep="last")
+            id_col = next((c for c in ("projection_id", "pp_projection_id") if c in combined.columns), None)
+            if id_col is not None:
+                ids = combined[id_col].astype(str).str.strip()
+                has_id = ids.ne("") & ~ids.str.lower().isin(["nan", "none", "<na>"])
+                combined = pd.concat(
+                    [
+                        combined.loc[has_id].drop_duplicates(subset=[id_col], keep="last"),
+                        combined.loc[~has_id],
+                    ],
+                    ignore_index=True,
+                )
             df = combined
             print(
                 f"[step1 SOCCER append] {n_existing} existing + {n_new_chunk} new → "

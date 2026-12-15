@@ -1066,17 +1066,22 @@ def main():
         except Exception:
             sport_tag = "WNBA"
     try:
-        from utils.prizepicks_cdp import datadome_cooldown_active
+        from utils.prizepicks_cdp import assert_prizepicks_fetch_allowed
 
-        _cd_active, _cd_secs = datadome_cooldown_active()
-        if _cd_active:
-            print(
-                f"🛑 DataDome cooldown active (~{_cd_secs}s left) — skipping "
-                f"{sport_tag} PrizePicks fetch."
-            )
-            sys.exit(2)
-    except Exception:
-        pass
+        assert_prizepicks_fetch_allowed()
+    except Exception as _gate_exc:
+        st = {}
+        try:
+            from utils.prizepicks_cdp import prizepicks_fetch_gate_status as _gs
+
+            st = _gs()
+        except Exception:
+            pass
+        print(
+            f"🛑 PrizePicks fetch gate blocked — skipping {sport_tag} "
+            f"({_gate_exc}; gate={st.get('reason') or 'blocked'})."
+        )
+        sys.exit(2)
     print(f"📡 Fetching PrizePicks {sport_tag} | league_id={lid_s}")
 
     data: List[dict] = []

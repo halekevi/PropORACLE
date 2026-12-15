@@ -483,6 +483,15 @@ def main() -> None:
     args = ap.parse_args()
     fail_fast = bool(args.fail_fast) or bool(str(args.cdp).strip())
 
+    if not args.list_leagues:
+        try:
+            from utils.prizepicks_cdp import assert_prizepicks_fetch_allowed
+
+            assert_prizepicks_fetch_allowed()
+        except Exception as _gate_exc:
+            print(f"[Tennis step1] PrizePicks fetch gate blocked — abort ({_gate_exc})", flush=True)
+            sys.exit(2)
+
     if args.list_leagues:
         print("[Tennis step1] Starting...")
         list_leagues_and_print(retries=args.retries)
