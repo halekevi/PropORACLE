@@ -597,6 +597,19 @@ def main() -> int:
         cpd.sync_captures_to_payout_ladder_live(ok, date_str=date_str, tickets_path=probe_path)
         tag_probe_rows()
         try:
+            from utils.ladder_live_legs import tag_and_backfill_missing_legs
+
+            bf = tag_and_backfill_missing_legs(
+                LADDER_LIVE_PATH,
+                search_roots=[CACHE_DIR, ROOT / "ui_runner", ROOT / "outputs"],
+            )
+            print(
+                f"[ladder-fill] legs backfill missing={bf.get('missing')} "
+                f"filled={bf.get('backfilled')} omit={bf.get('tagged_omit')}"
+            )
+        except Exception as exc:
+            print(f"[ladder-fill] legs backfill skipped: {exc}")
+        try:
             from utils.goblin_stepdown import build_report, write_report
 
             step = build_report()

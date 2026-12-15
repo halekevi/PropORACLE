@@ -76,9 +76,13 @@ def leg_snapshot(leg: dict) -> dict[str, Any]:
     side = _side(leg.get("direction") or leg.get("dir"))
     line = _num(leg.get("line") or leg.get("played_line"))
     standard = _num(leg.get("standard_line") or leg.get("std_line"))
-    gap = _num(leg.get("line_distance") or leg.get("delta"))
+    gap = _num(leg.get("line_distance") or leg.get("delta") or leg.get("abs_gap") or leg.get("gap"))
     if (gap is None or gap <= 0) and line is not None and standard is not None:
         gap = abs(standard - line)
+    abs_gap = None if gap is None else round(float(abs(gap)), 4)
+    norm_gap = None
+    if abs_gap is not None and standard is not None and abs(standard) > 0:
+        norm_gap = round(float(abs_gap) / abs(float(standard)), 6)
     pick = _pick(leg.get("pick_type") or leg.get("pick"))
     gate = count_gate(leg)
     return {
@@ -89,7 +93,9 @@ def leg_snapshot(leg: dict) -> dict[str, Any]:
         "direction": side,
         "line": line,
         "standard_line": standard,
-        "gap": None if gap is None else round(float(gap), 4),
+        "gap": abs_gap,
+        "abs_gap": abs_gap,
+        "norm_gap": norm_gap,
         "l5": _dir_count(leg, side, "l5") if side else None,
         "l10": _dir_count(leg, side, "l10") if side else None,
         "def_tier": str(leg.get("def_tier") or "").strip(),

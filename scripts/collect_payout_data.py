@@ -4293,6 +4293,7 @@ def _capture_to_ladder_row(rec: dict, date_str: str) -> dict[str, Any] | None:
     if min_x is None:
         return None
     legs = rec.get("legs") if isinstance(rec.get("legs"), list) else []
+    legs = [leg for leg in legs if isinstance(leg, dict)]
     n_legs = len(legs) or int(rec.get("n_legs") or 0)
     if n_legs < 2:
         return None
@@ -4362,7 +4363,26 @@ def _capture_to_ladder_row(rec: dict, date_str: str) -> dict[str, Any] | None:
         sys.path.insert(0, str(ROOT))
     from utils.observe_leg_snapshot import leg_snapshot
 
-    leg_rows = [leg_snapshot(leg) for leg in legs if isinstance(leg, dict)]
+    leg_rows = [leg_snapshot(leg) for leg in legs]
+    # Prefer composition from real leg objects. Fall back to explicit capture fields
+    # only when legs[] was omitted by an older writer (never invent players).
+    if leg_rows:
+        composition = _composition_label_from_legs(legs)
+        legs_status = "ok"
+    else:
+        composition = str(rec.get("leg_composition") or "").strip()
+        if not composition:
+            try:
+                ng = int(rec.get("n_goblin") or 0)
+                ns = int(rec.get("n_standard") or 0)
+                nd = int(rec.get("n_demon") or 0)
+                if ng or ns or nd:
+                    composition = f"{ns}S+{ng}G+{nd}D"
+            except (TypeError, ValueError):
+                composition = ""
+        if not composition:
+            composition = _composition_label_from_legs([])
+        legs_status = "missing"
     captured_at = _stamp_captured_at(rec)
     window = str(rec.get("window") or "").strip()
     if not window:
@@ -4375,7 +4395,7 @@ def _capture_to_ladder_row(rec: dict, date_str: str) -> dict[str, Any] | None:
     return {
         "date": date_str,
         "n_legs": str(n_legs),
-        "leg_composition": _composition_label_from_legs(legs),
+        "leg_composition": composition,
         # Store as list of numeric strings (not a joined string) so consumers
         # never character-split "1,1" into ['1', ',', '1'].
         "goblin_deltas": list(goblin_deltas),
@@ -4384,6 +4404,7 @@ def _capture_to_ladder_row(rec: dict, date_str: str) -> dict[str, Any] | None:
         "flex_payout_x": flex_all,
         "flex_n_correct": flex_ladder or {},
         "legs": leg_rows,
+        "legs_status": legs_status,
         "source": "live_cdp",
         "notes": note,
         "ticket_id": tid,
