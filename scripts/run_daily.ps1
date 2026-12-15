@@ -69,6 +69,19 @@ param(
 $ErrorActionPreference = "Continue"
 $Root = Split-Path $PSScriptRoot -Parent
 $env:PROPORACLE_REPO = $Root
+. (Join-Path $Root "scripts\Test-PrizePicksCooldown.ps1")
+$ppCooldown = Get-PrizePicksCooldown -Root $Root
+$script:PpCooldownActive = [bool]$ppCooldown.Active
+if ($script:PpCooldownActive) {
+    Write-Host $ppCooldown.Message -ForegroundColor Yellow
+    $SkipLivePayout = $true
+    $env:PROPORACLE_PP_COOLDOWN_ACTIVE = "1"
+    $env:PROPORACLE_SKIP_LIVE_PAYOUT = "1"
+}
+if ("$($env:PROPORACLE_COOLDOWN_PROBE)".Trim() -eq "1") {
+    Write-Host ("cooldown_probe script=run_daily active={0} skip_live_payout={1} message={2}" -f $ppCooldown.Active, [bool]$SkipLivePayout, $ppCooldown.Message)
+    exit 0
+}
 $inheritedRunId = "$($env:PROPORACLE_RUN_ID)".Trim()
 # Fail before STEP A grader if live-tree utils are missing (role_from_snap class).
 & (Join-Path $Root "scripts\Invoke-SmokeImport.ps1") -Root $Root -Label "smoke-import/daily"
@@ -1139,7 +1152,11 @@ if (Test-Path -LiteralPath $InjuriesPs1) {
 # =============================================================================
 if (-not $SkipPipeline) {
     # STEP C0a — PrizePicks Chrome CDP warmup (MLB board). One human captcha solve keeps session warm all day.
-    if (-not $SkipFetch) {
+    if ($script:PpCooldownActive) {
+        Write-Host ("  [C0a] {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
+        Write-Log ("STEP C0a - PP Chrome CDP: {0}" -f $ppCooldown.Message)
+    }
+    elseif (-not $SkipFetch) {
         $ppChromePs1 = Join-Path $Root "scripts\launch_prizepicks_chrome_cdp.ps1"
         $ppCdpUrl = if ($env:PROPORACLE_MLB_CDP_URL) { "$($env:PROPORACLE_MLB_CDP_URL)".Trim() } else { "http://127.0.0.1:9222" }
         if (Test-Path -LiteralPath $ppChromePs1) {
@@ -1315,7 +1332,11 @@ if (-not $SkipPipeline) {
         if (-not $env:PROPORACLE_SKIP_NST_UNTIL) { $env:PROPORACLE_SKIP_NST_UNTIL = "2026-10-21" }
         Write-Host "[NHL] Skipping NST live fetch through $($env:PROPORACLE_SKIP_NST_UNTIL) (use cache / NHL API PP only)" -ForegroundColor Yellow
         Write-Log "[NHL] NHL NST refresh: SKIP (PROPORACLE_SKIP_NST_UNTIL=$($env:PROPORACLE_SKIP_NST_UNTIL))"
-        if ($env:NST_ACCESS_KEY) {
+        if ($script:PpCooldownActive) {
+            Write-Host ("[NHL] {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
+            Write-Log ("[NHL] NHL PP cache refresh: {0}" -f $ppCooldown.Message)
+        }
+        elseif ($env:NST_ACCESS_KEY) {
             Write-Host "[NHL] Refreshing NHL PP skater cache only (--refresh-pp --skip NST)..." -ForegroundColor Cyan
             Push-Location $Root
             try {
@@ -1333,6 +1354,10 @@ if (-not $SkipPipeline) {
                 Pop-Location
             }
         }
+    }
+    elseif ($script:PpCooldownActive) {
+        Write-Host ("[NHL] {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
+        Write-Log ("[NHL] NHL PP cache refresh: {0}" -f $ppCooldown.Message)
     }
     elseif ($env:NST_ACCESS_KEY) {
         Write-Host "[NHL] Refreshing NHL PP skater cache (NST D-pairs run in pipeline step 4b-pre)..." -ForegroundColor Cyan
@@ -1367,7 +1392,12 @@ if (-not $SkipPipeline) {
     # step4_with_stats.csv). Sequential NBAOnly first, then skip the parallel job.
     Write-Host "STEP C-NBA sequential rebuild (parallel NBA job skipped until comparison is done)" -ForegroundColor Cyan
     Write-Log "STEP C-NBA sequential: START"
-    & pwsh -NoProfile -File $pipeScript -Date $Today -NBAOnly -SkipCombined -SkipPush -SkipDailyGrader -SkipLivePayoutCapture
+    $nbaPipeArgs = @("-NoProfile", "-File", $pipeScript, "-Date", $Today, "-NBAOnly", "-SkipCombined", "-SkipPush", "-SkipDailyGrader", "-SkipLivePayoutCapture")
+    if ($script:PpCooldownActive) {
+        $nbaPipeArgs += "-SkipFetch"
+        Write-Log ("STEP C-NBA sequential: {0}" -f $ppCooldown.Message)
+    }
+    & pwsh @nbaPipeArgs
     $nbaSeq = $LASTEXITCODE
     if ($nbaSeq -ne 0) {
         Write-Host "NBA sequential failed (exit $nbaSeq) — other sports still run" -ForegroundColor Yellow
@@ -1401,6 +1431,10 @@ if (-not $SkipPipeline) {
     $pipeArgs += "-ForceAll"
     $pipeArgs += "-SkipCombined"
     $pipeArgs += "-SkipPush"
+    if ($script:PpCooldownActive) {
+        $pipeArgs += "-SkipFetch"
+        Write-Log ("STEP C - Pipeline: {0}" -f $ppCooldown.Message)
+    }
     if ($nbaSeq -eq 0) {
         $env:PROPORACLE_SKIP_NBA_PERIOD = "1"
         $pipeArgs += "-SkipNbaPeriod"
@@ -2678,6 +2712,10 @@ else {
 if ($script:PipelineFailed) {
     Write-Log "STEP D-payout - Live payout capture: SKIPPED (pipeline failed)"
 }
+elseif ($script:PpCooldownActive) {
+    Write-Host ("  [PAYOUT] {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
+    Write-Log ("STEP D-payout - Live payout capture: {0}" -f $ppCooldown.Message)
+}
 elseif ($SkipLivePayout -and -not $RunLivePayout) {
     Write-Host "  [SKIP] Live payout CDP (-SkipLivePayout)" -ForegroundColor DarkGray
     Write-Log "STEP D-payout - Live payout capture: SKIPPED (-SkipLivePayout)"
@@ -2975,6 +3013,10 @@ if ($NowHour -ge 22) {
         if ($todaySlateNeedsCatchup) {
             Write-Log "[NBA_LATE_FETCH] WARN: today's slate still incomplete while refresh is running — will rely on refresh finish or next cadence"
         }
+    }
+    elseif ($script:PpCooldownActive) {
+        Write-Host ("[LATE_FETCH] {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
+        Write-Log ("[NBA_LATE_FETCH] {0}" -f $ppCooldown.Message)
     }
     else {
         if ($todaySlateNeedsCatchup) {

@@ -270,6 +270,18 @@ def _api_get(
     full_url = f"{url}?{urllib.parse.urlencode(params)}" if params else url
     last_exc = None
     consecutive_403 = 0
+    try:
+        from utils.prizepicks_cdp import datadome_cooldown_active
+
+        _cd_active, _cd_secs = datadome_cooldown_active()
+        if _cd_active:
+            raise RuntimeError(
+                f"HTTP_403_COOLDOWN_ACTIVE: ~{_cd_secs}s left — skipping PrizePicks GET"
+            )
+    except RuntimeError:
+        raise
+    except Exception:
+        pass
     for attempt in range(1, retries + 1):
         try:
             if attempt > 1:

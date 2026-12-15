@@ -25,6 +25,17 @@ if (-not (Test-Path $Daily)) {
 }
 
 Set-Location $Root
+. (Join-Path $Root "scripts\Test-PrizePicksCooldown.ps1")
+$ppCooldown = Get-PrizePicksCooldown -Root $Root
+if ($ppCooldown.Active) {
+    Write-Host ("[DAY-AHEAD] {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
+    $env:PROPORACLE_PP_COOLDOWN_ACTIVE = "1"
+    $env:PROPORACLE_SKIP_LIVE_PAYOUT = "1"
+}
+if ("$($env:PROPORACLE_COOLDOWN_PROBE)".Trim() -eq "1") {
+    Write-Host ("cooldown_probe script=run_daily_day_ahead active={0} message={1}" -f $ppCooldown.Active, $ppCooldown.Message)
+    exit 0
+}
 
 function Get-MainWorktreeRoot {
     param([string]$RepoRoot = $Root)
@@ -178,7 +189,9 @@ $dualTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
 if (-not (Test-Path -LiteralPath $dualTickets)) {
     $dualTickets = Join-Path $Root "ui_runner\data\tickets_latest.json"
 }
-if ((Test-Path -LiteralPath $livePayScript) -and (Test-Path -LiteralPath $dualTickets)) {
+if ($ppCooldown.Active) {
+    Write-Host ("[DAY-AHEAD] payout {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
+} elseif ((Test-Path -LiteralPath $livePayScript) -and (Test-Path -LiteralPath $dualTickets)) {
     Write-Host "[DAY-AHEAD] Live payout CDP Force scrape for slate $SlateDate (night-before initial)..." -ForegroundColor Cyan
     try {
         & pwsh -NoProfile -File $livePayScript -Date $SlateDate -Root $Root -TicketsPath $dualTickets `

@@ -263,6 +263,19 @@ $StartTime = Get-Date
 # -- Paths --------------------------------------------------------------------
 # Script may live at repo root or under scripts\; jobs also need a stable $Root for absolute step8 paths.
 $Root = $PSScriptRoot
+. (Join-Path $Root "scripts\Test-PrizePicksCooldown.ps1")
+$ppCooldown = Get-PrizePicksCooldown -Root $Root
+if ($ppCooldown.Active) {
+    Write-Host $ppCooldown.Message -ForegroundColor Yellow
+    $SkipFetch = $true
+    $SkipLivePayoutCapture = $true
+    $env:PROPORACLE_SKIP_LIVE_PAYOUT = "1"
+    $env:PROPORACLE_PP_COOLDOWN_ACTIVE = "1"
+}
+if ("$($env:PROPORACLE_COOLDOWN_PROBE)".Trim() -eq "1") {
+    Write-Host ("cooldown_probe script=run_pipeline active={0} skip_fetch={1} skip_payout={2} message={3}" -f $ppCooldown.Active, [bool]$SkipFetch, [bool]$SkipLivePayoutCapture, $ppCooldown.Message)
+    exit 0
+}
 if ((Split-Path -Leaf $Root) -eq "scripts") {
     $Root = Split-Path -Parent $Root
 }
@@ -2115,7 +2128,9 @@ function Run-Combined {
                 Write-Host "  [PAYOUT] WARN: run_live_payout_capture.ps1 missing" -ForegroundColor Yellow
             }
         }
-        if ($RunPayoutEngine) {
+        if ($RunPayoutEngine -and $ppCooldown.Active) {
+            Write-Host ("[PAYOUT ENGINE] {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
+        } elseif ($RunPayoutEngine) {
             Write-Host "[PAYOUT ENGINE] Fetching exact multipliers from PrizePicks..." -ForegroundColor Magenta
             try {
                 Push-Location $Root
