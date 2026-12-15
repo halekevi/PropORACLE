@@ -2047,7 +2047,10 @@ function runCalc(){
   const evEl=document.getElementById('r-ev');evEl.textContent=(ev>=0?'+':'')+(ev*100).toFixed(1)+'¢';evEl.className='result-val '+(ev>0.02?'pos':ev<-0.02?'neg':'warn');
   const evSub=document.getElementById('r-ev-sub');evSub.textContent=`${ev>=0?'+':''}$${(ev*stake).toFixed(2)} on $${stake}`;evSub.className=ev>=0?'result-sub pos':'result-sub neg';
   const mn=ms===0?'':ms>0?` Demon(s) boosted base ${bm}x by ${ms.toFixed(0)}% → ${mult}x.`:` Goblin(s) reduced base ${bm}x by ${Math.abs(ms).toFixed(0)}% → ${mult}x.`;
-  document.getElementById('r-notes').innerHTML=`<strong style="color:${ev>=0?'var(--green)':'var(--red)'}">${ev>=0?'✅ POSITIVE EV':'❌ NEGATIVE EV'}</strong> — Your modeled win prob (${(mp*100).toFixed(1)}%) is ${ev>=0?'ABOVE':'BELOW'} the implied prob (${(imp*100).toFixed(1)}%).${mn}`;
+  const evIcon = ev>=0
+    ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'
+    : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  document.getElementById('r-notes').innerHTML=`<strong style="color:${ev>=0?'var(--green)':'var(--red)'}">${evIcon}${ev>=0?'POSITIVE EV':'NEGATIVE EV'}</strong> — Your modeled win prob (${(mp*100).toFixed(1)}%) is ${ev>=0?'ABOVE':'BELOW'} the implied prob (${(imp*100).toFixed(1)}%).${mn}`;
   document.getElementById('calc-results').style.display='block';
   document.getElementById('calc-results').scrollIntoView({behavior:'smooth',block:'nearest'});
 }

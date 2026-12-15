@@ -3061,7 +3061,7 @@ function l10StreakBadgeHtml(p) {
   const oppHits = dir === "UNDER" ? over : under;
   if (streak === "HOT" && sideHits != null) {
     const side = dir === "UNDER" ? "under" : "over";
-    return `<span class="l10-streak-badge l10-hot" title="Last 10 games ${side} today's line">🔥 ${sideHits}/10</span>`;
+    return `<span class="l10-streak-badge l10-hot" title="Last 10 games ${side} today's line"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px"><path d="M12 3c1.5 3 1 5-.2 6.8C14 9 16 10.5 16 14a4 4 0 0 1-8 0c0-2.2 1.2-3.6 2.6-4.7C9.4 7.4 10.2 5.4 12 3z"/></svg>${sideHits}/10</span>`;
   }
   if (streak === "COLD" && oppHits != null) {
     const side = dir === "UNDER" ? "over" : "under";
