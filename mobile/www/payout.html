@@ -2255,7 +2255,7 @@ function runCalc(){
   const evEl=document.getElementById('r-ev');evEl.textContent=(ev>=0?'+':'')+(ev*100).toFixed(1)+'¢';evEl.className='result-val '+(ev>0.02?'pos':ev<-0.02?'neg':'warn');
   const evSub=document.getElementById('r-ev-sub');evSub.textContent=`${ev>=0?'+':''}$${(ev*stake).toFixed(2)} on $${stake}`;evSub.className=ev>=0?'result-sub pos':'result-sub neg';
   const mn=ms===0?'':ms>0?` Demon(s) boosted base ${bm}x by ${ms.toFixed(0)}% → ${mult}x.`:` Goblin(s) reduced base ${bm}x by ${Math.abs(ms).toFixed(0)}% → ${mult}x.`;
-  document.getElementById('r-notes').innerHTML=`<strong style="color:${ev>=0?'var(--green)':'var(--red)'}">${ev>=0?'✅ POSITIVE EV':'❌ NEGATIVE EV'}</strong> — Your modeled win prob (${(mp*100).toFixed(1)}%) is ${ev>=0?'ABOVE':'BELOW'} the implied prob (${(imp*100).toFixed(1)}%).${mn}`;
+  document.getElementById('r-notes').innerHTML=`<strong style="color:${ev>=0?'var(--green)':'var(--red)'}">${ev>=0?'POSITIVE EV':'NEGATIVE EV'}</strong> — Your modeled win prob (${(mp*100).toFixed(1)}%) is ${ev>=0?'ABOVE':'BELOW'} the implied prob (${(imp*100).toFixed(1)}%).${mn}`;
   document.getElementById('calc-results').style.display='block';
   document.getElementById('calc-results').scrollIntoView({behavior:'smooth',block:'nearest'});
 }

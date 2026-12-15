@@ -2399,13 +2399,13 @@ body > nav.snav.glass-card {
     </div>
 
     <div class="sub-header" style="color:var(--green);">
-      🔥 TOP OVERS — LAST 5
+      TOP OVERS — LAST 5
       <span class="sh-line" style="background:rgba(125,255,203,.2);"></span>
     </div>
     <div id="l5-over-grid" class="streak-grid"></div>
 
     <div class="sub-header" style="color:var(--amber);">
-      ❄️ TOP UNDERS — LAST 5
+      TOP UNDERS — LAST 5
       <span class="sh-line" style="background:rgba(255,192,107,.2);"></span>
     </div>
     <div id="l5-under-grid" class="streak-grid" style="margin-bottom:0;"></div>
@@ -2424,13 +2424,13 @@ body > nav.snav.glass-card {
     </div>
 
     <div class="sub-header" style="color:var(--green);">
-      🔥 OVER STREAKS — LAST 10
+      OVER STREAKS — LAST 10
       <span class="sh-line" style="background:rgba(125,255,203,.2);"></span>
     </div>
     <div id="l10-over-grid" class="streak-grid"></div>
 
     <div class="sub-header" style="color:var(--amber);">
-      ❄️ UNDER STREAKS — LAST 10
+      UNDER STREAKS — LAST 10
       <span class="sh-line" style="background:rgba(255,192,107,.2);"></span>
     </div>
     <div id="l10-under-grid" class="streak-grid" style="margin-bottom:0;"></div>
@@ -3065,7 +3065,7 @@ function l10StreakBadgeHtml(p) {
   }
   if (streak === "COLD" && oppHits != null) {
     const side = dir === "UNDER" ? "over" : "under";
-    return `<span class="l10-streak-badge l10-cold" title="Last 10 games ${side} today's line (against pick)">❄️ ${oppHits}/10</span>`;
+    return `<span class="l10-streak-badge l10-cold" title="Last 10 games ${side} today's line (against pick)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px"><path d="M12 3v18M5.5 7.5l13 9M5.5 16.5l13-9"/><circle cx="12" cy="12" r="2.2"/></svg>${oppHits}/10</span>`;
   }
   return "";
 }
@@ -5332,7 +5332,7 @@ function streakCard(p, n) {
   const bc=isOver?"rgba(125,255,203,.3)":"rgba(255,192,107,.3)";
   const pctCol=pct===100?"var(--green)":pct>=80?"var(--amber)":"var(--red)";
   // fire/ice emoji based on streak quality
-  const badge=hits===n?(isOver?"🔥 PERFECT":"❄️ PERFECT"):hits>=(n*0.8)?(isOver?"🔥 HOT":"❄️ COLD"):"";
+  const badge=hits===n?"PERFECT":hits>=(n*0.8)?(isOver?"HOT":"COLD"):"";
   return `
   <div class="streak-card" data-pick-key="${encodeURIComponent(playerSeriesKey(p.player, p.line, p.prop, p.sport))}" style="border-color:${bc};" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.35)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
     <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:${hc};border-radius:3px 0 0 3px;"></div>

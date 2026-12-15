@@ -2474,7 +2474,12 @@ async function injectManualTicketGrades(frame, dateStr) {
           : 'card-pending';
     const resultCls =
       result === 'WIN' || result === 'CASH' ? 'won' : result === 'LOSS' ? 'lost' : 'pending';
-    const resultIcon = result === 'WIN' || result === 'CASH' ? '✅' : result === 'LOSS' ? '❌' : '⏳';
+    const resultIcon =
+      result === 'WIN' || result === 'CASH'
+        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'
+        : result === 'LOSS'
+          ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>'
+          : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v5.2l3.2 1.8"/></svg>';
     const legsHtml = picks
       .map((p, j) => {
         const mark = marks[j] || 'PENDING';
