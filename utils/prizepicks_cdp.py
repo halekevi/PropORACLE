@@ -225,8 +225,19 @@ def fetch_projections_inpage(
     each. Returning the first non-empty URL used to drop FG/FT/2PT markets that
     only exist on the pregame board after Popular/core stats.
     """
+    active, _left = datadome_cooldown_active()
+    if active:
+        return [], [], 403, "datadome-cooldown"
+    # 2–4s page gaps (same band as line_tracker Pace) — 350ms was a burst signature.
+    page_gap_min_ms = 2000
+    page_gap_max_ms = 4000
+    # Playwright evaluate wall: large boards at 2–4s/page exceed the 30s default.
+    try:
+        page.set_default_timeout(10 * 60 * 1000)
+    except Exception:
+        pass
     payload = page.evaluate(
-        """async ({ leagueId, perPage, timeoutMs, maxPages }) => {
+        """async ({ leagueId, perPage, timeoutMs, maxPages, pageGapMinMs, pageGapMaxMs }) => {
             const hdrs = () => ({
                 "accept": "application/json, text/plain, */*",
                 "accept-language": (navigator.languages && navigator.languages.length)
@@ -266,10 +277,17 @@ def fetch_projections_inpage(
             const allIncluded = [];
             let lastStatus = 0;
             let lastUrl = '';
+            let requestCount = 0;
             // Pregame first: FG Made/Attempted, FT, 2PT live on in_game=false.
             const flags = ["false", "true"];
             for (const inGame of flags) {
                 for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
+                    if (requestCount > 0) {
+                        const span = Math.max(0, Number(pageGapMaxMs) - Number(pageGapMinMs));
+                        const gap = Number(pageGapMinMs) + Math.floor(Math.random() * (span + 1));
+                        await sleep(gap);
+                    }
+                    requestCount += 1;
                     const url = `https://api.prizepicks.com/projections?league_id=${leagueId}`
                         + `&per_page=${perPage}&single_stat=true&in_game=${inGame}`
                         + `&game_mode=pickem&page=${pageNum}&page[number]=${pageNum}`
@@ -294,7 +312,6 @@ def fetch_projections_inpage(
                     for (const obj of included) allIncluded.push(obj);
                     if (data.length === 0 || added === 0) break;
                     if (data.length < perPage) break;
-                    await sleep(350);
                 }
             }
             return { data: allData, included: allIncluded, status: lastStatus || (allData.length ? 200 : 0), url: lastUrl };
@@ -304,12 +321,16 @@ def fetch_projections_inpage(
             "perPage": int(per_page),
             "timeoutMs": int(request_timeout_ms),
             "maxPages": int(max_pages),
+            "pageGapMinMs": int(page_gap_min_ms),
+            "pageGapMaxMs": int(page_gap_max_ms),
         },
     )
     data = list((payload or {}).get("data") or [])
     included = list((payload or {}).get("included") or [])
     status = int((payload or {}).get("status") or 0)
     url = str((payload or {}).get("url") or "")
+    if status in (401, 403, 429):
+        mark_datadome_cooldown(minutes=240)
     return data, included, status, url
 
 
@@ -371,6 +392,8 @@ def fetch_league_projection_counts_inpage(page: Any) -> dict[str, int]:
         print(f"  [leagues] count lookup failed ({type(exc).__name__}: {exc}) — fetching every board")
         return {}
     status = int((raw or {}).get("status") or 0)
+    if status in (401, 403, 429):
+        mark_datadome_cooldown(minutes=240)
     counts = projection_counts_from_leagues_payload((raw or {}).get("body"))
     if status != 200 or not counts or not any(n > 0 for n in counts.values()):
         print(f"  [leagues] count lookup status={status} leagues={len(counts)} — fetching every board")
@@ -519,7 +542,11 @@ def session_fetch_projections(
             opened_new = True
             print("  [playwright] launched Chromium for PrizePicks board fetch")
 
-        page.set_default_timeout(max(30_000, int(request_timeout_ms) + 5_000))
+        # 2–4s page gaps need a long evaluate wall — 30s cuts mid-board on large leagues.
+        _board_eval_timeout_ms = 10 * 60 * 1000
+        page.set_default_timeout(
+            max(_board_eval_timeout_ms, int(request_timeout_ms) + 5_000)
+        )
         raise_if_datadome_blocked(page)
 
         if not cdp_board_ready(page, lid):

@@ -110,7 +110,8 @@ param(
     # Intentionally no-op here; ticket quality warnings are handled inside downstream scripts.
     [switch]$DQWarnOnly,
     # Seconds between parallel sport Start-Job launches (reduces PrizePicks stampede). 0 disables.
-    # Default 20; override with -FetchStaggerSeconds or env PROPORACLE_FETCH_STAGGER_SEC.
+    # Default: random 180–300s (3–5 min). Override with -FetchStaggerSeconds or env PROPORACLE_FETCH_STAGGER_SEC.
+    # Set PROPORACLE_FETCH_STAGGER_SEC=min-max (e.g. 180-300) for a random range, or a single int.
     [int]$FetchStaggerSeconds = -1,
     [switch]$NoFetchStagger,
     # Chrome CDP URL for WNBA step1 (PrizePicks); parallel WNBA job receives this explicitly (env may not propagate).
@@ -125,25 +126,39 @@ $ErrorActionPreference = "Continue"
 $script:CombinedRanThisSession = $false
 
 # Parallel step1 stagger: avoid all sports hitting PrizePicks at once.
+# Default 3–5 minutes (was 20s — too bursty for DataDome when many sports launch).
+$script:FetchStaggerMinSec = 180
+$script:FetchStaggerMaxSec = 300
 if ($NoFetchStagger) {
     $FetchStaggerSeconds = 0
 } elseif ($FetchStaggerSeconds -lt 0) {
     $envStagger = "$($env:PROPORACLE_FETCH_STAGGER_SEC)".Trim()
-    if ($envStagger -match '^\d+$') {
+    if ($envStagger -match '^(\d+)\s*-\s*(\d+)$') {
+        $script:FetchStaggerMinSec = [Math]::Min([int]$Matches[1], [int]$Matches[2])
+        $script:FetchStaggerMaxSec = [Math]::Max([int]$Matches[1], [int]$Matches[2])
+        $FetchStaggerSeconds = -2  # sentinel: randomize each Wait-FetchStagger call
+    } elseif ($envStagger -match '^\d+$') {
         $FetchStaggerSeconds = [int]$envStagger
     } else {
-        $FetchStaggerSeconds = 20
+        $FetchStaggerSeconds = -2  # random 180–300 each gap
     }
 }
 $script:FetchJobsStarted = 0
 function Wait-FetchStagger {
-    if ($SkipFetch -or $FetchStaggerSeconds -le 0) {
+    if ($SkipFetch -or $FetchStaggerSeconds -eq 0) {
         $script:FetchJobsStarted++
         return
     }
     if ($script:FetchJobsStarted -gt 0) {
-        Write-Host "  [fetch-stagger] pausing ${FetchStaggerSeconds}s before next sport job..." -ForegroundColor DarkCyan
-        Start-Sleep -Seconds $FetchStaggerSeconds
+        $pauseSec = $FetchStaggerSeconds
+        if ($FetchStaggerSeconds -lt 0) {
+            $lo = [int]$script:FetchStaggerMinSec
+            $hi = [int]$script:FetchStaggerMaxSec
+            if ($hi -lt $lo) { $hi = $lo }
+            $pauseSec = Get-Random -Minimum $lo -Maximum ($hi + 1)
+        }
+        Write-Host "  [fetch-stagger] pausing ${pauseSec}s before next sport job..." -ForegroundColor DarkCyan
+        Start-Sleep -Seconds $pauseSec
     }
     $script:FetchJobsStarted++
 }

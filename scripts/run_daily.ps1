@@ -1150,7 +1150,78 @@ if (Test-Path -LiteralPath $InjuriesPs1) {
 # =============================================================================
 # STEP C — Full pipeline for today
 # =============================================================================
+# Hold refresh.lock for the entire PrizePicks fetch phase (C0a → pipeline step1s)
+# so Line Tracker Pace / other Daily windows see a live PID and make 0 PP calls.
+$script:DailyRefreshLock = Join-Path $Root "data\cache\refresh.lock"
+$script:DailyRefreshLockHeld = $false
+function Get-DailyRefreshLockInfo {
+    if (-not (Test-Path -LiteralPath $script:DailyRefreshLock)) { return $null }
+    $lockAge = (Get-Date) - (Get-Item -LiteralPath $script:DailyRefreshLock).LastWriteTime
+    $lockContent = (Get-Content -LiteralPath $script:DailyRefreshLock -ErrorAction SilentlyContinue | Select-Object -First 1)
+    if (-not $lockContent) { $lockContent = "<unknown owner>" }
+    $lockPid = $null
+    if ("$lockContent" -match 'PID\s+(\d+)') { $lockPid = [int]$Matches[1] }
+    $lockPidAlive = $false
+    if ($lockPid) {
+        $lockPidAlive = $null -ne (Get-Process -Id $lockPid -ErrorAction SilentlyContinue)
+    }
+    return @{
+        Content = "$lockContent"
+        Pid     = $lockPid
+        Alive   = $lockPidAlive
+        AgeMin  = [int]$lockAge.TotalMinutes
+    }
+}
+function Acquire-DailyRefreshLock {
+    param([string]$Label = "Daily")
+    $info = Get-DailyRefreshLockInfo
+    if ($info -and $info.Alive -and $info.Pid -ne $PID) {
+        Write-Host ("[DAILY] refresh.lock held by live owner — skipping PrizePicks fetch ({0}, age {1} min)" -f $info.Content, $info.AgeMin) -ForegroundColor Yellow
+        Write-Log ("STEP C - refresh.lock BUSY: {0} (ageMin={1}) — SkipFetch" -f $info.Content, $info.AgeMin)
+        return $false
+    }
+    if ($info -and -not $info.Alive) {
+        Write-Host ("[DAILY] Clearing stale refresh.lock ({0})" -f $info.Content) -ForegroundColor DarkYellow
+        Remove-Item -LiteralPath $script:DailyRefreshLock -Force -ErrorAction SilentlyContinue
+    }
+    $lockDir = Split-Path -Parent $script:DailyRefreshLock
+    if (-not (Test-Path -LiteralPath $lockDir)) {
+        New-Item -ItemType Directory -Path $lockDir -Force | Out-Null
+    }
+    $lockContent = "{0} | PID {1} | {2}" -f $Label, $PID, (Get-Date -Format "yyyy-MM-dd HH:mm:ss")
+    Set-Content -LiteralPath $script:DailyRefreshLock -Value $lockContent -Encoding utf8
+    $script:DailyRefreshLockHeld = $true
+    Write-Host "[DAILY] refresh.lock acquired: $lockContent" -ForegroundColor DarkGray
+    Write-Log "STEP C - refresh.lock ACQUIRED: $lockContent"
+    return $true
+}
+function Release-DailyRefreshLock {
+    if (-not $script:DailyRefreshLockHeld) { return }
+    if (-not (Test-Path -LiteralPath $script:DailyRefreshLock)) {
+        $script:DailyRefreshLockHeld = $false
+        return
+    }
+    try {
+        $cur = (Get-Content -LiteralPath $script:DailyRefreshLock -ErrorAction SilentlyContinue | Select-Object -First 1)
+        if ("$cur" -match "PID\s+$PID\b") {
+            Remove-Item -LiteralPath $script:DailyRefreshLock -Force -ErrorAction SilentlyContinue
+            Write-Log "STEP C - refresh.lock RELEASED (PID $PID)"
+        }
+    } catch { }
+    $script:DailyRefreshLockHeld = $false
+}
+
 if (-not $SkipPipeline) {
+    try {
+    $dailyLockLabel = if ("$($env:PROPORACLE_BET_WINDOW)".Trim()) { "Daily $($env:PROPORACLE_BET_WINDOW)" } else { "Daily" }
+    if (-not $SkipFetch -and -not $script:PpCooldownActive) {
+        if (-not (Acquire-DailyRefreshLock -Label $dailyLockLabel)) {
+            $SkipFetch = $true
+            $env:PROPORACLE_SKIP_LIVE_PAYOUT = "1"
+            Write-Host "[DAILY] Continuing with -SkipFetch (existing boards only) so we do not overlap another PP fetch." -ForegroundColor Yellow
+        }
+    }
+
     # STEP C0a — PrizePicks Chrome CDP warmup (MLB board). One human captcha solve keeps session warm all day.
     if ($script:PpCooldownActive) {
         Write-Host ("  [C0a] {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
@@ -1477,6 +1548,10 @@ if (-not $SkipPipeline) {
     }
     finally {
         Pop-Location
+    }
+    } # end try (Daily refresh.lock scope)
+    finally {
+        Release-DailyRefreshLock
     }
 }
 else {
