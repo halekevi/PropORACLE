@@ -43,11 +43,55 @@ def allow_pp_navigate() -> bool:
     return _env_flag("PROPORACLE_PP_ALLOW_NAVIGATE", False)
 
 
+def _repo_root() -> Path:
+    return Path(__file__).resolve().parents[1]
+
+
 def _datadome_cooldown_path() -> Path:
-    return Path(__file__).resolve().parents[1] / "data" / "cache" / "pp_datadome_cooldown.stamp"
+    return _repo_root() / "data" / "cache" / "pp_datadome_cooldown.stamp"
 
 
-def mark_datadome_cooldown(*, minutes: int = 240) -> None:
+def refresh_lock_path() -> Path:
+    return _repo_root() / "data" / "cache" / "refresh.lock"
+
+
+class PrizePicksFetchBlocked(RuntimeError):
+    """Raised when cooldown or refresh.lock forbids any PrizePicks call."""
+
+
+def log_pp_403(
+    *,
+    sport: str = "",
+    league_id: str | int | None = None,
+    path: str = "",
+    status: int = 403,
+    requests_before: int | None = None,
+    detail: str = "",
+) -> None:
+    """Append one 403/block event for weekly soft-pull analysis."""
+    import json
+    from datetime import datetime, timezone
+
+    log_path = _repo_root() / "data" / "reports" / "pp_403_log.jsonl"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    rec = {
+        "ts": datetime.now(timezone.utc).isoformat(),
+        "sport": str(sport or ""),
+        "league_id": str(league_id) if league_id is not None else "",
+        "path": str(path or ""),
+        "status": int(status),
+        "requests_before": requests_before,
+        "detail": str(detail or "")[:400],
+    }
+    with log_path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    print(
+        f"  [PP-403] sport={rec['sport'] or '?'} status={status} "
+        f"requests_before={requests_before} path={path or '-'}"
+    )
+
+
+def mark_datadome_cooldown(*, minutes: int = 240, sport: str = "", detail: str = "") -> None:
     """Stop further PP pulls from this machine for a while after a block.
 
     Default is hours, not minutes: retries and TLS-profile rotation after a
@@ -58,6 +102,10 @@ def mark_datadome_cooldown(*, minutes: int = 240) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     until = time.time() + max(5, int(minutes)) * 60
     path.write_text(str(until), encoding="utf-8")
+    try:
+        log_pp_403(sport=sport, status=403, detail=detail or f"cooldown_{minutes}m")
+    except Exception:
+        pass
     print(
         f"  [DataDome] cooldown {minutes}m — other sports should skip PP pulls "
         f"(stamp {path})"
@@ -91,18 +139,201 @@ def datadome_cooldown_active() -> tuple[bool, int]:
     return True, left
 
 
-def assert_not_in_datadome_cooldown() -> None:
+def _pid_alive(pid: int) -> bool:
+    if pid <= 0:
+        return False
+    if os.name == "nt":
+        import ctypes
+
+        handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid))
+        if handle:
+            ctypes.windll.kernel32.CloseHandle(handle)
+            return True
+        return False
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except OSError:
+        return False
+
+
+def _win_parent_map() -> dict[int, int]:
+    """pid -> parent_pid on Windows (empty on failure / non-Windows)."""
+    if os.name != "nt":
+        return {}
+    import ctypes
+    from ctypes import wintypes
+
+    TH32CS_SNAPPROCESS = 0x00000002
+
+    class PROCESSENTRY32W(ctypes.Structure):
+        _fields_ = [
+            ("dwSize", wintypes.DWORD),
+            ("cntUsage", wintypes.DWORD),
+            ("th32ProcessID", wintypes.DWORD),
+            ("th32DefaultHeapID", ctypes.POINTER(wintypes.ULONG)),
+            ("th32ModuleID", wintypes.DWORD),
+            ("cntThreads", wintypes.DWORD),
+            ("th32ParentProcessID", wintypes.DWORD),
+            ("pcPriClassBase", ctypes.c_long),
+            ("dwFlags", wintypes.DWORD),
+            ("szExeFile", wintypes.WCHAR * 260),
+        ]
+
+    kernel32 = ctypes.windll.kernel32
+    snap = kernel32.CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)
+    if snap == -1:
+        return {}
+    out: dict[int, int] = {}
+    try:
+        entry = PROCESSENTRY32W()
+        entry.dwSize = ctypes.sizeof(PROCESSENTRY32W)
+        if not kernel32.Process32FirstW(snap, ctypes.byref(entry)):
+            return {}
+        while True:
+            out[int(entry.th32ProcessID)] = int(entry.th32ParentProcessID)
+            if not kernel32.Process32NextW(snap, ctypes.byref(entry)):
+                break
+    finally:
+        kernel32.CloseHandle(snap)
+    return out
+
+
+def _ancestor_pids(pid: int) -> set[int]:
+    """Self + parents (best-effort)."""
+    tree = {int(pid)}
+    if os.name == "nt":
+        parents = _win_parent_map()
+        cur = int(pid)
+        for _ in range(64):
+            parent = parents.get(cur)
+            if not parent or parent in tree or parent <= 0:
+                break
+            tree.add(parent)
+            cur = parent
+        return tree
+    # POSIX: walk /proc
+    cur = int(pid)
+    for _ in range(64):
+        try:
+            status = Path(f"/proc/{cur}/status").read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            break
+        parent = None
+        for line in status.splitlines():
+            if line.startswith("PPid:"):
+                try:
+                    parent = int(line.split(":", 1)[1].strip())
+                except ValueError:
+                    parent = None
+                break
+        if not parent or parent in tree or parent <= 0:
+            break
+        tree.add(parent)
+        cur = parent
+    return tree
+
+
+def _parse_lock_pid(text: str) -> int | None:
+    tokens = text.replace(",", " ").split()
+    for i, tok in enumerate(tokens):
+        up = tok.upper()
+        if up.startswith("PID") and i + 1 < len(tokens):
+            digits = "".join(ch for ch in tokens[i + 1] if ch.isdigit())
+            if digits:
+                return int(digits)
+        if up.startswith("PID"):
+            digits = "".join(ch for ch in tok if ch.isdigit())
+            if digits:
+                return int(digits)
+    for tok in tokens:
+        if tok.isdigit():
+            return int(tok)
+    return None
+
+
+def refresh_lock_block_reason(*, caller_pid: int | None = None) -> str:
+    """Empty string if fetch is allowed; otherwise a human reason to abort.
+
+    Allows: no lock, stale/dead PID, or lock owned by this PID / an ancestor
+    in the same process tree (Daily → child pipeline → step1).
+    """
+    path = refresh_lock_path()
+    if not path.is_file():
+        return ""
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace").strip()
+    except OSError:
+        return "refresh.lock unreadable"
+    if not text:
+        return ""
+    lock_pid = _parse_lock_pid(text)
+    if lock_pid is None:
+        # No PID → treat as busy if file is recent-ish; still block to be safe.
+        return text or "refresh.lock present"
+    if not _pid_alive(lock_pid):
+        return ""
+    me = int(caller_pid if caller_pid is not None else os.getpid())
+    if lock_pid == me or lock_pid in _ancestor_pids(me) or me in _ancestor_pids(lock_pid):
+        return ""
+    return text
+
+
+def prizepicks_fetch_gate_status(*, caller_pid: int | None = None) -> dict[str, Any]:
+    """Machine-readable cooldown + refresh.lock gate (0 network calls)."""
     active, left = datadome_cooldown_active()
+    lock_reason = refresh_lock_block_reason(caller_pid=caller_pid)
+    ok = (not active) and (not lock_reason)
+    reason = ""
     if active:
-        raise RuntimeError(
+        reason = f"datadome_cooldown (~{left}s left)"
+    elif lock_reason:
+        reason = f"refresh.lock held ({lock_reason})"
+    return {
+        "ok": ok,
+        "reason": reason,
+        "cooldown_active": active,
+        "cooldown_seconds_left": left,
+        "lock_blocked": bool(lock_reason),
+        "lock_reason": lock_reason,
+        "stamp_path": str(_datadome_cooldown_path()),
+        "lock_path": str(refresh_lock_path()),
+    }
+
+
+def assert_prizepicks_fetch_allowed(*, caller_pid: int | None = None) -> None:
+    """Central pre-fetch gate: cooldown stamp + refresh.lock (process-tree aware).
+
+    Call before ANY PrizePicks HTTP or CDP request. Raises PrizePicksFetchBlocked
+    with 0 network calls when blocked.
+    """
+    status = prizepicks_fetch_gate_status(caller_pid=caller_pid)
+    if status["ok"]:
+        return
+    if status["cooldown_active"]:
+        left = int(status["cooldown_seconds_left"] or 0)
+        raise PrizePicksFetchBlocked(
             f"DataDome cooldown active ({left}s left). "
             "Solve 'Access is temporarily restricted' in Chrome, then delete "
             "data/cache/pp_datadome_cooldown.stamp or wait it out."
         )
+    raise PrizePicksFetchBlocked(
+        f"refresh.lock held by another live process — skipping PrizePicks "
+        f"({status['lock_reason']})"
+    )
 
 
-def page_looks_datadome_blocked(page: Any) -> bool:
-    """True when the human 'Access is temporarily restricted' interstitial is up."""
+def assert_not_in_datadome_cooldown() -> None:
+    """Back-compat alias — full fetch gate (cooldown + lock)."""
+    assert_prizepicks_fetch_allowed()
+
+
+def page_looks_datadome_blocked(page: Any, *, check_timeout_ms: int = 2500) -> bool:
+    """True when captcha / 'Access is temporarily restricted' is up.
+
+    Uses a short per-check timeout so geo.captcha-delivery.com never hangs a
+    20-minute board evaluate.
+    """
     try:
         url = (page.url or "").lower()
     except Exception:
@@ -112,30 +343,67 @@ def page_looks_datadome_blocked(page: Any) -> bool:
     except Exception:
         title = ""
     blob = f"{url} {title}"
-    if "access is temporarily restricted" in blob or "datadome" in blob:
+    if (
+        "access is temporarily restricted" in blob
+        or "datadome" in blob
+        or "geo.captcha-delivery.com" in blob
+        or "captcha-delivery.com" in blob
+    ):
         return True
+    # Frame URLs (DataDome often injects captcha iframe while /board stays in the bar).
     try:
+        for frame in list(getattr(page, "frames", []) or []):
+            try:
+                fu = (frame.url or "").lower()
+            except Exception:
+                continue
+            if "geo.captcha-delivery.com" in fu or "captcha-delivery.com" in fu:
+                return True
+    except Exception:
+        pass
+    prev_timeout = None
+    try:
+        prev_timeout = getattr(page, "timeout", None)
+    except Exception:
+        prev_timeout = None
+    try:
+        try:
+            page.set_default_timeout(int(check_timeout_ms))
+        except Exception:
+            pass
         # Cheap DOM sniff — avoid full content() on huge boards.
         txt = page.evaluate(
             """() => {
               const t = (document.body && document.body.innerText) || '';
-              return t.slice(0, 800).toLowerCase();
+              const html = (document.body && document.body.innerHTML) || '';
+              return (t + ' ' + html).slice(0, 2000).toLowerCase();
             }"""
         )
     except Exception:
         return False
+    finally:
+        try:
+            if prev_timeout:
+                page.set_default_timeout(int(prev_timeout))
+            else:
+                page.set_default_timeout(10 * 60 * 1000)
+        except Exception:
+            pass
+    blob2 = str(txt)
     return (
-        "access is temporarily restricted" in str(txt)
-        or "unusual activity from your device" in str(txt)
-        or "automated (bot) activity" in str(txt)
+        "access is temporarily restricted" in blob2
+        or "unusual activity from your device" in blob2
+        or "automated (bot) activity" in blob2
+        or "geo.captcha-delivery.com" in blob2
+        or "captcha-delivery.com" in blob2
     )
 
 
-def raise_if_datadome_blocked(page: Any) -> None:
-    if page_looks_datadome_blocked(page):
+def raise_if_datadome_blocked(page: Any, *, check_timeout_ms: int = 2500) -> None:
+    if page_looks_datadome_blocked(page, check_timeout_ms=check_timeout_ms):
         mark_datadome_cooldown(minutes=240)
-        raise RuntimeError(
-            "DataDome: Access is temporarily restricted on the PrizePicks tab. "
+        raise PrizePicksFetchBlocked(
+            "DataDome: captcha / Access is temporarily restricted on the PrizePicks tab. "
             "Stop navigating/league-hopping. Solve the challenge manually in Chrome, "
             "keep one /board tab open, then retry after the cooldown."
         )
@@ -225,8 +493,27 @@ def fetch_projections_inpage(
     each. Returning the first non-empty URL used to drop FG/FT/2PT markets that
     only exist on the pregame board after Popular/core stats.
     """
+    try:
+        assert_prizepicks_fetch_allowed()
+    except PrizePicksFetchBlocked as exc:
+        print(f"  [PP gate] {exc}")
+        return [], [], 403, "datadome-cooldown"
+    # Instant captcha abort (short timeout) before any long board evaluate.
+    try:
+        raise_if_datadome_blocked(page, check_timeout_ms=2500)
+    except PrizePicksFetchBlocked as exc:
+        print(f"  [PP gate] {exc}")
+        return [], [], 403, "datadome-captcha"
+    # 2–4s page gaps (same band as line_tracker Pace) — 350ms was a burst signature.
+    page_gap_min_ms = 2000
+    page_gap_max_ms = 4000
+    # Playwright evaluate wall: large boards at 2–4s/page exceed the 30s default.
+    try:
+        page.set_default_timeout(10 * 60 * 1000)
+    except Exception:
+        pass
     payload = page.evaluate(
-        """async ({ leagueId, perPage, timeoutMs, maxPages }) => {
+        """async ({ leagueId, perPage, timeoutMs, maxPages, pageGapMinMs, pageGapMaxMs }) => {
             const hdrs = () => ({
                 "accept": "application/json, text/plain, */*",
                 "accept-language": (navigator.languages && navigator.languages.length)
@@ -266,10 +553,17 @@ def fetch_projections_inpage(
             const allIncluded = [];
             let lastStatus = 0;
             let lastUrl = '';
+            let requestCount = 0;
             // Pregame first: FG Made/Attempted, FT, 2PT live on in_game=false.
             const flags = ["false", "true"];
             for (const inGame of flags) {
                 for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
+                    if (requestCount > 0) {
+                        const span = Math.max(0, Number(pageGapMaxMs) - Number(pageGapMinMs));
+                        const gap = Number(pageGapMinMs) + Math.floor(Math.random() * (span + 1));
+                        await sleep(gap);
+                    }
+                    requestCount += 1;
                     const url = `https://api.prizepicks.com/projections?league_id=${leagueId}`
                         + `&per_page=${perPage}&single_stat=true&in_game=${inGame}`
                         + `&game_mode=pickem&page=${pageNum}&page[number]=${pageNum}`
@@ -294,7 +588,6 @@ def fetch_projections_inpage(
                     for (const obj of included) allIncluded.push(obj);
                     if (data.length === 0 || added === 0) break;
                     if (data.length < perPage) break;
-                    await sleep(350);
                 }
             }
             return { data: allData, included: allIncluded, status: lastStatus || (allData.length ? 200 : 0), url: lastUrl };
@@ -304,12 +597,26 @@ def fetch_projections_inpage(
             "perPage": int(per_page),
             "timeoutMs": int(request_timeout_ms),
             "maxPages": int(max_pages),
+            "pageGapMinMs": int(page_gap_min_ms),
+            "pageGapMaxMs": int(page_gap_max_ms),
         },
     )
     data = list((payload or {}).get("data") or [])
     included = list((payload or {}).get("included") or [])
     status = int((payload or {}).get("status") or 0)
     url = str((payload or {}).get("url") or "")
+    if status in (401, 403, 429):
+        try:
+            log_pp_403(
+                league_id=league_id,
+                path=url,
+                status=status,
+                requests_before=None,
+                detail="inpage_projections",
+            )
+        except Exception:
+            pass
+        mark_datadome_cooldown(minutes=240, detail=f"inpage_status_{status}_league_{league_id}")
     return data, included, status, url
 
 
@@ -371,6 +678,8 @@ def fetch_league_projection_counts_inpage(page: Any) -> dict[str, int]:
         print(f"  [leagues] count lookup failed ({type(exc).__name__}: {exc}) — fetching every board")
         return {}
     status = int((raw or {}).get("status") or 0)
+    if status in (401, 403, 429):
+        mark_datadome_cooldown(minutes=240)
     counts = projection_counts_from_leagues_payload((raw or {}).get("body"))
     if status != 200 or not counts or not any(n > 0 for n in counts.values()):
         print(f"  [leagues] count lookup status={status} leagues={len(counts)} — fetching every board")
@@ -486,7 +795,7 @@ def session_fetch_projections(
     if not cdp and not playwright:
         raise ValueError("session_fetch_projections requires cdp_url or playwright=True")
 
-    assert_not_in_datadome_cooldown()
+    assert_prizepicks_fetch_allowed()
 
     with sync_playwright() as p:
         opened_new = False
@@ -519,7 +828,11 @@ def session_fetch_projections(
             opened_new = True
             print("  [playwright] launched Chromium for PrizePicks board fetch")
 
-        page.set_default_timeout(max(30_000, int(request_timeout_ms) + 5_000))
+        # 2–4s page gaps need a long evaluate wall — 30s cuts mid-board on large leagues.
+        _board_eval_timeout_ms = 10 * 60 * 1000
+        page.set_default_timeout(
+            max(_board_eval_timeout_ms, int(request_timeout_ms) + 5_000)
+        )
         raise_if_datadome_blocked(page)
 
         if not cdp_board_ready(page, lid):

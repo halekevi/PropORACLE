@@ -110,7 +110,8 @@ param(
     # Intentionally no-op here; ticket quality warnings are handled inside downstream scripts.
     [switch]$DQWarnOnly,
     # Seconds between parallel sport Start-Job launches (reduces PrizePicks stampede). 0 disables.
-    # Default 20; override with -FetchStaggerSeconds or env PROPORACLE_FETCH_STAGGER_SEC.
+    # Default: random 180–300s (3–5 min). Override with -FetchStaggerSeconds or env PROPORACLE_FETCH_STAGGER_SEC.
+    # Set PROPORACLE_FETCH_STAGGER_SEC=min-max (e.g. 180-300) for a random range, or a single int.
     [int]$FetchStaggerSeconds = -1,
     [switch]$NoFetchStagger,
     # Chrome CDP URL for WNBA step1 (PrizePicks); parallel WNBA job receives this explicitly (env may not propagate).
@@ -125,25 +126,39 @@ $ErrorActionPreference = "Continue"
 $script:CombinedRanThisSession = $false
 
 # Parallel step1 stagger: avoid all sports hitting PrizePicks at once.
+# Default 3–5 minutes (was 20s — too bursty for DataDome when many sports launch).
+$script:FetchStaggerMinSec = 180
+$script:FetchStaggerMaxSec = 300
 if ($NoFetchStagger) {
     $FetchStaggerSeconds = 0
 } elseif ($FetchStaggerSeconds -lt 0) {
     $envStagger = "$($env:PROPORACLE_FETCH_STAGGER_SEC)".Trim()
-    if ($envStagger -match '^\d+$') {
+    if ($envStagger -match '^(\d+)\s*-\s*(\d+)$') {
+        $script:FetchStaggerMinSec = [Math]::Min([int]$Matches[1], [int]$Matches[2])
+        $script:FetchStaggerMaxSec = [Math]::Max([int]$Matches[1], [int]$Matches[2])
+        $FetchStaggerSeconds = -2  # sentinel: randomize each Wait-FetchStagger call
+    } elseif ($envStagger -match '^\d+$') {
         $FetchStaggerSeconds = [int]$envStagger
     } else {
-        $FetchStaggerSeconds = 20
+        $FetchStaggerSeconds = -2  # random 180–300 each gap
     }
 }
 $script:FetchJobsStarted = 0
 function Wait-FetchStagger {
-    if ($SkipFetch -or $FetchStaggerSeconds -le 0) {
+    if ($SkipFetch -or $FetchStaggerSeconds -eq 0) {
         $script:FetchJobsStarted++
         return
     }
     if ($script:FetchJobsStarted -gt 0) {
-        Write-Host "  [fetch-stagger] pausing ${FetchStaggerSeconds}s before next sport job..." -ForegroundColor DarkCyan
-        Start-Sleep -Seconds $FetchStaggerSeconds
+        $pauseSec = $FetchStaggerSeconds
+        if ($FetchStaggerSeconds -lt 0) {
+            $lo = [int]$script:FetchStaggerMinSec
+            $hi = [int]$script:FetchStaggerMaxSec
+            if ($hi -lt $lo) { $hi = $lo }
+            $pauseSec = Get-Random -Minimum $lo -Maximum ($hi + 1)
+        }
+        Write-Host "  [fetch-stagger] pausing ${pauseSec}s before next sport job..." -ForegroundColor DarkCyan
+        Start-Sleep -Seconds $pauseSec
     }
     $script:FetchJobsStarted++
 }
@@ -2002,9 +2017,10 @@ function Run-Combined {
         $ticketStarts = [int]$env:PROPORACLE_TICKET_GEN_STARTS
     }
     Write-Host "  [combined] ticket-gen-starts=$ticketStarts" -ForegroundColor DarkGray
-    # --allow-cross-date-fallback is tennis/soccer overnight only (capped at 3 days
-    # in combined_slate_tickets). It must not load March CBB / May WNBA / May NBA1Q.
-    $CombinedArgs += " --date $Date --tennis-date $TennisDate --soccer-date $Date --wnba-date $WnbaMlbExtraDate --mlb-date $WnbaMlbExtraDate --allow-cross-date-fallback --output `"$CombinedOut`" --tiers A,B --min-hit-rate 0.65 --min-edge -0.25 --max-tickets 15 --max-ticket-legs 4 --ticket-gen-starts $ticketStarts --nba-structured-variants 8 --ticket-candidate-sort l5_gap --prioritize-ticket-hit --write-web --merge-web-latest --web-outdir `"$WebOutDir`" --max-legs 4 --min-leg-prob 0.62"
+    # Strict slate date only. Tennis uses --tennis-date (ET today+2 window inside
+    # tennis loaders); soccer uses --soccer-date. Do NOT pass
+    # --allow-cross-date-fallback — that pulled prior-day NFL/CBB/CFB onto /tickets.
+    $CombinedArgs += " --date $Date --tennis-date $TennisDate --soccer-date $Date --wnba-date $WnbaMlbExtraDate --mlb-date $WnbaMlbExtraDate --output `"$CombinedOut`" --tiers A,B --min-hit-rate 0.65 --min-edge -0.25 --max-tickets 15 --max-ticket-legs 4 --ticket-gen-starts $ticketStarts --nba-structured-variants 8 --ticket-candidate-sort l5_gap --prioritize-ticket-hit --write-web --merge-web-latest --web-outdir `"$WebOutDir`" --max-legs 4 --min-leg-prob 0.62"
     $middayRebuild = ($TicketGenStarts -gt 0 -and $TicketGenStarts -le 32)
     $skipWinRate = $middayRebuild -or ("$($env:SKIP_TICKET_SIDECARS)".Trim() -in @("1", "true", "yes"))
     if ($skipWinRate) {
@@ -3720,8 +3736,13 @@ $NHLJob = Start-Job -ScriptBlock {
     } else {
         Write-Output "[NHL1P] Skipping step1 fetch"
     }
+    if (-not $ok) {
+        Write-Output "[NHL] Step1 fetch FAILED — not no_slate."
+        return $false
+    }
     if ($ok -and (Test-Step1NoSlate-Job -CsvPath $nhlStep1)) {
         Write-Output "[NHL] No slate today — skipping steps 2-8."
+        Write-Step1FetchStatus -OutputPath $nhlStep1 -Status no_slate -SportLabel "NHL" -Reason "empty_after_ok_fetch" -PipelineDate $Date
         Clear-NHLGeneratedOutputs-Job -BaseDir $NHLRunOutDir
         return $true
     }
@@ -3840,8 +3861,13 @@ $SoccerJob = Start-Job -ScriptBlock {
                 -HttpArgs @("--output", $soccerStep1, "--date", $Date, "--include-tomorrow")
         }
     } else { Write-Output "[Soccer] Skipping step1 fetch" }
+    if (-not $ok) {
+        Write-Output "[Soccer] Step1 fetch FAILED — not no_slate."
+        return $false
+    }
     if ($ok -and (Test-Step1NoSlate-Job -CsvPath $soccerStep1)) {
         Write-Output "[Soccer] No slate today — skipping steps 2-8."
+        Write-Step1FetchStatus -OutputPath $soccerStep1 -Status no_slate -SportLabel "Soccer" -Reason "empty_after_ok_fetch" -PipelineDate $Date
         Clear-SoccerGeneratedOutputs-Job -BaseDir $SoccerRunOutDir
         return $true
     }
@@ -4542,42 +4568,93 @@ foreach ($job in $failedJobs) {
 $NBASuccess    = if ($NBAOffSeason) { $true } else { Test-Path (Join-Path $NBARunOutDir "step8_all_direction_clean.xlsx") }
 $CBBSuccess    = if (-not $CBB_PARALLEL_ACTIVE) { $true } else { Test-Path (Join-Path $CBBRunOutDir "step6_ranked_cbb.xlsx") }
 $cbbNoSlate = $false
-if ($CBB_PARALLEL_ACTIVE -and -not $CBBSuccess -and (Test-Step1NoSlate -CsvPath (Join-Path $CBBRunOutDir "step1_cbb.csv") -TargetDate $Date)) {
-    Write-Host "  [CBB] no slate for $Date — not a failure." -ForegroundColor DarkGray
-    $CBBSuccess = $true
-    $cbbNoSlate = $true
+$cbbStep1Csv = Join-Path $CBBRunOutDir "step1_cbb.csv"
+$cbbFetchSt = Read-Step1FetchStatus -OutputPathOrDir $cbbStep1Csv
+if ($CBB_PARALLEL_ACTIVE -and -not $CBBSuccess) {
+    if ($null -ne $cbbFetchSt -and "$($cbbFetchSt.status)" -eq "failed") {
+        Write-Host "  [CBB] fetch FAILED ($($cbbFetchSt.reason)) — not no_slate." -ForegroundColor Yellow
+    } elseif (($null -ne $cbbFetchSt -and "$($cbbFetchSt.status)" -eq "no_slate") -or ($null -eq $cbbFetchSt -and (Test-Step1NoSlate -CsvPath $cbbStep1Csv -TargetDate $Date))) {
+        Write-Host "  [CBB] no slate for $Date — not a failure." -ForegroundColor DarkGray
+        $CBBSuccess = $true
+        $cbbNoSlate = $true
+        if ($null -eq $cbbFetchSt) {
+            Write-Step1FetchStatus -OutputPath $cbbStep1Csv -Status no_slate -SportLabel "CBB" -Reason "legacy_empty" -PipelineDate $Date
+        }
+    }
 }
 $WCBBSuccess = if (-not $CBB_PARALLEL_ACTIVE) { $true } else { Test-Path (Join-Path $WCBBRunOutDir "step6_ranked_wcbb.xlsx") }
 $wcbbNoSlate = $false
-if ($CBB_PARALLEL_ACTIVE -and -not $WCBBSuccess -and (Test-Step1NoSlate -CsvPath (Join-Path $WCBBRunOutDir "step1_wcbb.csv") -TargetDate $Date)) {
-    Write-Host "  [WCBB] no slate for $Date — not a failure." -ForegroundColor DarkGray
-    $WCBBSuccess = $true
-    $wcbbNoSlate = $true
+$wcbbStep1Csv = Join-Path $WCBBRunOutDir "step1_wcbb.csv"
+$wcbbFetchSt = Read-Step1FetchStatus -OutputPathOrDir $wcbbStep1Csv
+if ($CBB_PARALLEL_ACTIVE -and -not $WCBBSuccess) {
+    if ($null -ne $wcbbFetchSt -and "$($wcbbFetchSt.status)" -eq "failed") {
+        Write-Host "  [WCBB] fetch FAILED ($($wcbbFetchSt.reason)) — not no_slate." -ForegroundColor Yellow
+    } elseif (($null -ne $wcbbFetchSt -and "$($wcbbFetchSt.status)" -eq "no_slate") -or ($null -eq $wcbbFetchSt -and (Test-Step1NoSlate -CsvPath $wcbbStep1Csv -TargetDate $Date))) {
+        Write-Host "  [WCBB] no slate for $Date — not a failure." -ForegroundColor DarkGray
+        $WCBBSuccess = $true
+        $wcbbNoSlate = $true
+        if ($null -eq $wcbbFetchSt) {
+            Write-Step1FetchStatus -OutputPath $wcbbStep1Csv -Status no_slate -SportLabel "WCBB" -Reason "legacy_empty" -PipelineDate $Date
+        }
+    }
 }
 $CFBSuccess    = if (-not $CFB_PARALLEL_ACTIVE) { $true } else { (Test-Path (Join-Path $CFBRunOutDir "step8_cfb_direction_clean.xlsx")) -or (Test-Path (Join-Path $CFBRunOutDir "step6_ranked_cfb.xlsx")) }
 $cfbNoSlate = $false
-if ($CFB_PARALLEL_ACTIVE -and -not $CFBSuccess -and (Test-Step1NoSlate -CsvPath (Join-Path $CFBRunOutDir "step1_cfb.csv") -TargetDate $Date -DateWindowDays 7)) {
-    Write-Host "  [CFB] no slate for $Date — not a failure." -ForegroundColor DarkGray
-    $CFBSuccess = $true
-    $cfbNoSlate = $true
+$cfbStep1Csv = Join-Path $CFBRunOutDir "step1_cfb.csv"
+$cfbFetchSt = Read-Step1FetchStatus -OutputPathOrDir $cfbStep1Csv
+if ($CFB_PARALLEL_ACTIVE -and -not $CFBSuccess) {
+    if ($null -ne $cfbFetchSt -and "$($cfbFetchSt.status)" -eq "failed") {
+        Write-Host "  [CFB] fetch FAILED ($($cfbFetchSt.reason)) — not no_slate." -ForegroundColor Yellow
+    } elseif (($null -ne $cfbFetchSt -and "$($cfbFetchSt.status)" -eq "no_slate") -or ($null -eq $cfbFetchSt -and (Test-Step1NoSlate -CsvPath $cfbStep1Csv -TargetDate $Date -DateWindowDays 7))) {
+        Write-Host "  [CFB] no slate for $Date — not a failure." -ForegroundColor DarkGray
+        $CFBSuccess = $true
+        $cfbNoSlate = $true
+        if ($null -eq $cfbFetchSt) {
+            Write-Step1FetchStatus -OutputPath $cfbStep1Csv -Status no_slate -SportLabel "CFB" -Reason "legacy_empty" -PipelineDate $Date
+        }
+    }
 }
 $NHLSuccess    = if ($NHLOffSeason) { $true } else { Test-Path (Join-Path $NHLRunOutDir "step8_nhl_direction_clean.xlsx") }
 $SoccerSuccess = Test-Path (Join-Path $SoccerRunOutDir "step8_soccer_direction_clean.xlsx")
-if (-not $NHLSuccess -and (Test-Step1NoSlate -CsvPath (Join-Path $NHLRunOutDir "step1_nhl_props.csv") -TargetDate $Date)) {
-    Write-Host "  [NHL] no slate for $Date — not a failure." -ForegroundColor DarkGray
-    Clear-NHLGeneratedOutputs -BaseDir $NHLRunOutDir
-    $NHLSuccess = $true
+$nhlFetchSt = Read-Step1FetchStatus -OutputPathOrDir (Join-Path $NHLRunOutDir "step1_nhl_props.csv")
+if (-not $NHLSuccess) {
+    if ($null -ne $nhlFetchSt -and "$($nhlFetchSt.status)" -eq "failed") {
+        Write-Host "  [NHL] fetch FAILED ($($nhlFetchSt.reason)) — not no_slate." -ForegroundColor Yellow
+    } elseif (($null -ne $nhlFetchSt -and "$($nhlFetchSt.status)" -eq "no_slate") -or ($null -eq $nhlFetchSt -and (Test-Step1NoSlate -CsvPath (Join-Path $NHLRunOutDir "step1_nhl_props.csv") -TargetDate $Date))) {
+        Write-Host "  [NHL] no slate for $Date — not a failure." -ForegroundColor DarkGray
+        Clear-NHLGeneratedOutputs -BaseDir $NHLRunOutDir
+        $NHLSuccess = $true
+        if ($null -eq $nhlFetchSt) {
+            Write-Step1FetchStatus -OutputPath (Join-Path $NHLRunOutDir "step1_nhl_props.csv") -Status no_slate -SportLabel "NHL" -Reason "legacy_empty" -PipelineDate $Date
+        }
+    }
 }
-if (-not $SoccerSuccess -and (Test-Step1NoSlate -CsvPath (Join-Path $SoccerRunOutDir "step1_soccer_props.csv") -TargetDate $Date)) {
-    Write-Host "  [Soccer] no slate for $Date — not a failure." -ForegroundColor DarkGray
-    Clear-SoccerGeneratedOutputs -BaseDir $SoccerRunOutDir
-    $SoccerSuccess = $true
+$soccerFetchSt = Read-Step1FetchStatus -OutputPathOrDir (Join-Path $SoccerRunOutDir "step1_soccer_props.csv")
+if (-not $SoccerSuccess) {
+    if ($null -ne $soccerFetchSt -and "$($soccerFetchSt.status)" -eq "failed") {
+        Write-Host "  [Soccer] fetch FAILED ($($soccerFetchSt.reason)) — not no_slate." -ForegroundColor Yellow
+    } elseif (($null -ne $soccerFetchSt -and "$($soccerFetchSt.status)" -eq "no_slate") -or ($null -eq $soccerFetchSt -and (Test-Step1NoSlate -CsvPath (Join-Path $SoccerRunOutDir "step1_soccer_props.csv") -TargetDate $Date))) {
+        Write-Host "  [Soccer] no slate for $Date — not a failure." -ForegroundColor DarkGray
+        Clear-SoccerGeneratedOutputs -BaseDir $SoccerRunOutDir
+        $SoccerSuccess = $true
+        if ($null -eq $soccerFetchSt) {
+            Write-Step1FetchStatus -OutputPath (Join-Path $SoccerRunOutDir "step1_soccer_props.csv") -Status no_slate -SportLabel "Soccer" -Reason "legacy_empty" -PipelineDate $Date
+        }
+    }
 }
 $GolfSuccess   = if (-not $GOLF_PARALLEL_ACTIVE) { $true } else { Test-Path (Join-Path $GolfRunOutDir "step8_golf_direction_clean.xlsx") }
-if (-not $GolfSuccess -and (Test-Step1NoSlate -CsvPath (Join-Path $GolfRunOutDir "step1_golf_props.csv") -SkipDateMatch)) {
-    Write-Host "  [Golf] no slate for $Date — not a failure." -ForegroundColor DarkGray
-    Clear-GolfGeneratedOutputs -BaseDir $GolfRunOutDir
-    $GolfSuccess = $true
+$golfFetchSt = Read-Step1FetchStatus -OutputPathOrDir (Join-Path $GolfRunOutDir "step1_golf_props.csv")
+if (-not $GolfSuccess) {
+    if ($null -ne $golfFetchSt -and "$($golfFetchSt.status)" -eq "failed") {
+        Write-Host "  [Golf] fetch FAILED ($($golfFetchSt.reason)) — not no_slate." -ForegroundColor Yellow
+    } elseif (($null -ne $golfFetchSt -and "$($golfFetchSt.status)" -eq "no_slate") -or ($null -eq $golfFetchSt -and (Test-Step1NoSlate -CsvPath (Join-Path $GolfRunOutDir "step1_golf_props.csv") -SkipDateMatch))) {
+        Write-Host "  [Golf] no slate for $Date — not a failure." -ForegroundColor DarkGray
+        Clear-GolfGeneratedOutputs -BaseDir $GolfRunOutDir
+        $GolfSuccess = $true
+        if ($null -eq $golfFetchSt) {
+            Write-Step1FetchStatus -OutputPath (Join-Path $GolfRunOutDir "step1_golf_props.csv") -Status no_slate -SportLabel "Golf" -Reason "legacy_empty" -PipelineDate $Date
+        }
+    }
 }
 $mlbStep1Path = Join-Path $MLBRunOutDir "step1_mlb_props.csv"
 if ($MLBOffSeason -and -not $MLBForceFetch) {
@@ -4604,10 +4681,18 @@ $TennisSuccess = Test-Path (Join-Path $TennisRunOutDir "step8_tennis_direction_c
 $NFLSuccess    = if (-not $NFL_PARALLEL_ACTIVE) { $true } else { Test-Path (Join-Path $NFLRunOutDir "step8_nfl_direction_clean.xlsx") }
 $nflNoSlate = $false
 $nflStep1Path = Join-Path $NFLRunOutDir "step1_pp_props_today.csv"
-if ($NFL_PARALLEL_ACTIVE -and -not $NFLSuccess -and ((Test-Step1NoSlate -CsvPath $nflStep1Path -TargetDate $Date -DateWindowDays 7) -or (Test-Step1NflSeasonOnly -CsvPath $nflStep1Path))) {
-    Write-Host "  [NFL] no daily slate for $Date (NFLSZN-only or empty) — not a failure." -ForegroundColor DarkGray
-    $NFLSuccess = $true
-    $nflNoSlate = $true
+$nflFetchSt = Read-Step1FetchStatus -OutputPathOrDir $nflStep1Path
+if ($NFL_PARALLEL_ACTIVE -and -not $NFLSuccess) {
+    if ($null -ne $nflFetchSt -and "$($nflFetchSt.status)" -eq "failed") {
+        Write-Host "  [NFL] fetch FAILED ($($nflFetchSt.reason)) — not no_slate." -ForegroundColor Yellow
+    } elseif (($null -ne $nflFetchSt -and "$($nflFetchSt.status)" -eq "no_slate") -or ($null -eq $nflFetchSt -and ((Test-Step1NoSlate -CsvPath $nflStep1Path -TargetDate $Date -DateWindowDays 7) -or (Test-Step1NflSeasonOnly -CsvPath $nflStep1Path)))) {
+        Write-Host "  [NFL] no daily slate for $Date (NFLSZN-only or empty) — not a failure." -ForegroundColor DarkGray
+        $NFLSuccess = $true
+        $nflNoSlate = $true
+        if ($null -eq $nflFetchSt) {
+            Write-Step1FetchStatus -OutputPath $nflStep1Path -Status no_slate -SportLabel "NFL" -Reason "legacy_empty" -PipelineDate $Date
+        }
+    }
 }
 $WNBASuccess = $false
 if ($wnbaParallel) {
@@ -4711,30 +4796,56 @@ Remove-Job $allJobs -Force -ErrorAction SilentlyContinue
 if ($NBASuccess) { New-Item -ItemType File -Force -Path (Join-Path $NBADir "RUN_COMPLETE.flag") | Out-Null }
 
 Write-Host ""
-$nhlNoSlate = Test-Step1NoSlate -CsvPath (Join-Path $NHLRunOutDir "step1_nhl_props.csv") -TargetDate $Date
-$soccerNoSlate = Test-Step1NoSlate -CsvPath (Join-Path $SoccerRunOutDir "step1_soccer_props.csv") -TargetDate $Date
-$mlbNoSlate = Test-Step1NoSlate -CsvPath (Join-Path $MLBRunOutDir "step1_mlb_props.csv") -TargetDate $Date
-$tennisNoSlate = Test-Step1NoSlate -CsvPath (Join-Path $TennisRunOutDir "step1_tennis_props.csv") -SkipDateMatch
-$golfNoSlate = Test-Step1NoSlate -CsvPath (Join-Path $GolfRunOutDir "step1_golf_props.csv") -SkipDateMatch
+# Prefer step1_fetch_status.json so a blocked/failed fetch is never labeled no_slate.
+$nhlStep1Csv = Join-Path $NHLRunOutDir "step1_nhl_props.csv"
+$soccerStep1Csv = Join-Path $SoccerRunOutDir "step1_soccer_props.csv"
+$mlbStep1Csv = Join-Path $MLBRunOutDir "step1_mlb_props.csv"
+$tennisStep1Csv = Join-Path $TennisRunOutDir "step1_tennis_props.csv"
+$golfStep1Csv = Join-Path $GolfRunOutDir "step1_golf_props.csv"
+$nhlNoSlate = $false
+$soccerNoSlate = $false
+$mlbNoSlate = $false
+$tennisNoSlate = $false
+$golfNoSlate = $false
 $wnbaNoSlate = $false
 if ($wnbaParallel) {
-    $wnbaNoSlate = Test-Step1NoSlate -CsvPath (Join-Path $OutDir "wnba\step1_wnba_props.csv") -TargetDate $Date
-    if ($wnbaNoSlate) { $WNBASuccess = $true }
+    $wnbaSt = Read-Step1FetchStatus -OutputPathOrDir (Join-Path $OutDir "wnba\step1_wnba_props.csv")
+    if ($null -ne $wnbaSt -and "$($wnbaSt.status)" -eq "no_slate") {
+        $wnbaNoSlate = $true
+        $WNBASuccess = $true
+    } elseif ($null -eq $wnbaSt -and (Test-Step1NoSlate -CsvPath (Join-Path $OutDir "wnba\step1_wnba_props.csv") -TargetDate $Date)) {
+        # Legacy path only when no fetch-status sidecar exists.
+        $wnbaNoSlate = $true
+        $WNBASuccess = $true
+    }
+}
+function Get-SlateHint([bool]$noSlate, [bool]$ok) {
+    if ($noSlate) { return "no_slate" }
+    if ($ok) { return "complete" }
+    return "failed"
+}
+$cfb1hHint = "failed"
+if (-not $CFB_PARALLEL_ACTIVE) {
+    $cfb1hHint = "off_season"
+} elseif (Test-Path (Join-Path $CFB1HRunOutDir "step8_cfb1h_direction_clean.xlsx")) {
+    $cfb1hHint = "complete"
+} elseif (Test-Step1NoSlate -CsvPath (Join-Path $CFB1HRunOutDir "step1_cfb1h.csv") -TargetDate $Date -DateWindowDays 7) {
+    $cfb1hHint = "no_slate"
 }
 $slateStatusSports = @{
-    nba    = if ($NBAOffSeason) { "off_season" } elseif ($nbaNoSlate) { "no_slate" } elseif ($NBASuccess) { "complete" } else { "failed" }
-    nba1h  = if ($NBAOffSeason) { "off_season" } elseif ($nba1hNoSlate) { "no_slate" } elseif ($NBA1HSuccess) { "complete" } else { "failed" }
-    nba1q  = if ($NBAOffSeason) { "off_season" } elseif ($nba1qNoSlate) { "no_slate" } elseif ($NBA1QSuccess) { "complete" } else { "failed" }
-    nhl    = if ($NHLOffSeason) { "off_season" } elseif ($nhlNoSlate) { "no_slate" } elseif ($NHLSuccess) { "complete" } else { "failed" }
-    soccer = if ($soccerNoSlate) { "no_slate" } elseif ($SoccerSuccess) { "complete" } else { "failed" }
-    mlb    = if ($MLBOffSeason -and -not $MLBForceFetch) { "off_season" } elseif ($mlbNoSlate) { "no_slate" } elseif ($MLBSuccess) { "complete" } else { "failed" }
-    tennis = if ($tennisNoSlate) { "no_slate" } elseif ($TennisSuccess) { "complete" } else { "failed" }
-    golf   = if (-not $GOLF_PARALLEL_ACTIVE) { "off_season" } elseif ($golfNoSlate) { "no_slate" } elseif ($GolfSuccess) { "complete" } else { "failed" }
-    cbb    = if (-not $CBB_PARALLEL_ACTIVE) { "off_season" } elseif ($cbbNoSlate) { "no_slate" } elseif ($CBBSuccess) { "complete" } else { "failed" }
-    wcbb   = if (-not $CBB_PARALLEL_ACTIVE) { "off_season" } elseif ($wcbbNoSlate) { "no_slate" } elseif ($WCBBSuccess) { "complete" } else { "failed" }
-    cfb    = if (-not $CFB_PARALLEL_ACTIVE) { "off_season" } elseif ($cfbNoSlate) { "no_slate" } elseif ($CFBSuccess) { "complete" } else { "failed" }
-    cfb1h  = if (-not $CFB_PARALLEL_ACTIVE) { "off_season" } elseif (-not (Test-Path (Join-Path $CFB1HRunOutDir "step1_cfb1h.csv"))) { "no_slate" } elseif (Test-Path (Join-Path $CFB1HRunOutDir "step8_cfb1h_direction_clean.xlsx")) { "complete" } elseif (Test-Step1NoSlate -CsvPath (Join-Path $CFB1HRunOutDir "step1_cfb1h.csv") -TargetDate $Date -DateWindowDays 7) { "no_slate" } else { "failed" }
-    nfl    = if (-not $NFL_PARALLEL_ACTIVE) { "off_season" } elseif ($nflNoSlate) { "no_slate" } elseif ($NFLSuccess) { "complete" } else { "failed" }
+    nba    = Resolve-SportSlateStatus -Step1Csv $nbaStep1Path -SuccessFlag (Get-SlateHint $nbaNoSlate $NBASuccess) -OffSeason:$NBAOffSeason
+    nba1h  = Resolve-SportSlateStatus -Step1Csv (Join-Path $OutDir "nba1h\step1_nba1h_props.csv") -SuccessFlag (Get-SlateHint $nba1hNoSlate $NBA1HSuccess) -OffSeason:$NBAOffSeason
+    nba1q  = Resolve-SportSlateStatus -Step1Csv (Join-Path $OutDir "nba1q\step1_nba1q_props.csv") -SuccessFlag (Get-SlateHint $nba1qNoSlate $NBA1QSuccess) -OffSeason:$NBAOffSeason
+    nhl    = Resolve-SportSlateStatus -Step1Csv $nhlStep1Csv -SuccessFlag (Get-SlateHint $false $NHLSuccess) -OffSeason:$NHLOffSeason
+    soccer = Resolve-SportSlateStatus -Step1Csv $soccerStep1Csv -SuccessFlag (Get-SlateHint $false $SoccerSuccess)
+    mlb    = Resolve-SportSlateStatus -Step1Csv $mlbStep1Csv -SuccessFlag (Get-SlateHint $false $MLBSuccess) -OffSeason:($MLBOffSeason -and -not $MLBForceFetch)
+    tennis = Resolve-SportSlateStatus -Step1Csv $tennisStep1Csv -SuccessFlag (Get-SlateHint $false $TennisSuccess)
+    golf   = if (-not $GOLF_PARALLEL_ACTIVE) { "off_season" } else { Resolve-SportSlateStatus -Step1Csv $golfStep1Csv -SuccessFlag (Get-SlateHint $false $GolfSuccess) }
+    cbb    = if (-not $CBB_PARALLEL_ACTIVE) { "off_season" } else { Resolve-SportSlateStatus -Step1Csv (Join-Path $CBBRunOutDir "step1_cbb.csv") -SuccessFlag (Get-SlateHint $cbbNoSlate $CBBSuccess) }
+    wcbb   = if (-not $CBB_PARALLEL_ACTIVE) { "off_season" } else { Resolve-SportSlateStatus -Step1Csv (Join-Path $WCBBRunOutDir "step1_wcbb.csv") -SuccessFlag (Get-SlateHint $wcbbNoSlate $WCBBSuccess) }
+    cfb    = if (-not $CFB_PARALLEL_ACTIVE) { "off_season" } else { Resolve-SportSlateStatus -Step1Csv (Join-Path $CFBRunOutDir "step1_cfb.csv") -SuccessFlag (Get-SlateHint $cfbNoSlate $CFBSuccess) }
+    cfb1h  = if (-not $CFB_PARALLEL_ACTIVE) { "off_season" } else { Resolve-SportSlateStatus -Step1Csv (Join-Path $CFB1HRunOutDir "step1_cfb1h.csv") -SuccessFlag $cfb1hHint }
+    nfl    = if (-not $NFL_PARALLEL_ACTIVE) { "off_season" } else { Resolve-SportSlateStatus -Step1Csv $nflStep1Path -SuccessFlag (Get-SlateHint $nflNoSlate $NFLSuccess) }
 }
 if ($WNBAOffSeason -and -not $ForceWNBA.IsPresent) {
     $slateStatusSports["wnba"] = "off_season"
