@@ -80,10 +80,10 @@
     },
     {
       "sport": "TENNIS",
-      "decided": 33692,
-      "paid": 9655,
-      "win_rate": 0.28656654398670306,
-      "net_dollars": -143820.0
+      "decided": 33694,
+      "paid": 9657,
+      "win_rate": 0.2866088917908233,
+      "net_dollars": -143800.0
     },
     {
       "sport": "NHL",
@@ -342,10 +342,10 @@
     {
       "sport": "TENNIS",
       "month": "2026-12",
-      "decided": 272,
-      "paid": 136,
-      "win_rate": 0.5,
-      "net_dollars": 0.0
+      "decided": 274,
+      "paid": 138,
+      "win_rate": 0.5036496350364964,
+      "net_dollars": 20.0
     },
     {
       "sport": "TENNIS",
@@ -453,6 +453,6 @@
     }
   ],
   "source": "graded_props_json",
-  "signature": "n=167:mt=1797410279240667200",
-  "updated_at": "2026-12-16T10:01:32Z"
+  "signature": "n=167:mt=1797434485673665300",
+  "updated_at": "2026-12-16T15:25:14Z"
 }

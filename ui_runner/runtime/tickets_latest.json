@@ -2708,7 +2708,7 @@
             "p_all_win": 0.7425,
             "p_miss_1": 0.255,
             "ev": 0.0198,
-            "recommendation": "MARGINAL",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 13.73,
             "entry_20_to_win_guarantee": 27.47,
             "sweep_payout": 1.3735,
@@ -2722,7 +2722,7 @@
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
-          "empirical_recommendation": "MARGINAL",
+          "empirical_recommendation": "SKIP",
           "run_id": "20261216_150118_300972",
           "first_seen_run_id": "20261216_150118_300972",
           "run_archived_at": "2026-12-16T15:01:18.307108+00:00",
@@ -4201,7 +4201,7 @@
             "p_all_win": 0.8415,
             "p_miss_1": 0.157,
             "ev": 0.0098,
-            "recommendation": "MARGINAL",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 12.0,
             "entry_20_to_win_guarantee": 24.0,
             "sweep_payout": 1.2,
@@ -4219,7 +4219,7 @@
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
-          "empirical_recommendation": "MARGINAL",
+          "empirical_recommendation": "SKIP",
           "run_id": "20261213_031806_102544",
           "first_seen_run_id": "20261213_031806_102544",
           "run_archived_at": "2026-12-13T03:18:06.107699+00:00",
@@ -5432,20 +5432,20 @@
   "hot_legs": 39,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 0.5308399999999994,
-    "ok": 0.25626,
-    "marginal": 0.04630999999999999
+    "strong": 0.33995,
+    "ok": 0.188,
+    "marginal": 0.030125000000000002
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 0.34340500000000007,
-      "ok": 0.02944000000000001,
-      "marginal": -0.012640000000000009
+      "strong": 0.33995,
+      "ok": 0.188,
+      "marginal": 0.030125000000000002
     },
     "3": {
-      "strong": 0.5308399999999994,
-      "ok": 0.25626,
-      "marginal": 0.04630999999999999
+      "strong": 0.8161749999999995,
+      "ok": 0.23737999999999998,
+      "marginal": 0.18553499999999998
     }
   },
   "tier_ev_percentiles": {
@@ -5468,7 +5468,7 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 20,
+    "legs_checked": 30,
     "failed_goblin": 0,
     "failed_tier": 0,
     "failed_streak": 0
