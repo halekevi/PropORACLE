@@ -30,4 +30,12 @@
 .scout-drawer table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .scout-drawer th, .scout-drawer td { text-align: left; padding: 4px; border-bottom: 1px solid rgba(255,255,255,0.08); }
 .scout-drawer a { color: #e4c56a; }
-#scout-open svg { vertical-align: -2px; margin-right: 4px; }
+/* Old magnifier-in-button nudge — kill it so the chip Compass stays centered */
+#scout-open svg,
+#scout-open .ni-scout svg,
+#scout-open-mobile .ni-scout svg {
+  vertical-align: middle !important;
+  margin: 0 !important;
+  position: static !important;
+  transform: none !important;
+}

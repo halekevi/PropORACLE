@@ -11,6 +11,43 @@
   color: transparent;
 }
 
+/* Brand link must never fall back to browser default blue */
+a.snav-brand,
+nav.snav a.snav-brand,
+.snav-brand {
+  text-decoration: none !important;
+  color: #f2f6fc !important;
+}
+a.snav-brand:visited,
+a.snav-brand:hover,
+a.snav-brand:active {
+  text-decoration: none !important;
+  color: #f2f6fc !important;
+}
+a.snav-brand .wb-first,
+.snav-brand .wb-first,
+.nav-brand .wb-first {
+  color: #f2f6fc !important;
+  -webkit-text-fill-color: #f2f6fc !important;
+  background: none !important;
+}
+a.snav-brand .oracle-word,
+.snav-brand .oracle-word,
+.nav-brand .oracle-word {
+  color: #d4af37 !important;
+  -webkit-text-fill-color: #d4af37 !important;
+}
+a.snav-brand .oracle-word.gold-shimmer {
+  background: linear-gradient(to bottom, #d4af37, #f7ef8a) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.ni-pay svg {
+  transform: none !important;
+}
+
 /*
  * Canonical header type — same on Home / Tickets / Grades / Income / Payouts / Account.
  * Desktop tabs + Account stay 11px (do not shrink to 10px or drift to 12/13px).
@@ -35,9 +72,9 @@
   .snav-links li a,
   .snav-links a {
     font-family: Inter, system-ui, sans-serif !important;
-    font-size: 11px !important;
+    font-size: 12px !important;
     font-weight: 600 !important;
-    letter-spacing: 1.5px !important;
+    letter-spacing: 0.08em !important; /* tracking-wider */
     text-transform: uppercase !important;
     line-height: 1 !important;
   }
@@ -102,14 +139,40 @@ nav.snav .snav-account,
   border-color: rgba(200, 255, 0, 0.45);
 }
 
-/* Flush bar — same as index.html final .snav override + Grades */
+/* Flush bar — crisp #0a0d13 Option A reference */
 nav.snav,
-.snav {
+.snav,
+nav.snav.glass-card {
   top: 0 !important;
   margin: 0 0 1rem 0 !important;
   border-radius: 0 !important;
   border-left: none !important;
   border-right: none !important;
+  background: #0a0d13 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 1px vertical divider after eye logo */
+nav.snav .snav-brand,
+.snav-brand {
+  position: relative !important;
+  padding-right: 14px !important;
+  margin-right: 4px !important;
+}
+nav.snav .snav-brand::after,
+.snav-brand::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  right: 0 !important;
+  transform: translateY(-50%) !important;
+  width: 1px !important;
+  height: 28px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  pointer-events: none !important;
 }
 
 .snav .nav-accent,
@@ -144,14 +207,182 @@ nav.snav .nav-accent {
   border-color: transparent !important;
 }
 
-.snav-links a.active {
-  background: linear-gradient(180deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.04)) !important;
-  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.15) !important;
+/* Option A crisp — inset gold bar (not full-bleed tan), no floating dot */
+.snav-links a,
+.snav-links li a,
+nav.snav .snav-links li a {
+  border-bottom: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.snav-links a:hover,
+.snav-links li a:hover,
+nav.snav .snav-links li a:hover {
+  background: rgba(245, 158, 11, 0.06) !important;
+  color: #e5e7eb !important;
+}
+.snav-links a.active,
+.snav-links li a.active,
+nav.snav .snav-links li a.active {
+  color: #f0c954 !important;
+  border-bottom: none !important;
+  background: rgba(245, 158, 11, 0.06) !important;
+  box-shadow: none !important;
 }
 
-.snav-links li a.active::after {
-  bottom: 8px !important;
-  box-shadow: 0 0 10px var(--accent, #d4af37) !important;
+/* Inset 2px #d4af37 underline under label (left/right 10px) */
+.snav-links li a.active::after,
+.snav-links a.active::after,
+nav.snav .snav-links li a.active::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 10px !important;
+  right: 10px !important;
+  bottom: 0 !important;
+  width: auto !important;
+  height: 2px !important;
+  border-radius: 2px 2px 0 0 !important;
+  background: #d4af37 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+
+/* Dark rounded-square SVG chips (w-7 h-7 ≈ 28px, rounded-lg) — higher contrast */
+nav.snav .ni,
+.snav .ni,
+.snav-links .ni,
+.mobile-menu .ni {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+nav.snav .ni svg,
+.snav .ni svg,
+.snav-links .ni svg,
+.mobile-menu .ni svg {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0 !important;
+  stroke-width: 1.75 !important;
+}
+
+.ni-ctrl {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #e5e7eb !important;
+}
+.ni-tick {
+  background: rgba(199, 210, 254, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #c7d2fe !important;
+}
+.ni-grade {
+  background: rgba(110, 231, 183, 0.06) !important;
+  border: 1px solid rgba(52, 211, 153, 0.28) !important;
+  color: #6ee7b7 !important;
+}
+.ni-income {
+  background: rgba(110, 231, 183, 0.06) !important;
+  border: 1px solid rgba(52, 211, 153, 0.28) !important;
+  color: #6ee7b7 !important;
+}
+.ni-pay {
+  background: rgba(240, 201, 84, 0.06) !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  color: #f0c954 !important;
+}
+.ni-scout {
+  background: rgba(212, 175, 55, 0.1) !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  color: #f0c954 !important;
+}
+/* ASK SCOUT chip: identical centering to main nav chips (no baseline drift) */
+nav.snav .ni.ni-scout,
+.snav .ni.ni-scout,
+.snav-scout .ni.ni-scout,
+.mobile-menu .ni.ni-scout {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+nav.snav .ni.ni-scout svg,
+.snav .ni.ni-scout svg,
+.snav-scout .ni.ni-scout svg,
+.mobile-menu .ni.ni-scout svg,
+#scout-open .ni-scout svg,
+#scout-open-mobile .ni-scout svg {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  flex-shrink: 0 !important;
+  overflow: visible !important;
+  vertical-align: middle !important;
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+}
+nav.snav .snav-links li a.active .ni,
+.snav-links li a.active .ni {
+  border-color: rgba(212, 175, 55, 0.45) !important;
+  color: #f0c954 !important;
+}
+
+button.snav-scout,
+.snav-scout {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #d4af37 !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  font-family: Inter, system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  line-height: 0 !important; /* avoid text baseline shifting the chip */
+}
+.snav-scout .snav-scout-label {
+  line-height: 1 !important;
+  display: inline-block !important;
+}
+
+.snav-scout:hover .ni-scout {
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.28) !important;
+}
+
+.mobile-menu .snav-scout {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 10px 12px !important;
+  color: inherit !important;
 }
 
 nav.snav .live-pill,
@@ -241,7 +472,11 @@ nav.snav .live-pill,
     width: 100% !important;
     max-width: none !important;
     gap: 0 8px !important;
-    overflow: hidden !important;
+    /* Keep LIVE fully inside; clip only tabs column via its own overflow-x */
+    overflow-x: clip !important;
+    overflow-y: hidden !important;
+    box-sizing: border-box !important;
+    padding: 0 12px !important;
     flex-wrap: unset !important;
   }
   nav.snav > .nav-accent,
@@ -254,7 +489,8 @@ nav.snav .live-pill,
   }
   nav.snav .snav-brand,
   .snav-brand {
-    margin-right: 0 !important;
+    margin-right: 4px !important;
+    padding-right: 14px !important;
     gap: 8px !important;
     flex-shrink: 0 !important;
   }
@@ -282,28 +518,50 @@ nav.snav .live-pill,
   nav.snav .snav-links li a,
   .snav-links li a {
     height: 56px !important;
-    padding: 0 10px !important;
-    gap: 6px !important;
-    font-size: 11px !important;
-    letter-spacing: 1.5px !important;
+    padding: 0 12px !important; /* px-3 */
+    gap: 4px !important; /* gap-1 */
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important; /* tracking-wider */
     white-space: nowrap !important;
     flex-shrink: 0 !important;
   }
+  nav.snav .snav-scout,
+  .snav-scout {
+    font-size: 12px !important;
+    letter-spacing: 0.08em !important;
+  }
+  nav.snav ul.snav-links,
+  nav.snav ul#nav-links,
+  .snav-links {
+    gap: 4px !important; /* gap-1 between tabs */
+  }
+  /* Right cluster never shrinks/clips into nav links (KAOTICBETS360 / theme / LIVE) */
   nav.snav .snav-right,
   .snav-right {
-    flex-shrink: 1 !important;
+    display: flex !important;
+    flex-shrink: 0 !important;
     gap: 8px !important;
     margin-left: 0 !important;
-    max-width: min(42vw, 420px) !important;
+    max-width: none !important;
     min-width: 0 !important;
     flex-wrap: nowrap !important;
-    overflow: hidden !important;
+    overflow: visible !important;
   }
   .nav-live-cluster {
     flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
     gap: 8px !important;
     min-width: 0 !important;
-    max-width: 100% !important;
+    max-width: none !important;
+  }
+  nav.snav .theme-toggle,
+  .snav .theme-toggle,
+  nav.snav .snav-account,
+  .snav-account,
+  nav.snav .snav-scout,
+  .snav-scout {
+    flex-shrink: 0 !important;
   }
   nav.snav .live-pill,
   .snav .live-pill {
@@ -337,17 +595,32 @@ nav.snav .live-pill,
     letter-spacing: 1.5px !important;
     line-height: 1 !important;
     padding: 4px 10px !important;
+    max-width: 9rem !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 }
 
-/* Narrower half: LIVE label only + tighter brand */
-@media (min-width: 769px) and (max-width: 1200px) {
+/* Always keep LIVE fully inside the bar: short LIVE label + hide datetime under 1600 */
+@media (min-width: 769px) and (max-width: 1600px) {
+  .nav-datetime-block {
+    display: none !important;
+  }
   nav.snav .live-pill .live-pill-brand,
   .snav .live-pill .live-pill-brand,
   nav.snav .live-pill .live-pill-sep,
   .snav .live-pill .live-pill-sep {
     display: none !important;
   }
+}
+nav.snav .live-pill,
+.snav .live-pill {
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+/* ≤1280 / 1152 half-pane: tighter tabs, cap username, compact SCOUT label */
+@media (min-width: 769px) and (max-width: 1280px) {
   .snav .hybrid-logo .logo-icon,
   .snav-brand .logo-icon {
     width: 34px !important;
@@ -355,22 +628,40 @@ nav.snav .live-pill,
   }
   nav.snav .snav-links li a,
   .snav-links li a {
-    padding: 0 8px !important;
+    padding: 0 6px !important;
+    gap: 4px !important;
   }
-  .nav-datetime-block {
-    max-width: 8.5rem !important;
+  nav.snav,
+  nav.snav.glass-card,
+  .snav {
+    padding: 0 12px !important;
+    gap: 0 6px !important;
+  }
+  nav.snav .snav-right,
+  .snav-right {
+    gap: 6px !important;
+  }
+  nav.snav .snav-account,
+  .snav-account {
+    max-width: 5.5rem !important;
+    padding: 4px 8px !important;
+  }
+  nav.snav .live-pill,
+  .snav .live-pill {
+    padding: 4px 8px !important;
+  }
+  /* Keep a readable Scout label — never an unlabeled compass */
+  nav.snav .snav-scout-label .scout-ask {
+    display: none !important;
+  }
+  nav.snav .snav-scout-label {
+    display: inline !important;
   }
 }
 
-/* Very narrow half: logo-only brand, slate date only */
+/* Very narrow half: logo-only brand */
 @media (min-width: 769px) and (max-width: 980px) {
   .snav-brand .brand-wordmark {
-    display: none !important;
-  }
-  .nav-datetime-block {
-    max-width: 7rem !important;
-  }
-  .nav-sync-line {
     display: none !important;
   }
 }

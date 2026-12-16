@@ -6024,13 +6024,17 @@ def _l10_streak_badge_html(leg: dict) -> str:
         side = "under" if direction == "UNDER" else "over"
         return (
             f'<span class="l10-streak-badge l10-hot" '
-            f'title="Last 10 games {side} today&apos;s line">🔥 {side_hits}/10</span>'
+            f'title="Last 10 games {side} today&apos;s line">'
+            f'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px"><path d="M12 3c1.5 3 1 5-.2 6.8C14 9 16 10.5 16 14a4 4 0 0 1-8 0c0-2.2 1.2-3.6 2.6-4.7C9.4 7.4 10.2 5.4 12 3z"/></svg>'
+            f'{side_hits}/10</span>'
         )
     if streak == "COLD" and opp_hits is not None:
         side = "over" if direction == "UNDER" else "under"
         return (
             f'<span class="l10-streak-badge l10-cold" '
-            f'title="Last 10 games {side} today&apos;s line (against pick)">❄️ {opp_hits}/10</span>'
+            f'title="Last 10 games {side} today&apos;s line (against pick)">'
+            f'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px"><path d="M12 3v18M5.5 7.5l13 9M5.5 16.5l13-9"/><circle cx="12" cy="12" r="2.2"/></svg>'
+            f'{opp_hits}/10</span>'
         )
     return ""
 
@@ -11674,7 +11678,7 @@ def _ticket_l10_kpi_html(ticket: dict, legs: list) -> str:
         <div class="kpi">
           <div class="kpi-label">L10</div>
           <div class="kpi-val" style="font-size:clamp(18px,2vw,24px);" title="Average L10 hits on bet side across legs">
-            <span class="l10-hot-count">🔥 {avg_txt}/10</span>
+            <span class="l10-hot-count"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px"><path d="M12 3c1.5 3 1 5-.2 6.8C14 9 16 10.5 16 14a4 4 0 0 1-8 0c0-2.2 1.2-3.6 2.6-4.7C9.4 7.4 10.2 5.4 12 3z"/></svg>{avg_txt}/10</span>
             <span style="color:var(--muted);font-size:12px;font-weight:600;"> avg</span>
           </div>
         </div>'''
@@ -11689,9 +11693,9 @@ def _ticket_l10_kpi_html(ticket: dict, legs: list) -> str:
         <div class="kpi">
           <div class="kpi-label">L10 Streak</div>
           <div class="kpi-val" style="font-size:clamp(18px,2vw,24px);">
-            <span class="l10-hot-count" title="Legs labeled HOT (bet-side L10)">🔥 {hot_legs_n}</span>
+            <span class="l10-hot-count" title="Legs labeled HOT (bet-side L10)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px"><path d="M12 3c1.5 3 1 5-.2 6.8C14 9 16 10.5 16 14a4 4 0 0 1-8 0c0-2.2 1.2-3.6 2.6-4.7C9.4 7.4 10.2 5.4 12 3z"/></svg>{hot_legs_n}</span>
             <span style="color:var(--muted);font-size:14px;"> / </span>
-            <span class="l10-cold-count" title="Legs labeled COLD (against pick)">❄️ {cold_legs_n}</span>
+            <span class="l10-cold-count" title="Legs labeled COLD (against pick)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px"><path d="M12 3v18M5.5 7.5l13 9M5.5 16.5l13-9"/><circle cx="12" cy="12" r="2.2"/></svg>{cold_legs_n}</span>
           </div>
         </div>'''
 
@@ -13078,7 +13082,7 @@ html[data-theme="light"] .ticket{
 
 <div class="hero">
   <div>
-    <h1>🎟 Latest <span>Tickets</span></h1>
+    <h1><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="6" width="17.6" height="12" rx="1.6"/><path d="M9 6v12" stroke-dasharray="1.6 1.5"/></svg> Latest <span>Tickets</span></h1>
     <div class="meta">Generated: {gen_at} &nbsp;|&nbsp; Slate date: <strong>{date_pretty}</strong> <span style="opacity:.72">({date_eff})</span>{date_mismatch_html}</div>
   </div>
   """)

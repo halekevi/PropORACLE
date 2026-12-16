@@ -1,7 +1,7 @@
 {# Set nav_active to: home | tickets | grades | income | payout (before include). Optional: nav_pill_suffix (default LIVE). #}
 {% set _na = nav_active|default('home') %}
 {% set _pill = nav_pill_suffix|default('LIVE') %}
-<link rel="stylesheet" href="/static/site-nav-unified.css?v=20261124navlock"/>
+<link rel="stylesheet" href="/static/site-nav-unified.css?v=20261215optionA6"/>
 <nav class="snav glass-card">
   <style>
     /* Last-word lock: same header type on every page. Phone bottom tabs stay icon-only. */
@@ -24,17 +24,18 @@
       nav.snav ul#nav-links li a,
       nav.snav .snav-links a {
         font-family: Inter, system-ui, sans-serif !important;
-        font-size: 11px !important;
+        font-size: 12px !important;
         font-weight: 600 !important;
-        letter-spacing: 1.5px !important;
+        letter-spacing: 0.08em !important;
         text-transform: uppercase !important;
         line-height: 1 !important;
       }
-      nav.snav .snav-account {
+      nav.snav .snav-account,
+      nav.snav .snav-scout {
         font-family: Inter, system-ui, sans-serif !important;
-        font-size: 11px !important;
+        font-size: 12px !important;
         font-weight: 600 !important;
-        letter-spacing: 1.5px !important;
+        letter-spacing: 0.08em !important;
         text-transform: uppercase !important;
         line-height: 1 !important;
       }
@@ -74,16 +75,16 @@
     </div>
   </a>
   <ul class="snav-links nav-links" id="nav-links">
-    <li><a href="/" class="{{ 'active' if _na == 'home' else '' }}"><span class="ni ni-ctrl"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L1 5.5V13h4V9h4v4h4V5.5L7 1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/></svg></span> Home</a></li>
-    <li><a href="/tickets" class="{{ 'active' if _na == 'tickets' else '' }}"><span class="ni ni-tick"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 6h11" stroke="currentColor" stroke-width="1" stroke-dasharray="2 1.5"/><circle cx="4" cy="9" r="1" fill="currentColor"/><circle cx="7" cy="9" r="1" fill="currentColor"/><circle cx="10" cy="9" r="1" fill="currentColor"/></svg></span> Tickets</a></li>
-    <li><a href="/grades" class="{{ 'active' if _na == 'grades' else '' }}" title="Ticket evaluation hub"><span class="ni ni-grade"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10.5L5.5 7l2.5 2.5L11 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="1.5" y="1.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></span> Grades</a></li>
-    <li><a href="/income" class="{{ 'active' if _na == 'income' else '' }}"><span class="ni ni-income"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 11V5M5 11V2M8 11V7M11 11V4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span> Income</a></li>
-    <li><a href="/payout" class="{{ 'active' if _na == 'payout' else '' }}"><span class="ni ni-pay"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 3.5v7M5 5.5c0-.8.9-1.5 2-1.5s2 .7 2 1.5-1 1.3-2 1.5-2 .7-2 1.5.9 1.5 2 1.5 2-.7 2-1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span> Payouts</a></li>
+    <li><a href="/" class="{{ 'active' if _na == 'home' else '' }}"><span class="ni ni-ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L4 9.5V21h5v-6h6v6h5V9.5L12 3Z"/></svg></span> Home</a></li>
+    <li><a href="/tickets" class="{{ 'active' if _na == 'tickets' else '' }}"><span class="ni ni-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span> Tickets</a></li>
+    <li><a href="/grades" class="{{ 'active' if _na == 'grades' else '' }}" title="Ticket evaluation hub"><span class="ni ni-grade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 12l2 2 4-4"/><path d="M9 17h6"/></svg></span> Grades</a></li>
+    <li><a href="/income" class="{{ 'active' if _na == 'income' else '' }}"><span class="ni ni-income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V10M10 19V5M15 19V12M20 19V8"/></svg></span> Income</a></li>
+    <li><a href="/payout" class="{{ 'active' if _na == 'payout' else '' }}"><span class="ni ni-pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10"/><path d="M15.5 9.2c0-1.3-1.5-2.2-3.5-2.2s-3.5.9-3.5 2.2 1.4 1.9 3.5 2.3 3.5 1 3.5 2.3-1.5 2.2-3.5 2.2-3.5-.9-3.5-2.2"/></svg></span> Payouts</a></li>
   </ul>
   <div class="snav-right">
-    <button class="snav-account" type="button" id="scout-open" aria-haspopup="dialog" aria-controls="scout-drawer" aria-expanded="false">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="3.4" stroke="currentColor" stroke-width="1.3"/><path d="M8.6 8.6L12 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-      Ask Scout
+    <button class="snav-scout" type="button" id="scout-open" aria-haspopup="dialog" aria-controls="scout-drawer" aria-expanded="false">
+      <span class="ni ni-scout" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/></svg></span>
+      <span class="snav-scout-label"><span class="scout-ask">Ask&nbsp;</span>Scout</span>
     </button>
     <a class="snav-account {{ 'active' if _na == 'account' else '' }}" href="/account" title="{{ account_email|default('') if account_logged_in|default(false) else 'Account' }}">{% if account_logged_in|default(false) and account_email %}{{ account_email.split('@')[0] }}{% else %}Account{% endif %}</a>
     <button class="theme-toggle theme-switch" type="button" id="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle theme">
@@ -104,13 +105,16 @@
 </nav>
 
 <div class="mobile-menu" id="mobile-menu">
-  <a href="/" class="{{ 'active' if _na == 'home' else '' }}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1L1 5.5V13h4V9h4v4h4V5.5L7 1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg> Home</a>
-  <a href="/tickets" class="{{ 'active' if _na == 'tickets' else '' }}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1.5" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 6h11" stroke="currentColor" stroke-width="1" stroke-dasharray="2 1.5"/></svg> Tickets</a>
-  <a href="/grades" class="{{ 'active' if _na == 'grades' else '' }}" title="Ticket evaluation hub"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 10.5L5.5 7l2.5 2.5L11 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="1.5" y="1.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/></svg> Grades</a>
-  <a href="/income" class="{{ 'active' if _na == 'income' else '' }}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 11V5M5 11V2M8 11V7M11 11V4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> Income</a>
-  <a href="/payout" class="{{ 'active' if _na == 'payout' else '' }}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 3.5v7M5 5.5c0-.8.9-1.5 2-1.5s2 .7 2 1.5-1 1.3-2 1.5-2 .7-2 1.5.9 1.5 2 1.5 2-.7 2-1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg> Payouts</a>
+  <a href="/" class="{{ 'active' if _na == 'home' else '' }}"><span class="ni ni-ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L4 9.5V21h5v-6h6v6h5V9.5L12 3Z"/></svg></span> Home</a>
+  <a href="/tickets" class="{{ 'active' if _na == 'tickets' else '' }}"><span class="ni ni-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span> Tickets</a>
+  <a href="/grades" class="{{ 'active' if _na == 'grades' else '' }}" title="Ticket evaluation hub"><span class="ni ni-grade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 12l2 2 4-4"/><path d="M9 17h6"/></svg></span> Grades</a>
+  <a href="/income" class="{{ 'active' if _na == 'income' else '' }}"><span class="ni ni-income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V10M10 19V5M15 19V12M20 19V8"/></svg></span> Income</a>
+  <a href="/payout" class="{{ 'active' if _na == 'payout' else '' }}"><span class="ni ni-pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10"/><path d="M15.5 9.2c0-1.3-1.5-2.2-3.5-2.2s-3.5.9-3.5 2.2 1.4 1.9 3.5 2.3 3.5 1 3.5 2.3-1.5 2.2-3.5 2.2-3.5-.9-3.5-2.2"/></svg></span> Payouts</a>
   <a href="/account" class="{{ 'active' if _na == 'account' else '' }}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="4.5" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 12c.6-2.2 2.2-3.4 4.5-3.4s3.9 1.2 4.5 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> Account</a>
-  <button type="button" id="scout-open-mobile" aria-haspopup="dialog" aria-controls="scout-drawer" aria-expanded="false">Ask Scout</button>
+  <button type="button" class="snav-scout snav-scout-mobile" id="scout-open-mobile" aria-haspopup="dialog" aria-controls="scout-drawer" aria-expanded="false">
+    <span class="ni ni-scout" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/></svg></span>
+    Ask Scout
+  </button>
 </div>
 <link rel="stylesheet" href="/static/scout-drawer.css?v={{ static_ver('scout-drawer.css') }}"/>
 <script src="/static/scout-drawer.js?v={{ static_ver('scout-drawer.js') }}" defer></script>

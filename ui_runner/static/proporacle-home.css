@@ -114,7 +114,7 @@ body::after{content:none;display:none;}
 .snav-links li a:hover .ni-grade,
 .snav-links li a:hover .ni-income{box-shadow:0 0 10px rgba(0,255,170,.25);}
 .snav-links li a:hover .ni-pay  {box-shadow:0 0 10px rgba(255,192,107,.25);}
-.ni-pay svg{transform:scaleY(-1);transform-origin:50% 50%;}
+.ni-pay svg{transform:none;transform-origin:50% 50%;}
 .snav-right{display:flex;align-items:center;gap:16px;margin-left:auto;}
 .live-pill{font-family:"Inter",sans-serif;font-weight:600;font-size:10px;letter-spacing:1.5px;padding:6px 16px;border-radius:100px;border:1px solid rgba(46,204,113,.3);color:var(--green);background:rgba(46,204,113,.06);display:flex;align-items:center;gap:8px;}
 .live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2s ease-in-out infinite;}

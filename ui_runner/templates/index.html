@@ -95,8 +95,11 @@ body::after{content:none;display:none;}
 .snav-links li{display:flex;align-items:center;margin:0;padding:0;list-style:none;}
 .snav-links li a{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 20px;height:72px;box-sizing:border-box;font-family:"Inter",sans-serif;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;line-height:1;color:#7a9ac8;text-decoration:none;border-bottom:2px solid transparent;transition:color .2s,border-color .2s,background .2s;position:relative;}
 .snav-links li a:hover{color:var(--text);background:rgba(255,255,255,.02);}
-.snav-links li a.active{color:var(--accent);border-bottom-color:var(--accent);background:linear-gradient(180deg,rgba(212,175,55,.12),rgba(212,175,55,.04));box-shadow:inset 0 0 0 1px rgba(212,175,55,.15);}
-.snav-links li a.active::after{content:'';position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);pointer-events:none;}
+.snav-links li a.active{color:#f0c954;border-bottom:none;background:rgba(245,158,11,.06);box-shadow:none;}
+.snav-links li a.active::after{content:'';display:block;position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px 2px 0 0;background:#d4af37;box-shadow:none;transform:none;}
+a.snav-brand,.snav-brand{text-decoration:none!important;color:#f2f6fc!important;}
+a.snav-brand .wb-first,.nav-brand .wb-first{color:#f2f6fc!important;-webkit-text-fill-color:#f2f6fc!important;}
+a.snav-brand .oracle-word,.nav-brand .oracle-word{color:#d4af37!important;}
 .snav-links li:nth-child(1) a:hover{color:var(--cyan);}
 .snav-links li:nth-child(2) a:hover{color:var(--accent);}
 .snav-links li:nth-child(3) a:hover{color:var(--purple);}
@@ -238,8 +241,22 @@ body::after{content:none;display:none;}
 .sbadge.missing{background:rgba(255,127,159,.12);color:var(--red);border:1px solid rgba(255,127,159,.25);}
 .sbadge.loading{background:rgba(153,153,153,.1);color:var(--muted);border:1px solid rgba(153,153,153,.2);}
 
-/* slate db icon SVG */
-.db-icon{width:22px;height:22px;}
+/* slate sport icon SVG */
+.db-icon{width:22px;height:22px;color:var(--text);}
+.scard-icon.nba{color:#f0a500;}
+.scard-icon.nba1h{color:#ffb27d;}
+.scard-icon.nba1q{color:#ffd87a;}
+.scard-icon.cbb{color:#7fc7d9;}
+.scard-icon.cfb{color:#e8c88a;}
+.scard-icon.nhl{color:#a78bfa;}
+.scard-icon.soccer{color:#39ff6e;}
+.scard-icon.mlb{color:#ff8c8c;}
+.scard-icon.nfl{color:#00c896;}
+.scard-icon.tennis{color:#b8e0ff;}
+.scard-icon.wnba{color:#ff69b4;}
+.scard-icon.wnba1h{color:#e85aa0;}
+.scard-icon.wnba1q{color:#ff8cbe;}
+.scard-icon.combined{color:#d4af37;}
 
 /* Slate explorer tiles: ID + !important in head so 4×2 grid + gaps always apply (not overridden by body <style> order / cache) */
 #slate-panel-header-row{
@@ -1198,10 +1215,12 @@ body > nav.snav.glass-card {
   .sport-picker{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;}
   .sport-picker-sports,.sport-picker-periods{display:flex;flex-wrap:wrap;gap:8px;}
   .sport-picker-btn,.sport-period-btn{
+    display:inline-flex;align-items:center;gap:6px;
     border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);
     border-radius:999px;padding:8px 12px;font:600 11px/1.2 Inter,sans-serif;letter-spacing:.06em;
     text-transform:uppercase;cursor:pointer;
   }
+  .sport-picker-btn svg,.sport-period-btn svg{width:16px;height:16px;flex:0 0 auto;}
   .sport-picker-btn.active,.sport-period-btn.active{border-color:rgba(212,175,55,.55);color:var(--accent);background:rgba(212,175,55,.12);}
   .sport-picker-meta{font-size:11px;color:var(--muted);}
   .pb-pager{display:flex;align-items:center;gap:10px;margin-top:10px;}
@@ -1581,10 +1600,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-nba" data-offseason-resume="2026-10-01" onclick="toggleSlatePanel('nba')">
         <div class="scard-head">
           <div class="scard-icon nba">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#f0a500" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M12 3.9v16.2M3.9 12h16.2"/><path d="M6.4 6.2c2 1.7 3.1 3.6 3.3 5.8M17.6 6.2c-2 1.7-3.1 3.6-3.3 5.8"/><path d="M6.4 17.8c2-1.7 3.1-3.6 3.3-5.8M17.6 17.8c-2-1.7-3.1-3.6-3.3-5.8"/></svg>
           </div>
           <div class="scard-title">NBA PROPS</div>
           <span class="sbadge loading" id="sc-nba-badge">—</span>
@@ -1596,10 +1612,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-nba1h" data-offseason-resume="2026-10-01" onclick="toggleSlatePanel('nba1h')">
         <div class="scard-head">
           <div class="scard-icon nba1h">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#ffb27d" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M12 3.9v16.2M3.9 12h16.2"/><path d="M6.4 6.2c2 1.7 3.1 3.6 3.3 5.8M17.6 6.2c-2 1.7-3.1 3.6-3.3 5.8"/><path d="M6.4 17.8c2-1.7 3.1-3.6 3.3-5.8M17.6 17.8c-2-1.7-3.1-3.6-3.3-5.8"/></svg>
           </div>
           <div class="scard-title">NBA 1H PROPS</div>
           <span class="sbadge loading" id="sc-nba1h-badge">—</span>
@@ -1611,10 +1624,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-nba1q" data-offseason-resume="2026-10-01" onclick="toggleSlatePanel('nba1q')">
         <div class="scard-head">
           <div class="scard-icon nba1q">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#ffd87a" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M12 3.9v16.2M3.9 12h16.2"/><path d="M6.4 6.2c2 1.7 3.1 3.6 3.3 5.8M17.6 6.2c-2 1.7-3.1 3.6-3.3 5.8"/><path d="M6.4 17.8c2-1.7 3.1-3.6 3.3-5.8M17.6 17.8c-2-1.7-3.1-3.6-3.3-5.8"/></svg>
           </div>
           <div class="scard-title">NBA 1Q PROPS</div>
           <span class="sbadge loading" id="sc-nba1q-badge">—</span>
@@ -1626,10 +1636,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-cbb" onclick="toggleSlatePanel('cbb')">
         <div class="scard-head">
           <div class="scard-icon cbb">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#7fc7d9" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M12 3.9v16.2M3.9 12h16.2"/><path d="M6.4 6.2c2 1.7 3.1 3.6 3.3 5.8M17.6 6.2c-2 1.7-3.1 3.6-3.3 5.8"/><path d="M6.4 17.8c2-1.7 3.1-3.6 3.3-5.8M17.6 17.8c-2-1.7-3.1-3.6-3.3-5.8"/></svg>
           </div>
           <div class="scard-title">CBB PROPS</div>
           <span class="sbadge loading" id="sc-cbb-badge">—</span>
@@ -1641,10 +1648,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-wcbb" onclick="toggleSlatePanel('wcbb')">
         <div class="scard-head">
           <div class="scard-icon cbb">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#7fc7d9" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M12 3.9v16.2M3.9 12h16.2"/><path d="M6.4 6.2c2 1.7 3.1 3.6 3.3 5.8M17.6 6.2c-2 1.7-3.1 3.6-3.3 5.8"/><path d="M6.4 17.8c2-1.7 3.1-3.6 3.3-5.8M17.6 17.8c-2-1.7-3.1-3.6-3.3-5.8"/></svg>
           </div>
           <div class="scard-title">WCBB PROPS</div>
           <span class="sbadge loading" id="sc-wcbb-badge">—</span>
@@ -1656,10 +1660,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-cfb" onclick="toggleSlatePanel('cfb')">
         <div class="scard-head">
           <div class="scard-icon cfb">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#e8c88a" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="8.3" ry="5.1" transform="rotate(-32 12 12)"/><path d="M8.4 14.4 15.6 9.2M10.1 11.4l1.3 1.5M12.2 9.8l1.3 1.5"/></svg>
           </div>
           <div class="scard-title">CFB PROPS</div>
           <span class="sbadge loading" id="sc-cfb-badge">—</span>
@@ -1671,10 +1672,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-cfb1h" onclick="toggleSlatePanel('cfb1h')">
         <div class="scard-head">
           <div class="scard-icon cfb">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#e8c88a" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="8.3" ry="5.1" transform="rotate(-32 12 12)"/><path d="M8.4 14.4 15.6 9.2M10.1 11.4l1.3 1.5M12.2 9.8l1.3 1.5"/></svg>
           </div>
           <div class="scard-title">CFB 1H PROPS</div>
           <span class="sbadge loading" id="sc-cfb1h-badge">—</span>
@@ -1686,10 +1684,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-nhl" data-offseason-resume="2026-09-01" onclick="toggleSlatePanel('nhl')">
         <div class="scard-head">
           <div class="scard-icon nhl">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 4.2v8.6c0 2.3 1.7 4.1 4 4.1H18"/><ellipse cx="16.4" cy="17.2" rx="3.4" ry="1.7"/></svg>
           </div>
           <div class="scard-title">NHL PROPS</div>
           <span class="sbadge loading" id="sc-nhl-badge">—</span>
@@ -1701,10 +1696,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-nhl1p" onclick="toggleSlatePanel('nhl1p')">
         <div class="scard-head">
           <div class="scard-icon nhl">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 4.2v8.6c0 2.3 1.7 4.1 4 4.1H18"/><ellipse cx="16.4" cy="17.2" rx="3.4" ry="1.7"/></svg>
           </div>
           <div class="scard-title">NHL 1P PROPS</div>
           <span class="sbadge loading" id="sc-nhl1p-badge">—</span>
@@ -1716,10 +1708,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-soccer" onclick="toggleSlatePanel('soccer')">
         <div class="scard-head">
           <div class="scard-icon soccer">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#39ff6e" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M12 7.4 14.3 9l-.8 2.6h-3L9.7 9z"/><path d="M12 7.4V4.4M14.3 9l2.6-1.5M13.5 11.6l2.5 1.7M10.5 11.6 8 13.3M9.7 9 7.1 7.5"/></svg>
           </div>
           <div class="scard-title">SOCCER PROPS</div>
           <span class="sbadge loading" id="sc-soccer-badge">—</span>
@@ -1731,10 +1720,7 @@ body > nav.snav.glass-card {
       <div class="scard loading inactive-sport" id="sc-mlb" onclick="toggleSlatePanel('mlb')">
         <div class="scard-head">
           <div class="scard-icon mlb">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#ff8c8c" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M7.4 6.2c1.5 1.8 2.1 3.6 2.1 5.8s-.6 4-2.1 5.8"/><path d="M16.6 6.2c-1.5 1.8-2.1 3.6-2.1 5.8s.6 4 2.1 5.8"/></svg>
           </div>
           <div class="scard-title">MLB PROPS</div>
           <span class="sbadge loading" id="sc-mlb-badge">—</span>
@@ -1746,10 +1732,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-nfl" onclick="toggleSlatePanel('nfl')">
         <div class="scard-head">
           <div class="scard-icon nfl">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#00c896" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="8.3" ry="5.1" transform="rotate(-32 12 12)"/><path d="M8.4 14.4 15.6 9.2M10.1 11.4l1.3 1.5M12.2 9.8l1.3 1.5"/></svg>
           </div>
           <div class="scard-title">NFL PROPS</div>
           <span class="sbadge loading" id="sc-nfl-badge">—</span>
@@ -1761,10 +1744,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-nfl1q" onclick="toggleSlatePanel('nfl1q')">
         <div class="scard-head">
           <div class="scard-icon nfl">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#00c896" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="8.3" ry="5.1" transform="rotate(-32 12 12)"/><path d="M8.4 14.4 15.6 9.2M10.1 11.4l1.3 1.5M12.2 9.8l1.3 1.5"/></svg>
           </div>
           <div class="scard-title">NFL 1Q PROPS</div>
           <span class="sbadge loading" id="sc-nfl1q-badge">—</span>
@@ -1776,10 +1756,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-nfl1h" onclick="toggleSlatePanel('nfl1h')">
         <div class="scard-head">
           <div class="scard-icon nfl">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#00c896" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="8.3" ry="5.1" transform="rotate(-32 12 12)"/><path d="M8.4 14.4 15.6 9.2M10.1 11.4l1.3 1.5M12.2 9.8l1.3 1.5"/></svg>
           </div>
           <div class="scard-title">NFL 1H PROPS</div>
           <span class="sbadge loading" id="sc-nfl1h-badge">—</span>
@@ -1791,10 +1768,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-tennis" onclick="toggleSlatePanel('tennis')">
         <div class="scard-head">
           <div class="scard-icon tennis">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#b8e0ff" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M6.4 7c2.3 1.5 3.1 4.1 2.5 7M17.6 17c-2.3-1.5-3.1-4.1-2.5-7"/></svg>
           </div>
           <div class="scard-title">TENNIS PROPS</div>
           <span class="sbadge loading" id="sc-tennis-badge">—</span>
@@ -1806,10 +1780,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-golf" onclick="toggleSlatePanel('golf')">
         <div class="scard-head">
           <div class="scard-icon tennis">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#7dffcb" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 20.2V4.4"/><path d="M8.2 4.6h8.1L13.4 8l2.9 3.4H8.2"/><path d="M5.6 20.2h5.2"/></svg>
           </div>
           <div class="scard-title">GOLF / PGA</div>
           <span class="sbadge loading" id="sc-golf-badge">—</span>
@@ -1821,10 +1792,7 @@ body > nav.snav.glass-card {
       <div class="scard loading inactive-sport" id="sc-wnba" onclick="toggleSlatePanel('wnba')">
         <div class="scard-head">
           <div class="scard-icon wnba">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#ff69b4" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M12 3.9v16.2M3.9 12h16.2"/><path d="M6.4 6.2c2 1.7 3.1 3.6 3.3 5.8M17.6 6.2c-2 1.7-3.1 3.6-3.3 5.8"/><path d="M6.4 17.8c2-1.7 3.1-3.6 3.3-5.8M17.6 17.8c-2-1.7-3.1-3.6-3.3-5.8"/></svg>
           </div>
           <div class="scard-title">WNBA PROPS</div>
           <span class="sbadge loading" id="sc-wnba-badge">—</span>
@@ -1836,10 +1804,7 @@ body > nav.snav.glass-card {
       <div class="scard loading inactive-sport" id="sc-wnba1h" onclick="toggleSlatePanel('wnba1h')">
         <div class="scard-head">
           <div class="scard-icon wnba1h">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#e85aa0" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M12 3.9v16.2M3.9 12h16.2"/><path d="M6.4 6.2c2 1.7 3.1 3.6 3.3 5.8M17.6 6.2c-2 1.7-3.1 3.6-3.3 5.8"/><path d="M6.4 17.8c2-1.7 3.1-3.6 3.3-5.8M17.6 17.8c-2-1.7-3.1-3.6-3.3-5.8"/></svg>
           </div>
           <div class="scard-title">WNBA 1H PROPS</div>
           <span class="sbadge loading" id="sc-wnba1h-badge">—</span>
@@ -1851,10 +1816,7 @@ body > nav.snav.glass-card {
       <div class="scard loading inactive-sport" id="sc-wnba1q" onclick="toggleSlatePanel('wnba1q')">
         <div class="scard-head">
           <div class="scard-icon wnba1q">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#ff8cbe" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M12 3.9v16.2M3.9 12h16.2"/><path d="M6.4 6.2c2 1.7 3.1 3.6 3.3 5.8M17.6 6.2c-2 1.7-3.1 3.6-3.3 5.8"/><path d="M6.4 17.8c2-1.7 3.1-3.6 3.3-5.8M17.6 17.8c-2-1.7-3.1-3.6-3.3-5.8"/></svg>
           </div>
           <div class="scard-title">WNBA 1Q PROPS</div>
           <span class="sbadge loading" id="sc-wnba1q-badge">—</span>
@@ -1866,10 +1828,7 @@ body > nav.snav.glass-card {
       <div class="scard loading" id="sc-combined" onclick="toggleSlatePanel('combined')" style="cursor:pointer">
         <div class="scard-head">
           <div class="scard-icon combined">
-            <svg class="db-icon" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.5">
-              <ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v4c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 10v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-              <path d="M3 14v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
-            </svg>
+            <svg class="db-icon sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.4" width="6.6" height="6.6" rx="1.2"/><rect x="13.4" y="4.4" width="6.6" height="6.6" rx="1.2"/><rect x="4" y="13.4" width="6.6" height="6.2" rx="1.2"/><rect x="13.4" y="13.4" width="6.6" height="6.2" rx="1.2"/></svg>
           </div>
           <div class="scard-title">COMBINED</div>
           <span class="sbadge loading" id="sc-combined-badge">—</span>
@@ -2443,13 +2402,13 @@ body > nav.snav.glass-card {
     </div>
 
     <div class="sub-header" style="color:var(--green);">
-      🔥 TOP OVERS — LAST 5
+      TOP OVERS — LAST 5
       <span class="sh-line" style="background:rgba(125,255,203,.2);"></span>
     </div>
     <div id="l5-over-grid" class="streak-grid"></div>
 
     <div class="sub-header" style="color:var(--amber);">
-      ❄️ TOP UNDERS — LAST 5
+      TOP UNDERS — LAST 5
       <span class="sh-line" style="background:rgba(255,192,107,.2);"></span>
     </div>
     <div id="l5-under-grid" class="streak-grid" style="margin-bottom:0;"></div>
@@ -2468,13 +2427,13 @@ body > nav.snav.glass-card {
     </div>
 
     <div class="sub-header" style="color:var(--green);">
-      🔥 OVER STREAKS — LAST 10
+      OVER STREAKS — LAST 10
       <span class="sh-line" style="background:rgba(125,255,203,.2);"></span>
     </div>
     <div id="l10-over-grid" class="streak-grid"></div>
 
     <div class="sub-header" style="color:var(--amber);">
-      ❄️ UNDER STREAKS — LAST 10
+      UNDER STREAKS — LAST 10
       <span class="sh-line" style="background:rgba(255,192,107,.2);"></span>
     </div>
     <div id="l10-under-grid" class="streak-grid" style="margin-bottom:0;"></div>
@@ -3105,11 +3064,11 @@ function l10StreakBadgeHtml(p) {
   const oppHits = dir === "UNDER" ? over : under;
   if (streak === "HOT" && sideHits != null) {
     const side = dir === "UNDER" ? "under" : "over";
-    return `<span class="l10-streak-badge l10-hot" title="Last 10 games ${side} today's line">🔥 ${sideHits}/10</span>`;
+    return `<span class="l10-streak-badge l10-hot" title="Last 10 games ${side} today's line"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px"><path d="M12 3c1.5 3 1 5-.2 6.8C14 9 16 10.5 16 14a4 4 0 0 1-8 0c0-2.2 1.2-3.6 2.6-4.7C9.4 7.4 10.2 5.4 12 3z"/></svg>${sideHits}/10</span>`;
   }
   if (streak === "COLD" && oppHits != null) {
     const side = dir === "UNDER" ? "over" : "under";
-    return `<span class="l10-streak-badge l10-cold" title="Last 10 games ${side} today's line (against pick)">❄️ ${oppHits}/10</span>`;
+    return `<span class="l10-streak-badge l10-cold" title="Last 10 games ${side} today's line (against pick)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-right:3px"><path d="M12 3v18M5.5 7.5l13 9M5.5 16.5l13-9"/><circle cx="12" cy="12" r="2.2"/></svg>${oppHits}/10</span>`;
   }
   return "";
 }
@@ -4340,6 +4299,26 @@ function sportCardMeta(id) {
   return bits.join(" · ");
 }
 
+const SPORT_PICKER_ICON = {
+  basketball: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M12 3.9v16.2M3.9 12h16.2"/><path d="M6.4 6.2c2 1.7 3.1 3.6 3.3 5.8M17.6 6.2c-2 1.7-3.1 3.6-3.3 5.8"/><path d="M6.4 17.8c2-1.7 3.1-3.6 3.3-5.8M17.6 17.8c-2-1.7-3.1-3.6-3.3-5.8"/></svg>',
+  football: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="8.3" ry="5.1" transform="rotate(-32 12 12)"/><path d="M8.4 14.4 15.6 9.2M10.1 11.4l1.3 1.5M12.2 9.8l1.3 1.5"/></svg>',
+  hockey: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 4.2v8.6c0 2.3 1.7 4.1 4 4.1H18"/><ellipse cx="16.4" cy="17.2" rx="3.4" ry="1.7"/></svg>',
+  soccer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M12 7.4 14.3 9l-.8 2.6h-3L9.7 9z"/><path d="M12 7.4V4.4M14.3 9l2.6-1.5M13.5 11.6l2.5 1.7M10.5 11.6 8 13.3M9.7 9 7.1 7.5"/></svg>',
+  tennis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M6.4 7c2.3 1.5 3.1 4.1 2.5 7M17.6 17c-2.3-1.5-3.1-4.1-2.5-7"/></svg>',
+  golf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 20.2V4.4"/><path d="M8.2 4.6h8.1L13.4 8l2.9 3.4H8.2"/><path d="M5.6 20.2h5.2"/></svg>',
+  baseball: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.1"/><path d="M7.4 6.2c1.5 1.8 2.1 3.6 2.1 5.8s-.6 4-2.1 5.8"/><path d="M16.6 6.2c-1.5 1.8-2.1 3.6-2.1 5.8s.6 4 2.1 5.8"/></svg>',
+  combined: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.4" width="6.6" height="6.6" rx="1.2"/><rect x="13.4" y="4.4" width="6.6" height="6.6" rx="1.2"/><rect x="4" y="13.4" width="6.6" height="6.2" rx="1.2"/><rect x="13.4" y="13.4" width="6.6" height="6.2" rx="1.2"/></svg>',
+};
+const SPORT_PICKER_KIND = {
+  nba: "basketball", cbb: "basketball", wnba: "basketball",
+  cfb: "football", nfl: "football",
+  nhl: "hockey", soccer: "soccer", tennis: "tennis", golf: "golf", mlb: "baseball",
+};
+
+function sportPickerIcon(groupId) {
+  return SPORT_PICKER_ICON[SPORT_PICKER_KIND[groupId] || "combined"] || SPORT_PICKER_ICON.combined;
+}
+
 function renderSportPicker() {
   const sportsHost = document.getElementById("sport-picker-sports");
   const periodsHost = document.getElementById("sport-picker-periods");
@@ -4359,7 +4338,7 @@ function renderSportPicker() {
       const el = document.getElementById("sc-" + id + "-count");
       return el && el.textContent ? el.textContent.replace(" props", "") : "";
     }).filter(Boolean)[0];
-    btn.textContent = countText ? `${group.label} · ${countText}` : group.label;
+    btn.innerHTML = `${sportPickerIcon(group.id)}<span>${countText ? `${group.label} · ${countText}` : group.label}</span>`;
     const groupOpen = visiblePeriods.some(([id]) => id === open);
     if (groupOpen) {
       btn.classList.add("active");
@@ -4381,7 +4360,7 @@ function renderSportPicker() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "sport-picker-btn" + (open === "combined" ? " active" : "");
-    btn.textContent = "Combined";
+    btn.innerHTML = `${sportPickerIcon("combined")}<span>Combined</span>`;
     btn.addEventListener("click", () => {
       if (open === "combined") {
         renderSportPicker();
@@ -5356,7 +5335,7 @@ function streakCard(p, n) {
   const bc=isOver?"rgba(125,255,203,.3)":"rgba(255,192,107,.3)";
   const pctCol=pct===100?"var(--green)":pct>=80?"var(--amber)":"var(--red)";
   // fire/ice emoji based on streak quality
-  const badge=hits===n?(isOver?"🔥 PERFECT":"❄️ PERFECT"):hits>=(n*0.8)?(isOver?"🔥 HOT":"❄️ COLD"):"";
+  const badge=hits===n?"PERFECT":hits>=(n*0.8)?(isOver?"HOT":"COLD"):"";
   return `
   <div class="streak-card" data-pick-key="${encodeURIComponent(playerSeriesKey(p.player, p.line, p.prop, p.sport))}" style="border-color:${bc};" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.35)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
     <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:${hc};border-radius:3px 0 0 3px;"></div>
