@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-15 11:20:39 UTC",
-  "date": "2026-12-15",
-  "tennis_date": "2026-12-15",
+  "generated_at": "2026-12-16 02:32:09 UTC",
+  "date": "2026-12-16",
+  "tennis_date": "2026-12-16",
   "filters": {
     "tiers": "A,B",
     "min_hit_rate": 0.72,
@@ -14,7 +14,7 @@
     "high_conviction": false,
     "prioritize_ticket_hit": true,
     "ticket_candidate_sort": "l5_gap",
-    "ticket_gen_starts": 64,
+    "ticket_gen_starts": 12,
     "nba_structured_variants": 8,
     "min_leg_hit_rate": null,
     "structured_min_leg_hit_rate": null,
