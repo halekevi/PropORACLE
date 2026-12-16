@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16 15:02:54 UTC",
+  "generated_at": "2026-12-16 15:28:12 UTC",
   "date": "2026-12-16",
   "tennis_date": "2026-12-16",
   "filters": {
@@ -5622,7 +5622,7 @@
   "player_slip_cap": 2,
   "pool_mode": "goblin70",
   "run_id": "20261216_150118_300972",
-  "schedule_gate_blocked": 0,
+  "schedule_gate_blocked": 5,
   "preferred_min_payout_x": 1.5,
   "short_floor_hard_x": 1.5,
   "short_floor_high_p_win": 0.7,
