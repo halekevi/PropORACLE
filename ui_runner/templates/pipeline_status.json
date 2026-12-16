@@ -2,7 +2,7 @@
   "nba": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-16 02:34:18",
+      "modified": "2026-12-16 15:01:26",
       "no_slate": false
     }
   },
@@ -44,7 +44,7 @@
   "soccer": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-16 02:34:18",
+      "modified": "2026-12-16 15:01:26",
       "no_slate": false
     }
   },
@@ -100,7 +100,7 @@
   "combined": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-16 02:34:18",
+      "modified": "2026-12-16 15:01:26",
       "no_slate": false
     }
   }
