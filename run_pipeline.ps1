@@ -1116,8 +1116,36 @@ function Run-NBAPeriodPipeline {
                 $argList += "--fail-fast"
             }
             Write-Host "        CMD: py -3.14 $($argList -join ' ')" -ForegroundColor DarkGray
-            $out = & py -3.14 @argList 2>&1
-            $exit = $LASTEXITCODE
+            # Hard wall so a silent PP hang (no log progress) cannot hold Daily refresh.lock for hours.
+            # Soft page gaps (~2s) + CDP: 20 pages is normally minutes; 20m is the ceiling.
+            $periodFetchTimeoutSec = 1200
+            if ("$($env:PROPORACLE_PERIOD_STEP1_TIMEOUT_SEC)".Trim() -match '^\d+$') {
+                $periodFetchTimeoutSec = [Math]::Max(60, [int]$Matches[0])
+            }
+            Write-Host "        Timeout: ${periodFetchTimeoutSec}s (hard)" -ForegroundColor DarkGray
+            $job = Start-Job -ScriptBlock {
+                param($Payload)
+                Set-Location $Payload.Dir
+                $env:PYTHONUTF8 = "1"
+                $env:PYTHONIOENCODING = "utf-8"
+                $output = & py -3.14 @($Payload.Args) 2>&1
+                [pscustomobject]@{ Output = $output; Exit = [int]$LASTEXITCODE }
+            } -ArgumentList @{ Dir = (Get-Location).Path; Args = $argList }
+            $completed = Wait-Job -Job $job -Timeout $periodFetchTimeoutSec
+            if (-not $completed) {
+                Stop-Job -Job $job -ErrorAction SilentlyContinue
+                Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
+                # Also kill orphan py children that may outlive the job on some hosts.
+                Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
+                    Where-Object { $_.CommandLine -and $_.CommandLine -match [regex]::Escape($step1) } |
+                    ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+                Write-Host "      FAILED (timeout after ${periodFetchTimeoutSec}s) — skipping $tagLower so Daily can continue" -ForegroundColor Red
+                return $true
+            }
+            $result = Receive-Job -Job $job
+            Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
+            $out = @($result.Output)
+            $exit = [int]$result.Exit
             foreach ($line in $out) { Write-Host "        $line" -ForegroundColor DarkGray }
             if ($exit -ne 0) {
                 $joined = ($out | Out-String)
@@ -1799,19 +1827,38 @@ function Invoke-AltBookPy {
     param(
         [string]$Label,
         [string]$RelScript,
-        [string]$Arguments
+        [string]$Arguments,
+        [int]$TimeoutSeconds = 600
     )
     Write-Host "  --> $Label" -ForegroundColor Yellow
     Push-Location $Root
     try {
         $argArray = @(ConvertTo-PyArgArray $Arguments)
         Write-Host "        CMD: py -3.14 $RelScript $($argArray -join ' ')" -ForegroundColor DarkGray
-        if ($argArray.Count -gt 0) {
-            $output = & py -3.14 $RelScript @argArray 2>&1
-        } else {
-            $output = & py -3.14 $RelScript 2>&1
+        Write-Host "        Timeout: ${TimeoutSeconds}s (hard)" -ForegroundColor DarkGray
+        $job = Start-Job -ScriptBlock {
+            param($Payload)
+            Set-Location $Payload.Dir
+            $env:PYTHONUTF8 = "1"
+            $env:PYTHONIOENCODING = "utf-8"
+            if ($Payload.Args.Count -gt 0) {
+                $output = & py -3.14 $Payload.Script @($Payload.Args) 2>&1
+            } else {
+                $output = & py -3.14 $Payload.Script 2>&1
+            }
+            [pscustomobject]@{ Output = $output; Exit = [int]$LASTEXITCODE }
+        } -ArgumentList @{ Dir = (Get-Location).Path; Script = $RelScript; Args = $argArray }
+        $completed = Wait-Job -Job $job -Timeout $TimeoutSeconds
+        if (-not $completed) {
+            Stop-Job -Job $job -ErrorAction SilentlyContinue
+            Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
+            Write-Host "      [alt-books] WARN timeout after ${TimeoutSeconds}s (continuing)" -ForegroundColor Yellow
+            return
         }
-        $exit   = $LASTEXITCODE
+        $result = Receive-Job -Job $job
+        Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
+        $output = @($result.Output)
+        $exit = [int]$result.Exit
         foreach ($line in $output) { Write-Host "        $line" -ForegroundColor DarkGray }
         if ($exit -ne 0) {
             Write-Host "      [alt-books] WARN exit $exit (continuing)" -ForegroundColor Yellow
