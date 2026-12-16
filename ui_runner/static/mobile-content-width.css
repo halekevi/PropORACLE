@@ -41,7 +41,7 @@ nav.snav.glass-card {
 
 /* Payouts nav glyph: path reads as a reversed “p” until flipped vertically. */
 .ni-pay svg {
-  transform: scaleY(-1);
+  transform: none;
   transform-origin: 50% 50%;
 }
 

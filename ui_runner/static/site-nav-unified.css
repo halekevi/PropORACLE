@@ -11,6 +11,43 @@
   color: transparent;
 }
 
+/* Brand link must never fall back to browser default blue */
+a.snav-brand,
+nav.snav a.snav-brand,
+.snav-brand {
+  text-decoration: none !important;
+  color: #f2f6fc !important;
+}
+a.snav-brand:visited,
+a.snav-brand:hover,
+a.snav-brand:active {
+  text-decoration: none !important;
+  color: #f2f6fc !important;
+}
+a.snav-brand .wb-first,
+.snav-brand .wb-first,
+.nav-brand .wb-first {
+  color: #f2f6fc !important;
+  -webkit-text-fill-color: #f2f6fc !important;
+  background: none !important;
+}
+a.snav-brand .oracle-word,
+.snav-brand .oracle-word,
+.nav-brand .oracle-word {
+  color: #d4af37 !important;
+  -webkit-text-fill-color: #d4af37 !important;
+}
+a.snav-brand .oracle-word.gold-shimmer {
+  background: linear-gradient(to bottom, #d4af37, #f7ef8a) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.ni-pay svg {
+  transform: none !important;
+}
+
 /*
  * Canonical header type — same on Home / Tickets / Grades / Income / Payouts / Account.
  * Desktop tabs + Account stay 11px (do not shrink to 10px or drift to 12/13px).
@@ -144,14 +181,90 @@ nav.snav .nav-accent {
   border-color: transparent !important;
 }
 
-.snav-links a.active {
-  background: linear-gradient(180deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.04)) !important;
-  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.15) !important;
+/* Option A — Unified Dark Chips + Gold Active Underline (no floating gold dot) */
+.snav-links a.active,
+.snav-links li a.active,
+nav.snav .snav-links li a.active {
+  color: #d4af37 !important;
+  border-bottom: 2px solid #d4af37 !important;
+  border-bottom-color: #d4af37 !important;
+  background: rgba(245, 158, 11, 0.08) !important; /* amber-500/8 */
+  box-shadow: none !important;
 }
 
-.snav-links li a.active::after {
-  bottom: 8px !important;
-  box-shadow: 0 0 10px var(--accent, #d4af37) !important;
+.snav-links li a.active::after,
+.snav-links a.active::after,
+nav.snav .snav-links li a.active::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Dark rounded-square SVG chips (w-7 h-7 ≈ 28px, rounded-lg) */
+nav.snav .ni,
+.snav .ni,
+.snav-links .ni,
+.mobile-menu .ni {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+nav.snav .ni svg,
+.snav .ni svg,
+.snav-links .ni svg,
+.mobile-menu .ni svg {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0 !important;
+}
+
+.ni-scout {
+  background: rgba(212, 175, 55, 0.1) !important;
+  border: 1px solid rgba(212, 175, 55, 0.3) !important;
+  color: #d4af37 !important;
+}
+
+button.snav-scout,
+.snav-scout {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #d4af37 !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  font-family: Inter, system-ui, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase !important;
+  line-height: 1 !important;
+}
+
+.snav-scout:hover .ni-scout {
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.28) !important;
+}
+
+.mobile-menu .snav-scout {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 10px 12px !important;
+  color: inherit !important;
 }
 
 nav.snav .live-pill,
@@ -241,7 +354,11 @@ nav.snav .live-pill,
     width: 100% !important;
     max-width: none !important;
     gap: 0 8px !important;
-    overflow: hidden !important;
+    /* Keep LIVE fully inside; clip only tabs column via its own overflow-x */
+    overflow-x: clip !important;
+    overflow-y: hidden !important;
+    box-sizing: border-box !important;
+    padding: 0 12px !important;
     flex-wrap: unset !important;
   }
   nav.snav > .nav-accent,
@@ -282,28 +399,44 @@ nav.snav .live-pill,
   nav.snav .snav-links li a,
   .snav-links li a {
     height: 56px !important;
-    padding: 0 10px !important;
-    gap: 6px !important;
+    padding: 0 12px !important; /* px-3 */
+    gap: 4px !important; /* gap-1 */
     font-size: 11px !important;
     letter-spacing: 1.5px !important;
     white-space: nowrap !important;
     flex-shrink: 0 !important;
   }
+  nav.snav ul.snav-links,
+  nav.snav ul#nav-links,
+  .snav-links {
+    gap: 4px !important; /* gap-1 between tabs */
+  }
+  /* Right cluster never shrinks/clips into nav links (KAOTICBETS360 / theme / LIVE) */
   nav.snav .snav-right,
   .snav-right {
-    flex-shrink: 1 !important;
+    display: flex !important;
+    flex-shrink: 0 !important;
     gap: 8px !important;
     margin-left: 0 !important;
-    max-width: min(42vw, 420px) !important;
+    max-width: none !important;
     min-width: 0 !important;
     flex-wrap: nowrap !important;
-    overflow: hidden !important;
+    overflow: visible !important;
   }
   .nav-live-cluster {
     flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
     gap: 8px !important;
     min-width: 0 !important;
-    max-width: 100% !important;
+    max-width: none !important;
+  }
+  nav.snav .theme-toggle,
+  .snav .theme-toggle,
+  nav.snav .snav-account,
+  .snav-account,
+  nav.snav .snav-scout,
+  .snav-scout {
+    flex-shrink: 0 !important;
   }
   nav.snav .live-pill,
   .snav .live-pill {
@@ -337,17 +470,32 @@ nav.snav .live-pill,
     letter-spacing: 1.5px !important;
     line-height: 1 !important;
     padding: 4px 10px !important;
+    max-width: 9rem !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 }
 
-/* Narrower half: LIVE label only + tighter brand */
-@media (min-width: 769px) and (max-width: 1200px) {
+/* Always keep LIVE fully inside the bar: short LIVE label + hide datetime under 1600 */
+@media (min-width: 769px) and (max-width: 1600px) {
+  .nav-datetime-block {
+    display: none !important;
+  }
   nav.snav .live-pill .live-pill-brand,
   .snav .live-pill .live-pill-brand,
   nav.snav .live-pill .live-pill-sep,
   .snav .live-pill .live-pill-sep {
     display: none !important;
   }
+}
+nav.snav .live-pill,
+.snav .live-pill {
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+/* ≤1280 / 1152 half-pane: tighter tabs, cap username, compact SCOUT label */
+@media (min-width: 769px) and (max-width: 1280px) {
   .snav .hybrid-logo .logo-icon,
   .snav-brand .logo-icon {
     width: 34px !important;
@@ -355,22 +503,40 @@ nav.snav .live-pill,
   }
   nav.snav .snav-links li a,
   .snav-links li a {
-    padding: 0 8px !important;
+    padding: 0 6px !important;
+    gap: 4px !important;
   }
-  .nav-datetime-block {
-    max-width: 8.5rem !important;
+  nav.snav,
+  nav.snav.glass-card,
+  .snav {
+    padding: 0 12px !important;
+    gap: 0 6px !important;
+  }
+  nav.snav .snav-right,
+  .snav-right {
+    gap: 6px !important;
+  }
+  nav.snav .snav-account,
+  .snav-account {
+    max-width: 5.5rem !important;
+    padding: 4px 8px !important;
+  }
+  nav.snav .live-pill,
+  .snav .live-pill {
+    padding: 4px 8px !important;
+  }
+  /* Keep a readable Scout label — never an unlabeled compass */
+  nav.snav .snav-scout-label .scout-ask {
+    display: none !important;
+  }
+  nav.snav .snav-scout-label {
+    display: inline !important;
   }
 }
 
-/* Very narrow half: logo-only brand, slate date only */
+/* Very narrow half: logo-only brand */
 @media (min-width: 769px) and (max-width: 980px) {
   .snav-brand .brand-wordmark {
-    display: none !important;
-  }
-  .nav-datetime-block {
-    max-width: 7rem !important;
-  }
-  .nav-sync-line {
     display: none !important;
   }
 }
