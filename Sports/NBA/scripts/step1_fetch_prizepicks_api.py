@@ -1245,7 +1245,14 @@ def main() -> None:
         )
         if df is not None and not df.empty and "prop_type" in df.columns:
             pts = int(df["prop_type"].astype(str).str.lower().str.contains("points").sum())
-            log_shooting_coverage(df["prop_type"], sport=sport_tag, n_points=pts)
+            log_shooting_coverage(
+                df["prop_type"],
+                sport=sport_tag,
+                n_points=pts,
+                slate_date=str(args.date or "").strip(),
+                source="step1",
+                league_id=str(args.league_id or "").strip(),
+            )
             from utils.prop_norm import report_unmapped_props
 
             report_unmapped_props(df["prop_type"], sport=sport_tag, fail_gated=True)

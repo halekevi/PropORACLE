@@ -127,13 +127,33 @@ def log_shooting_coverage(
     *,
     sport: str,
     n_points: int | None = None,
+    slate_date: str = "",
+    source: str = "step1",
+    league_id: str = "",
 ) -> dict[str, int]:
-    counts = shooting_family_counts(props)
+    props_list = list(props)
+    counts = shooting_family_counts(props_list)
     bits = " ".join(f"{k}={v}" for k, v in counts.items())
     print(f"  [shooting {sport}] {bits}")
+    # Durable mix stamp (JSONL) so 3:45 / day-ahead can be audited later.
+    try:
+        from utils.pp_fetch_prop_mix import append_prop_mix
+
+        append_prop_mix(
+            props_list,
+            sport=str(sport or ""),
+            source=str(source or "step1"),
+            slate_date=str(slate_date or ""),
+            league_id=str(league_id or ""),
+            extra={"shooting_families": counts},
+        )
+    except Exception as exc:
+        print(f"  [WARN] prop-mix log skipped: {exc}")
     pts = n_points
     if pts is None:
-        pts = sum(1 for p in props if "point" in _prop_text(p) and "quarter" not in _prop_text(p))
+        pts = sum(
+            1 for p in props_list if "point" in _prop_text(p) and "quarter" not in _prop_text(p)
+        )
     missing = missing_core_shooting(counts)
     if is_full_game_hoops(sport) and missing and (pts or 0) >= 20:
         msg = (
