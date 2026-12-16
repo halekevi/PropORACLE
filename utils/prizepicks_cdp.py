@@ -59,7 +59,39 @@ class PrizePicksFetchBlocked(RuntimeError):
     """Raised when cooldown or refresh.lock forbids any PrizePicks call."""
 
 
-def mark_datadome_cooldown(*, minutes: int = 240) -> None:
+def log_pp_403(
+    *,
+    sport: str = "",
+    league_id: str | int | None = None,
+    path: str = "",
+    status: int = 403,
+    requests_before: int | None = None,
+    detail: str = "",
+) -> None:
+    """Append one 403/block event for weekly soft-pull analysis."""
+    import json
+    from datetime import datetime, timezone
+
+    log_path = _repo_root() / "data" / "reports" / "pp_403_log.jsonl"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    rec = {
+        "ts": datetime.now(timezone.utc).isoformat(),
+        "sport": str(sport or ""),
+        "league_id": str(league_id) if league_id is not None else "",
+        "path": str(path or ""),
+        "status": int(status),
+        "requests_before": requests_before,
+        "detail": str(detail or "")[:400],
+    }
+    with log_path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    print(
+        f"  [PP-403] sport={rec['sport'] or '?'} status={status} "
+        f"requests_before={requests_before} path={path or '-'}"
+    )
+
+
+def mark_datadome_cooldown(*, minutes: int = 240, sport: str = "", detail: str = "") -> None:
     """Stop further PP pulls from this machine for a while after a block.
 
     Default is hours, not minutes: retries and TLS-profile rotation after a
@@ -70,6 +102,10 @@ def mark_datadome_cooldown(*, minutes: int = 240) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     until = time.time() + max(5, int(minutes)) * 60
     path.write_text(str(until), encoding="utf-8")
+    try:
+        log_pp_403(sport=sport, status=403, detail=detail or f"cooldown_{minutes}m")
+    except Exception:
+        pass
     print(
         f"  [DataDome] cooldown {minutes}m — other sports should skip PP pulls "
         f"(stamp {path})"
@@ -570,7 +606,17 @@ def fetch_projections_inpage(
     status = int((payload or {}).get("status") or 0)
     url = str((payload or {}).get("url") or "")
     if status in (401, 403, 429):
-        mark_datadome_cooldown(minutes=240)
+        try:
+            log_pp_403(
+                league_id=league_id,
+                path=url,
+                status=status,
+                requests_before=None,
+                detail="inpage_projections",
+            )
+        except Exception:
+            pass
+        mark_datadome_cooldown(minutes=240, detail=f"inpage_status_{status}_league_{league_id}")
     return data, included, status, url
 
 

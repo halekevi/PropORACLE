@@ -1578,38 +1578,37 @@ def _payload_sports(payload: dict | None) -> set[str]:
 
 
 def carry_unposted_sport_boards(web: dict, previous: dict | None) -> list[dict]:
-    """Keep each sport's last board until that sport's next board is on the card.
+    """Do not carry prior-day sport groups onto today's live card.
 
-    A sport with no games, or a board PrizePicks has not posted yet, stays on the
-    card from the previous publish. Those groups are marked prior so a later
-    schedule gate does not drop them and refuse the card.
+    Old behavior kept NFL/CBB/CFB/soccer slips from earlier boards when today's
+    fetch missed that sport. That put stale lines on /tickets. Only same-slate
+    groups may remain; missing sports stay off until a real board exists.
     """
     slate = str((web or {}).get("date") or "")[:10]
-    fresh = _payload_sports(web)
     carried: list[dict] = []
+    skipped_prior: list[str] = []
     if isinstance(previous, dict):
+        prev_slate = str(previous.get("date") or "")[:10]
         for group in previous.get("groups") or []:
             if not isinstance(group, dict):
                 continue
             sports = _board_sports(group)
-            if not sports or (sports & fresh):
+            if not sports:
                 continue
-            tickets = [t for t in (group.get("tickets") or []) if isinstance(t, dict)]
-            if not tickets:
+            board_date = str(group.get("board_date") or prev_slate or "")[:10]
+            # Same calendar slate only — never import yesterday's board as today.
+            if board_date and slate and board_date != slate:
+                skipped_prior.extend(sorted(sports))
                 continue
-            nxt = dict(group)
-            nxt["tickets"] = tickets
-            prev_date = str(group.get("board_date") or previous.get("date") or "")[:10]
-            nxt["board_date"] = prev_date
-            nxt["board_fallback"] = True
-            carried.append(nxt)
-    if carried:
-        web["groups"] = list(web.get("groups") or []) + carried
-        names = sorted({s for g in carried for s in _board_sports(g)})
+            if prev_slate and slate and prev_slate != slate:
+                skipped_prior.extend(sorted(sports))
+                continue
+    if skipped_prior:
+        names = sorted(set(skipped_prior))
         print(
-            "sport boards kept: "
+            "sport boards dropped (not today's slate): "
             + ", ".join(names)
-            + " (no new board; prior groups stay on the card)"
+            + " — no prior-day fallback on /tickets"
         )
     for group in web.get("groups") or []:
         if not isinstance(group, dict):

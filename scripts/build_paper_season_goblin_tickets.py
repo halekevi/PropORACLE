@@ -559,11 +559,85 @@ def _append_running(rows: list[dict[str, Any]]) -> None:
             writer.writerow({k: row.get(k, "") for k in fields})
 
 
+def _write_no_board(date: str, *, reason: str, board_fetched_at: str = "") -> dict[str, Any]:
+    """Distinct from NO_TICKET: the sport board itself is missing."""
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    built_at = datetime.now(timezone.utc).isoformat()
+    payload = {
+        "date": date,
+        "paper_only": True,
+        "status": "NO_BOARD",
+        "built_at": built_at,
+        "board_fetched_at": board_fetched_at,
+        "sport": "NBA",
+        "reason": reason,
+        "tickets": [],
+        "tier_a_available": [],
+        "tier_b_available": [],
+    }
+    json_path = OUT_DIR / f"paper_tickets_{date}.json"
+    csv_path = OUT_DIR / f"paper_tickets_{date}.csv"
+    json_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    with csv_path.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(
+            fh,
+            fieldnames=["ticket_id", "size", "tier", "player", "prop", "reason", "built_at"],
+        )
+        writer.writeheader()
+        writer.writerow(
+            {
+                "ticket_id": "NO_BOARD",
+                "size": "",
+                "tier": "",
+                "player": "",
+                "prop": "",
+                "reason": reason,
+                "built_at": built_at,
+            }
+        )
+    summary = {
+        "date": date,
+        "status": "NO_BOARD",
+        "board_fetched_at": board_fetched_at,
+        "tickets_built": 0,
+        "reason": reason,
+        "json": str(json_path),
+        "csv": str(csv_path),
+    }
+    (OUT_DIR / f"paper_tickets_{date}_summary.json").write_text(
+        json.dumps(summary, indent=2), encoding="utf-8"
+    )
+    line = (
+        f"{date} NO_BOARD board_fetched_at={board_fetched_at or 'unknown'} "
+        f"reason={reason}"
+    )
+    (OUT_DIR / "daily_summary.txt").write_text(line + "\n", encoding="utf-8")
+    print(line)
+    print(json.dumps(summary, indent=2))
+    return summary
+
+
 def build(date: str, *, scrape: bool) -> dict[str, Any]:
     clear_caches()
+    if not SLATE.is_file():
+        return _write_no_board(date or datetime.now(ET).strftime("%Y-%m-%d"), reason="missing_slate_json")
     slate_date, rows = _load_slate(SLATE)
     if not date:
         date = slate_date or datetime.now(ET).strftime("%Y-%m-%d")
+    board_fetched_at = _board_fetched_at(date)
+    dated = [
+        r
+        for r in rows
+        if str(r.get("game_date") or r.get("Game Date") or r.get("date") or "")[:10] == date
+    ]
+    if not dated:
+        # Empty or wrong-date board file — not a thin 100% pool.
+        return _write_no_board(
+            date,
+            reason="no_rows_for_slate_date",
+            board_fetched_at=board_fetched_at,
+        )
+    rows = dated
     before_bad = sum(1 for r in rows if _hits_exceed(r))
     disk_n = {id(r): _num(r.get("season_n")) for r in rows}
     for r in rows:

@@ -8862,8 +8862,8 @@ def enforce_target_date(
     Optional fallback mode:
     - choose largest upcoming date (>= target) and tie-break by nearest date.
     extra_dates: additional ET calendar days to keep (WNBA/MLB day-ahead Standard unders).
-    Soccer: always applies that fallback when the target date has zero rows (PP slate often
-    rolls to the next ET calendar day before US sports).
+    Soccer uses --soccer-date (not silent cross-date fallback). Pass
+    allow_cross_date_fallback only for overnight tennis/golf windows.
     """
     if df is None or df.empty:
         print(f"  [{sport} date] no rows to filter")
@@ -8925,10 +8925,9 @@ def enforce_target_date(
     fallback_sports = {"TENNIS", "GOLF"}
     if sport_u in {"NBA", "NBA1Q", "NBA1H", "MLB", "WNBA", "WNBA1H", "WNBA1Q", "NFL", "NHL"}:
         use_date_fallback = False
-    elif sport_u in {"SOCCER", "SOC"}:
-        # Match-day filter is already the soccer target; allow nearest >= target
-        # only when explicitly requested via --allow-cross-date-fallback.
-        use_date_fallback = bool(allow_cross_date_fallback)
+    elif sport_u in {"SOCCER", "SOC", "CBB", "WCBB", "CFB", "CFB1H"}:
+        # Never silently roll these onto a prior board for /tickets.
+        use_date_fallback = False
     else:
         use_date_fallback = allow_cross_date_fallback or (sport_u in fallback_sports)
     if kept == 0 and use_date_fallback and len(keep_dates) <= 1:

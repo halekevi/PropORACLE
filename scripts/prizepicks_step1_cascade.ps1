@@ -66,6 +66,75 @@ function Test-Step1NoSlate {
     return ($h.reason -in @("missing_file", "empty_file", "read_error", "date_mismatch"))
 }
 
+function Write-Step1FetchStatus {
+    param(
+        [Parameter(Mandatory)][string]$OutputPath,
+        [Parameter(Mandatory)][ValidateSet("ok", "no_slate", "failed")][string]$Status,
+        [string]$SportLabel = "",
+        [string]$Reason = "",
+        [string]$PipelineDate = "",
+        [bool]$Blocked = $false
+    )
+    $dir = Split-Path -Parent $OutputPath
+    if (-not $dir) { $dir = "." }
+    if (-not (Test-Path -LiteralPath $dir)) {
+        New-Item -ItemType Directory -Force -Path $dir | Out-Null
+    }
+    $path = Join-Path $dir "step1_fetch_status.json"
+    $rec = [ordered]@{
+        status        = $Status
+        sport         = "$SportLabel"
+        reason        = "$Reason"
+        pipeline_date = "$PipelineDate"
+        blocked       = [bool]$Blocked
+        output        = "$OutputPath"
+        at            = (Get-Date).ToString("yyyy-MM-ddTHH:mm:ss")
+    }
+    ($rec | ConvertTo-Json -Compress) | Set-Content -LiteralPath $path -Encoding utf8
+}
+
+function Read-Step1FetchStatus {
+    param([string]$OutputPathOrDir)
+    $dir = $OutputPathOrDir
+    if ($OutputPathOrDir -and ($OutputPathOrDir.ToLower().EndsWith(".csv") -or $OutputPathOrDir.ToLower().EndsWith(".json"))) {
+        $dir = Split-Path -Parent $OutputPathOrDir
+    }
+    if (-not $dir) { return $null }
+    $path = Join-Path $dir "step1_fetch_status.json"
+    if (-not (Test-Path -LiteralPath $path)) { return $null }
+    try {
+        return (Get-Content -LiteralPath $path -Raw -Encoding utf8 | ConvertFrom-Json)
+    } catch {
+        return $null
+    }
+}
+
+function Resolve-SportSlateStatus {
+    <#
+      Prefer step1_fetch_status.json so a failed/blocked fetch is never labeled no_slate.
+      Legacy fallback: empty/missing step1 => no_slate only when StatusHint says so.
+    #>
+    param(
+        [string]$Step1Csv,
+        [string]$SuccessFlag,   # complete|failed|no_slate candidate from caller
+        [switch]$OffSeason
+    )
+    if ($OffSeason) { return "off_season" }
+    $st = Read-Step1FetchStatus -OutputPathOrDir $Step1Csv
+    if ($null -ne $st -and "$($st.status)".Trim()) {
+        $s = "$($st.status)".Trim().ToLower()
+        if ($s -eq "failed") { return "failed" }
+        if ($s -eq "no_slate") { return "no_slate" }
+        if ($s -eq "ok") {
+            if ($SuccessFlag -eq "complete") { return "complete" }
+            # Fetch wrote rows but later steps failed
+            if ($SuccessFlag -eq "failed") { return "failed" }
+            return "complete"
+        }
+    }
+    return $SuccessFlag
+}
+
 function Invoke-PyStepJob {
     param(
         [Parameter(Mandatory)][string]$Tag,
@@ -361,19 +430,28 @@ function Invoke-PrizePicksStep1Cascade {
         foreach ($line in $output) { Write-PP "        $line" }
         if ($exit -eq 0) {
             $h = Get-PrizePicksStep1Health -CsvPath $OutputPath -TargetDate $PipelineDate -SkipDateMatch:$SkipDateHealth
-            if ($h.ok) { Write-PP "      OK (HTTP)" "Green"; return $true }
-            $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden')
+            if ($h.ok) {
+                Write-Step1FetchStatus -OutputPath $OutputPath -Status ok -SportLabel $SportLabel -Reason "http_ok" -PipelineDate $PipelineDate
+                Write-PP "      OK (HTTP)" "Green"
+                return $true
+            }
+            $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
             if (-not $cdpReachable -and -not $httpBlocked -and $h.reason -in @("empty_file", "missing_file")) {
+                Write-Step1FetchStatus -OutputPath $OutputPath -Status no_slate -SportLabel $SportLabel -Reason $h.reason -PipelineDate $PipelineDate
                 Write-PP "      OK (HTTP, 0 props — no slate)" "DarkGray"
                 return $true
             }
             if ($httpOnly) {
+                $st = if ($httpBlocked) { "failed" } else { "failed" }
+                Write-Step1FetchStatus -OutputPath $OutputPath -Status $st -SportLabel $SportLabel -Reason "http_$($h.reason)" -PipelineDate $PipelineDate -Blocked $httpBlocked
                 Write-PP "      [$SportLabel] HTTP unhealthy ($($h.reason)) — not falling back to CDP" "Yellow"
                 return $false
             }
             Write-PP "      [$SportLabel] HTTP unhealthy ($($h.reason)) — falling back to CDP" "Yellow"
         } else {
+            $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
             if ($httpOnly) {
+                Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_exit_$exit" -PipelineDate $PipelineDate -Blocked $httpBlocked
                 Write-PP "      [$SportLabel] HTTP failed (exit $exit) — not falling back to CDP" "Yellow"
                 return $false
             }
@@ -387,17 +465,30 @@ function Invoke-PrizePicksStep1Cascade {
             $output = & py -3.14 -u $ScriptRel @cdpArgs 2>&1
             $exit = $LASTEXITCODE
             foreach ($line in $output) { Write-PP "        $line" }
+            $blocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
             if ($exit -eq 0) {
                 $h = Get-PrizePicksStep1Health -CsvPath $OutputPath -TargetDate $PipelineDate -SkipDateMatch:$SkipDateHealth
-                if ($h.ok) { Write-PP "      OK (CDP)" "Green"; return $true }
+                if ($h.ok) {
+                    Write-Step1FetchStatus -OutputPath $OutputPath -Status ok -SportLabel $SportLabel -Reason "cdp_ok" -PipelineDate $PipelineDate
+                    Write-PP "      OK (CDP)" "Green"
+                    return $true
+                }
+                if (-not $blocked -and $h.reason -in @("empty_file", "missing_file", "date_mismatch")) {
+                    Write-Step1FetchStatus -OutputPath $OutputPath -Status no_slate -SportLabel $SportLabel -Reason "cdp_$($h.reason)" -PipelineDate $PipelineDate
+                    Write-PP "      OK (CDP, 0 props — no slate)" "DarkGray"
+                    return $true
+                }
+                Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "cdp_$($h.reason)" -PipelineDate $PipelineDate -Blocked $blocked
                 Write-PP "      [$SportLabel] CDP unhealthy ($($h.reason)) — skipping Playwright (protect DataDome)" "Yellow"
                 return $false
             }
+            Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "cdp_exit_$exit" -PipelineDate $PipelineDate -Blocked $blocked
             Write-PP "      [$SportLabel] CDP failed (exit $exit) — skipping Playwright (protect DataDome)" "Yellow"
             return $false
         }
 
         if ($script:PrizePicksCdpWedged) {
+            Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "cdp_wedged" -PipelineDate $PipelineDate -Blocked $true
             Write-PP "      [$SportLabel] CDP wedged — not launching Playwright (protect DataDome)" "Yellow"
             return $false
         }
@@ -409,6 +500,8 @@ function Invoke-PrizePicksStep1Cascade {
         $exit = $LASTEXITCODE
         foreach ($line in $output) { Write-PP "        $line" }
         if ($exit -ne 0) {
+            $blocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|step1 failed')
+            Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "playwright_exit_$exit" -PipelineDate $PipelineDate -Blocked $blocked
             Write-PP "      FAILED (exit $exit)" "Red"
             return $false
         }
@@ -416,15 +509,19 @@ function Invoke-PrizePicksStep1Cascade {
         if (-not $h.ok) {
             $pwBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|step1 failed')
             if (-not $pwBlocked -and $h.reason -in @("empty_file", "missing_file")) {
+                Write-Step1FetchStatus -OutputPath $OutputPath -Status no_slate -SportLabel $SportLabel -Reason $h.reason -PipelineDate $PipelineDate
                 Write-PP "      OK (0 props — no slate)" "DarkGray"
                 return $true
             }
+            Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "playwright_$($h.reason)" -PipelineDate $PipelineDate -Blocked $pwBlocked
             Write-PP "      FAILED: step1 unhealthy after all paths ($($h.reason))" "Red"
             return $false
         }
+        Write-Step1FetchStatus -OutputPath $OutputPath -Status ok -SportLabel $SportLabel -Reason "playwright_ok" -PipelineDate $PipelineDate
         Write-PP "      OK (Playwright)" "Green"
         return $true
     } catch {
+        Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "exception" -PipelineDate $PipelineDate
         Write-PP "      EXCEPTION: $_" "Red"
         return $false
     } finally {
