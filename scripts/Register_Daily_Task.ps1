@@ -233,9 +233,9 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - Daily 5AM" `
-    -Description "Juice-window update: all-sport refetch + line snapshot + live payout CDP + Goblin ladder fill + publish. Skips grader/A1 when 3AM finished. Opens visible PowerShell." `
+    -Description "Juice-window update (fires 3:45 so soft PP pulls + pipeline finish by ~5AM): all-sport refetch + line snapshot + live payout CDP + Goblin ladder fill + publish. Skips grader/A1 when 3AM finished. Opens visible PowerShell." `
     -ScriptPath $Script5 `
-    -At "05:00"
+    -At "03:45"
 
 # Dual triggers: morning backup + afternoon after original/Standard lines often move.
 Register-PropTask `

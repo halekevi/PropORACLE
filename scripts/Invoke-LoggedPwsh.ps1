@@ -14,8 +14,17 @@ function Invoke-LoggedPwsh {
         [Parameter(Mandatory = $true)][string]$File,
         [string[]]$ArgumentList = @(),
         [Parameter(Mandatory = $true)][string]$LogPath,
-        [string]$WorkingDirectory = ""
+        [string]$WorkingDirectory = "",
+        # Hard wall (seconds). 0 = wait forever (legacy). Default 3h so a silent hang
+        # cannot pin refresh.lock overnight; override with -TimeoutSeconds or env.
+        [int]$TimeoutSeconds = 0
     )
+    if ($TimeoutSeconds -le 0 -and "$($env:PROPORACLE_LOGGED_PWSH_TIMEOUT_SEC)".Trim() -match '^\d+$') {
+        $TimeoutSeconds = [int]$Matches[0]
+    }
+    if ($TimeoutSeconds -le 0) {
+        $TimeoutSeconds = 10800  # 3h default hard ceiling for Daily/refresh children
+    }
 
     $pwsh = $null
     foreach ($cand in @(
@@ -67,7 +76,34 @@ function Invoke-LoggedPwsh {
     # Start-Process -Wait also waits on every descendant. A child that (re)launches the
     # PrizePicks debug Chrome then never returns. Wait on the child process only.
     $null = $proc.Handle
-    $proc.WaitForExit()
+    $finished = $proc.WaitForExit([Math]::Max(1000, $TimeoutSeconds * 1000))
+    if (-not $finished) {
+        Write-Host ("[logged] TIMEOUT after {0}s — killing child PID {1}" -f $TimeoutSeconds, $proc.Id) -ForegroundColor Red
+        try { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue } catch { }
+        # Best-effort: stop direct children (pipeline / hung step1) so refresh.lock can clear.
+        try {
+            Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
+                Where-Object { $_.ParentProcessId -eq $proc.Id } |
+                ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+        } catch { }
+        $chunks = @()
+        foreach ($f in @($outLog, $errLog)) {
+            if (Test-Path -LiteralPath $f) {
+                $chunks += @(Get-Content -LiteralPath $f -ErrorAction SilentlyContinue)
+            }
+        }
+        $header = @(
+            ("# Invoke-LoggedPwsh  {0:yyyy-MM-dd HH:mm:ss}" -f (Get-Date)),
+            ("# file: {0}" -f $File),
+            ("# args: {0}" -f $extra),
+            ("# exit: 124 (timeout after {0}s)" -f $TimeoutSeconds),
+            ""
+        )
+        ($header + $chunks) | Set-Content -LiteralPath $LogPath -Encoding utf8
+        foreach ($line in $chunks) { Write-Host $line }
+        Remove-Item -LiteralPath $outLog, $errLog -Force -ErrorAction SilentlyContinue
+        return 124
+    }
 
     $chunks = @()
     foreach ($f in @($outLog, $errLog)) {
