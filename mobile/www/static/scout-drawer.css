@@ -1,0 +1,33 @@
+.scout-drawer {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 6, 12, 0.55);
+  z-index: 80;
+  display: flex;
+  justify-content: flex-end;
+}
+.scout-drawer[hidden] { display: none; }
+.scout-drawer-panel {
+  width: min(440px, 100%);
+  height: 100%;
+  overflow: auto;
+  background: #10131c;
+  color: #f3efe4;
+  border-left: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 16px;
+  box-sizing: border-box;
+}
+.scout-drawer-head { display: flex; justify-content: space-between; align-items: center; }
+.scout-note, .scout-status { color: #c8b98a; font-size: 13px; }
+.scout-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.scout-drawer button, .scout-drawer select, .scout-drawer input {
+  background: #1a1f2c;
+  color: #f3efe4;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.scout-drawer table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.scout-drawer th, .scout-drawer td { text-align: left; padding: 4px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.scout-drawer a { color: #e4c56a; }
+#scout-open svg { vertical-align: -2px; margin-right: 4px; }
