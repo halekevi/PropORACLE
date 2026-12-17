@@ -196,6 +196,19 @@ if (-not "$($env:PROPORACLE_BET_WINDOW)".Trim()) {
     $env:PROPORACLE_BET_WINDOW = $RunLabel
 }
 Write-Host "[REFRESH $RunLabel] Bet window $($env:PROPORACLE_BET_WINDOW) (line stamps + live publish; Force payout if lines moved)" -ForegroundColor DarkGray
+# Soft-pull allowlist for 945 refill (failed/empty only; skip ESPN-empty golf etc.).
+if ("$RunLabel".Trim().ToUpperInvariant() -match '945AM') {
+    $softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
+    if (Test-Path -LiteralPath $softPull) {
+        . $softPull
+        $slateForPlan = if ("$($env:PROPORACLE_PIPE_DATE)".Trim()) { "$($env:PROPORACLE_PIPE_DATE)".Trim() } else {
+            try {
+                [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId((Get-Date), "Eastern Standard Time").ToString("yyyy-MM-dd")
+            } catch { (Get-Date).ToString("yyyy-MM-dd") }
+        }
+        [void](Set-SoftPullFetchPlan -Window "945AM" -Date $slateForPlan -RepoRoot $Root)
+    }
+}
 
 function Publish-RefreshWindow {
     param(

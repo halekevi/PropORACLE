@@ -117,6 +117,16 @@ function Test-LateFetchShouldPullSport {
             return $false
         }
     }
+    # Soft-pull allowlist (945 / day-ahead / 5AM parents set PROPORACLE_PP_FETCH_SPORTS).
+    $allowRaw = "$($env:PROPORACLE_PP_FETCH_SPORTS)".Trim()
+    if ($allowRaw) {
+        $allow = @($allowRaw -split "[,\s]+" | ForEach-Object { "$_".Trim().ToUpperInvariant() } | Where-Object { $_ })
+        $tagU = "$SportTag".Trim().ToUpperInvariant()
+        if ($allow.Count -gt 0 -and ($tagU -notin $allow)) {
+            Write-Host "[LATE_FETCH] $SportTag SKIP — soft-pull fetch list" -ForegroundColor DarkGray
+            return $false
+        }
+    }
     if (-not $script:RefillOnly) { return $true }
     $path = "$Step1Path"
     if (-not $path) {

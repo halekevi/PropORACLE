@@ -145,6 +145,12 @@ else {
 }
 Write-Host ("[5AM DAILY] Running run_daily.ps1 {0}" -f ($dailyArgs -join " ")) -ForegroundColor Cyan
 $env:PROPORACLE_BET_WINDOW = "5AM"
+# Soft-pull: NBA + periods; CBB/WCBB if stale; no CFB re-pull when day-ahead is fresh.
+$softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
+if (Test-Path -LiteralPath $softPull) {
+    . $softPull
+    [void](Set-SoftPullFetchPlan -Window "5AM" -Date $Today -RepoRoot $Root)
+}
 $loggedHelper = Join-Path $PSScriptRoot "Invoke-LoggedPwsh.ps1"
 if (-not (Test-Path -LiteralPath $loggedHelper)) { $loggedHelper = Join-Path $Root "scripts\Invoke-LoggedPwsh.ps1" }
 $childLog = Join-Path $LogsDir ("run_daily_child_5am_{0:yyyy-MM-dd_HHmmss}.log" -f (Get-Date))
@@ -193,7 +199,7 @@ if ($healthExit -ne 0) {
     exit $healthExit
 }
 
-# Dual card + payout write-back, then republish so Railway gets live N-correct floors.
+# Dual card → publish first (hit ~5AM), then optional payout CDP + republish floors.
 $goblin70 = Join-Path $Root "scripts\build_goblin70_tickets.py"
 if (Test-Path -LiteralPath $goblin70) {
     Write-Host "[5AM DAILY] Goblin-70 + mixer dual card for $Today..." -ForegroundColor Cyan
@@ -212,6 +218,16 @@ if (Test-Path -LiteralPath $goblin70) {
         Write-Host "[5AM DAILY] WARN: Goblin-70 dual card exit $g70Exit" -ForegroundColor Yellow
     }
 }
+
+$publish = Join-Path $Root "scripts\Publish-LiveSite.ps1"
+if (Test-Path -LiteralPath $publish) {
+    Write-Host "[5AM DAILY] Publishing live site JSON to origin/main (before payout CDP)..." -ForegroundColor Cyan
+    & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today 5AM"
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[5AM DAILY] LIVE SITE PUBLISH FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
+    }
+}
+
 $bookLines = Join-Path $Root "scripts\run_book_line_capture.ps1"
 if (Test-Path -LiteralPath $bookLines) {
     Write-Host "[5AM DAILY] Book line capture (FD/DK/UD, non-blocking)..." -ForegroundColor Cyan
@@ -225,12 +241,27 @@ if (Test-Path -LiteralPath $bookLines) {
 
 $livePayScript = Join-Path $Root "scripts\run_live_payout_capture.ps1"
 $dualTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
-if (Test-Path -LiteralPath $livePayScript) {
+$ppCd5 = $null
+if (Get-Command Get-PrizePicksCooldown -ErrorAction SilentlyContinue) {
+    $ppCd5 = Get-PrizePicksCooldown -Root $Root
+} elseif (Test-Path -LiteralPath (Join-Path $Root "scripts\Test-PrizePicksCooldown.ps1")) {
+    . (Join-Path $Root "scripts\Test-PrizePicksCooldown.ps1")
+    if (Get-Command Get-PrizePicksCooldown -ErrorAction SilentlyContinue) {
+        $ppCd5 = Get-PrizePicksCooldown -Root $Root
+    }
+}
+if ($ppCd5 -and $ppCd5.Active) {
+    Write-Host ("[5AM DAILY] payout {0}" -f $ppCd5.Message) -ForegroundColor Yellow
+} elseif (Test-Path -LiteralPath $livePayScript) {
     Write-Host "[5AM DAILY] Payout CDP update (missing live + changed props)..." -ForegroundColor Cyan
     try {
         & pwsh -NoProfile -File $livePayScript -Date $Today -Root $Root -TicketsPath $dualTickets `
             -RescrapeMode Auto -Window "5AM" -RebuildRateCard -FillMissingTickets
         Write-Host "[5AM DAILY] Payout scrape exit $LASTEXITCODE" -ForegroundColor DarkGray
+        if ((Test-Path -LiteralPath $publish) -and $LASTEXITCODE -eq 0) {
+            Write-Host "[5AM DAILY] Republishing after payout floors..." -ForegroundColor Cyan
+            & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today 5AM payout floors"
+        }
     } catch {
         Write-Host "[5AM DAILY] WARN: payout scrape failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
     }
@@ -239,15 +270,6 @@ if (Test-Path -LiteralPath $livePayScript) {
 # Morning Goblin ladder fill retired (extra PrizePicks CDP after the board fetch).
 # Standalone Ladder Fill stays at 2PM only.
 Write-Host "[5AM DAILY] Goblin ladder fill: SKIPPED (2PM task only; fewer PP hits)" -ForegroundColor DarkGray
-
-$publish = Join-Path $Root "scripts\Publish-LiveSite.ps1"
-if (Test-Path -LiteralPath $publish) {
-    Write-Host "[5AM DAILY] Publishing live site JSON to origin/main..." -ForegroundColor Cyan
-    & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today 5AM"
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "[5AM DAILY] LIVE SITE PUBLISH FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
-    }
-}
 
 $AssertFresh = Join-Path $Root "scripts\Assert-ActiveSportsFresh.ps1"
 if (Test-Path -LiteralPath $AssertFresh) {
