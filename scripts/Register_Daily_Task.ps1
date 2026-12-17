@@ -267,7 +267,7 @@ foreach ($retired in @("PropOracle - MLB Fill 11PM", "PropOracle - MLB Fill 12AM
     }
 }
 
-# Hidden lightweight promo/taco watcher — every 45 minutes, one CDP session.
+# Hidden lightweight promo/taco watcher — every 2 hours (disk-only; no PP calls).
 # Does not use Launch_Scheduled_OnSecondary (would spam visible windows).
 if (Test-Path -LiteralPath $ScriptPromoWatch) {
     $promoName = "PropOracle - Promo Watcher"
@@ -281,7 +281,7 @@ if (Test-Path -LiteralPath $ScriptPromoWatch) {
         -WorkingDirectory $PipelineRoot
     $promoTrigger = New-ScheduledTaskTrigger -Daily -At "00:15"
     $promoTrigger.Repetition = (New-ScheduledTaskTrigger -Once -At "00:15" `
-        -RepetitionInterval (New-TimeSpan -Minutes 45) `
+        -RepetitionInterval (New-TimeSpan -Hours 2) `
         -RepetitionDuration (New-TimeSpan -Hours 23 -Minutes 55)).Repetition
     $promoSettings = New-ScheduledTaskSettingsSet `
         -AllowStartIfOnBatteries `
@@ -296,13 +296,13 @@ if (Test-Path -LiteralPath $ScriptPromoWatch) {
         -RunLevel Limited
     Register-ScheduledTask `
         -TaskName $promoName `
-        -Description "Light Discount/taco scan every 45m between fetch windows. One CDP session + cooldown. Skips when refresh.lock is held. Alerts once on new Discount." `
+        -Description "Discount/taco scan every 2h from saved boards (no PrizePicks calls). Skips when refresh.lock is held. Alerts once on new Discount." `
         -Action $promoAction `
         -Trigger $promoTrigger `
         -Settings $promoSettings `
         -Principal $promoPrincipal `
         -Force | Out-Null
-    Write-Host "  Registered: $promoName every 45m from 00:15 (hidden, WakeToRun)" -ForegroundColor DarkGray
+    Write-Host "  Registered: $promoName every 2h from 00:15 (hidden, WakeToRun)" -ForegroundColor DarkGray
 }
 
 # Windows Update active hours covering 9PM–5AM so WU does not reboot mid-window.
@@ -329,7 +329,7 @@ Write-Host "  - PropOracle - Ladder Fill (2PM only after original/Standard line 
 Write-Host "  - PropOracle - Refresh 1030AM (PP morning move + ticket patch + publish)"
 Write-Host "  - PropOracle - Refresh 430PM (evening 7pm slate + publish)"
 Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM / 6PM (collect + re-attach + ticket rebuild + publish; no PP fetch)"
-Write-Host "  - PropOracle - Promo Watcher (every 45m, hidden; Discount/taco first-seen alert)"
+Write-Host "  - PropOracle - Promo Watcher (every 2h, hidden; Discount/taco first-seen alert)"
 Write-Host ""
 Write-Host "CDP payout scrape: still on day-ahead / 3:45 daily path; Goblin ladder fill: 2PM only." -ForegroundColor Yellow
 Write-Host "Injuries: also runs inside 5AM daily + each refresh (10:30 / 4:30). OUT hard-drops from tickets." -ForegroundColor Yellow
