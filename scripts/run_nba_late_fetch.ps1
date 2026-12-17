@@ -18,7 +18,9 @@ param(
     [switch]$NoOverwrite,
     [string]$RunLabel = "",
     [switch]$SkipPayout,
-    [string]$Date = ""
+    [string]$Date = "",
+    # 945AM default: only re-pull failed/stale/empty boards (skip a fresh morning NBA ok).
+    [switch]$RefillFailed
 )
 
 $ErrorActionPreference = "Continue"
@@ -87,6 +89,82 @@ $PipeDate = if ($Date -and $Date.Trim()) { $Date.Trim() } else { Resolve-Pipelin
 Write-Host "[LATE_FETCH] Pipeline slate date: $PipeDate" -ForegroundColor Cyan
 $script:CbbBoardStale = $false
 $script:Nba1hBoardStale = $false
+
+# 945AM = refill failed/stale boards only (do not re-hammer a fresh morning NBA ok).
+$script:RefillOnly = $RefillFailed.IsPresent -or ("$RunLabel".Trim().ToUpperInvariant() -match '945AM') -or ("$($env:PROPORACLE_REFILL_FAILED)".Trim() -eq "1")
+$cooldownPs1 = Join-Path $PSScriptRoot "Test-PrizePicksCooldown.ps1"
+if (Test-Path -LiteralPath $cooldownPs1) { . $cooldownPs1 }
+if (Get-Command Get-PrizePicksCooldown -ErrorAction SilentlyContinue) {
+    $ppCd = Get-PrizePicksCooldown -Root $Root
+    if ($ppCd.Active) {
+        Write-Host "[LATE_FETCH] STOP — $($ppCd.Message). No PrizePicks pulls until cooldown clears." -ForegroundColor Yellow
+        exit 0
+    }
+}
+if ($script:RefillOnly) {
+    Write-Host "[LATE_FETCH] Refill mode ($RunLabel): skip sports with fresh ok boards; pull failed/stale/empty only." -ForegroundColor Cyan
+}
+
+function Test-LateFetchShouldPullSport {
+    param(
+        [Parameter(Mandatory)][string]$SportTag,
+        [string]$Step1Path = "",
+        [switch]$PeriodBoard
+    )
+    if (Get-Command Test-PrizePicksFetchBlockedNow -ErrorAction SilentlyContinue) {
+        if (Test-PrizePicksFetchBlockedNow) {
+            Write-Host "[LATE_FETCH] $SportTag SKIP — cooldown/403 abort active" -ForegroundColor Yellow
+            return $false
+        }
+    }
+    if (-not $script:RefillOnly) { return $true }
+    $path = "$Step1Path"
+    if (-not $path) {
+        $path = Join-Path $Root "outputs\$PipeDate\$($SportTag.ToLower())"
+    }
+    $st = $null
+    if (Get-Command Read-Step1FetchStatus -ErrorAction SilentlyContinue) {
+        $st = Read-Step1FetchStatus -OutputPathOrDir $path
+    }
+    $n = 0
+    if ($path -and (Test-Path -LiteralPath $path)) {
+        if ($path.ToLower().EndsWith(".csv")) {
+            $n = Get-CsvDataRowCount -CsvPath $path
+        } else {
+            $csv = Get-ChildItem -LiteralPath $path -Filter "step1*.csv" -ErrorAction SilentlyContinue |
+                Sort-Object LastWriteTime -Descending | Select-Object -First 1
+            if ($csv) { $n = Get-CsvDataRowCount -CsvPath $csv.FullName }
+        }
+    }
+    # Period boards / empties always refill.
+    if ($PeriodBoard -or $n -le 0) {
+        Write-Host "[LATE_FETCH] $SportTag refill — empty/period/missing rows=$n" -ForegroundColor DarkCyan
+        return $true
+    }
+    if ($null -eq $st) {
+        Write-Host "[LATE_FETCH] $SportTag refill — no step1_fetch_status" -ForegroundColor DarkCyan
+        return $true
+    }
+    $status = "$($st.status)".Trim().ToLowerInvariant()
+    if ($status -in @("failed", "blocked") -or [bool]$st.blocked) {
+        Write-Host "[LATE_FETCH] $SportTag refill — status=$status blocked=$([bool]$st.blocked)" -ForegroundColor DarkCyan
+        return $true
+    }
+    # Fresh morning ok (today after 04:00 ET stamp) → skip re-fetch.
+    $at = "$($st.at)".Trim()
+    $freshOk = ($status -eq "ok" -and $n -gt 0 -and $at -match '^\d{4}-\d{2}-\d{2}T(0[4-9]|1[0-9]|2[0-3]):')
+    if ($freshOk -and $at.StartsWith($PipeDate)) {
+        Write-Host "[LATE_FETCH] $SportTag SKIP refill — fresh ok n=$n at=$at" -ForegroundColor DarkGray
+        return $false
+    }
+    # no_slate after a morning 403 window is untrusted — refill once.
+    if ($status -eq "no_slate") {
+        Write-Host "[LATE_FETCH] $SportTag refill — recheck no_slate at=$at" -ForegroundColor DarkCyan
+        return $true
+    }
+    Write-Host "[LATE_FETCH] $SportTag refill — stale/other status=$status n=$n at=$at" -ForegroundColor DarkCyan
+    return $true
+}
 
 # Keep in sync with run_pipeline.ps1 summer off-season gates. Fetching off-season
 # boards burns retries on 403s and can hang the whole refresh cadence for hours.
@@ -652,11 +730,12 @@ if ($NBAOffSeason) {
     Write-Host "[LATE_FETCH] Skipping NBA fetch (off-season until $NBA_SEASON_RESUME)" -ForegroundColor DarkGray
 }
 else {
-    Write-Host "[LATE_FETCH] Fetching NBA props (append)..."
     $NBADir = Join-Path $SportsRoot "NBA"
     $nbaRunOut = Ensure-RunOutDir -SportTag "nba"
     $nbaStep1 = Join-Path $nbaRunOut "step1_pp_props_today.csv"
     $nbaLegacy = Join-Path $NBADir "data\outputs\step1_pp_props_today.csv"
+    if (Test-LateFetchShouldPullSport -SportTag "NBA" -Step1Path $nbaStep1) {
+    Write-Host "[LATE_FETCH] Fetching NBA props (append)..."
     $nbaArgs = @(
         "--league_id", "7",
         "--game_mode", "pickem",
@@ -695,15 +774,19 @@ else {
     else {
         Write-Host "[LATE_FETCH] NBA: no games on $PipeDate — empty slate kept (morning file not restored)" -ForegroundColor Yellow
     }
+    } # end NBA refill gate
 
     # NBA period boards (1H / 1Q) — post on their own schedule; never skip just because full-game was empty.
     foreach ($period in @(
         @{ Tag = "nba1h"; LeagueId = "84"; File = "step1_nba1h_props.csv" },
         @{ Tag = "nba1q"; LeagueId = "192"; File = "step1_nba1q_props.csv" }
     )) {
-        Write-Host "[LATE_FETCH] Fetching $($period.Tag) props (league_id=$($period.LeagueId))..." -ForegroundColor Cyan
         $periodOut = Ensure-RunOutDir -SportTag $period.Tag
         $periodStep1 = Join-Path $periodOut $period.File
+        if (-not (Test-LateFetchShouldPullSport -SportTag $period.Tag -Step1Path $periodStep1 -PeriodBoard)) {
+            continue
+        }
+        Write-Host "[LATE_FETCH] Fetching $($period.Tag) props (league_id=$($period.LeagueId))..." -ForegroundColor Cyan
         $periodArgs = @(
             "--league_id", $period.LeagueId,
             "--game_mode", "pickem",
@@ -780,10 +863,11 @@ if ($NHLOffSeason) {
     Write-Host "[LATE_FETCH] Skipping NHL fetch (off-season until $NHL_SEASON_RESUME)" -ForegroundColor DarkGray
 }
 else {
-    Write-Host "[LATE_FETCH] Fetching NHL props (append)..."
     $NHLDir = Join-Path $SportsRoot "NHL"
     $nhlRunOut = Ensure-RunOutDir -SportTag "nhl"
     $nhlStep1 = Join-Path $nhlRunOut "step1_nhl_props.csv"
+    if (Test-LateFetchShouldPullSport -SportTag "NHL" -Step1Path $nhlStep1) {
+    Write-Host "[LATE_FETCH] Fetching NHL props (append)..."
     $nhlArgs = @(
         "-3.14", ".\scripts\step1_fetch_prizepicks_nhl.py",
         "--append", "--date", "$PipeDate", "--output", $nhlStep1,
@@ -808,11 +892,13 @@ else {
     elseif ((Get-CsvDataRowCount -CsvPath $nhlStep1) -gt 0) {
         Copy-Step1Mirror -Source $nhlStep1 -MirrorPath (Join-Path $NHLDir "outputs\step1_nhl_props.csv")
     }
+    }
 
     # NHL1P — 1st-period board (227); keep separate from full-game NHL.
-    Write-Host "[LATE_FETCH] Fetching NHL1P props (league_id=227)..."
     $nhl1pRunOut = Ensure-RunOutDir -SportTag "nhl1p"
     $nhl1pStep1 = Join-Path $nhl1pRunOut "step1_nhl1p_props.csv"
+    if (Test-LateFetchShouldPullSport -SportTag "NHL1P" -Step1Path $nhl1pStep1 -PeriodBoard) {
+    Write-Host "[LATE_FETCH] Fetching NHL1P props (league_id=227)..."
     $nhl1pArgs = @(
         "-3.14", ".\scripts\step1_fetch_prizepicks_nhl.py",
         "--league_id", "227",
@@ -826,13 +912,15 @@ else {
     } else {
         Write-Host "[LATE_FETCH] NHL1P step1 rows=$((Get-CsvDataRowCount -CsvPath $nhl1pStep1))" -ForegroundColor DarkGray
     }
+    }
 }
 
 # Soccer — CDP when available; otherwise fail-fast HTTP (never multi-board 90s cooldown stacks)
-Write-Host "[LATE_FETCH] Fetching Soccer props (append)..."
 $SoccerDir = Join-Path $SportsRoot "Soccer"
 $soccerRunOut = Ensure-RunOutDir -SportTag "soccer"
 $soccerStep1 = Join-Path $soccerRunOut "step1_soccer_props.csv"
+if (Test-LateFetchShouldPullSport -SportTag "Soccer" -Step1Path $soccerStep1) {
+Write-Host "[LATE_FETCH] Fetching Soccer props (append)..."
 $soccerArgs = @(
     "-3.14", ".\scripts\step1_fetch_prizepicks_soccer.py",
     "--append", "--date", "$PipeDate", "--output", $soccerStep1,
@@ -852,12 +940,14 @@ if ($soccerFailed) {
 elseif ((Get-CsvDataRowCount -CsvPath $soccerStep1) -gt 0) {
     Copy-Step1Mirror -Source $soccerStep1 -MirrorPath (Join-Path $SoccerDir "outputs\step1_soccer_props.csv")
 }
+}
 
 # Tennis — CDP when available; otherwise fail-fast HTTP (was hanging morning refreshes)
-Write-Host "[LATE_FETCH] Fetching Tennis props..."
 $TennisDir = Join-Path $SportsRoot "Tennis"
 $tennisRunOut = Ensure-RunOutDir -SportTag "tennis"
 $tennisStep1 = Join-Path $tennisRunOut "step1_tennis_props.csv"
+if (Test-LateFetchShouldPullSport -SportTag "Tennis" -Step1Path $tennisStep1) {
+Write-Host "[LATE_FETCH] Fetching Tennis props..."
 $tennisArgs = @(
     "-3.14", ".\scripts\step1_fetch_prizepicks_tennis.py",
     "--league_id", "5",
@@ -879,6 +969,7 @@ if ($tennisFailed) {
 }
 elseif ((Get-CsvDataRowCount -CsvPath $tennisStep1) -gt 0) {
     Copy-Step1Mirror -Source $tennisStep1 -MirrorPath (Join-Path $TennisDir "outputs\step1_tennis_props.csv")
+}
 }
 
 # Golf — PGA (1) + EUROGOLF (131). PGA board moves Thu–Sun; empty Mon–Wed is no_slate.
@@ -1007,6 +1098,7 @@ else {
         $label = [string]$board.Label
         $runOut = Ensure-RunOutDir -SportTag $tag
         $step1 = Join-Path $runOut $board.File
+        if (-not (Test-LateFetchShouldPullSport -SportTag $label -Step1Path $step1)) { continue }
         Write-Host "[LATE_FETCH] Fetching $label props (league_id=$lid)..."
         $cbbArgs = @(
             "-3.14", ".\scripts\pipeline\step1_pp_cbb_scraper.py",
@@ -1017,6 +1109,7 @@ else {
         $cbbExit = Invoke-TimedCommand -Label "$label step1" -FilePath "py" -ArgumentList $cbbArgs -WorkingDirectory $CBBDir -TimeoutSec $cbbTimeout
         if (($cbbExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $step1) -eq 0)) {
             Write-Host "[LATE_FETCH] WARNING: $label step1 empty/failed (exit $cbbExit)" -ForegroundColor Yellow
+            if ($cbbExit -ne 0) { $env:PROPORACLE_PP_FETCH_ABORT = "1" }
         } else {
             Write-Host "[LATE_FETCH] $label step1 rows=$((Get-CsvDataRowCount -CsvPath $step1))" -ForegroundColor DarkGray
         }
@@ -1033,10 +1126,13 @@ if ($CFBOffSeason) {
     Write-Host "[LATE_FETCH] Skipping CFB fetch (off-season until $CFB_SEASON_RESUME)" -ForegroundColor DarkGray
 }
 else {
-    Write-Host "[LATE_FETCH] Fetching CFB props..."
     $CFBDir = Join-Path $SportsRoot "CFB"
     $cfbRunOut = Ensure-RunOutDir -SportTag "cfb"
     $cfbStep1 = Join-Path $cfbRunOut "step1_cfb.csv"
+    if (-not (Test-LateFetchShouldPullSport -SportTag "CFB" -Step1Path $cfbStep1)) {
+        Write-Host "[LATE_FETCH] CFB SKIP refill/cooldown gate" -ForegroundColor DarkGray
+    } else {
+    Write-Host "[LATE_FETCH] Fetching CFB props..."
     $cfbArgs = @(
         "-3.14", ".\scripts\pipeline\step1_pp_cfb_scraper.py",
         "--out", $cfbStep1,
@@ -1151,6 +1247,7 @@ else {
             }
         }
     }
+    } # end CFB refill gate
 }
 
 # CBB/WCBB step1+step8 are handled once above (fetch then Invoke-CBBStep8RebuildIfNeeded).

@@ -66,6 +66,25 @@ function Test-Step1NoSlate {
     return ($h.reason -in @("missing_file", "empty_file", "read_error", "date_mismatch"))
 }
 
+function Test-PrizePicksFetchBlockedNow {
+    <#
+      True when DataDome cooldown stamp is live OR this run already hit a 403.
+      Callers must skip further PrizePicks pulls (do not keep hammering).
+    #>
+    if ("$($env:PROPORACLE_PP_FETCH_ABORT)".Trim() -eq "1") { return $true }
+    $repo = if ("$($env:PROPORACLE_REPO)".Trim()) { "$($env:PROPORACLE_REPO)".Trim() } else { Split-Path -Parent $PSScriptRoot }
+    $stamp = Join-Path $repo "data\cache\pp_datadome_cooldown.stamp"
+    if (-not (Test-Path -LiteralPath $stamp)) { return $false }
+    try {
+        $raw = (Get-Content -LiteralPath $stamp -Raw).Trim()
+        $until = 0.0
+        if (-not [double]::TryParse($raw, [ref]$until)) { return $false }
+        return ($until -gt [DateTimeOffset]::UtcNow.ToUnixTimeSeconds())
+    } catch {
+        return $false
+    }
+}
+
 function Write-Step1FetchStatus {
     param(
         [Parameter(Mandatory)][string]$OutputPath,
@@ -91,6 +110,10 @@ function Write-Step1FetchStatus {
         at            = (Get-Date).ToString("yyyy-MM-ddTHH:mm:ss")
     }
     ($rec | ConvertTo-Json -Compress) | Set-Content -LiteralPath $path -Encoding utf8
+    # First blocked sport stops the rest of this run's PrizePicks pulls.
+    if ($Blocked) {
+        $env:PROPORACLE_PP_FETCH_ABORT = "1"
+    }
 }
 
 function Read-Step1FetchStatus {
@@ -382,6 +405,14 @@ function Invoke-PrizePicksStep1Cascade {
     $env:PYTHONIOENCODING = "utf-8"
     if (-not ("$env:PROPORACLE_CURL_IMPERSONATE").Trim()) {
         $env:PROPORACLE_CURL_IMPERSONATE = "chrome131"
+    }
+
+    # Hard stop after first 403 / active cooldown — do not keep pulling CFB/tennis/etc.
+    if (Test-PrizePicksFetchBlockedNow) {
+        Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel `
+            -Reason "skipped_after_403_cooldown" -PipelineDate $PipelineDate -Blocked $true
+        Write-PP "  --> $SportLabel Step 1 - SKIPPED (DataDome cooldown / prior 403 this run)" "Yellow"
+        return $false
     }
 
     $cdpUrl = Get-PrizePicksCdpUrl
