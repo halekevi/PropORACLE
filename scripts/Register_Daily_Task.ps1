@@ -267,8 +267,8 @@ foreach ($retired in @("PropOracle - MLB Fill 11PM", "PropOracle - MLB Fill 12AM
     }
 }
 
-# Hidden lightweight promo/taco watcher — every 3 hours until ~2 PM (disk-only; no PP calls).
-# Does not use Launch_Scheduled_OnSecondary (would spam visible windows).
+# Hidden lightweight promo/taco watcher — every 3 hours 6:15 AM → ~12:15 PM (disk-only; no PP calls).
+# No overnight / early-AM passes. Does not use Launch_Scheduled_OnSecondary.
 if (Test-Path -LiteralPath $ScriptPromoWatch) {
     $promoName = "PropOracle - Promo Watcher"
     $existingPromo = Get-ScheduledTask -TaskName $promoName -ErrorAction SilentlyContinue
@@ -279,11 +279,11 @@ if (Test-Path -LiteralPath $ScriptPromoWatch) {
         -Execute $PowerShellExe `
         -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$ScriptPromoWatch`"" `
         -WorkingDirectory $PipelineRoot
-    # 00:15 → 12:15 (~5 passes); duration ends at 14:00 so nothing after lunch.
-    $promoTrigger = New-ScheduledTaskTrigger -Daily -At "00:15"
-    $promoTrigger.Repetition = (New-ScheduledTaskTrigger -Once -At "00:15" `
+    # 06:15, 09:15, 12:15; duration ends at 14:00 (no 12:15/3:15 AM, nothing after lunch).
+    $promoTrigger = New-ScheduledTaskTrigger -Daily -At "06:15"
+    $promoTrigger.Repetition = (New-ScheduledTaskTrigger -Once -At "06:15" `
         -RepetitionInterval (New-TimeSpan -Hours 3) `
-        -RepetitionDuration (New-TimeSpan -Hours 13 -Minutes 45)).Repetition
+        -RepetitionDuration (New-TimeSpan -Hours 7 -Minutes 45)).Repetition
     $promoSettings = New-ScheduledTaskSettingsSet `
         -AllowStartIfOnBatteries `
         -DontStopIfGoingOnBatteries `
@@ -297,13 +297,13 @@ if (Test-Path -LiteralPath $ScriptPromoWatch) {
         -RunLevel Limited
     Register-ScheduledTask `
         -TaskName $promoName `
-        -Description "Discount/taco scan every 3h from 00:15 until ~2PM from saved boards (no PrizePicks calls). Skips when refresh.lock is held. Alerts once on new Discount." `
+        -Description "Discount/taco scan every 3h from 6:15 AM until ~12:15 PM from saved boards (no PrizePicks calls). Skips when refresh.lock is held. Alerts once on new Discount." `
         -Action $promoAction `
         -Trigger $promoTrigger `
         -Settings $promoSettings `
         -Principal $promoPrincipal `
         -Force | Out-Null
-    Write-Host "  Registered: $promoName every 3h 00:15–~14:00 (hidden, WakeToRun)" -ForegroundColor DarkGray
+    Write-Host "  Registered: $promoName every 3h 06:15–~12:15 (hidden, WakeToRun)" -ForegroundColor DarkGray
 }
 
 # Windows Update active hours covering 9PM–5AM so WU does not reboot mid-window.
@@ -330,7 +330,7 @@ Write-Host "  - PropOracle - Ladder Fill (2PM only after original/Standard line 
 Write-Host "  - PropOracle - Refresh 1030AM (PP morning move + ticket patch + publish)"
 Write-Host "  - PropOracle - Refresh 430PM (evening 7pm slate + publish)"
 Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM / 6PM (collect + re-attach + ticket rebuild + publish; no PP fetch)"
-Write-Host "  - PropOracle - Promo Watcher (every 3h until ~2PM, hidden; Discount/taco first-seen alert)"
+Write-Host "  - PropOracle - Promo Watcher (every 3h 6:15 AM–12:15 PM, hidden; Discount/taco first-seen alert)"
 Write-Host ""
 Write-Host "CDP payout scrape: still on day-ahead / 3:45 daily path; Goblin ladder fill: 2PM only." -ForegroundColor Yellow
 Write-Host "Injuries: also runs inside 5AM daily + each refresh (10:30 / 4:30). OUT hard-drops from tickets." -ForegroundColor Yellow
