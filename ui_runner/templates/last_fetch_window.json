@@ -1,19 +1,40 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "window": "9PM",
-  "generated_at": "2026-12-15T22:18:47-05:00",
-  "n_pulls_this_window": 1,
+  "generated_at": "2026-12-16T22:28:18-05:00",
+  "n_pulls_this_window": 4,
   "n_moved_this_window": 0,
   "n_moved_from_initial": 0,
-  "is_initial_stamp": true,
-  "force_payout": true,
-  "rebuild_tickets": true,
-  "new_by_sport": {},
-  "sport_rebuild_triggered": [],
+  "is_initial_stamp": false,
+  "force_payout": false,
+  "rebuild_tickets": false,
+  "new_by_sport": {
+    "NBA": {
+      "new_rows": 181,
+      "new_prop_types": [
+        "3-PT Made",
+        "Blks+Stls",
+        "Blocked Shots",
+        "Double-Double",
+        "Points",
+        "Pts+Asts",
+        "Pts+Rebs",
+        "Pts+Rebs+Asts",
+        "Rebounds",
+        "Rebs+Asts",
+        "Steals",
+        "Triple-Double",
+        "Turnovers"
+      ]
+    }
+  },
+  "sport_rebuild_triggered": [
+    "NBA"
+  ],
   "sport_rebuild_enabled": [
     "TENNIS"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-12-15T21:08:39-05:00",
-  "initial_fetched_at": "2026-12-15T21:08:39-05:00"
+  "latest_fetched_at": "2026-12-16T21:13:16-05:00",
+  "initial_fetched_at": "2026-12-14T01:02:36-05:00"
 }
