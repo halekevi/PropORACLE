@@ -116,11 +116,18 @@ function Test-LateFetchShouldPullSport {
     param(
         [Parameter(Mandatory)][string]$SportTag,
         [string]$Step1Path = "",
+        [string]$LeagueId = "",
         [switch]$PeriodBoard
     )
     if (Get-Command Test-PrizePicksFetchBlockedNow -ErrorAction SilentlyContinue) {
         if (Test-PrizePicksFetchBlockedNow) {
             Write-Host "[LATE_FETCH] $SportTag SKIP — cooldown/403 abort active" -ForegroundColor Yellow
+            return $false
+        }
+    }
+    if ($LeagueId -and (Get-Command Test-PrizePicksLeagueEmptyNow -ErrorAction SilentlyContinue)) {
+        if (Test-PrizePicksLeagueEmptyNow -LeagueId $LeagueId) {
+            Write-Host "[LATE_FETCH] $SportTag SKIP — shared /leagues count=0 (league_id=$LeagueId)" -ForegroundColor DarkGray
             return $false
         }
     }
@@ -733,6 +740,16 @@ if ($CdpReachable) {
     if ($LASTEXITCODE -ne 0) {
         Write-Host "[LATE_FETCH] /leagues read failed — each board will fetch (fail open)" -ForegroundColor Yellow
     }
+    # /leagues 403 stamps cooldown — stop before any board fetch burns Chrome again.
+    if ((Get-Command Test-PrizePicksFetchBlockedNow -ErrorAction SilentlyContinue) -and (Test-PrizePicksFetchBlockedNow)) {
+        if (Get-Command Set-PrizePicksFetchAbort -ErrorAction SilentlyContinue) {
+            Set-PrizePicksFetchAbort -Reason "leagues_probe_blocked"
+        } else {
+            $env:PROPORACLE_PP_FETCH_ABORT = "1"
+        }
+        Write-Host "[LATE_FETCH] STOP — /leagues probe hit cooldown/403; no board fetches this run" -ForegroundColor Yellow
+        exit 0
+    }
 } else {
     Write-Host "[LATE_FETCH] CDP attach failed — HTTP/fail-fast (empty boards likely)" -ForegroundColor Yellow
 }
@@ -740,6 +757,19 @@ if ($RunLabel) {
     Write-Host "[LATE_FETCH] RunLabel=$RunLabel max_retries=$MaxRetries quiet_403=$Quiet403 cdp=$CdpReachable" -ForegroundColor DarkGray
 } else {
     Write-Host "[LATE_FETCH] max_retries=$MaxRetries quiet_403=$Quiet403 cdp=$CdpReachable" -ForegroundColor DarkGray
+}
+
+function Stop-LateFetchIfPpBlocked {
+    param([string]$AfterLabel = "")
+    if (-not (Get-Command Test-PrizePicksFetchBlockedNow -ErrorAction SilentlyContinue)) { return $false }
+    if (-not (Test-PrizePicksFetchBlockedNow)) { return $false }
+    if (Get-Command Set-PrizePicksFetchAbort -ErrorAction SilentlyContinue) {
+        Set-PrizePicksFetchAbort -Reason ("after_{0}" -f $AfterLabel)
+    } else {
+        $env:PROPORACLE_PP_FETCH_ABORT = "1"
+    }
+    Write-Host "[LATE_FETCH] STOP after $AfterLabel — cooldown/403 abort; no more Chrome traffic" -ForegroundColor Yellow
+    return $true
 }
 
 # NBA — append; dated output + legacy mirror
@@ -751,9 +781,10 @@ else {
     $nbaRunOut = Ensure-RunOutDir -SportTag "nba"
     $nbaStep1 = Join-Path $nbaRunOut "step1_pp_props_today.csv"
     $nbaLegacy = Join-Path $NBADir "data\outputs\step1_pp_props_today.csv"
-    if (Test-LateFetchShouldPullSport -SportTag "NBA" -Step1Path $nbaStep1) {
+    if (Test-LateFetchShouldPullSport -SportTag "NBA" -Step1Path $nbaStep1 -LeagueId "7") {
     Write-Host "[LATE_FETCH] Fetching NBA props (append)..."
     $nbaArgs = @(
+        "-3.14", ".\scripts\step1_fetch_prizepicks_api.py",
         "--league_id", "7",
         "--game_mode", "pickem",
         "--per_page", "250",
@@ -767,22 +798,23 @@ else {
         "--date", $PipeDate,
         "--output", $nbaStep1
     )
+    # Hard wall: silent CDP hang used to hold the parent refresh for 3h (10800s).
+    # Healthy full NBA CDP board finishes in minutes; 10m is the ceiling.
+    $nbaTimeout = if ($CdpReachable) { 600 } else { 180 }
+    if ("$($env:PROPORACLE_NBA_STEP1_TIMEOUT_SEC)".Trim() -match '^\d+$') {
+        $nbaTimeout = [Math]::Max(60, [int]$Matches[0])
+    }
     if ($CdpReachable) {
         $nbaArgs += @("--cdp", $CdpUrl)
-        Write-Host "[LATE_FETCH] NBA: CDP reachable — in-page fetch (skip HTTP 403 stack)" -ForegroundColor DarkGray
+        Write-Host "[LATE_FETCH] NBA: CDP reachable — in-page fetch (skip HTTP 403 stack) timeout=${nbaTimeout}s" -ForegroundColor DarkGray
     }
     else {
         $nbaArgs += "--fail-fast"
-        Write-Host "[LATE_FETCH] NBA: CDP down — fail-fast HTTP" -ForegroundColor DarkGray
+        Write-Host "[LATE_FETCH] NBA: CDP down — fail-fast HTTP timeout=${nbaTimeout}s" -ForegroundColor DarkGray
     }
-    Push-Location $NBADir
-    try {
-        & py -3.14 ".\scripts\step1_fetch_prizepicks_api.py" @nbaArgs
-    }
-    finally {
-        Pop-Location
-    }
-    if ($LASTEXITCODE -ne 0) {
+    $nbaExit = Invoke-TimedCommand -Label "NBA step1" -FilePath "py" -ArgumentList $nbaArgs -WorkingDirectory $NBADir -TimeoutSec $nbaTimeout
+    if ((Stop-LateFetchIfPpBlocked -AfterLabel "NBA")) { exit 0 }
+    if ($nbaExit -ne 0) {
         [void](Resolve-Step1MorningFallback -Sport "NBA" -Step1Path $nbaStep1 -MaxRetries $MaxRetries -FetchFailed $true -Reason "fetch")
     }
     elseif ((Get-CsvDataRowCount -CsvPath $nbaStep1) -gt 0) {
@@ -800,11 +832,12 @@ else {
     )) {
         $periodOut = Ensure-RunOutDir -SportTag $period.Tag
         $periodStep1 = Join-Path $periodOut $period.File
-        if (-not (Test-LateFetchShouldPullSport -SportTag $period.Tag -Step1Path $periodStep1 -PeriodBoard)) {
+        if (-not (Test-LateFetchShouldPullSport -SportTag $period.Tag -Step1Path $periodStep1 -LeagueId $period.LeagueId -PeriodBoard)) {
             continue
         }
         Write-Host "[LATE_FETCH] Fetching $($period.Tag) props (league_id=$($period.LeagueId))..." -ForegroundColor Cyan
         $periodArgs = @(
+            "-3.14", ".\scripts\step1_fetch_prizepicks_api.py",
             "--league_id", $period.LeagueId,
             "--game_mode", "pickem",
             "--per_page", "250",
@@ -819,20 +852,17 @@ else {
             "--date", $PipeDate,
             "--output", $periodStep1
         )
+        $periodTimeout = if ($CdpReachable) { 600 } else { 180 }
         if ($CdpReachable) {
             $periodArgs += @("--cdp", $CdpUrl)
         } else {
             $periodArgs += "--fail-fast"
         }
-        Push-Location $NBADir
-        try {
-            & py -3.14 ".\scripts\step1_fetch_prizepicks_api.py" @periodArgs
-        } finally {
-            Pop-Location
-        }
+        $periodExit = Invoke-TimedCommand -Label "$($period.Tag) step1" -FilePath "py" -ArgumentList $periodArgs -WorkingDirectory $NBADir -TimeoutSec $periodTimeout
+        if ((Stop-LateFetchIfPpBlocked -AfterLabel $period.Tag)) { exit 0 }
         $periodRows = Get-CsvDataRowCount -CsvPath $periodStep1
-        if ($LASTEXITCODE -ne 0) {
-            Write-Host "[LATE_FETCH] $($period.Tag): fetch exit $LASTEXITCODE (rows=$periodRows) — continuing" -ForegroundColor Yellow
+        if ($periodExit -ne 0) {
+            Write-Host "[LATE_FETCH] $($period.Tag): fetch exit $periodExit (rows=$periodRows) — continuing" -ForegroundColor Yellow
         } elseif ($periodRows -le 0) {
             Write-Host "[LATE_FETCH] $($period.Tag): no board on $PipeDate (empty is OK)" -ForegroundColor DarkGray
         } else {
@@ -883,7 +913,7 @@ else {
     $NHLDir = Join-Path $SportsRoot "NHL"
     $nhlRunOut = Ensure-RunOutDir -SportTag "nhl"
     $nhlStep1 = Join-Path $nhlRunOut "step1_nhl_props.csv"
-    if (Test-LateFetchShouldPullSport -SportTag "NHL" -Step1Path $nhlStep1) {
+    if (Test-LateFetchShouldPullSport -SportTag "NHL" -Step1Path $nhlStep1 -LeagueId "8") {
     Write-Host "[LATE_FETCH] Fetching NHL props (append)..."
     $nhlArgs = @(
         "-3.14", ".\scripts\step1_fetch_prizepicks_nhl.py",
@@ -899,6 +929,7 @@ else {
         Write-Host "[LATE_FETCH] NHL: CDP down — fail-fast HTTP" -ForegroundColor DarkGray
     }
     $nhlExit = Invoke-TimedCommand -Label "NHL step1" -FilePath "py" -ArgumentList $nhlArgs -WorkingDirectory $NHLDir -TimeoutSec $(if ($CdpReachable) { 240 } else { 150 })
+    if ((Stop-LateFetchIfPpBlocked -AfterLabel "NHL")) { exit 0 }
     $nhlRows = Get-CsvDataRowCount -CsvPath $nhlStep1
     if ($nhlExit -ne 0) {
         [void](Resolve-Step1MorningFallback -Sport "NHL" -Step1Path $nhlStep1 -MaxRetries $MaxRetries -FetchFailed $true -Reason "fetch")
@@ -914,7 +945,7 @@ else {
     # NHL1P — 1st-period board (227); keep separate from full-game NHL.
     $nhl1pRunOut = Ensure-RunOutDir -SportTag "nhl1p"
     $nhl1pStep1 = Join-Path $nhl1pRunOut "step1_nhl1p_props.csv"
-    if (Test-LateFetchShouldPullSport -SportTag "NHL1P" -Step1Path $nhl1pStep1 -PeriodBoard) {
+    if (Test-LateFetchShouldPullSport -SportTag "NHL1P" -Step1Path $nhl1pStep1 -LeagueId "227" -PeriodBoard) {
     Write-Host "[LATE_FETCH] Fetching NHL1P props (league_id=227)..."
     $nhl1pArgs = @(
         "-3.14", ".\scripts\step1_fetch_prizepicks_nhl.py",
@@ -924,6 +955,7 @@ else {
     )
     if ($CdpReachable) { $nhl1pArgs += @("--cdp", $CdpUrl) }
     $nhl1pExit = Invoke-TimedCommand -Label "NHL1P step1" -FilePath "py" -ArgumentList $nhl1pArgs -WorkingDirectory $NHLDir -TimeoutSec $(if ($CdpReachable) { 240 } else { 150 })
+    if ((Stop-LateFetchIfPpBlocked -AfterLabel "NHL1P")) { exit 0 }
     if (($nhl1pExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $nhl1pStep1) -eq 0)) {
         Write-Host "[LATE_FETCH] WARNING: NHL1P step1 empty/failed (exit $nhl1pExit)" -ForegroundColor Yellow
     } else {
@@ -936,7 +968,7 @@ else {
 $SoccerDir = Join-Path $SportsRoot "Soccer"
 $soccerRunOut = Ensure-RunOutDir -SportTag "soccer"
 $soccerStep1 = Join-Path $soccerRunOut "step1_soccer_props.csv"
-if (Test-LateFetchShouldPullSport -SportTag "Soccer" -Step1Path $soccerStep1) {
+if (Test-LateFetchShouldPullSport -SportTag "Soccer" -Step1Path $soccerStep1 -LeagueId "82") {
 Write-Host "[LATE_FETCH] Fetching Soccer props (append)..."
 $soccerArgs = @(
     "-3.14", ".\scripts\step1_fetch_prizepicks_soccer.py",
@@ -949,6 +981,7 @@ if ($CdpReachable) {
 }
 $soccerTimeout = if ($CdpReachable) { 240 } else { 150 }
 $soccerExit = Invoke-TimedCommand -Label "Soccer step1" -FilePath "py" -ArgumentList $soccerArgs -WorkingDirectory $SoccerDir -TimeoutSec $soccerTimeout
+if ((Stop-LateFetchIfPpBlocked -AfterLabel "Soccer")) { exit 0 }
 $soccerFailed = ($soccerExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $soccerStep1) -eq 0)
 if ($soccerFailed) {
     [void](Resolve-Step1MorningFallback -Sport "Soccer" -Step1Path $soccerStep1 -MaxRetries $MaxRetries -FetchFailed $true)
@@ -963,7 +996,7 @@ elseif ((Get-CsvDataRowCount -CsvPath $soccerStep1) -gt 0) {
 $TennisDir = Join-Path $SportsRoot "Tennis"
 $tennisRunOut = Ensure-RunOutDir -SportTag "tennis"
 $tennisStep1 = Join-Path $tennisRunOut "step1_tennis_props.csv"
-if (Test-LateFetchShouldPullSport -SportTag "Tennis" -Step1Path $tennisStep1) {
+if (Test-LateFetchShouldPullSport -SportTag "Tennis" -Step1Path $tennisStep1 -LeagueId "5") {
 Write-Host "[LATE_FETCH] Fetching Tennis props..."
 $tennisArgs = @(
     "-3.14", ".\scripts\step1_fetch_prizepicks_tennis.py",
@@ -979,6 +1012,7 @@ if ($CdpReachable) {
 }
 $tennisTimeout = if ($CdpReachable) { 240 } else { 150 }
 $tennisExit = Invoke-TimedCommand -Label "Tennis step1" -FilePath "py" -ArgumentList $tennisArgs -WorkingDirectory $TennisDir -TimeoutSec $tennisTimeout
+if ((Stop-LateFetchIfPpBlocked -AfterLabel "Tennis")) { exit 0 }
 $tennisFailed = ($tennisExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $tennisStep1) -eq 0)
 if ($tennisFailed) {
     [void](Resolve-Step1MorningFallback -Sport "Tennis" -Step1Path $tennisStep1 -MaxRetries $MaxRetries -FetchFailed $true)
@@ -999,9 +1033,10 @@ foreach ($golfBoard in @(
     $gTag = [string]$golfBoard.Tag
     $gLid = [string]$golfBoard.LeagueId
     $gLabel = [string]$golfBoard.Label
-    Write-Host "[LATE_FETCH] Fetching $gLabel props (league_id=$gLid)..."
     $golfRunOut = Ensure-RunOutDir -SportTag $gTag
     $golfStep1 = Join-Path $golfRunOut "step1_golf_props.csv"
+    if (-not (Test-LateFetchShouldPullSport -SportTag $gLabel -Step1Path $golfStep1 -LeagueId $gLid)) { continue }
+    Write-Host "[LATE_FETCH] Fetching $gLabel props (league_id=$gLid)..."
     $golfArgs = @(
         "-3.14", ".\scripts\step1_fetch_prizepicks_golf.py",
         "--league_id", $gLid,
@@ -1015,6 +1050,7 @@ foreach ($golfBoard in @(
         Write-Host "[LATE_FETCH] ${gLabel}: CDP reachable — in-page fetch" -ForegroundColor DarkGray
     }
     $golfExit = Invoke-TimedCommand -Label "$gLabel step1" -FilePath "py" -ArgumentList $golfArgs -WorkingDirectory $GolfDir -TimeoutSec $golfTimeout
+    if ((Stop-LateFetchIfPpBlocked -AfterLabel $gLabel)) { exit 0 }
     $golfFailed = ($golfExit -ne 0)
     if ($golfFailed) {
         [void](Resolve-Step1MorningFallback -Sport $gLabel -Step1Path $golfStep1 -MaxRetries $MaxRetries -FetchFailed $true)
@@ -1053,6 +1089,7 @@ else {
     }
     $nflTimeout = if ($CdpReachable) { 240 } else { 150 }
     $nflExit = Invoke-TimedCommand -Label "NFL step1" -FilePath "py" -ArgumentList $nflArgs -WorkingDirectory $NFLDir -TimeoutSec $nflTimeout
+    if ((Stop-LateFetchIfPpBlocked -AfterLabel "NFL")) { exit 0 }
     $nflFailed = ($nflExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $nflStep1) -eq 0)
     if ($nflFailed) {
         [void](Resolve-Step1MorningFallback -Sport "NFL" -Step1Path $nflStep1 -MaxRetries $MaxRetries -FetchFailed $true)
@@ -1115,7 +1152,7 @@ else {
         $label = [string]$board.Label
         $runOut = Ensure-RunOutDir -SportTag $tag
         $step1 = Join-Path $runOut $board.File
-        if (-not (Test-LateFetchShouldPullSport -SportTag $label -Step1Path $step1)) { continue }
+        if (-not (Test-LateFetchShouldPullSport -SportTag $label -Step1Path $step1 -LeagueId $lid)) { continue }
         Write-Host "[LATE_FETCH] Fetching $label props (league_id=$lid)..."
         $cbbArgs = @(
             "-3.14", ".\scripts\pipeline\step1_pp_cbb_scraper.py",
@@ -1124,9 +1161,16 @@ else {
         if ($CdpReachable) { $cbbArgs += @("--cdp", $CdpUrl) }
         $cbbTimeout = if ($CdpReachable) { 240 } else { 150 }
         $cbbExit = Invoke-TimedCommand -Label "$label step1" -FilePath "py" -ArgumentList $cbbArgs -WorkingDirectory $CBBDir -TimeoutSec $cbbTimeout
+        if ((Stop-LateFetchIfPpBlocked -AfterLabel $label)) { exit 0 }
         if (($cbbExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $step1) -eq 0)) {
             Write-Host "[LATE_FETCH] WARNING: $label step1 empty/failed (exit $cbbExit)" -ForegroundColor Yellow
-            if ($cbbExit -ne 0) { $env:PROPORACLE_PP_FETCH_ABORT = "1" }
+            if ($cbbExit -ne 0) {
+                if (Get-Command Set-PrizePicksFetchAbort -ErrorAction SilentlyContinue) {
+                    Set-PrizePicksFetchAbort -Reason ("${label}_step1_exit")
+                } else {
+                    $env:PROPORACLE_PP_FETCH_ABORT = "1"
+                }
+            }
         } else {
             Write-Host "[LATE_FETCH] $label step1 rows=$((Get-CsvDataRowCount -CsvPath $step1))" -ForegroundColor DarkGray
         }
@@ -1146,7 +1190,7 @@ else {
     $CFBDir = Join-Path $SportsRoot "CFB"
     $cfbRunOut = Ensure-RunOutDir -SportTag "cfb"
     $cfbStep1 = Join-Path $cfbRunOut "step1_cfb.csv"
-    if (-not (Test-LateFetchShouldPullSport -SportTag "CFB" -Step1Path $cfbStep1)) {
+    if (-not (Test-LateFetchShouldPullSport -SportTag "CFB" -Step1Path $cfbStep1 -LeagueId "15")) {
         Write-Host "[LATE_FETCH] CFB SKIP refill/cooldown gate" -ForegroundColor DarkGray
     } else {
     Write-Host "[LATE_FETCH] Fetching CFB props..."
@@ -1155,19 +1199,21 @@ else {
         "--out", $cfbStep1,
         "--fail-fast"
     )
-    # Prefer HTTP prizepools (combos). If 403/empty and CDP is up, fall back to
-    # pickem — live boards often have thousands of pickem rows.
-    Write-Host "[LATE_FETCH] CFB: HTTP prizepools first; CDP pickem on fail" -ForegroundColor DarkGray
+    # Prefer HTTP prizepools (combos). CDP pickem only when HTTP failed *without* a 403 —
+    # never burn Chrome after DataDome already stamped the session.
+    Write-Host "[LATE_FETCH] CFB: HTTP prizepools first; CDP pickem only if not blocked" -ForegroundColor DarkGray
     $cfbTimeout = 150
     $cfbExit = Invoke-TimedCommand -Label "CFB step1" -FilePath "py" -ArgumentList $cfbArgs -WorkingDirectory $CFBDir -TimeoutSec $cfbTimeout
+    if ((Stop-LateFetchIfPpBlocked -AfterLabel "CFB-HTTP")) { exit 0 }
     $cfbFailed = ($cfbExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $cfbStep1) -eq 0)
-    if ($cfbFailed -and $CdpReachable) {
+    if ($cfbFailed -and $CdpReachable -and -not (Test-PrizePicksFetchBlockedNow)) {
         Write-Host "[LATE_FETCH] CFB HTTP empty/failed — CDP pickem fallback" -ForegroundColor Yellow
         $cfbCdpArgs = @(
             "-3.14", ".\scripts\pipeline\step1_pp_cfb_scraper.py",
             "--out", $cfbStep1, "--cdp", $CdpUrl
         )
         $cfbExit = Invoke-TimedCommand -Label "CFB step1 CDP" -FilePath "py" -ArgumentList $cfbCdpArgs -WorkingDirectory $CFBDir -TimeoutSec 240
+        if ((Stop-LateFetchIfPpBlocked -AfterLabel "CFB-CDP")) { exit 0 }
         $cfbFailed = ($cfbExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $cfbStep1) -eq 0)
     }
     if ($cfbFailed) {

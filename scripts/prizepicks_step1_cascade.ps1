@@ -66,6 +66,17 @@ function Test-Step1NoSlate {
     return ($h.reason -in @("missing_file", "empty_file", "read_error", "date_mismatch"))
 }
 
+function Set-PrizePicksFetchAbort {
+    <#
+      Mark this process so remaining sports skip all PrizePicks / Chrome traffic.
+    #>
+    param([string]$Reason = "")
+    $env:PROPORACLE_PP_FETCH_ABORT = "1"
+    if ("$Reason".Trim()) {
+        Write-Host "[PP-ABORT] $Reason — no more PrizePicks pulls this run" -ForegroundColor Yellow
+    }
+}
+
 function Test-PrizePicksFetchBlockedNow {
     <#
       True when DataDome cooldown stamp is live OR this run already hit a 403.
@@ -83,6 +94,45 @@ function Test-PrizePicksFetchBlockedNow {
     } catch {
         return $false
     }
+}
+
+function Test-PrizePicksLeagueEmptyNow {
+    <#
+      True when this window's shared /leagues cache reports projections_count=0
+      for the league. Missing/stale cache → $false (fail open, still fetch).
+    #>
+    param([Parameter(Mandatory)][string]$LeagueId)
+    $lid = "$LeagueId".Trim()
+    if (-not $lid) { return $false }
+    $repo = if ("$($env:PROPORACLE_REPO)".Trim()) { "$($env:PROPORACLE_REPO)".Trim() } else { Split-Path -Parent $PSScriptRoot }
+    $path = Join-Path $repo "data\cache\pp_league_counts.json"
+    if (-not (Test-Path -LiteralPath $path)) { return $false }
+    try {
+        $payload = Get-Content -LiteralPath $path -Raw -Encoding utf8 | ConvertFrom-Json
+        $saved = [double]($payload.saved_at)
+        if (([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() - $saved) -gt 7200) { return $false }
+        $counts = $payload.counts
+        if ($null -eq $counts) { return $false }
+        $prop = $counts.PSObject.Properties[$lid]
+        if ($null -eq $prop) { return $false }
+        return ([int]$prop.Value -le 0)
+    } catch {
+        return $false
+    }
+}
+
+function Get-PrizePicksLeagueIdFromArgs {
+    param([string[]]$Args)
+    if (-not $Args) { return "" }
+    for ($i = 0; $i -lt $Args.Count; $i++) {
+        if ("$($Args[$i])" -eq "--league_id" -and ($i + 1) -lt $Args.Count) {
+            return "$($Args[$i + 1])".Trim()
+        }
+        if ("$($Args[$i])" -match '^--league_id=(.+)$') {
+            return "$($Matches[1])".Trim()
+        }
+    }
+    return ""
 }
 
 function Write-Step1FetchStatus {
@@ -112,7 +162,7 @@ function Write-Step1FetchStatus {
     ($rec | ConvertTo-Json -Compress) | Set-Content -LiteralPath $path -Encoding utf8
     # First blocked sport stops the rest of this run's PrizePicks pulls.
     if ($Blocked) {
-        $env:PROPORACLE_PP_FETCH_ABORT = "1"
+        Set-PrizePicksFetchAbort -Reason ("step1_blocked:{0}:{1}" -f $SportLabel, $Reason)
     }
 }
 
@@ -415,11 +465,18 @@ function Invoke-PrizePicksStep1Cascade {
         return $false
     }
 
+    $leagueIdFromArgs = Get-PrizePicksLeagueIdFromArgs -Args $HttpArgs
+    if ($leagueIdFromArgs -and (Test-PrizePicksLeagueEmptyNow -LeagueId $leagueIdFromArgs)) {
+        Write-Step1FetchStatus -OutputPath $OutputPath -Status no_slate -SportLabel $SportLabel `
+            -Reason "leagues_count_zero" -PipelineDate $PipelineDate
+        Write-PP "  --> $SportLabel Step 1 - SKIPPED (shared /leagues count=0 for league_id=$leagueIdFromArgs)" "DarkGray"
+        return $true
+    }
+
     $cdpUrl = Get-PrizePicksCdpUrl
     $cdpReachable = Test-PrizePicksCdpReachable -CdpUrl $cdpUrl
-    # CFB prefers HTTP prizepools (combos), but CDP pickem is a valid fallback
-    # when HTTP 403s — live boards often have thousands of pickem rows.
-    # Tennis/soccer HTTP almost always 403 — CDP first.
+    # Tennis/soccer HTTP almost always 403 — CDP first. After any HTTP 403 we never
+    # fall through to CDP (same session/IP); that used to burn Chrome after the block.
     $httpOnly = $HttpOnly.IsPresent
     $cdpFirst = -not $httpOnly -and $cdpReachable -and ($SportLabel -in @("Tennis", "Soccer"))
     Write-PP "  --> $SportLabel Step 1 - Fetch PrizePicks (HTTP first, then CDP, then Playwright)" "Yellow"
@@ -467,27 +524,46 @@ function Invoke-PrizePicksStep1Cascade {
                 return $true
             }
             $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
-            if (-not $cdpReachable -and -not $httpBlocked -and $h.reason -in @("empty_file", "missing_file")) {
+            if ($httpBlocked) {
+                Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel `
+                    -Reason "http_403_no_cdp_fallback" -PipelineDate $PipelineDate -Blocked $true
+                Write-PP "      [$SportLabel] HTTP 403/DataDome — abort run (no CDP/Playwright)" "Yellow"
+                return $false
+            }
+            if (-not $cdpReachable -and $h.reason -in @("empty_file", "missing_file")) {
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status no_slate -SportLabel $SportLabel -Reason $h.reason -PipelineDate $PipelineDate
                 Write-PP "      OK (HTTP, 0 props — no slate)" "DarkGray"
                 return $true
             }
             if ($httpOnly) {
-                $st = if ($httpBlocked) { "failed" } else { "failed" }
-                Write-Step1FetchStatus -OutputPath $OutputPath -Status $st -SportLabel $SportLabel -Reason "http_$($h.reason)" -PipelineDate $PipelineDate -Blocked $httpBlocked
+                Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_$($h.reason)" -PipelineDate $PipelineDate
                 Write-PP "      [$SportLabel] HTTP unhealthy ($($h.reason)) — not falling back to CDP" "Yellow"
                 return $false
             }
             Write-PP "      [$SportLabel] HTTP unhealthy ($($h.reason)) — falling back to CDP" "Yellow"
         } else {
             $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
+            if ($httpBlocked) {
+                Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel `
+                    -Reason "http_403_exit_no_cdp_fallback" -PipelineDate $PipelineDate -Blocked $true
+                Write-PP "      [$SportLabel] HTTP 403/DataDome (exit $exit) — abort run (no CDP/Playwright)" "Yellow"
+                return $false
+            }
             if ($httpOnly) {
-                Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_exit_$exit" -PipelineDate $PipelineDate -Blocked $httpBlocked
+                Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_exit_$exit" -PipelineDate $PipelineDate
                 Write-PP "      [$SportLabel] HTTP failed (exit $exit) — not falling back to CDP" "Yellow"
                 return $false
             }
             Write-PP "      [$SportLabel] HTTP failed (exit $exit) — falling back to CDP" "Yellow"
         }
+        }
+
+        # Re-check after HTTP: a sibling process may have stamped cooldown, or HTTP path set abort.
+        if (Test-PrizePicksFetchBlockedNow) {
+            Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel `
+                -Reason "skipped_after_403_cooldown" -PipelineDate $PipelineDate -Blocked $true
+            Write-PP "      [$SportLabel] SKIPPED CDP — cooldown/abort active after HTTP" "Yellow"
+            return $false
         }
 
         if ($cdpReachable) {

@@ -43,6 +43,28 @@ def allow_pp_navigate() -> bool:
     return _env_flag("PROPORACLE_PP_ALLOW_NAVIGATE", False)
 
 
+# Full-game NBA + period boards need a long evaluate wall (2–4s gaps × many pages).
+_NBA_FAMILY_LEAGUE_IDS = frozenset({"7", "84", "192"})
+
+
+def board_eval_timeout_ms(league_id: str | int | None = None) -> int:
+    """Playwright evaluate wall for in-page projection pulls.
+
+    Non-NBA boards: 120s (stuck/captcha pages must not sit for 10 minutes).
+    NBA / NBA1H / NBA1Q: 10 minutes so a healthy large board is not cut off.
+    """
+    lid = str(league_id or "").strip()
+    if lid in _NBA_FAMILY_LEAGUE_IDS:
+        raw = str(os.environ.get("PROPORACLE_PP_NBA_EVAL_MS", "") or "").strip()
+        if raw.isdigit():
+            return max(60_000, int(raw))
+        return 10 * 60 * 1000
+    raw = str(os.environ.get("PROPORACLE_PP_EVAL_MS", "") or "").strip()
+    if raw.isdigit():
+        return max(30_000, int(raw))
+    return 120_000
+
+
 def _repo_root() -> Path:
     return Path(__file__).resolve().parents[1]
 
@@ -507,100 +529,111 @@ def fetch_projections_inpage(
     # 2–4s page gaps (same band as line_tracker Pace) — 350ms was a burst signature.
     page_gap_min_ms = 2000
     page_gap_max_ms = 4000
-    # Playwright evaluate wall: large boards at 2–4s/page exceed the 30s default.
+    # Playwright evaluate wall: NBA family keeps 10m; other leagues 120s so a
+    # stuck/captcha tab cannot hold the refresh lock for the old 10m default.
+    eval_ms = board_eval_timeout_ms(league_id)
     try:
-        page.set_default_timeout(10 * 60 * 1000)
+        page.set_default_timeout(int(eval_ms))
     except Exception:
         pass
-    payload = page.evaluate(
-        """async ({ leagueId, perPage, timeoutMs, maxPages, pageGapMinMs, pageGapMaxMs }) => {
-            const hdrs = () => ({
-                "accept": "application/json, text/plain, */*",
-                "accept-language": (navigator.languages && navigator.languages.length)
-                    ? navigator.languages.join(",") : "en-US,en;q=0.9",
-                "referer": window.location.href,
-                "x-requested-with": "XMLHttpRequest",
-            });
-            const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-            const fetchJson = async (url) => {
-                const ctrl = new AbortController();
-                const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-                try {
-                    const r = await fetch(url, {
-                        credentials: "include",
-                        headers: hdrs(),
-                        mode: "cors",
-                        signal: ctrl.signal,
-                    });
-                    clearTimeout(timer);
-                    if (!r.ok) return { ok: false, status: r.status, data: [], included: [], url };
-                    const j = await r.json();
-                    return {
-                        ok: true,
-                        status: r.status,
-                        data: Array.isArray(j?.data) ? j.data : [],
-                        included: Array.isArray(j?.included) ? j.included : [],
-                        url,
-                    };
-                } catch (e) {
-                    clearTimeout(timer);
-                    return { ok: false, status: 0, data: [], included: [], url, error: String(e) };
-                }
-            };
+    try:
+        payload = page.evaluate(
+            """async ({ leagueId, perPage, timeoutMs, maxPages, pageGapMinMs, pageGapMaxMs }) => {
+                const hdrs = () => ({
+                    "accept": "application/json, text/plain, */*",
+                    "accept-language": (navigator.languages && navigator.languages.length)
+                        ? navigator.languages.join(",") : "en-US,en;q=0.9",
+                    "referer": window.location.href,
+                    "x-requested-with": "XMLHttpRequest",
+                });
+                const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+                const fetchJson = async (url) => {
+                    const ctrl = new AbortController();
+                    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+                    try {
+                        const r = await fetch(url, {
+                            credentials: "include",
+                            headers: hdrs(),
+                            mode: "cors",
+                            signal: ctrl.signal,
+                        });
+                        clearTimeout(timer);
+                        if (!r.ok) return { ok: false, status: r.status, data: [], included: [], url };
+                        const j = await r.json();
+                        return {
+                            ok: true,
+                            status: r.status,
+                            data: Array.isArray(j?.data) ? j.data : [],
+                            included: Array.isArray(j?.included) ? j.included : [],
+                            url,
+                        };
+                    } catch (e) {
+                        clearTimeout(timer);
+                        return { ok: false, status: 0, data: [], included: [], url, error: String(e) };
+                    }
+                };
 
-            const seen = new Set();
-            const allData = [];
-            const allIncluded = [];
-            let lastStatus = 0;
-            let lastUrl = '';
-            let requestCount = 0;
-            // Pregame first: FG Made/Attempted, FT, 2PT live on in_game=false.
-            const flags = ["false", "true"];
-            for (const inGame of flags) {
-                for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
-                    if (requestCount > 0) {
-                        const span = Math.max(0, Number(pageGapMaxMs) - Number(pageGapMinMs));
-                        const gap = Number(pageGapMinMs) + Math.floor(Math.random() * (span + 1));
-                        await sleep(gap);
+                const seen = new Set();
+                const allData = [];
+                const allIncluded = [];
+                let lastStatus = 0;
+                let lastUrl = '';
+                let requestCount = 0;
+                // Pregame first: FG Made/Attempted, FT, 2PT live on in_game=false.
+                const flags = ["false", "true"];
+                for (const inGame of flags) {
+                    for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
+                        if (requestCount > 0) {
+                            const span = Math.max(0, Number(pageGapMaxMs) - Number(pageGapMinMs));
+                            const gap = Number(pageGapMinMs) + Math.floor(Math.random() * (span + 1));
+                            await sleep(gap);
+                        }
+                        requestCount += 1;
+                        const url = `https://api.prizepicks.com/projections?league_id=${leagueId}`
+                            + `&per_page=${perPage}&single_stat=true&in_game=${inGame}`
+                            + `&game_mode=pickem&page=${pageNum}&page[number]=${pageNum}`
+                            + `&page[size]=${perPage}`;
+                        const res = await fetchJson(url);
+                        lastStatus = res.status || lastStatus;
+                        lastUrl = res.url || lastUrl;
+                        if (!res.ok) {
+                            break;
+                        }
+                        const data = res.data || [];
+                        const included = res.included || [];
+                        let added = 0;
+                        for (const row of data) {
+                            const id = row && row.id != null ? String(row.id) : '';
+                            if (!id || seen.has(id)) continue;
+                            seen.add(id);
+                            allData.push(row);
+                            added += 1;
+                        }
+                        for (const obj of included) allIncluded.push(obj);
+                        if (data.length === 0 || added === 0) break;
+                        if (data.length < perPage) break;
                     }
-                    requestCount += 1;
-                    const url = `https://api.prizepicks.com/projections?league_id=${leagueId}`
-                        + `&per_page=${perPage}&single_stat=true&in_game=${inGame}`
-                        + `&game_mode=pickem&page=${pageNum}&page[number]=${pageNum}`
-                        + `&page[size]=${perPage}`;
-                    const res = await fetchJson(url);
-                    lastStatus = res.status || lastStatus;
-                    lastUrl = res.url || lastUrl;
-                    if (!res.ok) {
-                        if (pageNum === 1) break;
-                        break;
-                    }
-                    const data = res.data || [];
-                    const included = res.included || [];
-                    let added = 0;
-                    for (const row of data) {
-                        const id = row && row.id != null ? String(row.id) : '';
-                        if (!id || seen.has(id)) continue;
-                        seen.add(id);
-                        allData.push(row);
-                        added += 1;
-                    }
-                    for (const obj of included) allIncluded.push(obj);
-                    if (data.length === 0 || added === 0) break;
-                    if (data.length < perPage) break;
                 }
-            }
-            return { data: allData, included: allIncluded, status: lastStatus || (allData.length ? 200 : 0), url: lastUrl };
-        }""",
-        {
-            "leagueId": str(league_id),
-            "perPage": int(per_page),
-            "timeoutMs": int(request_timeout_ms),
-            "maxPages": int(max_pages),
-            "pageGapMinMs": int(page_gap_min_ms),
-            "pageGapMaxMs": int(page_gap_max_ms),
-        },
-    )
+                return { data: allData, included: allIncluded, status: lastStatus || (allData.length ? 200 : 0), url: lastUrl };
+            }""",
+            {
+                "leagueId": str(league_id),
+                "perPage": int(per_page),
+                "timeoutMs": int(request_timeout_ms),
+                "maxPages": int(max_pages),
+                "pageGapMinMs": int(page_gap_min_ms),
+                "pageGapMaxMs": int(page_gap_max_ms),
+            },
+        )
+    except Exception as exc:
+        # Stuck tab / captcha / dead CDP — stamp cooldown so the parent run stops Chrome traffic.
+        msg = f"{type(exc).__name__}: {exc}"
+        print(f"  [PP inpage] evaluate failed league={league_id} wall={eval_ms}ms ({msg})")
+        mark_datadome_cooldown(
+            minutes=240,
+            detail=f"inpage_eval_timeout_league_{league_id}",
+        )
+        return [], [], 403, f"inpage-eval-failed:{msg[:120]}"
     data = list((payload or {}).get("data") or [])
     included = list((payload or {}).get("included") or [])
     status = int((payload or {}).get("status") or 0)
@@ -733,6 +766,24 @@ def read_shared_league_counts(max_age_s: int = 7200) -> dict[str, int] | None:
     return counts
 
 
+def shared_league_count(league_id: str | int | None, *, max_age_s: int = 7200) -> int | None:
+    """Projection count for one league from the shared /leagues cache.
+
+    Returns None when the cache is missing/stale or the league id is unknown
+    (callers must fail open and fetch). Returns 0 when /leagues reported empty.
+    """
+    lid = str(league_id or "").strip()
+    if not lid:
+        return None
+    counts = read_shared_league_counts(max_age_s=max_age_s)
+    if not counts or lid not in counts:
+        return None
+    try:
+        return int(counts[lid])
+    except (TypeError, ValueError):
+        return None
+
+
 def write_shared_league_counts(counts: dict[str, int]) -> None:
     import json
     import time
@@ -828,8 +879,8 @@ def session_fetch_projections(
             opened_new = True
             print("  [playwright] launched Chromium for PrizePicks board fetch")
 
-        # 2–4s page gaps need a long evaluate wall — 30s cuts mid-board on large leagues.
-        _board_eval_timeout_ms = 10 * 60 * 1000
+        # NBA family keeps a long evaluate wall; other leagues use 120s (see board_eval_timeout_ms).
+        _board_eval_timeout_ms = board_eval_timeout_ms(lid)
         page.set_default_timeout(
             max(_board_eval_timeout_ms, int(request_timeout_ms) + 5_000)
         )

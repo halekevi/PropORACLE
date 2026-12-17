@@ -1166,9 +1166,20 @@ function Run-NBAPeriodPipeline {
                 $argList += "--fail-fast"
             }
             Write-Host "        CMD: py -3.14 $($argList -join ' ')" -ForegroundColor DarkGray
-            # Hard wall so a silent PP hang (no log progress) cannot hold Daily refresh.lock for hours.
-            # Soft page gaps (~2s) + CDP: 20 pages is normally minutes; 20m is the ceiling.
-            $periodFetchTimeoutSec = 1200
+            # Skip empty period boards when this window's /leagues probe already said count=0.
+            if ("$LeagueId".Trim() -and (Get-Command Test-PrizePicksLeagueEmptyNow -ErrorAction SilentlyContinue)) {
+                if (Test-PrizePicksLeagueEmptyNow -LeagueId "$LeagueId") {
+                    Write-Host "      SKIP $tagLower — shared /leagues count=0 (league_id=$LeagueId)" -ForegroundColor DarkGray
+                    return $true
+                }
+            }
+            if ((Get-Command Test-PrizePicksFetchBlockedNow -ErrorAction SilentlyContinue) -and (Test-PrizePicksFetchBlockedNow)) {
+                Write-Host "      SKIP $tagLower — cooldown/403 abort active" -ForegroundColor Yellow
+                return $true
+            }
+            # Hard wall so a silent PP hang cannot hold Daily refresh.lock.
+            # NBA period boards stay under 10m (was 20m); still longer than non-NBA inpage walls.
+            $periodFetchTimeoutSec = 600
             if ("$($env:PROPORACLE_PERIOD_STEP1_TIMEOUT_SEC)".Trim() -match '^\d+$') {
                 $periodFetchTimeoutSec = [Math]::Max(60, [int]$Matches[0])
             }
@@ -1197,8 +1208,15 @@ function Run-NBAPeriodPipeline {
             $out = @($result.Output)
             $exit = [int]$result.Exit
             foreach ($line in $out) { Write-Host "        $line" -ForegroundColor DarkGray }
+            $joined = ($out | Out-String)
+            if ($joined -match '403|Forbidden|DataDome|HTTP_403|cooldown|inpage-eval-failed') {
+                if (Get-Command Set-PrizePicksFetchAbort -ErrorAction SilentlyContinue) {
+                    Set-PrizePicksFetchAbort -Reason ("${tagLower}_period_403")
+                } else {
+                    $env:PROPORACLE_PP_FETCH_ABORT = "1"
+                }
+            }
             if ($exit -ne 0) {
-                $joined = ($out | Out-String)
                 # Empty / still-thin period board = no_slate (soft). Clear step1+dated
                 # roots so combined never sees a stale Sports/ undated repair.
                 if ($joined -match "No projections returned|BOARD_EMPTY|BOARD_TOO_SMALL|0 projections|survived=0") {
