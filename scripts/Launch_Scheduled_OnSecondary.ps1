@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   Scheduled-task entry: show a visible console on a NON-primary monitor, then
@@ -52,12 +52,29 @@ if (-not (Test-Path -LiteralPath $scriptPath)) {
 
 $extra = $ExtraArgs.Trim()
 if ($extra) {
-    # Split on spaces but keep simple quoted tokens if ever needed later.
-    $extraParts = [System.Management.Automation.PSParser]::Tokenize($extra, [ref]$null) |
-        Where-Object { $_.Type -eq 'CommandArgument' -or $_.Type -eq 'String' -or $_.Type -eq 'Number' } |
-        ForEach-Object { $_.Content }
-    if (-not $extraParts) { $extraParts = $extra -split '\s+' }
-    & $scriptPath @extraParts
+    # Parse -RunLabel 945AM into tokens. PSParser types -RunLabel as Command (not
+    # CommandArgument), so a filter that keeps only Argument/Number leaves a
+    # *scalar string* "945AM". Splatting a scalar string passes each character
+    # ("9","4","5","A","M") → RunLabel becomes "9" and 945 refill-only never
+    # armed (Dec 17 hang: full NBA CDP re-fetch for 3h). Always wrap with @().
+    $extraParts = @(
+        [System.Management.Automation.PSParser]::Tokenize($extra, [ref]$null) |
+            Where-Object { $_.Type -eq 'CommandArgument' -or $_.Type -eq 'String' -or $_.Type -eq 'Number' } |
+            ForEach-Object { $_.Content }
+    )
+    if ($extraParts.Count -eq 0) {
+        $extraParts = @($extra -split '\s+' | Where-Object { $_ })
+    }
+    # Prefer explicit -RunLabel <value> so named binding cannot be lost.
+    if ($extra -match '(?i)-RunLabel\s+(\S+)') {
+        $lab = $Matches[1].Trim().Trim("`"'")
+        & $scriptPath -RunLabel $lab
+    } elseif ($extra -match '(?i)-Window\s+(\S+)') {
+        $win = $Matches[1].Trim().Trim("`"'")
+        & $scriptPath -Window $win
+    } else {
+        & $scriptPath @extraParts
+    }
 } else {
     & $scriptPath
 }
