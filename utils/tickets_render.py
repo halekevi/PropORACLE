@@ -1766,18 +1766,10 @@ def render_tickets_body_html(
         _ui_cap = int(_ui_cap_raw) if _ui_cap_raw else 0
     except ValueError:
         _ui_cap = 10
-    _ui_cap_note = ""
     if _ui_cap > 0:
         groups, _n_g_full, _n_g_show = _cap_ticket_groups_for_ui(groups_all, _ui_cap)
-        if _n_g_show < _n_g_full:
-            _ui_cap_note = (
-                f' &nbsp;·&nbsp; <span style="opacity:.85;font-size:12px;">'
-                f"Showing {_n_g_show} of {_n_g_full} groups</span>"
-            )
     else:
         groups = groups_all
-    n_slips = sum(len(g.get("tickets") or []) for g in groups)
-    n_groups = len(groups)
 
     def _calendar_date_from_game_time(gs: str) -> str | None:
         """Calendar YYYY-MM-DD from mixed game_time strings."""
@@ -1835,17 +1827,7 @@ def render_tickets_body_html(
     parts.append(f'<div class="tickets-built shell tickets-hide-skip" data-slate-date="{_h(date_declared or date_str)}">')
     parts.append(_TICKETS_BUILT_PAYOUT_CSS)
 
-    # ── Hero ──────────────────────────────────────────────────────────────────
-    group_word = "group" if n_groups == 1 else "groups"
-    slip_word = "slip" if n_slips == 1 else "slips"
-    if _non_ev_slips_removed > 0:
-        counts_line = (
-            f"{n_groups} {group_word} &nbsp;·&nbsp; {n_slips} +EV {slip_word} "
-            f"&nbsp;·&nbsp; <span style=\"color:var(--muted);\">{_non_ev_slips_removed} non-EV filtered</span>"
-        )
-    else:
-        counts_line = f"{n_groups} {group_word} &nbsp;·&nbsp; {n_slips} {slip_word}"
-    counts_line += _ui_cap_note
+    # ── Hero (date only — group/slip counts live in the KPI strip below) ──────
     parts.append(f'''
 <div class="hero tickets-hero" style="margin-bottom:24px;">
   <div class="hero-copy">
@@ -1855,17 +1837,8 @@ def render_tickets_body_html(
   </div>
   <div class="hero-meta-row" role="group" aria-label="Slate summary">
     <span class="hero-meta-date">{_h(date_str)}{date_note_html}</span>
-    <span class="hero-meta-counts" id="ticket-hero-counts">{counts_line}</span>
   </div>
 </div>''')
-    board_line = _sport_boards_banner(payload.get("sport_boards"))
-    if board_line:
-        parts.append(
-            '<div class="tickets-sport-boards" role="status" '
-            'style="margin:0 0 18px;padding:10px 14px;border:1px solid #3d4a44;'
-            'background:#1c2420;color:#d5e0da;font-size:14px;line-height:1.4;">'
-            f"{_h(board_line)}</div>"
-        )
     stale_note = stale_card_banner(date_declared, str(generated_at or ""))
     if stale_note:
         parts.append(

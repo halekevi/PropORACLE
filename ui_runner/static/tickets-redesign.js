@@ -51,11 +51,6 @@
     setVal('rd-kpi-groups', c.groups);
     setVal('rd-kpi-slips', c.slips);
     setVal('rd-kpi-strong', c.strong);
-    var note = document.getElementById('rd-kpi-note');
-    if (!note) return;
-    if (c.skipHidden) note.textContent = c.totalSlips + ' total (' + c.skipHidden + ' SKIP hidden)';
-    else if (c.totalSlips !== c.slips) note.textContent = c.totalSlips + ' total';
-    else note.textContent = '';
   }
 
   function rdSortTickets(built, sortBy) {
@@ -158,8 +153,7 @@
       strip.className = 'rd-summary-strip';
       strip.innerHTML = kpiCard('rd-kpi-groups', 'Groups') +
                         kpiCard('rd-kpi-slips', 'Slips') +
-                        kpiCard('rd-kpi-strong', 'Strong EV') +
-                        '<div class="rd-kpi-note" id="rd-kpi-note" style="flex-basis:100%;font-size:12px;color:var(--muted);letter-spacing:0.02em;"></div>';
+                        kpiCard('rd-kpi-strong', 'Strong EV');
       filterBar.parentNode.insertBefore(strip, filterBar);
     }
     window.__paintTicketSummary = paintTicketSummary;

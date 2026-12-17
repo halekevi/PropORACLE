@@ -37,8 +37,20 @@
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  function kpiCard(val, lbl) {
-    return '<div class="rd-kpi-card"><div class="rd-kpi-val">' + val + '</div><div class="rd-kpi-lbl">' + lbl + '</div></div>';
+  function kpiCard(id, lbl) {
+    return '<div class="rd-kpi-card"><div class="rd-kpi-val" id="' + id + '">—</div><div class="rd-kpi-lbl">' + lbl + '</div></div>';
+  }
+
+  function paintTicketSummary() {
+    var c = window.__ticketVisibleCounts;
+    if (!c) return;
+    function setVal(id, val) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = String(val);
+    }
+    setVal('rd-kpi-groups', c.groups);
+    setVal('rd-kpi-slips', c.slips);
+    setVal('rd-kpi-strong', c.strong);
   }
 
   function rdSortTickets(built, sortBy) {
@@ -134,21 +146,18 @@
       }
     });
 
-    /* 3. Summary KPI strip */
-    var allTickets = built.querySelectorAll('.ticket');
-    var strongCount = Array.from(allTickets).filter(function(t) {
-      var r = t.querySelector('[data-kpi="recommendation"]');
-      return r && /strong/i.test(r.textContent);
-    }).length;
+    /* 3. Summary KPI strip — numbers come from updateVisibleCounts. */
     var filterBar = built.querySelector('.ticket-filter-bar');
     if (filterBar && !built.querySelector('.rd-summary-strip')) {
       var strip = document.createElement('div');
       strip.className = 'rd-summary-strip';
-      strip.innerHTML = kpiCard(built.querySelectorAll('.ticket-group-section').length, 'Groups') +
-                        kpiCard(allTickets.length, 'Slips') +
-                        kpiCard(strongCount, 'Strong EV');
+      strip.innerHTML = kpiCard('rd-kpi-groups', 'Groups') +
+                        kpiCard('rd-kpi-slips', 'Slips') +
+                        kpiCard('rd-kpi-strong', 'Strong EV');
       filterBar.parentNode.insertBefore(strip, filterBar);
     }
+    window.__paintTicketSummary = paintTicketSummary;
+    paintTicketSummary();
 
     /* 4. Hero strip removed — showed ticket # not props; EV sort is in filter bar. */
 
