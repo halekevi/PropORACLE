@@ -202,7 +202,7 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - DayAhead 9PM" `
-    -Description "Soft-pull day-ahead: early posters (NFL/NHL/soccer/tennis + CFB/CBB). NBA waits for 3:45. Payout CDP + live publish. Opens visible PowerShell." `
+    -Description "Soft-pull day-ahead: NFL/NHL/soccer/tennis/NBA + CFB/CBB. Period boards/WCBB wait for 3:45. Payout CDP + live publish. Opens visible PowerShell." `
     -ScriptPath $ScriptDayAhead `
     -At "21:00"
 
@@ -220,7 +220,7 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - Daily 5AM" `
-    -Description "Juice-window update (fires 3:45): soft-pull NBA+periods (+ CBB/WCBB if stale); publish dual card before payout CDP so site is live by ~5AM. Skips grader/A1 when 3AM finished. No morning ladder fill (2PM only). Opens visible PowerShell." `
+    -Description "Juice-window update (fires 3:45): NBA periods + WCBB; full NBA/CBB/CFB only if stale; publish dual card before payout CDP so site is live by ~5AM. Skips grader/A1 when 3AM finished. No morning ladder fill (2PM only). Opens visible PowerShell." `
     -ScriptPath $Script5 `
     -At "03:45"
 
