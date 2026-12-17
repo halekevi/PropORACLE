@@ -124,7 +124,7 @@ if (Test-Path -LiteralPath $syncActive) {
 }
 
 $env:PROPORACLE_BET_WINDOW = "9PM"
-# Soft-pull: early posters only (NFL/NHL/soccer/tennis + CFB/CBB). NBA waits for 3:45.
+# Soft-pull: early posters + full-game NBA (NFL/NHL/soccer/tennis/NBA + CFB/CBB). Periods/WCBB wait for 3:45.
 $softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
 if (Test-Path -LiteralPath $softPull) {
     . $softPull

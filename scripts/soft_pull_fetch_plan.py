@@ -2,10 +2,11 @@
 """Soft-pull fetch plan: which sports hit PrizePicks this window.
 
 Windows
-  9PM  — early posters: NFL, NHL, soccer, tennis + CFB/CBB when in season.
-         Skip NBA (+ periods), WCBB, golf (golf only if ESPN has a board).
-  5AM  — NBA + periods; CBB/WCBB if missing/stale; CFB only if missing/stale.
-         Do not re-pull a fresh day-ahead CFB/NFL/NHL/soccer/tennis board.
+  9PM  — NFL, NHL, soccer, tennis, NBA (full game) + CFB/CBB when in season.
+         Period boards (NBA1H/1Q) and WCBB wait for morning; golf only if ESPN
+         has a board.
+  5AM  — NBA periods + WCBB; full NBA / CBB / CFB only if missing/stale.
+         Do not re-pull a fresh day-ahead NBA/CFB/NFL/NHL/soccer/tennis/CBB board.
   945AM — refill failed/empty only (caller already gates; plan lists candidates).
 
 Also skips PP when ESPN shows no games that day (fail-open on errors).
@@ -29,7 +30,7 @@ if str(_REPO) not in sys.path:
 
 # Sports that may call PrizePicks step1 for each soft-pull window.
 _WINDOW_BASE: dict[str, list[str]] = {
-    "9PM": ["NFL", "NHL", "SOCCER", "TENNIS", "CFB", "CBB", "GOLF"],
+    "9PM": ["NFL", "NHL", "SOCCER", "TENNIS", "NBA", "CFB", "CBB", "GOLF"],
     "5AM": ["NBA", "NBA1H", "NBA1Q", "CBB", "WCBB", "CFB"],
     "945AM": [
         "NBA",
@@ -47,7 +48,7 @@ _WINDOW_BASE: dict[str, list[str]] = {
 }
 
 # At 5AM, these are day-ahead sports — skip PP when step1 already looks fresh.
-_EARLY_FRESH_OK = frozenset({"CFB", "NFL", "NHL", "SOCCER", "TENNIS", "CBB"})
+_EARLY_FRESH_OK = frozenset({"NBA", "CFB", "NFL", "NHL", "SOCCER", "TENNIS", "CBB"})
 
 # ESPN day-empty → skip PP (CFB excluded: multi-day bowl boards).
 _ESPN_EMPTY_SKIP = frozenset({"NBA", "NHL", "NFL", "CBB", "WCBB", "SOCCER", "GOLF"})
@@ -224,8 +225,8 @@ def build_plan(
     # stay off (no PP and no rebuild) until 945 refill needs them.
     pipeline = list(dict.fromkeys(fetch))
     if win == "9PM":
-        # Explicitly not on the 9PM card build path.
-        skip_window = ["NBA", "NBA1H", "NBA1Q", "WCBB"]
+        # Period boards + WCBB usually post after the full-game NBA card.
+        skip_window = ["NBA1H", "NBA1Q", "WCBB"]
     elif win == "5AM":
         skip_window = ["NFL", "NHL", "SOCCER", "TENNIS", "GOLF", "MLB", "WNBA"]
     elif win == "945AM":
