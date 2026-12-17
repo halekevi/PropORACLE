@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Soft-pull fetch plan: which sports hit PrizePicks this window.
+
+Windows
+  9PM  — early posters: NFL, NHL, soccer, tennis + CFB/CBB when in season.
+         Skip NBA (+ periods), WCBB, golf (golf only if ESPN has a board).
+  5AM  — NBA + periods; CBB/WCBB if missing/stale; CFB only if missing/stale.
+         Do not re-pull a fresh day-ahead CFB/NFL/NHL/soccer/tennis board.
+  945AM — refill failed/empty only (caller already gates; plan lists candidates).
+
+Also skips PP when ESPN shows no games that day (fail-open on errors).
+CFB never uses the ESPN empty skip (bowl boards span slate+1 and lag ESPN).
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+from zoneinfo import ZoneInfo
+
+_ET = ZoneInfo("America/New_York")
+_REPO = Path(__file__).resolve().parents[1]
+if str(_REPO) not in sys.path:
+    sys.path.insert(0, str(_REPO))
+
+# Sports that may call PrizePicks step1 for each soft-pull window.
+_WINDOW_BASE: dict[str, list[str]] = {
+    "9PM": ["NFL", "NHL", "SOCCER", "TENNIS", "CFB", "CBB", "GOLF"],
+    "5AM": ["NBA", "NBA1H", "NBA1Q", "CBB", "WCBB", "CFB"],
+    "945AM": [
+        "NBA",
+        "NBA1H",
+        "NBA1Q",
+        "CBB",
+        "WCBB",
+        "CFB",
+        "NFL",
+        "NHL",
+        "SOCCER",
+        "TENNIS",
+        "GOLF",
+    ],
+}
+
+# At 5AM, these are day-ahead sports — skip PP when step1 already looks fresh.
+_EARLY_FRESH_OK = frozenset({"CFB", "NFL", "NHL", "SOCCER", "TENNIS", "CBB"})
+
+# ESPN day-empty → skip PP (CFB excluded: multi-day bowl boards).
+_ESPN_EMPTY_SKIP = frozenset({"NBA", "NHL", "NFL", "CBB", "WCBB", "SOCCER", "GOLF"})
+
+_STEP1_CANDIDATES: dict[str, list[str]] = {
+    "NBA": ["nba/step1_pp_props_today.csv", "nba/step1_nba_props.csv"],
+    "NBA1H": ["nba1h/step1_nba1h_props.csv"],
+    "NBA1Q": ["nba1q/step1_nba1q_props.csv"],
+    "CBB": ["cbb/step1_cbb.csv", "cbb/step1_pp_props_today.csv"],
+    "WCBB": ["wcbb/step1_wcbb.csv", "wcbb/step1_pp_props_today.csv"],
+    "CFB": ["cfb/step1_cfb.csv", "cfb/step1_pp_props_today.csv"],
+    "NFL": ["nfl/step1_pp_props_today.csv", "nfl/step1_nfl_props.csv"],
+    "NHL": ["nhl/step1_nhl_props.csv"],
+    "SOCCER": ["soccer/step1_soccer_props.csv"],
+    "TENNIS": ["tennis/step1_pp_props_today.csv", "tennis/step1_tennis_props.csv"],
+    "GOLF": ["golf/step1_golf_props.csv"],
+}
+
+
+def _norm_window(raw: str) -> str:
+    w = (raw or "").strip().upper().replace(" ", "")
+    if w in {"9PM", "DAYAHEAD", "DAY-AHEAD"}:
+        return "9PM"
+    if w in {"5AM", "0345", "3:45", "345AM", "AM"}:
+        return "5AM"
+    if w in {"945AM", "945", "9:45AM", "REFILL"}:
+        return "945AM"
+    return w or "5AM"
+
+
+def _step1_paths(root: Path, slate: str, sport: str) -> list[Path]:
+    out = root / "outputs" / slate
+    return [out / rel for rel in _STEP1_CANDIDATES.get(sport.upper(), [])]
+
+
+def _csv_rows(path: Path) -> int:
+    if not path.is_file() or path.stat().st_size < 20:
+        return 0
+    try:
+        with path.open(encoding="utf-8", errors="ignore", newline="") as f:
+            n = sum(1 for _ in csv.reader(f)) - 1
+        return max(0, n)
+    except OSError:
+        return 0
+
+
+def _best_step1(root: Path, slate: str, sport: str) -> tuple[Path | None, int]:
+    best: Path | None = None
+    best_n = 0
+    for p in _step1_paths(root, slate, sport):
+        n = _csv_rows(p)
+        if n > best_n:
+            best, best_n = p, n
+    return best, best_n
+
+
+def _read_status(root: Path, slate: str, sport: str) -> dict[str, Any] | None:
+    d = root / "outputs" / slate / sport.lower()
+    path = d / "step1_fetch_status.json"
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def _fresh_from_day_ahead(root: Path, slate: str, sport: str) -> bool:
+    """True when day-ahead already left a usable board (skip morning re-pull)."""
+    path, n = _best_step1(root, slate, sport)
+    if path is None or n <= 0:
+        return False
+    st = _read_status(root, slate, sport)
+    # Prefer explicit ok; also accept a non-empty board whose mtime is from the
+    # prior evening / early night (day-ahead), even if a later cooldown retry
+    # stamped status=failed without wiping rows.
+    try:
+        mtime = datetime.fromtimestamp(path.stat().st_mtime, tz=_ET)
+    except OSError:
+        mtime = None
+    status = str((st or {}).get("status") or "").strip().lower()
+    if status == "ok" and n > 0:
+        return True
+    if mtime is None:
+        return n >= 50
+    # Day-ahead typically lands 21:00–23:30 ET on slate-1; morning is after 03:00.
+    hour = mtime.hour
+    if n >= 50 and (hour >= 20 or hour <= 2):
+        return True
+    if n >= 50 and status in {"", "ok", "no_slate"} and hour < 4:
+        return True
+    return False
+
+
+def _espn_game_count(sport: str, slate: str) -> tuple[int | None, str]:
+    """Return (count, err). count None => unknown / do not skip."""
+    sp = sport.upper()
+    try:
+        from utils.slate_schedule_gate import (
+            load_name_board,
+            load_soccer_games,
+            load_team_games,
+        )
+    except Exception as exc:  # noqa: BLE001
+        return None, f"import:{exc}"
+    try:
+        if sp == "SOCCER":
+            games, err = load_soccer_games(slate)
+            return (len(games), err or "")
+        if sp in {"TENNIS", "GOLF"}:
+            names, err = load_name_board(sp, slate)
+            return (len(names), err or "")
+        if sp in {"NBA1H", "NBA1Q"}:
+            # Period boards follow the full-game NBA slate.
+            games, err = load_team_games("NBA", slate)
+            return (len(games), err or "")
+        games, err = load_team_games(sp, slate)
+        return (len(games), err or "")
+    except Exception as exc:  # noqa: BLE001
+        return None, f"espn:{exc}"
+
+
+def build_plan(
+    *,
+    window: str,
+    slate: str,
+    root: Path,
+    skip_espn: bool = False,
+) -> dict[str, Any]:
+    win = _norm_window(window)
+    base = list(_WINDOW_BASE.get(win, _WINDOW_BASE["5AM"]))
+    fetch: list[str] = []
+    skip_window: list[str] = []
+    skip_fresh: list[str] = []
+    skip_no_game: list[str] = []
+    notes: list[str] = []
+
+    for sport in base:
+        sp = sport.upper()
+        # 5AM: do not re-pull early posters / CFB when day-ahead left rows.
+        if win == "5AM" and sp in _EARLY_FRESH_OK and _fresh_from_day_ahead(root, slate, sp):
+            skip_fresh.append(sp)
+            notes.append(f"{sp}: skip_fresh (day-ahead board present)")
+            continue
+        if win == "945AM":
+            # Refill only empties / failed — mirror late_fetch RefillOnly.
+            path, n = _best_step1(root, slate, sp)
+            st = _read_status(root, slate, sp)
+            status = str((st or {}).get("status") or "").strip().lower()
+            blocked = bool((st or {}).get("blocked"))
+            if n > 0 and status == "ok" and not blocked:
+                skip_fresh.append(sp)
+                notes.append(f"{sp}: skip_fresh (945 ok n={n})")
+                continue
+            if n > 0 and status not in {"failed", "blocked", "no_slate", ""} and not blocked:
+                # Non-empty with ambiguous status — still skip if healthy size.
+                if n >= 50 and sp in _EARLY_FRESH_OK:
+                    skip_fresh.append(sp)
+                    notes.append(f"{sp}: skip_fresh (945 non-empty n={n})")
+                    continue
+
+        if not skip_espn and sp in _ESPN_EMPTY_SKIP:
+            count, err = _espn_game_count(sp, slate)
+            if count is not None and count == 0 and not err:
+                skip_no_game.append(sp)
+                notes.append(f"{sp}: skip_no_game (ESPN empty)")
+                continue
+            if err:
+                notes.append(f"{sp}: espn_fail_open ({err})")
+
+        fetch.append(sp)
+
+    # Pipeline = sports that may run step1–8 this window. Fresh day-ahead boards
+    # stay off (no PP and no rebuild) until 945 refill needs them.
+    pipeline = list(dict.fromkeys(fetch))
+    if win == "9PM":
+        # Explicitly not on the 9PM card build path.
+        skip_window = ["NBA", "NBA1H", "NBA1Q", "WCBB"]
+    elif win == "5AM":
+        skip_window = ["NFL", "NHL", "SOCCER", "TENNIS", "GOLF", "MLB", "WNBA"]
+    elif win == "945AM":
+        # Rebuild path for fresh boards when step8 is missing (SkipFetch).
+        pipeline = list(dict.fromkeys(fetch + skip_fresh))
+
+    return {
+        "window": win,
+        "slate": slate,
+        "fetch": fetch,
+        "pipeline": pipeline,
+        "skip_fresh": skip_fresh,
+        "skip_no_game": skip_no_game,
+        "skip_window": skip_window,
+        "notes": notes,
+        # Env payloads for run_pipeline / late_fetch.
+        "env": {
+            "PROPORACLE_SOFT_PULL_WINDOW": win,
+            "PROPORACLE_PP_FETCH_SPORTS": ",".join(fetch),
+            "PROPORACLE_PIPELINE_SPORTS": ",".join(pipeline),
+        },
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--window", required=True, help="9PM | 5AM | 945AM")
+    ap.add_argument("--date", required=True, help="Slate YYYY-MM-DD")
+    ap.add_argument("--root", default=str(_REPO))
+    ap.add_argument("--skip-espn", action="store_true")
+    ap.add_argument("--json-out", default="", help="Optional path to write plan JSON")
+    ap.add_argument("--print-env", action="store_true", help="Print KEY=value lines for env")
+    args = ap.parse_args()
+    root = Path(args.root)
+    plan = build_plan(
+        window=args.window,
+        slate=args.date,
+        root=root,
+        skip_espn=bool(args.skip_espn),
+    )
+    if args.json_out:
+        out = Path(args.json_out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(plan, indent=2), encoding="utf-8")
+    if args.print_env:
+        for k, v in plan["env"].items():
+            print(f"{k}={v}")
+    else:
+        print(json.dumps(plan, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

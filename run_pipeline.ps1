@@ -163,6 +163,41 @@ function Wait-FetchStagger {
     $script:FetchJobsStarted++
 }
 
+# Soft-pull allowlists (Apply-SoftPullFetchPlan.ps1 / soft_pull_fetch_plan.py).
+# Empty env = unrestricted (manual / full runs unchanged).
+function Get-SoftPullSportSet {
+    param([string]$EnvName)
+    $raw = "$([Environment]::GetEnvironmentVariable($EnvName))".Trim()
+    if (-not $raw) { return $null }
+    $set = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($p in ($raw -split "[,\s]+")) {
+        $t = "$p".Trim().ToUpperInvariant()
+        if ($t) { [void]$set.Add($t) }
+    }
+    return $set
+}
+function Test-SoftPullAllowFetch {
+    param([Parameter(Mandatory)][string]$Sport)
+    $set = Get-SoftPullSportSet "PROPORACLE_PP_FETCH_SPORTS"
+    if ($null -eq $set) { return $true }
+    return $set.Contains("$Sport".Trim().ToUpperInvariant())
+}
+function Test-SoftPullAllowJob {
+    param([Parameter(Mandatory)][string]$Sport)
+    $pipe = Get-SoftPullSportSet "PROPORACLE_PIPELINE_SPORTS"
+    $fetch = Get-SoftPullSportSet "PROPORACLE_PP_FETCH_SPORTS"
+    if ($null -eq $pipe -and $null -eq $fetch) { return $true }
+    $sp = "$Sport".Trim().ToUpperInvariant()
+    if ($null -ne $pipe -and $pipe.Contains($sp)) { return $true }
+    if ($null -ne $fetch -and $fetch.Contains($sp)) { return $true }
+    return $false
+}
+function Get-SoftPullSkipFetch {
+    param([Parameter(Mandatory)][string]$Sport)
+    if ($SkipFetch) { return $true }
+    return -not (Test-SoftPullAllowFetch -Sport $Sport)
+}
+
 if (-not $OddsApiKey) {
     $OddsApiKey = [string]$env:ODDS_API_KEY
 }
@@ -2947,6 +2982,12 @@ if ($NBAOnly) {
     Write-Host "[ NBA PIPELINE ]" -ForegroundColor Magenta
     Write-Host ""
 
+    if (-not (Test-SoftPullAllowJob "NBA")) {
+        Write-Host "  [NBA] soft-pull skip — not in this window's pipeline list" -ForegroundColor DarkGray
+        Print-Done
+        exit 0
+    }
+
     if ($NBAOffSeason) {
         Write-Host "  [NBA] Off-season — paused until 2026-10-01" -ForegroundColor DarkGray
         Write-PipelineSlateStatusJson -RunDate $Date -Sports @{ nba = "off_season"; nba1h = "off_season"; nba1q = "off_season" }
@@ -2974,7 +3015,8 @@ if ($NBAOnly) {
 
     $ok = $true
     $nbaStep1Solo = Join-Path $NBARunOutDir "step1_pp_props_today.csv"
-    if (-not $SkipFetch) {
+    $nbaSkipFetch = Get-SoftPullSkipFetch "NBA"
+    if (-not $nbaSkipFetch) {
         if ($ok) {
             $ok = Invoke-PrizePicksStep1Cascade -SportLabel "NBA" -WorkDir $NBADir `
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_api.py" `
@@ -3007,8 +3049,8 @@ if ($NBAOnly) {
             $p1h = Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx")
             $p1q = Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx")
         } else {
-            $p1h = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84" -SkipFetchStep:$SkipFetch
-            $p1q = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:$SkipFetch
+            $p1h = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84" -SkipFetchStep:($SkipFetch -or (Get-SoftPullSkipFetch "NBA1H"))
+            $p1q = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:($SkipFetch -or (Get-SoftPullSkipFetch "NBA1Q"))
         }
         $nba1hStatus = if (-not $p1h) { "failed" } elseif (Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx")) { "complete" } else { "no_slate" }
         $nba1qStatus = if (-not $p1q) { "failed" } elseif (Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx")) { "complete" } else { "no_slate" }
@@ -3125,8 +3167,8 @@ if ($NBAOnly) {
             $p1h = Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx")
             $p1q = Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx")
         } else {
-            $p1h = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84"  -SkipFetchStep:$SkipFetch
-            $p1q = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:$SkipFetch
+            $p1h = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84"  -SkipFetchStep:($SkipFetch -or (Get-SoftPullSkipFetch "NBA1H"))
+            $p1q = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:($SkipFetch -or (Get-SoftPullSkipFetch "NBA1Q"))
         }
         if (-not $p1h -or -not $p1q) {
             Write-Host "  [NBA period] WARN — period board failure (soft); full-game still OK" -ForegroundColor Yellow
@@ -3229,8 +3271,11 @@ $NBAJob = $null
 $skipNbaJob = ("$($env:PROPORACLE_SKIP_NBA_JOB)".Trim().ToLower() -in @("1", "true", "yes", "on"))
 if ($skipNbaJob) {
     Write-Host "  [NBA] skip parallel job (PROPORACLE_SKIP_NBA_JOB) — sequential runner already rebuilt step8" -ForegroundColor Cyan
+} elseif (-not (Test-SoftPullAllowJob "NBA")) {
+    Write-Host "  [NBA] soft-pull skip — not in this window's pipeline list" -ForegroundColor DarkGray
 } elseif (-not $NBAOffSeason) {
 Wait-FetchStagger
+$nbaJobSkipFetch = Get-SoftPullSkipFetch "NBA"
 $NBAJob = Start-Job -ScriptBlock {
     param($NBADir, $Date, $OddsApiKey, $SkipFetch, $RepoRoot, $NBARunOutDir, $OffSeason)
     $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
@@ -3431,15 +3476,18 @@ $NBAJob = Start-Job -ScriptBlock {
     if ($ok) { Invoke-PyNbaStatProjection -RepoRoot $RepoRoot -Step7Xlsx "$NBARunOutDir\step7_ranked_props.xlsx" -PipelineDate $Date }
     if ($ok) { $ok = Run-Step-Job "NBA Step 8 - Direction Context"       $NBADir (Join-Path $RepoRoot "Sports\NBA\scripts\step8_add_direction_context.py")         "--input `"$NBARunOutDir\step7_ranked_props.xlsx`" --sheet ALL --output `"$NBARunOutDir\step8_all_direction.csv`" --date $Date" }
     return $ok
-} -ArgumentList $NBADir, $Date, $OddsApiKey, $SkipFetch, $Root, $NBARunOutDir, $NBAOffSeason
+} -ArgumentList $NBADir, $Date, $OddsApiKey, $nbaJobSkipFetch, $Root, $NBARunOutDir, $NBAOffSeason
 }
 
 # -- CBB Job ------------------------------------------------------------------
 $CBBJob = $null
-if ($CBB_PARALLEL_ACTIVE) {
+if ($CBB_PARALLEL_ACTIVE -and ((Test-SoftPullAllowJob "CBB") -or (Test-SoftPullAllowJob "WCBB"))) {
 Wait-FetchStagger
+$cbbJobSkipFetch = Get-SoftPullSkipFetch "CBB"
+$wcbbJobSkipFetch = Get-SoftPullSkipFetch "WCBB"
+$cbbJobSkipMens = -not (Test-SoftPullAllowJob "CBB")
 $CBBJob = Start-Job -ScriptBlock {
-    param($CBBDir, $Date, $SkipFetch, $RepoRoot, $CBBRunOutDir, $WCBBRunOutDir)
+    param($CBBDir, $Date, $SkipFetch, $RepoRoot, $CBBRunOutDir, $WCBBRunOutDir, $SkipWcbbFetch, $SkipMensCbb)
     $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
     . (Join-Path $RepoRoot "scripts\prizepicks_step1_cascade.ps1")
     function Run-Step-Job {
@@ -3473,7 +3521,9 @@ $CBBJob = Start-Job -ScriptBlock {
         return (Test-Step1NoSlate -CsvPath $CsvPath -TargetDate $Date)
     }
     $ok = $true
-    if (-not $SkipFetch) {
+    if ([bool]$SkipMensCbb) {
+        Write-Output "[CBB] soft-pull skip — men's board not in this window"
+    } elseif (-not $SkipFetch) {
         if ($ok) {
             $ok = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "CBB" -WorkDir $CBBDir `
                 -ScriptRel ".\scripts\pipeline\step1_pp_cbb_scraper.py" `
@@ -3481,31 +3531,50 @@ $CBBJob = Start-Job -ScriptBlock {
                 -HttpArgs @("--league_id", "20", "--out", "$CBBRunOutDir\step1_cbb.csv") `
                 -SkipDateHealth
         }
-    } else { Write-Output "[CBB] Skipping step1 fetch" }
-    if ($ok -and (Test-Step1NoSlate-Job -CsvPath "$CBBRunOutDir\step1_cbb.csv")) {
-        Write-Output "[CBB] no slate — skipping steps 2-6"
-    } elseif ($ok) {
-        if ($ok) { $ok = Run-Step-Job "CBB Step 2 - Normalize"               $CBBDir ".\scripts\pipeline\step2_normalize.py"                            "--input `"$CBBRunOutDir\step1_cbb.csv`" --output `"$CBBRunOutDir\step2_cbb.csv`"" }
-        if ($ok) { $ok = Run-Step-Job "CBB Step 3 - Attach Defense Rankings" $CBBDir ".\scripts\pipeline\step3b_attach_def_rankings.py"                 "--input `"$CBBRunOutDir\step2_cbb.csv`" --defense data\reference\cbb_def_rankings.csv --output `"$CBBRunOutDir\step3b_with_def_rankings_cbb.csv`"" }
-        if ($ok) { $ok = Run-Step-Job "CBB Step 4 - Attach ESPN IDs"         $CBBDir ".\scripts\pipeline\step5a_attach_espn_ids.py"                     "--input `"$CBBRunOutDir\step3b_with_def_rankings_cbb.csv`" --output `"$CBBRunOutDir\step3_cbb.csv`" --master data/reference/ncaa_mbb_athletes_master.csv" }
-        if ($ok) { $ok = Run-Step-Job "CBB Step 5 - Boxscore Stats"          $CBBDir ".\scripts\pipeline\step5b_attach_boxscore_stats.py"               "--input `"$CBBRunOutDir\step3_cbb.csv`" --output `"$CBBRunOutDir\step5b_cbb.csv`"" }
-        if ($ok) { $ok = Run-Step-Job "CBB Step 6 - Rank Props"              $CBBDir ".\scripts\pipeline\step6_rank_props_cbb.py"                       "--input `"$CBBRunOutDir\step5b_cbb.csv`" --output `"$CBBRunOutDir\step6_ranked_cbb.xlsx`" --date $Date" }
-        if ($ok) { $ok = Invoke-Step7b-Job "CBB" $RepoRoot "$CBBRunOutDir\step6_ranked_cbb.xlsx" }
-        if ($ok) { $ok = Run-Step-Job "CBB Step 8 - Direction Context"       $CBBDir ".\scripts\pipeline\step8_add_direction_context_cbb.py"          "--input `"$CBBRunOutDir\step6_ranked_cbb.xlsx`" --output `"$CBBRunOutDir\step8_cbb_direction_clean.xlsx`" --date $Date --sport CBB" }
+        if ($ok -and (Test-Step1NoSlate-Job -CsvPath "$CBBRunOutDir\step1_cbb.csv")) {
+            Write-Output "[CBB] no slate — skipping steps 2-6"
+        } elseif ($ok) {
+            if ($ok) { $ok = Run-Step-Job "CBB Step 2 - Normalize"               $CBBDir ".\scripts\pipeline\step2_normalize.py"                            "--input `"$CBBRunOutDir\step1_cbb.csv`" --output `"$CBBRunOutDir\step2_cbb.csv`"" }
+            if ($ok) { $ok = Run-Step-Job "CBB Step 3 - Attach Defense Rankings" $CBBDir ".\scripts\pipeline\step3b_attach_def_rankings.py"                 "--input `"$CBBRunOutDir\step2_cbb.csv`" --defense data\reference\cbb_def_rankings.csv --output `"$CBBRunOutDir\step3b_with_def_rankings_cbb.csv`"" }
+            if ($ok) { $ok = Run-Step-Job "CBB Step 4 - Attach ESPN IDs"         $CBBDir ".\scripts\pipeline\step5a_attach_espn_ids.py"                     "--input `"$CBBRunOutDir\step3b_with_def_rankings_cbb.csv`" --output `"$CBBRunOutDir\step3_cbb.csv`" --master data/reference/ncaa_mbb_athletes_master.csv" }
+            if ($ok) { $ok = Run-Step-Job "CBB Step 5 - Boxscore Stats"          $CBBDir ".\scripts\pipeline\step5b_attach_boxscore_stats.py"               "--input `"$CBBRunOutDir\step3_cbb.csv`" --output `"$CBBRunOutDir\step5b_cbb.csv`"" }
+            if ($ok) { $ok = Run-Step-Job "CBB Step 6 - Rank Props"              $CBBDir ".\scripts\pipeline\step6_rank_props_cbb.py"                       "--input `"$CBBRunOutDir\step5b_cbb.csv`" --output `"$CBBRunOutDir\step6_ranked_cbb.xlsx`" --date $Date" }
+            if ($ok) { $ok = Invoke-Step7b-Job "CBB" $RepoRoot "$CBBRunOutDir\step6_ranked_cbb.xlsx" }
+            if ($ok) { $ok = Run-Step-Job "CBB Step 8 - Direction Context"       $CBBDir ".\scripts\pipeline\step8_add_direction_context_cbb.py"          "--input `"$CBBRunOutDir\step6_ranked_cbb.xlsx`" --output `"$CBBRunOutDir\step8_cbb_direction_clean.xlsx`" --date $Date --sport CBB" }
+        }
+    } else {
+        Write-Output "[CBB] Skipping step1 fetch"
+        if ($ok -and (Test-Step1NoSlate-Job -CsvPath "$CBBRunOutDir\step1_cbb.csv")) {
+            Write-Output "[CBB] no slate — skipping steps 2-6"
+        } elseif ($ok) {
+            if ($ok) { $ok = Run-Step-Job "CBB Step 2 - Normalize"               $CBBDir ".\scripts\pipeline\step2_normalize.py"                            "--input `"$CBBRunOutDir\step1_cbb.csv`" --output `"$CBBRunOutDir\step2_cbb.csv`"" }
+            if ($ok) { $ok = Run-Step-Job "CBB Step 3 - Attach Defense Rankings" $CBBDir ".\scripts\pipeline\step3b_attach_def_rankings.py"                 "--input `"$CBBRunOutDir\step2_cbb.csv`" --defense data\reference\cbb_def_rankings.csv --output `"$CBBRunOutDir\step3b_with_def_rankings_cbb.csv`"" }
+            if ($ok) { $ok = Run-Step-Job "CBB Step 4 - Attach ESPN IDs"         $CBBDir ".\scripts\pipeline\step5a_attach_espn_ids.py"                     "--input `"$CBBRunOutDir\step3b_with_def_rankings_cbb.csv`" --output `"$CBBRunOutDir\step3_cbb.csv`" --master data/reference/ncaa_mbb_athletes_master.csv" }
+            if ($ok) { $ok = Run-Step-Job "CBB Step 5 - Boxscore Stats"          $CBBDir ".\scripts\pipeline\step5b_attach_boxscore_stats.py"               "--input `"$CBBRunOutDir\step3_cbb.csv`" --output `"$CBBRunOutDir\step5b_cbb.csv`"" }
+            if ($ok) { $ok = Run-Step-Job "CBB Step 6 - Rank Props"              $CBBDir ".\scripts\pipeline\step6_rank_props_cbb.py"                       "--input `"$CBBRunOutDir\step5b_cbb.csv`" --output `"$CBBRunOutDir\step6_ranked_cbb.xlsx`" --date $Date" }
+            if ($ok) { $ok = Invoke-Step7b-Job "CBB" $RepoRoot "$CBBRunOutDir\step6_ranked_cbb.xlsx" }
+            if ($ok) { $ok = Run-Step-Job "CBB Step 8 - Direction Context"       $CBBDir ".\scripts\pipeline\step8_add_direction_context_cbb.py"          "--input `"$CBBRunOutDir\step6_ranked_cbb.xlsx`" --output `"$CBBRunOutDir\step8_cbb_direction_clean.xlsx`" --date $Date --sport CBB" }
+        }
     }
     if (-not (Test-Path $WCBBRunOutDir)) { New-Item -ItemType Directory -Force -Path $WCBBRunOutDir | Out-Null }
     $wcbb1 = Join-Path $WCBBRunOutDir "step1_wcbb.csv"
     $wcbbOk = $true
-    if (-not $SkipFetch) {
+    $skipWcbb = [bool]$SkipWcbbFetch
+    if ($skipWcbb -and -not (Test-Path -LiteralPath $wcbb1)) {
+        Write-Output "[WCBB] soft-pull skip — no fetch this window"
+        $wcbbOk = $true
+    } elseif (-not $skipWcbb) {
         $wcbbOk = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "WCBB" -WorkDir $CBBDir `
             -ScriptRel ".\scripts\pipeline\step1_pp_cbb_scraper.py" `
             -OutputPath $wcbb1 -PipelineDate $Date `
             -HttpArgs @("--league_id", "176", "--out", $wcbb1) `
             -SkipDateHealth
     } else { Write-Output "[WCBB] Skipping step1 fetch" }
-    if ($wcbbOk -and (Test-Step1NoSlate-Job -CsvPath $wcbb1)) {
+    if ($skipWcbb -and -not (Test-Path -LiteralPath $wcbb1)) {
+        # Window intentionally skipped WCBB (e.g. 9PM) — do not fail the CBB job.
+    } elseif ($wcbbOk -and (Test-Step1NoSlate-Job -CsvPath $wcbb1)) {
         Write-Output "[WCBB] no slate — skipping steps 2-6"
-    } elseif ($wcbbOk) {
+    } elseif ($wcbbOk -and (Test-Path -LiteralPath $wcbb1)) {
         $wbbMasterFs = Join-Path $CBBDir "data\reference\ncaa_wbb_athletes_master.csv"
         $masterRel = if (Test-Path $wbbMasterFs) { "data/reference/ncaa_wbb_athletes_master.csv" } else { "data/reference/ncaa_mbb_athletes_master.csv" }
         if ($wcbbOk) { $wcbbOk = Run-Step-Job "WCBB Step 2 - Normalize" $CBBDir ".\scripts\pipeline\step2_normalize.py" "--input `"$wcbb1`" --output `"$WCBBRunOutDir\step2_wcbb.csv`"" }
@@ -3517,13 +3586,16 @@ $CBBJob = Start-Job -ScriptBlock {
         if ($wcbbOk) { $wcbbOk = Run-Step-Job "WCBB Step 8 - Direction Context" $CBBDir ".\scripts\pipeline\step8_add_direction_context_cbb.py" "--input `"$WCBBRunOutDir\step6_ranked_wcbb.xlsx`" --output `"$WCBBRunOutDir\step8_wcbb_direction_clean.xlsx`" --date $Date --sport WCBB" }
     }
     return ($ok -and $wcbbOk)
-} -ArgumentList $CBBDir, $Date, $SkipFetch, $Root, $CBBRunOutDir, $WCBBRunOutDir
+} -ArgumentList $CBBDir, $Date, $cbbJobSkipFetch, $Root, $CBBRunOutDir, $WCBBRunOutDir, $wcbbJobSkipFetch, $cbbJobSkipMens
+} elseif ($CBB_PARALLEL_ACTIVE) {
+    Write-Host "  [CBB/WCBB] soft-pull skip — not in this window's pipeline list" -ForegroundColor DarkGray
 }
 
 # -- CFB Job ------------------------------------------------------------------
 $CFBJob = $null
-if ($CFB_PARALLEL_ACTIVE) {
+if ($CFB_PARALLEL_ACTIVE -and (Test-SoftPullAllowJob "CFB")) {
 Wait-FetchStagger
+$cfbJobSkipFetch = Get-SoftPullSkipFetch "CFB"
 $CFBJob = Start-Job -ScriptBlock {
     param($CFBDir, $Date, $SkipFetch, $RepoRoot, $CFBRunOutDir, $cfbSeason, $CFB1HRunOutDir)
     $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
@@ -3615,15 +3687,20 @@ $CFBJob = Start-Job -ScriptBlock {
         if ($ok1h) { Write-Output "[CFB1H] OK" } else { Write-Output "[CFB1H] FAILED (full-game CFB still used)" }
     }
     return $ok
-} -ArgumentList $CFBDir, $Date, $SkipFetch, $Root, $CFBRunOutDir, $CFBSeasonYear, $CFB1HRunOutDir
+} -ArgumentList $CFBDir, $Date, $cfbJobSkipFetch, $Root, $CFBRunOutDir, $CFBSeasonYear, $CFB1HRunOutDir
+} elseif ($CFB_PARALLEL_ACTIVE) {
+    Write-Host "  [CFB] soft-pull skip — not in this window's pipeline list" -ForegroundColor DarkGray
 }
 
 # -- NHL Job ------------------------------------------------------------------
 $NHLJob = $null
 if ($NHLOffSeason) {
     Write-Host "  [NHL] Off-season — paused until $NHL_SEASON_RESUME" -ForegroundColor DarkGray
+} elseif (-not (Test-SoftPullAllowJob "NHL")) {
+    Write-Host "  [NHL] soft-pull skip — not in this window's pipeline list" -ForegroundColor DarkGray
 } else {
 Wait-FetchStagger
+$nhlJobSkipFetch = Get-SoftPullSkipFetch "NHL"
 $NHLJob = Start-Job -ScriptBlock {
     param($NHLDir, $SkipFetch, $RepoRoot, $Date, $NHLRunOutDir, $NHL1PRunOutDir)
     $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
@@ -3802,11 +3879,16 @@ $NHLJob = Start-Job -ScriptBlock {
         }
     }
     return $ok
-} -ArgumentList $NHLDir, $SkipFetch, $Root, $Date, $NHLRunOutDir, $NHL1PRunOutDir
+} -ArgumentList $NHLDir, $nhlJobSkipFetch, $Root, $Date, $NHLRunOutDir, $NHL1PRunOutDir
 }
 
 # -- Soccer Job ---------------------------------------------------------------
+$SoccerJob = $null
+if (-not (Test-SoftPullAllowJob "SOCCER")) {
+    Write-Host "  [Soccer] soft-pull skip — not in this window's pipeline list" -ForegroundColor DarkGray
+} else {
 Wait-FetchStagger
+$soccerJobSkipFetch = Get-SoftPullSkipFetch "SOCCER"
 $SoccerJob = Start-Job -ScriptBlock {
     param($SoccerDir, $Date, $SkipFetch, $RepoRoot, $SkipDefenseRefresh, $SoccerRunOutDir)
     $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
@@ -3902,12 +3984,18 @@ $SoccerJob = Start-Job -ScriptBlock {
     if ($ok) { $ok = Invoke-Step7b-Job "Soccer" $RepoRoot "$SoccerRunOutDir\step7_soccer_ranked.xlsx" }
     if ($ok) { $ok = Run-Step-Job "Soccer Step 8 - Direction Context"  $SoccerDir (Join-Path $RepoRoot "Sports\Soccer\scripts\step8_add_direction_context_soccer.py")  "--input `"$SoccerRunOutDir\step7_soccer_ranked.xlsx`" --sheet ALL --output `"$SoccerRunOutDir\step8_soccer_direction.csv`" --xlsx `"$SoccerRunOutDir\step8_soccer_direction_clean.xlsx`" --date $Date" }
     return $ok
-} -ArgumentList $SoccerDir, $Date, $SkipFetch, $Root, [bool]$SkipDefenseRefresh, $SoccerRunOutDir
+} -ArgumentList $SoccerDir, $Date, $soccerJobSkipFetch, $Root, [bool]$SkipDefenseRefresh, $SoccerRunOutDir
+}
 
 # -- Tennis Job ---------------------------------------------------------------
+$TennisJob = $null
+if (-not (Test-SoftPullAllowJob "TENNIS")) {
+    Write-Host "  [Tennis] soft-pull skip — not in this window's pipeline list" -ForegroundColor DarkGray
+} else {
 Wait-FetchStagger
 $TennisCdpUrl = if ($env:PROPORACLE_MLB_CDP_URL) { "$($env:PROPORACLE_MLB_CDP_URL)".Trim() } else { "http://127.0.0.1:9222" }
 $TennisCdpReachable = Test-MlbCdpReachable -CdpUrl $TennisCdpUrl
+$tennisJobSkipFetch = Get-SoftPullSkipFetch "TENNIS"
 $TennisJob = Start-Job -ScriptBlock {
     param($TennisDir, $TennisDate, $PipelineDate, $SkipFetch, $RepoRoot, $TennisRunOutDir, $CdpUrl, $CdpReachable)
     $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
@@ -3986,12 +4074,14 @@ $TennisJob = Start-Job -ScriptBlock {
     $s8 = Join-Path $RepoRoot "Sports\Tennis\scripts\step8_add_direction_context_tennis.py"
     if ($ok) { Run-Step-Job "Tennis Step 8 - Direction Context" $TennisDir $s8 @("--input", $t7, "--sheet", "ALL", "--output", $t8csv, "--xlsx", $t8xlsx, "--date", $TennisDate); $ok = $script:LastTennisStepOk }
     return $ok
-} -ArgumentList $TennisDir, $TennisDate, $Date, $SkipFetch, $Root, $TennisRunOutDir, $TennisCdpUrl, $TennisCdpReachable
+} -ArgumentList $TennisDir, $TennisDate, $Date, $tennisJobSkipFetch, $Root, $TennisRunOutDir, $TennisCdpUrl, $TennisCdpReachable
+}
 
 # -- Golf Job (PGA 1 + EUROGOLF 131 — step1 → step2 → step4 → step5 → step7 → step8) -----------
 $GolfJob = $null
-if ($GOLF_PARALLEL_ACTIVE) {
+if ($GOLF_PARALLEL_ACTIVE -and (Test-SoftPullAllowJob "GOLF")) {
 Wait-FetchStagger
+$golfJobSkipFetch = Get-SoftPullSkipFetch "GOLF"
 $GolfJob = Start-Job -ScriptBlock {
     param($GolfDir, $Date, $SkipFetch, $GolfRunOutDir, $RepoRoot, $EuroGolfRunOutDir)
     $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
@@ -4103,7 +4193,9 @@ $GolfJob = Start-Job -ScriptBlock {
     $ok = Invoke-GolfBoardJob -LeagueId "1" -BoardOutDir $GolfRunOutDir -Label "Golf"
     [void](Invoke-GolfBoardJob -LeagueId "131" -BoardOutDir $EuroGolfRunOutDir -Label "EuroGolf")
     return $ok
-} -ArgumentList $GolfDir, $Date, $SkipFetch, $GolfRunOutDir, $Root, $EuroGolfRunOutDir
+} -ArgumentList $GolfDir, $Date, $golfJobSkipFetch, $GolfRunOutDir, $Root, $EuroGolfRunOutDir
+} elseif ($GOLF_PARALLEL_ACTIVE) {
+    Write-Host "  [Golf] soft-pull skip — not in this window's pipeline list" -ForegroundColor DarkGray
 } # end GOLF_PARALLEL_ACTIVE
 
 # -- MLB Job ------------------------------------------------------------------
@@ -4119,8 +4211,11 @@ $MLBForceFetch = ("$($env:PROPORACLE_FORCE_ALL_SPORTS)" -eq "1")
 $MLBJob = $null
 if ($MLBOffSeason -and -not $MLBForceFetch) {
     Write-Host "  [MLB] Off-season — skipped PrizePicks fetch ($MLB_SEASON_START .. $MLB_SEASON_END; set PROPORACLE_FORCE_ALL_SPORTS=1 to force)." -ForegroundColor DarkGray
+} elseif (-not (Test-SoftPullAllowJob "MLB")) {
+    Write-Host "  [MLB] soft-pull skip — not in this window's pipeline list" -ForegroundColor DarkGray
 } else {
 Wait-FetchStagger
+$mlbJobSkipFetch = Get-SoftPullSkipFetch "MLB"
 $MLBJob = Start-Job -ScriptBlock {
     param($MLBDir, $Date, $SkipFetch, $RepoRoot, $MLBRunOutDir, $MlbSeasonYear)
     $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
@@ -4431,13 +4526,14 @@ $MLBJob = Start-Job -ScriptBlock {
     if ($ok) { $ok = Invoke-Step7b-Job "MLB" $RepoRoot "$MLBRunOutDir\step7_mlb_ranked.xlsx" }
     if ($ok) { $ok = Run-Step-Job "MLB Step 8 - Direction Context"  $MLBDir (Join-Path $RepoRoot "Sports\MLB\scripts\step8_add_direction_context_mlb.py")  "--input `"$MLBRunOutDir\step7_mlb_ranked.xlsx`" --output `"$MLBRunOutDir\step8_mlb_direction.csv`" --xlsx `"$MLBRunOutDir\step8_mlb_direction_clean.xlsx`" --date $Date" }
     return $ok
-} -ArgumentList $MLBDir, $Date, $SkipFetch, $Root, $MLBRunOutDir, $MLBSeasonYear
+} -ArgumentList $MLBDir, $Date, $mlbJobSkipFetch, $Root, $MLBRunOutDir, $MLBSeasonYear
 } # end MLB in-season / -ForceAll
 
 # -- WNBA Job (parallel full run from $WNBA_SEASON_START; optional -ForceWNBA) ---
 $WNBAJob = $null
-if ($wnbaParallel) {
+if ($wnbaParallel -and (Test-SoftPullAllowJob "WNBA")) {
     Wait-FetchStagger
+    $wnbaJobSkipFetch = Get-SoftPullSkipFetch "WNBA"
     $WNBAJob = Start-Job -ScriptBlock {
         param($RepoRoot, $PipelineDate, $SkipFetchFlag, $WnbaCdp)
         $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
@@ -4465,13 +4561,16 @@ if ($wnbaParallel) {
         } finally {
             Pop-Location
         }
-    } -ArgumentList $Root, $Date, [bool]$SkipFetch, $WNBACdp
+    } -ArgumentList $Root, $Date, [bool]$wnbaJobSkipFetch, $WNBACdp
+} elseif ($wnbaParallel) {
+    Write-Host "  [WNBA] soft-pull skip — not in this window's pipeline list" -ForegroundColor DarkGray
 }
 
 # -- NFL Job (NFL 9 + NFLP 44 share scripts\run_nfl_pipeline.ps1 dated I/O) ---
 $NFLJob = $null
-if ($NFL_PARALLEL_ACTIVE) {
+if ($NFL_PARALLEL_ACTIVE -and (Test-SoftPullAllowJob "NFL")) {
 Wait-FetchStagger
+$nflJobSkipFetch = Get-SoftPullSkipFetch "NFL"
 $NFLJob = Start-Job -ScriptBlock {
     param($RepoRoot, $PipelineDate, $SkipFetchFlag)
     $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
@@ -4511,7 +4610,9 @@ $NFLJob = Start-Job -ScriptBlock {
     } finally {
         Pop-Location
     }
-} -ArgumentList $Root, $Date, [bool]$SkipFetch
+} -ArgumentList $Root, $Date, [bool]$nflJobSkipFetch
+} elseif ($NFL_PARALLEL_ACTIVE) {
+    Write-Host "  [NFL] soft-pull skip — not in this window's pipeline list" -ForegroundColor DarkGray
 }
 
 # -- Wait + stream output -----------------------------------------------------
@@ -4727,8 +4828,8 @@ if ($NBAOffSeason) {
         $NBA1HSuccess = Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx")
         $NBA1QSuccess = Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx")
     } else {
-        $NBA1HSuccess = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84" -SkipFetchStep:$SkipFetch
-        $NBA1QSuccess = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:$SkipFetch
+        $NBA1HSuccess = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84" -SkipFetchStep:($SkipFetch -or (Get-SoftPullSkipFetch "NBA1H"))
+        $NBA1QSuccess = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:($SkipFetch -or (Get-SoftPullSkipFetch "NBA1Q"))
     }
     $nba1hNoSlate = $NBA1HSuccess -and -not (Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx"))
     $nba1qNoSlate = $NBA1QSuccess -and -not (Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx"))
@@ -4755,8 +4856,8 @@ if ($NBAOffSeason) {
             $NBA1HSuccess = Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx")
             $NBA1QSuccess = Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx")
         } else {
-            $NBA1HSuccess = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84"  -SkipFetchStep:$SkipFetch
-            $NBA1QSuccess = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:$SkipFetch
+            $NBA1HSuccess = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84"  -SkipFetchStep:($SkipFetch -or (Get-SoftPullSkipFetch "NBA1H"))
+            $NBA1QSuccess = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:($SkipFetch -or (Get-SoftPullSkipFetch "NBA1Q"))
             if (-not $NBA1HSuccess -or -not $NBA1QSuccess) {
                 Write-Host "  [NBA period] WARN — period board failure (soft); full-game still OK" -ForegroundColor Yellow
             }

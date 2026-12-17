@@ -202,7 +202,7 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - DayAhead 9PM" `
-    -Description "INITIAL scrape + live /tickets publish for Eastern tomorrow (soccer/tennis/etc.). MLB often empty until 11PM+. Opens visible PowerShell." `
+    -Description "Soft-pull day-ahead: early posters (NFL/NHL/soccer/tennis + CFB/CBB). NBA waits for 3:45. Payout CDP + live publish. Opens visible PowerShell." `
     -ScriptPath $ScriptDayAhead `
     -At "21:00"
 
@@ -220,7 +220,7 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - Daily 5AM" `
-    -Description "Juice-window update (fires 3:45 so soft PP pulls + pipeline finish by ~5AM): all-sport refetch + line snapshot + live payout CDP + publish. Skips grader/A1 when 3AM finished. No morning ladder fill (2PM only). Opens visible PowerShell." `
+    -Description "Juice-window update (fires 3:45): soft-pull NBA+periods (+ CBB/WCBB if stale); publish dual card before payout CDP so site is live by ~5AM. Skips grader/A1 when 3AM finished. No morning ladder fill (2PM only). Opens visible PowerShell." `
     -ScriptPath $Script5 `
     -At "03:45"
 
@@ -234,7 +234,7 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - Refresh 945AM" `
-    -Description "Morning board/line catch-up after 3:45 (~9:45). Fetch/refresh + payout CDP + live publish. Catches late NBA/shooting props and line moves." `
+    -Description "Soft-pull refill (~9:45): failed/empty boards only if DataDome cooldown cleared; payout CDP + live publish." `
     -ScriptPath $ScriptRefresh `
     -At "09:45" `
     -ExtraArgs "-RunLabel 945AM"

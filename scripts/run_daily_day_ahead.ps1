@@ -124,6 +124,12 @@ if (Test-Path -LiteralPath $syncActive) {
 }
 
 $env:PROPORACLE_BET_WINDOW = "9PM"
+# Soft-pull: early posters only (NFL/NHL/soccer/tennis + CFB/CBB). NBA waits for 3:45.
+$softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
+if (Test-Path -LiteralPath $softPull) {
+    . $softPull
+    [void](Set-SoftPullFetchPlan -Window "9PM" -Date $SlateDate -RepoRoot $Root)
+}
 # 64 first-leg seeds took 35+ min on the day-ahead combined; 12 keeps the 9PM publish on time.
 # Env (not -TicketGenStarts) so run_pipeline does not treat this as a mid-day rebuild.
 if (-not ($env:PROPORACLE_TICKET_GEN_STARTS -match '^\d+$')) { $env:PROPORACLE_TICKET_GEN_STARTS = "12" }
