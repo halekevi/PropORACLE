@@ -10,7 +10,8 @@
 #   - 10:30 AM fetch before the PrizePicks morning line moves (rebuild + patch tickets)
 #   - 4:30 PM  afternoon line-move pass before the 7pm boards
 #   - 11:00 PM / 9:00 AM / 6:00 PM  injury refresh (night, morning before 10:30 + early games, before evening games; no PP fetch)
-#   Retired: Daily 8AM, Refresh 9AM / 945AM / 1PM, MLB Fill 11PM/12AM, Injuries T-60,
+#   - 9:45 AM  late-morning board/line catch-up (after 3:45; catches late NBA/shooting)
+#   Retired: Daily 8AM, Refresh 9AM / 1PM, MLB Fill 11PM/12AM, Injuries T-60 / 6PM,
 #   Tennis Early 3AM, Grader 1AM. Line changes are archived on every fetch.
 #   Each 9PM+ refresh publishes live tickets/slate JSON to origin/main (site + Railway).
 #
@@ -232,23 +233,33 @@ Register-PropTask `
     -ExecutionTimeLimit (New-TimeSpan -Hours 1)
 
 Register-PropTask `
+    -TaskName "PropOracle - Refresh 945AM" `
+    -Description "Morning board/line catch-up after 3:45 (~9:45). Fetch/refresh + payout CDP + live publish. Catches late NBA/shooting props and line moves." `
+    -ScriptPath $ScriptRefresh `
+    -At "09:45" `
+    -ExtraArgs "-RunLabel 945AM"
+
+# Soft-pull mid-day fetch is 945AM only. Keep 10:30 / 4:30 task shells Disabled.
+Register-PropTask `
     -TaskName "PropOracle - Refresh 1030AM" `
-    -Description "PP morning move window (~10:30-11). Fetch/refresh + Force CDP + live site publish." `
+    -Description "PP morning move window (~10:30-11). Optional; left Disabled on soft-pull schedule." `
     -ScriptPath $ScriptRefresh `
     -At "10:30" `
     -ExtraArgs "-RunLabel 1030AM"
+Disable-ScheduledTask -TaskName "PropOracle - Refresh 1030AM" -ErrorAction SilentlyContinue | Out-Null
 
 Register-PropTask `
     -TaskName "PropOracle - Refresh 430PM" `
-    -Description "Evening lock for 7pm WNBA/MLB boards. Fetch/refresh + Force CDP + live site publish." `
+    -Description "Evening lock for 7pm boards. Optional; left Disabled on soft-pull schedule." `
     -ScriptPath $ScriptRefresh `
     -At "16:30" `
     -ExtraArgs "-RunLabel 430PM"
+Disable-ScheduledTask -TaskName "PropOracle - Refresh 430PM" -ErrorAction SilentlyContinue | Out-Null
 
 # Light injury refresh: no PrizePicks fetch, no full pipeline. Waits for refresh.lock.
+# 6PM injury retired — evening injury pass not needed on the soft-pull schedule.
 foreach ($inj in @(@{ Name = "PropOracle - Injury Refresh 11PM"; At = "23:00"; Win = "11PM" },
-                   @{ Name = "PropOracle - Injury Refresh 9AM"; At = "09:00"; Win = "9AM" },
-                   @{ Name = "PropOracle - Injury Refresh 6PM"; At = "18:00"; Win = "6PM" })) {
+                   @{ Name = "PropOracle - Injury Refresh 9AM"; At = "09:00"; Win = "9AM" })) {
     Register-PropTask `
         -TaskName $inj.Name `
         -Description "Injury collect + sidecars + board attach + Goblin-70/mixer rebuild from on-disk step8 + publish when slips change. No PP fetch." `
@@ -260,7 +271,8 @@ foreach ($inj in @(@{ Name = "PropOracle - Injury Refresh 11PM"; At = "23:00"; W
 
 foreach ($retired in @("PropOracle - MLB Fill 11PM", "PropOracle - MLB Fill 12AM", "PropOracle - Injuries T-60",
                       "PropOracle - Daily 8AM", "PropOracle - Refresh 9AM",
-                      "PropOracle - Refresh 945AM", "PropOracle - Refresh 1PM")) {
+                      "PropOracle - Refresh 1PM", "PropOracle - Injury Refresh 6PM",
+                      "PropOracle - Live Freshness")) {
     if (Get-ScheduledTask -TaskName $retired -ErrorAction SilentlyContinue) {
         Unregister-ScheduledTask -TaskName $retired -Confirm:$false
         Write-Host "  Removed retired task: $retired" -ForegroundColor Yellow
@@ -327,9 +339,9 @@ Write-Host "  - PropOracle - Daily 1AM (overnight update; skip rebuild when unch
 Write-Host "  - PropOracle - Grader 3AM (A1 + yesterday grades; unchanged)"
 Write-Host "  - PropOracle - Daily 5AM (juice-window update + live payout CDP + publish; fires 3:45)"
 Write-Host "  - PropOracle - Ladder Fill (2PM only after original/Standard line moves)"
-Write-Host "  - PropOracle - Refresh 1030AM (PP morning move + ticket patch + publish)"
-Write-Host "  - PropOracle - Refresh 430PM (evening 7pm slate + publish)"
-Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM / 6PM (collect + re-attach + ticket rebuild + publish; no PP fetch)"
+Write-Host "  - PropOracle - Refresh 945AM (late-morning board/line catch-up + publish)"
+Write-Host "  - PropOracle - Refresh 1030AM / 430PM (optional; often Disabled)"
+Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM (no PP fetch; 6PM retired)"
 Write-Host "  - PropOracle - Promo Watcher (every 3h 6:15 AM–12:15 PM, hidden; Discount/taco first-seen alert)"
 Write-Host ""
 Write-Host "CDP payout scrape: still on day-ahead / 3:45 daily path; Goblin ladder fill: 2PM only." -ForegroundColor Yellow

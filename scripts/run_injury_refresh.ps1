@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   Light injury refresh (11 PM / 9 AM ET): collect -> board attach -> Goblin-70 + mixer rebuild -> publish.
@@ -37,6 +37,12 @@ $Root = Split-Path $PSScriptRoot -Parent
 Set-Location $Root
 $Py = "py"
 $PyArgs = @("-3.14", "-X", "utf8")
+
+# Soft-pull schedule: 6PM injury pass retired (9AM + 11PM remain).
+if ("$Window".Trim().ToUpper() -eq "6PM") {
+    Write-Host "[injury] 6PM window retired — skipping (exit 0)"
+    exit 0
+}
 
 $logDir = Join-Path $Root "logs"
 New-Item -ItemType Directory -Force $logDir | Out-Null
