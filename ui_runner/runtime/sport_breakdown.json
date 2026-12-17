@@ -3,10 +3,10 @@
   "rows": [
     {
       "sport": "NBA",
-      "decided": 109610,
-      "paid": 62266,
-      "win_rate": 0.5680686068789345,
-      "net_dollars": 149220.0
+      "decided": 113891,
+      "paid": 64690,
+      "win_rate": 0.5679992273313959,
+      "net_dollars": 154890.0
     },
     {
       "sport": "NBA1Q",
@@ -24,17 +24,17 @@
     },
     {
       "sport": "CBB",
-      "decided": 22389,
-      "paid": 12976,
-      "win_rate": 0.5795703247130287,
-      "net_dollars": 35630.0
+      "decided": 22426,
+      "paid": 12995,
+      "win_rate": 0.5794613395166325,
+      "net_dollars": 35640.0
     },
     {
       "sport": "WCBB",
-      "decided": 423,
-      "paid": 191,
-      "win_rate": 0.4515366430260047,
-      "net_dollars": -410.0
+      "decided": 453,
+      "paid": 213,
+      "win_rate": 0.47019867549668876,
+      "net_dollars": -270.0
     },
     {
       "sport": "CFB",
@@ -80,17 +80,17 @@
     },
     {
       "sport": "TENNIS",
-      "decided": 33694,
-      "paid": 9657,
-      "win_rate": 0.2866088917908233,
-      "net_dollars": -143800.0
+      "decided": 33713,
+      "paid": 9665,
+      "win_rate": 0.28668466170320056,
+      "net_dollars": -143830.0
     },
     {
       "sport": "NHL",
-      "decided": 107753,
-      "paid": 24741,
-      "win_rate": 0.22960845637708463,
-      "net_dollars": -582710.0
+      "decided": 108165,
+      "paid": 24834,
+      "win_rate": 0.22959367632783248,
+      "net_dollars": -584970.0
     },
     {
       "sport": "NFL",
@@ -118,10 +118,10 @@
     {
       "sport": "NBA",
       "month": "2026-12",
-      "decided": 44035,
-      "paid": 25314,
-      "win_rate": 0.5748609060974225,
-      "net_dollars": 65930.0
+      "decided": 48316,
+      "paid": 27738,
+      "win_rate": 0.5740955377100754,
+      "net_dollars": 71600.0
     },
     {
       "sport": "NBA",
@@ -174,10 +174,10 @@
     {
       "sport": "CBB",
       "month": "2026-12",
-      "decided": 8246,
-      "paid": 4926,
-      "win_rate": 0.597380548144555,
-      "net_dollars": 16060.0
+      "decided": 8283,
+      "paid": 4945,
+      "win_rate": 0.5970059157310154,
+      "net_dollars": 16070.0
     },
     {
       "sport": "CBB",
@@ -190,10 +190,10 @@
     {
       "sport": "WCBB",
       "month": "2026-12",
-      "decided": 146,
-      "paid": 61,
-      "win_rate": 0.4178082191780822,
-      "net_dollars": -240.0
+      "decided": 176,
+      "paid": 83,
+      "win_rate": 0.4715909090909091,
+      "net_dollars": -100.0
     },
     {
       "sport": "WCBB",
@@ -342,10 +342,10 @@
     {
       "sport": "TENNIS",
       "month": "2026-12",
-      "decided": 274,
-      "paid": 138,
-      "win_rate": 0.5036496350364964,
-      "net_dollars": 20.0
+      "decided": 293,
+      "paid": 146,
+      "win_rate": 0.49829351535836175,
+      "net_dollars": -10.0
     },
     {
       "sport": "TENNIS",
@@ -390,10 +390,10 @@
     {
       "sport": "NHL",
       "month": "2026-12",
-      "decided": 24543,
-      "paid": 5743,
-      "win_rate": 0.23399747382145622,
-      "net_dollars": -130570.0
+      "decided": 24955,
+      "paid": 5836,
+      "win_rate": 0.23386094970947705,
+      "net_dollars": -132830.0
     },
     {
       "sport": "NHL",
@@ -453,6 +453,6 @@
     }
   ],
   "source": "graded_props_json",
-  "signature": "n=167:mt=1797434485673665300",
-  "updated_at": "2026-12-17T02:01:07Z"
+  "signature": "n=168:mt=1797498589565370600",
+  "updated_at": "2026-12-17T09:16:16Z"
 }
