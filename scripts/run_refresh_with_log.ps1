@@ -13,6 +13,18 @@ param(
     [string]$RunLabel = "9AM"
 )
 
+# Defend Launch ExtraArgs splat bug: scalar "945AM" → characters → RunLabel "9".
+# Scheduled 9:45 task must stay labeled 945AM so refill-only + soft-pull arm.
+if ("$RunLabel".Trim() -match '^(9|9AM)$') {
+    $etNow = try {
+        [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([datetime]::UtcNow, "Eastern Standard Time")
+    } catch { Get-Date }
+    if ($etNow.Hour -eq 9 -and $etNow.Minute -ge 30 -and $etNow.Minute -le 59) {
+        Write-Host "[REFRESH] normalizing RunLabel '$RunLabel' -> 945AM (Launch ExtraArgs splat guard)" -ForegroundColor Yellow
+        $RunLabel = "945AM"
+    }
+}
+
 $ErrorActionPreference = "Continue"
 try { $Host.UI.RawUI.WindowTitle = "PropOracle - Refresh $RunLabel" } catch { }
 $Root = Split-Path $PSScriptRoot -Parent
@@ -197,7 +209,7 @@ if (-not "$($env:PROPORACLE_BET_WINDOW)".Trim()) {
 }
 Write-Host "[REFRESH $RunLabel] Bet window $($env:PROPORACLE_BET_WINDOW) (line stamps + live publish; Force payout if lines moved)" -ForegroundColor DarkGray
 # Soft-pull allowlist for 945 refill (failed/empty only; skip ESPN-empty golf etc.).
-if ("$RunLabel".Trim().ToUpperInvariant() -match '945AM') {
+if ("$RunLabel".Trim().ToUpperInvariant() -match '945') {
     $softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
     if (Test-Path -LiteralPath $softPull) {
         . $softPull
@@ -207,6 +219,7 @@ if ("$RunLabel".Trim().ToUpperInvariant() -match '945AM') {
             } catch { (Get-Date).ToString("yyyy-MM-dd") }
         }
         [void](Set-SoftPullFetchPlan -Window "945AM" -Date $slateForPlan -RepoRoot $Root)
+        $env:PROPORACLE_REFILL_FAILED = "1"
     }
 }
 
@@ -307,9 +320,18 @@ try {
         if (-not (Test-Path -LiteralPath $loggedHelper)) { $loggedHelper = Join-Path $Root "scripts\Invoke-LoggedPwsh.ps1" }
         $childLog = Join-Path $LogsDir ("late_fetch_child_{0}_{1:yyyy-MM-dd_HHmmss}.log" -f $RunLabel, (Get-Date))
         $lateArgs = @("-NoOverwrite", "-RunLabel", $RunLabel, "-SkipPayout")
+        # 945 soft-pull: hard ceiling so a stuck CDP in-page NBA fetch cannot run 3h.
+        $lateTimeoutSec = 10800
+        if ("$RunLabel".Trim().ToUpperInvariant() -match '945') {
+            $lateTimeoutSec = 1800  # 30 minutes
+            if ("$($env:PROPORACLE_945_TIMEOUT_SEC)".Trim() -match '^\d+$') {
+                $lateTimeoutSec = [Math]::Max(600, [int]$Matches[0])
+            }
+        }
         if (Test-Path -LiteralPath $loggedHelper) {
             . $loggedHelper
-            $refreshExit = Invoke-LoggedPwsh -File $LateFetch -ArgumentList $lateArgs -LogPath $childLog -WorkingDirectory $Root
+            $refreshExit = Invoke-LoggedPwsh -File $LateFetch -ArgumentList $lateArgs -LogPath $childLog `
+                -WorkingDirectory $Root -TimeoutSeconds $lateTimeoutSec
         } else {
             & pwsh -NoProfile -File $LateFetch @lateArgs
             $refreshExit = $LASTEXITCODE

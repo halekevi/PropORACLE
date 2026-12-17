@@ -91,7 +91,14 @@ $script:CbbBoardStale = $false
 $script:Nba1hBoardStale = $false
 
 # 945AM = refill failed/stale boards only (do not re-hammer a fresh morning NBA ok).
-$script:RefillOnly = $RefillFailed.IsPresent -or ("$RunLabel".Trim().ToUpperInvariant() -match '945AM') -or ("$($env:PROPORACLE_REFILL_FAILED)".Trim() -eq "1")
+# Also treat PROPORACLE_SOFT_PULL_WINDOW=945AM / REFILL_FAILED env (Launch once
+# mangled -RunLabel 945AM → RunLabel=9 via scalar string splat).
+$runLabU = "$RunLabel".Trim().ToUpperInvariant()
+$softWinU = "$($env:PROPORACLE_SOFT_PULL_WINDOW)".Trim().ToUpperInvariant()
+$script:RefillOnly = $RefillFailed.IsPresent `
+    -or ($runLabU -match '945') `
+    -or ($softWinU -match '945') `
+    -or ("$($env:PROPORACLE_REFILL_FAILED)".Trim() -eq "1")
 $cooldownPs1 = Join-Path $PSScriptRoot "Test-PrizePicksCooldown.ps1"
 if (Test-Path -LiteralPath $cooldownPs1) { . $cooldownPs1 }
 if (Get-Command Get-PrizePicksCooldown -ErrorAction SilentlyContinue) {
