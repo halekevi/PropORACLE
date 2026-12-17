@@ -4,10 +4,9 @@
   Unscheduled or scheduled full daily: git pull main, run_daily.ps1 (today's pipeline + publish), prop snapshot.
 
 .NOTES
-  Scheduled 5:00 AM juice-window update + line snapshot + live payout CDP. Grader/A1 stay at 3AM
-  when overnight stamps exist. 9PM started and published the slate; 1AM republishes the update; this recaptures
-  Goblin juice before 8AM steam.
-  Refresh cadence after this: 8 / 9 / 10:30 / 1 / 4:30.
+  Scheduled juice-window update (task fires 3:45) + line snapshot + live payout CDP + publish.
+  Grader/A1 stay at 3AM when overnight stamps exist. Morning Goblin ladder fill is retired
+  (standalone Ladder Fill is 2PM only) to cut PrizePicks CDP load after the board fetch.
 #>
 param()
 
@@ -237,17 +236,9 @@ if (Test-Path -LiteralPath $livePayScript) {
     }
 }
 
-# Goblin Δ ladder fill right after a good morning fetch (Chrome still warm from ticket CDP).
-$ladderFill = Join-Path $Root "scripts\run_ladder_fill.ps1"
-if (Test-Path -LiteralPath $ladderFill) {
-    Write-Host "[5AM DAILY] Goblin ladder fill (probe Power N-correct by Δ bucket)..." -ForegroundColor Cyan
-    try {
-        & pwsh -NoProfile -File $ladderFill
-        Write-Host "[5AM DAILY] Ladder fill exit $LASTEXITCODE" -ForegroundColor DarkGray
-    } catch {
-        Write-Host "[5AM DAILY] WARN: ladder fill failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
-    }
-}
+# Morning Goblin ladder fill retired (extra PrizePicks CDP after the board fetch).
+# Standalone Ladder Fill stays at 2PM only.
+Write-Host "[5AM DAILY] Goblin ladder fill: SKIPPED (2PM task only; fewer PP hits)" -ForegroundColor DarkGray
 
 $publish = Join-Path $Root "scripts\Publish-LiveSite.ps1"
 if (Test-Path -LiteralPath $publish) {
