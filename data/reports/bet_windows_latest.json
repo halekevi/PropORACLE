@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T10:11:31-05:00",
+  "generated_at": "2026-12-16T21:44:31-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-12-15T21:08:39-05:00",
@@ -13,8 +13,78 @@
       "window": "5AM",
       "n_props": 8626,
       "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-16T14:00:10-05:00",
+      "window": "14:00",
+      "n_props": 11575,
+      "n_moved": 1031
+    },
+    {
+      "fetched_at": "2026-12-16T21:13:16-05:00",
+      "window": "9PM",
+      "n_props": 181,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-16T21:40:49-05:00",
+      "window": "9PM",
+      "n_props": 292,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-16T21:44:31-05:00",
+      "window": "9PM",
+      "n_props": 2739,
+      "n_moved": 0
     }
   ],
-  "payout_scrapes": [],
+  "payout_scrapes": [
+    {
+      "window": "14:03",
+      "n_scrapes": 1,
+      "median_power_x": 12.5,
+      "min_power_x": 12.5,
+      "max_power_x": 12.5,
+      "first_captured_at": "2026-12-16T14:03:54-05:00",
+      "last_captured_at": "2026-12-16T14:03:54-05:00"
+    },
+    {
+      "window": "14:09",
+      "n_scrapes": 1,
+      "median_power_x": 6.0,
+      "min_power_x": 6.0,
+      "max_power_x": 6.0,
+      "first_captured_at": "2026-12-16T14:09:10-05:00",
+      "last_captured_at": "2026-12-16T14:09:10-05:00"
+    },
+    {
+      "window": "14:11",
+      "n_scrapes": 1,
+      "median_power_x": 4.25,
+      "min_power_x": 4.25,
+      "max_power_x": 4.25,
+      "first_captured_at": "2026-12-16T14:11:34-05:00",
+      "last_captured_at": "2026-12-16T14:11:34-05:00"
+    },
+    {
+      "window": "14:15",
+      "n_scrapes": 1,
+      "median_power_x": 12.5,
+      "min_power_x": 12.5,
+      "max_power_x": 12.5,
+      "first_captured_at": "2026-12-16T14:15:08-05:00",
+      "last_captured_at": "2026-12-16T14:15:08-05:00"
+    },
+    {
+      "window": "14:22",
+      "n_scrapes": 1,
+      "median_power_x": 6.0,
+      "min_power_x": 6.0,
+      "max_power_x": 6.0,
+      "first_captured_at": "2026-12-16T14:22:07-05:00",
+      "last_captured_at": "2026-12-16T14:22:07-05:00"
+    }
+  ],
   "note": "N-correct / To Win only. Line pulls from line_history.db; payouts from CDP jsonl."
 }
