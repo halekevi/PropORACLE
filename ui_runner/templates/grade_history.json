@@ -11239,5 +11239,121 @@
       "count": 0,
       "wins": 0
     }
+  },
+  {
+    "date": "2026-12-16",
+    "track": "high_prob_std_gob",
+    "n_tickets": 5,
+    "wins": 3,
+    "guarantees": 0,
+    "losses": 2,
+    "void_loss_ct": 0,
+    "win_rate": 0.6,
+    "avg_ev_predicted": 1.0121,
+    "net_per_10": 0.6,
+    "roi_pct": 6.0,
+    "strong_tickets": {
+      "count": 5,
+      "wins": 3
+    },
+    "ok_tickets": {
+      "count": 0,
+      "wins": 0
+    },
+    "marginal_tickets": {
+      "count": 0,
+      "wins": 0
+    },
+    "skip_tickets": {
+      "count": 0,
+      "wins": 0
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "track": "long_parlay",
+    "n_tickets": 2,
+    "wins": 0,
+    "guarantees": 0,
+    "losses": 2,
+    "void_loss_ct": 0,
+    "win_rate": 0.0,
+    "avg_ev_predicted": 2.782,
+    "net_per_10": -10.0,
+    "roi_pct": -100.0,
+    "strong_tickets": {
+      "count": 0,
+      "wins": 0
+    },
+    "ok_tickets": {
+      "count": 2,
+      "wins": 0
+    },
+    "marginal_tickets": {
+      "count": 0,
+      "wins": 0
+    },
+    "skip_tickets": {
+      "count": 0,
+      "wins": 0
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "track": "strong_recombo_shadow",
+    "n_tickets": 10,
+    "wins": 7,
+    "guarantees": 0,
+    "losses": 3,
+    "void_loss_ct": 0,
+    "win_rate": 0.7,
+    "avg_ev_predicted": 0.4648,
+    "net_per_10": 1.24,
+    "roi_pct": 12.4,
+    "strong_tickets": {
+      "count": 0,
+      "wins": 0
+    },
+    "ok_tickets": {
+      "count": 10,
+      "wins": 7
+    },
+    "marginal_tickets": {
+      "count": 0,
+      "wins": 0
+    },
+    "skip_tickets": {
+      "count": 0,
+      "wins": 0
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "track": "strong_standard_shadow",
+    "n_tickets": 16,
+    "wins": 6,
+    "guarantees": 0,
+    "losses": 10,
+    "void_loss_ct": 1,
+    "win_rate": 0.375,
+    "avg_ev_predicted": 1.6863,
+    "net_per_10": 5.0,
+    "roi_pct": 50.0,
+    "strong_tickets": {
+      "count": 0,
+      "wins": 0
+    },
+    "ok_tickets": {
+      "count": 16,
+      "wins": 6
+    },
+    "marginal_tickets": {
+      "count": 0,
+      "wins": 0
+    },
+    "skip_tickets": {
+      "count": 0,
+      "wins": 0
+    }
   }
 ]
