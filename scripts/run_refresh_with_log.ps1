@@ -1,8 +1,8 @@
 #requires -Version 5.1
 <#
-  Line-move refresh (8 AM morning update, 9:00, 10:30, 1 PM, 4:30 PM).
-  Initial scrape + live publish is 9PM day-ahead; 1AM / 8AM+ are updates.
-  945AM retired — it collided with 9AM when windows ran long.
+  Line-move refresh (945AM primary mid-morning catch-up; optional 10:30 / 4:30).
+  Initial scrape + live publish is 9PM day-ahead; 3:45 is the early juice refetch.
+  945AM is back on the soft-pull schedule (9AM board refresh stays retired).
   Every window: fetch + line timestamps + live publish.
   Payout Force timestamps only when lines moved vs the previous/initial stamp.
   Wait for refresh.lock instead of skipping (9AM/10:30 must still stamp + publish).
