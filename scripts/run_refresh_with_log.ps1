@@ -338,6 +338,18 @@ try {
         }
 
         Write-RefreshStep "LATE_FETCH returned exit=$refreshExit" -Color Cyan
+        # late_fetch writes its own report on normal/abort exit; parent timeout (124)
+        # can kill before that — write one here so a hung run still leaves a pasteable file.
+        $rr = Join-Path $Root "scripts\Write-PropOracleRunReport.ps1"
+        if (Test-Path -LiteralPath $rr) {
+            $rrNote = if ($refreshExit -eq 124) { "parent_timeout_killed_late_fetch" } else { "refresh_after_late_fetch" }
+            try {
+                & pwsh -NoProfile -File $rr -Date $todayEt -Window $RunLabel -RepoRoot $Root `
+                    -Note $rrNote -ExitCode ([int]$refreshExit) | Out-Null
+            } catch {
+                Write-RefreshStep "run report failed: $($_.Exception.Message)" -Color Yellow
+            }
+        }
         Write-RefreshStep "POST snapshot: START"
         & pwsh -NoProfile -File $Snapshot -Label "$RunLabel POST" -CompareToState -WriteState
         if ($LASTEXITCODE -ne 0) {

@@ -15,6 +15,24 @@ try { $Host.UI.RawUI.WindowTitle = "PropOracle - Daily 5AM" } catch { }
 $Root = Split-Path $PSScriptRoot -Parent
 $Daily = Join-Path $Root "scripts\run_daily.ps1"
 $Snapshot = Join-Path $Root "scripts\log_prop_snapshot.ps1"
+$script:FiveAmStarted = (Get-Date).ToUniversalTime().ToString("o")
+$script:FiveAmReportWritten = $false
+
+function Write-FiveAmRunReport {
+    param([string]$Note = "", [int]$ExitCode = 0, [string]$Slate = "")
+    if ($script:FiveAmReportWritten) { return }
+    $script:FiveAmReportWritten = $true
+    $rr = Join-Path $Root "scripts\Write-PropOracleRunReport.ps1"
+    if (-not (Test-Path -LiteralPath $rr)) { return }
+    $d = if ("$Slate".Trim()) { "$Slate" } elseif ("$Today".Trim()) { "$Today" } else { "" }
+    try {
+        Write-Host "[5AM DAILY] Writing run report..." -ForegroundColor DarkGray
+        & pwsh -NoProfile -File $rr -Date $d -Window "5AM" -RepoRoot $Root `
+            -Started $script:FiveAmStarted -Note $Note -ExitCode $ExitCode | Out-Null
+    } catch {
+        Write-Host "[5AM DAILY] WARN: run report failed: $($_.Exception.Message)" -ForegroundColor Yellow
+    }
+}
 
 if (-not (Test-Path $Daily)) {
     Write-Error "Missing daily script: $Daily"
@@ -190,11 +208,13 @@ else {
 
 if ($dailyExit -ne 0) {
     Write-Host "[5AM DAILY] run_daily failed (exit $dailyExit)" -ForegroundColor Red
+    Write-FiveAmRunReport -Note "run_daily_failed" -ExitCode ([int]$dailyExit) -Slate $Today
     try { Stop-Transcript | Out-Null } catch { }
     exit $dailyExit
 }
 if ($healthExit -ne 0) {
     Write-Host "[5AM DAILY] HEALTH CHECK FAILED (exit $healthExit) — Task Scheduler will show non-zero LastTaskResult" -ForegroundColor Red
+    Write-FiveAmRunReport -Note "health_check_failed" -ExitCode ([int]$healthExit) -Slate $Today
     try { Stop-Transcript | Out-Null } catch { }
     exit $healthExit
 }
@@ -277,11 +297,13 @@ if (Test-Path -LiteralPath $AssertFresh) {
     & pwsh -NoProfile -File $AssertFresh -RepoRoot $Root -Today $Today -JsonOut (Join-Path $Root "logs\LAST_ACTIVE_SPORTS_FRESH.json")
     if ($LASTEXITCODE -ne 0) {
         Write-Host "[5AM DAILY] ACTIVE SPORTS FRESHNESS GATE FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
+        Write-FiveAmRunReport -Note "freshness_gate_failed" -ExitCode ([int]$LASTEXITCODE) -Slate $Today
         try { Stop-Transcript | Out-Null } catch { }
         exit $LASTEXITCODE
     }
 }
 
 Write-Host "[5AM DAILY] Complete" -ForegroundColor Green
+Write-FiveAmRunReport -Note "complete" -ExitCode 0 -Slate $Today
 try { Stop-Transcript | Out-Null } catch { }
 exit 0

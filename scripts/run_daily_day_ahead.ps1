@@ -18,6 +18,24 @@ try { $Host.UI.RawUI.WindowTitle = "PropOracle - DayAhead 9PM" } catch { }
 $Root = Split-Path $PSScriptRoot -Parent
 $Daily = Join-Path $Root "scripts\run_daily.ps1"
 $Snapshot = Join-Path $Root "scripts\log_prop_snapshot.ps1"
+$script:DayAheadStarted = (Get-Date).ToUniversalTime().ToString("o")
+$script:DayAheadReportWritten = $false
+
+function Write-DayAheadRunReport {
+    param([string]$Note = "", [int]$ExitCode = 0, [string]$Slate = "")
+    if ($script:DayAheadReportWritten) { return }
+    $script:DayAheadReportWritten = $true
+    $rr = Join-Path $Root "scripts\Write-PropOracleRunReport.ps1"
+    if (-not (Test-Path -LiteralPath $rr)) { return }
+    $d = if ("$Slate".Trim()) { "$Slate" } elseif ("$SlateDate".Trim()) { "$SlateDate" } else { "" }
+    try {
+        Write-Host "[DAY-AHEAD] Writing run report..." -ForegroundColor DarkGray
+        & pwsh -NoProfile -File $rr -Date $d -Window "9PM" -RepoRoot $Root `
+            -Started $script:DayAheadStarted -Note $Note -ExitCode $ExitCode | Out-Null
+    } catch {
+        Write-Host "[DAY-AHEAD] WARN: run report failed: $($_.Exception.Message)" -ForegroundColor Yellow
+    }
+}
 
 if (-not (Test-Path $Daily)) {
     Write-Error "Missing daily script: $Daily"
@@ -280,5 +298,8 @@ $flag = Join-Path $flagDir "day_ahead_ok_$SlateDate.flag"
 ) | Set-Content -LiteralPath $flag -Encoding utf8
 
 Write-Host "[DAY-AHEAD] Done slate=$SlateDate daily_exit=$dailyExit (live /tickets published)" -ForegroundColor Green
+$daNote = if ($dailyExit -ne 0) { "complete_with_errors" } else { "complete" }
+if ("$($env:PROPORACLE_PP_COOLDOWN_ACTIVE)".Trim() -eq "1") { $daNote = "complete_cooldown_active" }
+Write-DayAheadRunReport -Note $daNote -ExitCode ([int]$dailyExit) -Slate $SlateDate
 try { Stop-Transcript | Out-Null } catch { }
 exit $dailyExit

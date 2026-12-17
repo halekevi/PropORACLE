@@ -30,6 +30,28 @@ Set-Location $Root
 $cascade = Join-Path $PSScriptRoot "prizepicks_step1_cascade.ps1"
 if (Test-Path -LiteralPath $cascade) { . $cascade }
 $script:FetchStarted = (Get-Date).ToUniversalTime().ToString("o")
+$script:RunReportWritten = $false
+
+function Write-LateFetchRunReport {
+    param(
+        [string]$Note = "",
+        [int]$ExitCode = 0
+    )
+    if ($script:RunReportWritten) { return }
+    $script:RunReportWritten = $true
+    $rr = Join-Path $PSScriptRoot "Write-PropOracleRunReport.ps1"
+    if (-not (Test-Path -LiteralPath $rr)) { return }
+    $date = if ("$PipeDate".Trim()) { "$PipeDate" } else { (Get-Date).ToString("yyyy-MM-dd") }
+    $win = if ("$RunLabel".Trim()) { "$RunLabel" } else { "$($env:PROPORACLE_BET_WINDOW)" }
+    if (-not "$win".Trim()) { $win = "late_fetch" }
+    try {
+        Write-Host "[LATE_FETCH] Writing run report ($date / $win)..." -ForegroundColor DarkGray
+        & pwsh -NoProfile -File $rr -Date $date -Window $win -RepoRoot $Root `
+            -Started $script:FetchStarted -Note $Note -ExitCode $ExitCode | Out-Null
+    } catch {
+        Write-Host "[LATE_FETCH] WARN: run report failed: $($_.Exception.Message)" -ForegroundColor Yellow
+    }
+}
 
 $env:PYTHONUTF8 = "1"
 $env:PYTHONIOENCODING = "utf-8"
@@ -105,6 +127,7 @@ if (Get-Command Get-PrizePicksCooldown -ErrorAction SilentlyContinue) {
     $ppCd = Get-PrizePicksCooldown -Root $Root
     if ($ppCd.Active) {
         Write-Host "[LATE_FETCH] STOP — $($ppCd.Message). No PrizePicks pulls until cooldown clears." -ForegroundColor Yellow
+        Write-LateFetchRunReport -Note "aborted_cooldown_active" -ExitCode 0
         exit 0
     }
 }
@@ -748,6 +771,7 @@ if ($CdpReachable) {
             $env:PROPORACLE_PP_FETCH_ABORT = "1"
         }
         Write-Host "[LATE_FETCH] STOP — /leagues probe hit cooldown/403; no board fetches this run" -ForegroundColor Yellow
+        Write-LateFetchRunReport -Note "aborted_leagues_probe_403" -ExitCode 0
         exit 0
     }
 } else {
@@ -769,6 +793,7 @@ function Stop-LateFetchIfPpBlocked {
         $env:PROPORACLE_PP_FETCH_ABORT = "1"
     }
     Write-Host "[LATE_FETCH] STOP after $AfterLabel — cooldown/403 abort; no more Chrome traffic" -ForegroundColor Yellow
+    Write-LateFetchRunReport -Note ("aborted_after_{0}" -f $AfterLabel) -ExitCode 0
     return $true
 }
 
@@ -1652,10 +1677,13 @@ if ((Test-IsLastAfternoonFetch) -and -not $NBAOffSeason) {
 Write-LateFetch "Done $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -Color Green
 if ($script:CbbBoardStale) {
     Write-LateFetch "FAIL: CBB board stale — current-date props were not published" -Color Red
+    Write-LateFetchRunReport -Note "fail_cbb_board_stale" -ExitCode 1
     exit 1
 }
 if ($script:Nba1hBoardStale) {
     Write-LateFetch "FAIL: NBA1H missing from board after last fetch — step1 had rows but step8/slate empty" -Color Red
+    Write-LateFetchRunReport -Note "fail_nba1h_board_stale" -ExitCode 1
     exit 1
 }
+Write-LateFetchRunReport -Note "complete" -ExitCode 0
 exit 0
