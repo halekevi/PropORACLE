@@ -4,10 +4,11 @@ Built from grade_history.json after each ticket-eval / sync. The page and
 ``/income/health`` read this file only — last-built stamp, not live rescans.
 
 Tabs stay separate (never one combined total):
-  card | g70 | manual | paper
+  card | manual | paper
 
-Within card/g70, pick_blocks are Goblin / Standard / Demon / Discount.
-Paper is its own tab and is excluded from Card / G70 / Manual.
+Card includes MAIN + Goblin-70. Within card, pick_blocks are Goblin /
+Standard / Demon / Discount. Paper is its own tab and is excluded from
+Card / Manual.
 """
 from __future__ import annotations
 
@@ -20,7 +21,6 @@ from typing import Any
 from utils.income_tracks import (
     G70_START,
     is_card_track,
-    is_g70_track,
     is_paper_track,
     norm_track,
 )
@@ -267,7 +267,7 @@ def _tab_payload(rows: list[dict[str, Any]], *, label: str) -> dict[str, Any]:
 
 
 def _paper_tab(repo_root: Path) -> dict[str, Any]:
-    """Paper is separate — never rolled into Card/G70/Manual."""
+    """Paper is separate — never rolled into Card/Manual."""
     log = repo_root / "data" / "reports" / "paper_tickets" / "running_log.csv"
     daily: list[dict[str, Any]] = []
     if log.is_file():
@@ -316,7 +316,7 @@ def _paper_tab(repo_root: Path) -> dict[str, Any]:
     return {
         "label": "Paper",
         "available": True,
-        "note": "Paper only — excluded from Card / G70 / Manual.",
+        "note": "Paper only — excluded from Card / Manual.",
         "headline": _headline_from_daily(daily),
         "daily": daily,
         "pick_blocks": {k: _empty_pick_block(note="Paper pick blocks not graded yet.") for k in PICK_BLOCK_KEYS},
@@ -335,15 +335,14 @@ def build_income_summary(
     for raw in runs:
         if not isinstance(raw, dict):
             continue
-        # Never pull paper into Card/G70 even if mis-tagged.
+        # Never pull paper into Card even if mis-tagged.
         if is_paper_track(raw.get("track")) or bool(raw.get("paper")):
             continue
         row = _row_from_history(raw)
         if row:
             rows.append(row)
 
-    card_rows = [r for r in rows if is_card_track(r.get("track")) and not is_g70_track(r.get("track"))]
-    g70_rows = [r for r in rows if is_g70_track(r.get("track"))]
+    card_rows = [r for r in rows if is_card_track(r.get("track"))]
 
     ts = (built_at or datetime.now(timezone.utc)).astimezone(timezone.utc)
     built = ts.isoformat().replace("+00:00", "Z")
@@ -360,11 +359,10 @@ def build_income_summary(
         },
         "tabs": {
             "card": _tab_payload(card_rows, label="Card"),
-            "g70": _tab_payload(g70_rows, label="G70"),
             "manual": {
                 "label": "Manual",
                 "available": False,
-                "note": "Manual / placed slips load from the account API — not mixed into Card or G70.",
+                "note": "Manual / placed slips load from the account API — not mixed into Card.",
                 "headline": _headline_from_daily([]),
                 "daily": [],
                 "pick_blocks": {

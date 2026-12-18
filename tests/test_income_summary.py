@@ -18,16 +18,14 @@ def test_build_income_summary_keeps_tabs_separate(tmp_path: Path):
     payload = build_income_summary(repo, templates_dir=td)
     assert payload.get("built_at")
     tabs = payload["tabs"]
-    assert set(tabs) >= {"card", "g70", "manual", "paper"}
+    assert set(tabs) >= {"card", "manual", "paper"}
+    assert "g70" not in tabs
     # Never expose a combined all-tabs total.
     assert "all" not in tabs
     card = tabs["card"]["headline"]
-    g70 = tabs["g70"]["headline"]
-    assert "net_dollars" in card and "net_dollars" in g70
-    # Pick blocks exist on card/g70.
+    assert "net_dollars" in card
     for key in ("goblin", "standard", "demon", "discount"):
         assert key in tabs["card"]["pick_blocks"]
-        assert key in tabs["g70"]["pick_blocks"]
     assert tabs["manual"]["available"] is False
     assert "Excluded" in (tabs["paper"].get("note") or "") or tabs["paper"]["available"] in (
         True,

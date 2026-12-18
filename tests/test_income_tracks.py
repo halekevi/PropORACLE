@@ -1,14 +1,14 @@
 from utils.income_tracks import is_card_track, is_g70_track, is_paper_track, row_in_scope
 
 
-def test_card_tracks_exclude_g70_and_paper():
+def test_card_tracks_include_g70_exclude_paper():
     assert is_card_track("graded_main")
     assert is_card_track("")
     assert is_card_track("high_prob_std_gob")
     assert is_card_track("standard_only")
-    assert not is_card_track("goblin70")
-    assert not is_card_track("goblin_only_3leg")
-    assert not is_card_track("goblin_only")
+    assert is_card_track("goblin70")
+    assert is_card_track("goblin_only_3leg")
+    assert is_card_track("goblin_only")
     assert not is_card_track("paper")
 
 
@@ -42,9 +42,11 @@ def test_row_in_scope_keeps_tabs_separate():
     paper = {"date": "2026-09-01", "track": "paper"}
 
     assert row_in_scope(card, scope="card")
-    assert not row_in_scope(new, scope="card")
-    assert not row_in_scope(old, scope="g70")  # before G70_START
+    assert row_in_scope(new, scope="card")  # G70 folded into Card
+    assert row_in_scope(old, scope="card")
+    # legacy g70 scope aliases to Card
     assert row_in_scope(new, scope="g70")
+    assert row_in_scope(card, scope="g70")
     assert not row_in_scope(shadow, scope="g70")
     assert row_in_scope(shadow, scope="all")
     assert row_in_scope(paper, scope="paper")

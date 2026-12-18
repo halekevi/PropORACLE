@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-18T00:30:58.194283Z",
+  "built_at": "2026-12-18T10:46:31.556180Z",
   "source": "grade_history",
   "stake_per_ticket": 10.0,
   "g70_start": "2026-08-26",
@@ -13,14 +13,14 @@
       "label": "Card",
       "available": true,
       "headline": {
-        "net_dollars": 7749.47,
-        "win_rate_pct": 23.49,
-        "tickets": 19934,
-        "decided": 19933,
-        "paid": 4683,
-        "roi_pct": 3.89,
+        "net_dollars": 8048.87,
+        "win_rate_pct": 23.61,
+        "tickets": 20004,
+        "decided": 20003,
+        "paid": 4723,
+        "roi_pct": 4.02,
         "date_min": "2026-04-09",
-        "date_max": "2026-12-16"
+        "date_max": "2026-12-17"
       },
       "daily": [
         {
@@ -1117,16 +1117,68 @@
         },
         {
           "date": "2026-07-07",
-          "tickets": 84,
-          "wins": 16,
-          "losses": 68,
+          "tickets": 93,
+          "wins": 18,
+          "losses": 75,
           "guarantees": 0,
           "void_loss_ct": 2,
-          "decided": 84,
-          "paid": 16,
-          "net_dollars": -120.96,
-          "roi_pct": -14.4,
-          "win_rate": 19.05
+          "decided": 93,
+          "paid": 18,
+          "net_dollars": -165.78,
+          "roi_pct": -17.83,
+          "win_rate": 19.35
+        },
+        {
+          "date": "2026-07-08",
+          "tickets": 10,
+          "wins": 4,
+          "losses": 6,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 10,
+          "paid": 4,
+          "net_dollars": -15.5,
+          "roi_pct": -15.5,
+          "win_rate": 40.0
+        },
+        {
+          "date": "2026-07-09",
+          "tickets": 16,
+          "wins": 8,
+          "losses": 8,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 16,
+          "paid": 8,
+          "net_dollars": 23.68,
+          "roi_pct": 14.8,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-07-12",
+          "tickets": 14,
+          "wins": 11,
+          "losses": 3,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 14,
+          "paid": 11,
+          "net_dollars": 233.24,
+          "roi_pct": 166.6,
+          "win_rate": 78.57
+        },
+        {
+          "date": "2026-07-13",
+          "tickets": 16,
+          "wins": 12,
+          "losses": 4,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 16,
+          "paid": 12,
+          "net_dollars": 116.0,
+          "roi_pct": 72.5,
+          "win_rate": 75.0
         },
         {
           "date": "2026-07-14",
@@ -2362,149 +2414,19 @@
           "net_dollars": 3.0,
           "roi_pct": 6.0,
           "win_rate": 60.0
-        }
-      ],
-      "pick_blocks": {
-        "goblin": {
-          "available": false,
-          "note": "No graded history rows tagged for this pick type yet.",
-          "headline": {
-            "net_dollars": 0.0,
-            "win_rate_pct": null,
-            "tickets": 0,
-            "decided": 0,
-            "paid": 0,
-            "roi_pct": 0.0,
-            "date_min": null,
-            "date_max": null
-          },
-          "daily": []
         },
-        "standard": {
-          "available": false,
-          "note": "No graded history rows tagged for this pick type yet.",
-          "headline": {
-            "net_dollars": 0.0,
-            "win_rate_pct": null,
-            "tickets": 0,
-            "decided": 0,
-            "paid": 0,
-            "roi_pct": 0.0,
-            "date_min": null,
-            "date_max": null
-          },
-          "daily": []
-        },
-        "demon": {
-          "available": false,
-          "note": "No graded history rows tagged for this pick type yet.",
-          "headline": {
-            "net_dollars": 0.0,
-            "win_rate_pct": null,
-            "tickets": 0,
-            "decided": 0,
-            "paid": 0,
-            "roi_pct": 0.0,
-            "date_min": null,
-            "date_max": null
-          },
-          "daily": []
-        },
-        "discount": {
-          "available": false,
-          "note": "No graded history rows tagged for this pick type yet.",
-          "headline": {
-            "net_dollars": 0.0,
-            "win_rate_pct": null,
-            "tickets": 0,
-            "decided": 0,
-            "paid": 0,
-            "roi_pct": 0.0,
-            "date_min": null,
-            "date_max": null
-          },
-          "daily": []
-        }
-      }
-    },
-    "g70": {
-      "label": "G70",
-      "available": true,
-      "headline": {
-        "net_dollars": 312.6,
-        "win_rate_pct": 56.92,
-        "tickets": 65,
-        "decided": 65,
-        "paid": 37,
-        "roi_pct": 48.09,
-        "date_min": "2026-07-07",
-        "date_max": "2026-07-13"
-      },
-      "daily": [
         {
-          "date": "2026-07-07",
-          "tickets": 9,
+          "date": "2026-12-17",
+          "tickets": 5,
           "wins": 2,
-          "losses": 7,
-          "guarantees": 0,
+          "losses": 2,
+          "guarantees": 1,
           "void_loss_ct": 0,
-          "decided": 9,
-          "paid": 2,
-          "net_dollars": -44.82,
-          "roi_pct": -49.8,
-          "win_rate": 22.22
-        },
-        {
-          "date": "2026-07-08",
-          "tickets": 10,
-          "wins": 4,
-          "losses": 6,
-          "guarantees": 0,
-          "void_loss_ct": 1,
-          "decided": 10,
-          "paid": 4,
-          "net_dollars": -15.5,
-          "roi_pct": -15.5,
-          "win_rate": 40.0
-        },
-        {
-          "date": "2026-07-09",
-          "tickets": 16,
-          "wins": 8,
-          "losses": 8,
-          "guarantees": 0,
-          "void_loss_ct": 0,
-          "decided": 16,
-          "paid": 8,
-          "net_dollars": 23.68,
-          "roi_pct": 14.8,
-          "win_rate": 50.0
-        },
-        {
-          "date": "2026-07-12",
-          "tickets": 14,
-          "wins": 11,
-          "losses": 3,
-          "guarantees": 0,
-          "void_loss_ct": 0,
-          "decided": 14,
-          "paid": 11,
-          "net_dollars": 233.24,
-          "roi_pct": 166.6,
-          "win_rate": 78.57
-        },
-        {
-          "date": "2026-07-13",
-          "tickets": 16,
-          "wins": 12,
-          "losses": 4,
-          "guarantees": 0,
-          "void_loss_ct": 0,
-          "decided": 16,
-          "paid": 12,
-          "net_dollars": 116.0,
-          "roi_pct": 72.5,
-          "win_rate": 75.0
+          "decided": 5,
+          "paid": 3,
+          "net_dollars": -13.2,
+          "roi_pct": -26.4,
+          "win_rate": 60.0
         }
       ],
       "pick_blocks": {
@@ -2639,7 +2561,7 @@
     "manual": {
       "label": "Manual",
       "available": false,
-      "note": "Manual / placed slips load from the account API — not mixed into Card or G70.",
+      "note": "Manual / placed slips load from the account API — not mixed into Card.",
       "headline": {
         "net_dollars": 0.0,
         "win_rate_pct": null,
@@ -2793,5 +2715,5 @@
       }
     }
   },
-  "history_rows": 395
+  "history_rows": 398
 }

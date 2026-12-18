@@ -12,13 +12,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="static/proporacle-page-shell.css?v=20261124navlock"/>
-  <link rel="stylesheet" href="static/light-theme-dim-overrides.css?v=20260419perf2"/>
-  <link rel="stylesheet" href="static/site-nav-unified.css?v=20261124navlock"/>
-  <link rel="stylesheet" href="static/site-nav-datetime.css?v=20261124navlock"/>
-  <link rel="stylesheet" href="static/nav-mobile-shared.css?v=20260418nav"/>
-  <link rel="stylesheet" href="static/mobile-content-width.css?v=20260924phone1"/>
-  <link rel="stylesheet" href="static/proporacle-glass-minimal.css?v=20261121herotitle1"/>
+  <link rel="stylesheet" href="static/proporacle-page-shell.css?v="/>
+  <link rel="stylesheet" href="static/light-theme-dim-overrides.css?v="/>
+  <link rel="stylesheet" href="static/site-nav-unified.css?v="/>
+  <link rel="stylesheet" href="static/site-nav-datetime.css?v="/>
+  <link rel="stylesheet" href="static/nav-mobile-shared.css?v="/>
+  <link rel="stylesheet" href="static/mobile-content-width.css?v="/>
+  <link rel="stylesheet" href="static/proporacle-glass-minimal.css?v="/>
   <style>
     /* Match Home / Tickets shell: same bg tokens, content band, Georgia hero. */
     body.page-income {
@@ -422,7 +422,7 @@
   
 
 
-<link rel="stylesheet" href="static/site-nav-unified.css?v=20261124navlock"/>
+<link rel="stylesheet" href="static/site-nav-unified.css?v=20261215optionA6"/>
 <nav class="snav glass-card">
   <style>
     /* Last-word lock: same header type on every page. Phone bottom tabs stay icon-only. */
@@ -445,17 +445,18 @@
       nav.snav ul#nav-links li a,
       nav.snav .snav-links a {
         font-family: Inter, system-ui, sans-serif !important;
-        font-size: 11px !important;
+        font-size: 12px !important;
         font-weight: 600 !important;
-        letter-spacing: 1.5px !important;
+        letter-spacing: 0.08em !important;
         text-transform: uppercase !important;
         line-height: 1 !important;
       }
-      nav.snav .snav-account {
+      nav.snav .snav-account,
+      nav.snav .snav-scout {
         font-family: Inter, system-ui, sans-serif !important;
-        font-size: 11px !important;
+        font-size: 12px !important;
         font-weight: 600 !important;
-        letter-spacing: 1.5px !important;
+        letter-spacing: 0.08em !important;
         text-transform: uppercase !important;
         line-height: 1 !important;
       }
@@ -495,24 +496,28 @@
     </div>
   </a>
   <ul class="snav-links nav-links" id="nav-links">
-    <li><a href="index.html" class=""><span class="ni ni-ctrl"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L1 5.5V13h4V9h4v4h4V5.5L7 1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/></svg></span> Home</a></li>
-    <li><a href="tickets.html" class=""><span class="ni ni-tick"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 6h11" stroke="currentColor" stroke-width="1" stroke-dasharray="2 1.5"/><circle cx="4" cy="9" r="1" fill="currentColor"/><circle cx="7" cy="9" r="1" fill="currentColor"/><circle cx="10" cy="9" r="1" fill="currentColor"/></svg></span> Tickets</a></li>
-    <li><a href="grades.html" class="" title="Ticket evaluation hub"><span class="ni ni-grade"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10.5L5.5 7l2.5 2.5L11 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="1.5" y="1.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></span> Grades</a></li>
-    <li><a href="income.html" class=""><span class="ni ni-income"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 11V5M5 11V2M8 11V7M11 11V4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span> Income</a></li>
-    <li><a href="payout.html" class=""><span class="ni ni-pay"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 3.5v7M5 5.5c0-.8.9-1.5 2-1.5s2 .7 2 1.5-1 1.3-2 1.5-2 .7-2 1.5.9 1.5 2 1.5 2-.7 2-1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span> Payouts</a></li>
+    <li><a href="index.html" class=""><span class="ni ni-ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L4 9.5V21h5v-6h6v6h5V9.5L12 3Z"/></svg></span> Home</a></li>
+    <li><a href="tickets.html" class=""><span class="ni ni-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span> Tickets</a></li>
+    <li><a href="grades.html" class="" title="Ticket evaluation hub"><span class="ni ni-grade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 12l2 2 4-4"/><path d="M9 17h6"/></svg></span> Grades</a></li>
+    <li><a href="income.html" class=""><span class="ni ni-income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V10M10 19V5M15 19V12M20 19V8"/></svg></span> Income</a></li>
+    <li><a href="payout.html" class=""><span class="ni ni-pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10"/><path d="M15.5 9.2c0-1.3-1.5-2.2-3.5-2.2s-3.5.9-3.5 2.2 1.4 1.9 3.5 2.3 3.5 1 3.5 2.3-1.5 2.2-3.5 2.2-3.5-.9-3.5-2.2"/></svg></span> Payouts</a></li>
   </ul>
   <div class="snav-right">
+    <button class="snav-scout" type="button" id="scout-open" aria-haspopup="dialog" aria-controls="scout-drawer" aria-expanded="false">
+      <span class="ni ni-scout" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/></svg></span>
+      <span class="snav-scout-label"><span class="scout-ask">Ask&nbsp;</span>Scout</span>
+    </button>
     <a class="snav-account " href="/account" title="">Account</a>
     <button class="theme-toggle theme-switch" type="button" id="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle theme">
-      <span class="tt-icon tt-moon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.2 9.4A5.2 5.2 0 0 1 6.6 2.8 5.4 5.4 0 1 0 13.2 9.4Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span class="tt-icon tt-sun" style="display:none" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="2.6" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="tt-icon tt-moon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.2 9.4A5.2 5.2 0 0 1 6.6 2.8 5.4 5.4 0 1 0 13.2 9.4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+      <span class="tt-icon tt-sun" style="display:none" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.6" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
     </button>
     <div class="nav-live-cluster">
       <div class="live-pill"><div class="live-dot"></div><span class="live-pill-brand">PropOracle</span><span class="live-pill-sep">&nbsp;·&nbsp;</span></div>
-      <div class="nav-datetime-block" title="Slate date (top) and your device date & time (updates every second)">
+      <div class="nav-datetime-block" title="Slate date and last board update">
         <div class="nav-slate-date" id="slate-date">—</div>
         <div class="nav-sync-line">
-          <span id="nav-local-datetime" class="nav-local-datetime">—</span>
+          <span id="nav-local-datetime" class="nav-local-datetime">Updated —</span>
         </div>
       </div>
     </div>
@@ -521,12 +526,53 @@
 </nav>
 
 <div class="mobile-menu" id="mobile-menu">
-  <a href="index.html" class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V20H14.2v-5.2H9.8V20H4z"/></svg> Home</a>
-  <a href="tickets.html" class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="6" width="17.6" height="12" rx="1.6"/><path d="M9 6v12" stroke-dasharray="1.6 1.5"/></svg> Tickets</a>
-  <a href="grades.html" class="" title="Ticket evaluation hub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 16.2 9.2 11l3.4 3.4 7.2-7.4"/><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2"/></svg> Grades</a>
-  <a href="income.html" class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18V11M10 18V6M15 18v-4M20 18V8"/></svg> Income</a>
-  <a href="payout.html" class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.2v9.6M9.2 9.4c0-1.1 1.2-2 2.8-2s2.8.9 2.8 2-1.3 1.8-2.8 2-2.8.9-2.8 2 1.2 2 2.8 2 2.8-.9 2.8-2"/></svg> Payouts</a>
-  <a href="/account" class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.1"/><path d="M5.2 19.2c.8-3.2 3.2-4.8 6.8-4.8s6 1.6 6.8 4.8"/></svg> Account</a>
+  <a href="index.html" class=""><span class="ni ni-ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L4 9.5V21h5v-6h6v6h5V9.5L12 3Z"/></svg></span> Home</a>
+  <a href="tickets.html" class=""><span class="ni ni-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span> Tickets</a>
+  <a href="grades.html" class="" title="Ticket evaluation hub"><span class="ni ni-grade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 12l2 2 4-4"/><path d="M9 17h6"/></svg></span> Grades</a>
+  <a href="income.html" class=""><span class="ni ni-income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V10M10 19V5M15 19V12M20 19V8"/></svg></span> Income</a>
+  <a href="payout.html" class=""><span class="ni ni-pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10"/><path d="M15.5 9.2c0-1.3-1.5-2.2-3.5-2.2s-3.5.9-3.5 2.2 1.4 1.9 3.5 2.3 3.5 1 3.5 2.3-1.5 2.2-3.5 2.2-3.5-.9-3.5-2.2"/></svg></span> Payouts</a>
+  <a href="/account" class=""><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="4.5" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 12c.6-2.2 2.2-3.4 4.5-3.4s3.9 1.2 4.5 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> Account</a>
+  <button type="button" class="snav-scout snav-scout-mobile" id="scout-open-mobile" aria-haspopup="dialog" aria-controls="scout-drawer" aria-expanded="false">
+    <span class="ni ni-scout" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/></svg></span>
+    Ask Scout
+  </button>
+</div>
+<link rel="stylesheet" href="static/scout-drawer.css?v="/>
+<script src="static/scout-drawer.js?v=" defer></script>
+<div id="scout-drawer" class="scout-drawer" hidden role="dialog" aria-label="Ask Scout">
+  <div class="scout-drawer-panel">
+    <header class="scout-drawer-head">
+      <strong>Ask Scout</strong>
+      <button type="button" id="scout-close" aria-label="Close Scout">Close</button>
+    </header>
+    <p class="scout-note">Informational only. Scout does not change lists, gates, or tickets.</p>
+    <label>Sport <select id="scout-sport"></select></label>
+    <div class="scout-quick">
+      <button type="button" data-scout-q="Who is starting tonight?">Who is starting tonight?</button>
+      <button type="button" data-scout-q="Any late injury scratches?">Any late injury scratches?</button>
+      <button type="button" data-scout-q="Who is questionable?">Who is questionable?</button>
+      <button type="button" data-scout-q="Any lineup changes?">Any lineup changes?</button>
+    </div>
+    <form id="scout-form">
+      <input id="scout-question" name="question" autocomplete="off" placeholder="Ask about starters, injuries, or a player"/>
+      <button type="submit">Ask</button>
+    </form>
+    <p id="scout-status" class="scout-status"></p>
+    <section>
+      <h2>Local Injury Report</h2>
+      <div id="scout-injuries"></div>
+    </section>
+    <section>
+      <h2>Gemini Web Backup (Unverified)</h2>
+      <p id="scout-answer"></p>
+      <p id="scout-stamp"></p>
+      <ul id="scout-sources"></ul>
+    </section>
+    <section>
+      <h2>Matching board lines</h2>
+      <table id="scout-props"><thead><tr><th>Player</th><th>Team</th><th>Prop</th><th>Line</th><th>Side</th></tr></thead><tbody></tbody></table>
+    </section>
+  </div>
 </div>
 
 
@@ -539,16 +585,20 @@
       <h1 class="hero-title">P&amp;L <span class="ht2">Log</span></h1>
       <p class="panel-note" id="income-range-note">
         
-        Log  → 
+        Card ·  → 
+        
+        
+        · built 
         
       </p>
     </section>
+    <script id="income-summary-data" type="application/json"></script>
 
     <section class="summary-grid" id="income-summary" aria-label="P and L summary">
       <div class="sum-card featured ">
         <div class="sum-label">Net</div>
         <div class="sum-value " data-k="net">$</div>
-        <div class="sum-sub">ROI  ·  tickets</div>
+        <div class="sum-sub" data-k="net-sub">ROI  ·  tickets</div>
       </div>
       <div class="sum-card">
         <div class="sum-label">Win</div>
@@ -576,16 +626,15 @@
           <p class="panel-note" id="chart-scope-note">Playable card · day rollup</p>
         </div>
         <div class="toolbar" role="group" aria-label="Track scope">
-          <button type="button" class="chip active" data-scope="card">Card</button>
-          <button type="button" class="chip" data-scope="g70">G70 era</button>
-          <button type="button" class="chip" data-scope="manual">Manual</button>
-          <button type="button" class="chip" data-scope="all">All tracks</button>
+          <button type="button" class="chip active" data-scope="card" title="Graded card (MAIN + Goblin-70) — paper excluded">Card</button>
+          <button type="button" class="chip" data-scope="manual" title="Placed / manual slips">Manual</button>
+          <button type="button" class="chip" data-scope="paper" title="Paper tickets — excluded from real P&amp;L">Paper</button>
         </div>
         <div class="toolbar" role="group" aria-label="Date range">
           <button type="button" class="chip" data-range="7">7d</button>
           <button type="button" class="chip" data-range="14">14d</button>
-          <button type="button" class="chip" data-range="30">30d</button>
-          <button type="button" class="chip active" data-range="all">All</button>
+          <button type="button" class="chip active" data-range="30">30d</button>
+          <button type="button" class="chip" data-range="all">All</button>
         </div>
       </div>
       <div id="cum-chart" class="chart-host" aria-label="Cumulative profit and loss chart">
@@ -598,7 +647,7 @@
         <div class="panel-head">
           <div>
             <h2>Daily P&amp;L</h2>
-            <p class="panel-note">Card / Manual rolled into one row per date. All tracks shows shadows.</p>
+            <p class="panel-note">Tabs stay separate (Card / Manual / Paper) — never one combined total. Card includes Goblin-70. Paper is off real P&amp;L. Defaults to last 30 days; load older for the rest.</p>
           </div>
           <div class="toolbar" role="group" aria-label="Daily view mode">
             <button type="button" class="chip active" data-daily-mode="rollup">By day</button>
@@ -709,7 +758,7 @@
   <script id="income-daily-data" type="application/json"></script>
   <script id="income-monthly-data" type="application/json"></script>
 
-  <script src="static/site-nav-chrome.js?v=20260412" defer></script>
+  <script src="static/site-nav-chrome.js?v=" defer></script>
   <script defer>
     (function () {
       let dailyRaw = JSON.parse(document.getElementById('income-daily-data').textContent || '[]');
@@ -743,21 +792,26 @@
         goblin70_yolo: 'long',
         legacy: 'legacy',
       };
-      // Keep in sync with utils/income_tracks.CARD_TRACKS (MAIN renamed high_prob_std_gob ~2026-09-19).
+      // Keep in sync with utils/income_tracks (Card includes G70; Paper separate).
       const CARD_TRACKS = new Set([
-        '', 'legacy', 'unknown', 'graded_main', 'high_prob_std_gob',
+        '', 'legacy', 'unknown', 'graded_main', 'high_prob_std_gob', 'standard_only',
         'goblin70', 'goblin_only', 'goblin_only_3leg',
       ]);
-      const G70_START = '2026-08-26';
+      let incomeSummary = null;
+      try {
+        const el = document.getElementById('income-summary-data');
+        incomeSummary = el ? JSON.parse(el.textContent || 'null') : null;
+      } catch (e) { incomeSummary = null; }
 
       const PAGE = 40;
       let dailyMode = 'rollup';
-      let rangeDays = 'all';
+      let rangeDays = '30';
       let trackScope = 'card';
       let dailyShown = PAGE;
       let chartSeries = [];
       let manualDailyRows = null; // loaded on demand from /api/account/manual-tickets?all=1
       let manualLoadPromise = null;
+      let paperDailyRows = null;
 
       function money(n) {
         const v = Number(n) || 0;
@@ -779,24 +833,35 @@
 
       function isCardTrack(t) {
         const s = String(t || '').trim().toLowerCase();
-        if (s.includes('yolo')) return false;
+        if (s.includes('yolo') || s.startsWith('paper')) return false;
         if (s === 'long_parlay' || s === 'goblin70_yolo') return false;
         if (s.startsWith('strong_') || s.startsWith('winrate_')) return false;
+        if (s.startsWith('goblin70') || s === 'goblin_only' || s === 'goblin_only_3leg') return true;
         return CARD_TRACKS.has(s);
+      }
+      function tabDailyFromSummary(scope) {
+        if (!incomeSummary || !incomeSummary.tabs) return null;
+        const tab = incomeSummary.tabs[scope];
+        if (!tab || !Array.isArray(tab.daily)) return null;
+        return tab.daily.map(function (r) {
+          return Object.assign({}, r, { track: scope });
+        });
       }
 
       function scopedRaw() {
         if (trackScope === 'manual') {
           return Array.isArray(manualDailyRows) ? manualDailyRows.slice() : [];
         }
-        let rows = dailyRaw;
-        if (trackScope === 'card' || trackScope === 'g70') {
-          rows = rows.filter((r) => isCardTrack(r.track));
+        if (trackScope === 'paper') {
+          const fromSum = tabDailyFromSummary('paper');
+          if (fromSum) return fromSum;
+          return Array.isArray(paperDailyRows) ? paperDailyRows.slice() : [];
         }
-        if (trackScope === 'g70') {
-          rows = rows.filter((r) => String(r.date || '') >= G70_START);
-        }
-        return rows;
+        // g70 chip removed — treat as Card
+        const scope = trackScope === 'g70' ? 'card' : trackScope;
+        const fromSum = tabDailyFromSummary(scope);
+        if (fromSum) return fromSum;
+        return dailyRaw.filter((r) => isCardTrack(r.track));
       }
 
       function ensureManualRows() {
@@ -913,9 +978,15 @@
         const slice = rows.slice(0, dailyShown);
         tbody.innerHTML = slice.map(rowHtml).join('');
         if (meta) {
-          meta.textContent = rows.length
-            ? `Showing ${slice.length} of ${rows.length} rows`
-            : 'No rows in this range';
+          if (!rows.length) {
+            meta.textContent = 'No rows in this range';
+          } else {
+            const tickets = rows.reduce((s, r) => s + (Number(r.tickets) || 0), 0);
+            const net = rows.reduce((s, r) => s + (Number(r.net_dollars) || 0), 0);
+            meta.textContent =
+              tickets + ' tickets · ' + money(net) +
+              ' · Showing ' + slice.length + ' of ' + rows.length + ' rows';
+          }
         }
         if (more) {
           const hasMore = slice.length < rows.length;
@@ -947,11 +1018,9 @@
 
         const note = document.getElementById('chart-scope-note');
         if (note) {
-          const scopeLabel = trackScope === 'g70'
-            ? 'G70 era (Aug 26+)'
-            : (trackScope === 'manual'
-              ? 'your Manual slips'
-              : (trackScope === 'all' ? 'all tracks' : 'playable card'));
+          const scopeLabel = trackScope === 'manual'
+            ? 'Manual'
+            : (trackScope === 'paper' ? 'Paper' : 'Card');
           note.textContent = rangeDays === 'all'
             ? `Day rollup · ${scopeLabel}`
             : `Last ${rangeDays} days · ${scopeLabel}`;
@@ -1196,6 +1265,8 @@
         const featured = document.querySelector('.sum-card.featured');
         if (featured) featured.classList.toggle('sum-card-neg', net < 0);
         set('net', money(net), numCls(net).replace('num-', 'sum-'));
+        const netSub = document.querySelector('[data-k="net-sub"]');
+        if (netSub) netSub.textContent = 'ROI ' + pct(roi) + ' · ' + tickets + ' tickets';
         const wrText = winRate == null ? '—' : (winRate.toFixed(1) + '%' + (decided > 0 ? ' (' + paid + '/' + decided + ')' : ''));
         set('winrate', wrText);
         const sub = document.querySelector('[data-k="winrate-sub"]');
@@ -1211,9 +1282,16 @@
         renderDaily(true);
         drawChart();
         const note = document.getElementById('income-range-note');
-        if (note && rows.length) {
-          const dates = rows.map((r) => String(r.date || '')).filter(Boolean).sort();
-          note.textContent = 'Log ' + dates[0] + ' → ' + dates[dates.length - 1];
+        if (note) {
+          const scopeLabel = trackScope === 'manual'
+            ? 'Manual'
+            : (trackScope === 'paper' ? 'Paper' : 'Card');
+          if (!rows.length) {
+            note.textContent = scopeLabel + ' · no rows in this range';
+          } else {
+            const dates = rows.map((r) => String(r.date || '')).filter(Boolean).sort();
+            note.textContent = scopeLabel + ' · ' + dates[0] + ' → ' + dates[dates.length - 1];
+          }
         }
       }
 
@@ -1240,7 +1318,8 @@
           if (!j || j.status === 'ok') return;
           const banner = document.getElementById('income-stale-banner');
           const ts = document.getElementById('stale-ts');
-          if (j.last_ingest && ts) ts.textContent = String(j.last_ingest);
+          const stamp = j.built_at || j.last_ingest;
+          if (stamp && ts) ts.textContent = String(stamp);
           if (banner && j.status === 'stale') banner.style.display = 'block';
         })
         .catch(() => {});
