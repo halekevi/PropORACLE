@@ -1,0 +1,180 @@
+{
+  "path": "H:\\PropORACLE_main_cp\\data\\cache\\pp_raw\\2026-12-10\\NBA__7__210657.909441_partner.json.gz",
+  "n_rows": 6133,
+  "n_full": 6133,
+  "n_pregame_flag": 5292,
+  "n_live_flag": 841,
+  "n_unknown_flag": 0,
+  "in_game_value_counts": {
+    "false": 5292,
+    "true": 841
+  },
+  "dropped_if_pregame_only": 841,
+  "protected_dropped_count": 658,
+  "protected_dropped_sample": [
+    {
+      "player": "aaron nesmith",
+      "prop": "3-pt made",
+      "line": "2.5"
+    },
+    {
+      "player": "aaron nesmith",
+      "prop": "assists",
+      "line": "4.5"
+    },
+    {
+      "player": "aaron nesmith",
+      "prop": "points",
+      "line": "10.5"
+    },
+    {
+      "player": "aaron nesmith",
+      "prop": "pts+asts",
+      "line": "19.5"
+    },
+    {
+      "player": "aaron nesmith",
+      "prop": "pts+rebs",
+      "line": "17.5"
+    },
+    {
+      "player": "aaron nesmith",
+      "prop": "pts+rebs+asts",
+      "line": "24.5"
+    },
+    {
+      "player": "aaron nesmith",
+      "prop": "rebounds",
+      "line": "6.5"
+    },
+    {
+      "player": "aday mara",
+      "prop": "assists",
+      "line": "4.5"
+    },
+    {
+      "player": "aday mara",
+      "prop": "points",
+      "line": "10.5"
+    },
+    {
+      "player": "aday mara",
+      "prop": "pts+asts",
+      "line": "22.5"
+    },
+    {
+      "player": "aday mara",
+      "prop": "pts+rebs",
+      "line": "30.5"
+    },
+    {
+      "player": "aday mara",
+      "prop": "pts+rebs+asts",
+      "line": "34.5"
+    },
+    {
+      "player": "aday mara",
+      "prop": "rebounds",
+      "line": "15.5"
+    },
+    {
+      "player": "aj dybantsa",
+      "prop": "3-pt made",
+      "line": "0.5"
+    },
+    {
+      "player": "aj dybantsa",
+      "prop": "assists",
+      "line": "2.5"
+    },
+    {
+      "player": "aj dybantsa",
+      "prop": "points",
+      "line": "19.5"
+    },
+    {
+      "player": "aj dybantsa",
+      "prop": "pts+asts",
+      "line": "21.5"
+    },
+    {
+      "player": "aj dybantsa",
+      "prop": "pts+rebs",
+      "line": "28.5"
+    },
+    {
+      "player": "aj dybantsa",
+      "prop": "pts+rebs+asts",
+      "line": "31.5"
+    },
+    {
+      "player": "aj dybantsa",
+      "prop": "rebounds",
+      "line": "9.5"
+    }
+  ],
+  "top_props": [
+    [
+      "points",
+      680
+    ],
+    [
+      "pts+rebs",
+      636
+    ],
+    [
+      "pts+rebs+asts",
+      586
+    ],
+    [
+      "rebounds",
+      555
+    ],
+    [
+      "pts+asts",
+      529
+    ],
+    [
+      "rebs+asts",
+      511
+    ],
+    [
+      "assists",
+      432
+    ],
+    [
+      "3-pt made",
+      390
+    ],
+    [
+      "steals",
+      329
+    ],
+    [
+      "blks+stls",
+      256
+    ],
+    [
+      "blocked shots",
+      244
+    ],
+    [
+      "fantasy score",
+      196
+    ],
+    [
+      "turnovers",
+      86
+    ],
+    [
+      "fg attempted",
+      69
+    ],
+    [
+      "two pointers made",
+      66
+    ]
+  ],
+  "safe_to_skip_in_game": false,
+  "recommendation": "LEAVE_IN_GAME_INTACT"
+}

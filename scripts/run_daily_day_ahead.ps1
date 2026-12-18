@@ -155,6 +155,12 @@ if (Test-Path -LiteralPath $softPull) {
     . $softPull
     [void](Set-SoftPullFetchPlan -Window "9PM" -Date $SlateDate -RepoRoot $Root)
 }
+# Pace → Daily: reuse fresh Line Tracker boards (2h TTL). No PP calls.
+$paceReuse = Join-Path $Root "scripts\Apply-PaceDailyReuse.ps1"
+if (Test-Path -LiteralPath $paceReuse) {
+    . $paceReuse
+    [void](Set-PaceDailyReuse -Window "9PM" -Date $SlateDate -RepoRoot $Root)
+}
 # 64 first-leg seeds took 35+ min on the day-ahead combined; 12 keeps the 9PM publish on time.
 # Env (not -TicketGenStarts) so run_pipeline does not treat this as a mid-day rebuild.
 if (-not ($env:PROPORACLE_TICKET_GEN_STARTS -match '^\d+$')) { $env:PROPORACLE_TICKET_GEN_STARTS = "12" }

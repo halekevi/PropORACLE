@@ -4,6 +4,12 @@
 
 $script:PrizePicksCascadeDir = $PSScriptRoot
 
+# PP fetch slot: single-thread step1 across parallel sport jobs; release before Steps 4–8.
+$script:PpFetchStaggerPs1 = Join-Path $PSScriptRoot "pp_fetch_stagger.ps1"
+if ((Test-Path -LiteralPath $script:PpFetchStaggerPs1) -and -not (Get-Command Enter-PropOraclePpFetchSlot -ErrorAction SilentlyContinue)) {
+    . $script:PpFetchStaggerPs1
+}
+
 function Add-PropOracleStepTiming {
     param(
         [string]$Label,
@@ -527,6 +533,15 @@ function Invoke-PrizePicksStep1Cascade {
         }
     }
 
+    # Hold the PP fetch slot only for real network work. Early skip/abort paths
+    # above return without taking the slot so the next sport is not blocked.
+    $heldPpFetchSlot = $false
+    if (Get-Command Enter-PropOraclePpFetchSlot -ErrorAction SilentlyContinue) {
+        Enter-PropOraclePpFetchSlot -Sport $SportLabel
+        $heldPpFetchSlot = $true
+        Write-PP "      [$SportLabel] PP fetch slot acquired (single-threaded step1)" "DarkGray"
+    }
+
     Push-Location $WorkDir
     try {
         $outDir = Split-Path -Parent $OutputPath
@@ -665,5 +680,10 @@ function Invoke-PrizePicksStep1Cascade {
         return $false
     } finally {
         Pop-Location
+        # Release before Steps 4–8 so the next sport can start step1 while rebuild runs.
+        if ($heldPpFetchSlot -and (Get-Command Exit-PropOraclePpFetchSlot -ErrorAction SilentlyContinue)) {
+            Exit-PropOraclePpFetchSlot -Sport $SportLabel
+            Write-PP "      [$SportLabel] PP fetch slot released (rebuild may overlap next wait)" "DarkGray"
+        }
     }
 }

@@ -144,6 +144,11 @@ if ($NoFetchStagger) {
     }
 }
 $script:FetchJobsStarted = 0
+# PP fetch slot helpers (single-thread step1; Steps 4–8 overlap the stagger wait).
+$script:PpFetchStaggerPs1 = Join-Path $PSScriptRoot "scripts\pp_fetch_stagger.ps1"
+if ((Test-Path -LiteralPath $script:PpFetchStaggerPs1) -and -not (Get-Command Get-PropOraclePpFetchStaggerWaitSec -ErrorAction SilentlyContinue)) {
+    . $script:PpFetchStaggerPs1
+}
 function Wait-FetchStagger {
     if ($SkipFetch -or $FetchStaggerSeconds -eq 0) {
         $script:FetchJobsStarted++
@@ -157,8 +162,35 @@ function Wait-FetchStagger {
             if ($hi -lt $lo) { $hi = $lo }
             $pauseSec = Get-Random -Minimum $lo -Maximum ($hi + 1)
         }
-        Write-Host "  [fetch-stagger] pausing ${pauseSec}s before next sport job..." -ForegroundColor DarkCyan
-        Start-Sleep -Seconds $pauseSec
+        # Prefer fetch-to-fetch spacing from the slot stamp (last step1 end). While we
+        # sleep, the previous sport job continues Steps 4–8 with the PP slot released.
+        # refresh.lock stays with the daily/refresh parent — never released here.
+        if (Get-Command Get-PropOraclePpFetchStaggerWaitSec -ErrorAction SilentlyContinue) {
+            # Wait until previous step1 has released the slot (no double-fetch).
+            $waitedForSlot = 0
+            while ((Get-Command Read-PropOraclePpFetchSlot -ErrorAction SilentlyContinue)) {
+                $slot = Read-PropOraclePpFetchSlot
+                $busy = ($null -ne $slot -and "$($slot.state)".ToLowerInvariant() -eq "fetching")
+                if (-not $busy) { break }
+                if ($waitedForSlot -ge 3600) {
+                    Write-Host "  [fetch-stagger] WARN prior PP slot still busy after 3600s — continuing" -ForegroundColor Yellow
+                    break
+                }
+                Start-Sleep -Seconds 2
+                $waitedForSlot += 2
+            }
+            if ($waitedForSlot -gt 0) {
+                Write-Host "  [fetch-stagger] waited ${waitedForSlot}s for prior sport step1 to finish (slot free; rebuild may still run)" -ForegroundColor DarkCyan
+            }
+            $remain = [double](Get-PropOraclePpFetchStaggerWaitSec -StaggerSec ([int]$pauseSec))
+            $pauseSec = [int][Math]::Ceiling($remain)
+        }
+        if ($pauseSec -gt 0) {
+            Write-Host "  [fetch-stagger] pausing ${pauseSec}s before next sport PP fetch (prior rebuild overlaps this wait)..." -ForegroundColor DarkCyan
+            Start-Sleep -Seconds $pauseSec
+        } else {
+            Write-Host "  [fetch-stagger] stagger already satisfied since last PP fetch end — launching next sport" -ForegroundColor DarkCyan
+        }
     }
     $script:FetchJobsStarted++
 }
@@ -195,7 +227,28 @@ function Test-SoftPullAllowJob {
 function Get-SoftPullSkipFetch {
     param([Parameter(Mandatory)][string]$Sport)
     if ($SkipFetch) { return $true }
+    # Pace → Daily reuse materializes step1 CSV; do not hit PrizePicks again.
+    $reused = Get-SoftPullSportSet "PROPORACLE_PACE_REUSED_SPORTS"
+    if ($null -ne $reused -and $reused.Contains("$Sport".Trim().ToUpperInvariant())) {
+        return $true
+    }
     return -not (Test-SoftPullAllowFetch -Sport $Sport)
+}
+
+function Test-PropOracleSkipRebuildAfterStep1 {
+    param(
+        [Parameter(Mandatory)][string]$Sport,
+        [Parameter(Mandatory)][string]$Step1Path,
+        [string]$Step8Path = "",
+        [switch]$Persist
+    )
+    $gate = Join-Path $Root "utils\board_rebuild_gate.py"
+    if (-not (Test-Path -LiteralPath $gate)) { return $false }
+    $args = @("-3.14", $gate, "--sport", $Sport, "--date", $Date, "--step1", $Step1Path, "--repo", $Root)
+    if ("$Step8Path".Trim()) { $args += @("--step8", $Step8Path) }
+    if ($Persist) { $args += "--persist" }
+    & py @args | Out-Null
+    return ($LASTEXITCODE -eq 0)
 }
 
 if (-not $OddsApiKey) {
@@ -1123,12 +1176,20 @@ function Run-NBAPeriodPipeline {
         return $true
     }
 
-    # Empty period boards: skip immediately (no PrizePicks call).
+    # Empty period boards: skip immediately (no PrizePicks call, no inter-sport stagger).
+    # Parent full-game board with 0 slate games ⇒ period board will be empty too.
     $parentNbaStep1 = Join-Path $OutDir "nba\step1_pp_props_today.csv"
     if ((Get-Command Test-Step1NoSlate -ErrorAction SilentlyContinue) -and (Test-Step1NoSlate -CsvPath $parentNbaStep1 -TargetDate $Date)) {
         Write-Host "  [NBA-PERIOD] SKIP $tagLower — parent NBA has 0 games on $Date (no pause)" -ForegroundColor DarkGray
         return $true
     }
+    # Reuse parent ESPN/schedule/injury share when present (no extra HTTP).
+    try {
+        $shareHit = & py -3.14 -c "from utils.espn_http_cache import get_parent_share; import json; d=get_parent_share('NBA','injury','$Date'); print('1' if d is not None else '0')" 2>$null
+        if ("$shareHit".Trim() -eq "1") {
+            Write-Host "  [NBA-PERIOD] parent ESPN/injury share HIT for $Date (period Steps 4–8 reuse)" -ForegroundColor DarkGray
+        }
+    } catch { }
     # Fail closed when /leagues is missing/stale — do not burn Chrome on thin period boards.
     if (-not $SkipFetchStep -and "$LeagueId".Trim() -and (Get-Command Test-PrizePicksPeriodLeagueFetchAllowed -ErrorAction SilentlyContinue)) {
         if (-not (Test-PrizePicksPeriodLeagueFetchAllowed -LeagueId "$LeagueId" -SportTag $tagLower)) {
@@ -2900,29 +2961,42 @@ if ($CFBOnly) {
     Write-Host "[ CFB1H PIPELINE ]" -ForegroundColor Magenta
     $ok1h = $true
     if (-not (Test-Path $CFB1HRunOutDir)) { New-Item -ItemType Directory -Force -Path $CFB1HRunOutDir | Out-Null }
-    if (-not $SkipFetch) {
+    # Empty period board: skip immediately when parent CFB has 0 games or /leagues says empty.
+    $skipCfb1h = $false
+    if ((Get-Command Test-Step1NoSlate -ErrorAction SilentlyContinue) -and (Test-Step1NoSlate -CsvPath "$CFBRunOutDir\step1_cfb.csv" -TargetDate $Date -DateWindowDays 7)) {
+        Write-Host "  [CFB1H] SKIP — parent CFB has 0 games on slate (no pause)" -ForegroundColor DarkGray
+        $skipCfb1h = $true
+    } elseif ((Get-Command Test-PrizePicksLeagueEmptyNow -ErrorAction SilentlyContinue) -and (Test-PrizePicksLeagueEmptyNow -LeagueId "184")) {
+        Write-Host "  [CFB1H] SKIP — shared /leagues count=0 (league_id=184, no pause)" -ForegroundColor DarkGray
+        $skipCfb1h = $true
+    }
+    if ($skipCfb1h) {
+        $ok1h = $true
+    } elseif (-not $SkipFetch) {
         $ok1h = Invoke-PrizePicksStep1Cascade -SportLabel "CFB1H" -WorkDir $CFBDir `
             -ScriptRel ".\scripts\pipeline\step1_pp_cfb_scraper.py" `
             -OutputPath "$CFB1HRunOutDir\step1_cfb1h.csv" -PipelineDate $Date `
             -HttpArgs @("--league_id", "184", "--out", "$CFB1HRunOutDir\step1_cfb1h.csv") `
             -SkipDateHealth
     } else { Write-Host "  [CFB1H] Skipping step1 fetch -- using existing $CFB1HRunOutDir\step1_cfb1h.csv" -ForegroundColor DarkGray }
-    if ($ok1h -and (Test-Step1NoSlate -CsvPath "$CFB1HRunOutDir\step1_cfb1h.csv" -TargetDate $Date -DateWindowDays 7)) {
-        Write-Host "  [CFB1H] No slate — skipping remaining 1H steps." -ForegroundColor DarkGray
-        $ok1h = $true
-    } elseif ($ok1h) {
-        if ($ok1h) { $ok1h = Run-Step "CFB1H Step 2 - Normalize" $CFBDir ".\scripts\pipeline\step2_normalize.py" "--input `"$CFB1HRunOutDir\step1_cfb1h.csv`" --output `"$CFB1HRunOutDir\step2_cfb1h.csv`"" }
-        if ($ok1h) { $ok1h = Run-Step "CFB1H Step 3b - Attach Pass/Run Ranks" $CFBDir ".\scripts\pipeline\step3_attach_unit_rankings.py" "--input `"$CFB1HRunOutDir\step2_cfb1h.csv`" --rankings data\reference\cfb_team_unit_rankings.csv --season $CFBSeasonYear --output `"$CFB1HRunOutDir\step3_with_unit_rankings_cfb1h.csv`"" }
-        if ($ok1h) { $ok1h = Run-Step "CFB1H Step 4 - Attach ESPN IDs" $CFBDir ".\scripts\pipeline\step5a_attach_espn_ids.py" "--input `"$CFB1HRunOutDir\step3_with_unit_rankings_cfb1h.csv`" --output `"$CFB1HRunOutDir\step3_cfb1h.csv`" --master data/reference/ncaa_football_athletes_master.csv" }
-        if ($ok1h) { $ok1h = Run-Step "CFB1H Step 5 - First-half PBP" $CFBDir ".\scripts\pipeline\step5b_attach_boxscore_stats.py" "--input `"$CFB1HRunOutDir\step3_cfb1h.csv`" --output `"$CFB1HRunOutDir\step5b_cfb1h.csv`" --date $Date --days 200 --cache data\cache\cfb1h_boxscore_cache.csv --workers 8" }
-        if ($ok1h) { $ok1h = Run-Step "CFB1H Step 6 - Rank Props" $CFBDir ".\scripts\pipeline\step6_rank_props_cfb.py" "--input `"$CFB1HRunOutDir\step5b_cfb1h.csv`" --output `"$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx`" --cache data\cache\cfb1h_boxscore_cache.csv --date $Date" }
-        if ($ok1h) { $ok1h = Invoke-PropOracleStep7b "CFB1H" "$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx" }
-        if ($ok1h) { $ok1h = Run-Step "CFB1H Step 8 - Direction Context" $CFBDir ".\scripts\pipeline\step8_add_direction_context_cfb.py" "--input `"$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx`" --output `"$CFB1HRunOutDir\step8_cfb1h_direction_clean.xlsx`" --date $Date" }
-        if ($ok1h) {
-            Copy-DatedSlateOutput `
-                -SourcePath (Join-Path $CFB1HRunOutDir "step8_cfb1h_direction_clean.xlsx") `
-                -DatedFileName "step8_cfb1h_direction_clean_$Date.xlsx" `
-                -Label "CFB1H"
+    if (-not $skipCfb1h) {
+        if ($ok1h -and (Test-Step1NoSlate -CsvPath "$CFB1HRunOutDir\step1_cfb1h.csv" -TargetDate $Date -DateWindowDays 7)) {
+            Write-Host "  [CFB1H] No slate — skipping remaining 1H steps." -ForegroundColor DarkGray
+            $ok1h = $true
+        } elseif ($ok1h) {
+            if ($ok1h) { $ok1h = Run-Step "CFB1H Step 2 - Normalize" $CFBDir ".\scripts\pipeline\step2_normalize.py" "--input `"$CFB1HRunOutDir\step1_cfb1h.csv`" --output `"$CFB1HRunOutDir\step2_cfb1h.csv`"" }
+            if ($ok1h) { $ok1h = Run-Step "CFB1H Step 3b - Attach Pass/Run Ranks" $CFBDir ".\scripts\pipeline\step3_attach_unit_rankings.py" "--input `"$CFB1HRunOutDir\step2_cfb1h.csv`" --rankings data\reference\cfb_team_unit_rankings.csv --season $CFBSeasonYear --output `"$CFB1HRunOutDir\step3_with_unit_rankings_cfb1h.csv`"" }
+            if ($ok1h) { $ok1h = Run-Step "CFB1H Step 4 - Attach ESPN IDs" $CFBDir ".\scripts\pipeline\step5a_attach_espn_ids.py" "--input `"$CFB1HRunOutDir\step3_with_unit_rankings_cfb1h.csv`" --output `"$CFB1HRunOutDir\step3_cfb1h.csv`" --master data/reference/ncaa_football_athletes_master.csv" }
+            if ($ok1h) { $ok1h = Run-Step "CFB1H Step 5 - First-half PBP" $CFBDir ".\scripts\pipeline\step5b_attach_boxscore_stats.py" "--input `"$CFB1HRunOutDir\step3_cfb1h.csv`" --output `"$CFB1HRunOutDir\step5b_cfb1h.csv`" --date $Date --days 200 --cache data\cache\cfb1h_boxscore_cache.csv --workers 8" }
+            if ($ok1h) { $ok1h = Run-Step "CFB1H Step 6 - Rank Props" $CFBDir ".\scripts\pipeline\step6_rank_props_cfb.py" "--input `"$CFB1HRunOutDir\step5b_cfb1h.csv`" --output `"$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx`" --cache data\cache\cfb1h_boxscore_cache.csv --date $Date" }
+            if ($ok1h) { $ok1h = Invoke-PropOracleStep7b "CFB1H" "$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx" }
+            if ($ok1h) { $ok1h = Run-Step "CFB1H Step 8 - Direction Context" $CFBDir ".\scripts\pipeline\step8_add_direction_context_cfb.py" "--input `"$CFB1HRunOutDir\step6_ranked_cfb1h.xlsx`" --output `"$CFB1HRunOutDir\step8_cfb1h_direction_clean.xlsx`" --date $Date" }
+            if ($ok1h) {
+                Copy-DatedSlateOutput `
+                    -SourcePath (Join-Path $CFB1HRunOutDir "step8_cfb1h_direction_clean.xlsx") `
+                    -DatedFileName "step8_cfb1h_direction_clean_$Date.xlsx" `
+                    -Label "CFB1H"
+            }
         }
     }
     Write-Host ""
@@ -3094,6 +3168,24 @@ if ($NBAOnly) {
         Write-Host "  [NBA] Aborting: no valid step1 for $Date ($($nbaHealthGate.reason))" -ForegroundColor Red
         $ok = $false
     }
+    $nbaStep8Solo = Join-Path $NBARunOutDir "step8_all_direction_clean.xlsx"
+    if ($ok -and (Test-PropOracleSkipRebuildAfterStep1 -Sport "NBA" -Step1Path $nbaStep1Solo -Step8Path $nbaStep8Solo -Persist)) {
+        Write-Host "  [NBA] Unchanged/empty board hash — skipping steps 2-8 (keeping existing step8)" -ForegroundColor Cyan
+        if (Test-SkipNbaPeriodRequested) {
+            Write-Host "  [NBA period] skip — nba1h and nba1q already built this run" -ForegroundColor DarkGray
+            $p1h = Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx")
+            $p1q = Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx")
+        } else {
+            $p1h = Run-NBAPeriodPipeline -Tag "nba1h" -LeagueId "84" -SkipFetchStep:($SkipFetch -or (Get-SoftPullSkipFetch "NBA1H"))
+            $p1q = Run-NBAPeriodPipeline -Tag "nba1q" -LeagueId "192" -SkipFetchStep:($SkipFetch -or (Get-SoftPullSkipFetch "NBA1Q"))
+        }
+        $nba1hStatus = if (-not $p1h) { "failed" } elseif (Test-Path (Join-Path $OutDir "nba1h\step8_nba1h_direction_clean.xlsx")) { "complete" } else { "no_slate" }
+        $nba1qStatus = if (-not $p1q) { "failed" } elseif (Test-Path (Join-Path $OutDir "nba1q\step8_nba1q_direction_clean.xlsx")) { "complete" } else { "no_slate" }
+        Write-PipelineSlateStatusJson -RunDate $Date -Sports @{ nba = "unchanged_skip"; nba1h = $nba1hStatus; nba1q = $nba1qStatus }
+        Run-Combined "after NBA (unchanged board)"
+        Print-Done
+        exit 0
+    }
     if ($ok) { $ok = Run-Step "NBA Step 2 - Attach Pick Types"       $NBADir ".\scripts\step2_attach_picktypes.py"               "--input `"$nbaStep1Solo`" --output `"$NBARunOutDir\step2_with_picktypes.csv`"" }
     if (-not $ok) { Write-Host "  [NBA] STOPPED after step 2 — steps 3-8 will not run" -ForegroundColor Red; }
     # Soft refresh: current-season defense from the nightly box DB (stats.nba.com blocks/time-outs left this frozen at Aug 23).
@@ -3121,6 +3213,10 @@ if ($NBAOnly) {
                 if ($LASTEXITCODE -ne 0) {
                     Write-Host "  FAILED: [NBA] step4d injury context (exit $LASTEXITCODE)" -ForegroundColor Red
                     $ok = $false
+                } else {
+                    # Share parent injury/schedule stamp for nba1h/nba1q Steps 4–8 (no re-fetch).
+                    $env:PROPORACLE_REPO = $Root
+                    & py -3.14 -c "from utils.espn_http_cache import put_parent_share; put_parent_share('NBA','injury','$Date',{'slate':'$Date','ok':1})" 2>$null | Out-Null
                 }
             } finally {
                 Pop-Location
@@ -3445,6 +3541,16 @@ $NBAJob = Start-Job -ScriptBlock {
     if (-not $health.ok) {
         Write-Output "[NBA] Aborting steps 2-8: no valid step1 for $Date ($($health.reason))"
         return $false
+    }
+    $nbaStep8Job = Join-Path $NBARunOutDir "step8_all_direction_clean.xlsx"
+    # Board-hash gate (python CLI) — skip rebuild when lines unchanged and step8 exists.
+    $gatePy = Join-Path $RepoRoot "utils\board_rebuild_gate.py"
+    if ($ok -and (Test-Path -LiteralPath $gatePy)) {
+        & py -3.14 $gatePy --sport NBA --date $Date --step1 $nbaStep1 --step8 $nbaStep8Job --repo $RepoRoot --persist | Out-Null
+        if ($LASTEXITCODE -eq 0) {
+            Write-Output "[NBA] Unchanged/empty board hash — skipping steps 2-8"
+            return $true
+        }
     }
     if ($ok) { $ok = Run-Step-Job "NBA Step 2 - Attach Pick Types"       $NBADir ".\scripts\step2_attach_picktypes.py"               "--input `"$nbaStep1`" --output `"$NBARunOutDir\step2_with_picktypes.csv`"" }
     # Soft refresh: current-season defense from the nightly box DB (stats.nba.com blocks/time-outs left this frozen at Aug 23).

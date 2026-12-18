@@ -37,6 +37,14 @@ def main() -> int:
     ]
     path = next((p for p in paths if p.is_file()), None)
     if path is None:
+        # Grader 3AM completion stamp is authoritative; missing mobile JSON alone
+        # must not force a full 5AM regrade when overnight already finished.
+        ok_flag = ROOT / "data" / "cache" / f"grader_ok_{args.date}.flag"
+        if ok_flag.is_file():
+            print(
+                f"[football-holes] no graded_props for {args.date} but grader_ok present — not a hole"
+            )
+            return 0
         print(f"[football-holes] no graded_props for {args.date} — treat as hole")
         return 1
     try:

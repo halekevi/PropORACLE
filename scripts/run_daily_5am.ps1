@@ -145,15 +145,33 @@ if (Test-Path -LiteralPath $footballHolesPy) {
     & py -3.14 -X utf8 $footballHolesPy --date $Yesterday
     if ($LASTEXITCODE -ne 0) {
         $footballHoles = $true
-        Write-Host "[5AM DAILY] Football NO_ACTUAL holes on $Yesterday — grader fallback ON" -ForegroundColor Yellow
+        Write-Host "[5AM DAILY] Football NO_ACTUAL holes on $Yesterday (warn; grader_ok still wins)" -ForegroundColor Yellow
     }
+}
+$activeForGrade = @()
+foreach ($sp in @("MLB", "SOCCER", "WNBA")) {
+    if (Test-SportOn $sp) { $activeForGrade += $sp }
+}
+$gradeDecPy = Join-Path $Root "utils\grader_completion.py"
+$skipGrader = $false
+if (Test-Path -LiteralPath $gradeDecPy) {
+    $gArgs = @("-3.14", $gradeDecPy, "--repo", $Root, "--slate", $Yesterday, "--sports", ($activeForGrade -join ","))
+    if ($footballHoles) { $gArgs += "--football-holes" }
+    # Opt-in only: PROPORACLE_FORCE_FOOTBALL_HOLES=1 regrades despite grader_ok.
+    if ("$($env:PROPORACLE_FORCE_FOOTBALL_HOLES)".Trim() -eq "1") { $gArgs += "--force-football-holes" }
+    $gOut = & py @gArgs 2>&1
+    foreach ($line in @($gOut)) { if ("$line".Trim()) { Write-Host "[5AM DAILY] $line" -ForegroundColor DarkGray } }
+    $skipGrader = ($LASTEXITCODE -eq 0)
+} else {
+    $okFlag = Join-Path $Root "data\cache\grader_ok_$Yesterday.flag"
+    $skipGrader = Test-Path -LiteralPath $okFlag
 }
 $a1Stamp = Join-Path $Root "data\cache\historical_actuals_ok_$Today.flag"
 $dailyArgs = @()
-if (($missingOvernight.Count -eq 0) -and (-not $footballHoles)) {
+if ($skipGrader) {
     $dailyArgs += "-SkipGrader"
-}
-else {
+    Write-Host "[5AM DAILY] Grader 3AM completion recognized — SkipGrader ($Yesterday)" -ForegroundColor Cyan
+} else {
     Write-Host "[5AM DAILY] Overnight grade incomplete — grader fallback ON" -ForegroundColor Yellow
     foreach ($m in $missingOvernight) {
         Write-Host "  missing -> $m" -ForegroundColor DarkYellow
@@ -173,6 +191,12 @@ $softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
 if (Test-Path -LiteralPath $softPull) {
     . $softPull
     [void](Set-SoftPullFetchPlan -Window "5AM" -Date $Today -RepoRoot $Root)
+}
+# Pace → Daily: reuse fresh Line Tracker boards (2h TTL; 1h NBA/CBB at 5AM). No PP calls.
+$paceReuse = Join-Path $Root "scripts\Apply-PaceDailyReuse.ps1"
+if (Test-Path -LiteralPath $paceReuse) {
+    . $paceReuse
+    [void](Set-PaceDailyReuse -Window "5AM" -Date $Today -RepoRoot $Root)
 }
 $loggedHelper = Join-Path $PSScriptRoot "Invoke-LoggedPwsh.ps1"
 if (-not (Test-Path -LiteralPath $loggedHelper)) { $loggedHelper = Join-Path $Root "scripts\Invoke-LoggedPwsh.ps1" }
