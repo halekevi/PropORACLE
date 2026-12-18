@@ -58,6 +58,40 @@ def test_http_budget_enforces_one_call_per_sport():
     assert budget.total_calls() == 1
 
 
+def test_cbb_wcbb_scoreboard_requests_full_d1_group():
+    """Featured scoreboard undercounts; radar must ask for D1 groups=50."""
+    calls: list[str] = []
+
+    def getter(url: str) -> dict:
+        calls.append(url)
+        return _espn_payload(1)
+
+    fetch_espn_scoreboard(
+        "basketball/mens-college-basketball",
+        "2026-12-18",
+        sport="CBB",
+        budget=HttpBudget(max_per_sport=1),
+        http_get=getter,
+    )
+    fetch_espn_scoreboard(
+        "basketball/womens-college-basketball",
+        "2026-12-18",
+        sport="WCBB",
+        budget=HttpBudget(max_per_sport=1),
+        http_get=getter,
+    )
+    fetch_espn_scoreboard(
+        "football/college-football",
+        "2026-12-18",
+        sport="CFB",
+        budget=HttpBudget(max_per_sport=1),
+        http_get=getter,
+    )
+    assert "groups=50" in calls[0]
+    assert "groups=50" in calls[1]
+    assert "groups=50" not in calls[2]
+
+
 def test_parse_espn_games_counts_and_first_tip():
     n, first, games = parse_espn_games(_espn_payload(3))
     assert n == 3

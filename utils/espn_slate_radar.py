@@ -138,10 +138,18 @@ def fetch_espn_scoreboard(
         raise RuntimeError(f"espn_call_budget_exceeded:{key}")
     ymd = str(day or "").replace("-", "")[:8]
     # College slates are large; still a single page request.
+    # CBB/WCBB default scoreboard is "featured" only (~4–15 games). groups=50
+    # is ESPN Division I and matches utils/cbb_opp_fill.py — without it the
+    # radar undercounts vs PrizePicks and can mark incomplete boards complete.
+    # Do NOT pass groups=50 for CFB (dated football scoreboards treat it as a
+    # tiny subset filter).
     limit = 300 if key in {"CFB", "CBB", "WCBB"} else 100
+    qs = f"dates={ymd}&limit={limit}"
+    if key in {"CBB", "WCBB"}:
+        qs = f"{qs}&groups=50"
     url = (
         f"https://site.api.espn.com/apis/site/v2/sports/{path}"
-        f"/scoreboard?dates={ymd}&limit={limit}"
+        f"/scoreboard?{qs}"
     )
     getter = http_get or (lambda u: _http_json(u, timeout=timeout))
     return getter(url)
