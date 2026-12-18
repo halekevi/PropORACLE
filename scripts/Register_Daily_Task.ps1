@@ -208,9 +208,10 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - Daily 1AM" `
-    -Description "Overnight update vs 9PM slate: fetch, skip rebuild when unchanged, per-sport when new props, payout CDP + publish. Opens visible PowerShell." `
+    -Description "Overnight update vs 9PM slate: fetch, skip rebuild when unchanged, per-sport when new props, payout CDP + publish. Optional; Disabled on lean PP schedule (9PM + 5AM only)." `
     -ScriptPath $Script1 `
     -At "01:00"
+Disable-ScheduledTask -TaskName "PropOracle - Daily 1AM" -ErrorAction SilentlyContinue | Out-Null
 
 Register-PropTask `
     -TaskName "PropOracle - Grader 3AM" `
@@ -224,22 +225,26 @@ Register-PropTask `
     -ScriptPath $Script5 `
     -At "03:45"
 
-# Dual triggers: morning backup + afternoon after original/Standard lines often move.
+# Ladder / mid-day refreshes hit PrizePicks. Lean schedule keeps PP pulls at
+# DayAhead 9PM + Daily 5AM (3:45) soft-pull only -- no 1AM / 945 / 1030 / 430 /
+# ladder / promo until DataDome is calm again.
 Register-PropTask `
     -TaskName "PropOracle - Ladder Fill" `
-    -Description "Goblin payout ladder fill via Chrome CDP. 2PM only (after midday line moves). Morning 6AM backup retired to cut PrizePicks CDP load. Opens visible PowerShell." `
+    -Description "Goblin payout ladder fill via Chrome CDP. Optional; Disabled on lean PP schedule." `
     -ScriptPath $ScriptLadderFill `
     -At "14:00" `
     -ExecutionTimeLimit (New-TimeSpan -Hours 1)
+Disable-ScheduledTask -TaskName "PropOracle - Ladder Fill" -ErrorAction SilentlyContinue | Out-Null
 
 Register-PropTask `
     -TaskName "PropOracle - Refresh 945AM" `
-    -Description "Soft-pull refill (~9:45): failed/empty boards only if DataDome cooldown cleared; payout CDP + live publish." `
+    -Description "Soft-pull refill (~9:45). Optional; Disabled on lean PP schedule (9PM + 5AM only)." `
     -ScriptPath $ScriptRefresh `
     -At "09:45" `
     -ExtraArgs "-RunLabel 945AM"
+Disable-ScheduledTask -TaskName "PropOracle - Refresh 945AM" -ErrorAction SilentlyContinue | Out-Null
 
-# Soft-pull mid-day fetch is 945AM only. Keep 10:30 / 4:30 task shells Disabled.
+# Keep 10:30 / 4:30 task shells Disabled.
 Register-PropTask `
     -TaskName "PropOracle - Refresh 1030AM" `
     -Description "PP morning move window (~10:30-11). Optional; left Disabled on soft-pull schedule." `
@@ -279,8 +284,7 @@ foreach ($retired in @("PropOracle - MLB Fill 11PM", "PropOracle - MLB Fill 12AM
     }
 }
 
-# Hidden lightweight promo/taco watcher -- every 3 hours 6:15 AM → ~6:15 PM (disk-only; no PP calls).
-# No overnight / early-AM passes (no 12:15/3:15 AM). Does not use Launch_Scheduled_OnSecondary.
+# Promo watcher lightly hits PrizePicks. Re-register but leave Disabled on lean schedule.
 if (Test-Path -LiteralPath $ScriptPromoWatch) {
     $promoName = "PropOracle - Promo Watcher"
     $existingPromo = Get-ScheduledTask -TaskName $promoName -ErrorAction SilentlyContinue
@@ -309,13 +313,14 @@ if (Test-Path -LiteralPath $ScriptPromoWatch) {
         -RunLevel Limited
     Register-ScheduledTask `
         -TaskName $promoName `
-        -Description "Discount/taco scan every 3h from 6:15 AM until ~6:15 PM from saved boards (no PrizePicks calls). Skips when refresh.lock is held. Alerts once on new Discount." `
+        -Description "Discount/taco scan every 3h 6:15 AM-~6:15 PM. Optional; Disabled on lean PP schedule." `
         -Action $promoAction `
         -Trigger $promoTrigger `
         -Settings $promoSettings `
         -Principal $promoPrincipal `
         -Force | Out-Null
-    Write-Host "  Registered: $promoName every 3h 06:15-~18:15 (hidden, WakeToRun)" -ForegroundColor DarkGray
+    Disable-ScheduledTask -TaskName $promoName -ErrorAction SilentlyContinue | Out-Null
+    Write-Host "  Registered (Disabled): $promoName -- lean PP schedule" -ForegroundColor DarkGray
 }
 
 # Windows Update active hours covering 9PM-5AM so WU does not reboot mid-window.
@@ -333,20 +338,15 @@ try {
 
 Write-Host ""
 Write-Host "Scheduler tasks registered (visible PowerShell windows)." -ForegroundColor Green
+Write-Host "  Lean PP fetch: DayAhead 9PM + Daily 5AM (3:45) only. Stop at first 403; cooldown holds to next 9PM." -ForegroundColor Cyan
 Write-Host "  - PropOracle - Publish Tree Preflight 830PM (dirty publish-path alert before 9PM)"
-Write-Host "  - PropOracle - DayAhead 9PM (soccer/tennis/etc. tomorrow card)"
-Write-Host "  - PropOracle - Daily 1AM (overnight update; skip rebuild when unchanged vs 9PM)"
-Write-Host "  - PropOracle - Grader 3AM (A1 + yesterday grades; unchanged)"
-Write-Host "  - PropOracle - Daily 5AM (juice-window update + live payout CDP + publish; fires 3:45)"
-Write-Host "  - PropOracle - Ladder Fill (2PM only after original/Standard line moves)"
-Write-Host "  - PropOracle - Refresh 945AM (late-morning board/line catch-up + publish)"
-Write-Host "  - PropOracle - Refresh 1030AM / 430PM (optional; often Disabled)"
-Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM (no PP fetch; 6PM retired)"
-Write-Host "  - PropOracle - Promo Watcher (every 3h 6:15 AM-6:15 PM, hidden; Discount/taco first-seen alert)"
+Write-Host "  - PropOracle - DayAhead 9PM (primary PP soft-pull + publish)"
+Write-Host "  - PropOracle - Daily 5AM (gap soft-pull + publish; fires 3:45)"
+Write-Host "  - PropOracle - Grader 3AM (A1 + yesterday grades; no PP)"
+Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM (no PP fetch)"
+Write-Host "  Disabled on lean schedule: Daily 1AM, Ladder Fill, Refresh 945/1030/430, Promo Watcher"
 Write-Host ""
-Write-Host "CDP payout scrape: still on day-ahead / 3:45 daily path; Goblin ladder fill: 2PM only." -ForegroundColor Yellow
-Write-Host "Injuries: also runs inside 5AM daily + each refresh (10:30 / 4:30). OUT hard-drops from tickets." -ForegroundColor Yellow
-Write-Host "Promo watcher: scans live leagues for flash_sale/is_promo; skips during refresh.lock; 4s cooldown between boards." -ForegroundColor Yellow
+Write-Host "CDP payout scrape: still on day-ahead / 3:45 daily path (not mid-day ladder)." -ForegroundColor Yellow
 Write-Host "8:30 PM preflight: ntfy critical when publish-path code is dirty (same guard as Publish-LiveSite tree-check)." -ForegroundColor Yellow
 Write-Host "Removed: Tennis Early 3AM, Grader 1AM (now Grader 3AM), Daily 8AM, Payout CDP 11AM/3PM, extra graders 7PM-12AM" -ForegroundColor Yellow
 Write-Host ""

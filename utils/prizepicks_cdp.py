@@ -15,8 +15,10 @@ from __future__ import annotations
 
 import os
 import time
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 
 def connect_over_cdp(playwright: Any, cdp_url: str, *, timeout_ms: int = 30_000):
@@ -113,24 +115,46 @@ def log_pp_403(
     )
 
 
-def mark_datadome_cooldown(*, minutes: int = 240, sport: str = "", detail: str = "") -> None:
-    """Stop further PP pulls from this machine for a while after a block.
+def _cooldown_until_unix(*, minutes: int = 240) -> float:
+    """Unix time when PP pulls may resume.
 
-    Default is hours, not minutes: retries and TLS-profile rotation after a
-    403 were the main traffic burst. Every scheduled task should check
-    ``datadome_cooldown_active`` before any PrizePicks request.
+    Floor is ``minutes`` from now (default 4h). Always extend at least to the
+    next 9:00 PM Eastern so a midday 403 cannot clear mid-afternoon and get
+    retried by 945 / 4:30 / promo / ladder -- that retry-near-cooldown pattern
+    is what burned the session after earlier success with fewer pulls.
+    """
+    now = time.time()
+    floor = now + max(5, int(minutes)) * 60
+    try:
+        et = ZoneInfo("America/New_York")
+        dt = datetime.now(et)
+        target = dt.replace(hour=21, minute=0, second=0, microsecond=0)
+        if dt >= target:
+            target = target + timedelta(days=1)
+        return max(floor, target.timestamp())
+    except Exception:
+        return floor
+
+
+def mark_datadome_cooldown(*, minutes: int = 240, sport: str = "", detail: str = "") -> None:
+    """Stop further PP pulls from this machine until the next safe window.
+
+    Default floor is hours, not minutes. Stamp also reaches the next 9PM ET so
+    mid-day tasks cannot retry when a short cooldown expires. Every scheduled
+    task should check ``datadome_cooldown_active`` before any PrizePicks request.
     """
     path = _datadome_cooldown_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    until = time.time() + max(5, int(minutes)) * 60
+    until = _cooldown_until_unix(minutes=minutes)
     path.write_text(str(until), encoding="utf-8")
+    left_m = max(1, int((until - time.time()) / 60.0))
     try:
-        log_pp_403(sport=sport, status=403, detail=detail or f"cooldown_{minutes}m")
+        log_pp_403(sport=sport, status=403, detail=detail or f"cooldown_{left_m}m_to_next_9pm")
     except Exception:
         pass
     print(
-        f"  [DataDome] cooldown {minutes}m — other sports should skip PP pulls "
-        f"(stamp {path})"
+        f"  [DataDome] cooldown ~{left_m}m (through next 9PM ET) -- other sports "
+        f"should skip PP pulls (stamp {path})"
     )
 
 

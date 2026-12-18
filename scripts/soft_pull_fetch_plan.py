@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Soft-pull fetch plan: which sports hit PrizePicks this window.
 
-Windows
+Windows (lean PP schedule: only 9PM + 5AM tasks Enabled; 945/1AM/mid-day Disabled)
   9PM  -- NFL first (weekend boards post early), then NHL, CBB, CFB, soccer.
          Tennis/NBA/WCBB/golf after that if the run is still clean. Stop at first
-         403 (cascade abort). Period boards wait for morning.
-  5AM  — Full-game boards first (NBA, then NHL/CBB/CFB/WCBB/soccer when needed).
-         Do not re-pull a fresh day-ahead board. NBA1H/1Q wait for 945 — a period
-         403 must not burn the morning refill list.
-  945AM — refill failed/empty only (caller already gates; plan lists candidates),
-         including late-posting NBA1H/1Q.
+         403 (cascade abort). Cooldown stamp holds through next 9PM ET.
+         Period boards wait for morning.
+  5AM  -- Full-game boards first (NBA, then NHL/CBB/CFB/WCBB/soccer when needed).
+         Do not re-pull a fresh day-ahead board. Skip entirely if a prior 403
+         stamp is still active (through next 9PM). Period boards stay off this
+         window so a 1H/1Q 403 cannot burn the morning refill list.
+  945AM -- plan still lists refill candidates, but the scheduled task stays
+         Disabled on the lean schedule (re-enable only when PP is calm).
 
 Also skips PP when ESPN shows no games that day (fail-open on errors).
 CFB never uses the ESPN empty skip (bowl boards span slate+1 and lag ESPN).
