@@ -398,6 +398,44 @@ def _outputs_dir_for_date(date_str: str) -> str:
     return os.path.join(REPO_ROOT, "outputs", d)
 
 
+def _sibling_main_cp_root() -> str:
+    """Live scheduled-task checkout next to this worktree (boards often land there)."""
+    sib = os.path.abspath(os.path.join(os.path.dirname(REPO_ROOT), "PropORACLE_main_cp"))
+    if os.path.isdir(sib) and os.path.normpath(sib) != os.path.normpath(REPO_ROOT):
+        return sib
+    return ""
+
+
+def _repo_roots_for_outputs() -> list[str]:
+    roots = [REPO_ROOT]
+    sib = _sibling_main_cp_root()
+    if sib:
+        roots.append(sib)
+    return roots
+
+
+def _outputs_dirs_for_ymd(date_str: str) -> list[str]:
+    """outputs/<ymd> under this repo and PropORACLE_main_cp (first existing wins later)."""
+    d = str(date_str).strip()[:10]
+    if not d:
+        return []
+    return [os.path.join(r, "outputs", d) for r in _repo_roots_for_outputs()]
+
+
+def _prior_ymd_list(slate_ymd: str, days: int) -> list[str]:
+    """slate_ymd-1 .. slate_ymd-days (inclusive), newest first."""
+    out: list[str] = []
+    try:
+        from datetime import datetime as _dt, timedelta as _td
+
+        base = _dt.strptime(str(slate_ymd)[:10], "%Y-%m-%d")
+    except Exception:
+        return out
+    for i in range(1, max(0, int(days)) + 1):
+        out.append((base - _td(days=i)).strftime("%Y-%m-%d"))
+    return out
+
+
 def _nba_family_off_season(slate_date: str) -> bool:
     """True when NBA / NBA1H / NBA1Q pipeline is paused (summer ops)."""
     td = str(slate_date).strip()[:10]
@@ -682,87 +720,242 @@ def _required_placeholder(*candidates: str) -> str:
     return ""
 
 
+def _prior_slate_ymd(slate_ymd: str) -> str:
+    """Return slate_ymd − 1 day (ET calendar), or '' if unparseable."""
+    priors = _prior_ymd_list(slate_ymd, 1)
+    return priors[0] if priors else ""
+
+
+def _path_board_origin(path: str, slate_ymd: str, *, prior_days: int = 4) -> str:
+    """Classify a resolved board path as fresh | prior_day | other."""
+    p = os.path.normpath(str(path or ""))
+    if not p:
+        return "missing"
+    for today_dir in _outputs_dirs_for_ymd(slate_ymd):
+        td = os.path.normpath(today_dir)
+        if p.startswith(td + os.sep) or p == td:
+            return "fresh"
+    for prior in _prior_ymd_list(slate_ymd, prior_days):
+        for prior_dir in _outputs_dirs_for_ymd(prior):
+            pd = os.path.normpath(prior_dir)
+            if p.startswith(pd + os.sep) or p == pd:
+                return "prior_day"
+    return "other"
+
+
+def _board_path_candidates(
+    slate_ymd: str,
+    folder: str,
+    names: list[str],
+    *,
+    prior_days: int = 1,
+    date_root_names: list[str] | None = None,
+) -> list[str]:
+    """
+    Prefer outputs/<slate>/… across this repo + PropORACLE_main_cp, then prior
+    day folders (bowl / weekend boards), then optional date-root copies.
+    """
+    out: list[str] = []
+    seen: set[str] = set()
+
+    def _add(path: str) -> None:
+        path = str(path or "").strip()
+        if not path:
+            return
+        key = os.path.normcase(os.path.normpath(path))
+        if key in seen:
+            return
+        seen.add(key)
+        out.append(path)
+
+    for out_dir in _outputs_dirs_for_ymd(slate_ymd):
+        for name in names:
+            _add(os.path.join(out_dir, folder, name))
+        for name in date_root_names or []:
+            _add(os.path.join(out_dir, name))
+
+    for prior in _prior_ymd_list(slate_ymd, prior_days):
+        for out_dir in _outputs_dirs_for_ymd(prior):
+            for name in names:
+                _add(os.path.join(out_dir, folder, name))
+                # Dated filenames under prior folders often use the prior ymd.
+                if "{date}" not in name and name.endswith(".xlsx") and slate_ymd in name:
+                    _add(os.path.join(out_dir, folder, name.replace(slate_ymd, prior)))
+            for name in date_root_names or []:
+                _add(os.path.join(out_dir, name))
+                if slate_ymd in name:
+                    _add(os.path.join(out_dir, name.replace(slate_ymd, prior)))
+    return out
+
+
 def apply_default_sport_inputs(args: argparse.Namespace) -> None:
     """
-    Fill empty --sport paths. Order: outputs/<date>/step8_*_<date>.xlsx, then Sports/*, then legacy repo-root paths.
-    Optional sports stay empty when nothing exists on disk.
+    Fill empty --sport paths. Order: outputs/<date>/… (this repo + main_cp),
+    then prior-day outputs (bowl / multi-day boards), then Sports/* / legacy.
+
+    Records args._board_origins[sport] = fresh | prior_day | other | missing for the
+    props-board status line (no PrizePicks calls).
     """
     d = str(args.date).strip()[:10]
     out = _outputs_dir_for_date(d)
+    origins: dict[str, str] = {}
+
+    def _set(sport: str, path: str) -> str:
+        path = str(path or "").strip()
+        origins[sport] = _path_board_origin(path, d) if path and os.path.isfile(path) else "missing"
+        return path
+
+    def _pick(sport: str, candidates: list[str], *legacy: str, required: bool = False) -> str:
+        hit = _first_existing_path(*candidates, *legacy)
+        if required and not hit:
+            hit = _required_placeholder(*candidates, *legacy)
+        return _set(sport, hit)
 
     if not str(args.nba).strip():
-        args.nba = _required_placeholder(
-            os.path.join(out, "nba", "step8_all_direction_clean.xlsx"),
-            os.path.join(out, f"step8_nba_direction_clean_{d}.xlsx"),
+        args.nba = _pick(
+            "nba",
+            _board_path_candidates(
+                d,
+                "nba",
+                ["step8_all_direction_clean.xlsx"],
+                prior_days=1,
+                date_root_names=[f"step8_nba_direction_clean_{d}.xlsx"],
+            ),
             os.path.join(REPO_ROOT, "Sports", "NBA", "data", "outputs", "step8_all_direction_clean.xlsx"),
             os.path.join(REPO_ROOT, "NBA", "data", "outputs", "step8_all_direction_clean.xlsx"),
+            required=True,
         )
+    else:
+        _set("nba", str(args.nba))
 
     if not str(args.cbb).strip():
         # Prefer step8 (NBA-parity clean board); fall back to ranked step6.
-        args.cbb = _required_placeholder(
-            os.path.join(out, "cbb", "step8_cbb_direction_clean.xlsx"),
-            os.path.join(out, "cbb", f"step8_cbb_direction_clean_{d}.xlsx"),
-            os.path.join(out, f"step8_cbb_direction_clean_{d}.xlsx"),
-            os.path.join(out, "cbb", "step6_ranked_cbb.xlsx"),
+        args.cbb = _pick(
+            "cbb",
+            _board_path_candidates(
+                d,
+                "cbb",
+                [
+                    "step8_cbb_direction_clean.xlsx",
+                    f"step8_cbb_direction_clean_{d}.xlsx",
+                    "step6_ranked_cbb.xlsx",
+                ],
+                prior_days=1,
+                date_root_names=[f"step8_cbb_direction_clean_{d}.xlsx"],
+            ),
             os.path.join(REPO_ROOT, "Sports", "CBB", "step8_cbb_direction_clean.xlsx"),
             os.path.join(REPO_ROOT, "Sports", "CBB", "step6_ranked_cbb.xlsx"),
             os.path.join(REPO_ROOT, "CBB", "step6_ranked_cbb.xlsx"),
+            required=True,
         )
+    else:
+        _set("cbb", str(args.cbb))
 
     if not str(args.wcbb).strip():
-        args.wcbb = _first_existing_path(
-            os.path.join(out, "wcbb", "step6_ranked_wcbb.xlsx"),
-            os.path.join(out, "cbb", "step6_ranked_wcbb.xlsx"),
+        args.wcbb = _pick(
+            "wcbb",
+            _board_path_candidates(
+                d,
+                "wcbb",
+                [
+                    "step8_wcbb_direction_clean.xlsx",
+                    f"step8_wcbb_direction_clean_{d}.xlsx",
+                    "step6_ranked_wcbb.xlsx",
+                ],
+                prior_days=1,
+            )
+            + _board_path_candidates(d, "cbb", ["step6_ranked_wcbb.xlsx"], prior_days=1),
             os.path.join(REPO_ROOT, "Sports", "CBB", "step6_ranked_wcbb.xlsx"),
             os.path.join(REPO_ROOT, "CBB", "step6_ranked_wcbb.xlsx"),
         )
+    else:
+        _set("wcbb", str(args.wcbb))
 
     if not str(args.nhl).strip():
-        args.nhl = _first_existing_path(
-            os.path.join(out, "nhl", "step8_nhl_direction_clean.xlsx"),
-            os.path.join(out, f"step8_nhl_direction_clean_{d}.xlsx"),
-            os.path.join(REPO_ROOT, "Sports", "NHL", "outputs", "step8_nhl_direction_clean.xlsx"),
-            os.path.join(REPO_ROOT, "NHL", "outputs", "step8_nhl_direction_clean.xlsx"),
+        # Prefer dated outputs only — Sports/NHL static step8 has been a stale Nov board.
+        args.nhl = _pick(
+            "nhl",
+            _board_path_candidates(
+                d,
+                "nhl",
+                ["step8_nhl_direction_clean.xlsx", f"step8_nhl_direction_clean_{d}.xlsx"],
+                prior_days=1,
+                date_root_names=[f"step8_nhl_direction_clean_{d}.xlsx"],
+            ),
         )
+    else:
+        _set("nhl", str(args.nhl))
 
     if not str(args.soccer).strip():
-        args.soccer = _first_existing_path(
-            os.path.join(out, "soccer", "step8_soccer_direction_clean.xlsx"),
-            os.path.join(out, f"step8_soccer_direction_clean_{d}.xlsx"),
+        args.soccer = _pick(
+            "soccer",
+            _board_path_candidates(
+                d,
+                "soccer",
+                ["step8_soccer_direction_clean.xlsx", f"step8_soccer_direction_clean_{d}.xlsx"],
+                prior_days=1,
+                date_root_names=[f"step8_soccer_direction_clean_{d}.xlsx"],
+            ),
             os.path.join(REPO_ROOT, "Sports", "Soccer", "outputs", "step8_soccer_direction_clean.xlsx"),
             os.path.join(REPO_ROOT, "Sports", "Soccer", "step8_soccer_direction_clean.xlsx"),
             os.path.join(REPO_ROOT, "Soccer", "outputs", "step8_soccer_direction_clean.xlsx"),
             os.path.join(REPO_ROOT, "Soccer", "step8_soccer_direction_clean.xlsx"),
         )
+    else:
+        _set("soccer", str(args.soccer))
 
     if not str(args.tennis).strip():
         tennis_d = str(getattr(args, "tennis_date", None) or "").strip()[:10] or d
-        args.tennis = _first_existing_path(
-            os.path.join(out, "tennis", f"step8_tennis_direction_clean_{tennis_d}.xlsx"),
-            os.path.join(out, f"step8_tennis_direction_clean_{tennis_d}.xlsx"),
-            os.path.join(out, "tennis", "step8_tennis_direction_clean.xlsx"),
-            os.path.join(out, "step8_tennis_direction_clean.xlsx"),
+        args.tennis = _pick(
+            "tennis",
+            _board_path_candidates(
+                d,
+                "tennis",
+                [
+                    f"step8_tennis_direction_clean_{tennis_d}.xlsx",
+                    "step8_tennis_direction_clean.xlsx",
+                ],
+                prior_days=1,
+                date_root_names=[
+                    f"step8_tennis_direction_clean_{tennis_d}.xlsx",
+                    "step8_tennis_direction_clean.xlsx",
+                ],
+            ),
             os.path.join(REPO_ROOT, "Sports", "Tennis", "outputs", "step8_tennis_direction_clean.xlsx"),
             os.path.join(REPO_ROOT, "Sports", "Tennis", "step8_tennis_direction_clean.xlsx"),
             os.path.join(REPO_ROOT, "Tennis", "outputs", "step8_tennis_direction_clean.xlsx"),
         )
+    else:
+        _set("tennis", str(args.tennis))
 
     if not str(getattr(args, "golf", "") or "").strip():
-        args.golf = _first_existing_path(
-            os.path.join(out, "golf", f"step8_golf_direction_clean_{d}.xlsx"),
-            os.path.join(out, f"step8_golf_direction_clean_{d}.xlsx"),
-            os.path.join(out, "golf", "step8_golf_direction_clean.xlsx"),
-            os.path.join(out, "step8_golf_direction_clean.xlsx"),
+        args.golf = _pick(
+            "golf",
+            _board_path_candidates(
+                d,
+                "golf",
+                [f"step8_golf_direction_clean_{d}.xlsx", "step8_golf_direction_clean.xlsx"],
+                prior_days=1,
+                date_root_names=[f"step8_golf_direction_clean_{d}.xlsx", "step8_golf_direction_clean.xlsx"],
+            ),
             DEFAULT_GOLF_PATH,
         )
+    else:
+        _set("golf", str(getattr(args, "golf", "") or ""))
 
     if not str(args.wnba).strip():
-        args.wnba = _first_existing_path(
-            os.path.join(out, "wnba", "step8_wnba_direction_clean.xlsx"),
-            os.path.join(out, "wnba", "step8_wnba_direction.xlsx"),
-            os.path.join(out, f"step8_wnba_direction_clean_{d}.xlsx"),
-            os.path.join(out, f"step8_wnba_direction_{d}.xlsx"),
+        args.wnba = _pick(
+            "wnba",
+            _board_path_candidates(
+                d,
+                "wnba",
+                ["step8_wnba_direction_clean.xlsx", "step8_wnba_direction.xlsx"],
+                prior_days=1,
+                date_root_names=[
+                    f"step8_wnba_direction_clean_{d}.xlsx",
+                    f"step8_wnba_direction_{d}.xlsx",
+                ],
+            ),
             os.path.join(REPO_ROOT, "Sports", "WNBA", "outputs", "step8_wnba_direction_clean.xlsx"),
             os.path.join(REPO_ROOT, "Sports", "WNBA", "outputs", "step8_wnba_direction.xlsx"),
             os.path.join(REPO_ROOT, "Sports", "WNBA", "step8_wnba_direction_clean.xlsx"),
@@ -770,103 +963,183 @@ def apply_default_sport_inputs(args: argparse.Namespace) -> None:
             os.path.join(REPO_ROOT, "WNBA", "step8_wnba_direction_clean.xlsx"),
             os.path.join(REPO_ROOT, "WNBA", "step8_wnba_direction.xlsx"),
         )
+    else:
+        _set("wnba", str(args.wnba))
 
-    # Period / MLB boards: sport subfolder only. Never date-root copies or Sports/*
-    # static fallbacks (those were how the 2026-05-30 OKC–SAS NBA1Q board entered 10-21).
+    # Period / MLB boards: sport subfolder (+ prior-day). Never Sports/* static
+    # fallbacks for period boards (those were how the 2026-05-30 OKC–SAS NBA1Q
+    # board entered 10-21).
     if not str(getattr(args, "wnba1h", "") or "").strip():
-        args.wnba1h = _first_existing_path(
-            os.path.join(out, "wnba1h", "step8_wnba1h_direction_clean.xlsx"),
-            os.path.join(out, "wnba1h", f"step8_wnba1h_direction_clean_{d}.xlsx"),
+        args.wnba1h = _pick(
+            "wnba1h",
+            _board_path_candidates(
+                d,
+                "wnba1h",
+                ["step8_wnba1h_direction_clean.xlsx", f"step8_wnba1h_direction_clean_{d}.xlsx"],
+                prior_days=1,
+            ),
         )
+    else:
+        _set("wnba1h", str(args.wnba1h))
 
     if not str(getattr(args, "wnba1q", "") or "").strip():
-        args.wnba1q = _first_existing_path(
-            os.path.join(out, "wnba1q", "step8_wnba1q_direction_clean.xlsx"),
-            os.path.join(out, "wnba1q", f"step8_wnba1q_direction_clean_{d}.xlsx"),
+        args.wnba1q = _pick(
+            "wnba1q",
+            _board_path_candidates(
+                d,
+                "wnba1q",
+                ["step8_wnba1q_direction_clean.xlsx", f"step8_wnba1q_direction_clean_{d}.xlsx"],
+                prior_days=1,
+            ),
         )
+    else:
+        _set("wnba1q", str(args.wnba1q))
 
     if not str(args.mlb).strip():
-        args.mlb = _first_existing_path(
-            os.path.join(out, "mlb", "step8_mlb_direction_clean.xlsx"),
-            os.path.join(out, "mlb", f"step8_mlb_direction_clean_{d}.xlsx"),
+        args.mlb = _pick(
+            "mlb",
+            _board_path_candidates(
+                d,
+                "mlb",
+                ["step8_mlb_direction_clean.xlsx", f"step8_mlb_direction_clean_{d}.xlsx"],
+                prior_days=1,
+            ),
         )
+    else:
+        _set("mlb", str(args.mlb))
 
     if not str(args.nba1q).strip():
-        args.nba1q = _first_existing_path(
-            os.path.join(out, "nba1q", "step8_nba1q_direction_clean.xlsx"),
-            os.path.join(out, "nba1q", f"step8_nba1q_direction_clean_{d}.xlsx"),
+        args.nba1q = _pick(
+            "nba1q",
+            _board_path_candidates(
+                d,
+                "nba1q",
+                ["step8_nba1q_direction_clean.xlsx", f"step8_nba1q_direction_clean_{d}.xlsx"],
+                prior_days=1,
+            ),
         )
+    else:
+        _set("nba1q", str(args.nba1q))
 
     if not str(args.nba1h).strip():
-        args.nba1h = _first_existing_path(
-            os.path.join(out, "nba1h", "step8_nba1h_direction_clean.xlsx"),
-            os.path.join(out, "nba1h", f"step8_nba1h_direction_clean_{d}.xlsx"),
+        args.nba1h = _pick(
+            "nba1h",
+            _board_path_candidates(
+                d,
+                "nba1h",
+                ["step8_nba1h_direction_clean.xlsx", f"step8_nba1h_direction_clean_{d}.xlsx"],
+                prior_days=1,
+            ),
         )
+    else:
+        _set("nba1h", str(args.nba1h))
 
     if not str(args.nfl).strip():
-        dated_nfl_s8 = os.path.join(out, "nfl", "step8_nfl_direction_clean.xlsx")
-        if os.path.isfile(dated_nfl_s8):
-            args.nfl = dated_nfl_s8
+        # Weekend boards often live under Thu/Fri folders while Sat/Sun tips remain.
+        nfl_cands = _board_path_candidates(
+            d,
+            "nfl",
+            ["step8_nfl_direction_clean.xlsx", f"step8_nfl_direction_clean_{d}.xlsx"],
+            prior_days=4,
+            date_root_names=[f"step8_nfl_direction_clean_{d}.xlsx"],
+        )
+        today_nfl = next((p for p in nfl_cands if _path_board_origin(p, d) == "fresh" and os.path.isfile(p)), "")
+        if today_nfl:
+            args.nfl = _set("nfl", today_nfl)
         elif _nfl_dated_game_board_exists(d):
             # Dated NFL/NFLP fetch exists; do not load last week's sport-root step8.
-            args.nfl = ""
+            args.nfl = _set("nfl", "")
         else:
-            args.nfl = _first_existing_path(
-                dated_nfl_s8,
-                os.path.join(out, f"step8_nfl_direction_clean_{d}.xlsx"),
+            args.nfl = _pick(
+                "nfl",
+                nfl_cands,
                 os.path.join(REPO_ROOT, "Sports", "NFL", "outputs", "step8_nfl_direction_clean.xlsx"),
                 os.path.join(REPO_ROOT, "Sports", "NFL", "data", "outputs", "step8_nfl_direction_clean.xlsx"),
                 os.path.join(REPO_ROOT, "NFL", "outputs", "step8_nfl_direction_clean.xlsx"),
                 os.path.join(REPO_ROOT, "NFL", "data", "outputs", "step8_nfl_direction_clean.xlsx"),
             )
+    else:
+        _set("nfl", str(args.nfl))
 
     if not str(getattr(args, "cfb", "") or "").strip():
         # Bowl boards often land under D-1 outputs while tips are for slate day.
-        # Prefer today's folder, then prior-day CFB step8 (same cross-folder tip
-        # pattern as espn_slate_radar), then sport-root fallbacks.
-        try:
-            from datetime import datetime as _dt, timedelta as _td
-
-            _prior = (_dt.strptime(str(d)[:10], "%Y-%m-%d") - _td(days=1)).strftime("%Y-%m-%d")
-        except Exception:
-            _prior = ""
-        _out_prior = os.path.join(REPO_ROOT, "outputs", _prior) if _prior else ""
-        args.cfb = _first_existing_path(
-            os.path.join(out, "cfb", "step8_cfb_direction_clean.xlsx"),
-            os.path.join(out, f"step8_cfb_direction_clean_{d}.xlsx"),
-            os.path.join(out, "cfb", f"step8_cfb_direction_clean_{d}.xlsx"),
-            os.path.join(_out_prior, "cfb", "step8_cfb_direction_clean.xlsx") if _out_prior else "",
-            os.path.join(_out_prior, "cfb", f"step8_cfb_direction_clean_{_prior}.xlsx") if _out_prior else "",
+        args.cfb = _pick(
+            "cfb",
+            _board_path_candidates(
+                d,
+                "cfb",
+                [
+                    "step8_cfb_direction_clean.xlsx",
+                    f"step8_cfb_direction_clean_{d}.xlsx",
+                    "step6_ranked_cfb.xlsx",
+                ],
+                prior_days=4,
+                date_root_names=[f"step8_cfb_direction_clean_{d}.xlsx"],
+            ),
             os.path.join(REPO_ROOT, "Sports", "CFB", "outputs", "step8_cfb_direction_clean.xlsx"),
-            os.path.join(out, "cfb", "step6_ranked_cfb.xlsx"),
             os.path.join(REPO_ROOT, "Sports", "CFB", "step6_ranked_cfb.xlsx"),
             os.path.join(REPO_ROOT, "CFB", "step6_ranked_cfb.xlsx"),
         )
+    else:
+        _set("cfb", str(args.cfb))
 
     if not str(getattr(args, "nfl1q", "") or "").strip():
-        args.nfl1q = _first_existing_path(
-            os.path.join(out, "nfl1q", "step8_nfl1q_direction_clean.xlsx"),
-            os.path.join(out, "nfl1q", f"step8_nfl1q_direction_clean_{d}.xlsx"),
+        args.nfl1q = _pick(
+            "nfl1q",
+            _board_path_candidates(
+                d,
+                "nfl1q",
+                ["step8_nfl1q_direction_clean.xlsx", f"step8_nfl1q_direction_clean_{d}.xlsx"],
+                prior_days=4,
+            ),
         )
+    else:
+        _set("nfl1q", str(args.nfl1q))
     if not str(getattr(args, "nfl1h", "") or "").strip():
-        args.nfl1h = _first_existing_path(
-            os.path.join(out, "nfl1h", "step8_nfl1h_direction_clean.xlsx"),
-            os.path.join(out, "nfl1h", f"step8_nfl1h_direction_clean_{d}.xlsx"),
+        args.nfl1h = _pick(
+            "nfl1h",
+            _board_path_candidates(
+                d,
+                "nfl1h",
+                ["step8_nfl1h_direction_clean.xlsx", f"step8_nfl1h_direction_clean_{d}.xlsx"],
+                prior_days=4,
+            ),
         )
+    else:
+        _set("nfl1h", str(args.nfl1h))
     if not str(getattr(args, "nhl1p", "") or "").strip():
-        args.nhl1p = _first_existing_path(
-            os.path.join(out, "nhl1p", "step8_nhl1p_direction_clean.xlsx"),
-            os.path.join(out, "nhl1p", f"step8_nhl1p_direction_clean_{d}.xlsx"),
-            os.path.join(out, "nhl1p", "step8_nhl_direction_clean.xlsx"),
+        args.nhl1p = _pick(
+            "nhl1p",
+            _board_path_candidates(
+                d,
+                "nhl1p",
+                [
+                    "step8_nhl1p_direction_clean.xlsx",
+                    f"step8_nhl1p_direction_clean_{d}.xlsx",
+                    "step8_nhl_direction_clean.xlsx",
+                ],
+                prior_days=1,
+            ),
         )
+    else:
+        _set("nhl1p", str(args.nhl1p))
 
     if not str(getattr(args, "cfb1h", "") or "").strip():
-        args.cfb1h = _first_existing_path(
-            os.path.join(out, "cfb1h", "step8_cfb1h_direction_clean.xlsx"),
-            os.path.join(out, "cfb1h", f"step8_cfb1h_direction_clean_{d}.xlsx"),
+        args.cfb1h = _pick(
+            "cfb1h",
+            _board_path_candidates(
+                d,
+                "cfb1h",
+                ["step8_cfb1h_direction_clean.xlsx", f"step8_cfb1h_direction_clean_{d}.xlsx"],
+                prior_days=4,
+            ),
             os.path.join(REPO_ROOT, "Sports", "CFB", "outputs", "step8_cfb1h_direction_clean.xlsx"),
             DEFAULT_CFB1H_PATH,
         )
+    else:
+        _set("cfb1h", str(args.cfb1h))
+
+    args._board_origins = origins
 
 
 def print_combined_slate_input_paths(args: argparse.Namespace) -> None:
@@ -12523,10 +12796,48 @@ def publish_wnba_slate_merge_into_web(
     return True
 
 
+def _sport_status_label(status: str) -> str:
+    return {
+        "fresh": "fresh",
+        "prior_day": "from last night",
+        "missing": "missing",
+        "other": "on disk",
+    }.get(str(status or "").strip().lower(), "missing")
+
+
+def build_sport_status(
+    sports_rows: dict,
+    board_origins: dict | None = None,
+) -> dict:
+    """Per-sport board freshness for the home scards (fresh / last night / missing)."""
+    origins = board_origins if isinstance(board_origins, dict) else {}
+    out: dict[str, dict] = {}
+    for key, rows in (sports_rows or {}).items():
+        n = len(rows) if isinstance(rows, list) else 0
+        origin = str(origins.get(key) or ("missing" if n <= 0 else "other")).strip().lower()
+        if n <= 0:
+            status = "missing"
+        elif origin == "prior_day":
+            status = "prior_day"
+        elif origin == "fresh":
+            status = "fresh"
+        else:
+            # Tip-filtered Sports/* / other path still covering today's slate.
+            status = "fresh"
+        out[str(key)] = {
+            "status": status,
+            "label": _sport_status_label(status),
+            "rows": int(n),
+            "origin": origin if n > 0 else "missing",
+        }
+    return out
+
+
 def write_slate_json(nba, cbb, nhl, soccer, date_str, outdir,
                      wcbb=None, mlb=None, nba1q=None, nba1h=None, tennis=None, golf=None, nfl=None, wnba=None, cfb=None,
                      tennis_date=None, soccer_date=None, wnba_date=None, mlb_date=None,
-                     wnba1h=None, wnba1q=None, cfb1h=None, nfl1q=None, nfl1h=None, nhl1p=None):
+                     wnba1h=None, wnba1q=None, cfb1h=None, nfl1q=None, nfl1h=None, nhl1p=None,
+                     board_origins=None):
     """Write full per-sport ranked slate to slate_latest.json for the web UI.
 
     Sport keys in ``sports`` are lowercase (nba, nfl, …) so /api/slate-sport and the
@@ -12557,6 +12868,17 @@ def write_slate_json(nba, cbb, nhl, soccer, date_str, outdir,
             "wnba1q": dataframe_to_slate_sport_rows(wnba1q),
         }
     }
+    payload["sport_status"] = build_sport_status(payload["sports"], board_origins)
+    try:
+        bits = []
+        for sk, st in sorted((payload.get("sport_status") or {}).items()):
+            if not isinstance(st, dict):
+                continue
+            bits.append(f"{sk}={st.get('label')}({st.get('rows', 0)})")
+        if bits:
+            print(f"  sport_status: {', '.join(bits)}")
+    except Exception:
+        pass
     tennis_rows = payload["sports"].get("tennis") or []
     tennis_match_ymd = ""
     if isinstance(tennis_rows, list) and len(tennis_rows) > 0:
@@ -22791,6 +23113,7 @@ def main():
             soccer_date=getattr(args, "soccer_date", None),
             wnba_date=getattr(args, "wnba_date", None),
             mlb_date=getattr(args, "mlb_date", None),
+            board_origins=getattr(args, "_board_origins", None),
         )
         print("[OK] Slate web JSON only (skipped workbook + tickets).")
         return
@@ -25142,7 +25465,8 @@ def main():
                          tennis_date=getattr(args, "tennis_date", None),
                          soccer_date=getattr(args, "soccer_date", None),
                          wnba_date=getattr(args, "wnba_date", None),
-                         mlb_date=getattr(args, "mlb_date", None))
+                         mlb_date=getattr(args, "mlb_date", None),
+                         board_origins=getattr(args, "_board_origins", None))
         try:
             ex_out = os.path.join(REPO_ROOT, "ui_runner", "data", "payout_ladder_examples.json")
             generate_payout_ladder_examples(payload, ex_out)

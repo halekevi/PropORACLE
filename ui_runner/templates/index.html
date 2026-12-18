@@ -238,6 +238,7 @@ a.snav-brand .oracle-word,.nav-brand .oracle-word{color:#d4af37!important;}
 .sbadge{font-size:9px;font-family:"Inter",sans-serif;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:.5px;}
 .sbadge.fresh{background:rgba(125,255,203,.12);color:var(--green);border:1px solid rgba(125,255,203,.25);}
 .sbadge.stale{background:rgba(255,192,107,.12);color:var(--amber);border:1px solid rgba(255,192,107,.25);}
+.sbadge.prior{background:rgba(255,192,107,.12);color:var(--amber);border:1px solid rgba(255,192,107,.25);}
 .sbadge.missing{background:rgba(255,127,159,.12);color:var(--red);border:1px solid rgba(255,127,159,.25);}
 .sbadge.loading{background:rgba(153,153,153,.1);color:var(--muted);border:1px solid rgba(153,153,153,.2);}
 
@@ -296,6 +297,9 @@ a.snav-brand .oracle-word,.nav-brand .oracle-word{color:#d4af37!important;}
 #slate-panel-header-row.show-inactive .scard.inactive-sport{display:flex!important;}
 #slate-panel-header-row .scard.empty-board{display:none!important;}
 #slate-panel-header-row.show-inactive .scard.empty-board{display:flex!important;}
+#slate-panel-header-row .scard.gap-board{display:flex!important;}
+#slate-panel-header-row .scard.prior{border-color:rgba(255,192,107,.35);}
+#slate-panel-header-row .scard.missing.gap-board{border-color:rgba(255,127,159,.35);}
 
 /* edge cards */
 .edge-card{background:var(--glass-bg);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--glass-border);border-radius:18px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.3);}
@@ -1193,6 +1197,9 @@ body > nav.snav.glass-card {
   #slate-panel-header-row.show-inactive .scard.inactive-sport { display: flex !important; }
   .scard.empty-board { display: none !important; }
   #slate-panel-header-row.show-inactive .scard.empty-board { display: flex !important; }
+  #slate-panel-header-row .scard.gap-board { display: flex !important; }
+  #slate-panel-header-row .scard.prior { border-color: rgba(255,192,107,.35); }
+  #slate-panel-header-row .scard.missing.gap-board { border-color: rgba(255,127,159,.35); }
   .slate-panel-header-row .scard-toggle{font-size:14px;color:var(--muted);transition:transform .25s;flex-shrink:0;line-height:1;}
   .slate-panel-header-row .scard.active .scard-toggle{transform:rotate(180deg);}
   /* expand area */
@@ -4013,12 +4020,14 @@ function syncHeroLiveChips() {
     const id = String(c.id || "").replace(/^sc-/, "");
     return id && id !== "combined" && !c.classList.contains("inactive-sport");
   });
-  const live = cards.filter((c) => c.classList.contains("fresh"));
-  const use = live.length ? live : cards.filter((c) => !c.classList.contains("loading"));
+  const live = cards.filter((c) => c.classList.contains("fresh") || c.classList.contains("prior"));
+  const gaps = cards.filter((c) => c.classList.contains("gap-board") || c.classList.contains("missing"));
+  const use = live.length ? live : cards.filter((c) => !c.classList.contains("loading") && !c.classList.contains("gap-board"));
   host.innerHTML = use.map((c) => {
     const id = String(c.id || "").replace(/^sc-/, "");
     const label = labels[id] || id.toUpperCase();
-    return `<a class="hero-chip" href="#slate-explorer" data-sport="${id}">${label}</a>`;
+    const tag = c.classList.contains("prior") ? " · last night" : "";
+    return `<a class="hero-chip" href="#slate-explorer" data-sport="${id}">${label}${tag}</a>`;
   }).join("");
   host.querySelectorAll("[data-sport]").forEach((a) => {
     a.addEventListener("click", (ev) => {
@@ -4031,11 +4040,14 @@ function syncHeroLiveChips() {
   });
   if (eye) {
     const n = live.length || use.length;
+    const miss = gaps.length;
     const dateEl = document.getElementById("slate-date");
     const dateTxt = (dateEl && dateEl.textContent && dateEl.textContent !== "—") ? dateEl.textContent.trim() : "";
-    eye.textContent = n
+    let txt = n
       ? `Live today${dateTxt ? " · " + dateTxt : ""} · ${n} sport${n === 1 ? "" : "s"}`
       : "Live today";
+    if (miss) txt += ` · ${miss} missing`;
+    eye.textContent = txt;
   }
 }
 
@@ -4139,8 +4151,33 @@ function applyStatusCard(id, info, _label, opts) {
         val = document.getElementById(`sc-${id}-val`),
         badge = document.getElementById(`sc-${id}-badge`);
   if (!card || !val || !badge) return;
-  card.classList.remove("fresh","stale","missing","loading","empty-board");
-  badge.classList.remove("fresh","stale","missing","loading");
+  card.classList.remove("fresh","stale","prior","missing","loading","empty-board","gap-board");
+  badge.classList.remove("fresh","stale","prior","missing","loading");
+  // Board freshness from slate_latest.sport_status wins when present.
+  const board = opts && opts.boardStatus ? opts.boardStatus : null;
+  if (board && board.status) {
+    const rows = Number(board.rows || 0);
+    const status = String(board.status || "").toLowerCase();
+    if (status === "fresh" && rows > 0) {
+      card.classList.add("fresh"); badge.classList.add("fresh");
+      val.textContent = rows ? `${rows.toLocaleString()} props` : (formatSlateModifiedDisplay(info?.modified || "—"));
+      badge.textContent = "FRESH";
+      return;
+    }
+    if (status === "prior_day" && rows > 0) {
+      card.classList.add("prior"); badge.classList.add("prior");
+      val.textContent = rows ? `${rows.toLocaleString()} props · last night` : "From last night";
+      badge.textContent = "LAST NIGHT";
+      return;
+    }
+    if (status === "missing") {
+      card.classList.add("missing", "gap-board"); badge.classList.add("missing");
+      val.textContent = "No board on disk";
+      badge.textContent = "MISSING";
+      // Keep active/in-season gaps visible (do not add empty-board).
+      return;
+    }
+  }
   // Missing endpoint field or no artifact yet → neutral pending (not "stale").
   if (info && info.no_slate) {
     card.classList.add("loading"); badge.classList.add("loading");
@@ -4188,6 +4225,42 @@ function sportDisplayLabel(rawSport) {
   return labels[key] || rawSport || '';
 }
 
+async function loadBoardSportStatus() {
+  try {
+    let raw = null;
+    try {
+      const res = await fetch("/api/slate-latest", { cache: "no-store" });
+      if (res.ok) raw = await res.json();
+    } catch (_) {}
+    if (!raw) {
+      const fb = await fetch("slate_latest.json", { cache: "no-store" });
+      if (fb.ok) raw = await fb.json();
+    }
+    if (raw && raw.sport_status && typeof raw.sport_status === "object") {
+      window.HOME_SPORT_STATUS = raw.sport_status;
+      return raw.sport_status;
+    }
+    // Derive a minimal status map from sports row counts when older JSON lacks sport_status.
+    if (raw && raw.sports && typeof raw.sports === "object") {
+      const derived = {};
+      for (const [k, rows] of Object.entries(raw.sports)) {
+        const n = Array.isArray(rows) ? rows.length : 0;
+        derived[k] = {
+          status: n > 0 ? "fresh" : "missing",
+          label: n > 0 ? "fresh" : "missing",
+          rows: n,
+          origin: n > 0 ? "fresh" : "missing",
+        };
+      }
+      window.HOME_SPORT_STATUS = derived;
+      return derived;
+    }
+  } catch (e) {
+    console.warn("loadBoardSportStatus:", e);
+  }
+  return window.HOME_SPORT_STATUS || {};
+}
+
 async function refreshStatus() {
   let d = null;
   try {
@@ -4201,6 +4274,7 @@ async function refreshStatus() {
       if (r2.ok) d = await r2.json();
     } catch (e2) {}
   }
+  try { await loadBoardSportStatus(); } catch (_) {}
   const statusIds = [
     "nba", "nba1h", "nba1q", "cbb", "wcbb", "cfb", "cfb1h",
     "nhl", "nhl1p", "soccer", "mlb", "nfl", "nfl1q", "nfl1h",
@@ -4219,21 +4293,25 @@ async function refreshStatus() {
   window.HOME_INACTIVE_SPORTS = Array.isArray(d.inactive_sports)
     ? new Set(d.inactive_sports.map((s) => String(s || "").trim().toUpperCase()).filter(Boolean))
     : window.HOME_INACTIVE_SPORTS;
+  const boardStatusMap = (window.HOME_SPORT_STATUS && typeof window.HOME_SPORT_STATUS === "object")
+    ? window.HOME_SPORT_STATUS
+    : {};
   const statusOpts = (sid) => {
+    const base = { boardStatus: boardStatusMap[sid] || null };
     if (sid === "tennis") {
-      return { requireTodayGames: true, hasTodayGames: gameDay.tennis };
+      return { ...base, requireTodayGames: true, hasTodayGames: gameDay.tennis };
     }
     if (SLATE_STRICT_GAME_DAY_SPORTS.has(sid)) {
-      return { requireTodayGames: true, hasTodayGames: gameDay[sid] };
+      return { ...base, requireTodayGames: true, hasTodayGames: gameDay[sid] };
     }
-    return null;
+    return base;
   };
-  applyStatusCard("nba",      d.nba?.slate,      "NBA Slate");
+  applyStatusCard("nba",      d.nba?.slate,      "NBA Slate", statusOpts("nba"));
   applyStatusCard("nba1h",    d.nba1h?.slate,    "NBA 1H Slate", statusOpts("nba1h"));
   applyStatusCard("nba1q",    d.nba1q?.slate,    "NBA 1Q Slate", statusOpts("nba1q"));
-  applyStatusCard("cbb",      d.cbb?.slate,      "CBB Slate");
-  applyStatusCard("wcbb",     d.wcbb?.slate,     "WCBB Slate");
-  applyStatusCard("cfb",      d.cfb?.slate,      "CFB Slate");
+  applyStatusCard("cbb",      d.cbb?.slate,      "CBB Slate", statusOpts("cbb"));
+  applyStatusCard("wcbb",     d.wcbb?.slate,     "WCBB Slate", statusOpts("wcbb"));
+  applyStatusCard("cfb",      d.cfb?.slate,      "CFB Slate", statusOpts("cfb"));
   applyStatusCard("cfb1h",    d.cfb1h?.slate,    "CFB 1H Slate", statusOpts("cfb1h"));
   applyStatusCard("nhl",      d.nhl?.slate,      "NHL Slate", statusOpts("nhl"));
   applyStatusCard("nhl1p",    d.nhl1p?.slate,    "NHL 1P Slate", statusOpts("nhl1p"));
@@ -4246,7 +4324,7 @@ async function refreshStatus() {
   applyStatusCard("nfl1q",    d.nfl1q?.slate,    "NFL 1Q Slate", statusOpts("nfl1q"));
   applyStatusCard("nfl1h",    d.nfl1h?.slate,    "NFL 1H Slate", statusOpts("nfl1h"));
   applyStatusCard("tennis",   d.tennis?.slate,   "Tennis Slate", statusOpts("tennis"));
-  applyStatusCard("golf",     d.golf?.slate,     "Golf Slate");
+  applyStatusCard("golf",     d.golf?.slate,     "Golf Slate", statusOpts("golf"));
   const tennisVal = document.getElementById("sc-tennis-val");
   const tennisMd = d.tennis_match_day || tennisMatchDayEt();
   if (tennisVal && tennisMd) tennisVal.textContent = tennisMd;
@@ -4258,6 +4336,7 @@ async function refreshStatus() {
   applyStatusCard("wnba1q",   d.wnba1q?.slate,   "WNBA 1Q Slate", statusOpts("wnba1q"));
   applyStatusCard("combined", d.combined?.slate, "Combined Tickets");
   applyOffseasonSportCards(d);
+  if (typeof window.syncHeroLiveChips === "function") window.syncHeroLiveChips();
   if (typeof window.renderSportPicker === "function") window.renderSportPicker();
   if (typeof window.openDefaultSportBoard === "function") window.openDefaultSportBoard();
   if (typeof window.applyHomeSkewBanner === "function") {
