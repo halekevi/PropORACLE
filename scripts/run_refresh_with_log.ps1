@@ -1,28 +1,31 @@
 ﻿#requires -Version 5.1
 <#
-  Line-move refresh (945AM primary mid-morning catch-up; optional 10:30 / 4:30).
-  Initial scrape + live publish is 9PM day-ahead; 3:45 is the early juice refetch.
-  945AM is refill-only: failed/stale/empty boards (skip a fresh morning NBA ok).
+  Line-move refresh (8AM additional-lines pass; optional 10:30 / 4:30 Disabled).
+  Initial scrape + live publish is 9PM day-ahead; 1AM overnight; 3:45 full card
+  before ~5AM; 8:00 additional / moved lines so the board is ready by 9.
+  8AM / 945AM is refill-only: failed/stale/empty boards (skip a fresh morning ok).
   Every window: fetch + line timestamps + live publish.
   Payout Force timestamps only when lines moved vs the previous/initial stamp.
-  Wait for refresh.lock instead of skipping (9AM/10:30 must still stamp + publish).
-  Hold the lock through payout CDP -- releasing it after publish let 9AM fetch
-  while 8AM still owned PrizePicks Chrome, tickets JSON, and git publish.
+  Wait for refresh.lock instead of skipping.
+  Hold the lock through payout CDP.
 #>
 param(
-    [string]$RunLabel = "9AM"
+    [string]$RunLabel = "8AM"
 )
 
-# Defend Launch ExtraArgs splat bug: scalar "945AM" → characters → RunLabel "9".
-# Scheduled 9:45 task must stay labeled 945AM so refill-only + soft-pull arm.
+# Defend Launch ExtraArgs splat bug: scalar "945AM" -> characters -> RunLabel "9".
+# Also accept legacy 945AM label as the same refill window as 8AM.
 if ("$RunLabel".Trim() -match '^(9|9AM)$') {
     $etNow = try {
         [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([datetime]::UtcNow, "Eastern Standard Time")
     } catch { Get-Date }
-    if ($etNow.Hour -eq 9 -and $etNow.Minute -ge 30 -and $etNow.Minute -le 59) {
-        Write-Host "[REFRESH] normalizing RunLabel '$RunLabel' -> 945AM (Launch ExtraArgs splat guard)" -ForegroundColor Yellow
-        $RunLabel = "945AM"
+    if (($etNow.Hour -eq 8) -or ($etNow.Hour -eq 9 -and $etNow.Minute -ge 30 -and $etNow.Minute -le 59)) {
+        Write-Host "[REFRESH] normalizing RunLabel '$RunLabel' -> 8AM (Launch ExtraArgs splat guard)" -ForegroundColor Yellow
+        $RunLabel = "8AM"
     }
+}
+if ("$RunLabel".Trim().ToUpperInvariant() -eq "945AM") {
+    $RunLabel = "8AM"
 }
 
 $ErrorActionPreference = "Continue"
@@ -208,8 +211,8 @@ if (-not "$($env:PROPORACLE_BET_WINDOW)".Trim()) {
     $env:PROPORACLE_BET_WINDOW = $RunLabel
 }
 Write-Host "[REFRESH $RunLabel] Bet window $($env:PROPORACLE_BET_WINDOW) (line stamps + live publish; Force payout if lines moved)" -ForegroundColor DarkGray
-# Soft-pull allowlist for 945 refill (failed/empty only; skip ESPN-empty golf etc.).
-if ("$RunLabel".Trim().ToUpperInvariant() -match '945') {
+# Soft-pull allowlist for 8AM / 945 refill (failed/empty only; skip ESPN-empty golf etc.).
+if ("$RunLabel".Trim().ToUpperInvariant() -match '^(8AM|945)') {
     $softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
     if (Test-Path -LiteralPath $softPull) {
         . $softPull

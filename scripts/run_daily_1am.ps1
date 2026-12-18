@@ -108,10 +108,16 @@ try {
     $Today = [System.TimeZoneInfo]::ConvertTimeFromUtc((Get-Date).ToUniversalTime(), $tz).ToString("yyyy-MM-dd")
 } catch { }
 
-# Same gate as 10:30 / 4:30: fetch → stamp → skip rebuild when nothing moved.
+# Same gate as 10:30 / 4:30: fetch -> stamp -> skip rebuild when nothing moved.
 $env:PROPORACLE_BET_WINDOW = "1AM"
 if (-not "$($env:PROPORACLE_LATE_SPORT_REBUILD)".Trim()) {
-    $env:PROPORACLE_LATE_SPORT_REBUILD = "TENNIS,NBA,NHL,SOCCER,CBB,WCBB,CFB,NFL,MLB"
+    $env:PROPORACLE_LATE_SPORT_REBUILD = "TENNIS,NBA,NHL,SOCCER,CBB,WCBB,CFB,NFL,MLB,NBA1H,NBA1Q"
+}
+# Soft-pull overnight gaps only (skip fresh 9PM boards; stop on first 403).
+$softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
+if (Test-Path -LiteralPath $softPull) {
+    . $softPull
+    [void](Set-SoftPullFetchPlan -Window "1AM" -Date $Today -RepoRoot $Root)
 }
 Write-Host "[1AM DAILY] Overnight update via late_fetch (change-check vs 9PM; grader is 3AM)..." -ForegroundColor Cyan
 $loggedHelper = Join-Path $PSScriptRoot "Invoke-LoggedPwsh.ps1"

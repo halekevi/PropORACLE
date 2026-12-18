@@ -208,10 +208,9 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - Daily 1AM" `
-    -Description "Overnight update vs 9PM slate: fetch, skip rebuild when unchanged, per-sport when new props, payout CDP + publish. Optional; Disabled on lean PP schedule (9PM + 5AM only)." `
+    -Description "Overnight soft-pull vs 9PM: gaps/posters (NHL/soccer/periods), skip fresh boards, stop on 403, publish. Part of full-card-before-5AM cadence." `
     -ScriptPath $Script1 `
     -At "01:00"
-Disable-ScheduledTask -TaskName "PropOracle - Daily 1AM" -ErrorAction SilentlyContinue | Out-Null
 
 Register-PropTask `
     -TaskName "PropOracle - Grader 3AM" `
@@ -221,28 +220,27 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - Daily 5AM" `
-    -Description "Juice-window update (fires 3:45): NBA periods + WCBB; full NBA/CBB/CFB only if stale; publish dual card before payout CDP so site is live by ~5AM. Skips grader/A1 when 3AM finished. No morning ladder fill (2PM only). Opens visible PowerShell." `
+    -Description "Fires 3:45: soft-pull remaining gaps + period boards last; publish dual card so full morning props are live before ~5AM. Skips grader/A1 when 3AM finished. Opens visible PowerShell." `
     -ScriptPath $Script5 `
     -At "03:45"
 
-# Ladder / mid-day refreshes hit PrizePicks. Lean schedule keeps PP pulls at
-# DayAhead 9PM + Daily 5AM (3:45) soft-pull only -- no 1AM / 945 / 1030 / 430 /
-# ladder / promo until DataDome is calm again.
+# Ladder / mid-day 1030+430 / promo stay Disabled. Morning cadence is:
+# 9PM seed -> 1AM overnight -> 3:45 full card before 5AM -> 8AM additional lines.
 Register-PropTask `
     -TaskName "PropOracle - Ladder Fill" `
-    -Description "Goblin payout ladder fill via Chrome CDP. Optional; Disabled on lean PP schedule." `
+    -Description "Goblin payout ladder fill via Chrome CDP. Optional; Disabled (mid-day PP load)." `
     -ScriptPath $ScriptLadderFill `
     -At "14:00" `
     -ExecutionTimeLimit (New-TimeSpan -Hours 1)
 Disable-ScheduledTask -TaskName "PropOracle - Ladder Fill" -ErrorAction SilentlyContinue | Out-Null
 
+# Task name kept for continuity; fires 8:00 with RunLabel 8AM (refill = legacy 945).
 Register-PropTask `
     -TaskName "PropOracle - Refresh 945AM" `
-    -Description "Soft-pull refill (~9:45). Optional; Disabled on lean PP schedule (9PM + 5AM only)." `
+    -Description "Additional prop lines at 8:00 (refill failed/empty/stale only) so the board is ready by 9. Stop on 403." `
     -ScriptPath $ScriptRefresh `
-    -At "09:45" `
-    -ExtraArgs "-RunLabel 945AM"
-Disable-ScheduledTask -TaskName "PropOracle - Refresh 945AM" -ErrorAction SilentlyContinue | Out-Null
+    -At "08:00" `
+    -ExtraArgs "-RunLabel 8AM"
 
 # Keep 10:30 / 4:30 task shells Disabled.
 Register-PropTask `
@@ -338,15 +336,18 @@ try {
 
 Write-Host ""
 Write-Host "Scheduler tasks registered (visible PowerShell windows)." -ForegroundColor Green
-Write-Host "  Lean PP fetch: DayAhead 9PM + Daily 5AM (3:45) only. Stop at first 403; cooldown holds to next 9PM." -ForegroundColor Cyan
+Write-Host "  PP cadence: 9PM seed -> 1AM overnight -> 3:45 full card before 5AM -> 8AM additional lines by 9." -ForegroundColor Cyan
+Write-Host "  Stop at first 403; cooldown holds through next 9PM ET." -ForegroundColor Cyan
 Write-Host "  - PropOracle - Publish Tree Preflight 830PM (dirty publish-path alert before 9PM)"
-Write-Host "  - PropOracle - DayAhead 9PM (primary PP soft-pull + publish)"
-Write-Host "  - PropOracle - Daily 5AM (gap soft-pull + publish; fires 3:45)"
+Write-Host "  - PropOracle - DayAhead 9PM (day-ahead seed + publish)"
+Write-Host "  - PropOracle - Daily 1AM (overnight gaps/posters + publish)"
+Write-Host "  - PropOracle - Daily 5AM (full card incl periods; fires 3:45; publish before ~5AM)"
+Write-Host "  - PropOracle - Refresh 945AM (fires 8:00; additional lines ready by 9)"
 Write-Host "  - PropOracle - Grader 3AM (A1 + yesterday grades; no PP)"
 Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM (no PP fetch)"
-Write-Host "  Disabled on lean schedule: Daily 1AM, Ladder Fill, Refresh 945/1030/430, Promo Watcher"
+Write-Host "  Disabled: Ladder Fill, Refresh 1030/430, Promo Watcher"
 Write-Host ""
-Write-Host "CDP payout scrape: still on day-ahead / 3:45 daily path (not mid-day ladder)." -ForegroundColor Yellow
+Write-Host "CDP payout scrape: day-ahead / 1AM / 3:45 path (not mid-day ladder)." -ForegroundColor Yellow
 Write-Host "8:30 PM preflight: ntfy critical when publish-path code is dirty (same guard as Publish-LiveSite tree-check)." -ForegroundColor Yellow
 Write-Host "Removed: Tennis Early 3AM, Grader 1AM (now Grader 3AM), Daily 8AM, Payout CDP 11AM/3PM, extra graders 7PM-12AM" -ForegroundColor Yellow
 Write-Host ""

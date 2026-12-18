@@ -117,16 +117,16 @@ Write-Host "[LATE_FETCH] Pipeline slate date: $PipeDate" -ForegroundColor Cyan
 $script:CbbBoardStale = $false
 $script:Nba1hBoardStale = $false
 
-# 945AM = refill failed/stale boards only (do not re-hammer a fresh morning NBA ok).
+# 8AM / 945AM = refill failed/stale boards only (do not re-hammer a fresh morning ok).
 # Also treat PROPORACLE_SOFT_PULL_WINDOW=945AM / REFILL_FAILED env (Launch once
-# mangled -RunLabel 945AM → RunLabel=9 via scalar string splat).
+# mangled -RunLabel 945AM -> RunLabel=9 via scalar string splat).
 $runLabU = "$RunLabel".Trim().ToUpperInvariant()
 $softWinU = "$($env:PROPORACLE_SOFT_PULL_WINDOW)".Trim().ToUpperInvariant()
 # Lone "9" is the Launch ExtraArgs character-splat of "945AM" (Dec 17 hang).
 $script:RefillOnly = $RefillFailed.IsPresent `
-    -or ($runLabU -match '945') `
+    -or ($runLabU -match '^(8AM|945)') `
     -or ($runLabU -eq '9') `
-    -or ($softWinU -match '945') `
+    -or ($softWinU -match '^(8AM|945)') `
     -or ("$($env:PROPORACLE_REFILL_FAILED)".Trim() -eq "1")
 $cooldownPs1 = Join-Path $PSScriptRoot "Test-PrizePicksCooldown.ps1"
 if (Test-Path -LiteralPath $cooldownPs1) { . $cooldownPs1 }
