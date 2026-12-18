@@ -4227,24 +4227,36 @@ function sportDisplayLabel(rawSport) {
 
 async function loadBoardSportStatus() {
   try {
-    let raw = null;
-    try {
-      const res = await fetch("/api/slate-latest", { cache: "no-store" });
-      if (res.ok) raw = await res.json();
-    } catch (_) {}
-    if (!raw) {
-      const fb = await fetch("slate_latest.json", { cache: "no-store" });
-      if (fb.ok) raw = await fb.json();
+    // Prefer slate-summary (small payload Railway already serves).
+    let raw = (window.SLATE_SUMMARY && typeof window.SLATE_SUMMARY === "object")
+      ? window.SLATE_SUMMARY
+      : null;
+    if (!raw || !raw.sport_status) {
+      try {
+        const res = await fetch("/api/slate-summary", { cache: "no-store" });
+        if (res.ok) {
+          raw = await res.json();
+          window.SLATE_SUMMARY = raw;
+        }
+      } catch (_) {}
+    }
+    if (!raw || !raw.sport_status) {
+      try {
+        const fb = await fetch("slate_latest.json", { cache: "no-store" });
+        if (fb.ok) raw = await fb.json();
+      } catch (_) {}
     }
     if (raw && raw.sport_status && typeof raw.sport_status === "object") {
       window.HOME_SPORT_STATUS = raw.sport_status;
       return raw.sport_status;
     }
-    // Derive a minimal status map from sports row counts when older JSON lacks sport_status.
+    // Derive from summary counts when sport_status is absent.
     if (raw && raw.sports && typeof raw.sports === "object") {
       const derived = {};
-      for (const [k, rows] of Object.entries(raw.sports)) {
-        const n = Array.isArray(rows) ? rows.length : 0;
+      for (const [k, entry] of Object.entries(raw.sports)) {
+        const n = Array.isArray(entry)
+          ? entry.length
+          : Number((entry && entry.rows) || 0);
         derived[k] = {
           status: n > 0 ? "fresh" : "missing",
           label: n > 0 ? "fresh" : "missing",
@@ -4504,6 +4516,22 @@ function applySlateSummary(d) {
     const n = Number(v);
     return Number.isFinite(n) ? n : 0;
   };
+  if (d && d.sport_status && typeof d.sport_status === "object") {
+    window.HOME_SPORT_STATUS = d.sport_status;
+  } else if (d && d.sports && typeof d.sports === "object") {
+    const derived = {};
+    for (const id of ids) {
+      if (id === "combined") continue;
+      const n = nOf(id);
+      derived[id] = {
+        status: n > 0 ? "fresh" : "missing",
+        label: n > 0 ? "fresh" : "missing",
+        rows: n,
+        origin: n > 0 ? "fresh" : "missing",
+      };
+    }
+    window.HOME_SPORT_STATUS = derived;
+  }
   for (const id of ids) {
     const card = document.getElementById(`sc-${id}`);
     if (!card) continue;
@@ -4516,7 +4544,15 @@ function applySlateSummary(d) {
     }
     const n = id === "combined" ? (Number(d && d.combined_rows) || 0) : nOf(id);
     el.textContent = n > 0 ? `${n.toLocaleString()} props` : "";
+    // Re-badge from sport_status so gaps stay visible after summary loads.
+    if (id !== "combined" && window.HOME_SPORT_STATUS && window.HOME_SPORT_STATUS[id]) {
+      applyStatusCard(id, { exists: n > 0, modified: (d && d.generated_at) || "" }, "", {
+        boardStatus: window.HOME_SPORT_STATUS[id],
+      });
+    }
   }
+  if (typeof window.applyOffseasonSportCards === "function") window.applyOffseasonSportCards();
+  if (typeof window.syncHeroLiveChips === "function") window.syncHeroLiveChips();
   if (typeof window.renderSportPicker === "function") window.renderSportPicker();
 }
 

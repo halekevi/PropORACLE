@@ -6797,11 +6797,24 @@ def _slate_summary_from_payload(payload: dict | None) -> dict:
             entry["generated_at"] = generated
         out_sports[key] = entry
         combined += n
+    sport_status = payload.get("sport_status")
+    if not isinstance(sport_status, dict):
+        # Derive when older slate_latest.json lacks sport_status.
+        sport_status = {}
+        for key, entry in out_sports.items():
+            n = int((entry or {}).get("rows") or 0)
+            sport_status[key] = {
+                "status": "fresh" if n > 0 else "missing",
+                "label": "fresh" if n > 0 else "missing",
+                "rows": n,
+                "origin": "fresh" if n > 0 else "missing",
+            }
     return {
         "date": slate_date,
         "generated_at": generated,
         "sports": out_sports,
         "combined_rows": combined,
+        "sport_status": sport_status,
     }
 
 
