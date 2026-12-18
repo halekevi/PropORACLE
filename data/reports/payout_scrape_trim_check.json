@@ -1,0 +1,80 @@
+{
+  "tickets_path": "ui_runner\\templates\\tickets_latest.json",
+  "n_input": 10,
+  "n_kept": 10,
+  "n_skipped": 0,
+  "est_seconds_saved": 0.0,
+  "inline_payout_cdp": "KEEP \u2014 Ladder Fill is not a proven replacement (no_rows today)",
+  "decisions": [
+    {
+      "action": "keep",
+      "reason": "unknown_keep",
+      "ticket_id": "2026-12-17|High-Prob Parlay \u00b7 Cross-Sport|1",
+      "group_name": "High-Prob Parlay \u00b7 Cross-Sport",
+      "leg_fingerprint": "fa8e655d00f185e9"
+    },
+    {
+      "action": "keep",
+      "reason": "tracked_ticket",
+      "ticket_id": "2026-12-17|STRONG 3-Leg|1",
+      "group_name": "STRONG 3-Leg",
+      "leg_fingerprint": "f043eff0a636abfa"
+    },
+    {
+      "action": "keep",
+      "reason": "tracked_ticket",
+      "ticket_id": "2026-12-17|STRONG 3-Leg|2",
+      "group_name": "STRONG 3-Leg",
+      "leg_fingerprint": "16c0698462f29fab"
+    },
+    {
+      "action": "keep",
+      "reason": "tracked_ticket",
+      "ticket_id": "2026-12-17|STRONG 3-Leg|3",
+      "group_name": "STRONG 3-Leg",
+      "leg_fingerprint": "f037cef6313e19c1"
+    },
+    {
+      "action": "keep",
+      "reason": "tracked_ticket",
+      "ticket_id": "2026-12-17|STRONG 3-Leg|4",
+      "group_name": "STRONG 3-Leg",
+      "leg_fingerprint": "343c09b354f8cd26"
+    },
+    {
+      "action": "keep",
+      "reason": "tracked_ticket",
+      "ticket_id": "2026-12-17|STRONG 3-Leg|5",
+      "group_name": "STRONG 3-Leg",
+      "leg_fingerprint": "01ea8d0869f8f8a2"
+    },
+    {
+      "action": "keep",
+      "reason": "tracked_ticket",
+      "ticket_id": "2026-12-17|STRONG 3-Leg|6",
+      "group_name": "STRONG 3-Leg",
+      "leg_fingerprint": "f16c1bbe8693adbb"
+    },
+    {
+      "action": "keep",
+      "reason": "tracked_ticket",
+      "ticket_id": "2026-12-17|STRONG 3-Leg|7",
+      "group_name": "STRONG 3-Leg",
+      "leg_fingerprint": "07c3f1b6738bb9c5"
+    },
+    {
+      "action": "keep",
+      "reason": "candidate_group",
+      "ticket_id": "2026-12-17|NBA Core Flex 3 #1|1",
+      "group_name": "NBA Core Flex 3 #1",
+      "leg_fingerprint": "a359c7bb30fc7dcf"
+    },
+    {
+      "action": "keep",
+      "reason": "candidate_group",
+      "ticket_id": "2026-12-17|NBA Core Power 2 #1|1",
+      "group_name": "NBA Core Power 2 #1",
+      "leg_fingerprint": "7c55f59a46abd8f4"
+    }
+  ]
+}

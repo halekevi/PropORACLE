@@ -222,14 +222,52 @@ def find_step1_path(root: Path, slate: str, sport: str) -> Path | None:
     return None
 
 
+def _slate_neighbor_dates(slate: str, *, back: int = 2, forward: int = 0) -> list[str]:
+    """Folder dates to scan for multi-day boards (CFB day-ahead holds D+N tips)."""
+    day = str(slate)[:10]
+    out = [day]
+    try:
+        base = datetime.strptime(day, "%Y-%m-%d").date()
+    except ValueError:
+        return out
+    for i in range(1, max(0, int(back)) + 1):
+        out.append((base - timedelta(days=i)).isoformat())
+    for i in range(1, max(0, int(forward)) + 1):
+        out.append((base + timedelta(days=i)).isoformat())
+    return out
+
+
+def find_step1_paths_for_slate(root: Path, slate: str, sport: str) -> list[Path]:
+    """Step1 candidates across neighboring output folders, keyed by game tip not folder."""
+    seen: set[str] = set()
+    paths: list[Path] = []
+    # CFB/CFB-like boards often live under D-1 while holding D tips.
+    back = 2 if str(sport).upper() in {"CFB", "CFB1H"} else 1
+    for day in _slate_neighbor_dates(slate, back=back, forward=0):
+        p = find_step1_path(root, day, sport)
+        if p is None:
+            continue
+        key = str(p.resolve()).lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        paths.append(p)
+    return paths
+
+
 def load_pp_board_summary(
     root: Path,
     slate: str,
     sport: str,
 ) -> dict[str, Any]:
-    """Read local step1 only — never calls PrizePicks."""
-    path = find_step1_path(root, slate, sport)
-    if path is None:
+    """Read local step1 only — never calls PrizePicks.
+
+    Counts games by tip/game_date matching ``slate``, scanning neighboring
+    ``outputs/<folder>/`` trees so CFB day-ahead files under D-1 still count
+    for slate D.
+    """
+    paths = find_step1_paths_for_slate(root, slate, sport)
+    if not paths:
         return {
             "pp_board_path": None,
             "pp_board_rows": 0,
@@ -238,52 +276,67 @@ def load_pp_board_summary(
             "pp_other_dates": [],
             "pp_game_keys": [],
             "board_present": False,
+            "pp_board_paths_scanned": [],
         }
     rows = 0
     keys: set[str] = set()
     other_keys: set[str] = set()
     other_dates: set[str] = set()
     slate_day = str(slate)[:10]
-    with path.open(newline="", encoding="utf-8", errors="replace") as fh:
-        reader = csv.DictReader(fh)
-        for rec in reader:
-            rows += 1
-            gid = str(rec.get("pp_game_id") or rec.get("game_id") or "").strip()
-            team = _norm_team(rec.get("team") or rec.get("pp_home_team"))
-            opp = _norm_team(rec.get("opp_team") or rec.get("pp_away_team"))
-            if gid:
-                key = f"id:{gid}"
-            elif team and opp:
-                key = f"pair:{'|'.join(sorted([team, opp]))}"
-            elif team:
-                key = f"team:{team}"
-            else:
-                key = ""
-            event_day = _row_event_date(rec, slate_day)
-            if event_day and event_day != slate_day:
-                other_dates.add(event_day)
+    best_path: Path | None = None
+    best_on_slate = -1
+    scanned: list[str] = []
+    for path in paths:
+        scanned.append(str(path.relative_to(root)).replace("\\", "/"))
+        local_on_slate = 0
+        with path.open(newline="", encoding="utf-8", errors="replace") as fh:
+            reader = csv.DictReader(fh)
+            for rec in reader:
+                rows += 1
+                gid = str(rec.get("pp_game_id") or rec.get("game_id") or "").strip()
+                team = _norm_team(
+                    rec.get("team") or rec.get("pp_team") or rec.get("pp_home_team")
+                )
+                opp = _norm_team(
+                    rec.get("opp_team")
+                    or rec.get("pp_opp_team")
+                    or rec.get("pp_away_team")
+                )
+                if gid:
+                    key = f"id:{gid}"
+                elif team and opp:
+                    key = f"pair:{'|'.join(sorted([team, opp]))}"
+                elif team:
+                    key = f"team:{team}"
+                else:
+                    key = ""
+                event_day = _row_event_date(rec, slate_day)
+                if event_day and event_day != slate_day:
+                    other_dates.add(event_day)
+                    if key:
+                        other_keys.add(key)
+                    continue
+                if not event_day:
+                    # Undated rows do not count as on-slate when dated tips exist elsewhere.
+                    continue
                 if key:
-                    other_keys.add(key)
-                continue
-            # No date → count toward slate only when we cannot tell (legacy).
-            # Prefer not inflating CFB D+1 boards filed under D: require date match
-            # when *any* row in file has a parseable date (handled below via other_dates).
-            if key:
-                keys.add(key)
-    # If the file only has future/other-dated tips (common CFB day-ahead under D),
-    # do not treat undated leftovers as on-slate — undated already skipped when
-    # event_day set; undated rows with empty event_day still land in keys. When
-    # other_dates dominate and on-slate keys came only from undated rows that
-    # share games with other_dates, CFB case has empty game_date but start_time
-    # always set — so keys for slate should be empty for 12-17.
+                    keys.add(key)
+                    local_on_slate += 1
+        if local_on_slate > best_on_slate:
+            best_on_slate = local_on_slate
+            best_path = path
     return {
-        "pp_board_path": str(path.relative_to(root)).replace("\\", "/"),
+        "pp_board_path": (
+            str(best_path.relative_to(root)).replace("\\", "/") if best_path else scanned[0]
+        ),
         "pp_board_rows": rows,
         "pp_board_games_found": len(keys),
         "pp_board_games_other_dates": len(other_keys),
         "pp_other_dates": sorted(other_dates)[:12],
         "pp_game_keys": sorted(keys)[:80],
-        "board_present": rows > 0,
+        # Present when we found on-slate games, even if the file lives under D-1.
+        "board_present": len(keys) > 0,
+        "pp_board_paths_scanned": scanned,
     }
 
 
@@ -302,13 +355,15 @@ def classify_status(
     """
     if fetch_error:
         return "espn_fetch_error", fetch_error
-    if espn_games <= 0 and not board_present:
-        return "off_slate", "espn=0 board=absent"
+    # Multi-day boards (CFB) often sit under another folder date with only
+    # future tips for this slate — that is off_slate, not a missing board.
     if espn_games <= 0 and pp_games <= 0 and pp_games_other_dates > 0:
         return (
             "off_slate",
             f"espn=0 board_games_on_other_dates={pp_games_other_dates}",
         )
+    if espn_games <= 0 and not board_present:
+        return "off_slate", "espn=0 board=absent"
     if espn_games <= 0 and board_present and pp_games <= 0:
         return "off_slate", "espn=0 board_empty"
     if espn_games <= 0 and pp_games > 0:

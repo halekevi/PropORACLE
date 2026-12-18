@@ -104,7 +104,7 @@ def test_cfb_day_ahead_board_under_d_is_off_slate_not_partial(tmp_path: Path):
     assert summary["pp_board_rows"] == 3
     assert summary["pp_board_games_found"] == 0
     assert summary["pp_board_games_other_dates"] >= 1
-    assert summary["board_present"] is True
+    assert summary["board_present"] is False  # no tips on the requested slate day
 
     def getter(url: str) -> dict:
         return _espn_payload(0)
@@ -118,6 +118,39 @@ def test_cfb_day_ahead_board_under_d_is_off_slate_not_partial(tmp_path: Path):
     cfb = payload["sports"][0]
     assert cfb["status"] == "off_slate"
     assert "other_dates" in cfb["mismatch_flag"]
+
+
+def test_cfb_radar_counts_slate_tips_from_prior_folder(tmp_path: Path):
+    """Day-ahead CFB under outputs/D-1 still counts for slate D by start_time."""
+    out = tmp_path / "outputs" / "2026-12-17" / "cfb"
+    out.mkdir(parents=True)
+    (out / "step1_cfb.csv").write_text(
+        "pp_game_id,team,pp_opp_team,start_time\n"
+        "1,FAU,CONN,2026-12-18T11:00:00.000-05:00\n"
+        "1,CONN,FAU,2026-12-18T11:00:00.000-05:00\n"
+        "2,ALA,CIN,2026-12-18T14:30:00.000-05:00\n"
+        "3,BYU,IND,2026-12-18T20:00:00.000-05:00\n"
+        "9,TEX,OSU,2026-12-19T12:00:00.000-05:00\n",
+        encoding="utf-8",
+    )
+    summary = load_pp_board_summary(tmp_path, "2026-12-18", "CFB")
+    assert summary["pp_board_games_found"] == 3
+    assert summary["board_present"] is True
+    assert "2026-12-17" in str(summary["pp_board_path"])
+
+    def getter(url: str) -> dict:
+        return _espn_payload(3)
+
+    payload = run_radar(
+        root=tmp_path,
+        slate="2026-12-18",
+        sports=["CFB"],
+        http_get=getter,
+    )
+    cfb = payload["sports"][0]
+    assert cfb["status"] == "complete"
+    assert cfb["espn_games_expected"] == 3
+    assert cfb["pp_board_games_found"] == 3
 
 
 def test_run_radar_mocked_no_refetch_and_one_call_each(tmp_path: Path):
