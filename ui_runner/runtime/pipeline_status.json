@@ -2,7 +2,7 @@
   "nba": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-18 14:45:38",
+      "modified": "2026-12-18 16:35:05",
       "no_slate": false
     }
   },
@@ -16,7 +16,7 @@
   "nba1q": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-18 14:45:38",
+      "modified": "2026-12-18 16:35:05",
       "no_slate": false
     }
   },
@@ -29,9 +29,9 @@
   },
   "cfb": {
     "slate": {
-      "exists": false,
-      "modified": "",
-      "no_slate": true
+      "exists": true,
+      "modified": "2026-12-18 16:35:05",
+      "no_slate": false
     }
   },
   "nhl": {
@@ -100,7 +100,7 @@
   "combined": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-18 14:45:38",
+      "modified": "2026-12-18 16:35:05",
       "no_slate": false
     }
   }
