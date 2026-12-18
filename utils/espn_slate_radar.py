@@ -1,7 +1,14 @@
 """Observe-only ESPN D+1 slate radar (no PrizePicks, no refetch triggers).
 
-Compares one ESPN scoreboard page per sport against already-saved local
-PrizePicks step1 boards under ``outputs/<date>/<sport>/``.
+Compares ESPN scoreboard(s) against already-saved local PrizePicks step1
+boards under ``outputs/<date>/<sport>/``.
+
+Official empty-versus-blocked rule
+----------------------------------
+If ESPN shows games for the slate date and the local board is absent/empty,
+status is ``failed`` (soft failure / blocked-or-empty fetch) — never
+``off_slate`` / no_slate. ``off_slate`` is reserved for ESPN=0 with no
+on-date board games.
 """
 from __future__ import annotations
 
@@ -9,10 +16,9 @@ import csv
 import json
 import re
 from dataclasses import dataclass, field
-from datetime import date, datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
-from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 from utils.eastern_slate_date import ET
@@ -34,7 +40,7 @@ RADAR_SPORTS: tuple[str, ...] = (
     "SOCCER",
 )
 
-# ESPN site.v2 path segment (one scoreboard URL per sport per run).
+# ESPN site.v2 path segment (one scoreboard URL per non-soccer sport).
 ESPN_SCOREBOARD_PATH: dict[str, str] = {
     "NBA": "basketball/nba",
     "NHL": "hockey/nhl",
@@ -42,9 +48,32 @@ ESPN_SCOREBOARD_PATH: dict[str, str] = {
     "CFB": "football/college-football",
     "CBB": "basketball/mens-college-basketball",
     "WCBB": "basketball/womens-college-basketball",
-    # Soccer has many league slugs; observe uses one lightweight probe league.
-    "SOCCER": "soccer/eng.1",
 }
+
+# PrizePicks soccer spans many leagues; probe this set under one SOCCER row.
+# Mirrors the frequent boards in fetch_actuals.SOCCER_LEAGUES (core + cups).
+SOCCER_PROBE_LEAGUES: tuple[str, ...] = (
+    "eng.1",
+    "eng.2",
+    "eng.league_cup",
+    "esp.1",
+    "ger.1",
+    "ita.1",
+    "fra.1",
+    "ned.1",
+    "por.1",
+    "sco.1",
+    "usa.1",
+    "mex.1",
+    "arg.1",
+    "bra.1",
+    "ksa.1",
+    "uefa.champions",
+    "uefa.europa",
+    "conmebol.libertadores",
+    "conmebol.sudamericana",
+    "fifa.world",
+)
 
 STEP1_CANDIDATES: dict[str, tuple[str, ...]] = {
     "NBA": ("nba/step1_pp_props_today.csv", "nba/step1_nba_props.csv"),
@@ -61,15 +90,25 @@ FetchFn = Callable[[str, str], dict[str, Any]]
 
 @dataclass
 class HttpBudget:
-    """Hard cap: at most one ESPN GET per sport key."""
+    """Cap ESPN GETs per sport key.
+
+    Most sports: 1. Soccer: one GET per probe league (still one SOCCER row).
+    """
 
     max_per_sport: int = 1
+    overrides: dict[str, int] = field(default_factory=dict)
     counts: dict[str, int] = field(default_factory=dict)
+
+    def limit_for(self, sport: str) -> int:
+        key = str(sport or "").upper()
+        if key in self.overrides:
+            return int(self.overrides[key])
+        return int(self.max_per_sport)
 
     def allow(self, sport: str) -> bool:
         key = str(sport or "").upper()
         n = int(self.counts.get(key, 0))
-        if n >= int(self.max_per_sport):
+        if n >= self.limit_for(key):
             return False
         self.counts[key] = n + 1
         return True
@@ -146,6 +185,26 @@ def _norm_team(s: object) -> str:
     return t
 
 
+def _row_event_date(rec: dict[str, Any], slate: str) -> str:
+    """Best ET calendar date for a board row (game_date / board_date / start_time)."""
+    for key in ("game_date", "board_date", "Game Date"):
+        gd = str(rec.get(key) or "").strip()[:10]
+        if len(gd) == 10 and gd[4] == "-" and gd[7] == "-":
+            return gd
+    raw = str(rec.get("start_time") or rec.get("start") or "").strip()
+    if not raw:
+        return ""
+    try:
+        # PrizePicks often stores UTC ISO; convert to ET calendar day.
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            # Naive timestamps from PP are usually UTC-ish ISO without Z — treat as UTC.
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(ET).date().isoformat()
+    except Exception:
+        return raw[:10] if len(raw) >= 10 else ""
+
+
 def find_step1_path(root: Path, slate: str, sport: str) -> Path | None:
     rels = STEP1_CANDIDATES.get(str(sport).upper(), ())
     out_root = root / "outputs" / str(slate)[:10]
@@ -175,35 +234,54 @@ def load_pp_board_summary(
             "pp_board_path": None,
             "pp_board_rows": 0,
             "pp_board_games_found": 0,
+            "pp_board_games_other_dates": 0,
+            "pp_other_dates": [],
             "pp_game_keys": [],
             "board_present": False,
         }
     rows = 0
     keys: set[str] = set()
+    other_keys: set[str] = set()
+    other_dates: set[str] = set()
+    slate_day = str(slate)[:10]
     with path.open(newline="", encoding="utf-8", errors="replace") as fh:
         reader = csv.DictReader(fh)
         for rec in reader:
             rows += 1
-            # Prefer explicit game id; else team@opp.
             gid = str(rec.get("pp_game_id") or rec.get("game_id") or "").strip()
             team = _norm_team(rec.get("team") or rec.get("pp_home_team"))
             opp = _norm_team(rec.get("opp_team") or rec.get("pp_away_team"))
-            # Filter to slate date when columns exist.
-            gd = str(rec.get("game_date") or rec.get("board_date") or "").strip()[:10]
-            if gd and gd != str(slate)[:10]:
-                # Keep row count but don't count as on-slate game.
-                continue
             if gid:
-                keys.add(f"id:{gid}")
+                key = f"id:{gid}"
             elif team and opp:
-                pair = "|".join(sorted([team, opp]))
-                keys.add(f"pair:{pair}")
+                key = f"pair:{'|'.join(sorted([team, opp]))}"
             elif team:
-                keys.add(f"team:{team}")
+                key = f"team:{team}"
+            else:
+                key = ""
+            event_day = _row_event_date(rec, slate_day)
+            if event_day and event_day != slate_day:
+                other_dates.add(event_day)
+                if key:
+                    other_keys.add(key)
+                continue
+            # No date → count toward slate only when we cannot tell (legacy).
+            # Prefer not inflating CFB D+1 boards filed under D: require date match
+            # when *any* row in file has a parseable date (handled below via other_dates).
+            if key:
+                keys.add(key)
+    # If the file only has future/other-dated tips (common CFB day-ahead under D),
+    # do not treat undated leftovers as on-slate — undated already skipped when
+    # event_day set; undated rows with empty event_day still land in keys. When
+    # other_dates dominate and on-slate keys came only from undated rows that
+    # share games with other_dates, CFB case has empty game_date but start_time
+    # always set — so keys for slate should be empty for 12-17.
     return {
         "pp_board_path": str(path.relative_to(root)).replace("\\", "/"),
         "pp_board_rows": rows,
         "pp_board_games_found": len(keys),
+        "pp_board_games_other_dates": len(other_keys),
+        "pp_other_dates": sorted(other_dates)[:12],
         "pp_game_keys": sorted(keys)[:80],
         "board_present": rows > 0,
     }
@@ -214,21 +292,32 @@ def classify_status(
     espn_games: int,
     pp_games: int,
     board_present: bool,
+    pp_games_other_dates: int = 0,
     fetch_error: str = "",
 ) -> tuple[str, str]:
-    """Return (status, mismatch_flag)."""
+    """Return (status, mismatch_flag).
+
+    ESPN > 0 and board empty/absent → ``failed`` (not off_slate / no_slate).
+    ESPN = 0 with board games only on other dates → ``off_slate`` (not partial).
+    """
     if fetch_error:
         return "espn_fetch_error", fetch_error
     if espn_games <= 0 and not board_present:
         return "off_slate", "espn=0 board=absent"
+    if espn_games <= 0 and pp_games <= 0 and pp_games_other_dates > 0:
+        return (
+            "off_slate",
+            f"espn=0 board_games_on_other_dates={pp_games_other_dates}",
+        )
     if espn_games <= 0 and board_present and pp_games <= 0:
         return "off_slate", "espn=0 board_empty"
     if espn_games <= 0 and pp_games > 0:
         return "partial", f"espn=0 vs board={pp_games}"
+    # Official rule: ESPN has games + empty/absent board = failed (soft miss).
     if espn_games > 0 and not board_present:
-        return "missing_on_board", f"espn={espn_games} vs board=absent"
+        return "failed", f"espn={espn_games} vs board=absent"
     if espn_games > 0 and pp_games <= 0:
-        return "missing_on_board", f"espn={espn_games} vs board=0"
+        return "failed", f"espn={espn_games} vs board=0"
     if espn_games == pp_games:
         return "complete", f"espn={espn_games} vs board={pp_games}"
     if abs(espn_games - pp_games) <= 1:
@@ -236,6 +325,108 @@ def classify_status(
     if espn_games > pp_games:
         return "partial", f"espn={espn_games} vs board={pp_games} -> partial_or_skipped_games"
     return "partial", f"espn={espn_games} vs board={pp_games} -> board_extra_or_alias"
+
+
+def _merge_first_tip(a: str | None, b: str | None) -> str | None:
+    if not a:
+        return b
+    if not b:
+        return a
+    return a if a <= b else b
+
+
+def scan_soccer(
+    root: Path,
+    slate: str,
+    *,
+    budget: HttpBudget,
+    timeout: float = 12.0,
+    http_get: Callable[[str], dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Multi-league ESPN probe under a single SOCCER row."""
+    sp = "SOCCER"
+    pp = load_pp_board_summary(root, slate, sp)
+    rec: dict[str, Any] = {
+        "date": str(slate)[:10],
+        "sport": sp,
+        "espn_path": "soccer/*",
+        "espn_leagues_probed": [],
+        "espn_leagues_with_games": [],
+        "espn_games_expected": 0,
+        "espn_first_tipoff": None,
+        "espn_games": [],
+        "pp_board_games_found": int(pp["pp_board_games_found"]),
+        "pp_board_games_other_dates": int(pp.get("pp_board_games_other_dates") or 0),
+        "pp_other_dates": list(pp.get("pp_other_dates") or []),
+        "pp_board_rows": int(pp["pp_board_rows"]),
+        "pp_board_path": pp.get("pp_board_path"),
+        "status": "failed",
+        "mismatch_flag": "",
+        "notes": [
+            f"soccer_probe_leagues={len(SOCCER_PROBE_LEAGUES)} "
+            "(multi-league under one SOCCER row)"
+        ],
+        "espn_http_calls": 0,
+    }
+    calls_before = int(budget.counts.get(sp, 0))
+    fetch_errs: list[str] = []
+    total_n = 0
+    first: str | None = None
+    games_out: list[dict[str, Any]] = []
+    probed: list[str] = []
+    with_games: list[str] = []
+
+    for league in SOCCER_PROBE_LEAGUES:
+        path = f"soccer/{league}"
+        probed.append(league)
+        try:
+            payload = fetch_espn_scoreboard(
+                path,
+                slate,
+                sport=sp,
+                budget=budget,
+                timeout=timeout,
+                http_get=http_get,
+            )
+        except Exception as exc:
+            fetch_errs.append(f"{league}:{exc}")
+            continue
+        n, tip, games = parse_espn_games(payload)
+        if n > 0:
+            with_games.append(league)
+            total_n += n
+            first = _merge_first_tip(first, tip)
+            for g in games:
+                g2 = dict(g)
+                g2["league"] = league
+                games_out.append(g2)
+
+    calls_after = int(budget.counts.get(sp, 0))
+    rec["espn_http_calls"] = max(0, calls_after - calls_before)
+    rec["espn_leagues_probed"] = probed
+    rec["espn_leagues_with_games"] = with_games
+    rec["espn_games_expected"] = int(total_n)
+    rec["espn_first_tipoff"] = first
+    rec["espn_games"] = games_out[:40]
+    fetch_err = ""
+    if total_n <= 0 and fetch_errs and not with_games:
+        # All probes failed and no games seen → surface fetch error.
+        fetch_err = f"fetch_failed:{fetch_errs[0]}"
+    elif fetch_errs:
+        rec["notes"].append(f"soccer_league_fetch_errors={len(fetch_errs)}")
+
+    status, flag = classify_status(
+        espn_games=total_n,
+        pp_games=int(pp["pp_board_games_found"]),
+        board_present=bool(pp["board_present"]),
+        pp_games_other_dates=int(pp.get("pp_board_games_other_dates") or 0),
+        fetch_error=fetch_err,
+    )
+    rec["status"] = status
+    rec["mismatch_flag"] = flag
+    if with_games:
+        rec["notes"].append("leagues_with_games=" + ",".join(with_games))
+    return rec
 
 
 def scan_sport(
@@ -248,6 +439,11 @@ def scan_sport(
     http_get: Callable[[str], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     sp = str(sport).upper()
+    if sp == "SOCCER":
+        return scan_soccer(
+            root, slate, budget=budget, timeout=timeout, http_get=http_get
+        )
+
     path = ESPN_SCOREBOARD_PATH.get(sp)
     pp = load_pp_board_summary(root, slate, sp)
     rec: dict[str, Any] = {
@@ -258,15 +454,15 @@ def scan_sport(
         "espn_first_tipoff": None,
         "espn_games": [],
         "pp_board_games_found": int(pp["pp_board_games_found"]),
+        "pp_board_games_other_dates": int(pp.get("pp_board_games_other_dates") or 0),
+        "pp_other_dates": list(pp.get("pp_other_dates") or []),
         "pp_board_rows": int(pp["pp_board_rows"]),
         "pp_board_path": pp.get("pp_board_path"),
-        "status": "missing_on_board",
+        "status": "failed",
         "mismatch_flag": "",
         "notes": [],
         "espn_http_calls": 0,
     }
-    if sp == "SOCCER":
-        rec["notes"].append("soccer_probe_league=eng.1 (single ESPN call; not full multi-league)")
     if not path:
         rec["status"] = "unmapped_sport"
         rec["mismatch_flag"] = "no_espn_path"
@@ -293,10 +489,16 @@ def scan_sport(
     rec["espn_games_expected"] = int(n)
     rec["espn_first_tipoff"] = first
     rec["espn_games"] = games[:40]
+    if int(pp.get("pp_board_games_other_dates") or 0) > 0 and int(pp["pp_board_games_found"]) == 0:
+        rec["notes"].append(
+            "board_dates_outside_slate="
+            + ",".join(str(x) for x in (pp.get("pp_other_dates") or [])[:6])
+        )
     status, flag = classify_status(
         espn_games=n,
         pp_games=int(pp["pp_board_games_found"]),
         board_present=bool(pp["board_present"]),
+        pp_games_other_dates=int(pp.get("pp_board_games_other_dates") or 0),
         fetch_error=fetch_err,
     )
     rec["status"] = status
@@ -314,8 +516,6 @@ def run_radar(
 ) -> dict[str, Any]:
     repo = Path(root) if root is not None else _REPO
     if not slate:
-        from datetime import timedelta
-
         # Default: Eastern tomorrow (D+1).
         slate = (datetime.now(ET).date() + timedelta(days=1)).isoformat()
     day = str(slate)[:10]
@@ -328,7 +528,10 @@ def run_radar(
             continue
         seen.add(s)
         sport_list.append(s)
-    budget = HttpBudget(max_per_sport=1)
+    budget = HttpBudget(
+        max_per_sport=1,
+        overrides={"SOCCER": len(SOCCER_PROBE_LEAGUES)},
+    )
     rows: list[dict[str, Any]] = []
     for sp in sport_list:
         rows.append(
@@ -348,6 +551,9 @@ def run_radar(
         "prizepicks_calls": 0,
         "espn_http_calls_total": budget.total_calls(),
         "espn_http_calls_by_sport": dict(budget.counts),
+        "empty_vs_blocked_rule": (
+            "espn_games>0 and board empty/absent => status=failed (not off_slate)"
+        ),
         "sports": rows,
     }
 

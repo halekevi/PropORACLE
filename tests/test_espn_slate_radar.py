@@ -7,9 +7,11 @@ from pathlib import Path
 import pytest
 
 from utils.espn_slate_radar import (
+    SOCCER_PROBE_LEAGUES,
     HttpBudget,
     classify_status,
     fetch_espn_scoreboard,
+    load_pp_board_summary,
     parse_espn_games,
     run_radar,
     write_radar_report,
@@ -63,19 +65,64 @@ def test_parse_espn_games_counts_and_first_tip():
     assert len(games) == 3
 
 
-def test_classify_mismatch_flags():
-    assert classify_status(espn_games=11, pp_games=9, board_present=True)[0] == "partial"
-    assert "partial_or_skipped" in classify_status(espn_games=11, pp_games=9, board_present=True)[1]
-    assert classify_status(espn_games=5, pp_games=5, board_present=True)[0] == "complete"
-    assert classify_status(espn_games=4, pp_games=0, board_present=False)[0] == "missing_on_board"
+def test_classify_espn_present_empty_board_is_failed_not_off_slate():
+    """Official rule: ESPN games + empty board => failed (not no_slate)."""
+    assert classify_status(espn_games=8, pp_games=0, board_present=False)[0] == "failed"
+    assert classify_status(espn_games=1, pp_games=0, board_present=True)[0] == "failed"
     assert classify_status(espn_games=0, pp_games=0, board_present=False)[0] == "off_slate"
+    assert (
+        classify_status(
+            espn_games=0,
+            pp_games=0,
+            board_present=True,
+            pp_games_other_dates=26,
+        )[0]
+        == "off_slate"
+    )
+    assert "other_dates" in classify_status(
+        espn_games=0,
+        pp_games=0,
+        board_present=True,
+        pp_games_other_dates=26,
+    )[1]
+    assert classify_status(espn_games=11, pp_games=9, board_present=True)[0] == "partial"
+    assert classify_status(espn_games=5, pp_games=5, board_present=True)[0] == "complete"
+
+
+def test_cfb_day_ahead_board_under_d_is_off_slate_not_partial(tmp_path: Path):
+    """CFB file under outputs/D with only D+1 tips must not look like a mismatch."""
+    out = tmp_path / "outputs" / "2026-12-17" / "cfb"
+    out.mkdir(parents=True)
+    (out / "step1_cfb.csv").write_text(
+        "pp_game_id,team,opp_team,game_date,start_time\n"
+        "1,ALA,OSU,,2026-12-18T17:00:00Z\n"
+        "1,ALA,OSU,,2026-12-18T17:00:00Z\n"
+        "2,UGA,TEX,,2026-12-19T20:00:00Z\n",
+        encoding="utf-8",
+    )
+    summary = load_pp_board_summary(tmp_path, "2026-12-17", "CFB")
+    assert summary["pp_board_rows"] == 3
+    assert summary["pp_board_games_found"] == 0
+    assert summary["pp_board_games_other_dates"] >= 1
+    assert summary["board_present"] is True
+
+    def getter(url: str) -> dict:
+        return _espn_payload(0)
+
+    payload = run_radar(
+        root=tmp_path,
+        slate="2026-12-17",
+        sports=["CFB"],
+        http_get=getter,
+    )
+    cfb = payload["sports"][0]
+    assert cfb["status"] == "off_slate"
+    assert "other_dates" in cfb["mismatch_flag"]
 
 
 def test_run_radar_mocked_no_refetch_and_one_call_each(tmp_path: Path):
-    # Local empty boards → missing_on_board when ESPN has games.
     out = tmp_path / "outputs" / "2026-12-18" / "nba"
     out.mkdir(parents=True)
-    # Tiny empty-ish board file (header only).
     (out / "step1_pp_props_today.csv").write_text(
         "pp_game_id,team,opp_team,game_date\n", encoding="utf-8"
     )
@@ -100,13 +147,42 @@ def test_run_radar_mocked_no_refetch_and_one_call_each(tmp_path: Path):
     assert len(calls) == 2
     nba = next(r for r in payload["sports"] if r["sport"] == "NBA")
     assert nba["espn_games_expected"] == 2
-    assert nba["status"] == "missing_on_board"
+    assert nba["status"] == "failed"
 
     path = write_radar_report(payload, root=tmp_path)
     assert path.is_file()
     saved = json.loads(path.read_text(encoding="utf-8"))
     assert saved["observe_only"] is True
     assert saved["prizepicks_calls"] == 0
+    assert "failed" in str(saved.get("empty_vs_blocked_rule") or "")
+
+
+def test_soccer_probes_multiple_leagues_under_one_row(tmp_path: Path):
+    calls: list[str] = []
+
+    def getter(url: str) -> dict:
+        calls.append(url)
+        if "eng.league_cup" in url:
+            return _espn_payload(1)
+        if "ksa.1" in url:
+            return _espn_payload(2)
+        return _espn_payload(0)
+
+    payload = run_radar(
+        root=tmp_path,
+        slate="2026-12-17",
+        sports=["SOCCER"],
+        http_get=getter,
+    )
+    assert payload["prizepicks_calls"] == 0
+    assert len(calls) == len(SOCCER_PROBE_LEAGUES)
+    assert payload["espn_http_calls_by_sport"]["SOCCER"] == len(SOCCER_PROBE_LEAGUES)
+    soccer = payload["sports"][0]
+    assert soccer["sport"] == "SOCCER"
+    assert soccer["espn_games_expected"] == 3
+    assert "eng.league_cup" in soccer["espn_leagues_with_games"]
+    assert "ksa.1" in soccer["espn_leagues_with_games"]
+    assert soccer["status"] == "failed"  # ESPN games, no local board
 
 
 def test_duplicate_sport_in_list_deduped_to_one_call(tmp_path: Path):

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Observe-only ESPN Tomorrow (D+1) Slate Radar.
 
-ESPN scoreboard only (≤1 call per sport). Compares against local PrizePicks
-step1 boards on disk. Never calls PrizePicks and never triggers refetches.
+ESPN scoreboard only (≤1 call per sport; soccer probes multiple leagues under
+one SOCCER row). Compares against local PrizePicks step1 boards on disk.
+Never calls PrizePicks and never triggers refetches.
+
+Rule: ESPN games + empty/absent board => failed (not off_slate / no_slate).
 """
 from __future__ import annotations
 
