@@ -11,6 +11,10 @@ Windows
 
 Also skips PP when ESPN shows no games that day (fail-open on errors).
 CFB never uses the ESPN empty skip (bowl boards span slate+1 and lag ESPN).
+
+Prior-window ESPN radar refill (data/cache/espn_radar_refill_latest.json):
+  5AM / 945AM force-include sports whose prior report marked radar status=failed
+  (ESPN games + empty board). Partial is never auto-refetched from that list.
 """
 from __future__ import annotations
 
@@ -171,6 +175,28 @@ def _espn_game_count(sport: str, slate: str) -> tuple[int | None, str]:
         return None, f"espn:{exc}"
 
 
+def _load_radar_refill(root: Path, slate: str) -> tuple[list[str], dict[str, Any] | None]:
+    """Prior run's failed-only refill list (same slate). Partial ignored."""
+    path = root / "data" / "cache" / "espn_radar_refill_latest.json"
+    if not path.is_file():
+        return [], None
+    try:
+        body = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return [], None
+    if not isinstance(body, dict):
+        return [], None
+    if str(body.get("slate") or "")[:10] != str(slate)[:10]:
+        return [], body
+    refill = [
+        str(s).upper()
+        for s in (body.get("refill") or body.get("failed") or [])
+        if str(s).strip()
+    ]
+    # Dedupe, preserve order.
+    return list(dict.fromkeys(refill)), body
+
+
 def build_plan(
     *,
     window: str,
@@ -185,15 +211,23 @@ def build_plan(
     skip_fresh: list[str] = []
     skip_no_game: list[str] = []
     notes: list[str] = []
+    radar_refill, radar_body = _load_radar_refill(root, slate)
+    radar_force = set(radar_refill) if win in {"5AM", "945AM"} else set()
 
     for sport in base:
         sp = sport.upper()
+        force = sp in radar_force
         # 5AM: do not re-pull early posters / CFB when day-ahead left rows.
-        if win == "5AM" and sp in _EARLY_FRESH_OK and _fresh_from_day_ahead(root, slate, sp):
+        if (
+            win == "5AM"
+            and sp in _EARLY_FRESH_OK
+            and not force
+            and _fresh_from_day_ahead(root, slate, sp)
+        ):
             skip_fresh.append(sp)
             notes.append(f"{sp}: skip_fresh (day-ahead board present)")
             continue
-        if win == "945AM":
+        if win == "945AM" and not force:
             # Refill only empties / failed — mirror late_fetch RefillOnly.
             path, n = _best_step1(root, slate, sp)
             st = _read_status(root, slate, sp)
@@ -210,7 +244,7 @@ def build_plan(
                     notes.append(f"{sp}: skip_fresh (945 non-empty n={n})")
                     continue
 
-        if not skip_espn and sp in _ESPN_EMPTY_SKIP:
+        if not skip_espn and sp in _ESPN_EMPTY_SKIP and not force:
             count, err = _espn_game_count(sp, slate)
             if count is not None and count == 0 and not err:
                 skip_no_game.append(sp)
@@ -220,6 +254,19 @@ def build_plan(
                 notes.append(f"{sp}: espn_fail_open ({err})")
 
         fetch.append(sp)
+        if force:
+            notes.append(f"{sp}: radar_refill (prior failed)")
+
+    # Sports radar marked failed may sit outside this window's base list
+    # (e.g. NHL after a skipped 9PM → 5AM). Force them onto the fetch allowlist.
+    if radar_force:
+        for sp in radar_refill:
+            if sp not in fetch:
+                fetch.append(sp)
+                notes.append(f"{sp}: radar_refill_extra (not in window base)")
+            # Do not leave a forced sport parked in skip_* lists.
+            skip_fresh[:] = [x for x in skip_fresh if x != sp]
+            skip_no_game[:] = [x for x in skip_no_game if x != sp]
 
     # Pipeline = sports that may run step1–8 this window. Fresh day-ahead boards
     # stay off (no PP and no rebuild) until 945 refill needs them.
@@ -229,6 +276,9 @@ def build_plan(
         skip_window = ["NBA1H", "NBA1Q", "WCBB"]
     elif win == "5AM":
         skip_window = ["NFL", "NHL", "SOCCER", "TENNIS", "GOLF", "MLB", "WNBA"]
+        # Radar refill overrides the usual morning skip_window for those sports.
+        if radar_force:
+            skip_window = [s for s in skip_window if s not in radar_force]
     elif win == "945AM":
         # Rebuild path for fresh boards when step8 is missing (SkipFetch).
         pipeline = list(dict.fromkeys(fetch + skip_fresh))
@@ -241,6 +291,10 @@ def build_plan(
         "skip_fresh": skip_fresh,
         "skip_no_game": skip_no_game,
         "skip_window": skip_window,
+        "radar_refill": list(radar_refill),
+        "radar_refill_from": (
+            str((radar_body or {}).get("from_window") or "") if radar_body else ""
+        ),
         "notes": notes,
         # Env payloads for run_pipeline / late_fetch.
         "env": {

@@ -57,6 +57,10 @@ function Set-SoftPullFetchPlan {
     $env:PROPORACLE_PIPELINE_SPORTS = "$($plan.env.PROPORACLE_PIPELINE_SPORTS)"
 
     Write-Host ("[soft-pull] window={0} fetch=[{1}]" -f $plan.window, $env:PROPORACLE_PP_FETCH_SPORTS) -ForegroundColor Cyan
+    if ($null -ne $plan.radar_refill -and @($plan.radar_refill).Count -gt 0) {
+        $fromWin = if ("$($plan.radar_refill_from)".Trim()) { "$($plan.radar_refill_from)" } else { "?" }
+        Write-Host ("[soft-pull] radar_refill=[{0}] (from {1}; failed only)" -f ($plan.radar_refill -join ","), $fromWin) -ForegroundColor Cyan
+    }
     if (@($plan.skip_fresh).Count -gt 0) {
         Write-Host ("[soft-pull] skip_fresh=[{0}]" -f ($plan.skip_fresh -join ",")) -ForegroundColor DarkGray
     }

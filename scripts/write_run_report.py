@@ -3,6 +3,9 @@
 
 No PrizePicks calls. Reads step1_fetch_status.json, step1 CSV row counts,
 step_timings.jsonl, soft_pull plan, cooldown stamp, and optional publish stamp.
+Also runs the observe-only ESPN slate radar for the same slate and embeds its
+table (complete / partial / failed / off_slate). Failed sports are written as
+the next window's refill list; partial is attention-only (no auto-refetch).
 
   py -3.14 scripts/write_run_report.py --date 2026-12-18 --window 9PM
   -> data/reports/run_report_2026-12-18_9PM.txt
@@ -13,6 +16,7 @@ import argparse
 import csv
 import json
 import re
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -21,6 +25,8 @@ from zoneinfo import ZoneInfo
 
 _ET = ZoneInfo("America/New_York")
 _REPO = Path(__file__).resolve().parents[1]
+if str(_REPO) not in sys.path:
+    sys.path.insert(0, str(_REPO))
 
 # outputs/<date>/<dir> layout used by late_fetch / run_pipeline.
 _SPORT_DIRS: list[tuple[str, str]] = [
@@ -255,6 +261,133 @@ def _publish_mtime(root: Path) -> str:
     return "-"
 
 
+def _run_espn_radar(
+    *,
+    root: Path,
+    slate: str,
+    window: str,
+    skip_radar: bool = False,
+) -> dict[str, Any]:
+    """ESPN-only slate check. Never calls PrizePicks. Fail-open on errors."""
+    empty: dict[str, Any] = {
+        "ok": False,
+        "error": "",
+        "rows": [],
+        "failed": [],
+        "partial": [],
+        "refill": [],
+        "espn_http_calls": 0,
+        "prizepicks_calls": 0,
+        "payload": None,
+    }
+    if skip_radar:
+        empty["error"] = "skipped"
+        return empty
+    try:
+        from utils.espn_slate_radar import run_radar, write_radar_report
+    except Exception as exc:  # noqa: BLE001
+        empty["error"] = f"import:{exc}"
+        return empty
+    try:
+        payload = run_radar(root=root, slate=slate)
+        # Always 0 PP; keep the radar JSON next to other reports.
+        try:
+            write_radar_report(payload, root=root)
+        except OSError as exc:
+            empty["error"] = f"write_radar:{exc}"
+        rows = list(payload.get("sports") or [])
+        failed = [
+            str(r.get("sport") or "").upper()
+            for r in rows
+            if str(r.get("status") or "").lower() == "failed"
+        ]
+        partial = [
+            str(r.get("sport") or "").upper()
+            for r in rows
+            if str(r.get("status") or "").lower() == "partial"
+        ]
+        # Official: only failed (ESPN games, empty board) auto-refills next window.
+        refill = list(dict.fromkeys(failed))
+        out = {
+            "ok": True,
+            "error": empty.get("error") or "",
+            "rows": rows,
+            "failed": failed,
+            "partial": partial,
+            "refill": refill,
+            "espn_http_calls": int(payload.get("espn_http_calls_total") or 0),
+            "prizepicks_calls": int(payload.get("prizepicks_calls") or 0),
+            "payload": payload,
+        }
+        _write_radar_refill(root=root, slate=slate, window=window, radar=out)
+        return out
+    except Exception as exc:  # noqa: BLE001
+        empty["error"] = f"radar:{exc}"
+        return empty
+
+
+def _write_radar_refill(
+    *,
+    root: Path,
+    slate: str,
+    window: str,
+    radar: dict[str, Any],
+) -> Path | None:
+    """Persist failed-only refill list for the next soft-pull window."""
+    win = _normalize_window(window)
+    body = {
+        "slate": str(slate)[:10],
+        "from_window": win,
+        "generated_at": _now_et().isoformat(),
+        "failed": list(radar.get("failed") or []),
+        "partial": list(radar.get("partial") or []),
+        "refill": list(radar.get("refill") or []),
+        "refill_rule": "failed_only (ESPN games + empty board); partial is attention-only",
+        "espn_http_calls": int(radar.get("espn_http_calls") or 0),
+        "prizepicks_calls": int(radar.get("prizepicks_calls") or 0),
+    }
+    try:
+        cache = root / "data" / "cache"
+        reports = root / "data" / "reports"
+        cache.mkdir(parents=True, exist_ok=True)
+        reports.mkdir(parents=True, exist_ok=True)
+        latest = cache / "espn_radar_refill_latest.json"
+        latest.write_text(json.dumps(body, indent=2), encoding="utf-8")
+        stamped = reports / f"espn_radar_refill_{slate}_{win}.json"
+        stamped.write_text(json.dumps(body, indent=2), encoding="utf-8")
+        return latest
+    except OSError:
+        return None
+
+
+def _format_radar_section(radar: dict[str, Any]) -> list[str]:
+    lines = [
+        "espn_slate_radar (ESPN only; prizepicks_calls=0):",
+    ]
+    if not radar.get("ok"):
+        lines.append(f"  (radar unavailable: {radar.get('error') or 'unknown'})")
+        return lines
+    lines.append(
+        f"  espn_calls={radar.get('espn_http_calls')}  "
+        f"refill=[{','.join(radar.get('refill') or []) or '-'}]  "
+        f"partial_attention=[{','.join(radar.get('partial') or []) or '-'}]"
+    )
+    lines.append(
+        f"  {'sport':<8} {'espn':>5} {'board':>6} {'rows':>6}  status  mismatch"
+    )
+    for row in radar.get("rows") or []:
+        lines.append(
+            f"  {str(row.get('sport') or ''):<8} "
+            f"{int(row.get('espn_games_expected') or 0):>5} "
+            f"{int(row.get('pp_board_games_found') or 0):>6} "
+            f"{int(row.get('pp_board_rows') or 0):>6}  "
+            f"{row.get('status')}  {row.get('mismatch_flag')}"
+        )
+    if radar.get("error"):
+        lines.append(f"  note: {radar['error']}")
+    return lines
+
+
 def build_report(
     *,
     root: Path,
@@ -263,6 +396,7 @@ def build_report(
     started: str = "",
     note: str = "",
     exit_code: int | None = None,
+    skip_radar: bool = False,
 ) -> str:
     win = _normalize_window(window)
     now = _now_et()
@@ -270,6 +404,9 @@ def build_report(
 
     soft_skips, plan = _soft_pull_plan(root, slate)
     timings = _load_step_timings(root, win, started or None)
+    radar = _run_espn_radar(
+        root=root, slate=slate, window=win, skip_radar=skip_radar
+    )
 
     lines: list[str] = []
     lines.append(f"PropORACLE run report  slate={slate}  window={win}")
@@ -285,6 +422,10 @@ def build_report(
         fetch = ",".join(plan.get("fetch") or []) or "-"
         lines.append(f"soft_pull_fetch: [{fetch}]")
     lines.append(f"publish_artifact: {_publish_mtime(root)}")
+    lines.append(
+        f"radar_refill_next: [{','.join(radar.get('refill') or []) or '-'}] "
+        f"(failed only; partial is look-only)"
+    )
     lines.append("")
     lines.append(
         f"{'SPORT':<10} {'STATUS':<10} {'ROWS':>6} {'SECS':>7} {'METHOD':<8} REASON"
@@ -375,8 +516,7 @@ def build_report(
             f"{sport:<10} {status:<10} {rows:>6} {secs_s:>7} {method:<8} {code}"
         )
 
-    lines.append("")
-    lines.append("attention:")
+    # Fetch-status attention + radar gaps (failed + partial).
     attn = [
         r
         for r in rows_out
@@ -390,12 +530,31 @@ def build_report(
         }
         or (r[1] == "failed")
     ]
-    if not attn:
-        lines.append("  (none — no failed/blocked/timeout sports)")
+    attn_lines: list[str] = ["attention:"]
+    if not attn and not radar.get("failed") and not radar.get("partial"):
+        attn_lines.append("  (none — no failed/blocked/timeout/radar gaps)")
     else:
         for sport, status, rows, secs_s, method, code in attn:
-            lines.append(f"  {sport}: {code} (status={status} rows={rows} method={method})")
+            attn_lines.append(
+                f"  {sport}: {code} (status={status} rows={rows} method={method})"
+            )
+        for sp in radar.get("failed") or []:
+            attn_lines.append(f"  {sp}: radar_failed (refill next window)")
+        for sp in radar.get("partial") or []:
+            attn_lines.append(f"  {sp}: radar_partial (look only — no auto-refetch)")
 
+    # Attention block at the top (after header metadata), then again before radar.
+    top_at = 0
+    for i, ln in enumerate(lines):
+        if ln.startswith("radar_refill_next:"):
+            top_at = i + 1
+            break
+    for offset, ln in enumerate(attn_lines):
+        lines.insert(top_at + offset, ln)
+    lines.insert(top_at + len(attn_lines), "")
+
+    lines.append("")
+    lines.extend(_format_radar_section(radar))
     lines.append("")
     lines.append(f"report_path: data/reports/run_report_{slate}_{win}.txt")
     return "\n".join(lines) + "\n"
@@ -409,6 +568,11 @@ def main() -> int:
     ap.add_argument("--started", default="", help="ISO start time for this run")
     ap.add_argument("--note", default="", help="Free-text note (abort reason, timeout, …)")
     ap.add_argument("--exit-code", type=int, default=None)
+    ap.add_argument(
+        "--skip-radar",
+        action="store_true",
+        help="Skip ESPN radar (offline tests / no network)",
+    )
     ap.add_argument(
         "--out",
         default="",
@@ -425,6 +589,7 @@ def main() -> int:
         started=args.started,
         note=args.note,
         exit_code=args.exit_code,
+        skip_radar=bool(args.skip_radar),
     )
     out = Path(args.out) if args.out else root / "data" / "reports" / f"run_report_{args.date}_{win}.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
