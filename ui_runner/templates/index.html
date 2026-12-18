@@ -4429,7 +4429,17 @@ function renderSportPicker() {
       const el = document.getElementById("sc-" + id + "-count");
       return el && el.textContent ? el.textContent.replace(" props", "") : "";
     }).filter(Boolean)[0];
-    btn.innerHTML = `${sportPickerIcon(group.id)}<span>${countText ? `${group.label} · ${countText}` : group.label}</span>`;
+    const statusText = visiblePeriods.map(([id]) => {
+      const st = window.HOME_SPORT_STATUS && window.HOME_SPORT_STATUS[id];
+      if (!st || !st.status) return "";
+      if (st.status === "prior_day") return "last night";
+      if (st.status === "missing") return "missing";
+      return "";
+    }).filter(Boolean)[0];
+    const detail = countText || statusText;
+    btn.innerHTML = `${sportPickerIcon(group.id)}<span>${detail ? `${group.label} · ${detail}` : group.label}</span>`;
+    if (statusText === "missing") btn.classList.add("is-missing");
+    if (statusText === "last night") btn.classList.add("is-prior");
     const groupOpen = visiblePeriods.some(([id]) => id === open);
     if (groupOpen) {
       btn.classList.add("active");
