@@ -30,8 +30,15 @@ function Write-DayAheadRunReport {
     $d = if ("$Slate".Trim()) { "$Slate" } elseif ("$SlateDate".Trim()) { "$SlateDate" } else { "" }
     try {
         Write-Host "[DAY-AHEAD] Writing run report..." -ForegroundColor DarkGray
-        & pwsh -NoProfile -File $rr -Date $d -Window "9PM" -RepoRoot $Root `
-            -Started $script:DayAheadStarted -Note $Note -ExitCode $ExitCode | Out-Null
+        # Same-process call — nested pwsh + Out-Null was killed by Stop-Transcript/exit
+        # before run_report_*_9PM.txt could land (2026-12-17).
+        $path = & $rr -Date $d -Window "9PM" -RepoRoot $Root `
+            -Started $script:DayAheadStarted -Note $Note -ExitCode $ExitCode
+        if (-not "$path" -or -not (Test-Path -LiteralPath "$path")) {
+            Write-Host "[DAY-AHEAD] WARN: run report file missing after write" -ForegroundColor Yellow
+        } else {
+            Write-Host "[DAY-AHEAD] Run report OK -> $path" -ForegroundColor DarkGray
+        }
     } catch {
         Write-Host "[DAY-AHEAD] WARN: run report failed: $($_.Exception.Message)" -ForegroundColor Yellow
     }

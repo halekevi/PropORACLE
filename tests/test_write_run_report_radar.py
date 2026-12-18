@@ -74,22 +74,26 @@ def test_run_report_attention_and_refill(tmp_path: Path, monkeypatch):
         "sports": _fake_radar_rows(),
     }
 
-    def fake_run_radar(**kwargs):
-        assert kwargs.get("slate") == "2026-12-18"
-        assert kwargs.get("root") == tmp_path
-        return fake_payload
+    def fake_radar(*, root, slate, window, skip_radar=False):
+        assert str(slate)[:10] == "2026-12-18"
+        assert root == tmp_path
+        failed = ["NHL"]
+        partial = ["CBB"]
+        out = {
+            "ok": True,
+            "error": "",
+            "rows": _fake_radar_rows(),
+            "failed": failed,
+            "partial": partial,
+            "refill": failed,
+            "espn_http_calls": 7,
+            "prizepicks_calls": 0,
+            "payload": fake_payload,
+        }
+        _wrr._write_radar_refill(root=tmp_path, slate="2026-12-18", window="9PM", radar=out)
+        return out
 
-    def fake_write_radar_report(payload, *, root=None):
-        return tmp_path / "data" / "reports" / "espn_slate_radar_2026-12-18.json"
-
-    monkeypatch.setattr(
-        "utils.espn_slate_radar.run_radar", fake_run_radar, raising=False
-    )
-    # Patch via the write_run_report import path used inside _run_espn_radar.
-    import utils.espn_slate_radar as radar_mod
-
-    monkeypatch.setattr(radar_mod, "run_radar", fake_run_radar)
-    monkeypatch.setattr(radar_mod, "write_radar_report", fake_write_radar_report)
+    monkeypatch.setattr(_wrr, "_run_espn_radar", fake_radar)
 
     text = build_report(
         root=tmp_path,
@@ -115,6 +119,28 @@ def test_run_report_attention_and_refill(tmp_path: Path, monkeypatch):
     assert "CBB" not in body["refill"]
     assert body["from_window"] == "9PM"
     assert body["prizepicks_calls"] == 0
+
+
+def test_soft_pull_5am_defers_period_boards_to_945():
+    plan5 = build_plan(
+        window="5AM",
+        slate="2026-12-18",
+        root=_ROOT,
+        skip_espn=True,
+    )
+    assert "NBA1H" not in plan5["fetch"]
+    assert "NBA1Q" not in plan5["fetch"]
+    assert plan5["fetch"][0] == "NBA" or "NBA" in plan5["fetch"]
+    plan945 = build_plan(
+        window="945AM",
+        slate="2026-12-18",
+        root=_ROOT,
+        skip_espn=True,
+    )
+    # Periods are on the 945 candidate list (may still skip_fresh individually).
+    assert "NBA1H" in (
+        plan945["fetch"] + plan945.get("skip_fresh", []) + plan945.get("pipeline", [])
+    ) or "NBA1H" in _spf._WINDOW_BASE["945AM"]
 
 
 def test_soft_pull_5am_consumes_radar_failed_only(tmp_path: Path):

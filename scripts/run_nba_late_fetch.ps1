@@ -46,8 +46,13 @@ function Write-LateFetchRunReport {
     if (-not "$win".Trim()) { $win = "late_fetch" }
     try {
         Write-Host "[LATE_FETCH] Writing run report ($date / $win)..." -ForegroundColor DarkGray
-        & pwsh -NoProfile -File $rr -Date $date -Window $win -RepoRoot $Root `
-            -Started $script:FetchStarted -Note $Note -ExitCode $ExitCode | Out-Null
+        $path = & $rr -Date $date -Window $win -RepoRoot $Root `
+            -Started $script:FetchStarted -Note $Note -ExitCode $ExitCode
+        if (-not "$path" -or -not (Test-Path -LiteralPath "$path")) {
+            Write-Host "[LATE_FETCH] WARN: run report file missing after write" -ForegroundColor Yellow
+        } else {
+            Write-Host "[LATE_FETCH] Run report OK -> $path" -ForegroundColor DarkGray
+        }
     } catch {
         Write-Host "[LATE_FETCH] WARN: run report failed: $($_.Exception.Message)" -ForegroundColor Yellow
     }
@@ -117,8 +122,10 @@ $script:Nba1hBoardStale = $false
 # mangled -RunLabel 945AM → RunLabel=9 via scalar string splat).
 $runLabU = "$RunLabel".Trim().ToUpperInvariant()
 $softWinU = "$($env:PROPORACLE_SOFT_PULL_WINDOW)".Trim().ToUpperInvariant()
+# Lone "9" is the Launch ExtraArgs character-splat of "945AM" (Dec 17 hang).
 $script:RefillOnly = $RefillFailed.IsPresent `
     -or ($runLabU -match '945') `
+    -or ($runLabU -eq '9') `
     -or ($softWinU -match '945') `
     -or ("$($env:PROPORACLE_REFILL_FAILED)".Trim() -eq "1")
 $cooldownPs1 = Join-Path $PSScriptRoot "Test-PrizePicksCooldown.ps1"
@@ -148,7 +155,11 @@ function Test-LateFetchShouldPullSport {
             return $false
         }
     }
-    if ($LeagueId -and (Get-Command Test-PrizePicksLeagueEmptyNow -ErrorAction SilentlyContinue)) {
+    if ($LeagueId -and $PeriodBoard -and (Get-Command Test-PrizePicksPeriodLeagueFetchAllowed -ErrorAction SilentlyContinue)) {
+        if (-not (Test-PrizePicksPeriodLeagueFetchAllowed -LeagueId $LeagueId -SportTag $SportTag)) {
+            return $false
+        }
+    } elseif ($LeagueId -and (Get-Command Test-PrizePicksLeagueEmptyNow -ErrorAction SilentlyContinue)) {
         if (Test-PrizePicksLeagueEmptyNow -LeagueId $LeagueId) {
             Write-Host "[LATE_FETCH] $SportTag SKIP — shared /leagues count=0 (league_id=$LeagueId)" -ForegroundColor DarkGray
             return $false

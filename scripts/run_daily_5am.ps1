@@ -27,8 +27,13 @@ function Write-FiveAmRunReport {
     $d = if ("$Slate".Trim()) { "$Slate" } elseif ("$Today".Trim()) { "$Today" } else { "" }
     try {
         Write-Host "[5AM DAILY] Writing run report..." -ForegroundColor DarkGray
-        & pwsh -NoProfile -File $rr -Date $d -Window "5AM" -RepoRoot $Root `
-            -Started $script:FiveAmStarted -Note $Note -ExitCode $ExitCode | Out-Null
+        $path = & $rr -Date $d -Window "5AM" -RepoRoot $Root `
+            -Started $script:FiveAmStarted -Note $Note -ExitCode $ExitCode
+        if (-not "$path" -or -not (Test-Path -LiteralPath "$path")) {
+            Write-Host "[5AM DAILY] WARN: run report file missing after write" -ForegroundColor Yellow
+        } else {
+            Write-Host "[5AM DAILY] Run report OK -> $path" -ForegroundColor DarkGray
+        }
     } catch {
         Write-Host "[5AM DAILY] WARN: run report failed: $($_.Exception.Message)" -ForegroundColor Yellow
     }

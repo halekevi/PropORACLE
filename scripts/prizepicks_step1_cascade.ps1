@@ -96,29 +96,61 @@ function Test-PrizePicksFetchBlockedNow {
     }
 }
 
+function Get-PrizePicksLeagueCountState {
+    <#
+      Fresh shared /leagues cache lookup for one league id.
+      Returns: has_props | empty | unknown (missing/stale/unreadable/not listed).
+    #>
+    param([Parameter(Mandatory)][string]$LeagueId)
+    $lid = "$LeagueId".Trim()
+    if (-not $lid) { return "unknown" }
+    $repo = if ("$($env:PROPORACLE_REPO)".Trim()) { "$($env:PROPORACLE_REPO)".Trim() } else { Split-Path -Parent $PSScriptRoot }
+    $path = Join-Path $repo "data\cache\pp_league_counts.json"
+    if (-not (Test-Path -LiteralPath $path)) { return "unknown" }
+    try {
+        $payload = Get-Content -LiteralPath $path -Raw -Encoding utf8 | ConvertFrom-Json
+        $saved = [double]($payload.saved_at)
+        if (([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() - $saved) -gt 7200) { return "unknown" }
+        $counts = $payload.counts
+        if ($null -eq $counts) { return "unknown" }
+        $prop = $counts.PSObject.Properties[$lid]
+        if ($null -eq $prop) { return "unknown" }
+        if ([int]$prop.Value -le 0) { return "empty" }
+        return "has_props"
+    } catch {
+        return "unknown"
+    }
+}
+
 function Test-PrizePicksLeagueEmptyNow {
     <#
       True when this window's shared /leagues cache reports projections_count=0
       for the league. Missing/stale cache → $false (fail open, still fetch).
+      Period boards should also call Test-PrizePicksPeriodLeagueFetchAllowed.
     #>
     param([Parameter(Mandatory)][string]$LeagueId)
-    $lid = "$LeagueId".Trim()
-    if (-not $lid) { return $false }
-    $repo = if ("$($env:PROPORACLE_REPO)".Trim()) { "$($env:PROPORACLE_REPO)".Trim() } else { Split-Path -Parent $PSScriptRoot }
-    $path = Join-Path $repo "data\cache\pp_league_counts.json"
-    if (-not (Test-Path -LiteralPath $path)) { return $false }
-    try {
-        $payload = Get-Content -LiteralPath $path -Raw -Encoding utf8 | ConvertFrom-Json
-        $saved = [double]($payload.saved_at)
-        if (([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() - $saved) -gt 7200) { return $false }
-        $counts = $payload.counts
-        if ($null -eq $counts) { return $false }
-        $prop = $counts.PSObject.Properties[$lid]
-        if ($null -eq $prop) { return $false }
-        return ([int]$prop.Value -le 0)
-    } catch {
-        return $false
+    return ((Get-PrizePicksLeagueCountState -LeagueId $LeagueId) -eq "empty")
+}
+
+function Test-PrizePicksPeriodLeagueFetchAllowed {
+    <#
+      Period boards (NBA1H/1Q, CFB1H, …): fail closed when /leagues is missing or
+      stale. Only fetch when the fresh cache shows projections_count > 0.
+      Returns $true to allow the PP fetch; $false to skip.
+    #>
+    param(
+        [Parameter(Mandatory)][string]$LeagueId,
+        [string]$SportTag = ""
+    )
+    $state = Get-PrizePicksLeagueCountState -LeagueId $LeagueId
+    if ($state -eq "has_props") { return $true }
+    $tag = if ("$SportTag".Trim()) { "$SportTag" } else { "period" }
+    if ($state -eq "empty") {
+        Write-Host ("[PP-LEAGUES] SKIP {0} — fresh /leagues count=0 (league_id={1})" -f $tag, $LeagueId) -ForegroundColor DarkGray
+    } else {
+        Write-Host ("[PP-LEAGUES] SKIP {0} — no fresh /leagues count (league_id={1}, state={2}; fail-closed for period boards)" -f $tag, $LeagueId, $state) -ForegroundColor Yellow
     }
+    return $false
 }
 
 function Get-PrizePicksLeagueIdFromArgs {

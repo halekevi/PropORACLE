@@ -1123,6 +1123,24 @@ function Run-NBAPeriodPipeline {
         return $true
     }
 
+    # Empty period boards: skip immediately (no PrizePicks call).
+    $parentNbaStep1 = Join-Path $OutDir "nba\step1_pp_props_today.csv"
+    if ((Get-Command Test-Step1NoSlate -ErrorAction SilentlyContinue) -and (Test-Step1NoSlate -CsvPath $parentNbaStep1 -TargetDate $Date)) {
+        Write-Host "  [NBA-PERIOD] SKIP $tagLower — parent NBA has 0 games on $Date (no pause)" -ForegroundColor DarkGray
+        return $true
+    }
+    # Fail closed when /leagues is missing/stale — do not burn Chrome on thin period boards.
+    if (-not $SkipFetchStep -and "$LeagueId".Trim() -and (Get-Command Test-PrizePicksPeriodLeagueFetchAllowed -ErrorAction SilentlyContinue)) {
+        if (-not (Test-PrizePicksPeriodLeagueFetchAllowed -LeagueId "$LeagueId" -SportTag $tagLower)) {
+            return $true
+        }
+    } elseif (-not $SkipFetchStep -and "$LeagueId".Trim() -and (Get-Command Test-PrizePicksLeagueEmptyNow -ErrorAction SilentlyContinue)) {
+        if (Test-PrizePicksLeagueEmptyNow -LeagueId "$LeagueId") {
+            Write-Host "  [NBA-PERIOD] SKIP $tagLower — shared /leagues count=0 (league_id=$LeagueId, no pause)" -ForegroundColor DarkGray
+            return $true
+        }
+    }
+
     Write-Host ""
     Write-Host ('[ NBA PERIOD PIPELINE: ' + $tagLower + ' ]') -ForegroundColor Magenta
 
@@ -1166,13 +1184,7 @@ function Run-NBAPeriodPipeline {
                 $argList += "--fail-fast"
             }
             Write-Host "        CMD: py -3.14 $($argList -join ' ')" -ForegroundColor DarkGray
-            # Skip empty period boards when this window's /leagues probe already said count=0.
-            if ("$LeagueId".Trim() -and (Get-Command Test-PrizePicksLeagueEmptyNow -ErrorAction SilentlyContinue)) {
-                if (Test-PrizePicksLeagueEmptyNow -LeagueId "$LeagueId") {
-                    Write-Host "      SKIP $tagLower — shared /leagues count=0 (league_id=$LeagueId)" -ForegroundColor DarkGray
-                    return $true
-                }
-            }
+
             if ((Get-Command Test-PrizePicksFetchBlockedNow -ErrorAction SilentlyContinue) -and (Test-PrizePicksFetchBlockedNow)) {
                 Write-Host "      SKIP $tagLower — cooldown/403 abort active" -ForegroundColor Yellow
                 return $true

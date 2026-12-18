@@ -5,9 +5,11 @@ Windows
   9PM  — NFL, NHL, soccer, tennis, NBA (full game) + CFB/CBB when in season.
          Period boards (NBA1H/1Q) and WCBB wait for morning; golf only if ESPN
          has a board.
-  5AM  — NBA periods + WCBB; full NBA / CBB / CFB only if missing/stale.
-         Do not re-pull a fresh day-ahead NBA/CFB/NFL/NHL/soccer/tennis/CBB board.
-  945AM — refill failed/empty only (caller already gates; plan lists candidates).
+  5AM  — Full-game boards first (NBA, then NHL/CBB/CFB/WCBB/soccer when needed).
+         Do not re-pull a fresh day-ahead board. NBA1H/1Q wait for 945 — a period
+         403 must not burn the morning refill list.
+  945AM — refill failed/empty only (caller already gates; plan lists candidates),
+         including late-posting NBA1H/1Q.
 
 Also skips PP when ESPN shows no games that day (fail-open on errors).
 CFB never uses the ESPN empty skip (bowl boards span slate+1 and lag ESPN).
@@ -35,19 +37,20 @@ if str(_REPO) not in sys.path:
 # Sports that may call PrizePicks step1 for each soft-pull window.
 _WINDOW_BASE: dict[str, list[str]] = {
     "9PM": ["NFL", "NHL", "SOCCER", "TENNIS", "NBA", "CFB", "CBB", "GOLF"],
-    "5AM": ["NBA", "NBA1H", "NBA1Q", "CBB", "WCBB", "CFB"],
+    # Order is fetch order: full-game props first; periods are 945-only.
+    "5AM": ["NBA", "NHL", "CBB", "CFB", "WCBB", "SOCCER"],
     "945AM": [
         "NBA",
-        "NBA1H",
-        "NBA1Q",
-        "CBB",
-        "WCBB",
-        "CFB",
-        "NFL",
         "NHL",
+        "CBB",
+        "CFB",
+        "WCBB",
         "SOCCER",
+        "NFL",
         "TENNIS",
         "GOLF",
+        "NBA1H",
+        "NBA1Q",
     ],
 }
 
@@ -275,10 +278,22 @@ def build_plan(
         # Period boards + WCBB usually post after the full-game NBA card.
         skip_window = ["NBA1H", "NBA1Q", "WCBB"]
     elif win == "5AM":
-        skip_window = ["NFL", "NHL", "SOCCER", "TENNIS", "GOLF", "MLB", "WNBA"]
-        # Radar refill overrides the usual morning skip_window for those sports.
+        # Period boards intentionally wait for 945 (403 risk after full-game NBA).
+        skip_window = [
+            "NBA1H",
+            "NBA1Q",
+            "NFL",
+            "TENNIS",
+            "GOLF",
+            "MLB",
+            "WNBA",
+        ]
+        # Radar refill overrides the usual morning skip_window for those sports
+        # (never re-adds NBA1H/1Q here — periods stay 945-only).
         if radar_force:
-            skip_window = [s for s in skip_window if s not in radar_force]
+            skip_window = [
+                s for s in skip_window if s not in radar_force or s in {"NBA1H", "NBA1Q"}
+            ]
     elif win == "945AM":
         # Rebuild path for fresh boards when step8 is missing (SkipFetch).
         pipeline = list(dict.fromkeys(fetch + skip_fresh))
