@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18 09:35:44 UTC",
+  "generated_at": "2026-12-18 14:02:20 UTC",
   "date": "2026-12-18",
   "tennis_date": "2026-12-18",
   "filters": {
@@ -120,7 +120,7 @@
             "p_all_win": 0.535,
             "p_miss_1": 0.0,
             "ev": 0.068,
-            "recommendation": "SKIP",
+            "recommendation": "HOLD",
             "entry_10_to_win_guarantee": 20.0,
             "entry_20_to_win_guarantee": 40.0,
             "audit_all_hit_x": 2.0,
@@ -131,8 +131,7 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          },
-          "empirical_recommendation": "SKIP"
+          }
         }
       ],
       "board_date": "2026-12-18",
@@ -278,7 +277,7 @@
             "p_all_win": 0.444,
             "p_miss_1": 0.0,
             "ev": 0.022,
-            "recommendation": "SKIP",
+            "recommendation": "HOLD",
             "entry_10_to_win_guarantee": 23.0,
             "entry_20_to_win_guarantee": 46.0,
             "audit_all_hit_x": 2.3,
@@ -289,8 +288,7 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          },
-          "empirical_recommendation": "SKIP"
+          }
         }
       ],
       "board_date": "2026-12-18",

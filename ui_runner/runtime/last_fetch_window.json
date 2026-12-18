@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-17",
-  "window": "other",
-  "generated_at": "2026-12-17T12:46:09-05:00",
+  "date": "2026-12-18",
+  "window": "9:45",
+  "generated_at": "2026-12-18T09:45:32-05:00",
   "n_pulls_this_window": 1,
   "n_moved_this_window": 0,
   "n_moved_from_initial": 0,
@@ -9,22 +9,33 @@
   "force_payout": false,
   "rebuild_tickets": false,
   "new_by_sport": {
-    "NBA1Q": {
-      "new_rows": 353,
+    "SOCCER": {
+      "new_rows": 519,
       "new_prop_types": [
         "Assists",
-        "Points",
-        "Rebounds"
+        "Attempted Dribbles",
+        "Clearances",
+        "Crosses",
+        "Fouls",
+        "Goal + Assist",
+        "Goalie Fantasy Score",
+        "Goalie Saves",
+        "Goals",
+        "Outfield Fantasy Score",
+        "Passes Attempted",
+        "Shots",
+        "Shots Assisted",
+        "Shots On Target"
       ]
     }
   },
   "sport_rebuild_triggered": [
-    "NBA1Q"
+    "SOCCER"
   ],
   "sport_rebuild_enabled": [
     "TENNIS"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-12-17T04:51:52-05:00",
-  "initial_fetched_at": "2026-12-14T01:02:36-05:00"
+  "latest_fetched_at": "2026-12-18T08:30:16-05:00",
+  "initial_fetched_at": "2026-12-18T03:57:07-05:00"
 }

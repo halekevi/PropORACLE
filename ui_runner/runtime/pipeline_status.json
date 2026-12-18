@@ -2,7 +2,7 @@
   "nba": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-18 09:35:25",
+      "modified": "2026-12-18 14:45:38",
       "no_slate": false
     }
   },
@@ -15,9 +15,9 @@
   },
   "nba1q": {
     "slate": {
-      "exists": false,
-      "modified": "",
-      "no_slate": true
+      "exists": true,
+      "modified": "2026-12-18 14:45:38",
+      "no_slate": false
     }
   },
   "cbb": {
@@ -100,7 +100,7 @@
   "combined": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-18 09:35:25",
+      "modified": "2026-12-18 14:45:38",
       "no_slate": false
     }
   }
