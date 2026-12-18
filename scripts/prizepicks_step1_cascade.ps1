@@ -1,10 +1,10 @@
-# PrizePicks step1 cascade: HTTP (chrome131) → CDP → Playwright.
+﻿# PrizePicks step1 cascade: HTTP (chrome131) → CDP → Playwright.
 # Dot-source from run_pipeline.ps1 / run_wnba_pipeline.ps1 / parallel jobs.
 # Most reliable path matches MLB: fail-fast HTTP when Chrome 9222 is up, then CDP, then Playwright.
 
 $script:PrizePicksCascadeDir = $PSScriptRoot
 
-# PP fetch slot: single-thread step1 across parallel sport jobs; release before Steps 4–8.
+# PP fetch slot: single-thread step1 across parallel sport jobs; release before Steps 4-8.
 $script:PpFetchStaggerPs1 = Join-Path $PSScriptRoot "pp_fetch_stagger.ps1"
 if ((Test-Path -LiteralPath $script:PpFetchStaggerPs1) -and -not (Get-Command Enter-PropOraclePpFetchSlot -ErrorAction SilentlyContinue)) {
     . $script:PpFetchStaggerPs1
@@ -79,7 +79,7 @@ function Set-PrizePicksFetchAbort {
     param([string]$Reason = "")
     $env:PROPORACLE_PP_FETCH_ABORT = "1"
     if ("$Reason".Trim()) {
-        Write-Host "[PP-ABORT] $Reason — no more PrizePicks pulls this run" -ForegroundColor Yellow
+        Write-Host "[PP-ABORT] $Reason -- no more PrizePicks pulls this run" -ForegroundColor Yellow
     }
 }
 
@@ -152,9 +152,9 @@ function Test-PrizePicksPeriodLeagueFetchAllowed {
     if ($state -eq "has_props") { return $true }
     $tag = if ("$SportTag".Trim()) { "$SportTag" } else { "period" }
     if ($state -eq "empty") {
-        Write-Host ("[PP-LEAGUES] SKIP {0} — fresh /leagues count=0 (league_id={1})" -f $tag, $LeagueId) -ForegroundColor DarkGray
+        Write-Host ("[PP-LEAGUES] SKIP {0} -- fresh /leagues count=0 (league_id={1})" -f $tag, $LeagueId) -ForegroundColor DarkGray
     } else {
-        Write-Host ("[PP-LEAGUES] SKIP {0} — no fresh /leagues count (league_id={1}, state={2}; fail-closed for period boards)" -f $tag, $LeagueId, $state) -ForegroundColor Yellow
+        Write-Host ("[PP-LEAGUES] SKIP {0} -- no fresh /leagues count (league_id={1}, state={2}; fail-closed for period boards)" -f $tag, $LeagueId, $state) -ForegroundColor Yellow
     }
     return $false
 }
@@ -370,7 +370,7 @@ function Repair-WedgedPrizePicksCdp {
                 return $true
             }
         }
-        Write-PP-Safe "CDP HTTP is up but Playwright cannot attach — restarting PrizePicks debug Chrome"
+        Write-PP-Safe "CDP HTTP is up but Playwright cannot attach -- restarting PrizePicks debug Chrome"
         Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" -ErrorAction SilentlyContinue |
             Where-Object { $_.CommandLine -match 'remote-debugging-port=9222|\.pp_browser_profile|chrome_debug' } |
             ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
@@ -414,7 +414,7 @@ function Test-PrizePicksCdpReachable {
         return $true
     }
     $script:PrizePicksCdpWedged = $true
-    Write-PP-Safe "still wedged after Chrome restart — HTTP only (skip Playwright)"
+    Write-PP-Safe "still wedged after Chrome restart -- HTTP only (skip Playwright)"
     return $false
 }
 
@@ -495,7 +495,7 @@ function Invoke-PrizePicksStep1Cascade {
         $env:PROPORACLE_CURL_IMPERSONATE = "chrome131"
     }
 
-    # Hard stop after first 403 / active cooldown — do not keep pulling CFB/tennis/etc.
+    # Hard stop after first 403 / active cooldown -- do not keep pulling CFB/tennis/etc.
     if (Test-PrizePicksFetchBlockedNow) {
         Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel `
             -Reason "skipped_after_403_cooldown" -PipelineDate $PipelineDate -Blocked $true
@@ -513,23 +513,23 @@ function Invoke-PrizePicksStep1Cascade {
 
     $cdpUrl = Get-PrizePicksCdpUrl
     $cdpReachable = Test-PrizePicksCdpReachable -CdpUrl $cdpUrl
-    # Tennis/soccer HTTP almost always 403 — CDP first. After any HTTP 403 we never
+    # Tennis/soccer HTTP almost always 403 -- CDP first. After any HTTP 403 we never
     # fall through to CDP (same session/IP); that used to burn Chrome after the block.
     $httpOnly = $HttpOnly.IsPresent
     $cdpFirst = -not $httpOnly -and $cdpReachable -and ($SportLabel -in @("Tennis", "Soccer"))
     Write-PP "  --> $SportLabel Step 1 - Fetch PrizePicks (HTTP first, then CDP, then Playwright)" "Yellow"
     if ($httpOnly) {
-        Write-PP "      [$SportLabel] HTTP only — CDP/Playwright disabled" "DarkCyan"
+        Write-PP "      [$SportLabel] HTTP only -- CDP/Playwright disabled" "DarkCyan"
         $cdpReachable = $false
     }
     elseif ($cdpFirst) {
-        Write-PP "      [$SportLabel] CDP-first at $cdpUrl — skip HTTP 403" "DarkCyan"
+        Write-PP "      [$SportLabel] CDP-first at $cdpUrl -- skip HTTP 403" "DarkCyan"
     }
     elseif ($cdpReachable) {
         if ($SportLabel -in @("NBA", "NBA1H", "NBA1Q")) {
-            Write-PP "      [$SportLabel] CDP up at $cdpUrl — full HTTP pages (no fail-fast 4-page cap)" "DarkCyan"
+            Write-PP "      [$SportLabel] CDP up at $cdpUrl -- full HTTP pages (no fail-fast 4-page cap)" "DarkCyan"
         } else {
-            Write-PP "      [$SportLabel] CDP up at $cdpUrl — fail-fast HTTP then CDP" "DarkCyan"
+            Write-PP "      [$SportLabel] CDP up at $cdpUrl -- fail-fast HTTP then CDP" "DarkCyan"
         }
     }
 
@@ -553,7 +553,7 @@ function Invoke-PrizePicksStep1Cascade {
         $http = @($HttpArgs)
         $nbaFamily = $SportLabel -in @("NBA", "NBA1H", "NBA1Q")
         # NBA fail-fast caps pagination at 4 pages (~1k rows). A full slate is
-        # one 3k page today, but a 10k night paginates — keep the 20-page pull.
+        # one 3k page today, but a 10k night paginates -- keep the 20-page pull.
         if ($FailFastFlag -and -not $nbaFamily -and ($cdpReachable -or $httpOnly)) {
             if ($http -notcontains $FailFastFlag) { $http += $FailFastFlag }
         }
@@ -574,34 +574,34 @@ function Invoke-PrizePicksStep1Cascade {
             if ($httpBlocked) {
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel `
                     -Reason "http_403_no_cdp_fallback" -PipelineDate $PipelineDate -Blocked $true
-                Write-PP "      [$SportLabel] HTTP 403/DataDome — abort run (no CDP/Playwright)" "Yellow"
+                Write-PP "      [$SportLabel] HTTP 403/DataDome -- abort run (no CDP/Playwright)" "Yellow"
                 return $false
             }
             if (-not $cdpReachable -and $h.reason -in @("empty_file", "missing_file")) {
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status no_slate -SportLabel $SportLabel -Reason $h.reason -PipelineDate $PipelineDate
-                Write-PP "      OK (HTTP, 0 props — no slate)" "DarkGray"
+                Write-PP "      OK (HTTP, 0 props -- no slate)" "DarkGray"
                 return $true
             }
             if ($httpOnly) {
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_$($h.reason)" -PipelineDate $PipelineDate
-                Write-PP "      [$SportLabel] HTTP unhealthy ($($h.reason)) — not falling back to CDP" "Yellow"
+                Write-PP "      [$SportLabel] HTTP unhealthy ($($h.reason)) -- not falling back to CDP" "Yellow"
                 return $false
             }
-            Write-PP "      [$SportLabel] HTTP unhealthy ($($h.reason)) — falling back to CDP" "Yellow"
+            Write-PP "      [$SportLabel] HTTP unhealthy ($($h.reason)) -- falling back to CDP" "Yellow"
         } else {
             $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
             if ($httpBlocked) {
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel `
                     -Reason "http_403_exit_no_cdp_fallback" -PipelineDate $PipelineDate -Blocked $true
-                Write-PP "      [$SportLabel] HTTP 403/DataDome (exit $exit) — abort run (no CDP/Playwright)" "Yellow"
+                Write-PP "      [$SportLabel] HTTP 403/DataDome (exit $exit) -- abort run (no CDP/Playwright)" "Yellow"
                 return $false
             }
             if ($httpOnly) {
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_exit_$exit" -PipelineDate $PipelineDate
-                Write-PP "      [$SportLabel] HTTP failed (exit $exit) — not falling back to CDP" "Yellow"
+                Write-PP "      [$SportLabel] HTTP failed (exit $exit) -- not falling back to CDP" "Yellow"
                 return $false
             }
-            Write-PP "      [$SportLabel] HTTP failed (exit $exit) — falling back to CDP" "Yellow"
+            Write-PP "      [$SportLabel] HTTP failed (exit $exit) -- falling back to CDP" "Yellow"
         }
         }
 
@@ -609,7 +609,7 @@ function Invoke-PrizePicksStep1Cascade {
         if (Test-PrizePicksFetchBlockedNow) {
             Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel `
                 -Reason "skipped_after_403_cooldown" -PipelineDate $PipelineDate -Blocked $true
-            Write-PP "      [$SportLabel] SKIPPED CDP — cooldown/abort active after HTTP" "Yellow"
+            Write-PP "      [$SportLabel] SKIPPED CDP -- cooldown/abort active after HTTP" "Yellow"
             return $false
         }
 
@@ -629,25 +629,25 @@ function Invoke-PrizePicksStep1Cascade {
                 }
                 if (-not $blocked -and $h.reason -in @("empty_file", "missing_file", "date_mismatch")) {
                     Write-Step1FetchStatus -OutputPath $OutputPath -Status no_slate -SportLabel $SportLabel -Reason "cdp_$($h.reason)" -PipelineDate $PipelineDate
-                    Write-PP "      OK (CDP, 0 props — no slate)" "DarkGray"
+                    Write-PP "      OK (CDP, 0 props -- no slate)" "DarkGray"
                     return $true
                 }
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "cdp_$($h.reason)" -PipelineDate $PipelineDate -Blocked $blocked
-                Write-PP "      [$SportLabel] CDP unhealthy ($($h.reason)) — skipping Playwright (protect DataDome)" "Yellow"
+                Write-PP "      [$SportLabel] CDP unhealthy ($($h.reason)) -- skipping Playwright (protect DataDome)" "Yellow"
                 return $false
             }
             Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "cdp_exit_$exit" -PipelineDate $PipelineDate -Blocked $blocked
-            Write-PP "      [$SportLabel] CDP failed (exit $exit) — skipping Playwright (protect DataDome)" "Yellow"
+            Write-PP "      [$SportLabel] CDP failed (exit $exit) -- skipping Playwright (protect DataDome)" "Yellow"
             return $false
         }
 
         if ($script:PrizePicksCdpWedged) {
             Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "cdp_wedged" -PipelineDate $PipelineDate -Blocked $true
-            Write-PP "      [$SportLabel] CDP wedged — not launching Playwright (protect DataDome)" "Yellow"
+            Write-PP "      [$SportLabel] CDP wedged -- not launching Playwright (protect DataDome)" "Yellow"
             return $false
         }
 
-        Write-PP "      CDP not reachable at $cdpUrl — trying Playwright" "Yellow"
+        Write-PP "      CDP not reachable at $cdpUrl -- trying Playwright" "Yellow"
         $pwArgs = @("--playwright") + $base + @($PlaywrightExtraArgs)
         Write-PP "        CMD: py -3.14 -u $ScriptRel $($pwArgs -join ' ')"
         $output = & py -3.14 -u $ScriptRel @pwArgs 2>&1
@@ -664,7 +664,7 @@ function Invoke-PrizePicksStep1Cascade {
             $pwBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|step1 failed')
             if (-not $pwBlocked -and $h.reason -in @("empty_file", "missing_file")) {
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status no_slate -SportLabel $SportLabel -Reason $h.reason -PipelineDate $PipelineDate
-                Write-PP "      OK (0 props — no slate)" "DarkGray"
+                Write-PP "      OK (0 props -- no slate)" "DarkGray"
                 return $true
             }
             Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "playwright_$($h.reason)" -PipelineDate $PipelineDate -Blocked $pwBlocked
@@ -680,7 +680,7 @@ function Invoke-PrizePicksStep1Cascade {
         return $false
     } finally {
         Pop-Location
-        # Release before Steps 4–8 so the next sport can start step1 while rebuild runs.
+        # Release before Steps 4-8 so the next sport can start step1 while rebuild runs.
         if ($heldPpFetchSlot -and (Get-Command Exit-PropOraclePpFetchSlot -ErrorAction SilentlyContinue)) {
             Exit-PropOraclePpFetchSlot -Sport $SportLabel
             Write-PP "      [$SportLabel] PP fetch slot released (rebuild may overlap next wait)" "DarkGray"
