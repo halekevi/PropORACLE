@@ -1,0 +1,16 @@
+---
+description: Keep PowerShell (and scheduled) scripts free of non-ASCII characters
+globs: "**/*.{ps1,psm1}"
+alwaysApply: false
+---
+
+# PowerShell scripts: ASCII only
+
+Windows PowerShell **5.1** often reads `.ps1` as the system ANSI code page when there is no UTF-8 BOM. A UTF-8 em dash (`—`, U+2014) becomes a smart quote and **breaks the parse** (string literals close early). That truncated/broke `run_nba_late_fetch.ps1` and would have failed DayAhead 9PM.
+
+When creating or editing `.ps1` / `.psm1` files:
+
+- Use ASCII only: `--` not `—`, `-` not `–`, `'`/`"` not curly quotes, `...` not `…`.
+- Prefer UTF-8 **with BOM** if the file must stay UTF-8 for other tools.
+- Do not use PowerShell 7-only operators (`??`, `?.`) in scripts the scheduled tasks run under 5.1.
+- After non-trivial edits, run: `py -3.14 scripts/check_scheduled_syntax.py` (also runs in the 8:30 PM preflight and before the overnight grader).

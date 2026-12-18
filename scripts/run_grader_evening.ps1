@@ -99,6 +99,52 @@ else {
 $gradeDate = (Get-Date).AddDays(-1).ToString("yyyy-MM-dd")
 $stampDay = (Get-Date).ToString("yyyy-MM-dd")
 
+# Syntax gate before grader work: same check as 8:30 PM preflight (PS 5.1 parse +
+# Python compile). Alert and stop so a bad edit does not burn the overnight slot.
+$syntaxPy = Join-Path $Root "scripts\check_scheduled_syntax.py"
+if (Test-Path -LiteralPath $syntaxPy) {
+    Write-Host "[EVENING GRADER] Scheduled-syntax check..." -ForegroundColor Cyan
+    $synRaw = & py -3.14 -X utf8 $syntaxPy --root $Root --json 2>&1
+    $synExit = $LASTEXITCODE
+    $synText = ($synRaw | Out-String).Trim()
+    $synReport = $null
+    try { $synReport = $synText | ConvertFrom-Json } catch { }
+    $synOk = if ($synReport) { [bool]$synReport.ok } else { ($synExit -eq 0) }
+    if (-not $synOk) {
+        $failBits = @()
+        if ($synReport -and $synReport.failures) {
+            foreach ($f in @($synReport.failures | Select-Object -First 8)) {
+                $failBits += ("{0} [{1}] {2}" -f $f.path, $f.kind, $f.detail)
+            }
+        }
+        if (-not $failBits) { $failBits += "check_scheduled_syntax exit $synExit" }
+        $alertReason = "Grader preflight: scheduled script parse/compile fail. " + ($failBits -join "; ")
+        if ($alertReason.Length -gt 900) {
+            $alertReason = $alertReason.Substring(0, 880) + "..."
+        }
+        Write-Host "[EVENING GRADER] FAILED: $alertReason" -ForegroundColor Red
+        try {
+            $reasonFile = Join-Path $LogsDir "grader_syntax_preflight_reason.txt"
+            Set-Content -LiteralPath $reasonFile -Value $alertReason -Encoding utf8
+            & py -3.14 -X utf8 -c @"
+import sys
+from pathlib import Path
+sys.path.insert(0, r'$Root')
+from utils.pipeline_alerts import emit_pipeline_alert
+reason = Path(r'$reasonFile').read_text(encoding='utf-8').strip()
+print(emit_pipeline_alert('grader-syntax-preflight', reason, critical=True))
+"@
+        } catch {
+            Write-Host ("[EVENING GRADER] alert error: " + $_.Exception.Message) -ForegroundColor Yellow
+        }
+        try { Stop-Transcript | Out-Null } catch { }
+        exit 1
+    }
+    Write-Host ("[EVENING GRADER] Syntax OK (ps1={0} py={1})" -f $synReport.ps1_checked, $synReport.py_checked) -ForegroundColor DarkGray
+} else {
+    Write-Host "[EVENING GRADER] WARN: check_scheduled_syntax.py missing -- skipping syntax gate" -ForegroundColor Yellow
+}
+
 # A1 historical actuals -- owned overnight so 5AM daily stays on critical path.
 $fetchScript = Join-Path $Root "scripts\fetch_historical_actuals.py"
 $a1StampPath = Join-Path $Root "data\cache\historical_actuals_ok_$stampDay.flag"
