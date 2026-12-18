@@ -2,9 +2,9 @@
 """Soft-pull fetch plan: which sports hit PrizePicks this window.
 
 Windows
-  9PM  — NFL, NHL, soccer, tennis, NBA (full game) + CFB/CBB when in season.
-         Period boards (NBA1H/1Q) and WCBB wait for morning; golf only if ESPN
-         has a board.
+  9PM  -- NFL first (weekend boards post early), then NHL, CBB, CFB, soccer.
+         Tennis/NBA/WCBB/golf after that if the run is still clean. Stop at first
+         403 (cascade abort). Period boards wait for morning.
   5AM  — Full-game boards first (NBA, then NHL/CBB/CFB/WCBB/soccer when needed).
          Do not re-pull a fresh day-ahead board. NBA1H/1Q wait for 945 — a period
          403 must not burn the morning refill list.
@@ -36,8 +36,10 @@ if str(_REPO) not in sys.path:
 
 # Sports that may call PrizePicks step1 for each soft-pull window.
 _WINDOW_BASE: dict[str, list[str]] = {
-    "9PM": ["NFL", "NHL", "SOCCER", "TENNIS", "NBA", "CFB", "CBB", "GOLF"],
-    # Order is fetch order: full-game props first; periods are 945-only.
+    # Order is fetch order. Dec-18 lesson: put weekend NFL first, then overnight
+    # posters; soccer last among the high-value gaps so a 403 does not burn NFL.
+    "9PM": ["NFL", "NHL", "CBB", "CFB", "SOCCER", "TENNIS", "NBA", "WCBB", "GOLF"],
+    # 5AM: full-game props first; periods are 945-only.
     "5AM": ["NBA", "NHL", "CBB", "CFB", "WCBB", "SOCCER"],
     "945AM": [
         "NBA",
