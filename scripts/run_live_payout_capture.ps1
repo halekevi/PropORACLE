@@ -1,4 +1,4 @@
-#requires -Version 7.2
+﻿#requires -Version 7.2
 # ============================================================
 #  Live PrizePicks payout capture (post-ticket step)
 #
@@ -121,7 +121,7 @@ if (-not (Test-Path -LiteralPath $initialFlag) -and (Test-Path -LiteralPath $pay
         if ($null -ne $priorCap.summary) { $priorOk = [int]($priorCap.summary.n_ok) }
         if ($priorOk -gt 0) {
             Set-Content -LiteralPath $initialFlag -Value ("seeded from capture n_ok={0}" -f $priorOk) -Encoding utf8
-            Write-Host "  [PAYOUT] initial scrape already on disk (n_ok=$priorOk) — later runs are changed-only" -ForegroundColor DarkGray
+            Write-Host "  [PAYOUT] initial scrape already on disk (n_ok=$priorOk) -- later runs are changed-only" -ForegroundColor DarkGray
         }
     } catch { }
 }
@@ -196,7 +196,7 @@ function Invoke-PyWithTimeout {
         -RedirectStandardError $stderr
     $finished = $proc.WaitForExit([Math]::Max(1, $TimeoutSec) * 1000)
     if (-not $finished) {
-        Write-Host "  [PAYOUT] TIMEOUT after ${TimeoutSec}s ($Label) — killing scrape so daily can continue" -ForegroundColor Yellow
+        Write-Host "  [PAYOUT] TIMEOUT after ${TimeoutSec}s ($Label) -- killing scrape so daily can continue" -ForegroundColor Yellow
         Stop-ProcessTree -ProcessId $proc.Id
         try { $proc.WaitForExit(5000) | Out-Null } catch { }
         if (Test-Path -LiteralPath $stdout) {
@@ -231,7 +231,7 @@ if (Test-Path -LiteralPath $lockFile) {
         Write-Host "  [PAYOUT] Clearing dead lock (owner PID gone): $lockContent" -ForegroundColor Yellow
         Remove-Item -LiteralPath $lockFile -Force -ErrorAction SilentlyContinue
     } elseif ($lockAge.TotalHours -lt $lockTtlHours -and -not $Force) {
-        Write-Host "  [PAYOUT] SKIP — another capture is running ($lockContent)" -ForegroundColor Yellow
+        Write-Host "  [PAYOUT] SKIP -- another capture is running ($lockContent)" -ForegroundColor Yellow
         Write-Host "  [PAYOUT] Lock age: $([int]$lockAge.TotalMinutes) min (TTL $($lockTtlHours)h). Pass -Force only to clear a dead lock." -ForegroundColor Yellow
         exit 0
     } else {
@@ -314,7 +314,7 @@ except Exception as e:
 
 function Repair-WedgedPrizePicksCdp {
     param([string]$Url)
-    Write-Host "  [PAYOUT] CDP HTTP is up but Playwright handshake is wedged — restarting PrizePicks debug Chrome..." -ForegroundColor Yellow
+    Write-Host "  [PAYOUT] CDP HTTP is up but Playwright handshake is wedged -- restarting PrizePicks debug Chrome..." -ForegroundColor Yellow
     $launch = Join-Path $Root "scripts\launch_prizepicks_chrome_cdp.ps1"
     if (-not (Test-Path -LiteralPath $launch)) {
         Write-Host "  [PAYOUT] ERROR: missing $launch" -ForegroundColor Red
@@ -411,7 +411,7 @@ function Invoke-PayoutVerify {
 
 Write-Host ""
 $payoutMode = if ($Force -or $RescrapeMode -eq "Force") { "MAIN (full re-scrape)" } elseif ($UpdateOnly) { "UPDATE (only-missing)" } elseif ($RescrapeMode -eq "Changed") { "CHANGED (moved lines/types + missing live)" } else { "AUTO (initial Force, then changed-only)" }
-Write-Host "[LIVE PAYOUT] $payoutMode — PrizePicks scrape ($Date) window=$Window" -ForegroundColor Magenta
+Write-Host "[LIVE PAYOUT] $payoutMode -- PrizePicks scrape ($Date) window=$Window" -ForegroundColor Magenta
 if (-not (Test-Path -LiteralPath $payoutScript)) {
     Write-Host "  [PAYOUT] ERROR: collect_payout_data.py missing" -ForegroundColor Red
     Clear-PayoutCaptureLock
@@ -434,7 +434,7 @@ if (-not $cdpUp) {
 # HTTP /json/version can look healthy while Playwright connect_over_cdp hangs (wedged browser target).
 if (-not (Test-PlaywrightCdpAttach -Url $CdpUrl)) {
     if (-not (Repair-WedgedPrizePicksCdp -Url $CdpUrl)) {
-        Write-Host "  [PAYOUT] ERROR: cannot attach Playwright to CDP — abort capture" -ForegroundColor Red
+        Write-Host "  [PAYOUT] ERROR: cannot attach Playwright to CDP -- abort capture" -ForegroundColor Red
         Clear-PayoutCaptureLock
         exit 2
     }
@@ -459,7 +459,7 @@ try {
     } elseif ($doMixGrid -and (Test-Path -LiteralPath $ladderFillOut)) {
         Write-Host "  [PAYOUT-GRID] already ran ladder fill for $Date -- skip" -ForegroundColor DarkGray
     } else {
-        Write-Host "  [PAYOUT] ticket-only mode (generated MAIN/STRONG slips) — mix-grid skipped" -ForegroundColor DarkGray
+        Write-Host "  [PAYOUT] ticket-only mode (generated MAIN/STRONG slips) -- mix-grid skipped" -ForegroundColor DarkGray
     }
 
     if (-not (Test-Path -LiteralPath $TicketsPath)) {
@@ -497,7 +497,7 @@ try {
                 Write-Host ("  [PAYOUT] changed-props={0} missing_live={1} scrape={2} reason={3}" -f `
                     $plan.n_changed_props, $plan.n_missing_live, $plan.n_scrape, $plan.reason) -ForegroundColor DarkGray
                 if ($plan.skip_scrape -eq $true) {
-                    Write-Host "  [PAYOUT] no line/type moves and all slips have live_cdp — skip CDP" -ForegroundColor DarkGray
+                    Write-Host "  [PAYOUT] no line/type moves and all slips have live_cdp -- skip CDP" -ForegroundColor DarkGray
                     $skippedFullCapture = $true
                 }
                 elseif ($plan.ticket_ids) {
@@ -511,7 +511,7 @@ try {
                 $onlyMissingLive = $true
             }
         } else {
-            Write-Host "  [PAYOUT] WARN: plan_payout_rescrape.py missing — missing-live only" -ForegroundColor Yellow
+            Write-Host "  [PAYOUT] WARN: plan_payout_rescrape.py missing -- missing-live only" -ForegroundColor Yellow
             $onlyMissingLive = $true
         }
     }
@@ -519,7 +519,7 @@ try {
         # Auto and no initial flag: this is the day's first ticket scrape.
         $onlyMissingLive = $false
         $doInitialForce = $true
-        Write-Host "  [PAYOUT] first scrape of $Date — full board (then later runs are changed-only)" -ForegroundColor Cyan
+        Write-Host "  [PAYOUT] first scrape of $Date -- full board (then later runs are changed-only)" -ForegroundColor Cyan
     }
     if (-not $Force -and -not $doInitialForce -and -not $ticketIdsFile -and -not $skippedFullCapture -and $onlyMissingLive) {
         try {
@@ -580,7 +580,7 @@ try {
             } catch { }
         }
         if ($capExit -eq 124) {
-            Write-Host "  [PAYOUT] WARN: scrape timed out (exit 124) — continuing daily without blocking" -ForegroundColor Yellow
+            Write-Host "  [PAYOUT] WARN: scrape timed out (exit 124) -- continuing daily without blocking" -ForegroundColor Yellow
             $capExit = 0
         }
 
@@ -627,7 +627,7 @@ try {
                 Write-Host "  [PAYOUT] WARN: live prune failed: $($_.Exception.Message)" -ForegroundColor Yellow
             }
         } elseif ($capExit -eq 0 -and $nOk -le 0) {
-            Write-Host "  [PAYOUT] skip live prune (n_ok=0) — keep dual card" -ForegroundColor DarkGray
+            Write-Host "  [PAYOUT] skip live prune (n_ok=0) -- keep dual card" -ForegroundColor DarkGray
         }
     }
 

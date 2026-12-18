@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   Manual live PrizePicks CDP payout capture (MAIN/STRONG floors).
@@ -59,7 +59,7 @@ if ($branch -ne "main") {
 Write-Host "[PAYOUT CDP] Pulling latest repository (main)..." -ForegroundColor Cyan
 git pull --ff-only origin main 2>&1 | ForEach-Object { Write-Host "    $_" -ForegroundColor DarkGray }
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "[PAYOUT CDP] git pull failed (exit $LASTEXITCODE) — continuing with local tree" -ForegroundColor Yellow
+    Write-Host "[PAYOUT CDP] git pull failed (exit $LASTEXITCODE) -- continuing with local tree" -ForegroundColor Yellow
 }
 
 if (-not $Date) {

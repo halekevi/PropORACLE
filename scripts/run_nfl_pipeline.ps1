@@ -1,4 +1,4 @@
-# NFL Pipeline — aligned with run_pipeline.ps1 NFL job order
+﻿# NFL Pipeline -- aligned with run_pipeline.ps1 NFL job order
 # NFL (PrizePicks 9) and NFLP preseason (44) share this run and the same step8 sheet.
 # step1 → step2_clean → step4_defense → step3_merge → step6 → step7 → step8
 param(
@@ -156,7 +156,7 @@ if ($ok -and $step1Rows -eq 0) {
     exit 0
 }
 if ($ok -and $gameRows -eq 0) {
-    Write-Host "[NFL] No daily slate (NFLSZN-only or empty) — skipping remaining steps."
+    Write-Host "[NFL] No daily slate (NFLSZN-only or empty) -- skipping remaining steps."
     exit 0
 }
 if ($ok -and (Test-Path -LiteralPath $s1)) {

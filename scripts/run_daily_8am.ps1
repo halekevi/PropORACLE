@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   Scheduled 8:00 AM line-move update: git pull main, then mid-day-style refresh.
@@ -25,7 +25,7 @@ try {
 $SkipFlag = Join-Path $SkipFlagDir "skip_8am_$todayEt.flag"
 if (Test-Path -LiteralPath $SkipFlag) {
     $why = (Get-Content -LiteralPath $SkipFlag -ErrorAction SilentlyContinue | Select-Object -First 1)
-    Write-Host "[8AM UPDATE] SKIP — manual refresh already ran today ($why)" -ForegroundColor Yellow
+    Write-Host "[8AM UPDATE] SKIP -- manual refresh already ran today ($why)" -ForegroundColor Yellow
     exit 0
 }
 
@@ -86,7 +86,7 @@ if (-not (Test-Path -LiteralPath $EnsurePull)) {
 & pwsh -NoProfile -File $EnsurePull -RepoRoot $Root -Label "[8AM UPDATE]" -StashMessage ("proporacle-8am-pre-pull-{0:yyyyMMdd_HHmmss}" -f (Get-Date))
 $pullPrepExit = $LASTEXITCODE
 if ($pullPrepExit -eq 2) {
-    Write-Host "[8AM UPDATE] Source conflict reported — retrying publish-artifact repair..." -ForegroundColor Yellow
+    Write-Host "[8AM UPDATE] Source conflict reported -- retrying publish-artifact repair..." -ForegroundColor Yellow
     & pwsh -NoProfile -File $EnsurePull -RepoRoot $Root -Label "[8AM UPDATE]" -SkipPull
     $pullPrepExit = $LASTEXITCODE
 }
@@ -108,7 +108,7 @@ if (Test-Path -LiteralPath $loggedHelper) {
     . $loggedHelper
     $refreshExit = Invoke-LoggedPwsh -File $Refresh -ArgumentList @("-RunLabel", "8AM") -LogPath $childLog -WorkingDirectory $Root
 } else {
-    Write-Host "[8AM UPDATE] WARN: Invoke-LoggedPwsh.ps1 missing — child output may not be logged" -ForegroundColor Yellow
+    Write-Host "[8AM UPDATE] WARN: Invoke-LoggedPwsh.ps1 missing -- child output may not be logged" -ForegroundColor Yellow
     & pwsh -NoProfile -File $Refresh -RunLabel "8AM"
     $refreshExit = $LASTEXITCODE
 }

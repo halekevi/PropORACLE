@@ -1,4 +1,4 @@
-# Safe C: drive cleanup — keeps Android SDK system-images, OneDrive, MongoDB, active Cursor project.
+﻿# Safe C: drive cleanup -- keeps Android SDK system-images, OneDrive, MongoDB, active Cursor project.
 # Target: free space when C: drops below 20 GB (informational) or when invoked manually / from run_daily warning.
 param(
     [int]$TargetFreeGb = 20,
@@ -100,5 +100,5 @@ Write-Host ""
 Write-Host "Estimated freed: ~$([math]::Round($freedMb,1)) MB" -ForegroundColor Cyan
 Write-Host "C: free after cleanup: ${cFreeAfter} GB (target ${TargetFreeGb} GB)" -ForegroundColor Cyan
 if ($cFreeAfter -lt $TargetFreeGb) {
-    Write-Warning "Still below ${TargetFreeGb} GB free — consider manual review (do not delete Android SDK system-images or OneDrive)."
+    Write-Warning "Still below ${TargetFreeGb} GB free -- consider manual review (do not delete Android SDK system-images or OneDrive)."
 }

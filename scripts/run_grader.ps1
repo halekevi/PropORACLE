@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Date = ((Get-Date).AddDays(-1).ToString("yyyy-MM-dd")),
     # After copying to ui_runner/graded_slate/<Date>/, commit and push (for CI/Railway).
     [switch]$PushGradedSlate
@@ -29,7 +29,7 @@ function Get-TennisStep8SearchPaths {
         [string]$BundleDate
     )
     $tennisDir = Join-Path $BundleDir "tennis"
-    # Prefer dated step8 (full match-day slate) over undated tennis/ copies —
+    # Prefer dated step8 (full match-day slate) over undated tennis/ copies --
     # undated files are often a short/stale subset and produce all-VOID grades.
     $paths = @(
         (Join-Path $BundleDir "step8_tennis_direction_clean_$MatchDate.xlsx"),
@@ -308,7 +308,7 @@ function Resolve-FirstExisting {
 }
 
 ## Warn when the resolved workbook is not clearly tied to -Date (static Sports\ copies are a common footgun).
-## CSV slates often omit ISO dates in the filename — skip warning for .csv to avoid noise.
+## CSV slates often omit ISO dates in the filename -- skip warning for .csv to avoid noise.
 function Warn-IfSlateFilenameMissingGradeDate {
     param(
         [string]$ResolvedPath,
@@ -327,7 +327,7 @@ function Warn-IfSlateFilenameMissingGradeDate {
 
 function Push-PropOracleToMainIfOnMain {
     <#
-      Railway serves origin/main. Never `git push origin HEAD` from a feature branch —
+      Railway serves origin/main. Never `git push origin HEAD` from a feature branch --
       that updates the wrong remote ref and leaves production STALE.
     #>
     param(
@@ -356,7 +356,7 @@ if (-not (Test-Path $DateDir)) {
 # CBB/WCBB grade from $CBB_GRADE_RESUME (11/1 opener). Pipeline fetch may start earlier.
 # Re-enable all: set PROPORACLE_GRADER_DISABLED_SPORTS to empty string.
 # Temporarily skip period props: PROPORACLE_GRADER_DISABLED_SPORTS=nba1h,nba1q
-# Optional: fail if slate has zero rows for -Date (set PROPORACLE_GRADER_STRICT_SLATE_DATE=1 — enforced in slate_grader.py).
+# Optional: fail if slate has zero rows for -Date (set PROPORACLE_GRADER_STRICT_SLATE_DATE=1 -- enforced in slate_grader.py).
 # Must match run_pipeline.ps1 $NBA_SEASON_RESUME / WNBA All-Star pause.
 $NBA_SEASON_RESUME = "2026-10-01"
 $CBB_GRADE_RESUME = "2026-11-01"
@@ -466,7 +466,7 @@ if (-not (Test-Path $CombinedTicketGrader)) {
 }
 
 # =============================
-# Step 0 — box DB before grade (NBA/NHL/soccer)
+# Step 0 -- box DB before grade (NBA/NHL/soccer)
 # Comments in step4 already claimed this; the nightly job never called it.
 # =============================
 $boxRefScript = Join-Path $SportsRoot "NBA\scripts\build_boxscore_ref.py"
@@ -487,10 +487,10 @@ if (Test-Path -LiteralPath $boxRefScript) {
     $bfArgs = @($boxRefScript, "--date", $Date, "--backfill", "--days", "3", "--db", $refDb, "--sports") + $bfSports
     & py -3.14 @bfArgs
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "[GRADER] WARN: boxscore backfill exit $LASTEXITCODE — continuing with on-disk DB" -ForegroundColor Yellow
+        Write-Host "[GRADER] WARN: boxscore backfill exit $LASTEXITCODE -- continuing with on-disk DB" -ForegroundColor Yellow
     }
 } else {
-    Write-Host "[GRADER] WARN: $boxRefScript missing — box DB not refreshed" -ForegroundColor Yellow
+    Write-Host "[GRADER] WARN: $boxRefScript missing -- box DB not refreshed" -ForegroundColor Yellow
 }
 
 # =============================
@@ -724,7 +724,7 @@ if (-not (Test-GraderSportDisabled 'nba') -and (Test-Path $ExtractNbaSlateScript
 }
 
 # Full Slate on combined_slate_tickets has the full NBA ticket pool (~1k+ rows). step8 date-filter
-# often leaves only a handful — export NBA rows so Prop Evaluation matches the ticket workbook.
+# often leaves only a handful -- export NBA rows so Prop Evaluation matches the ticket workbook.
 $ExportNbaFullSlateScript = Join-Path $Root "scripts\export_nba_full_slate_for_grader.py"
 $NbaFullSlateForGrade = Join-Path $DateDir "nba_full_slate_for_grade_$Date.xlsx"
 if (-not (Test-GraderSportDisabled 'nba') -and (Test-Path $ExportNbaFullSlateScript) -and (Test-Path $DateDir)) {
@@ -1101,7 +1101,7 @@ if ($NFLSlateFile) {
 # Always re-fetch NFL actuals. Skipping when the file already has afternoon games left
 # Sunday Night Football as NO_ACTUAL forever (SNF tips ~8:20pm ET / often ESPN date+1 UTC).
 if (Test-Path $FetchFootballActualsScript) {
-    Write-Host "[GRADER] NFL actuals — force refresh (includes ESPN day+1 for SNF)" -ForegroundColor Cyan
+    Write-Host "[GRADER] NFL actuals -- force refresh (includes ESPN day+1 for SNF)" -ForegroundColor Cyan
     Run-Py "Fetch NFL Actuals" $Root $FetchFootballActualsScript @(
         "--league", "nfl", "--date", $Date, "--days-back", "0", "--days-forward", "1", "--output", $NFLActuals
     )
@@ -1128,9 +1128,9 @@ if ($CFBSlateFile) {
     Write-Host "[GRADER] CFB slate: $(Split-Path $CFBSlateFile -Leaf)" -ForegroundColor Cyan
 }
 # Always re-fetch CFB actuals. Day-ahead boards often sit under tomorrow's folder while
-# ESPN lists Saturday night tips on yesterday's scoreboard — days-back=1 covers that.
+# ESPN lists Saturday night tips on yesterday's scoreboard -- days-back=1 covers that.
 if (Test-Path $FetchFootballActualsScript) {
-    Write-Host "[GRADER] CFB actuals — force refresh (includes ESPN day-1 for late Sat tips)" -ForegroundColor Cyan
+    Write-Host "[GRADER] CFB actuals -- force refresh (includes ESPN day-1 for late Sat tips)" -ForegroundColor Cyan
     Run-Py "Fetch CFB Actuals" $Root $FetchFootballActualsScript @(
         "--league", "cfb", "--date", $Date, "--days-back", "1", "--days-forward", "0", "--output", $CFBActuals
     )
@@ -1542,7 +1542,7 @@ if (Test-Path $TicketEvalBuilderScript) {
         Write-Host "Skipping main ticket eval (no graded_*.xlsx under outputs\$Date)." -ForegroundColor Yellow
     }
 
-    # High-leg-HR panel — fresh HTML whenever sport graded workbooks exist.
+    # High-leg-HR panel -- fresh HTML whenever sport graded workbooks exist.
     $HighLegJson = Join-Path $Root "ui_runner\data\combined_slate_tickets_high_leg_$Date.json"
     $WinrateXlsx = Join-Path $DateDir "winrate_tickets_$Date.xlsx"
     if ($HasGradedSportSheets -and ((Test-Path $HighLegJson) -or (Test-Path $WinrateXlsx))) {
@@ -1563,7 +1563,7 @@ if (Test-Path $TicketEvalBuilderScript) {
         }
     }
 
-    # Long parlays (5-6 leg): separate grader + eval — does not mix into main 2-4 leg KPIs.
+    # Long parlays (5-6 leg): separate grader + eval -- does not mix into main 2-4 leg KPIs.
     $LongParlayJson = Join-Path $Root "ui_runner\data\combined_slate_tickets_long_parlay_$Date.json"
     $LongParlayTicketsArg = $null
     if (Test-Path $LongParlayJson) {
@@ -1649,7 +1649,7 @@ if (Test-Path $TicketEvalBuilderScript) {
         Write-Host "Skipping high-leg-HR grader (grader or NBA actuals missing)." -ForegroundColor Yellow
     }
 
-    # Win-rate Goblin opt3 shadow (Tier A only) — separate validation track, not production main.
+    # Win-rate Goblin opt3 shadow (Tier A only) -- separate validation track, not production main.
     $Opt3ShadowJson = Join-Path $Root "ui_runner\data\combined_slate_tickets_winrate_goblin_opt3_$Date.json"
     if (Test-Path $Opt3ShadowJson) {
         $TeOpt3Out = Join-Path $TemplatesDir "ticket_eval_winrate_goblin_opt3_$Date.html"
@@ -1678,7 +1678,7 @@ if (Test-Path $TicketEvalBuilderScript) {
         }
     }
 
-    # STRONG Standard HOT shadow — separate validation track, never production main.
+    # STRONG Standard HOT shadow -- separate validation track, never production main.
     $StdStrongShadowJson = Join-Path $Root "ui_runner\data\combined_slate_tickets_strong_standard_$Date.json"
     if (Test-Path $StdStrongShadowJson) {
         $TeStdStrongOut = Join-Path $TemplatesDir "ticket_eval_strong_standard_$Date.html"
@@ -1707,7 +1707,7 @@ if (Test-Path $TicketEvalBuilderScript) {
         }
     }
 
-    # STRONG Mix shadow (Goblin+Standard HOT) — separate validation track, never production main.
+    # STRONG Mix shadow (Goblin+Standard HOT) -- separate validation track, never production main.
     $MixStrongShadowJson = Join-Path $Root "ui_runner\data\combined_slate_tickets_strong_mix_$Date.json"
     if (Test-Path $MixStrongShadowJson) {
         $TeMixStrongOut = Join-Path $TemplatesDir "ticket_eval_strong_mix_$Date.html"
@@ -1732,9 +1732,9 @@ if (Test-Path $TicketEvalBuilderScript) {
         }
     }
 
-    # STRONG Recombo shadow (4-6L from STRONG 2-3L legs) — validation only, never MAIN.
+    # STRONG Recombo shadow (4-6L from STRONG 2-3L legs) -- validation only, never MAIN.
     # Never bake strong_recombo_shadow_latest.json into ticket_eval_strong_recombo_$Date.html
-    # unless its payload "date" matches $Date (that bug cloned Aug-31 slips onto Sep 2–4).
+    # unless its payload "date" matches $Date (that bug cloned Aug-31 slips onto Sep 2-4).
     $RecomboStrongShadowJson = Join-Path $Root "ui_runner\data\combined_slate_tickets_strong_recombo_$Date.json"
     $RecomboStrongShadowLatest = Join-Path $Root "ui_runner\data\strong_recombo_shadow_latest.json"
     if (-not (Test-Path $RecomboStrongShadowJson) -and (Test-Path $RecomboStrongShadowLatest)) {
@@ -1868,7 +1868,7 @@ if (Test-Path $DateDir) {
 }
 
 # =============================
-# Mobile bundle — grades/indexes/rate cards after grader copies
+# Mobile bundle -- grades/indexes/rate cards after grader copies
 # =============================
 # Individual Copy-Item calls above keep dated eval HTML/JSON in mobile/www, but the
 # full bundle (grades_report_dates, slate_display_date, payout cards, tickets bake)
@@ -1879,7 +1879,7 @@ if (Test-Path -LiteralPath $MobileBundleScript) {
     Run-Py "Generate mobile bundle" $Root $MobileBundleScript @()
 }
 else {
-    Write-Host "[GRADER] WARN: generate_mobile_bundle.py missing — mobile/www may lag grades." -ForegroundColor Yellow
+    Write-Host "[GRADER] WARN: generate_mobile_bundle.py missing -- mobile/www may lag grades." -ForegroundColor Yellow
 }
 
 Write-Host ""

@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   Push live tickets/slate JSON to origin/main (Railway + GitHub raw) from the main worktree.

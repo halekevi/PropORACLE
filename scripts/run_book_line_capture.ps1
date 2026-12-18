@@ -29,7 +29,7 @@ New-Item -ItemType Directory -Force -Path $cacheDir | Out-Null
 $offFlag = Join-Path $cacheDir "book_line_capture_off.flag"
 $envOff = "$env:PROPORACLE_BOOK_LINE_CAPTURE"
 if ((Test-Path -LiteralPath $offFlag) -or ($envOff -eq "0") -or ($envOff -eq "false")) {
-    Write-Host "[BOOK-LINES] DISABLED (flag or PROPORACLE_BOOK_LINE_CAPTURE=0) — skip $Date" -ForegroundColor Yellow
+    Write-Host "[BOOK-LINES] DISABLED (flag or PROPORACLE_BOOK_LINE_CAPTURE=0) -- skip $Date" -ForegroundColor Yellow
     exit 0
 }
 
@@ -123,7 +123,7 @@ if (-not $SeedOnly) {
         }
         # Exit 3 is the first 403. The fetcher marks a 12h block; do not call the next league.
         if ($code -eq 3) {
-            Write-Host "[BOOK-LINES] DraftKings 403 — skipping remaining leagues" -ForegroundColor Yellow
+            Write-Host "[BOOK-LINES] DraftKings 403 -- skipping remaining leagues" -ForegroundColor Yellow
             break
         }
     }
@@ -163,5 +163,5 @@ Write-CaptureStamp -Status $status -Extra @{
     archive_exit = $archCode
 }
 
-Write-Host "[BOOK-LINES] done for $Date status=$status (FD=$fdOk UD=$udOk DK=$dkOk) — stays on until ladders complete" -ForegroundColor Green
+Write-Host "[BOOK-LINES] done for $Date status=$status (FD=$fdOk UD=$udOk DK=$dkOk) -- stays on until ladders complete" -ForegroundColor Green
 exit 0

@@ -40,7 +40,7 @@ try {
         exit 0
     }
 } catch {
-    Write-Host "[LADDER-FILL] WARN: gate preflight parse failed — continuing to Python gate" -ForegroundColor DarkYellow
+    Write-Host "[LADDER-FILL] WARN: gate preflight parse failed -- continuing to Python gate" -ForegroundColor DarkYellow
 }
 
 $pyArgs = @("-3.14", "-X", "utf8", (Join-Path $Root "scripts\ladder_fill_capture.py"), "--max-slips", $MaxSlips, "--cdp-url", $CdpUrl)
@@ -67,7 +67,7 @@ if (-not $DryRun -and $branch -eq "main") {
     }
 }
 elseif (-not $DryRun) {
-    Write-Host "[LADDER-FILL] on '$branch' — not pushing (Railway reads main)" -ForegroundColor Yellow
+    Write-Host "[LADDER-FILL] on '$branch' -- not pushing (Railway reads main)" -ForegroundColor Yellow
 }
 
 try { Stop-Transcript | Out-Null } catch { }

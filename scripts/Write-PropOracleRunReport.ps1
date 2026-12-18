@@ -1,4 +1,4 @@
-# Write data/reports/run_report_<date>_<window>.txt from on-disk fetch artifacts.
+﻿# Write data/reports/run_report_<date>_<window>.txt from on-disk fetch artifacts.
 # No PrizePicks calls. Safe to invoke on abort / timeout / success.
 param(
     [string]$Date = "",

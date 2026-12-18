@@ -1,4 +1,4 @@
-# Light PrizePicks Discount / taco watcher (every 30-60 min between fetch windows).
+﻿# Light PrizePicks Discount / taco watcher (every 30-60 min between fetch windows).
 # Skips when a full refresh holds data/cache/refresh.lock.
 # One CDP session, cooldown between leagues. Hidden console OK.
 

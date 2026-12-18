@@ -1,11 +1,11 @@
-#requires -Version 7.2
+﻿#requires -Version 7.2
 <#
 .SYNOPSIS
   Mid-day / iterative rebuild wrapper around run_pipeline.ps1 (faster defaults).
 
 .DESCRIPTION
   Uses fewer ticket-gen starts (default 16 vs AM 64), and defaults to -SkipFetch when a sport
-  flag is set so step2–8 rebuild from existing step1.
+  flag is set so step2-8 rebuild from existing step1.
   Live PrizePicks payout scrape runs after tickets (fingerprint skip if unchanged).
   Pass -SkipLivePayoutCapture for offline rebuilds without CDP.
 
@@ -73,7 +73,7 @@ if ($AllSports -and $sportCount -gt 0) {
     exit 1
 }
 if (-not $CombinedOnly -and -not $AllSports -and $sportCount -eq 0) {
-    Write-Host "No mode set — defaulting to -CombinedOnly (tickets from existing step8s)." -ForegroundColor Yellow
+    Write-Host "No mode set -- defaulting to -CombinedOnly (tickets from existing step8s)." -ForegroundColor Yellow
     $CombinedOnly = $true
 }
 if ($sportCount -gt 1) {

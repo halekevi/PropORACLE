@@ -1,8 +1,8 @@
-#requires -Version 7.2
+﻿#requires -Version 7.2
 <#
 .SYNOPSIS
   Forwarder to the canonical multi-sport pipeline at repo root.
-  Thin forwarder — see repo-root run_pipeline.ps1 for full header and ENTRY POINTS docs.
+  Thin forwarder -- see repo-root run_pipeline.ps1 for full header and ENTRY POINTS docs.
 
 .DESCRIPTION
   Prefer running:  pwsh .\run_pipeline.ps1  from the PropORACLE root.
@@ -16,7 +16,7 @@ if (-not (Test-Path -LiteralPath $Canonical)) {
     Write-Error "Canonical pipeline not found: $Canonical"
     exit 1
 }
-# No param() here — forward all CLI args to the root script unchanged.
+# No param() here -- forward all CLI args to the root script unchanged.
 $psExe = (Get-Process -Id $PID).Path
 & $psExe -NoProfile -File $Canonical @args
 exit $LASTEXITCODE

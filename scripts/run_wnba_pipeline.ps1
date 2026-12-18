@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 #  WNBA PROP PIPELINE  -  Run Script
 #
 #  Usage:
@@ -342,7 +342,7 @@ if (-not $SkipFetch) {
         }
     } elseif ($useBrowserFirst) {
         if ($autoBrowserFirst -and -not $PreferBrowser -and -not $CdpWhenListening -and -not $Cdp -and -not $UsePlaywright) {
-            Write-Host "  [WNBA step1] CDP listening at $cdpDefault — browser-first (skip HTTP 403 stacks)" -ForegroundColor DarkCyan
+            Write-Host "  [WNBA step1] CDP listening at $cdpDefault -- browser-first (skip HTTP 403 stacks)" -ForegroundColor DarkCyan
         }
         if (-not $cdpReachable -and -not $UsePlaywright) {
             Write-Host "  [WNBA step1] WARN: CDP not reachable at $cdpDefault - launch Chrome:" -ForegroundColor Yellow

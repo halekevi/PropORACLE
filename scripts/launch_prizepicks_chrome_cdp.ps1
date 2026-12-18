@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   Launch Google Chrome with remote debugging for PrizePicks (DataDome bypass).
@@ -63,7 +63,7 @@ try {
     $ver = Invoke-RestMethod -Uri "$cdpUrl/json/version" -TimeoutSec 8
     Write-Host "[PP Chrome] CDP ready: $($ver.Browser)" -ForegroundColor Green
 } catch {
-    Write-Host "[PP Chrome] Started Chrome; CDP not responding yet — wait a few seconds." -ForegroundColor Yellow
+    Write-Host "[PP Chrome] Started Chrome; CDP not responding yet -- wait a few seconds." -ForegroundColor Yellow
 }
 
 Write-Host ""

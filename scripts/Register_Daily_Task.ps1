@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 #  Register_Daily_Task.ps1
 #  PropOracle automation scheduler (five PrizePicks fetches a day):
 #   - 9:00 PM  day-ahead fetch + live /tickets for Eastern tomorrow (look / build tickets the night before)
@@ -19,7 +19,7 @@
 # Standalone 11:00 / 15:00 Payout CDP tasks are retired (use refresh path or manual).
 #
 # FD/DK/UD book-line ladder capture (run_book_line_capture.ps1) also runs on those
-# windows soft-fail until ladders are complete — disable with data/cache/book_line_capture_off.flag.
+# windows soft-fail until ladders are complete -- disable with data/cache/book_line_capture_off.flag.
 #
 # Each task opens ONE visible PowerShell console via Launch_Scheduled_OnSecondary.ps1
 # (off the primary/gaming monitor). Do NOT wrap with cmd.exe "start /wait".
@@ -76,10 +76,10 @@ $LegacyTasksToRemove = @(
     # Overnight cluster: tennis-only 3AM and 5AM daily retired; grader moved 1AM → 3AM
     "PropOracle - Tennis Early 3AM",
     "PropOracle - Grader 1AM",
-    # CDP only rides with fetch/refresh — no standalone payout timers
+    # CDP only rides with fetch/refresh -- no standalone payout timers
     "PropOracle - Payout CDP",
     "PropOracle - Payout CDP Update",
-    # Extra overnight graders removed — keep only Grader 3AM
+    # Extra overnight graders removed -- keep only Grader 3AM
     "PropOracle - Grader 7PM",
     "PropOracle - Grader 8PM",
     "PropOracle - Grader 9PM",
@@ -148,7 +148,7 @@ function Register-PropTask {
         -WakeToRun
 
     # Interactive keeps the visible PowerShell windows. "Run whether logged on
-    # or not" (S4U/Password) needs an elevated admin re-register — do that
+    # or not" (S4U/Password) needs an elevated admin re-register -- do that
     # separately; a non-elevated S4U attempt unregisters then fails and drops the task.
     $principal = New-ScheduledTaskPrincipal `
         -UserId $env:USERNAME `
@@ -157,7 +157,7 @@ function Register-PropTask {
 
     $running = Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
     if ($running -and $running.State -eq "Running") {
-        Write-Host "  SKIP re-register (currently Running): $TaskName — will pick up new script on next fire" -ForegroundColor Yellow
+        Write-Host "  SKIP re-register (currently Running): $TaskName -- will pick up new script on next fire" -ForegroundColor Yellow
         return
     }
 
@@ -257,7 +257,7 @@ Register-PropTask `
 Disable-ScheduledTask -TaskName "PropOracle - Refresh 430PM" -ErrorAction SilentlyContinue | Out-Null
 
 # Light injury refresh: no PrizePicks fetch, no full pipeline. Waits for refresh.lock.
-# 6PM injury retired — evening injury pass not needed on the soft-pull schedule.
+# 6PM injury retired -- evening injury pass not needed on the soft-pull schedule.
 foreach ($inj in @(@{ Name = "PropOracle - Injury Refresh 11PM"; At = "23:00"; Win = "11PM" },
                    @{ Name = "PropOracle - Injury Refresh 9AM"; At = "09:00"; Win = "9AM" })) {
     Register-PropTask `
@@ -279,7 +279,7 @@ foreach ($retired in @("PropOracle - MLB Fill 11PM", "PropOracle - MLB Fill 12AM
     }
 }
 
-# Hidden lightweight promo/taco watcher — every 3 hours 6:15 AM → ~6:15 PM (disk-only; no PP calls).
+# Hidden lightweight promo/taco watcher -- every 3 hours 6:15 AM → ~6:15 PM (disk-only; no PP calls).
 # No overnight / early-AM passes (no 12:15/3:15 AM). Does not use Launch_Scheduled_OnSecondary.
 if (Test-Path -LiteralPath $ScriptPromoWatch) {
     $promoName = "PropOracle - Promo Watcher"
@@ -315,18 +315,18 @@ if (Test-Path -LiteralPath $ScriptPromoWatch) {
         -Settings $promoSettings `
         -Principal $promoPrincipal `
         -Force | Out-Null
-    Write-Host "  Registered: $promoName every 3h 06:15–~18:15 (hidden, WakeToRun)" -ForegroundColor DarkGray
+    Write-Host "  Registered: $promoName every 3h 06:15-~18:15 (hidden, WakeToRun)" -ForegroundColor DarkGray
 }
 
-# Windows Update active hours covering 9PM–5AM so WU does not reboot mid-window.
-# Active hours max span is 18h on modern Windows — 21:00 → 15:00 next day covers 9PM–5AM.
+# Windows Update active hours covering 9PM-5AM so WU does not reboot mid-window.
+# Active hours max span is 18h on modern Windows -- 21:00 → 15:00 next day covers 9PM-5AM.
 try {
     $au = "HKLM:\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings"
     if (-not (Test-Path $au)) { New-Item -Path $au -Force | Out-Null }
     New-ItemProperty -Path $au -Name "IsActiveHoursEnabled" -PropertyType DWord -Value 1 -Force | Out-Null
     New-ItemProperty -Path $au -Name "ActiveHoursStart" -PropertyType DWord -Value 21 -Force | Out-Null
     New-ItemProperty -Path $au -Name "ActiveHoursEnd" -PropertyType DWord -Value 15 -Force | Out-Null
-    Write-Host "  Windows Update active hours set 21:00–15:00 (covers 9PM–5AM window)" -ForegroundColor DarkGray
+    Write-Host "  Windows Update active hours set 21:00-15:00 (covers 9PM-5AM window)" -ForegroundColor DarkGray
 } catch {
     Write-Host "  WARN: could not set WU active hours (need admin?): $($_.Exception.Message)" -ForegroundColor Yellow
 }
@@ -342,13 +342,13 @@ Write-Host "  - PropOracle - Ladder Fill (2PM only after original/Standard line 
 Write-Host "  - PropOracle - Refresh 945AM (late-morning board/line catch-up + publish)"
 Write-Host "  - PropOracle - Refresh 1030AM / 430PM (optional; often Disabled)"
 Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM (no PP fetch; 6PM retired)"
-Write-Host "  - PropOracle - Promo Watcher (every 3h 6:15 AM–6:15 PM, hidden; Discount/taco first-seen alert)"
+Write-Host "  - PropOracle - Promo Watcher (every 3h 6:15 AM-6:15 PM, hidden; Discount/taco first-seen alert)"
 Write-Host ""
 Write-Host "CDP payout scrape: still on day-ahead / 3:45 daily path; Goblin ladder fill: 2PM only." -ForegroundColor Yellow
 Write-Host "Injuries: also runs inside 5AM daily + each refresh (10:30 / 4:30). OUT hard-drops from tickets." -ForegroundColor Yellow
 Write-Host "Promo watcher: scans live leagues for flash_sale/is_promo; skips during refresh.lock; 4s cooldown between boards." -ForegroundColor Yellow
 Write-Host "8:30 PM preflight: ntfy critical when publish-path code is dirty (same guard as Publish-LiveSite tree-check)." -ForegroundColor Yellow
-Write-Host "Removed: Tennis Early 3AM, Grader 1AM (now Grader 3AM), Daily 8AM, Payout CDP 11AM/3PM, extra graders 7PM–12AM" -ForegroundColor Yellow
+Write-Host "Removed: Tennis Early 3AM, Grader 1AM (now Grader 3AM), Daily 8AM, Payout CDP 11AM/3PM, extra graders 7PM-12AM" -ForegroundColor Yellow
 Write-Host ""
 Write-Host "Quick checks:"
 Write-Host "  Get-ScheduledTask | Where-Object TaskName -like 'PropOracle -*' | Select-Object TaskName, State"

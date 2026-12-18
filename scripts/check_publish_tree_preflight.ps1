@@ -88,12 +88,12 @@ try {
 }
 
 if ($ok) {
-    Write-Log "OK — $reason"
+    Write-Log "OK -- $reason"
     Write-Log "Publish-tree preflight DONE (clean)"
     exit 0
 }
 
-Write-Log "DIRTY — $reason"
+Write-Log "DIRTY -- $reason"
 Write-Host ""
 Write-Host "Publish-path files are dirty. Commit or stash them before 9 PM or Publish-LiveSite will refuse the card." -ForegroundColor Red
 foreach ($d in $dirty) { Write-Host "  $d" -ForegroundColor Yellow }

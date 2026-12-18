@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   Scheduled 1:00 AM overnight update: fetch, change-check vs 9PM, conditional rebuild, publish.
@@ -81,7 +81,7 @@ if (-not (Test-Path -LiteralPath $EnsurePull)) {
 & pwsh -NoProfile -File $EnsurePull -RepoRoot $Root -Label "[1AM DAILY]" -StashMessage ("proporacle-1am-pre-pull-{0:yyyyMMdd_HHmmss}" -f (Get-Date))
 $pullPrepExit = $LASTEXITCODE
 if ($pullPrepExit -eq 2) {
-    Write-Host "[1AM DAILY] Source conflict reported — retrying publish-artifact repair..." -ForegroundColor Yellow
+    Write-Host "[1AM DAILY] Source conflict reported -- retrying publish-artifact repair..." -ForegroundColor Yellow
     & pwsh -NoProfile -File $EnsurePull -RepoRoot $Root -Label "[1AM DAILY]" -SkipPull
     $pullPrepExit = $LASTEXITCODE
 }
@@ -123,7 +123,7 @@ if (Test-Path -LiteralPath $loggedHelper) {
     . $loggedHelper
     $dailyExit = Invoke-LoggedPwsh -File $LateFetch -ArgumentList $lateArgs -LogPath $childLog -WorkingDirectory $Root
 } else {
-    Write-Host "[1AM DAILY] WARN: Invoke-LoggedPwsh.ps1 missing — child output may not be logged" -ForegroundColor Yellow
+    Write-Host "[1AM DAILY] WARN: Invoke-LoggedPwsh.ps1 missing -- child output may not be logged" -ForegroundColor Yellow
     & pwsh -NoProfile -File $LateFetch @lateArgs
     $dailyExit = $LASTEXITCODE
 }
@@ -158,7 +158,7 @@ if (Test-Path -LiteralPath $Health) {
     Write-Host "[1AM DAILY] Writing health stamp (empty no_slate is OK at 1AM; 5AM keeps updating)..." -ForegroundColor Cyan
     & pwsh -NoProfile -File $Health -RepoRoot $Root -Label "1AM"
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "[1AM DAILY] Health stamp not green (exit $LASTEXITCODE) — continuing; later windows update" -ForegroundColor Yellow
+        Write-Host "[1AM DAILY] Health stamp not green (exit $LASTEXITCODE) -- continuing; later windows update" -ForegroundColor Yellow
     }
 }
 else {
@@ -184,7 +184,7 @@ if ($rebuildTickets -and (Test-Path -LiteralPath $goblin70)) {
     }
 }
 elseif (-not $rebuildTickets) {
-    Write-Host "[1AM DAILY] Lines/props unchanged vs 9PM — skipped ticket rebuild" -ForegroundColor DarkGray
+    Write-Host "[1AM DAILY] Lines/props unchanged vs 9PM -- skipped ticket rebuild" -ForegroundColor DarkGray
 }
 
 $bookLines = Join-Path $Root "scripts\run_book_line_capture.ps1"
@@ -225,17 +225,17 @@ else {
 }
 
 if ($dailyExit -ne 0) {
-    Write-Host "[1AM DAILY] late_fetch failed (exit $dailyExit) — publish still attempted" -ForegroundColor Red
+    Write-Host "[1AM DAILY] late_fetch failed (exit $dailyExit) -- publish still attempted" -ForegroundColor Red
     try { Stop-Transcript | Out-Null } catch { }
     exit $dailyExit
 }
 
 $AssertFresh = Join-Path $Root "scripts\Assert-ActiveSportsFresh.ps1"
 if (Test-Path -LiteralPath $AssertFresh) {
-    Write-Host "[1AM DAILY] Asserting active sports FRESH (soft — no_slate expected overnight)..." -ForegroundColor Cyan
+    Write-Host "[1AM DAILY] Asserting active sports FRESH (soft -- no_slate expected overnight)..." -ForegroundColor Cyan
     & pwsh -NoProfile -File $AssertFresh -RepoRoot $Root -Today $Today -JsonOut (Join-Path $Root "logs\LAST_ACTIVE_SPORTS_FRESH.json")
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "[1AM DAILY] Freshness not all-green (exit $LASTEXITCODE) — not failing 1AM; 8AM re-checks" -ForegroundColor Yellow
+        Write-Host "[1AM DAILY] Freshness not all-green (exit $LASTEXITCODE) -- not failing 1AM; 8AM re-checks" -ForegroundColor Yellow
     }
 }
 

@@ -40,7 +40,7 @@ $PyArgs = @("-3.14", "-X", "utf8")
 
 # Soft-pull schedule: 6PM injury pass retired (9AM + 11PM remain).
 if ("$Window".Trim().ToUpper() -eq "6PM") {
-    Write-Host "[injury] 6PM window retired — skipping (exit 0)"
+    Write-Host "[injury] 6PM window retired -- skipping (exit 0)"
     exit 0
 }
 

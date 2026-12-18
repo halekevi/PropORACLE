@@ -3,7 +3,7 @@
 #   . .\scripts\Apply-SoftPullFetchPlan.ps1
 #   Set-SoftPullFetchPlan -Window 9PM -Date 2026-12-18 -RepoRoot $Root
 #
-# Or run as script (still sets env in the child only — prefer the function).
+# Or run as script (still sets env in the child only -- prefer the function).
 param(
     [string]$Window = "",
     [string]$Date = "",
@@ -31,7 +31,7 @@ function Set-SoftPullFetchPlan {
 
     $planPy = Join-Path $RepoRoot "scripts\soft_pull_fetch_plan.py"
     if (-not (Test-Path -LiteralPath $planPy)) {
-        Write-Host "[soft-pull] WARN: soft_pull_fetch_plan.py missing — full fetch list" -ForegroundColor Yellow
+        Write-Host "[soft-pull] WARN: soft_pull_fetch_plan.py missing -- full fetch list" -ForegroundColor Yellow
         return $false
     }
 
@@ -41,14 +41,14 @@ function Set-SoftPullFetchPlan {
 
     $null = & py @pyArgs 2>&1
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $jsonOut)) {
-        Write-Host "[soft-pull] WARN: plan failed — leaving fetch list unrestricted" -ForegroundColor Yellow
+        Write-Host "[soft-pull] WARN: plan failed -- leaving fetch list unrestricted" -ForegroundColor Yellow
         return $false
     }
 
     try {
         $plan = Get-Content -LiteralPath $jsonOut -Raw -Encoding utf8 | ConvertFrom-Json
     } catch {
-        Write-Host "[soft-pull] WARN: plan JSON parse failed — unrestricted" -ForegroundColor Yellow
+        Write-Host "[soft-pull] WARN: plan JSON parse failed -- unrestricted" -ForegroundColor Yellow
         return $false
     }
 

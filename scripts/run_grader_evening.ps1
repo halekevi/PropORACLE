@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
   Overnight grader (1AM) via Register_Daily_Task.ps1.
 
@@ -74,7 +74,7 @@ if (Test-Path -LiteralPath $EnsurePull) {
     & pwsh -NoProfile -File $EnsurePull -RepoRoot $Root -Label "[EVENING GRADER]" -StashMessage ("proporacle-grader-pre-pull-{0:yyyyMMdd_HHmmss}" -f (Get-Date))
     $pullPrepExit = $LASTEXITCODE
     if ($pullPrepExit -eq 2) {
-        Write-Host "[EVENING GRADER] Source conflict reported — retrying publish-artifact repair..." -ForegroundColor Yellow
+        Write-Host "[EVENING GRADER] Source conflict reported -- retrying publish-artifact repair..." -ForegroundColor Yellow
         & pwsh -NoProfile -File $EnsurePull -RepoRoot $Root -Label "[EVENING GRADER]" -SkipPull
         $pullPrepExit = $LASTEXITCODE
     }
@@ -99,7 +99,7 @@ else {
 $gradeDate = (Get-Date).AddDays(-1).ToString("yyyy-MM-dd")
 $stampDay = (Get-Date).ToString("yyyy-MM-dd")
 
-# A1 historical actuals — owned overnight so 5AM daily stays on critical path.
+# A1 historical actuals -- owned overnight so 5AM daily stays on critical path.
 $fetchScript = Join-Path $Root "scripts\fetch_historical_actuals.py"
 $a1StampPath = Join-Path $Root "data\cache\historical_actuals_ok_$stampDay.flag"
 if (Test-Path -LiteralPath $fetchScript) {
@@ -112,11 +112,11 @@ if (Test-Path -LiteralPath $fetchScript) {
         $waitSec = [Math]::Max(60, $A1TimeoutMinutes * 60)
         $a1Finished = $a1Proc.WaitForExit($waitSec * 1000)
         if (-not $a1Finished) {
-            Write-Host "[EVENING GRADER] A1 WARN: timeout ${A1TimeoutMinutes}m — continuing to grader" -ForegroundColor Yellow
+            Write-Host "[EVENING GRADER] A1 WARN: timeout ${A1TimeoutMinutes}m -- continuing to grader" -ForegroundColor Yellow
             try { Stop-Process -Id $a1Proc.Id -Force -ErrorAction SilentlyContinue } catch { }
         }
         elseif ($a1Proc.ExitCode -ne 0) {
-            Write-Host "[EVENING GRADER] A1 WARN: exit $($a1Proc.ExitCode) — continuing to grader" -ForegroundColor Yellow
+            Write-Host "[EVENING GRADER] A1 WARN: exit $($a1Proc.ExitCode) -- continuing to grader" -ForegroundColor Yellow
         }
         else {
             Write-Host "[EVENING GRADER] A1 OK" -ForegroundColor Green
@@ -142,11 +142,11 @@ else {
 }
 
 Write-Host "[EVENING GRADER] Running run_grader.ps1 -Date $gradeDate" -ForegroundColor Cyan
-# Stay in this console — do not spawn a nested pwsh (loses transcript + exit clarity).
+# Stay in this console -- do not spawn a nested pwsh (loses transcript + exit clarity).
 & $Grader -Date $gradeDate
 $graderExit = $LASTEXITCODE
 if ($graderExit -ne 0) {
-    Write-Host "[EVENING GRADER] run_grader failed (exit $graderExit) — still running catch-up" -ForegroundColor Red
+    Write-Host "[EVENING GRADER] run_grader failed (exit $graderExit) -- still running catch-up" -ForegroundColor Red
 }
 
 # Catch-up: a failed night (smoke import, pull conflict, crash) must not leave a hole in /income.
@@ -155,7 +155,7 @@ for ($i = 2; $i -le ($CatchUpDays + 1); $i++) {
     $okFlag = Join-Path $Root "data\cache\grader_ok_$d.flag"
     if (Test-Path -LiteralPath $okFlag) { continue }
     if (-not (Test-Path -LiteralPath (Join-Path $Root "outputs\$d"))) { continue }
-    Write-Host "[EVENING GRADER] Catch-up: no grader_ok stamp for $d — running run_grader.ps1 -Date $d" -ForegroundColor Yellow
+    Write-Host "[EVENING GRADER] Catch-up: no grader_ok stamp for $d -- running run_grader.ps1 -Date $d" -ForegroundColor Yellow
     & $Grader -Date $d
     if ($LASTEXITCODE -ne 0) {
         Write-Host "[EVENING GRADER] Catch-up $d failed (exit $LASTEXITCODE)" -ForegroundColor Red

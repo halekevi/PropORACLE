@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   Run a pwsh -File child and capture stdout/stderr to a log (and the host).
@@ -78,7 +78,7 @@ function Invoke-LoggedPwsh {
     $null = $proc.Handle
     $finished = $proc.WaitForExit([Math]::Max(1000, $TimeoutSeconds * 1000))
     if (-not $finished) {
-        Write-Host ("[logged] TIMEOUT after {0}s — killing child PID {1}" -f $TimeoutSeconds, $proc.Id) -ForegroundColor Red
+        Write-Host ("[logged] TIMEOUT after {0}s -- killing child PID {1}" -f $TimeoutSeconds, $proc.Id) -ForegroundColor Red
         try { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue } catch { }
         # Best-effort: stop direct children (pipeline / hung step1) so refresh.lock can clear.
         try {

@@ -1,4 +1,4 @@
-#requires -Version 7.2
+﻿#requires -Version 7.2
 <#
 .SYNOPSIS
   Daily PropOracle run: grade yesterday, archive dated outputs, run today's full pipeline, combined slate, git push.
@@ -54,7 +54,7 @@ param(
     [string]$TicketModelMode = "",
     [double]$TicketModelWeight = 0.35,
     [int]$TicketModelTopN = 10,
-    # When set, run STEP D1 ticket-model dataset/train/eval (default off — use on retrain days).
+    # When set, run STEP D1 ticket-model dataset/train/eval (default off -- use on retrain days).
     [switch]$RunTicketModels,
     # Legacy alias: live CDP runs after STEP E publish when not skipped (exact live_cdp required).
     [switch]$RunLivePayout,
@@ -242,12 +242,12 @@ function Invoke-DailyDiskPreflight {
     Write-Host ("[preflight] C:={0} GB  {1}:={2} GB" -f $cFree, $repoLetter, $repoFree) -ForegroundColor DarkGray
 
     if ($null -eq $cFree) {
-        Write-Log "Preflight disk: WARN — could not read C: free space (not treating as 0 GB)"
-        Write-Warning "Could not read C: free space — continuing (repo drive ${repoFree} GB)"
+        Write-Log "Preflight disk: WARN -- could not read C: free space (not treating as 0 GB)"
+        Write-Warning "Could not read C: free space -- continuing (repo drive ${repoFree} GB)"
     }
     elseif ($cFree -lt 10) {
-        Write-Log "Preflight disk: C: only ${cFree} GB — considering cleanup"
-        Write-Warning "C: drive has only ${cFree} GB free — daily run may fail on xlsx writes"
+        Write-Log "Preflight disk: C: only ${cFree} GB -- considering cleanup"
+        Write-Warning "C: drive has only ${cFree} GB free -- daily run may fail on xlsx writes"
         $cleanup = Join-Path $Root "scripts\cleanup_c_drive.ps1"
         if ($cFree -lt 5 -and (Test-Path -LiteralPath $cleanup)) {
             Write-Log "Preflight disk: running cleanup_c_drive.ps1"
@@ -268,20 +268,20 @@ function Invoke-DailyDiskPreflight {
         $env:TEMP = $tmpPath
         $env:TMP = $tmpPath
         Write-Log "Preflight disk: Python TEMP redirected to $tmpPath"
-        Write-Warning "C: low/unknown — Python temp redirected to $tmpPath"
+        Write-Warning "C: low/unknown -- Python temp redirected to $tmpPath"
     }
 
     $cCritical = ($null -ne $cFree -and $cFree -lt 2)
     $repoOk = ($null -ne $repoFree -and $repoFree -ge 5)
     if ($cCritical -and -not $repoOk) {
-        $msg = "C: drive critically low (${cFree} GB) and repo drive ${repoLetter}: ${repoFree} GB — aborting daily run"
-        Write-Log "Preflight disk: ABORT — $msg"
+        $msg = "C: drive critically low (${cFree} GB) and repo drive ${repoLetter}: ${repoFree} GB -- aborting daily run"
+        Write-Log "Preflight disk: ABORT -- $msg"
         Write-Error $msg
         exit 1
     }
     if ($cCritical -and $repoOk) {
-        Write-Log "Preflight disk: C: ${cFree} GB is below 2 GB, but ${repoLetter}: has ${repoFree} GB — continuing with repo TEMP"
-        Write-Warning "C: ${cFree} GB — not aborting because repo drive ${repoLetter}: has ${repoFree} GB"
+        Write-Log "Preflight disk: C: ${cFree} GB is below 2 GB, but ${repoLetter}: has ${repoFree} GB -- continuing with repo TEMP"
+        Write-Warning "C: ${cFree} GB -- not aborting because repo drive ${repoLetter}: has ${repoFree} GB"
     }
 }
 
@@ -425,7 +425,7 @@ function Get-MissingTodaySlateOutputs {
             "step8_wcbb_direction_clean_$RunDate.xlsx"
         )
     }
-    # CFB: Week 0+ boards — was missing from daily completeness, so catchup never fetched it.
+    # CFB: Week 0+ boards -- was missing from daily completeness, so catchup never fetched it.
     if (Test-SportOn "CFB" ($RunDate -ge $CFB_SEASON_RESUME)) {
         $required = @($required) + @("step8_cfb_direction_clean_$RunDate.xlsx")
     }
@@ -550,7 +550,7 @@ if ($NoOverwrite) {
 }
 
 # =============================================================================
-# STEP A1 — Refresh current season game logs (historical actuals)
+# STEP A1 -- Refresh current season game logs (historical actuals)
 # =============================================================================
 $a1StampPath = Join-Path $Root "data\cache\historical_actuals_ok_$Today.flag"
 $a1SkipOvernight = $SkipHistoricalActuals -or (Test-Path -LiteralPath $a1StampPath)
@@ -572,7 +572,7 @@ else {
     try {
         # Run in a child process so daily cannot hang forever in A1.
         # Incremental: past seasons stay in SQLite; only current season is re-fetched per player.
-        # (Do not pass legacy --refresh-current — it forced a full multi-season re-download and was very slow.)
+        # (Do not pass legacy --refresh-current -- it forced a full multi-season re-download and was very slow.)
         $a1Proc = Start-Process -FilePath "py" `
             -ArgumentList @(
                 "-3.14", "-u", $fetchScript,
@@ -584,7 +584,7 @@ else {
         $waitSec = [Math]::Max(60, $A1TimeoutMinutes * 60)
         $a1Finished = $a1Proc.WaitForExit($waitSec * 1000)
         if (-not $a1Finished) {
-            Write-Warning "fetch_historical_actuals.py exceeded timeout (${A1TimeoutMinutes}m) — continuing"
+            Write-Warning "fetch_historical_actuals.py exceeded timeout (${A1TimeoutMinutes}m) -- continuing"
             Write-Log "STEP A1 - Historical actuals refresh: WARN (timeout ${A1TimeoutMinutes}m)"
             try {
                 Stop-Process -Id $a1Proc.Id -Force -ErrorAction SilentlyContinue
@@ -594,7 +594,7 @@ else {
         else {
             $fe = $a1Proc.ExitCode
             if ($fe -ne 0) {
-                Write-Warning "fetch_historical_actuals.py exited $fe — continuing (see logs\fetch_errors.log)"
+                Write-Warning "fetch_historical_actuals.py exited $fe -- continuing (see logs\fetch_errors.log)"
                 Write-Log "STEP A1 - Historical actuals refresh: WARN (exit $fe)"
             }
             else {
@@ -611,7 +611,7 @@ else {
         }
     }
     catch {
-        Write-Warning "fetch_historical_actuals failed — continuing"
+        Write-Warning "fetch_historical_actuals failed -- continuing"
         Write-Log "STEP A1 - Historical actuals refresh: FAILED (exception: $($_.Exception.Message))"
     }
     finally {
@@ -626,7 +626,7 @@ if (-not $EffectiveOddsKey -and $env:ODDS_API_KEY) {
 }
 
 # =============================================================================
-# STEP A — Grader for yesterday
+# STEP A -- Grader for yesterday
 # =============================================================================
 $yesterdayCombinedXlsx = Join-Path $Root "outputs\$Yesterday\combined_slate_tickets_$Yesterday.xlsx"
 $yesterdayCombinedJson = Join-Path $Root "outputs\$Yesterday\combined_slate_tickets_$Yesterday.json"
@@ -647,7 +647,7 @@ if (-not $SkipGrader) {
     }
     # Sports that live under outputs/<date>/<sport>/ (or a dated root copy).
     # STEP A used to skip when CBB/NHL/soccer/MLB xlsx existed even if a
-    # sibling sport never graded — Saturday 2026-09-12 CFB left the tape that way.
+    # sibling sport never graded -- Saturday 2026-09-12 CFB left the tape that way.
     # Gate on step8 presence, same shape as WNBA. CFB1H has no slate_grader path
     # yet, so it is not in this list (requiring graded_cfb1h would never skip).
     $yesterdayOutForStep8 = Join-Path $Root "outputs\$Yesterday"
@@ -676,10 +676,10 @@ if (-not $SkipGrader) {
         }
     }
     $missingGraded = @($gradedExpected | Where-Object { -not (Test-Path $_) })
-    # If we have a ticket slate but never ran combined_ticket_grader, do not skip — otherwise legs stay UNGRADED in ticket_eval HTML.
+    # If we have a ticket slate but never ran combined_ticket_grader, do not skip -- otherwise legs stay UNGRADED in ticket_eval HTML.
     $needCombinedTicketWorkbook = $yesterdayHasTickets -and -not (Test-Path $yesterdayTixGraded)
     if ($missingGraded.Count -eq 0 -and -not $needCombinedTicketWorkbook) {
-        Write-Host "Grader outputs already present for $Yesterday — skipping" -ForegroundColor DarkYellow
+        Write-Host "Grader outputs already present for $Yesterday -- skipping" -ForegroundColor DarkYellow
         Write-Log "STEP A - Grader ($Yesterday): SKIPPED (all graded outputs present; combined ticket workbook OK)"
     }
     else {
@@ -703,7 +703,7 @@ if (-not $SkipGrader) {
             & pwsh -NoProfile -File $graderScript -Date $graderDate
             $graderExit = $LASTEXITCODE
             if ($graderExit -ne 0) {
-                Write-Warning "Grader failed for $graderDate — check logs (exit $graderExit)"
+                Write-Warning "Grader failed for $graderDate -- check logs (exit $graderExit)"
                 Write-Log "STEP A - Grader ($graderDate): FAILED (exit $graderExit)"
                 $script:PipelineFailed = $true
             }
@@ -748,7 +748,7 @@ if (-not $SkipGrader) {
         }
         catch {
             $graderExit = 1
-            Write-Warning "Grader failed for $graderDate — check logs"
+            Write-Warning "Grader failed for $graderDate -- check logs"
             Write-Log "STEP A - Grader ($graderDate): FAILED (exception: $($_.Exception.Message))"
             $script:PipelineFailed = $true
         }
@@ -766,7 +766,7 @@ else {
 }
 
 # =============================================================================
-# STEP A-track — Model performance + shadow comparison
+# STEP A-track -- Model performance + shadow comparison
 # Runs even when -SkipGrader (overnight 1AM already graded; tracking still useful at 5AM).
 # =============================================================================
 Write-Host "=== STEP: Model Performance Tracking ===" -ForegroundColor Cyan
@@ -802,7 +802,7 @@ finally {
 }
 
 # =============================================================================
-# STEP A1b — Ticket eval HTML for yesterday (always when slate exists)
+# STEP A1b -- Ticket eval HTML for yesterday (always when slate exists)
 # Grades are merged from outputs/<Yesterday>/graded_*.xlsx in build_ticket_eval.py.
 # Step D only rebuilds ticket_eval for $Today, so without this pass yesterday's
 # ticket_eval_*.html can stay all-UNGRADED if STEP A skipped run_grader or the
@@ -817,7 +817,7 @@ if ($yesterdayHasTickets) {
             & py -3.14 -X utf8 $buildTicketEvalScript --date $Yesterday
             $be = $LASTEXITCODE
             if ($be -ne 0) {
-                Write-Warning "build_ticket_eval.py ($Yesterday) exited $be — yesterday's Grades tickets tab may be stale"
+                Write-Warning "build_ticket_eval.py ($Yesterday) exited $be -- yesterday's Grades tickets tab may be stale"
                 Write-Log "STEP A1b - Ticket eval HTML ($Yesterday): WARN (exit $be)"
             }
             else {
@@ -841,7 +841,7 @@ else {
 }
 
 # =============================================================================
-# STEP A1b-sync — grade_history.json → ui_runner/templates (Railway /income fallback)
+# STEP A1b-sync -- grade_history.json → ui_runner/templates (Railway /income fallback)
 # build_ticket_eval appends to data/ only; git push (STEP E) must include templates copy.
 # =============================================================================
 $syncGradeHistoryScript = Join-Path $Root "scripts\sync_grade_history_to_templates.py"
@@ -870,7 +870,7 @@ else {
 }
 
 # =============================================================================
-# STEP A1b-mlb — MAIN MLB construction expected vs actual (non-blocking)
+# STEP A1b-mlb -- MAIN MLB construction expected vs actual (non-blocking)
 # =============================================================================
 $mlbConstructionCheck = Join-Path $Root "scripts\daily_main_mlb_construction_check.py"
 if (Test-Path $mlbConstructionCheck) {
@@ -900,7 +900,7 @@ else {
 }
 
 # =============================================================================
-# STEP A1c — Add CLV columns to graded workbooks (when odds columns exist)
+# STEP A1c -- Add CLV columns to graded workbooks (when odds columns exist)
 # =============================================================================
 $enrichClvScript = Join-Path $Root "scripts\enrich_graded_workbook_clv.py"
 $yesterdayOutDir = Join-Path $Root "outputs\$Yesterday"
@@ -923,7 +923,7 @@ else {
 }
 
 # =============================================================================
-# STEP A1d — Goblin/Demon payout curve fit + combo reference JSON
+# STEP A1d -- Goblin/Demon payout curve fit + combo reference JSON
 # =============================================================================
 $fitPayoutScript = Join-Path $Root "utils\fit_payout_curve.py"
 $comboTableScript = Join-Path $Root "scripts\write_combo_table_latest.py"
@@ -968,7 +968,7 @@ finally {
 }
 
 # =============================================================================
-# STEP A1e — Graded-prop slice analysis (ticket builder JSON)
+# STEP A1e -- Graded-prop slice analysis (ticket builder JSON)
 # =============================================================================
 $gradedAnalysisScript = Join-Path $Root "scripts\analyze_graded_history.py"
 if (Test-Path $gradedAnalysisScript) {
@@ -998,7 +998,7 @@ else {
 }
 
 # =============================================================================
-# STEP A2 — Build player consistency after grading
+# STEP A2 -- Build player consistency after grading
 # =============================================================================
 if ($SkipConsistency) {
     Write-Log "STEP A2 - Player consistency build: SKIPPED (-SkipConsistency)"
@@ -1011,7 +1011,7 @@ else {
         & py -3.14 $consistencyScript
         $ce = $LASTEXITCODE
         if ($ce -ne 0) {
-            Write-Warning "Player consistency build failed — grades may be stale"
+            Write-Warning "Player consistency build failed -- grades may be stale"
             Write-Log "STEP A2 - Player consistency build: FAILED (py exit $ce)"
         }
         else {
@@ -1055,7 +1055,7 @@ else {
         }
     }
     catch {
-        Write-Warning "Player consistency build failed — grades may be stale"
+        Write-Warning "Player consistency build failed -- grades may be stale"
         Write-Log "STEP A2 - Player consistency build: FAILED (exception: $($_.Exception.Message))"
     }
     finally {
@@ -1064,7 +1064,7 @@ else {
 }
 
 # =============================================================================
-# STEP B — Archive yesterday's dated outputs (copy-only; keep originals)
+# STEP B -- Archive yesterday's dated outputs (copy-only; keep originals)
 # =============================================================================
 $YesterdayOut = Join-Path $Root "outputs\$Yesterday"
 $ArchiveDir = Join-Path $YesterdayOut "archive"
@@ -1105,7 +1105,7 @@ else {
 }
 
 # =============================================================================
-# STEP B1 — STRONG builder rolling leg HR (after grader; before combined slate)
+# STEP B1 -- STRONG builder rolling leg HR (after grader; before combined slate)
 # =============================================================================
 $strongHrScript = Join-Path $Root "scripts\update_strong_player_rolling_hr.py"
 if (Test-Path $strongHrScript) {
@@ -1128,7 +1128,7 @@ else {
 }
 
 # =============================================================================
-# STEP B-inj — Injury collect (Phase 1 OUT hard-drop feed; before tickets)
+# STEP B-inj -- Injury collect (Phase 1 OUT hard-drop feed; before tickets)
 # =============================================================================
 $InjuriesPs1 = Join-Path $Root "scripts\run_injuries.ps1"
 if (Test-Path -LiteralPath $InjuriesPs1) {
@@ -1148,7 +1148,7 @@ if (Test-Path -LiteralPath $InjuriesPs1) {
 }
 
 # =============================================================================
-# STEP C — Full pipeline for today
+# STEP C -- Full pipeline for today
 # =============================================================================
 # Hold refresh.lock for the entire PrizePicks fetch phase (C0a → pipeline step1s)
 # so Line Tracker Pace / other Daily windows see a live PID and make 0 PP calls.
@@ -1176,8 +1176,8 @@ function Acquire-DailyRefreshLock {
     param([string]$Label = "Daily")
     $info = Get-DailyRefreshLockInfo
     if ($info -and $info.Alive -and $info.Pid -ne $PID) {
-        Write-Host ("[DAILY] refresh.lock held by live owner — skipping PrizePicks fetch ({0}, age {1} min)" -f $info.Content, $info.AgeMin) -ForegroundColor Yellow
-        Write-Log ("STEP C - refresh.lock BUSY: {0} (ageMin={1}) — SkipFetch" -f $info.Content, $info.AgeMin)
+        Write-Host ("[DAILY] refresh.lock held by live owner -- skipping PrizePicks fetch ({0}, age {1} min)" -f $info.Content, $info.AgeMin) -ForegroundColor Yellow
+        Write-Log ("STEP C - refresh.lock BUSY: {0} (ageMin={1}) -- SkipFetch" -f $info.Content, $info.AgeMin)
         return $false
     }
     if ($info -and -not $info.Alive) {
@@ -1222,7 +1222,7 @@ if (-not $SkipPipeline) {
         }
     }
 
-    # STEP C0a — PrizePicks Chrome CDP warmup (MLB board). One human captcha solve keeps session warm all day.
+    # STEP C0a -- PrizePicks Chrome CDP warmup (MLB board). One human captcha solve keeps session warm all day.
     if ($script:PpCooldownActive) {
         Write-Host ("  [C0a] {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
         Write-Log ("STEP C0a - PP Chrome CDP: {0}" -f $ppCooldown.Message)
@@ -1243,7 +1243,7 @@ if (-not $SkipPipeline) {
                 & pwsh -NoProfile -File $ppChromePs1 -OpenBoard -LeagueId $c0aBoard[1]
                 Start-Sleep -Seconds 5
                 if (Test-PpCdpReachable -CdpBaseUrl $ppCdpUrl) {
-                    Write-Log "STEP C0a - PP Chrome CDP: OK (CDP ready — solve captcha if board blocked)"
+                    Write-Log "STEP C0a - PP Chrome CDP: OK (CDP ready -- solve captcha if board blocked)"
                 }
                 else {
                     Write-Log "STEP C0a - PP Chrome CDP: WARN (CDP not responding yet)"
@@ -1330,7 +1330,7 @@ if (-not $SkipPipeline) {
                 Write-Host "  [C0b] Rebuilding nba1q history DB ($synced day(s) had fetches)..." -ForegroundColor DarkCyan
                 & py -3.14 $buildHist
                 if ($LASTEXITCODE -ne 0) {
-                    Write-Warning "build_nba1q_history_db.py failed (exit $LASTEXITCODE) — NBA1H/NBA1Q L5 may be thin"
+                    Write-Warning "build_nba1q_history_db.py failed (exit $LASTEXITCODE) -- NBA1H/NBA1Q L5 may be thin"
                     Write-Log "STEP C0b - NBA period history sync: WARN (build_nba1q_history_db exit $LASTEXITCODE)"
                 }
                 else {
@@ -1390,15 +1390,15 @@ if (-not $SkipPipeline) {
         }
     }
     # NHL PP skater cache (API). D-pair refresh (pairings.php, slate teams) runs in run_pipeline.ps1
-    # as NHL Step 4b-pre after step4 and before step4b — requires step4 board for --slate-input.
+    # as NHL Step 4b-pre after step4 and before step4b -- requires step4 board for --slate-input.
     # Skip entirely during NHL off-season (matches run_pipeline $NHL_SEASON_RESUME).
     $NHL_SEASON_RESUME = "2026-09-01"
     if (-not (Test-SportOn "NHL" ($Today -ge $NHL_SEASON_RESUME))) {
-        Write-Host "[NHL] Off-season — skipping NHL PP cache refresh until $NHL_SEASON_RESUME" -ForegroundColor DarkGray
+        Write-Host "[NHL] Off-season -- skipping NHL PP cache refresh until $NHL_SEASON_RESUME" -ForegroundColor DarkGray
         Write-Log "[NHL] NHL PP cache refresh: SKIP (off-season until $NHL_SEASON_RESUME)"
     }
     elseif ($env:PROPORACLE_SKIP_NST -in @("1", "true", "yes", "on") -or ($Today -le "2026-10-21" -and $env:PROPORACLE_SKIP_NST -notin @("0", "false", "no", "off"))) {
-        # Natural Stat Trick host down (Cloudflare 521) — PP skater cache still OK via NHL API;
+        # Natural Stat Trick host down (Cloudflare 521) -- PP skater cache still OK via NHL API;
         # skip any NST live pull for today. Override with PROPORACLE_SKIP_NST=0 tomorrow if needed.
         if (-not $env:PROPORACLE_SKIP_NST_UNTIL) { $env:PROPORACLE_SKIP_NST_UNTIL = "2026-10-21" }
         Write-Host "[NHL] Skipping NST live fetch through $($env:PROPORACLE_SKIP_NST_UNTIL) (use cache / NHL API PP only)" -ForegroundColor Yellow
@@ -1453,7 +1453,7 @@ if (-not $SkipPipeline) {
         }
     }
     else {
-        Write-Host "[NHL] WARN: NST_ACCESS_KEY not set — skipping NHL PP cache refresh" -ForegroundColor Yellow
+        Write-Host "[NHL] WARN: NST_ACCESS_KEY not set -- skipping NHL PP cache refresh" -ForegroundColor Yellow
         Write-Log "[NHL] NHL PP cache refresh: SKIP (NST_ACCESS_KEY not set)"
     }
 
@@ -1471,7 +1471,7 @@ if (-not $SkipPipeline) {
     & pwsh @nbaPipeArgs
     $nbaSeq = $LASTEXITCODE
     if ($nbaSeq -ne 0) {
-        Write-Host "NBA sequential failed (exit $nbaSeq) — other sports still run" -ForegroundColor Yellow
+        Write-Host "NBA sequential failed (exit $nbaSeq) -- other sports still run" -ForegroundColor Yellow
         Write-Log "STEP C-NBA sequential: FAILED (exit $nbaSeq)"
     } else {
         Write-Log "STEP C-NBA sequential: OK"
@@ -1482,7 +1482,7 @@ if (-not $SkipPipeline) {
             Write-Log "STEP C-NBA slate publish: START"
             & py -3.14 $nbaSlatePub $Today
             if ($LASTEXITCODE -ne 0) {
-                Write-Host "NBA slate publish/verify failed (exit $LASTEXITCODE) — board may be thin vs step1" -ForegroundColor Yellow
+                Write-Host "NBA slate publish/verify failed (exit $LASTEXITCODE) -- board may be thin vs step1" -ForegroundColor Yellow
                 Write-Log "STEP C-NBA slate publish: WARN (exit $LASTEXITCODE)"
             } else {
                 Write-Log "STEP C-NBA slate publish: OK"
@@ -1492,7 +1492,7 @@ if (-not $SkipPipeline) {
     $env:PROPORACLE_SKIP_NBA_JOB = "1"
     # Sequential -NBAOnly already ran nba1h/nba1q (including step4). The full
     # parallel wrap-up must not rebuild those period boards a second time.
-    # Pass -SkipNbaPeriod explicitly (env alone was not enough on Dec 9 9PM —
+    # Pass -SkipNbaPeriod explicitly (env alone was not enough on Dec 9 9PM --
     # the gate lived only as uncommitted WIP on disk).
     $pipeArgs = @("-File", $pipeScript, "-Date", $Today, "-TennisDate", $TennisDate)
     if ($EffectiveOddsKey) {
@@ -1575,7 +1575,7 @@ if (Test-Path -LiteralPath $InjuriesPs1) {
 }
 
 # =============================================================================
-# STEP C1 — Prop reliability index refresh (used by ticket pool gating)
+# STEP C1 -- Prop reliability index refresh (used by ticket pool gating)
 # =============================================================================
 if ($script:PipelineFailed) {
     Write-Log "STEP C1 - Prop reliability index: SKIPPED (pipeline failed)"
@@ -1603,14 +1603,14 @@ else {
 }
 
 # =============================================================================
-# STEP D — Combined slate for today (explicit; ensures outputs + web)
+# STEP D -- Combined slate for today (explicit; ensures outputs + web)
 # =============================================================================
 if ($script:PipelineFailed) {
     Write-Log "STEP D - Combined slate: SKIPPED (pipeline failed)"
-    Write-Host "Skipping combined slate — fix pipeline first." -ForegroundColor Yellow
+    Write-Host "Skipping combined slate -- fix pipeline first." -ForegroundColor Yellow
 } elseif ($SkipPipeline -and -not (Test-Path (Join-Path $Root "outputs\$Today\combined_slate_tickets_$Today.xlsx"))) {
     Write-Log "STEP D - Combined slate: SKIPPED (-SkipPipeline and no existing combined output)"
-    Write-Host "Skipping combined slate — pipeline was skipped and no existing output found." -ForegroundColor Yellow
+    Write-Host "Skipping combined slate -- pipeline was skipped and no existing output found." -ForegroundColor Yellow
 } else {
     Write-Log "STEP D - Combined slate: START"
     $todayOutDir = Join-Path $Root "outputs\$Today"
@@ -1623,15 +1623,15 @@ if ($script:PipelineFailed) {
         $pipeScript = Join-Path $Root "run_pipeline.ps1"
         # SkipDailyGrader: yesterday already graded in STEP A; avoid a second full run_grader pass.
         # SkipLivePayoutCapture: live CDP is PropOracle - Payout CDP @ 11:00 (not Combined).
-        # grading handled by STEP A (run_grader.ps1) — not the post-pipeline grader here
+        # grading handled by STEP A (run_grader.ps1) -- not the post-pipeline grader here
         & pwsh -NoProfile -File $pipeScript -Date $Today -TennisDate $TennisDate -CombinedOnly -DQWarnOnly -SkipDailyGrader -SkipLivePayoutCapture
         $ce = $LASTEXITCODE
         # Success = combined Excel exists; exit code may be non-zero if only ticket_eval HTML failed (non-fatal)
         if (Test-Path $combinedOut) {
             if ($ce -ne 0) {
-                Write-Log "STEP D - Combined slate: OK (workbook written, ticket_eval exit $ce — check graded HTML)"
+                Write-Log "STEP D - Combined slate: OK (workbook written, ticket_eval exit $ce -- check graded HTML)"
                 Write-Warning "Combined slate saved OK but ticket_eval returned exit $ce"
-                # Do NOT set PipelineFailed — artifacts are usable
+                # Do NOT set PipelineFailed -- artifacts are usable
             } else {
                 Write-Log "STEP D - Combined slate: OK"
             }
@@ -1654,7 +1654,7 @@ if ($script:PipelineFailed) {
             $script:PipelineFailed = $true
         } else {
             Write-Log "STEP D - Combined slate: FAILED (output missing)"
-            Write-Warning "Combined output missing — expected $combinedOut"
+            Write-Warning "Combined output missing -- expected $combinedOut"
         }
     }
     catch {
@@ -1667,7 +1667,7 @@ if ($script:PipelineFailed) {
 }
 
 # =============================================================================
-# STEP D-2x — Diamond Goblin 4-Flex / 5-Flex / 3-Power card (2x EV floor)
+# STEP D-2x -- Diamond Goblin 4-Flex / 5-Flex / 3-Power card (2x EV floor)
 # =============================================================================
 $d2xScript = Join-Path $Root "scripts\diamond_2x_tickets.py"
 if (Test-Path $d2xScript) {
@@ -1683,7 +1683,7 @@ if (Test-Path $d2xScript) {
 }
 
 # =============================================================================
-# STEP D-G70 — Goblin-70 + graded-main dual card (before publish)
+# STEP D-G70 -- Goblin-70 + graded-main dual card (before publish)
 # Live /tickets must never ship mixer-only after a combined rebuild.
 # Payout CDP (after STEP E) scrapes this dual card; later windows re-scrape
 # missing live_cdp and slips whose lines/types moved.
@@ -1716,14 +1716,14 @@ else {
 }
 
 # =============================================================================
-# STEP D-payout — deferred until AFTER STEP E publish (tickets live first).
+# STEP D-payout -- deferred until AFTER STEP E publish (tickets live first).
 # Scrapes the dual card from D-G70. Mid-day refreshes re-scrape on line moves /
 # missing live_cdp. 5AM may use -SkipLivePayout when a parent owns CDP.
 # =============================================================================
 Write-Log "STEP D-payout - deferred until after STEP E (publish-first; scrape dual card)"
 
 # =============================================================================
-# STEP D1 — Ticket-level ML refresh + eval history + ultimate tickets
+# STEP D1 -- Ticket-level ML refresh + eval history + ultimate tickets
 # Modes:
 #   off    -> build EV-only ultimate tickets, skip dataset/train/eval
 #   shadow -> build EV-only ultimate tickets, but run dataset/train/eval + append lift history
@@ -2007,7 +2007,7 @@ else {
         $trackPerf = Join-Path $Root "scripts\track_model_performance.py"
         if (Test-Path $trackPerf) {
             if ((Get-Date) -lt [datetime]"2026-10-01") {
-                Write-Host "  [NBA1H] Off-season — monitor paused until 2026-10-01" -ForegroundColor DarkGray
+                Write-Host "  [NBA1H] Off-season -- monitor paused until 2026-10-01" -ForegroundColor DarkGray
                 Write-Log "STEP D1g3b - NBA1H AUC monitor: SKIP (off-season)"
             }
             else {
@@ -2128,7 +2128,7 @@ else {
 }
 
 # =============================================================================
-# STEP D2 — Copy step8 clean slates to sport root folders (Railway reads these)
+# STEP D2 -- Copy step8 clean slates to sport root folders (Railway reads these)
 # =============================================================================
 Write-Log "STEP D2 - Copy Railway slate files to sport roots: START"
 $railwayCopies = @(
@@ -2159,7 +2159,7 @@ foreach ($rc in $railwayCopies) {
 Write-Log "STEP D2 - Copy Railway slate files to sport roots: OK"
 
 # =============================================================================
-# STEP D2b — Ensure dated step8 snapshots exist (for historical tier analysis)
+# STEP D2b -- Ensure dated step8 snapshots exist (for historical tier analysis)
 # Keeps true Line + Standard Line boards per day under outputs\<date>\.
 # =============================================================================
 Write-Log "STEP D2b - Dated step8 snapshot backfill: START"
@@ -2231,7 +2231,7 @@ foreach ($cp in $datedStep8Copies) {
 Write-Log "STEP D2b - Dated step8 snapshot backfill: OK"
 
 # =============================================================================
-# STEP D-ME – Rebuild matchup edge JSON for active summer sports
+# STEP D-ME - Rebuild matchup edge JSON for active summer sports
 # Soft-timeout per sport so a hang cannot block STEP E publish.
 # =============================================================================
 $meScript = Join-Path $Root "scripts\build_matchup_edge_json.py"
@@ -2282,7 +2282,7 @@ else {
 }
 
 # =============================================================================
-# STEP D-MOBILE — Regenerate mobile/www before git publish
+# STEP D-MOBILE -- Regenerate mobile/www before git publish
 # =============================================================================
 # Belt-and-suspenders: Run-Combined already calls generate_mobile_bundle, but mid-day
 # template writes / grader-only paths can leave mobile/www behind. Always rebuild so
@@ -2312,11 +2312,11 @@ else {
 }
 
 # =============================================================================
-# STEP E — Git commit + push
+# STEP E -- Git commit + push
 # =============================================================================
 # Railway serves origin/main (and re-fetches slate JSON from GitHub raw main).
 # Committing on a feature branch then `git push origin main` only pushes the
-# stale local main ref — production stays STALE. Always commit on main here.
+# stale local main ref -- production stays STALE. Always commit on main here.
 if ($SkipPush) {
     Write-Log "STEP E - Git push: SKIPPED (-SkipPush)"
 }
@@ -2379,7 +2379,7 @@ else {
         param([string]$Reason)
         $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
         $line = "$ts - STEP E REFUSED: tree-check: $Reason"
-        Write-Host "[STEP E] REFUSED tree-check — not committing or pushing the card" -ForegroundColor Red
+        Write-Host "[STEP E] REFUSED tree-check -- not committing or pushing the card" -ForegroundColor Red
         Write-Host "[STEP E] $Reason" -ForegroundColor Red
         Write-Warning "STEP E refused by tree check. Card stays off origin/main."
         Write-Log "STEP E - REFUSED tree-check: $Reason (not committing or pushing the card)"
@@ -2399,7 +2399,7 @@ else {
 
     $MainRoot = Get-MainWorktreeRoot-Daily
     if (-not $MainRoot) {
-        Write-Log "STEP E - FAILED: no worktree has main checked out — Railway would stay STALE"
+        Write-Log "STEP E - FAILED: no worktree has main checked out -- Railway would stay STALE"
         Write-Warning "STEP E aborted: create/use PropORACLE_main_cp worktree (or checkout main)"
         "$Today - STEP E aborted: no main worktree" | Out-File -FilePath $gitLog -Append -Encoding utf8
     }
@@ -2632,7 +2632,7 @@ else {
                 git commit -m $CommitMsg
                 if ($LASTEXITCODE -ne 0) {
                     Write-Log "STEP E - Git push: FAILED (commit exit $LASTEXITCODE)"
-                    Write-Warning "Git commit failed — check repo state"
+                    Write-Warning "Git commit failed -- check repo state"
                 }
                 else {
                     try {
@@ -2640,7 +2640,7 @@ else {
                         if ($LASTEXITCODE -ne 0) {
                             $err = if ($Error.Count -gt 0) { $Error[0].ToString() } else { "unknown" }
                             "$Today - push failed: $err" | Out-File -FilePath $gitLog -Append -Encoding utf8
-                            Write-Warning "Git push failed — logged to logs\git_push_log.txt"
+                            Write-Warning "Git push failed -- logged to logs\git_push_log.txt"
                             Write-Log "STEP E - Git push: FAILED (push exit $LASTEXITCODE)"
                         }
                         else {
@@ -2650,7 +2650,7 @@ else {
                     catch {
                         $err = $_.Exception.Message
                         "$Today - push failed: $err" | Out-File -FilePath $gitLog -Append -Encoding utf8
-                        Write-Warning "Git push failed — logged to logs\git_push_log.txt"
+                        Write-Warning "Git push failed -- logged to logs\git_push_log.txt"
                         Write-Log "STEP E - Git push: FAILED (exception: $err)"
                     }
                 }
@@ -2676,7 +2676,7 @@ else {
                     }
                 }
                 # Stash pop can overwrite today's published board. Re-apply the
-                # live snapshot we just committed — never git checkout HEAD here
+                # live snapshot we just committed -- never git checkout HEAD here
                 # (HEAD may lag the dual card or wipe uncommitted publish files).
                 if ($stepELiveSnap -and (Test-Path -LiteralPath $stepELiveSnap)) {
                     foreach ($rel in $stepELiveRels) {
@@ -2708,7 +2708,7 @@ else {
 
         # Hard gate after publish: every active sport for today must be FRESH on
         # slate_latest (catches stash/partial Soccer-only publishes). Non-zero →
-        # Task Scheduler failure — do not soft-succeed.
+        # Task Scheduler failure -- do not soft-succeed.
         $assertFresh = Join-Path $Root "scripts\Assert-ActiveSportsFresh.ps1"
         if (-not (Test-Path -LiteralPath $assertFresh)) {
             $assertFresh = Join-Path $PSScriptRoot "Assert-ActiveSportsFresh.ps1"
@@ -2721,7 +2721,7 @@ else {
             $freshExit = $LASTEXITCODE
             if ($freshExit -ne 0) {
                 Write-Log "STEP E-fresh - Assert active sports FRESH: FAILED (exit $freshExit)"
-                Write-Warning "Active-sports freshness gate failed (exit $freshExit) — see logs\LAST_ACTIVE_SPORTS_FRESH.json"
+                Write-Warning "Active-sports freshness gate failed (exit $freshExit) -- see logs\LAST_ACTIVE_SPORTS_FRESH.json"
                 $script:ActiveSportsFreshFailed = $true
             }
             else {
@@ -2735,7 +2735,7 @@ else {
     }
 }
 
-# STEP E1 — Merge payout hand log from Railway (persistent /app/data volume)
+# STEP E1 -- Merge payout hand log from Railway (persistent /app/data volume)
 # =============================================================================
 # Set PROPORACLE_PAYOUT_EXPORT_URL to your deployed app, e.g.:
 #   https://<your-service>.up.railway.app/api/payout/export-log-hand
@@ -2778,8 +2778,8 @@ else {
 }
 
 # =============================================================================
-# STEP D-payout — Live PrizePicks payout capture (AFTER publish)
-# Exact per-ticket live_cdp only — peer SG-Δ rate cards are not trusted.
+# STEP D-payout -- Live PrizePicks payout capture (AFTER publish)
+# Exact per-ticket live_cdp only -- peer SG-Δ rate cards are not trusted.
 # Runs after STEP E so tickets/slate hit Railway even if CDP hangs.
 # First successful scrape of the day is a full board capture. Later 5AM / 8AM+
 # refreshes re-scrape only missing live_cdp slips and tickets whose lines/types moved.
@@ -2852,7 +2852,7 @@ else {
 }
 
 # =============================================================================
-# STEP F — Night polling: historical actuals (safe with finalized-game guard in Python)
+# STEP F -- Night polling: historical actuals (safe with finalized-game guard in Python)
 # =============================================================================
 if ($PollHistoricalActuals -and -not $SkipFetch) {
     Write-Log "STEP F - Historical actuals poll: START ($PollPasses passes, interval ${PollIntervalSeconds}s)"
@@ -2884,7 +2884,7 @@ if ($PollHistoricalActuals -and -not $SkipFetch) {
             }
         }
         elseif (-not $tzEt -and -not $PollSkip9pmWait) {
-            Write-Log "STEP F - Poll: WARN (could not resolve ET timezone — starting passes immediately)"
+            Write-Log "STEP F - Poll: WARN (could not resolve ET timezone -- starting passes immediately)"
         }
 
         Push-Location $Root
@@ -2956,7 +2956,7 @@ if ($MonthlyRetrain) {
             try {
                 & py -3.14 $sp
                 if ($LASTEXITCODE -ne 0) {
-                    Write-Warning "$($rs.Name) failed (exit $LASTEXITCODE) — continuing; old model files remain valid"
+                    Write-Warning "$($rs.Name) failed (exit $LASTEXITCODE) -- continuing; old model files remain valid"
                     Write-Log "MONTHLY - $($rs.Name): FAILED (py exit $LASTEXITCODE)"
                 }
                 else {
@@ -2992,7 +2992,7 @@ if ($MonthlyRetrain) {
 }
 
 # =============================================================================
-# Late slate refresh — a second full pipeline inside this same daily run.
+# Late slate refresh -- a second full pipeline inside this same daily run.
 # Judge it by when the job STARTED, not by the clock after the first pass.
 # A 9 PM day-ahead starts at hour 21 and used to finish the first pass at ~22:04,
 # which tripped "hour >= 10" and ran the pipeline again for about an hour.
@@ -3013,7 +3013,7 @@ catch {
     $refreshRunning = $false
 }
 # Also honor a live refresh.lock (PID still running). Do NOT treat "hour >= 10" as
-# refreshSoon — that previously skipped inline late-fetch forever after 10:00 and
+# refreshSoon -- that previously skipped inline late-fetch forever after 10:00 and
 # left the day empty when a scheduled refresh hung or soft-skipped.
 $refreshLockBlocks = $false
 try {
@@ -3078,7 +3078,7 @@ if ($NowHour -ge 22) {
     # Only skip when a refresh is actually in flight. Never skip solely because hour>=10
     # (that old refreshSoon bug deferred forever to hung/soft-skipped scheduled tasks).
     if ($refreshRunning -or $refreshLockBlocks) {
-        Write-Host "[LATE_FETCH] Skipping inline late-fetch — refresh task will handle it" -ForegroundColor DarkGray
+        Write-Host "[LATE_FETCH] Skipping inline late-fetch -- refresh task will handle it" -ForegroundColor DarkGray
         if ($refreshRunning) {
             Write-Log "[NBA_LATE_FETCH] SKIP: inline late-fetch disabled (a refresh task is currently running)"
         }
@@ -3086,7 +3086,7 @@ if ($NowHour -ge 22) {
             Write-Log "[NBA_LATE_FETCH] SKIP: inline late-fetch disabled (live refresh.lock)"
         }
         if ($todaySlateNeedsCatchup) {
-            Write-Log "[NBA_LATE_FETCH] WARN: today's slate still incomplete while refresh is running — will rely on refresh finish or next cadence"
+            Write-Log "[NBA_LATE_FETCH] WARN: today's slate still incomplete while refresh is running -- will rely on refresh finish or next cadence"
         }
     }
     elseif ($script:PpCooldownActive) {
@@ -3095,7 +3095,7 @@ if ($NowHour -ge 22) {
     }
     else {
         if ($todaySlateNeedsCatchup) {
-            Write-Host "[LATE_FETCH] Today's slate still empty — running catchup late-fetch" -ForegroundColor Yellow
+            Write-Host "[LATE_FETCH] Today's slate still empty -- running catchup late-fetch" -ForegroundColor Yellow
             Write-Log "[NBA_LATE_FETCH] CATCHUP: slate incomplete; running inline late-fetch"
         }
         Write-Host "[LATE_FETCH] Re-fetching in-season sports (fail-fast HTTP, no off-season boards)..." -ForegroundColor Cyan
@@ -3126,7 +3126,7 @@ if ($NowHour -ge 22) {
         Pop-Location
     }
     if ($LASTEXITCODE -ne 0) {
-        Write-Warning "[NBA_LATE_FETCH] NBA step1 failed (exit $LASTEXITCODE) — continuing other sports"
+        Write-Warning "[NBA_LATE_FETCH] NBA step1 failed (exit $LASTEXITCODE) -- continuing other sports"
         Write-Log "[NBA_LATE_FETCH] WARN: NBA step1 exit $LASTEXITCODE"
     }
     }
@@ -3145,7 +3145,7 @@ if ($NowHour -ge 22) {
         Pop-Location
     }
     if ($LASTEXITCODE -ne 0) {
-        Write-Warning "[NBA_LATE_FETCH] NHL step1 failed (exit $LASTEXITCODE) — continuing"
+        Write-Warning "[NBA_LATE_FETCH] NHL step1 failed (exit $LASTEXITCODE) -- continuing"
         Write-Log "[NBA_LATE_FETCH] WARN: NHL step1 exit $LASTEXITCODE"
     }
     }
@@ -3163,11 +3163,11 @@ if ($NowHour -ge 22) {
         Pop-Location
     }
     if ($LASTEXITCODE -ne 0) {
-        Write-Warning "[NBA_LATE_FETCH] Soccer step1 failed (exit $LASTEXITCODE) — continuing"
+        Write-Warning "[NBA_LATE_FETCH] Soccer step1 failed (exit $LASTEXITCODE) -- continuing"
         Write-Log "[NBA_LATE_FETCH] WARN: Soccer step1 exit $LASTEXITCODE"
     }
 
-    # Same calendar gate as run_nba_late_fetch.ps1 — do not hit PP for off-season boards.
+    # Same calendar gate as run_nba_late_fetch.ps1 -- do not hit PP for off-season boards.
     $MmDdLate = $Today.Substring(5, 5)
     $WnbaMlbOffSeasonLate = (($MmDdLate -lt "03-15") -or ($MmDdLate -gt "11-05")) -and ("$($env:PROPORACLE_FORCE_ALL_SPORTS)" -ne "1")
     $MlbOffLate = -not (Test-SportOn "MLB" (-not $WnbaMlbOffSeasonLate))
@@ -3204,7 +3204,7 @@ if ($NowHour -ge 22) {
     try {
         & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" @mlbHttpArgs
         if ($LASTEXITCODE -ne 0) {
-            Write-Warning "[NBA_LATE_FETCH] MLB HTTP fetch failed (exit $LASTEXITCODE) — trying CDP"
+            Write-Warning "[NBA_LATE_FETCH] MLB HTTP fetch failed (exit $LASTEXITCODE) -- trying CDP"
             if ($mlbCdpReachable) {
                 & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" `
                     --cdp $mlbCdpUrl --timeout 120 --retries 1 --retry_delay 5 `
@@ -3212,7 +3212,7 @@ if ($NowHour -ge 22) {
             }
         }
         if ($LASTEXITCODE -ne 0) {
-            Write-Warning "[NBA_LATE_FETCH] MLB step1 failed — skipping Playwright (extra Chrome burns DataDome)"
+            Write-Warning "[NBA_LATE_FETCH] MLB step1 failed -- skipping Playwright (extra Chrome burns DataDome)"
             Write-Log "[NBA_LATE_FETCH] SKIP Playwright after MLB HTTP/CDP fail"
         }
     }
@@ -3243,7 +3243,7 @@ if ($NowHour -ge 22) {
         Write-Host "[LATE_FETCH] Fetching WNBA props..." -ForegroundColor Cyan
         & pwsh -NoProfile -File $wnbaLatePs1 -Date $Today -Step1Only
         if ($LASTEXITCODE -ne 0) {
-            Write-Warning "[NBA_LATE_FETCH] WNBA step1 failed (exit $LASTEXITCODE) — continuing"
+            Write-Warning "[NBA_LATE_FETCH] WNBA step1 failed (exit $LASTEXITCODE) -- continuing"
             Write-Log "[NBA_LATE_FETCH] WARN: WNBA step1 exit $LASTEXITCODE"
         }
     }
@@ -3272,7 +3272,7 @@ if ($NowHour -ge 22) {
 }
 else {
     if ($NowHour -lt 10 -and $todaySlateNeedsCatchup -and -not $refreshRunning -and -not $refreshLockBlocks) {
-        Write-Host "[LATE_FETCH] StartHour=$NowHour < 10 but in-season sports still incomplete — catchup (do not wait for 10:30)" -ForegroundColor Yellow
+        Write-Host "[LATE_FETCH] StartHour=$NowHour < 10 but in-season sports still incomplete -- catchup (do not wait for 10:30)" -ForegroundColor Yellow
         Write-Log "[NBA_LATE_FETCH] CATCHUP startHour=${NowHour}: in-season slate incomplete; running scripts\run_nba_late_fetch.ps1"
         $lateScript = Join-Path $Root "scripts\run_nba_late_fetch.ps1"
         if (Test-Path -LiteralPath $lateScript) {
@@ -3283,7 +3283,7 @@ else {
             }
         }
         else {
-            Write-Warning "[NBA_LATE_FETCH] missing $lateScript — cannot catch up before 10"
+            Write-Warning "[NBA_LATE_FETCH] missing $lateScript -- cannot catch up before 10"
         }
     }
     else {
@@ -3293,7 +3293,7 @@ else {
 }
 
 # =============================================================================
-# STEP G — Mobile data push
+# STEP G -- Mobile data push
 # =============================================================================
 Write-Log "STEP G - Mobile data push: START"
 $pushMobileScript = Join-Path $Root "scripts\push_mobile_data.py"
@@ -3354,7 +3354,7 @@ if ($WeeklyAnalysis -and $script:WeeklyAnalysisReport) {
 Write-Log "======== Daily run end ========"
 
 if ($script:ActiveSportsFreshFailed) {
-    Write-Host "ACTIVE SPORTS FRESHNESS GATE FAILED — see logs\LAST_ACTIVE_SPORTS_FRESH.json" -ForegroundColor Red
+    Write-Host "ACTIVE SPORTS FRESHNESS GATE FAILED -- see logs\LAST_ACTIVE_SPORTS_FRESH.json" -ForegroundColor Red
     exit 2
 }
 if ($script:PipelineFailed -and -not $SkipPipeline) {

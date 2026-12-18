@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   Unscheduled or scheduled full daily: git pull main, run_daily.ps1 (today's pipeline + publish), prop snapshot.
@@ -106,7 +106,7 @@ if (-not (Test-Path -LiteralPath $EnsurePull)) {
 $pullPrepExit = $LASTEXITCODE
 if ($pullPrepExit -eq 2) {
     # One retry after publish-only repair (handles leftover winrate/slate stages).
-    Write-Host "[5AM DAILY] Source conflict reported — retrying publish-artifact repair..." -ForegroundColor Yellow
+    Write-Host "[5AM DAILY] Source conflict reported -- retrying publish-artifact repair..." -ForegroundColor Yellow
     & pwsh -NoProfile -File $EnsurePull -RepoRoot $Root -Label "[5AM DAILY]" -SkipPull
     $pullPrepExit = $LASTEXITCODE
 }
@@ -170,19 +170,19 @@ $a1Stamp = Join-Path $Root "data\cache\historical_actuals_ok_$Today.flag"
 $dailyArgs = @()
 if ($skipGrader) {
     $dailyArgs += "-SkipGrader"
-    Write-Host "[5AM DAILY] Grader 3AM completion recognized — SkipGrader ($Yesterday)" -ForegroundColor Cyan
+    Write-Host "[5AM DAILY] Grader 3AM completion recognized -- SkipGrader ($Yesterday)" -ForegroundColor Cyan
 } else {
-    Write-Host "[5AM DAILY] Overnight grade incomplete — grader fallback ON" -ForegroundColor Yellow
+    Write-Host "[5AM DAILY] Overnight grade incomplete -- grader fallback ON" -ForegroundColor Yellow
     foreach ($m in $missingOvernight) {
         Write-Host "  missing -> $m" -ForegroundColor DarkYellow
     }
 }
 if (Test-Path -LiteralPath $a1Stamp) {
     $dailyArgs += "-SkipHistoricalActuals"
-    Write-Host "[5AM DAILY] A1 stamp present — SkipHistoricalActuals" -ForegroundColor DarkGray
+    Write-Host "[5AM DAILY] A1 stamp present -- SkipHistoricalActuals" -ForegroundColor DarkGray
 }
 else {
-    Write-Host "[5AM DAILY] No A1 stamp — historical actuals will run in daily" -ForegroundColor Yellow
+    Write-Host "[5AM DAILY] No A1 stamp -- historical actuals will run in daily" -ForegroundColor Yellow
 }
 Write-Host ("[5AM DAILY] Running run_daily.ps1 {0}" -f ($dailyArgs -join " ")) -ForegroundColor Cyan
 $env:PROPORACLE_BET_WINDOW = "5AM"
@@ -207,7 +207,7 @@ if (Test-Path -LiteralPath $loggedHelper) {
     $loggedHelperLoaded = $true
     $dailyExit = Invoke-LoggedPwsh -File $Daily -ArgumentList $dailyArgs -LogPath $childLog -WorkingDirectory $Root
 } else {
-    Write-Host "[5AM DAILY] WARN: Invoke-LoggedPwsh.ps1 missing — child output may not be logged" -ForegroundColor Yellow
+    Write-Host "[5AM DAILY] WARN: Invoke-LoggedPwsh.ps1 missing -- child output may not be logged" -ForegroundColor Yellow
     & pwsh -NoProfile -File $Daily @dailyArgs
     $dailyExit = $LASTEXITCODE
 }
@@ -242,7 +242,7 @@ if ($dailyExit -ne 0) {
     exit $dailyExit
 }
 if ($healthExit -ne 0) {
-    Write-Host "[5AM DAILY] HEALTH CHECK FAILED (exit $healthExit) — Task Scheduler will show non-zero LastTaskResult" -ForegroundColor Red
+    Write-Host "[5AM DAILY] HEALTH CHECK FAILED (exit $healthExit) -- Task Scheduler will show non-zero LastTaskResult" -ForegroundColor Red
     Write-FiveAmRunReport -Note "health_check_failed" -ExitCode ([int]$healthExit) -Slate $Today
     try { Stop-Transcript | Out-Null } catch { }
     exit $healthExit
@@ -258,7 +258,7 @@ if (Test-Path -LiteralPath $goblin70) {
         $g70Exit = Invoke-G70WriteWebStandalone -ScriptPath $goblin70 -Date $Today -LogPath $g70Log -WorkingDirectory $Root
     }
     else {
-        Write-Host "[5AM DAILY] WARN: Invoke-LoggedPwsh.ps1 missing — falling back to Tee-Object for --write-web" -ForegroundColor Yellow
+        Write-Host "[5AM DAILY] WARN: Invoke-LoggedPwsh.ps1 missing -- falling back to Tee-Object for --write-web" -ForegroundColor Yellow
         & py -3.14 -u -X utf8 $goblin70 --date $Today --write-web 2>&1 | Tee-Object -FilePath $g70Log
         $g70Exit = $LASTEXITCODE
         Write-Host "write-web exit code: $g70Exit"

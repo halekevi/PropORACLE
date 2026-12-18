@@ -7,10 +7,10 @@
   Slate date YYYY-MM-DD (default: today ET).
 
 .PARAMETER Window
-  Run label (5AM / 1030AM / 430PM / T60) — controls ntfy after 4:30.
+  Run label (5AM / 1030AM / 430PM / T60) -- controls ntfy after 4:30.
 
 .PARAMETER T60
-  Only run when the slate's earliest tip is 50–70 minutes away.
+  Only run when the slate's earliest tip is 50-70 minutes away.
 
 .PARAMETER SkipMeasure
   Skip the measure-only effects report.
@@ -45,7 +45,7 @@ if (-not $Date) { $Date = Get-TodayEt }
 if ($T60) {
     $gate = & py -3.14 (Join-Path $Root "scripts\injury_t60_gate.py") --date $Date
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "[injuries] T-60 gate: not in window — skip ($gate)" -ForegroundColor DarkGray
+        Write-Host "[injuries] T-60 gate: not in window -- skip ($gate)" -ForegroundColor DarkGray
         exit 0
     }
     if (-not $Window) { $Window = "T60" }

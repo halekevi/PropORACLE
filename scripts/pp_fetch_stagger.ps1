@@ -1,6 +1,6 @@
-﻿# PrizePicks fetch-slot helpers: single-thread step1, overlap Steps 4–8 with stagger wait.
+﻿# PrizePicks fetch-slot helpers: single-thread step1, overlap Steps 4-8 with stagger wait.
 # Dot-source from run_pipeline.ps1 / prizepicks_step1_cascade.ps1.
-# Local slot stamp + named mutex only — no PrizePicks network I/O.
+# Local slot stamp + named mutex only -- no PrizePicks network I/O.
 
 $script:PropOraclePpFetchMutexName = "Global\PropORACLE_PpFetchSlot"
 $script:PropOraclePpFetchMutex = $null
@@ -53,7 +53,7 @@ function Enter-PropOraclePpFetchSlot {
     try {
         $mutex = New-Object System.Threading.Mutex($false, $script:PropOraclePpFetchMutexName, [ref]$created)
     } catch {
-        Write-Host "[pp-fetch-slot] WARN mutex unavailable ($($_.Exception.Message)) — stamp only" -ForegroundColor Yellow
+        Write-Host "[pp-fetch-slot] WARN mutex unavailable ($($_.Exception.Message)) -- stamp only" -ForegroundColor Yellow
     }
     if ($null -ne $mutex) {
         $ok = $false

@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   Overnight MLB board discovery for Eastern tomorrow (11PM / midnight fill).
@@ -28,7 +28,7 @@ try {
     $activeCfg = Get-Content -LiteralPath (Join-Path $Root "config\active_sports.json") -Raw | ConvertFrom-Json
     $mlbInactive = @($activeCfg.inactive | ForEach-Object { "$($_.key)".ToUpper() }) -contains "MLB"
     if ($mlbInactive -and "$($env:PROPORACLE_FORCE_ALL_SPORTS)" -ne "1") {
-        Write-Host "[MLB FILL $Window] MLB is inactive in config\active_sports.json — nothing to do." -ForegroundColor DarkGray
+        Write-Host "[MLB FILL $Window] MLB is inactive in config\active_sports.json -- nothing to do." -ForegroundColor DarkGray
         exit 0
     }
 } catch { }
@@ -85,7 +85,7 @@ try { Start-Transcript -Path $WrapperLog -Append | Out-Null } catch { }
 $etNow = Get-EasternNow
 # Always target Eastern tomorrow for this overnight MLB discovery window.
 $SlateDate = $etNow.Date.AddDays(1).ToString("yyyy-MM-dd")
-# After midnight ET (00:xx), "tomorrow" from calendar is already slate day — use today.
+# After midnight ET (00:xx), "tomorrow" from calendar is already slate day -- use today.
 if ($etNow.Hour -lt 4) {
     $SlateDate = $etNow.ToString("yyyy-MM-dd")
 }
@@ -148,7 +148,7 @@ try {
             "--date" "$SlateDate" `
             "--output" $mlbStep1
         if ($LASTEXITCODE -ne 0) {
-            Write-Host "[MLB FILL $Window] CDP failed — HTTP fallback" -ForegroundColor Yellow
+            Write-Host "[MLB FILL $Window] CDP failed -- HTTP fallback" -ForegroundColor Yellow
             & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" @mlbHttpArgs
         }
     } else {
@@ -167,7 +167,7 @@ if ((Test-Path -LiteralPath $Snapshot) -and $nRows -gt 0) {
 }
 
 if ($nRows -le 0) {
-    Write-Host "[MLB FILL $Window] MLB not on board yet for $SlateDate — soft OK (1AM/5AM continue filling)" -ForegroundColor Yellow
+    Write-Host "[MLB FILL $Window] MLB not on board yet for $SlateDate -- soft OK (1AM/5AM continue filling)" -ForegroundColor Yellow
     try { Stop-Transcript | Out-Null } catch { }
     exit 0
 }
@@ -206,7 +206,7 @@ if (Test-Path -LiteralPath $goblin70) {
         $g70Exit = Invoke-G70WriteWebStandalone -ScriptPath $goblin70 -Date $SlateDate -LogPath $g70Log -WorkingDirectory $Root
     }
     else {
-        Write-Host "[MLB FILL $Window] WARN: Invoke-LoggedPwsh.ps1 missing — falling back to Tee-Object for --write-web" -ForegroundColor Yellow
+        Write-Host "[MLB FILL $Window] WARN: Invoke-LoggedPwsh.ps1 missing -- falling back to Tee-Object for --write-web" -ForegroundColor Yellow
         & py -3.14 -u -X utf8 $goblin70 --date $SlateDate --write-web 2>&1 | Tee-Object -FilePath $g70Log
         $g70Exit = $LASTEXITCODE
         Write-Host "write-web exit code: $g70Exit"

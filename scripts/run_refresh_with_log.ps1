@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
   Line-move refresh (945AM primary mid-morning catch-up; optional 10:30 / 4:30).
   Initial scrape + live publish is 9PM day-ahead; 3:45 is the early juice refetch.
@@ -6,7 +6,7 @@
   Every window: fetch + line timestamps + live publish.
   Payout Force timestamps only when lines moved vs the previous/initial stamp.
   Wait for refresh.lock instead of skipping (9AM/10:30 must still stamp + publish).
-  Hold the lock through payout CDP — releasing it after publish let 9AM fetch
+  Hold the lock through payout CDP -- releasing it after publish let 9AM fetch
   while 8AM still owned PrizePicks Chrome, tickets JSON, and git publish.
 #>
 param(
@@ -157,14 +157,14 @@ $acquiredMutex = $false
 try {
     $refreshMutex = [System.Threading.Mutex]::new($false, $RefreshMutexName)
 } catch {
-    Write-Host "[REFRESH $RunLabel] WARN: named mutex unavailable ($($_.Exception.Message)) — lock file only" -ForegroundColor Yellow
+    Write-Host "[REFRESH $RunLabel] WARN: named mutex unavailable ($($_.Exception.Message)) -- lock file only" -ForegroundColor Yellow
 }
 
 while ($true) {
     $info = Get-RefreshLockInfo
     if ($info -and $info.Alive) {
         if ((Get-Date) -ge $waitDeadline) {
-            Publish-BlockedRefreshWindow "WAIT TIMEOUT — still running ($($info.Content), age $($info.AgeMin) min)"
+            Publish-BlockedRefreshWindow "WAIT TIMEOUT -- still running ($($info.Content), age $($info.AgeMin) min)"
         }
         Write-Host "[REFRESH $RunLabel] waiting for lock ($($info.Content), age $($info.AgeMin) min)..." -ForegroundColor DarkGray
         Start-Sleep -Seconds 20
@@ -188,7 +188,7 @@ while ($true) {
         if (-not $acquiredMutex) {
             $info = Get-RefreshLockInfo
             $who = if ($info) { "$($info.Content), age $($info.AgeMin) min" } else { "another refresh window" }
-            Publish-BlockedRefreshWindow "WAIT TIMEOUT — mutex still held ($who)"
+            Publish-BlockedRefreshWindow "WAIT TIMEOUT -- mutex still held ($who)"
         }
         $leftover = Get-RefreshLockInfo
         if ($leftover) {
@@ -238,7 +238,7 @@ function Publish-RefreshWindow {
         if ($hit) { $publish = $hit.FullName }
     }
     if (-not (Test-Path -LiteralPath $publish)) {
-        Write-Host "[REFRESH $Label] WARN: Publish-LiveSite.ps1 missing — site may stay on prior board" -ForegroundColor Yellow
+        Write-Host "[REFRESH $Label] WARN: Publish-LiveSite.ps1 missing -- site may stay on prior board" -ForegroundColor Yellow
         return
     }
     if ($RebuildGoblin70) {
@@ -254,7 +254,7 @@ function Publish-RefreshWindow {
                 $g70Exit = Invoke-G70WriteWebStandalone -ScriptPath $g70 -Date $Date -LogPath $g70Log -WorkingDirectory $Root
             }
             else {
-                Write-Host "[REFRESH $Label] WARN: Invoke-LoggedPwsh.ps1 missing — falling back to Tee-Object for --write-web" -ForegroundColor Yellow
+                Write-Host "[REFRESH $Label] WARN: Invoke-LoggedPwsh.ps1 missing -- falling back to Tee-Object for --write-web" -ForegroundColor Yellow
                 & py -3.14 -u -X utf8 $g70 --date $Date --write-web 2>&1 | Tee-Object -FilePath $g70Log
                 $g70Exit = $LASTEXITCODE
                 Write-Host "write-web exit code: $g70Exit"
@@ -293,12 +293,12 @@ try {
     Write-Host "[REFRESH $RunLabel] Starting $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Cyan
 
     if ($skipFetchAfterWait) {
-        Write-Host "[REFRESH $RunLabel] Previous window just finished (waited ${waitedMinutes} min) — stamp + publish only, skip stacked fetch/payout" -ForegroundColor Yellow
+        Write-Host "[REFRESH $RunLabel] Previous window just finished (waited ${waitedMinutes} min) -- stamp + publish only, skip stacked fetch/payout" -ForegroundColor Yellow
         $stampPy = Join-Path $Root "scripts\stamp_fetch_window.py"
         if (Test-Path -LiteralPath $stampPy) {
             & py -3.14 $stampPy --date $todayEt --window $RunLabel --write-stamp
         }
-        # Still snapshot FD/DK/UD ladders — independent of PP fetch stacking.
+        # Still snapshot FD/DK/UD ladders -- independent of PP fetch stacking.
         $bookLines = Join-Path $Root "scripts\run_book_line_capture.ps1"
         if (Test-Path -LiteralPath $bookLines) {
             Write-Host "[REFRESH $RunLabel] Book line capture still runs (queued window)" -ForegroundColor Cyan
@@ -339,7 +339,7 @@ try {
 
         Write-RefreshStep "LATE_FETCH returned exit=$refreshExit" -Color Cyan
         # late_fetch writes its own report on normal/abort exit; parent timeout (124)
-        # can kill before that — write one here so a hung run still leaves a pasteable file.
+        # can kill before that -- write one here so a hung run still leaves a pasteable file.
         $rr = Join-Path $Root "scripts\Write-PropOracleRunReport.ps1"
         if (Test-Path -LiteralPath $rr) {
             $rrNote = if ($refreshExit -eq 124) { "parent_timeout_killed_late_fetch" } else { "refresh_after_late_fetch" }
@@ -369,7 +369,7 @@ try {
         }
 
         if ($refreshExit -ne 0) {
-            Write-RefreshStep "Refresh failed (exit $refreshExit) — still publishing this window" -Color Red
+            Write-RefreshStep "Refresh failed (exit $refreshExit) -- still publishing this window" -Color Red
             $scriptExit = $refreshExit
         }
         else {
@@ -411,7 +411,7 @@ try {
                     $forcePayout = [bool]$delta.force_payout
                 }
                 else {
-                    Write-RefreshStep ("ignoring stale/other line stamp date={0} window={1} — Auto payout" -f `
+                    Write-RefreshStep ("ignoring stale/other line stamp date={0} window={1} -- Auto payout" -f `
                         $stampDate, $stampWin) -Color Yellow
                 }
                 Write-RefreshStep ("line stamp window={0} moved_this={1} from_initial={2} rebuild_tickets={3} force_payout={4}" -f `
@@ -419,7 +419,7 @@ try {
             } catch { }
         }
         if (-not $rebuildTickets) {
-            Write-RefreshStep "No moved lines and no new props — ticket rebuild already skipped in LATE_FETCH" -Color DarkGray
+            Write-RefreshStep "No moved lines and no new props -- ticket rebuild already skipped in LATE_FETCH" -Color DarkGray
         }
         $bookLines = Join-Path $Root "scripts\run_book_line_capture.ps1"
         if (Test-Path -LiteralPath $bookLines) {
@@ -460,7 +460,7 @@ try {
             Write-RefreshStep ("Publish-LiveSite (payout): DONE exit={0}" -f $LASTEXITCODE)
         }
         else {
-            Write-RefreshStep "WARN: run_live_payout_capture.ps1 missing — skip payout" -Color Yellow
+            Write-RefreshStep "WARN: run_live_payout_capture.ps1 missing -- skip payout" -Color Yellow
         }
     }
 }

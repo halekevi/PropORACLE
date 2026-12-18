@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   Scheduled 9:00 PM initial fetch for Eastern tomorrow, then live /tickets publish.
@@ -30,7 +30,7 @@ function Write-DayAheadRunReport {
     $d = if ("$Slate".Trim()) { "$Slate" } elseif ("$SlateDate".Trim()) { "$SlateDate" } else { "" }
     try {
         Write-Host "[DAY-AHEAD] Writing run report..." -ForegroundColor DarkGray
-        # Same-process call — nested pwsh + Out-Null was killed by Stop-Transcript/exit
+        # Same-process call -- nested pwsh + Out-Null was killed by Stop-Transcript/exit
         # before run_report_*_9PM.txt could land (2026-12-17).
         $path = & $rr -Date $d -Window "9PM" -RepoRoot $Root `
             -Started $script:DayAheadStarted -Note $Note -ExitCode $ExitCode
@@ -184,7 +184,7 @@ if (Test-Path -LiteralPath $loggedHelper) {
     $loggedHelperLoaded = $true
     $dailyExit = Invoke-LoggedPwsh -File $Daily -ArgumentList $dailyArgs -LogPath $childLog -WorkingDirectory $Root
 } else {
-    Write-Host "[DAY-AHEAD] WARN: Invoke-LoggedPwsh.ps1 missing — child output may not be logged" -ForegroundColor Yellow
+    Write-Host "[DAY-AHEAD] WARN: Invoke-LoggedPwsh.ps1 missing -- child output may not be logged" -ForegroundColor Yellow
     & pwsh -NoProfile -File $Daily @dailyArgs
     $dailyExit = $LASTEXITCODE
 }
@@ -198,7 +198,7 @@ if (Test-Path -LiteralPath $goblin70) {
         $g70Exit = Invoke-G70WriteWebStandalone -ScriptPath $goblin70 -Date $SlateDate -LogPath $g70Log -WorkingDirectory $Root
     }
     else {
-        Write-Host "[DAY-AHEAD] WARN: Invoke-LoggedPwsh.ps1 missing — falling back to Tee-Object for --write-web" -ForegroundColor Yellow
+        Write-Host "[DAY-AHEAD] WARN: Invoke-LoggedPwsh.ps1 missing -- falling back to Tee-Object for --write-web" -ForegroundColor Yellow
         & py -3.14 -u -X utf8 $goblin70 --date $SlateDate --write-web 2>&1 | Tee-Object -FilePath $g70Log
         $g70Exit = $LASTEXITCODE
         Write-Host "write-web exit code: $g70Exit"
@@ -219,7 +219,7 @@ if (Test-Path -LiteralPath $bookLines) {
     }
 }
 
-# Initial payout scrape on the dual card — first scrape of slate D is always Force
+# Initial payout scrape on the dual card -- first scrape of slate D is always Force
 # (runs the evening of D-1). Later 1AM/5AM/8AM+ use Auto (missing + changed only).
 $livePayScript = Join-Path $Root "scripts\run_live_payout_capture.ps1"
 $dualTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
@@ -238,9 +238,9 @@ if ($ppCooldown.Active) {
         Write-Host "[DAY-AHEAD] WARN: payout scrape failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
     }
 } elseif (-not (Test-Path -LiteralPath $livePayScript)) {
-    Write-Host "[DAY-AHEAD] WARN: run_live_payout_capture.ps1 missing — tickets stay pending_live" -ForegroundColor Yellow
+    Write-Host "[DAY-AHEAD] WARN: run_live_payout_capture.ps1 missing -- tickets stay pending_live" -ForegroundColor Yellow
 } else {
-    Write-Host "[DAY-AHEAD] WARN: no tickets_latest.json for payout scrape — skip CDP" -ForegroundColor Yellow
+    Write-Host "[DAY-AHEAD] WARN: no tickets_latest.json for payout scrape -- skip CDP" -ForegroundColor Yellow
 }
 
 $newTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"

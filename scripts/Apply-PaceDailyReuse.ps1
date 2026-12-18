@@ -53,7 +53,7 @@ function Set-PaceDailyReuse {
     }
     $py = Join-Path $RepoRoot "scripts\pace_daily_reuse_dry_run.py"
     if (-not (Test-Path -LiteralPath $py)) {
-        Write-Host "[pace-reuse] WARN: pace_daily_reuse_dry_run.py missing — skip" -ForegroundColor Yellow
+        Write-Host "[pace-reuse] WARN: pace_daily_reuse_dry_run.py missing -- skip" -ForegroundColor Yellow
         return $false
     }
 
@@ -105,13 +105,13 @@ function Set-PaceDailyReuse {
         if ($i -ge 0 -and $j -gt $i) { $jsonOnly = $joined.Substring($i, $j - $i + 1) }
     }
     if (-not "$jsonOnly".Trim()) {
-        Write-Host "[pace-reuse] WARN: no decision JSON — leave fetch list unchanged" -ForegroundColor Yellow
+        Write-Host "[pace-reuse] WARN: no decision JSON -- leave fetch list unchanged" -ForegroundColor Yellow
         return $false
     }
     try {
         $payload = $jsonOnly | ConvertFrom-Json
     } catch {
-        Write-Host "[pace-reuse] WARN: JSON parse failed — leave fetch list unchanged" -ForegroundColor Yellow
+        Write-Host "[pace-reuse] WARN: JSON parse failed -- leave fetch list unchanged" -ForegroundColor Yellow
         return $false
     }
 
@@ -159,7 +159,7 @@ function Set-PaceDailyReuse {
 
 function Test-PropOracleSkipRebuildAfterStep1 {
     <#
-      Returns $true when Steps 4–8 should be skipped (0 rows or unchanged hash + step8 present).
+      Returns $true when Steps 4-8 should be skipped (0 rows or unchanged hash + step8 present).
     #>
     param(
         [Parameter(Mandatory)][string]$Sport,

@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   Post-5AM / post-daily health stamp. Fails if today's board was not published.
@@ -111,7 +111,7 @@ $outPath = Join-Path $logsDir "LAST_5AM_STATUS.json"
 ($status | ConvertTo-Json -Depth 6) | Set-Content -LiteralPath $outPath -Encoding utf8
 $txtPath = Join-Path $logsDir "LAST_5AM_STATUS.txt"
 @(
-    "PropOracle $Label health — $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+    "PropOracle $Label health -- $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
     $status.message
     "repo: $RepoRoot"
     "complete: $($completeSports -join ', ')"
