@@ -821,10 +821,22 @@ def apply_default_sport_inputs(args: argparse.Namespace) -> None:
             )
 
     if not str(getattr(args, "cfb", "") or "").strip():
+        # Bowl boards often land under D-1 outputs while tips are for slate day.
+        # Prefer today's folder, then prior-day CFB step8 (same cross-folder tip
+        # pattern as espn_slate_radar), then sport-root fallbacks.
+        try:
+            from datetime import datetime as _dt, timedelta as _td
+
+            _prior = (_dt.strptime(str(d)[:10], "%Y-%m-%d") - _td(days=1)).strftime("%Y-%m-%d")
+        except Exception:
+            _prior = ""
+        _out_prior = os.path.join(REPO_ROOT, "outputs", _prior) if _prior else ""
         args.cfb = _first_existing_path(
             os.path.join(out, "cfb", "step8_cfb_direction_clean.xlsx"),
             os.path.join(out, f"step8_cfb_direction_clean_{d}.xlsx"),
             os.path.join(out, "cfb", f"step8_cfb_direction_clean_{d}.xlsx"),
+            os.path.join(_out_prior, "cfb", "step8_cfb_direction_clean.xlsx") if _out_prior else "",
+            os.path.join(_out_prior, "cfb", f"step8_cfb_direction_clean_{_prior}.xlsx") if _out_prior else "",
             os.path.join(REPO_ROOT, "Sports", "CFB", "outputs", "step8_cfb_direction_clean.xlsx"),
             os.path.join(out, "cfb", "step6_ranked_cfb.xlsx"),
             os.path.join(REPO_ROOT, "Sports", "CFB", "step6_ranked_cfb.xlsx"),
