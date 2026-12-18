@@ -297,7 +297,7 @@ a.snav-brand .oracle-word,.nav-brand .oracle-word{color:#d4af37!important;}
 #slate-panel-header-row.show-inactive .scard.inactive-sport{display:flex!important;}
 #slate-panel-header-row .scard.empty-board{display:none!important;}
 #slate-panel-header-row.show-inactive .scard.empty-board{display:flex!important;}
-#slate-panel-header-row .scard.gap-board{display:flex!important;}
+#slate-panel-header-row .scard.gap-board:not(.inactive-sport){display:flex!important;}
 #slate-panel-header-row .scard.prior{border-color:rgba(255,192,107,.35);}
 #slate-panel-header-row .scard.missing.gap-board{border-color:rgba(255,127,159,.35);}
 
@@ -1197,7 +1197,7 @@ body > nav.snav.glass-card {
   #slate-panel-header-row.show-inactive .scard.inactive-sport { display: flex !important; }
   .scard.empty-board { display: none !important; }
   #slate-panel-header-row.show-inactive .scard.empty-board { display: flex !important; }
-  #slate-panel-header-row .scard.gap-board { display: flex !important; }
+  #slate-panel-header-row .scard.gap-board:not(.inactive-sport) { display: flex !important; }
   #slate-panel-header-row .scard.prior { border-color: rgba(255,192,107,.35); }
   #slate-panel-header-row .scard.missing.gap-board { border-color: rgba(255,127,159,.35); }
   .slate-panel-header-row .scard-toggle{font-size:14px;color:var(--muted);transition:transform .25s;flex-shrink:0;line-height:1;}
@@ -4021,7 +4021,10 @@ function syncHeroLiveChips() {
     return id && id !== "combined" && !c.classList.contains("inactive-sport");
   });
   const live = cards.filter((c) => c.classList.contains("fresh") || c.classList.contains("prior"));
-  const gaps = cards.filter((c) => c.classList.contains("gap-board") || c.classList.contains("missing"));
+  const gaps = cards.filter((c) =>
+    !c.classList.contains("inactive-sport")
+    && (c.classList.contains("gap-board") || c.classList.contains("missing"))
+  );
   const use = live.length ? live : cards.filter((c) => !c.classList.contains("loading") && !c.classList.contains("gap-board"));
   host.innerHTML = use.map((c) => {
     const id = String(c.id || "").replace(/^sc-/, "");
