@@ -1507,6 +1507,12 @@ def _append_grade_history(record: dict[str, Any]) -> None:
     ]
     runs.append(record)
     path.write_text(json.dumps(runs, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    try:
+        from utils.income_summary import write_income_summary
+
+        write_income_summary(REPO_ROOT, templates_dir=TEMPLATES_DIR)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  WARN: income_summary rebuild skipped: {exc}")
 
 
 EVAL_TRACK_LABELS: dict[str, str] = {

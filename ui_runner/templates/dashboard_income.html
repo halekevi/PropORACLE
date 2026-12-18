@@ -430,20 +430,24 @@
       <h1 class="hero-title">P&amp;L <span class="ht2">Log</span></h1>
       <p class="panel-note" id="income-range-note">
         {% if summary.date_min and summary.date_max %}
-        Log {{ summary.date_min }} → {{ summary.date_max }}
+        Card · {{ summary.date_min }} → {{ summary.date_max }}
+        {% endif %}
+        {% if income_built_at %}
+        · built {{ income_built_at }}
         {% endif %}
       </p>
     </section>
+    <script id="income-summary-data" type="application/json">{{ income_summary_json|default('null') }}</script>
 
     <section class="summary-grid" id="income-summary" aria-label="P and L summary">
       <div class="sum-card featured {{ 'sum-card-neg' if summary.net_pnl < 0 else '' }}">
         <div class="sum-label">Net</div>
         <div class="sum-value {{ 'sum-pos' if summary.net_pnl >= 0 else 'sum-neg' }}" data-k="net">${{ '%.2f'|format(summary.net_pnl) }}</div>
-        <div class="sum-sub" data-k="net-sub">ROI {{ '%.1f%%'|format(summary.roi_pct) }} · {{ summary.total_tickets }} tickets</div>
+        <div class="sum-sub" data-k="net-sub">ROI {{ '%.2f%%'|format(summary.roi_pct) }} · {{ summary.total_tickets }} tickets</div>
       </div>
       <div class="sum-card">
         <div class="sum-label">Win</div>
-        <div class="sum-value" data-k="winrate">{% if summary.decided_tickets > 0 %}{{ '%.1f%%'|format((summary.win_rate or 0) * 100) }} ({{ summary.paid_tickets }}/{{ summary.decided_tickets }}){% else %}—{% endif %}</div>
+        <div class="sum-value" data-k="winrate">{% if summary.decided_tickets > 0 %}{{ '%.2f%%'|format((summary.win_rate or 0) * 100) }} ({{ summary.paid_tickets }}/{{ summary.decided_tickets }}){% else %}—{% endif %}</div>
         <div class="sum-sub" data-k="winrate-sub">{% if summary.decided_tickets > 0 %}{{ summary.paid_tickets }}/{{ summary.decided_tickets }}{% endif %}</div>
       </div>
       <div class="sum-card">
@@ -452,7 +456,7 @@
       </div>
       <div class="sum-card">
         <div class="sum-label">ROI</div>
-        <div class="sum-value {{ 'sum-pos' if summary.roi_pct >= 0 else 'sum-neg' }}" data-k="roi">{{ '%.1f%%'|format(summary.roi_pct) }}</div>
+        <div class="sum-value {{ 'sum-pos' if summary.roi_pct >= 0 else 'sum-neg' }}" data-k="roi">{{ '%.2f%%'|format(summary.roi_pct) }}</div>
       </div>
       <div class="sum-card">
         <div class="sum-label">Streak</div>
@@ -467,16 +471,16 @@
           <p class="panel-note" id="chart-scope-note">Playable card · day rollup</p>
         </div>
         <div class="toolbar" role="group" aria-label="Track scope">
-          <button type="button" class="chip active" data-scope="card" title="Graded playable track, including early paper volume">Card · paper</button>
-          <button type="button" class="chip" data-scope="g70">G70 era</button>
-          <button type="button" class="chip" data-scope="manual">Manual</button>
-          <button type="button" class="chip" data-scope="all">All tracks</button>
+          <button type="button" class="chip active" data-scope="card" title="Graded MAIN card only — paper excluded">Card</button>
+          <button type="button" class="chip" data-scope="g70" title="Goblin-70 only — not mixed into Card">G70</button>
+          <button type="button" class="chip" data-scope="manual" title="Placed / manual slips">Manual</button>
+          <button type="button" class="chip" data-scope="paper" title="Paper tickets — excluded from real P&amp;L">Paper</button>
         </div>
         <div class="toolbar" role="group" aria-label="Date range">
           <button type="button" class="chip" data-range="7">7d</button>
           <button type="button" class="chip" data-range="14">14d</button>
-          <button type="button" class="chip" data-range="30">30d</button>
-          <button type="button" class="chip active" data-range="all">All</button>
+          <button type="button" class="chip active" data-range="30">30d</button>
+          <button type="button" class="chip" data-range="all">All</button>
         </div>
       </div>
       <div id="cum-chart" class="chart-host" aria-label="Cumulative profit and loss chart">
@@ -489,7 +493,7 @@
         <div class="panel-head">
           <div>
             <h2>Daily P&amp;L</h2>
-            <p class="panel-note">Totals in the footer match the headline for the selected track and range. The first page is the newest days only — use Show more for the rest. Card is the graded playable track (including early paper volume); G70 era starts Aug 26; Manual is placed slips.</p>
+            <p class="panel-note">Tabs stay separate (Card / G70 / Manual / Paper) — never one combined total. Paper is off real P&amp;L. Defaults to last 30 days; load older for the rest.</p>
           </div>
           <div class="toolbar" role="group" aria-label="Daily view mode">
             <button type="button" class="chip active" data-daily-mode="rollup">By day</button>
@@ -634,21 +638,27 @@
         goblin70_yolo: 'long',
         legacy: 'legacy',
       };
-      // Keep in sync with utils/income_tracks.CARD_TRACKS (MAIN renamed high_prob_std_gob ~2026-09-19).
+      // Keep in sync with utils/income_tracks (Card ≠ G70 ≠ Paper).
       const CARD_TRACKS = new Set([
-        '', 'legacy', 'unknown', 'graded_main', 'high_prob_std_gob',
-        'goblin70', 'goblin_only', 'goblin_only_3leg',
+        '', 'legacy', 'unknown', 'graded_main', 'high_prob_std_gob', 'standard_only',
       ]);
+      const G70_TRACKS = new Set(['goblin70', 'goblin_only', 'goblin_only_3leg']);
       const G70_START = '2026-08-26';
+      let incomeSummary = null;
+      try {
+        const el = document.getElementById('income-summary-data');
+        incomeSummary = el ? JSON.parse(el.textContent || 'null') : null;
+      } catch (e) { incomeSummary = null; }
 
       const PAGE = 40;
       let dailyMode = 'rollup';
-      let rangeDays = 'all';
+      let rangeDays = '30';
       let trackScope = 'card';
       let dailyShown = PAGE;
       let chartSeries = [];
       let manualDailyRows = null; // loaded on demand from /api/account/manual-tickets?all=1
       let manualLoadPromise = null;
+      let paperDailyRows = null;
 
       function money(n) {
         const v = Number(n) || 0;
@@ -670,22 +680,41 @@
 
       function isCardTrack(t) {
         const s = String(t || '').trim().toLowerCase();
-        if (s.includes('yolo')) return false;
+        if (s.includes('yolo') || s.startsWith('paper')) return false;
         if (s === 'long_parlay' || s === 'goblin70_yolo') return false;
         if (s.startsWith('strong_') || s.startsWith('winrate_')) return false;
+        if (G70_TRACKS.has(s) || s.startsWith('goblin70')) return false;
         return CARD_TRACKS.has(s);
+      }
+      function isG70Track(t) {
+        const s = String(t || '').trim().toLowerCase();
+        return G70_TRACKS.has(s) || s.startsWith('goblin70');
+      }
+      function tabDailyFromSummary(scope) {
+        if (!incomeSummary || !incomeSummary.tabs) return null;
+        const tab = incomeSummary.tabs[scope];
+        if (!tab || !Array.isArray(tab.daily)) return null;
+        return tab.daily.map(function (r) {
+          return Object.assign({}, r, { track: scope });
+        });
       }
 
       function scopedRaw() {
         if (trackScope === 'manual') {
           return Array.isArray(manualDailyRows) ? manualDailyRows.slice() : [];
         }
-        let rows = dailyRaw;
-        if (trackScope === 'card' || trackScope === 'g70') {
-          rows = rows.filter((r) => isCardTrack(r.track));
+        if (trackScope === 'paper') {
+          const fromSum = tabDailyFromSummary('paper');
+          if (fromSum) return fromSum;
+          return Array.isArray(paperDailyRows) ? paperDailyRows.slice() : [];
         }
-        if (trackScope === 'g70') {
-          rows = rows.filter((r) => String(r.date || '') >= G70_START);
+        const fromSum = tabDailyFromSummary(trackScope);
+        if (fromSum) return fromSum;
+        let rows = dailyRaw;
+        if (trackScope === 'card') {
+          rows = rows.filter((r) => isCardTrack(r.track));
+        } else if (trackScope === 'g70') {
+          rows = rows.filter((r) => isG70Track(r.track) && String(r.date || '') >= G70_START);
         }
         return rows;
       }
@@ -845,10 +874,10 @@
         const note = document.getElementById('chart-scope-note');
         if (note) {
           const scopeLabel = trackScope === 'g70'
-            ? 'G70 era (Aug 26+)'
+            ? 'G70'
             : (trackScope === 'manual'
-              ? 'your Manual slips'
-              : (trackScope === 'all' ? 'all tracks' : 'Card incl. paper'));
+              ? 'Manual'
+              : (trackScope === 'paper' ? 'Paper' : 'Card'));
           note.textContent = rangeDays === 'all'
             ? `Day rollup · ${scopeLabel}`
             : `Last ${rangeDays} days · ${scopeLabel}`;
@@ -1112,10 +1141,10 @@
         const note = document.getElementById('income-range-note');
         if (note) {
           const scopeLabel = trackScope === 'g70'
-            ? 'G70 era'
+            ? 'G70'
             : (trackScope === 'manual'
               ? 'Manual'
-              : (trackScope === 'all' ? 'All tracks' : 'Card (incl. paper)'));
+              : (trackScope === 'paper' ? 'Paper' : 'Card'));
           if (!rows.length) {
             note.textContent = scopeLabel + ' · no rows in this range';
           } else {
@@ -1148,7 +1177,8 @@
           if (!j || j.status === 'ok') return;
           const banner = document.getElementById('income-stale-banner');
           const ts = document.getElementById('stale-ts');
-          if (j.last_ingest && ts) ts.textContent = String(j.last_ingest);
+          const stamp = j.built_at || j.last_ingest;
+          if (stamp && ts) ts.textContent = String(stamp);
           if (banner && j.status === 'stale') banner.style.display = 'block';
         })
         .catch(() => {});

@@ -73,6 +73,7 @@ from utils.income_sport_breakdown import (
     read_cached_payload,
     refresh_cache as refresh_income_sport_breakdown_cache,
 )
+from utils.income_summary import load_income_summary, write_income_summary
 from utils.income_tracks import G70_START, is_card_track
 from utils.proporacle_data_root import (
     grade_history_read_paths,
@@ -8183,21 +8184,93 @@ def _load_sport_breakdown_rows(*, stake_per_pick: float = 10.0) -> list[dict[str
     return _load_sport_breakdown_bundle(stake_per_pick=stake_per_pick)["rows"]
 
 
+def _income_page_summary_from_file() -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any] | None]:
+    """Headline + daily rows from income_summary.json (Card tab default)."""
+    bundle = load_income_summary(BASE_DIR, templates_dir=TEMPLATES_DIR)
+    if not isinstance(bundle, dict):
+        # One-shot rebuild so a fresh host still paints; never scans graded_props.
+        try:
+            bundle = write_income_summary(BASE_DIR, templates_dir=TEMPLATES_DIR)
+        except Exception:  # noqa: BLE001
+            bundle = None
+    if not isinstance(bundle, dict):
+        return (
+            {
+                "total_tickets": 0,
+                "decided_tickets": 0,
+                "paid_tickets": 0,
+                "win_rate": None,
+                "net_pnl": 0.0,
+                "roi_pct": 0.0,
+                "streak": "—",
+                "date_min": None,
+                "date_max": None,
+                "g70_start": G70_START,
+                "built_at": None,
+            },
+            [],
+            None,
+        )
+    card = ((bundle.get("tabs") or {}).get("card") or {})
+    head = card.get("headline") or {}
+    daily = list(card.get("daily") or [])
+    wr_pct = head.get("win_rate_pct")
+    wr_frac = (float(wr_pct) / 100.0) if wr_pct is not None else None
+    summary = {
+        "total_tickets": int(head.get("tickets") or 0),
+        "decided_tickets": int(head.get("decided") or 0),
+        "paid_tickets": int(head.get("paid") or 0),
+        "win_rate": wr_frac,
+        "net_pnl": round(float(head.get("net_dollars") or 0.0), 2),
+        "roi_pct": round(float(head.get("roi_pct") or 0.0), 2),
+        "streak": "—",
+        "date_min": head.get("date_min"),
+        "date_max": head.get("date_max"),
+        "g70_start": bundle.get("g70_start") or G70_START,
+        "built_at": bundle.get("built_at"),
+    }
+    # Newest-first for the table (same shape the template/JS already expect).
+    rows_desc: list[dict[str, Any]] = []
+    for r in reversed(daily):
+        if not isinstance(r, dict):
+            continue
+        rows_desc.append(
+            {
+                "date": r.get("date"),
+                "track": "card",
+                "tickets": int(r.get("tickets") or 0),
+                "wins": int(r.get("wins") or 0),
+                "losses": int(r.get("losses") or 0),
+                "void_loss_ct": int(r.get("void_loss_ct") or 0),
+                "guarantees": int(r.get("guarantees") or 0),
+                "decided": int(r.get("decided") or 0),
+                "paid": int(r.get("paid") or 0),
+                "net_dollars": round(float(r.get("net_dollars") or 0.0), 2),
+                "roi_pct": round(float(r.get("roi_pct") or 0.0), 2),
+                "win_rate": (
+                    (float(r.get("win_rate")) / 100.0)
+                    if r.get("win_rate") is not None
+                    else None
+                ),
+            }
+        )
+    return summary, rows_desc, bundle
+
+
 @app.get("/income")
 def page_income():
-    rows_asc = _load_grade_history_rows()
-    # First paint matches the default Card chip. Client refreshView() rewrites the
-    # headline when the user switches to G70 / Manual / All tracks.
-    card_rows = [r for r in rows_asc if is_card_track(r.get("track"))]
-    summary = _income_summary_from_rows(card_rows or rows_asc)
-    rows_desc = list(reversed(rows_asc))
-    sport_bundle = _load_sport_breakdown_bundle(stake_per_pick=10.0)
-    # Board-props totals are built from whatever graded_props files this host holds. On Railway
-    # that is a budgeted newest-first window, so say which dates the numbers cover.
+    summary, rows_desc, income_bundle = _income_page_summary_from_file()
+    # Sport bars: cached sport_breakdown.json only — never rebuild from graded_props here.
+    sport_bundle = {"rows": _empty_sport_breakdown_rows(), "monthly_rows": []}
     try:
-        board_coverage = _graded_store.coverage(_graded_props_files(), GRADED_PROPS_DIR)
+        cached = read_cached_payload(BASE_DIR, TEMPLATES_DIR, expected_signature=None)
+        if cached:
+            sport_bundle = {
+                "rows": cached.get("rows") or sport_bundle["rows"],
+                "monthly_rows": cached.get("monthly_rows") or [],
+            }
     except Exception:  # noqa: BLE001
-        board_coverage = None
+        pass
     return render_template(
         "dashboard_income.html",
         ui_build_id=_UI_BUILD_ID,
@@ -8206,83 +8279,81 @@ def page_income():
         chart_points=Markup(json.dumps([])),
         sport_rows=sport_bundle["rows"],
         sport_monthly_rows=sport_bundle["monthly_rows"],
-        board_coverage=board_coverage,
+        board_coverage=None,
+        income_built_at=summary.get("built_at"),
+        income_summary_json=Markup(
+            json.dumps(income_bundle or {}, ensure_ascii=False, allow_nan=False)
+        ),
     )
+
+
+@app.get("/api/income-summary")
+def api_income_summary():
+    """Small Income payload (tabs + headlines). No graded_props scan."""
+    bundle = load_income_summary(BASE_DIR, templates_dir=TEMPLATES_DIR)
+    if not isinstance(bundle, dict):
+        try:
+            bundle = write_income_summary(BASE_DIR, templates_dir=TEMPLATES_DIR)
+        except Exception as exc:  # noqa: BLE001
+            return jsonify({"ok": False, "error": str(exc)}), 500
+    out = dict(bundle)
+    out.pop("_written", None)
+    return jsonify(out)
 
 
 @app.get("/income/health")
 def income_health():
+    """Stale check from income_summary.built_at only — no graded_props reads."""
     try:
+        bundle = load_income_summary(BASE_DIR, templates_dir=TEMPLATES_DIR)
         payload: dict[str, Any] = {
             "last_ingest": None,
+            "built_at": None,
             "total_rows": 0,
             "sports_covered": [],
             "date_range": {"min": None, "max": None},
             "status": "empty",
         }
+        if not isinstance(bundle, dict):
+            return app.response_class(
+                response=json.dumps(payload),
+                status=200,
+                mimetype="application/json",
+            )
 
-        runs = _read_grade_history_runs()
-        valid_runs: list[dict[str, Any]] = []
-        total_rows = 0
-
-        for r in runs:
-            if not isinstance(r, dict):
-                continue
-            d = str(r.get("date") or "").strip()[:10]
-            if not d:
-                continue
-            valid_runs.append(r)
-            decided = max(0, _to_int(r.get("decided"), 0))
-            if decided <= 0:
-                n_tickets = max(0, _to_int(r.get("n_tickets"), 0))
-                decided = n_tickets
-            total_rows += decided
-
-        if valid_runs:
-            dates = sorted(str(r.get("date") or "").strip()[:10] for r in valid_runs)
-            payload["date_range"] = {
-                "min": dates[0] if dates else None,
-                "max": dates[-1] if dates else None,
-            }
-
-        payload["total_rows"] = int(total_rows)
+        built_at = str(bundle.get("built_at") or "").strip()
+        payload["built_at"] = built_at or None
+        payload["last_ingest"] = built_at or None
+        card = ((bundle.get("tabs") or {}).get("card") or {})
+        head = card.get("headline") or {}
+        payload["total_rows"] = int(head.get("decided") or head.get("tickets") or 0)
+        payload["date_range"] = {
+            "min": head.get("date_min"),
+            "max": head.get("date_max"),
+        }
+        # Optional sports list from cached sport_breakdown.json (no props scan).
         try:
-            payload["graded_props_coverage"] = _graded_store.coverage(_graded_props_files(), GRADED_PROPS_DIR)
+            cached = read_cached_payload(BASE_DIR, TEMPLATES_DIR, expected_signature=None)
+            sports = []
+            for row in (cached or {}).get("rows") or []:
+                if int(row.get("decided") or 0) > 0:
+                    sports.append(str(row.get("sport") or "").strip().upper())
+            payload["sports_covered"] = sorted({s for s in sports if s})
         except Exception:  # noqa: BLE001
-            payload["graded_props_coverage"] = None
-        # Read sports from graded_props_*.json (same source as ingest)
-        sports_seen = set()
-        try:
-            gp_files = [str(p) for p in _graded_props_files()]
-            for gp_file in gp_files[-7:]:  # last 7 days only
-                try:
-                    gp = json.loads(Path(gp_file).read_text(encoding="utf-8"))
-                    props = gp.get("props", []) if isinstance(gp, dict) else gp
-                    for row in props:
-                        s = str(row.get("sport") or "").strip().upper()
-                        if s:
-                            sports_seen.add(s)
-                except Exception:
-                    pass
-        except Exception:
-            pass
-        payload["sports_covered"] = sorted(sports_seen)
+            payload["sports_covered"] = []
 
-        last_ingest_dt: datetime | None = None
-        for p in _grade_history_candidate_paths():
-            if p.is_file():
-                last_ingest_dt = datetime.fromtimestamp(p.stat().st_mtime, tz=timezone.utc)
-                break
-
-        if last_ingest_dt is not None:
-            payload["last_ingest"] = last_ingest_dt.isoformat().replace("+00:00", "Z")
-
-        now_utc = datetime.now(timezone.utc)
         is_stale = True
-        if last_ingest_dt is not None:
-            is_stale = (now_utc - last_ingest_dt) > timedelta(hours=25)
+        if built_at:
+            try:
+                ts = built_at.replace("Z", "+00:00")
+                built_dt = datetime.fromisoformat(ts)
+                if built_dt.tzinfo is None:
+                    built_dt = built_dt.replace(tzinfo=timezone.utc)
+                is_stale = (datetime.now(timezone.utc) - built_dt) > timedelta(hours=25)
+            except ValueError:
+                is_stale = True
 
-        if payload["total_rows"] == 0:
+        if payload["total_rows"] == 0 and not (card.get("daily") or []):
             payload["status"] = "empty"
         elif is_stale:
             payload["status"] = "stale"

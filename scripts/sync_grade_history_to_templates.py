@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from utils.income_summary import write_income_summary  # noqa: E402
 from utils.proporacle_data_root import load_best_grade_history_runs  # noqa: E402
 
 
@@ -39,6 +40,14 @@ def main() -> int:
         return 1
     last = str(runs[-1].get("date") or "") if runs else ""
     print(f"[sync_grade_history] wrote {len(runs)} rows (last={last}) -> {dest}")
+    try:
+        summary = write_income_summary(ROOT, templates_dir=td)
+        print(
+            f"[sync_grade_history] income_summary built_at={summary.get('built_at')} "
+            f"-> {len(summary.get('_written') or [])} path(s)"
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"[sync_grade_history] WARN income_summary: {exc}")
     return 0
 
 
