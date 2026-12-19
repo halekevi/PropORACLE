@@ -1,17 +1,95 @@
 {
-  "date": "2026-12-18",
-  "generated_at": "2026-12-18T10:47:37-05:00",
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T01:48:53-05:00",
   "line_pulls": [
     {
-      "fetched_at": "2026-12-18T03:57:07-05:00",
-      "window": "03:57",
-      "n_props": 8820,
+      "fetched_at": "2026-12-14T21:10:51-05:00",
+      "window": "9PM",
+      "n_props": 790,
       "n_moved": 0
     },
     {
-      "fetched_at": "2026-12-18T08:30:16-05:00",
-      "window": "8AM",
-      "n_props": 519,
+      "fetched_at": "2026-12-14T21:13:09-05:00",
+      "window": "9PM",
+      "n_props": 118,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-14T21:14:39-05:00",
+      "window": "9PM",
+      "n_props": 101,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-15T01:01:44-05:00",
+      "window": "1AM",
+      "n_props": 179,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-15T01:03:07-05:00",
+      "window": "1AM",
+      "n_props": 170,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-15T01:09:56-05:00",
+      "window": "1AM",
+      "n_props": 823,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-15T01:11:43-05:00",
+      "window": "1AM",
+      "n_props": 179,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-15T01:13:03-05:00",
+      "window": "1AM",
+      "n_props": 170,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-15T06:07:46-05:00",
+      "window": "06:07",
+      "n_props": 879,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-15T06:09:06-05:00",
+      "window": "06:09",
+      "n_props": 188,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-15T06:09:42-05:00",
+      "window": "06:09",
+      "n_props": 203,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-15T06:23:13-05:00",
+      "window": "06:23",
+      "n_props": 188,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-15T06:25:59-05:00",
+      "window": "06:25",
+      "n_props": 203,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-19T01:10:58-05:00",
+      "window": "1AM",
+      "n_props": 51,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-19T01:11:58-05:00",
+      "window": "1AM",
+      "n_props": 274,
       "n_moved": 0
     }
   ],

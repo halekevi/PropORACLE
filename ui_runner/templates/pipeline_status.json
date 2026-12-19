@@ -2,7 +2,7 @@
   "nba": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-18 16:37:07",
+      "modified": "2026-12-18 17:11:13",
       "no_slate": false
     }
   },
@@ -30,7 +30,7 @@
   "cfb": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-18 16:37:07",
+      "modified": "2026-12-18 17:11:13",
       "no_slate": false
     }
   },
@@ -100,7 +100,7 @@
   "combined": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-18 16:37:07",
+      "modified": "2026-12-18 17:11:13",
       "no_slate": false
     }
   }
