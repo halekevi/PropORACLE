@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "generated_at": "2026-12-19T13:47:29-05:00",
+  "generated_at": "2026-12-19T15:25:14-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-12-14T21:10:51-05:00",
@@ -103,6 +103,24 @@
       "window": "1PM",
       "n_props": 8657,
       "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-19T15:08:29-05:00",
+      "window": "15:08",
+      "n_props": 3180,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-19T15:24:54-05:00",
+      "window": "15:24",
+      "n_props": 210,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-19T15:25:14-05:00",
+      "window": "15:25",
+      "n_props": 445,
+      "n_moved": 17
     }
   ],
   "payout_scrapes": [],
