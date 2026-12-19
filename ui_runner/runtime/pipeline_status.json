@@ -1,9 +1,9 @@
 {
   "nba": {
     "slate": {
-      "exists": true,
-      "modified": "2026-12-18 17:11:13",
-      "no_slate": false
+      "exists": false,
+      "modified": "",
+      "no_slate": true
     }
   },
   "nba1h": {
@@ -30,7 +30,7 @@
   "cfb": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-18 17:11:13",
+      "modified": "2026-12-19 09:33:53",
       "no_slate": false
     }
   },
@@ -57,9 +57,9 @@
   },
   "nfl": {
     "slate": {
-      "exists": false,
-      "modified": "",
-      "no_slate": true
+      "exists": true,
+      "modified": "2026-12-19 09:33:53",
+      "no_slate": false
     }
   },
   "tennis": {
@@ -100,7 +100,7 @@
   "combined": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-18 17:11:13",
+      "modified": "2026-12-19 09:33:53",
       "no_slate": false
     }
   }
