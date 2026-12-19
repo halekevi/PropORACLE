@@ -910,6 +910,7 @@ else {
         "--max_cooldowns", "0",
         "--jitter_seconds", "14.0",
         "--append",
+        "--no-preseason",
         "--date", $PipeDate,
         "--output", $nbaStep1
     )

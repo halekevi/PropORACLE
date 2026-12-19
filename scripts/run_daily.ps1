@@ -3164,6 +3164,7 @@ if ($NowHour -ge 22) {
         "--retries", "2",
         "--sleep", "2.0",
         "--append",
+        "--no-preseason",
         "--date", $Today,
         "--output", (Join-Path $Root "outputs\$Today\nba\step1_pp_props_today.csv")
     )
