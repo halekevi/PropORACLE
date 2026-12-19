@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Soft-pull fetch plan: which sports hit PrizePicks this window.
 
-Product cadence (stop at first 403; cooldown holds through next 9PM ET):
+Product cadence (stop at first 403; cooldown is 4 hours, then the next window may fetch):
   9PM  -- Day-ahead seed. Early posters first: NFL, soccer, tennis, CFB, CBB, NHL.
          NBA last -- tomorrow's NBA board is often still unposted at 9PM.
   1AM  -- Overnight posters / gaps vs 9PM (NHL, soccer, NBA, periods often land).

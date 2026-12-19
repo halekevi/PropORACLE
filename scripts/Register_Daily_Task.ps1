@@ -337,7 +337,7 @@ try {
 Write-Host ""
 Write-Host "Scheduler tasks registered (visible PowerShell windows)." -ForegroundColor Green
 Write-Host "  PP cadence: 9PM seed -> 1AM overnight -> 3:45 full card before 5AM -> 8AM additional lines by 9." -ForegroundColor Cyan
-Write-Host "  Stop at first 403; cooldown holds through next 9PM ET." -ForegroundColor Cyan
+Write-Host "  Stop at first 403; cooldown is 4 hours, then the next window may fetch." -ForegroundColor Cyan
 Write-Host "  - PropOracle - Publish Tree Preflight 830PM (dirty publish-path alert before 9PM)"
 Write-Host "  - PropOracle - DayAhead 9PM (day-ahead seed + publish)"
 Write-Host "  - PropOracle - Daily 1AM (overnight gaps/posters + publish)"
