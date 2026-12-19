@@ -1459,37 +1459,52 @@ if (-not $SkipPipeline) {
 
     Write-Log "STEP C - Pipeline ($Today): START"
     $pipeScript = Join-Path $Root "run_pipeline.ps1"
-    # Parallel NBA Start-Job has been skipping steps 2-4 (step4d on a missing
-    # step4_with_stats.csv). Sequential NBAOnly first, then skip the parallel job.
-    Write-Host "STEP C-NBA sequential rebuild (parallel NBA job skipped until comparison is done)" -ForegroundColor Cyan
-    Write-Log "STEP C-NBA sequential: START"
+    $calTodayEt = (Get-Date).ToString("yyyy-MM-dd")
+    try {
+        $tzEt = [System.TimeZoneInfo]::FindSystemTimeZoneById("Eastern Standard Time")
+        $calTodayEt = [System.TimeZoneInfo]::ConvertTimeFromUtc((Get-Date).ToUniversalTime(), $tzEt).ToString("yyyy-MM-dd")
+    } catch { }
+    # 9PM day-ahead: early posters first, NBA last. Tomorrow's NBA board is often unposted at 9PM.
+    $dayAheadNbaLast = ($Today -gt $calTodayEt)
     $nbaPipeArgs = @("-NoProfile", "-File", $pipeScript, "-Date", $Today, "-NBAOnly", "-SkipCombined", "-SkipPush", "-SkipDailyGrader", "-SkipLivePayoutCapture")
     if ($script:PpCooldownActive) {
         $nbaPipeArgs += "-SkipFetch"
         Write-Log ("STEP C-NBA sequential: {0}" -f $ppCooldown.Message)
     }
-    & pwsh @nbaPipeArgs
-    $nbaSeq = $LASTEXITCODE
-    if ($nbaSeq -ne 0) {
-        Write-Host "NBA sequential failed (exit $nbaSeq) -- other sports still run" -ForegroundColor Yellow
-        Write-Log "STEP C-NBA sequential: FAILED (exit $nbaSeq)"
-    } else {
-        Write-Log "STEP C-NBA sequential: OK"
-        # Day-ahead / early combined can leave a thin NBA board (first tips only).
-        # Re-merge full step8 into slate JSON immediately so props board matches PP games.
-        $nbaSlatePub = Join-Path $Root "scripts\_publish_nba_slate_only.py"
-        if (Test-Path -LiteralPath $nbaSlatePub) {
-            Write-Log "STEP C-NBA slate publish: START"
-            & py -3.14 $nbaSlatePub $Today
-            if ($LASTEXITCODE -ne 0) {
-                Write-Host "NBA slate publish/verify failed (exit $LASTEXITCODE) -- board may be thin vs step1" -ForegroundColor Yellow
-                Write-Log "STEP C-NBA slate publish: WARN (exit $LASTEXITCODE)"
-            } else {
-                Write-Log "STEP C-NBA slate publish: OK"
+    $nbaSeq = 0
+    if (-not $dayAheadNbaLast) {
+        # Parallel NBA Start-Job has been skipping steps 2-4 (step4d on a missing
+        # step4_with_stats.csv). Sequential NBAOnly first, then skip the parallel job.
+        Write-Host "STEP C-NBA sequential rebuild (parallel NBA job skipped until comparison is done)" -ForegroundColor Cyan
+        Write-Log "STEP C-NBA sequential: START"
+        & pwsh @nbaPipeArgs
+        $nbaSeq = $LASTEXITCODE
+        if ($nbaSeq -ne 0) {
+            Write-Host "NBA sequential failed (exit $nbaSeq) -- other sports still run" -ForegroundColor Yellow
+            Write-Log "STEP C-NBA sequential: FAILED (exit $nbaSeq)"
+        } else {
+            Write-Log "STEP C-NBA sequential: OK"
+            # Day-ahead / early combined can leave a thin NBA board (first tips only).
+            # Re-merge full step8 into slate JSON immediately so props board matches PP games.
+            $nbaSlatePub = Join-Path $Root "scripts\_publish_nba_slate_only.py"
+            if (Test-Path -LiteralPath $nbaSlatePub) {
+                Write-Log "STEP C-NBA slate publish: START"
+                & py -3.14 $nbaSlatePub $Today
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Host "NBA slate publish/verify failed (exit $LASTEXITCODE) -- board may be thin vs step1" -ForegroundColor Yellow
+                    Write-Log "STEP C-NBA slate publish: WARN (exit $LASTEXITCODE)"
+                } else {
+                    Write-Log "STEP C-NBA slate publish: OK"
+                }
             }
         }
+        $env:PROPORACLE_SKIP_NBA_JOB = "1"
+    } else {
+        $env:PROPORACLE_SKIP_NBA_JOB = "1"
+        $env:PROPORACLE_NBA_FETCH_LAST = "1"
+        Write-Host "STEP C day-ahead: early posters first, NBA last" -ForegroundColor Cyan
+        Write-Log "STEP C day-ahead: NBA fetch deferred until after other sports"
     }
-    $env:PROPORACLE_SKIP_NBA_JOB = "1"
     # Sequential -NBAOnly already ran nba1h/nba1q (including step4). The full
     # parallel wrap-up must not rebuild those period boards a second time.
     # Pass -SkipNbaPeriod explicitly (env alone was not enough on Dec 9 9PM --
@@ -1506,7 +1521,7 @@ if (-not $SkipPipeline) {
         $pipeArgs += "-SkipFetch"
         Write-Log ("STEP C - Pipeline: {0}" -f $ppCooldown.Message)
     }
-    if ($nbaSeq -eq 0) {
+    if (-not $dayAheadNbaLast -and $nbaSeq -eq 0) {
         $env:PROPORACLE_SKIP_NBA_PERIOD = "1"
         $pipeArgs += "-SkipNbaPeriod"
         Write-Log "STEP C - Pipeline: SkipNbaPeriod=1 (sequential NBAOnly already built 1H/1Q)"
@@ -1528,7 +1543,7 @@ if (-not $SkipPipeline) {
         }
         else {
             Write-Log "STEP C - Pipeline ($Today): OK"
-            if (-not $AllowMissingSlates) {
+            if (-not $AllowMissingSlates -and -not $dayAheadNbaLast) {
                 $missingToday = Get-MissingTodaySlateOutputs -RunDate $Today -TennisSlateDate $TennisDate
                 if ($missingToday.Count -gt 0) {
                     $script:PipelineFailed = $true
@@ -1548,6 +1563,40 @@ if (-not $SkipPipeline) {
     }
     finally {
         Pop-Location
+    }
+    if ($dayAheadNbaLast) {
+        Write-Host "STEP C-NBA sequential rebuild (day-ahead, after early posters)" -ForegroundColor Cyan
+        Write-Log "STEP C-NBA sequential last: START"
+        & pwsh @nbaPipeArgs
+        $nbaSeq = $LASTEXITCODE
+        if ($nbaSeq -ne 0) {
+            Write-Host "NBA sequential failed (exit $nbaSeq)" -ForegroundColor Yellow
+            Write-Log "STEP C-NBA sequential last: FAILED (exit $nbaSeq)"
+        } else {
+            Write-Log "STEP C-NBA sequential last: OK"
+            $nbaSlatePub = Join-Path $Root "scripts\_publish_nba_slate_only.py"
+            if (Test-Path -LiteralPath $nbaSlatePub) {
+                Write-Log "STEP C-NBA slate publish: START"
+                & py -3.14 $nbaSlatePub $Today
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Host "NBA slate publish/verify failed (exit $LASTEXITCODE) -- board may be thin vs step1" -ForegroundColor Yellow
+                    Write-Log "STEP C-NBA slate publish: WARN (exit $LASTEXITCODE)"
+                } else {
+                    Write-Log "STEP C-NBA slate publish: OK"
+                }
+            }
+        }
+        if (-not $AllowMissingSlates -and -not $script:PipelineFailed) {
+            $missingToday = Get-MissingTodaySlateOutputs -RunDate $Today -TennisSlateDate $TennisDate
+            if ($missingToday.Count -gt 0) {
+                $script:PipelineFailed = $true
+                Write-Log "STEP C - Pipeline ($Today): FAILED (missing outputs after NBA last: $($missingToday -join ', '))"
+                Write-Host "Pipeline finished, but required today outputs are missing:" -ForegroundColor Red
+                foreach ($m in $missingToday) {
+                    Write-Host "  - $m" -ForegroundColor Red
+                }
+            }
+        }
     }
     } # end try (Daily refresh.lock scope)
     finally {

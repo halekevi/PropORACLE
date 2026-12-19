@@ -148,6 +148,8 @@ def _canonicalize_reason(
         return "empty_after_ok_fetch"
     if st == "ok":
         return "ok" if rows > 0 else "empty_after_ok_fetch"
+    if st == "not_posted_yet" or "not_posted" in rl:
+        return "not_posted_yet"
     if st == "no_slate":
         return "no_slate"
     if st == "failed":

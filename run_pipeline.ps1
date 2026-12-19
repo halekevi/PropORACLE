@@ -224,6 +224,12 @@ function Test-SoftPullAllowJob {
     if ($null -ne $fetch -and $fetch.Contains($sp)) { return $true }
     return $false
 }
+function Complete-SoftPullFetchTurn {
+    param([Parameter(Mandatory)][string]$Sport)
+    if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) {
+        Complete-PropOraclePpFetchTurn -Sport $Sport
+    }
+}
 function Get-SoftPullSkipFetch {
     param([Parameter(Mandatory)][string]$Sport)
     if ($SkipFetch) { return $true }
@@ -3085,6 +3091,8 @@ if ($CBBOnly) {
 if ($NBAOnly) {
     Write-Host "[ NBA PIPELINE ]" -ForegroundColor Magenta
     Write-Host ""
+    # Sequential NBA must not wait on the parallel soft-pull fetch queue.
+    $env:PROPORACLE_PP_FETCH_ORDER_ACTIVE = ""
 
     if (-not (Test-SoftPullAllowJob "NBA")) {
         Write-Host "  [NBA] soft-pull skip -- not in this window's pipeline list" -ForegroundColor DarkGray
@@ -3391,14 +3399,29 @@ if ($SkipFetch -or $FetchStaggerSeconds -le 0) {
     Write-Host "  Starting sport pipelines with ${FetchStaggerSeconds}s fetch stagger..." -ForegroundColor Cyan
 }
 Write-Host ""
+if (Get-Command Initialize-PropOraclePpFetchOrder -ErrorAction SilentlyContinue) {
+    Initialize-PropOraclePpFetchOrder -RepoRoot $Root
+    $fetchOrder = @(Get-PropOraclePpFetchOrderList)
+    if ($fetchOrder.Count -gt 0) {
+        Write-Host ("  [fetch-order] " + ($fetchOrder -join " -> ")) -ForegroundColor DarkCyan
+    }
+}
 
 # -- NBA Job ------------------------------------------------------------------
 $NBAJob = $null
 $skipNbaJob = ("$($env:PROPORACLE_SKIP_NBA_JOB)".Trim().ToLower() -in @("1", "true", "yes", "on"))
 if ($skipNbaJob) {
     Write-Host "  [NBA] skip parallel job (PROPORACLE_SKIP_NBA_JOB) -- sequential runner already rebuilt step8" -ForegroundColor Cyan
+    # Day-ahead runs NBA after the other sports; leave NBA pending until that pull.
+    if ("$($env:PROPORACLE_NBA_FETCH_LAST)".Trim() -ne "1") {
+        Complete-SoftPullFetchTurn -Sport "NBA"
+    }
 } elseif (-not (Test-SoftPullAllowJob "NBA")) {
     Write-Host "  [NBA] soft-pull skip -- not in this window's pipeline list" -ForegroundColor DarkGray
+    Complete-SoftPullFetchTurn -Sport "NBA"
+} elseif ($NBAOffSeason) {
+    Write-Host "  [NBA] Off-season -- paused" -ForegroundColor DarkGray
+    Complete-SoftPullFetchTurn -Sport "NBA"
 } elseif (-not $NBAOffSeason) {
 Wait-FetchStagger
 $nbaJobSkipFetch = Get-SoftPullSkipFetch "NBA"
@@ -3519,6 +3542,7 @@ $NBAJob = Start-Job -ScriptBlock {
         }
     } else {
         Write-Output "[NBA] Skipping step1 fetch"
+        if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "NBA" }
         $health = Get-Step1DateHealth-Job -CsvPath $nbaStep1 -TargetDate $Date
         if (-not $health.ok) {
             $legacy = Join-Path $NBADir "data\outputs\step1_pp_props_today.csv"
@@ -3659,6 +3683,7 @@ $CBBJob = Start-Job -ScriptBlock {
     $ok = $true
     if ([bool]$SkipMensCbb) {
         Write-Output "[CBB] soft-pull skip -- men's board not in this window"
+        if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "CBB" }
     } elseif (-not $SkipFetch) {
         if ($ok) {
             $ok = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "CBB" -WorkDir $CBBDir `
@@ -3680,6 +3705,7 @@ $CBBJob = Start-Job -ScriptBlock {
         }
     } else {
         Write-Output "[CBB] Skipping step1 fetch"
+        if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "CBB" }
         if ($ok -and (Test-Step1NoSlate-Job -CsvPath "$CBBRunOutDir\step1_cbb.csv")) {
             Write-Output "[CBB] no slate -- skipping steps 2-6"
         } elseif ($ok) {
@@ -3699,13 +3725,17 @@ $CBBJob = Start-Job -ScriptBlock {
     if ($skipWcbb -and -not (Test-Path -LiteralPath $wcbb1)) {
         Write-Output "[WCBB] soft-pull skip -- no fetch this window"
         $wcbbOk = $true
+        if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "WCBB" }
     } elseif (-not $skipWcbb) {
         $wcbbOk = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "WCBB" -WorkDir $CBBDir `
             -ScriptRel ".\scripts\pipeline\step1_pp_cbb_scraper.py" `
             -OutputPath $wcbb1 -PipelineDate $Date `
             -HttpArgs @("--league_id", "176", "--out", $wcbb1) `
             -SkipDateHealth
-    } else { Write-Output "[WCBB] Skipping step1 fetch" }
+    } else {
+        Write-Output "[WCBB] Skipping step1 fetch"
+        if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "WCBB" }
+    }
     if ($skipWcbb -and -not (Test-Path -LiteralPath $wcbb1)) {
         # Window intentionally skipped WCBB (e.g. 9PM) -- do not fail the CBB job.
     } elseif ($wcbbOk -and (Test-Step1NoSlate-Job -CsvPath $wcbb1)) {
@@ -3725,6 +3755,11 @@ $CBBJob = Start-Job -ScriptBlock {
 } -ArgumentList $CBBDir, $Date, $cbbJobSkipFetch, $Root, $CBBRunOutDir, $WCBBRunOutDir, $wcbbJobSkipFetch, $cbbJobSkipMens
 } elseif ($CBB_PARALLEL_ACTIVE) {
     Write-Host "  [CBB/WCBB] soft-pull skip -- not in this window's pipeline list" -ForegroundColor DarkGray
+    Complete-SoftPullFetchTurn -Sport "CBB"
+    Complete-SoftPullFetchTurn -Sport "WCBB"
+} else {
+    Complete-SoftPullFetchTurn -Sport "CBB"
+    Complete-SoftPullFetchTurn -Sport "WCBB"
 }
 
 # -- CFB Job ------------------------------------------------------------------
@@ -3776,7 +3811,10 @@ $CFBJob = Start-Job -ScriptBlock {
                 -HttpArgs @("--out", $cfbStep1) `
                 -SkipDateHealth
         }
-    } else { Write-Output "[CFB] Skipping step1 fetch" }
+    } else {
+        Write-Output "[CFB] Skipping step1 fetch"
+        if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "CFB" }
+    }
     if ($ok -and (Test-Step1NoSlate-Job -CsvPath $cfbStep1)) {
         Write-Output "[CFB] No slate today -- skipping remaining CFB steps."
         $ok = $true
@@ -3826,14 +3864,19 @@ $CFBJob = Start-Job -ScriptBlock {
 } -ArgumentList $CFBDir, $Date, $cfbJobSkipFetch, $Root, $CFBRunOutDir, $CFBSeasonYear, $CFB1HRunOutDir
 } elseif ($CFB_PARALLEL_ACTIVE) {
     Write-Host "  [CFB] soft-pull skip -- not in this window's pipeline list" -ForegroundColor DarkGray
+    Complete-SoftPullFetchTurn -Sport "CFB"
+} else {
+    Complete-SoftPullFetchTurn -Sport "CFB"
 }
 
 # -- NHL Job ------------------------------------------------------------------
 $NHLJob = $null
 if ($NHLOffSeason) {
     Write-Host "  [NHL] Off-season -- paused until $NHL_SEASON_RESUME" -ForegroundColor DarkGray
+    Complete-SoftPullFetchTurn -Sport "NHL"
 } elseif (-not (Test-SoftPullAllowJob "NHL")) {
     Write-Host "  [NHL] soft-pull skip -- not in this window's pipeline list" -ForegroundColor DarkGray
+    Complete-SoftPullFetchTurn -Sport "NHL"
 } else {
 Wait-FetchStagger
 $nhlJobSkipFetch = Get-SoftPullSkipFetch "NHL"
@@ -3929,7 +3972,7 @@ $NHLJob = Start-Job -ScriptBlock {
     }
     $ok = $true
     $nhlStep1 = Join-Path $NHLRunOutDir "step1_nhl_props.csv"
-    if (-not $SkipFetch) { if ($ok) { $ok = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NHL" -WorkDir $NHLDir -ScriptRel ".\scripts\step1_fetch_prizepicks_nhl.py" -OutputPath $nhlStep1 -PipelineDate $Date -HttpArgs @("--output", $nhlStep1, "--date", $Date) } } else { Write-Output "[NHL] Skipping step1 fetch" }
+    if (-not $SkipFetch) { if ($ok) { $ok = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NHL" -WorkDir $NHLDir -ScriptRel ".\scripts\step1_fetch_prizepicks_nhl.py" -OutputPath $nhlStep1 -PipelineDate $Date -HttpArgs @("--output", $nhlStep1, "--date", $Date) } } else { Write-Output "[NHL] Skipping step1 fetch"; if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "NHL" } }
     # NHL1P (227) -- always pull with the morning NHL job (empty board is fine).
     if (-not $SkipFetch) {
         if (-not (Test-Path -LiteralPath $NHL1PRunOutDir)) { New-Item -ItemType Directory -Force -Path $NHL1PRunOutDir | Out-Null }
@@ -4022,6 +4065,7 @@ $NHLJob = Start-Job -ScriptBlock {
 $SoccerJob = $null
 if (-not (Test-SoftPullAllowJob "SOCCER")) {
     Write-Host "  [Soccer] soft-pull skip -- not in this window's pipeline list" -ForegroundColor DarkGray
+    Complete-SoftPullFetchTurn -Sport "SOCCER"
 } else {
 Wait-FetchStagger
 $soccerJobSkipFetch = Get-SoftPullSkipFetch "SOCCER"
@@ -4078,7 +4122,10 @@ $SoccerJob = Start-Job -ScriptBlock {
                 -OutputPath $soccerStep1 -PipelineDate $Date `
                 -HttpArgs @("--output", $soccerStep1, "--date", $Date, "--include-tomorrow")
         }
-    } else { Write-Output "[Soccer] Skipping step1 fetch" }
+    } else {
+        Write-Output "[Soccer] Skipping step1 fetch"
+        if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "SOCCER" }
+    }
     if (-not $ok) {
         Write-Output "[Soccer] Step1 fetch FAILED -- not no_slate."
         return $false
@@ -4127,6 +4174,7 @@ $SoccerJob = Start-Job -ScriptBlock {
 $TennisJob = $null
 if (-not (Test-SoftPullAllowJob "TENNIS")) {
     Write-Host "  [Tennis] soft-pull skip -- not in this window's pipeline list" -ForegroundColor DarkGray
+    Complete-SoftPullFetchTurn -Sport "TENNIS"
 } else {
 Wait-FetchStagger
 $TennisCdpUrl = if ($env:PROPORACLE_MLB_CDP_URL) { "$($env:PROPORACLE_MLB_CDP_URL)".Trim() } else { "http://127.0.0.1:9222" }
@@ -4179,7 +4227,10 @@ $TennisJob = Start-Job -ScriptBlock {
         }
         $cascadeBool = @($cascadeOut | Where-Object { $_ -is [bool] })
         $ok = if ($cascadeBool.Count) { [bool]$cascadeBool[-1] } else { $true }
-    } else { Write-Output "[Tennis] Skipping step1 fetch" }
+    } else {
+        Write-Output "[Tennis] Skipping step1 fetch"
+        if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "TENNIS" }
+    }
     $script:LastTennisStepOk = $true
     $t1 = Join-Path $TennisRunOutDir "step1_tennis_props.csv"
     $t2 = Join-Path $TennisRunOutDir "step2_tennis_picktypes.csv"
@@ -4280,6 +4331,7 @@ $GolfJob = Start-Job -ScriptBlock {
                 -HttpArgs @("--league_id", $LeagueId, "--replace", "--output", $step1)
         } else {
             Write-Output "[$Label] Skipping step1 fetch"
+            if ("$Label" -eq "Golf" -and (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue)) { Complete-PropOraclePpFetchTurn -Sport "GOLF" }
         }
         if ($boardOk -and (Test-Step1NoSlate-Job -CsvPath $step1)) {
             Write-Output "[$Label] step1 empty (0 props) -- skipping steps 2-8"
@@ -4332,6 +4384,9 @@ $GolfJob = Start-Job -ScriptBlock {
 } -ArgumentList $GolfDir, $Date, $golfJobSkipFetch, $GolfRunOutDir, $Root, $EuroGolfRunOutDir
 } elseif ($GOLF_PARALLEL_ACTIVE) {
     Write-Host "  [Golf] soft-pull skip -- not in this window's pipeline list" -ForegroundColor DarkGray
+    Complete-SoftPullFetchTurn -Sport "GOLF"
+} else {
+    Complete-SoftPullFetchTurn -Sport "GOLF"
 } # end GOLF_PARALLEL_ACTIVE
 
 # -- MLB Job ------------------------------------------------------------------
@@ -4673,6 +4728,7 @@ if ($wnbaParallel -and (Test-SoftPullAllowJob "WNBA")) {
     $WNBAJob = Start-Job -ScriptBlock {
         param($RepoRoot, $PipelineDate, $SkipFetchFlag, $WnbaCdp)
         $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
+        . (Join-Path $RepoRoot "scripts\pp_fetch_stagger.ps1")
         $wnbaPs1 = Join-Path $RepoRoot "scripts\run_wnba_pipeline.ps1"
         if (-not (Test-Path -LiteralPath $wnbaPs1)) {
             Write-Output "[WNBA] ERROR missing runner: $wnbaPs1"
@@ -4684,7 +4740,10 @@ if ($wnbaParallel -and (Test-SoftPullAllowJob "WNBA")) {
                 Date = $PipelineDate
             }
             # WNBA ESPN cache is independent of NBA -RefreshCache (do not wipe 6297-row backfill on full runs).
-            if ($SkipFetchFlag -eq $true) { $wnbaInvoke["SkipFetch"] = $true }
+            if ($SkipFetchFlag -eq $true) {
+                $wnbaInvoke["SkipFetch"] = $true
+                if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "WNBA" }
+            }
             if ($WnbaCdp) { $wnbaInvoke["Cdp"] = $WnbaCdp }
             & $wnbaPs1 @wnbaInvoke
             if ($LASTEXITCODE -ne 0) {
@@ -4700,6 +4759,7 @@ if ($wnbaParallel -and (Test-SoftPullAllowJob "WNBA")) {
     } -ArgumentList $Root, $Date, [bool]$wnbaJobSkipFetch, $WNBACdp
 } elseif ($wnbaParallel) {
     Write-Host "  [WNBA] soft-pull skip -- not in this window's pipeline list" -ForegroundColor DarkGray
+    Complete-SoftPullFetchTurn -Sport "WNBA"
 }
 
 # -- NFL Job (NFL 9 + NFLP 44 share scripts\run_nfl_pipeline.ps1 dated I/O) ---
@@ -4710,6 +4770,7 @@ $nflJobSkipFetch = Get-SoftPullSkipFetch "NFL"
 $NFLJob = Start-Job -ScriptBlock {
     param($RepoRoot, $PipelineDate, $SkipFetchFlag)
     $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
+    . (Join-Path $RepoRoot "scripts\pp_fetch_stagger.ps1")
     $nflPs1 = Join-Path $RepoRoot "scripts\run_nfl_pipeline.ps1"
     if (-not (Test-Path -LiteralPath $nflPs1)) {
         Write-Output "[NFL] ERROR missing runner: $nflPs1"
@@ -4718,7 +4779,10 @@ $NFLJob = Start-Job -ScriptBlock {
     Push-Location $RepoRoot
     try {
         $nflInvoke = @{ Date = $PipelineDate }
-        if ($SkipFetchFlag -eq $true) { $nflInvoke["SkipFetch"] = $true }
+        if ($SkipFetchFlag -eq $true) {
+            $nflInvoke["SkipFetch"] = $true
+            if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "NFL" }
+        }
         & $nflPs1 @nflInvoke
         $fullOk = ($LASTEXITCODE -eq 0)
         if (-not $fullOk) {
@@ -4749,6 +4813,9 @@ $NFLJob = Start-Job -ScriptBlock {
 } -ArgumentList $Root, $Date, [bool]$nflJobSkipFetch
 } elseif ($NFL_PARALLEL_ACTIVE) {
     Write-Host "  [NFL] soft-pull skip -- not in this window's pipeline list" -ForegroundColor DarkGray
+    Complete-SoftPullFetchTurn -Sport "NFL"
+} else {
+    Complete-SoftPullFetchTurn -Sport "NFL"
 }
 
 # -- Wait + stream output -----------------------------------------------------
@@ -4810,7 +4877,7 @@ $cbbFetchSt = Read-Step1FetchStatus -OutputPathOrDir $cbbStep1Csv
 if ($CBB_PARALLEL_ACTIVE -and -not $CBBSuccess) {
     if ($null -ne $cbbFetchSt -and "$($cbbFetchSt.status)" -eq "failed") {
         Write-Host "  [CBB] fetch FAILED ($($cbbFetchSt.reason)) -- not no_slate." -ForegroundColor Yellow
-    } elseif (($null -ne $cbbFetchSt -and "$($cbbFetchSt.status)" -eq "no_slate") -or ($null -eq $cbbFetchSt -and (Test-Step1NoSlate -CsvPath $cbbStep1Csv -TargetDate $Date))) {
+    } elseif (($null -ne $cbbFetchSt -and "$($cbbFetchSt.status)" -in @("no_slate", "not_posted_yet")) -or ($null -eq $cbbFetchSt -and (Test-Step1NoSlate -CsvPath $cbbStep1Csv -TargetDate $Date))) {
         Write-Host "  [CBB] no slate for $Date -- not a failure." -ForegroundColor DarkGray
         $CBBSuccess = $true
         $cbbNoSlate = $true
@@ -4826,7 +4893,7 @@ $wcbbFetchSt = Read-Step1FetchStatus -OutputPathOrDir $wcbbStep1Csv
 if ($CBB_PARALLEL_ACTIVE -and -not $WCBBSuccess) {
     if ($null -ne $wcbbFetchSt -and "$($wcbbFetchSt.status)" -eq "failed") {
         Write-Host "  [WCBB] fetch FAILED ($($wcbbFetchSt.reason)) -- not no_slate." -ForegroundColor Yellow
-    } elseif (($null -ne $wcbbFetchSt -and "$($wcbbFetchSt.status)" -eq "no_slate") -or ($null -eq $wcbbFetchSt -and (Test-Step1NoSlate -CsvPath $wcbbStep1Csv -TargetDate $Date))) {
+    } elseif (($null -ne $wcbbFetchSt -and "$($wcbbFetchSt.status)" -in @("no_slate", "not_posted_yet")) -or ($null -eq $wcbbFetchSt -and (Test-Step1NoSlate -CsvPath $wcbbStep1Csv -TargetDate $Date))) {
         Write-Host "  [WCBB] no slate for $Date -- not a failure." -ForegroundColor DarkGray
         $WCBBSuccess = $true
         $wcbbNoSlate = $true
@@ -4842,7 +4909,7 @@ $cfbFetchSt = Read-Step1FetchStatus -OutputPathOrDir $cfbStep1Csv
 if ($CFB_PARALLEL_ACTIVE -and -not $CFBSuccess) {
     if ($null -ne $cfbFetchSt -and "$($cfbFetchSt.status)" -eq "failed") {
         Write-Host "  [CFB] fetch FAILED ($($cfbFetchSt.reason)) -- not no_slate." -ForegroundColor Yellow
-    } elseif (($null -ne $cfbFetchSt -and "$($cfbFetchSt.status)" -eq "no_slate") -or ($null -eq $cfbFetchSt -and (Test-Step1NoSlate -CsvPath $cfbStep1Csv -TargetDate $Date -DateWindowDays 7))) {
+    } elseif (($null -ne $cfbFetchSt -and "$($cfbFetchSt.status)" -in @("no_slate", "not_posted_yet")) -or ($null -eq $cfbFetchSt -and (Test-Step1NoSlate -CsvPath $cfbStep1Csv -TargetDate $Date -DateWindowDays 7))) {
         Write-Host "  [CFB] no slate for $Date -- not a failure." -ForegroundColor DarkGray
         $CFBSuccess = $true
         $cfbNoSlate = $true
@@ -4857,7 +4924,7 @@ $nhlFetchSt = Read-Step1FetchStatus -OutputPathOrDir (Join-Path $NHLRunOutDir "s
 if (-not $NHLSuccess) {
     if ($null -ne $nhlFetchSt -and "$($nhlFetchSt.status)" -eq "failed") {
         Write-Host "  [NHL] fetch FAILED ($($nhlFetchSt.reason)) -- not no_slate." -ForegroundColor Yellow
-    } elseif (($null -ne $nhlFetchSt -and "$($nhlFetchSt.status)" -eq "no_slate") -or ($null -eq $nhlFetchSt -and (Test-Step1NoSlate -CsvPath (Join-Path $NHLRunOutDir "step1_nhl_props.csv") -TargetDate $Date))) {
+    } elseif (($null -ne $nhlFetchSt -and "$($nhlFetchSt.status)" -in @("no_slate", "not_posted_yet")) -or ($null -eq $nhlFetchSt -and (Test-Step1NoSlate -CsvPath (Join-Path $NHLRunOutDir "step1_nhl_props.csv") -TargetDate $Date))) {
         Write-Host "  [NHL] no slate for $Date -- not a failure." -ForegroundColor DarkGray
         Clear-NHLGeneratedOutputs -BaseDir $NHLRunOutDir
         $NHLSuccess = $true
@@ -4870,7 +4937,7 @@ $soccerFetchSt = Read-Step1FetchStatus -OutputPathOrDir (Join-Path $SoccerRunOut
 if (-not $SoccerSuccess) {
     if ($null -ne $soccerFetchSt -and "$($soccerFetchSt.status)" -eq "failed") {
         Write-Host "  [Soccer] fetch FAILED ($($soccerFetchSt.reason)) -- not no_slate." -ForegroundColor Yellow
-    } elseif (($null -ne $soccerFetchSt -and "$($soccerFetchSt.status)" -eq "no_slate") -or ($null -eq $soccerFetchSt -and (Test-Step1NoSlate -CsvPath (Join-Path $SoccerRunOutDir "step1_soccer_props.csv") -TargetDate $Date))) {
+    } elseif (($null -ne $soccerFetchSt -and "$($soccerFetchSt.status)" -in @("no_slate", "not_posted_yet")) -or ($null -eq $soccerFetchSt -and (Test-Step1NoSlate -CsvPath (Join-Path $SoccerRunOutDir "step1_soccer_props.csv") -TargetDate $Date))) {
         Write-Host "  [Soccer] no slate for $Date -- not a failure." -ForegroundColor DarkGray
         Clear-SoccerGeneratedOutputs -BaseDir $SoccerRunOutDir
         $SoccerSuccess = $true
@@ -4884,7 +4951,7 @@ $golfFetchSt = Read-Step1FetchStatus -OutputPathOrDir (Join-Path $GolfRunOutDir 
 if (-not $GolfSuccess) {
     if ($null -ne $golfFetchSt -and "$($golfFetchSt.status)" -eq "failed") {
         Write-Host "  [Golf] fetch FAILED ($($golfFetchSt.reason)) -- not no_slate." -ForegroundColor Yellow
-    } elseif (($null -ne $golfFetchSt -and "$($golfFetchSt.status)" -eq "no_slate") -or ($null -eq $golfFetchSt -and (Test-Step1NoSlate -CsvPath (Join-Path $GolfRunOutDir "step1_golf_props.csv") -SkipDateMatch))) {
+    } elseif (($null -ne $golfFetchSt -and "$($golfFetchSt.status)" -in @("no_slate", "not_posted_yet")) -or ($null -eq $golfFetchSt -and (Test-Step1NoSlate -CsvPath (Join-Path $GolfRunOutDir "step1_golf_props.csv") -SkipDateMatch))) {
         Write-Host "  [Golf] no slate for $Date -- not a failure." -ForegroundColor DarkGray
         Clear-GolfGeneratedOutputs -BaseDir $GolfRunOutDir
         $GolfSuccess = $true
@@ -4922,7 +4989,7 @@ $nflFetchSt = Read-Step1FetchStatus -OutputPathOrDir $nflStep1Path
 if ($NFL_PARALLEL_ACTIVE -and -not $NFLSuccess) {
     if ($null -ne $nflFetchSt -and "$($nflFetchSt.status)" -eq "failed") {
         Write-Host "  [NFL] fetch FAILED ($($nflFetchSt.reason)) -- not no_slate." -ForegroundColor Yellow
-    } elseif (($null -ne $nflFetchSt -and "$($nflFetchSt.status)" -eq "no_slate") -or ($null -eq $nflFetchSt -and ((Test-Step1NoSlate -CsvPath $nflStep1Path -TargetDate $Date -DateWindowDays 7) -or (Test-Step1NflSeasonOnly -CsvPath $nflStep1Path)))) {
+    } elseif (($null -ne $nflFetchSt -and "$($nflFetchSt.status)" -in @("no_slate", "not_posted_yet")) -or ($null -eq $nflFetchSt -and ((Test-Step1NoSlate -CsvPath $nflStep1Path -TargetDate $Date -DateWindowDays 7) -or (Test-Step1NflSeasonOnly -CsvPath $nflStep1Path)))) {
         Write-Host "  [NFL] no daily slate for $Date (NFLSZN-only or empty) -- not a failure." -ForegroundColor DarkGray
         $NFLSuccess = $true
         $nflNoSlate = $true
@@ -5047,7 +5114,7 @@ $golfNoSlate = $false
 $wnbaNoSlate = $false
 if ($wnbaParallel) {
     $wnbaSt = Read-Step1FetchStatus -OutputPathOrDir (Join-Path $OutDir "wnba\step1_wnba_props.csv")
-    if ($null -ne $wnbaSt -and "$($wnbaSt.status)" -eq "no_slate") {
+    if ($null -ne $wnbaSt -and "$($wnbaSt.status)" -in @("no_slate", "not_posted_yet")) {
         $wnbaNoSlate = $true
         $WNBASuccess = $true
     } elseif ($null -eq $wnbaSt -and (Test-Step1NoSlate -CsvPath (Join-Path $OutDir "wnba\step1_wnba_props.csv") -TargetDate $Date)) {

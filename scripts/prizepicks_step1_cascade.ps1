@@ -173,10 +173,120 @@ function Get-PrizePicksLeagueIdFromArgs {
     return ""
 }
 
+function Complete-PrizePicksFetchTurnIfIdle {
+    param([string]$SportLabel)
+    if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) {
+        Complete-PropOraclePpFetchTurn -Sport $SportLabel
+    }
+}
+
+function Get-PrizePicksStep1TimeoutSec {
+    param(
+        [string]$SportLabel,
+        [string]$Mode
+    )
+    $nba = "$SportLabel".Trim().ToUpperInvariant() -in @("NBA", "NBA1H", "NBA1Q")
+    $raw = "$($env:PROPORACLE_NBA_STEP1_TIMEOUT_SEC)".Trim()
+    if ($nba -and $raw -match '^\d+$') { return [Math]::Max(60, [int]$raw) }
+    if ($nba) { return 600 }
+    if ("$Mode" -eq "http") { return 240 }
+    return 180
+}
+
+function ConvertTo-PrizePicksProcessArgs {
+    param([string[]]$Tokens)
+    $parts = New-Object System.Collections.Generic.List[string]
+    foreach ($tok in @($Tokens)) {
+        $t = "$tok"
+        if ($t -match '[\s"]') {
+            [void]$parts.Add(('"' + ($t -replace '"', '\"') + '"'))
+        } else {
+            [void]$parts.Add($t)
+        }
+    }
+    return ($parts -join " ")
+}
+
+function Invoke-PrizePicksStep1Timed {
+    <#
+      Hard wall around one step1 process. Day-ahead cascade used to call py
+      with no timeout, so a CDP hang could hold the daily lock for hours.
+    #>
+    param(
+        [Parameter(Mandatory)][string]$ScriptRel,
+        [string[]]$ArgList = @(),
+        [int]$TimeoutSec = 600
+    )
+    $tokens = @("-3.14", "-u", $ScriptRel) + @($ArgList)
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = "py"
+    $psi.Arguments = ConvertTo-PrizePicksProcessArgs -Tokens $tokens
+    $psi.WorkingDirectory = (Get-Location).Path
+    $psi.UseShellExecute = $false
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.CreateNoWindow = $true
+    $proc = New-Object System.Diagnostics.Process
+    $proc.StartInfo = $psi
+    [void]$proc.Start()
+    $outTask = $proc.StandardOutput.ReadToEndAsync()
+    $errTask = $proc.StandardError.ReadToEndAsync()
+    $finished = $proc.WaitForExit([Math]::Max(5, $TimeoutSec) * 1000)
+    if (-not $finished) {
+        try { & taskkill.exe /PID $proc.Id /T /F | Out-Null } catch { }
+        try { $proc.Kill() } catch { }
+        try { [void]$proc.WaitForExit(5000) } catch { }
+        $script:PrizePicksLastStep1Exit = 124
+        return @("TIMEOUT after ${TimeoutSec}s -- killed hung step1 process tree")
+    }
+    $stdout = ""
+    $stderr = ""
+    try { $stdout = [string]$outTask.Result } catch { }
+    try { $stderr = [string]$errTask.Result } catch { }
+    $script:PrizePicksLastStep1Exit = [int]$proc.ExitCode
+    $lines = @()
+    if ($stdout) { $lines += @($stdout -split "`r?`n") }
+    if ($stderr) { $lines += @($stderr -split "`r?`n") }
+    return @($lines | Where-Object { $_ -ne $null -and "$_".Length -ge 0 })
+}
+
+function Test-PrizePicksHttpOtherDateOnly {
+    <#
+      True when HTTP succeeded and the board only had rows for other dates.
+      That is "not posted yet" for a day-ahead slate, not a fetch failure.
+    #>
+    param(
+        $Output,
+        [string]$PipelineDate,
+        $Health
+    )
+    $text = ($Output | Out-String)
+    if ($text -match '403|Forbidden|DataDome|HTTP_403') { return $false }
+    $reason = ""
+    if ($null -ne $Health) { $reason = "$($Health.reason)" }
+    if ($reason -eq "date_mismatch") { return $true }
+    $fetched = 0
+    if ($text -match 'fetched=(\d+)\s+rows') { $fetched = [int]$Matches[1] }
+    elseif ($text -match 'Fetched\s+(\d+)\s+props') { $fetched = [int]$Matches[1] }
+    $survived0 = [bool]($text -match 'survived=0')
+    $otherDates = $false
+    if ($text -match 'board game_dates \(unfiltered\)=\[([^\]]*)\]') {
+        $dates = @([regex]::Matches($Matches[1], '\d{4}-\d{2}-\d{2}') | ForEach-Object { $_.Value })
+        if ($dates.Count -gt 0 -and $PipelineDate -and ($dates -notcontains $PipelineDate.Substring(0, [Math]::Min(10, $PipelineDate.Length)))) {
+            $otherDates = $true
+        }
+    }
+    if ($fetched -gt 0 -and ($survived0 -or $otherDates) -and $reason -in @("empty_file", "date_mismatch", "missing_file", "")) {
+        return $true
+    }
+    if ($otherDates -and $reason -in @("empty_file", "date_mismatch", "missing_file")) { return $true }
+    return $false
+}
+
 function Write-Step1FetchStatus {
     param(
         [Parameter(Mandatory)][string]$OutputPath,
-        [Parameter(Mandatory)][ValidateSet("ok", "no_slate", "failed")][string]$Status,
+        [Parameter(Mandatory)][ValidateSet("ok", "no_slate", "not_posted_yet", "failed")][string]$Status,
         [string]$SportLabel = "",
         [string]$Reason = "",
         [string]$PipelineDate = "",
@@ -235,7 +345,7 @@ function Resolve-SportSlateStatus {
     if ($null -ne $st -and "$($st.status)".Trim()) {
         $s = "$($st.status)".Trim().ToLower()
         if ($s -eq "failed") { return "failed" }
-        if ($s -eq "no_slate") { return "no_slate" }
+        if ($s -eq "no_slate" -or $s -eq "not_posted_yet") { return "no_slate" }
         if ($s -eq "ok") {
             if ($SuccessFlag -eq "complete") { return "complete" }
             # Fetch wrote rows but later steps failed
@@ -500,6 +610,7 @@ function Invoke-PrizePicksStep1Cascade {
         Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel `
             -Reason "skipped_after_403_cooldown" -PipelineDate $PipelineDate -Blocked $true
         Write-PP "  --> $SportLabel Step 1 - SKIPPED (DataDome cooldown / prior 403 this run)" "Yellow"
+        Complete-PrizePicksFetchTurnIfIdle -SportLabel $SportLabel
         return $false
     }
 
@@ -508,6 +619,7 @@ function Invoke-PrizePicksStep1Cascade {
         Write-Step1FetchStatus -OutputPath $OutputPath -Status no_slate -SportLabel $SportLabel `
             -Reason "leagues_count_zero" -PipelineDate $PipelineDate
         Write-PP "  --> $SportLabel Step 1 - SKIPPED (shared /leagues count=0 for league_id=$leagueIdFromArgs)" "DarkGray"
+        Complete-PrizePicksFetchTurnIfIdle -SportLabel $SportLabel
         return $true
     }
 
@@ -560,8 +672,10 @@ function Invoke-PrizePicksStep1Cascade {
 
         if (-not $cdpFirst) {
         Write-PP "        CMD: py -3.14 -u $ScriptRel $($http -join ' ')"
-        $output = & py -3.14 -u $ScriptRel @http 2>&1
-        $exit = $LASTEXITCODE
+        $httpTimeout = Get-PrizePicksStep1TimeoutSec -SportLabel $SportLabel -Mode "http"
+        Write-PP "        Timeout: ${httpTimeout}s (hard)" "DarkGray"
+        $output = Invoke-PrizePicksStep1Timed -ScriptRel $ScriptRel -ArgList $http -TimeoutSec $httpTimeout
+        $exit = [int]$script:PrizePicksLastStep1Exit
         foreach ($line in $output) { Write-PP "        $line" }
         if ($exit -eq 0) {
             $h = Get-PrizePicksStep1Health -CsvPath $OutputPath -TargetDate $PipelineDate -SkipDateMatch:$SkipDateHealth
@@ -576,6 +690,12 @@ function Invoke-PrizePicksStep1Cascade {
                     -Reason "http_403_no_cdp_fallback" -PipelineDate $PipelineDate -Blocked $true
                 Write-PP "      [$SportLabel] HTTP 403/DataDome -- abort run (no CDP/Playwright)" "Yellow"
                 return $false
+            }
+            if (Test-PrizePicksHttpOtherDateOnly -Output $output -PipelineDate $PipelineDate -Health $h) {
+                Write-Step1FetchStatus -OutputPath $OutputPath -Status not_posted_yet -SportLabel $SportLabel `
+                    -Reason "http_other_date_rows" -PipelineDate $PipelineDate
+                Write-PP "      OK (HTTP, not posted yet -- other-date rows only; no CDP fallback)" "DarkGray"
+                return $true
             }
             if (-not $cdpReachable -and $h.reason -in @("empty_file", "missing_file")) {
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status no_slate -SportLabel $SportLabel -Reason $h.reason -PipelineDate $PipelineDate
@@ -596,6 +716,11 @@ function Invoke-PrizePicksStep1Cascade {
                 Write-PP "      [$SportLabel] HTTP 403/DataDome (exit $exit) -- abort run (no CDP/Playwright)" "Yellow"
                 return $false
             }
+            if ($exit -eq 124) {
+                Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_timeout" -PipelineDate $PipelineDate
+                Write-PP "      [$SportLabel] HTTP timed out -- not falling back to CDP" "Yellow"
+                return $false
+            }
             if ($httpOnly) {
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_exit_$exit" -PipelineDate $PipelineDate
                 Write-PP "      [$SportLabel] HTTP failed (exit $exit) -- not falling back to CDP" "Yellow"
@@ -610,16 +735,24 @@ function Invoke-PrizePicksStep1Cascade {
             Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel `
                 -Reason "skipped_after_403_cooldown" -PipelineDate $PipelineDate -Blocked $true
             Write-PP "      [$SportLabel] SKIPPED CDP -- cooldown/abort active after HTTP" "Yellow"
+            Complete-PrizePicksFetchTurnIfIdle -SportLabel $SportLabel
             return $false
         }
 
         if ($cdpReachable) {
             $cdpArgs = @("--cdp", $cdpUrl) + $base + @($CdpExtraArgs)
             Write-PP "        CMD: py -3.14 -u $ScriptRel $($cdpArgs -join ' ')"
-            $output = & py -3.14 -u $ScriptRel @cdpArgs 2>&1
-            $exit = $LASTEXITCODE
+            $cdpTimeout = Get-PrizePicksStep1TimeoutSec -SportLabel $SportLabel -Mode "cdp"
+            Write-PP "        Timeout: ${cdpTimeout}s (hard)" "DarkGray"
+            $output = Invoke-PrizePicksStep1Timed -ScriptRel $ScriptRel -ArgList $cdpArgs -TimeoutSec $cdpTimeout
+            $exit = [int]$script:PrizePicksLastStep1Exit
             foreach ($line in $output) { Write-PP "        $line" }
             $blocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
+            if ($exit -eq 124) {
+                Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "cdp_timeout" -PipelineDate $PipelineDate
+                Write-PP "      [$SportLabel] CDP timed out after ${cdpTimeout}s -- killed hung pull" "Yellow"
+                return $false
+            }
             if ($exit -eq 0) {
                 $h = Get-PrizePicksStep1Health -CsvPath $OutputPath -TargetDate $PipelineDate -SkipDateMatch:$SkipDateHealth
                 if ($h.ok) {
@@ -650,8 +783,10 @@ function Invoke-PrizePicksStep1Cascade {
         Write-PP "      CDP not reachable at $cdpUrl -- trying Playwright" "Yellow"
         $pwArgs = @("--playwright") + $base + @($PlaywrightExtraArgs)
         Write-PP "        CMD: py -3.14 -u $ScriptRel $($pwArgs -join ' ')"
-        $output = & py -3.14 -u $ScriptRel @pwArgs 2>&1
-        $exit = $LASTEXITCODE
+        $pwTimeout = Get-PrizePicksStep1TimeoutSec -SportLabel $SportLabel -Mode "playwright"
+        Write-PP "        Timeout: ${pwTimeout}s (hard)" "DarkGray"
+        $output = Invoke-PrizePicksStep1Timed -ScriptRel $ScriptRel -ArgList $pwArgs -TimeoutSec $pwTimeout
+        $exit = [int]$script:PrizePicksLastStep1Exit
         foreach ($line in $output) { Write-PP "        $line" }
         if ($exit -ne 0) {
             $blocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|step1 failed')

@@ -37,10 +37,124 @@ function Write-PropOraclePpFetchSlot {
     ($Payload | ConvertTo-Json -Compress) | Set-Content -LiteralPath $slot -Encoding utf8
 }
 
+function Get-PropOraclePpFetchOrderPath {
+    param([string]$RepoRoot = "")
+    if (-not "$RepoRoot".Trim()) { $RepoRoot = Get-PropOracleRepoRoot }
+    return (Join-Path $RepoRoot "data\cache\pp_fetch_order.json")
+}
+
+function Get-PropOraclePpFetchOrderList {
+    $raw = "$([Environment]::GetEnvironmentVariable('PROPORACLE_PP_FETCH_SPORTS'))".Trim()
+    $list = New-Object System.Collections.Generic.List[string]
+    if (-not $raw) { return @() }
+    foreach ($p in ($raw -split "[,\s]+")) {
+        $t = "$p".Trim().ToUpperInvariant()
+        if ($t -and -not $list.Contains($t)) { [void]$list.Add($t) }
+    }
+    return @($list)
+}
+
+function Read-PropOraclePpFetchOrder {
+    param([string]$RepoRoot = "")
+    $path = Get-PropOraclePpFetchOrderPath -RepoRoot $RepoRoot
+    if (-not (Test-Path -LiteralPath $path)) { return $null }
+    try { return (Get-Content -LiteralPath $path -Raw -Encoding utf8 | ConvertFrom-Json) } catch { return $null }
+}
+
+function Write-PropOraclePpFetchOrder {
+    param($Payload, [string]$RepoRoot = "")
+    $path = Get-PropOraclePpFetchOrderPath -RepoRoot $RepoRoot
+    $dir = Split-Path -Parent $path
+    if (-not (Test-Path -LiteralPath $dir)) {
+        New-Item -ItemType Directory -Path $dir -Force | Out-Null
+    }
+    ($Payload | ConvertTo-Json -Compress -Depth 5) | Set-Content -LiteralPath $path -Encoding utf8
+}
+
+function Initialize-PropOraclePpFetchOrder {
+    param([string]$RepoRoot = "")
+    if (-not "$RepoRoot".Trim()) { $RepoRoot = Get-PropOracleRepoRoot }
+    $order = @(Get-PropOraclePpFetchOrderList)
+    if ($order.Count -eq 0) {
+        $env:PROPORACLE_PP_FETCH_ORDER_ACTIVE = ""
+        return
+    }
+    $env:PROPORACLE_PP_FETCH_ORDER_ACTIVE = "1"
+    Write-PropOraclePpFetchOrder -RepoRoot $RepoRoot -Payload ([ordered]@{
+        order = @($order)
+        done  = @()
+    })
+}
+
+function Complete-PropOraclePpFetchTurn {
+    param(
+        [Parameter(Mandatory)][string]$Sport,
+        [string]$RepoRoot = ""
+    )
+    if ("$($env:PROPORACLE_PP_FETCH_ORDER_ACTIVE)".Trim() -ne "1") { return }
+    if (-not "$RepoRoot".Trim()) { $RepoRoot = Get-PropOracleRepoRoot }
+    $sp = "$Sport".Trim().ToUpperInvariant()
+    if (-not $sp) { return }
+    $created = $false
+    $mutex = $null
+    try {
+        $mutex = New-Object System.Threading.Mutex($false, "Global\PropORACLE_PpFetchOrder", [ref]$created)
+        [void]$mutex.WaitOne([TimeSpan]::FromSeconds(30))
+        $cur = Read-PropOraclePpFetchOrder -RepoRoot $RepoRoot
+        if ($null -eq $cur) { return }
+        $order = @($cur.order)
+        if ($order -notcontains $sp) { return }
+        $done = @()
+        if ($null -ne $cur.done) { $done = @($cur.done) }
+        if ($done -notcontains $sp) { $done += $sp }
+        Write-PropOraclePpFetchOrder -RepoRoot $RepoRoot -Payload ([ordered]@{
+            order = @($order)
+            done  = @($done)
+        })
+    } catch {
+    } finally {
+        if ($null -ne $mutex) {
+            try { [void]$mutex.ReleaseMutex() } catch { }
+            try { $mutex.Dispose() } catch { }
+        }
+    }
+}
+
+function Wait-PropOraclePpFetchTurn {
+    param(
+        [Parameter(Mandatory)][string]$Sport,
+        [string]$RepoRoot = "",
+        [int]$TimeoutSec = 3600
+    )
+    if ("$($env:PROPORACLE_PP_FETCH_ORDER_ACTIVE)".Trim() -ne "1") { return }
+    if (-not "$RepoRoot".Trim()) { $RepoRoot = Get-PropOracleRepoRoot }
+    $sp = "$Sport".Trim().ToUpperInvariant()
+    $order = @(Get-PropOraclePpFetchOrderList)
+    if ($order.Count -eq 0 -or ($order -notcontains $sp)) { return }
+    $waited = 0
+    while ($true) {
+        $cur = Read-PropOraclePpFetchOrder -RepoRoot $RepoRoot
+        $done = @()
+        if ($null -ne $cur -and $null -ne $cur.done) { $done = @($cur.done) }
+        $next = $null
+        foreach ($item in $order) {
+            if ($done -notcontains $item) { $next = $item; break }
+        }
+        if (-not $next -or $next -eq $sp) { return }
+        if ($waited -ge $TimeoutSec) {
+            Write-Host "[pp-fetch-order] WARN $sp waited ${TimeoutSec}s for $next -- continuing" -ForegroundColor Yellow
+            return
+        }
+        Start-Sleep -Seconds 2
+        $waited += 2
+    }
+}
+
 function Enter-PropOraclePpFetchSlot {
     <#
       Acquire the machine-wide PP fetch mutex and mark slot state=fetching.
       Blocks if another sport is still inside step1 (keeps PP single-threaded).
+      When a soft-pull order is active, wait for this sport's turn first.
     #>
     param(
         [Parameter(Mandatory)][string]$Sport,
@@ -48,6 +162,7 @@ function Enter-PropOraclePpFetchSlot {
         [int]$TimeoutSec = 3600
     )
     if (-not "$RepoRoot".Trim()) { $RepoRoot = Get-PropOracleRepoRoot }
+    Wait-PropOraclePpFetchTurn -Sport $Sport -RepoRoot $RepoRoot -TimeoutSec $TimeoutSec
     $created = $false
     $mutex = $null
     try {
@@ -94,6 +209,9 @@ function Exit-PropOraclePpFetchSlot {
         try { [void]$script:PropOraclePpFetchMutex.ReleaseMutex() } catch { }
         try { $script:PropOraclePpFetchMutex.Dispose() } catch { }
         $script:PropOraclePpFetchMutex = $null
+    }
+    if ($sportOut) {
+        Complete-PropOraclePpFetchTurn -Sport $sportOut -RepoRoot $RepoRoot
     }
 }
 

@@ -2,8 +2,8 @@
 """Soft-pull fetch plan: which sports hit PrizePicks this window.
 
 Product cadence (stop at first 403; cooldown holds through next 9PM ET):
-  9PM  -- Day-ahead seed. NFL first (weekend boards), then NHL, CBB, CFB, soccer.
-         Tennis/NBA/WCBB/golf if still clean. Period boards wait for overnight.
+  9PM  -- Day-ahead seed. Early posters first: NFL, soccer, tennis, CFB, CBB, NHL.
+         NBA last -- tomorrow's NBA board is often still unposted at 9PM.
   1AM  -- Overnight posters / gaps vs 9PM (NHL, soccer, NBA, periods often land).
          Skip a fresh day-ahead board. Goal: most of the slate on disk before 3:45.
   5AM  -- Fires 3:45. Finish full-game gaps, then period boards last so the site
@@ -38,9 +38,9 @@ if str(_REPO) not in sys.path:
 
 # Sports that may call PrizePicks step1 for each soft-pull window.
 _WINDOW_BASE: dict[str, list[str]] = {
-    # Order is fetch order. Dec-18 lesson: put weekend NFL first, then overnight
-    # posters; soccer last among the high-value gaps so a 403 does not burn NFL.
-    "9PM": ["NFL", "NHL", "CBB", "CFB", "SOCCER", "TENNIS", "NBA", "WCBB", "GOLF"],
+    # Order is fetch order. Day-ahead: early posters first, NBA last.
+    # WCBB stays with the CBB job; golf sits before NBA so NBA remains last.
+    "9PM": ["NFL", "SOCCER", "TENNIS", "CFB", "CBB", "WCBB", "NHL", "GOLF", "NBA"],
     # 1AM: overnight posters first; periods last so a 1H/1Q 403 does not burn NHL.
     "1AM": ["NHL", "SOCCER", "NBA", "CBB", "CFB", "WCBB", "NFL", "TENNIS", "NBA1H", "NBA1Q"],
     # 5AM (3:45): full-game gaps first, period boards last -- full card before ~5AM.
