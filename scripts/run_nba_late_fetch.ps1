@@ -828,8 +828,8 @@ function Stop-LateFetchIfPpBlocked {
     } else {
         $env:PROPORACLE_PP_FETCH_ABORT = "1"
     }
-    Write-Host "[LATE_FETCH] STOP after $AfterLabel -- cooldown/403 abort; no more Chrome traffic" -ForegroundColor Yellow
-    Write-LateFetchRunReport -Note ("aborted_after_{0}" -f $AfterLabel) -ExitCode 0
+    Write-Host "[LATE_FETCH] STOP after $AfterLabel -- cooldown/403 abort; no more PrizePicks pulls. Rebuild from boards already on disk." -ForegroundColor Yellow
+    $script:LateFetchAbortedAfter = $AfterLabel
     return $true
 }
 
@@ -850,7 +850,7 @@ else {
         "--fail-fast"
     )
     $nhlExit = Invoke-LateFetchHttpThenCdp -Label "NHL step1" -HttpArgs $nhlArgs -WorkingDirectory $NHLDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
-    if ((Stop-LateFetchIfPpBlocked -AfterLabel "NHL")) { exit 0 }
+    [void](Stop-LateFetchIfPpBlocked -AfterLabel "NHL")
     $nhlRows = Get-CsvDataRowCount -CsvPath $nhlStep1
     if ($nhlExit -ne 0) {
         [void](Resolve-Step1MorningFallback -Sport "NHL" -Step1Path $nhlStep1 -MaxRetries $MaxRetries -FetchFailed $true -Reason "fetch")
@@ -876,7 +876,7 @@ $soccerArgs = @(
     "--max-retries", "$MaxRetries", "--fail-fast", "--include-tomorrow"
 )
 $soccerExit = Invoke-LateFetchHttpThenCdp -Label "Soccer step1" -HttpArgs $soccerArgs -WorkingDirectory $SoccerDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
-if ((Stop-LateFetchIfPpBlocked -AfterLabel "Soccer")) { exit 0 }
+[void](Stop-LateFetchIfPpBlocked -AfterLabel "Soccer")
 $soccerFailed = ($soccerExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $soccerStep1) -eq 0)
 if ($soccerFailed) {
     [void](Resolve-Step1MorningFallback -Sport "Soccer" -Step1Path $soccerStep1 -MaxRetries $MaxRetries -FetchFailed $true)
@@ -923,7 +923,7 @@ else {
     }
     $nbaArgs += "--fail-fast"
     $nbaExit = Invoke-LateFetchHttpThenCdp -Label "NBA step1" -HttpArgs $nbaArgs -WorkingDirectory $NBADir -HttpTimeoutSec $nbaHttpTimeout -CdpTimeoutSec $nbaCdpTimeout -CdpUrl $CdpUrl
-    if ((Stop-LateFetchIfPpBlocked -AfterLabel "NBA")) { exit 0 }
+    [void](Stop-LateFetchIfPpBlocked -AfterLabel "NBA")
     if ($nbaExit -ne 0) {
         [void](Resolve-Step1MorningFallback -Sport "NBA" -Step1Path $nbaStep1 -MaxRetries $MaxRetries -FetchFailed $true -Reason "fetch")
     }
@@ -984,7 +984,7 @@ $tennisArgs = @(
     "--replace"
 )
 $tennisExit = Invoke-LateFetchHttpThenCdp -Label "Tennis step1" -HttpArgs $tennisArgs -WorkingDirectory $TennisDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
-if ((Stop-LateFetchIfPpBlocked -AfterLabel "Tennis")) { exit 0 }
+[void](Stop-LateFetchIfPpBlocked -AfterLabel "Tennis")
 $tennisFailed = ($tennisExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $tennisStep1) -eq 0)
 if ($tennisFailed) {
     [void](Resolve-Step1MorningFallback -Sport "Tennis" -Step1Path $tennisStep1 -MaxRetries $MaxRetries -FetchFailed $true)
@@ -1018,7 +1018,7 @@ foreach ($golfBoard in @(
         "--replace"
     )
     $golfExit = Invoke-LateFetchHttpThenCdp -Label "$gLabel step1" -HttpArgs $golfArgs -WorkingDirectory $GolfDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
-    if ((Stop-LateFetchIfPpBlocked -AfterLabel $gLabel)) { exit 0 }
+    [void](Stop-LateFetchIfPpBlocked -AfterLabel $gLabel)
     $golfFailed = ($golfExit -ne 0)
     if ($golfFailed) {
         [void](Resolve-Step1MorningFallback -Sport $gLabel -Step1Path $golfStep1 -MaxRetries $MaxRetries -FetchFailed $true)
@@ -1052,7 +1052,7 @@ else {
         "--fail-fast"
     )
     $nflExit = Invoke-LateFetchHttpThenCdp -Label "NFL step1" -HttpArgs $nflArgs -WorkingDirectory $NFLDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
-    if ((Stop-LateFetchIfPpBlocked -AfterLabel "NFL")) { exit 0 }
+    [void](Stop-LateFetchIfPpBlocked -AfterLabel "NFL")
     $nflFailed = ($nflExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $nflStep1) -eq 0)
     if ($nflFailed) {
         [void](Resolve-Step1MorningFallback -Sport "NFL" -Step1Path $nflStep1 -MaxRetries $MaxRetries -FetchFailed $true)
@@ -1121,7 +1121,7 @@ else {
             "--league_id", $lid, "--out", $step1, "--fail-fast"
         )
         $cbbExit = Invoke-LateFetchHttpThenCdp -Label "$label step1" -HttpArgs $cbbArgs -WorkingDirectory $CBBDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
-        if ((Stop-LateFetchIfPpBlocked -AfterLabel $label)) { exit 0 }
+        [void](Stop-LateFetchIfPpBlocked -AfterLabel $label)
         if (($cbbExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $step1) -eq 0)) {
             Write-Host "[LATE_FETCH] WARNING: $label step1 empty/failed (exit $cbbExit)" -ForegroundColor Yellow
             if ($cbbExit -ne 0) {
@@ -1164,7 +1164,7 @@ else {
     Write-Host "[LATE_FETCH] CFB: HTTP prizepools first; CDP pickem only if not blocked" -ForegroundColor DarkGray
     $cfbTimeout = 150
     $cfbExit = Invoke-TimedCommand -Label "CFB step1" -FilePath "py" -ArgumentList $cfbArgs -WorkingDirectory $CFBDir -TimeoutSec $cfbTimeout
-    if ((Stop-LateFetchIfPpBlocked -AfterLabel "CFB-HTTP")) { exit 0 }
+    [void](Stop-LateFetchIfPpBlocked -AfterLabel "CFB-HTTP")
     $cfbFailed = ($cfbExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $cfbStep1) -eq 0)
     if ($cfbFailed -and $CdpReachable -and -not (Test-PrizePicksFetchBlockedNow)) {
         Write-Host "[LATE_FETCH] CFB HTTP empty/failed -- CDP pickem fallback" -ForegroundColor Yellow
@@ -1173,7 +1173,7 @@ else {
             "--out", $cfbStep1, "--cdp", $CdpUrl
         )
         $cfbExit = Invoke-TimedCommand -Label "CFB step1 CDP" -FilePath "py" -ArgumentList $cfbCdpArgs -WorkingDirectory $CFBDir -TimeoutSec 240
-        if ((Stop-LateFetchIfPpBlocked -AfterLabel "CFB-CDP")) { exit 0 }
+        [void](Stop-LateFetchIfPpBlocked -AfterLabel "CFB-CDP")
         $cfbFailed = ($cfbExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $cfbStep1) -eq 0)
     }
     if ($cfbFailed) {
@@ -1376,7 +1376,7 @@ if (-not $NHLOffSeason) {
         "--fail-fast"
     )
     $nhl1pExit = Invoke-LateFetchHttpThenCdp -Label "NHL1P step1" -HttpArgs $nhl1pArgs -WorkingDirectory $NHLDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
-    if ((Stop-LateFetchIfPpBlocked -AfterLabel "NHL1P")) { exit 0 }
+    [void](Stop-LateFetchIfPpBlocked -AfterLabel "NHL1P")
     if (($nhl1pExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $nhl1pStep1) -eq 0)) {
         Write-Host "[LATE_FETCH] WARNING: NHL1P step1 empty/failed (exit $nhl1pExit)" -ForegroundColor Yellow
     } else {
@@ -1417,7 +1417,7 @@ if (-not $NBAOffSeason) {
             "--output", $periodStep1
         )
         $periodExit = Invoke-LateFetchHttpThenCdp -Label "$($period.Tag) step1" -HttpArgs $periodArgs -WorkingDirectory $NBADir -HttpTimeoutSec 180 -CdpTimeoutSec 600 -CdpUrl $CdpUrl
-        if ((Stop-LateFetchIfPpBlocked -AfterLabel $period.Tag)) { exit 0 }
+        [void](Stop-LateFetchIfPpBlocked -AfterLabel $period.Tag)
         $periodRows = Get-CsvDataRowCount -CsvPath $periodStep1
         if ($periodExit -ne 0) {
             Write-Host "[LATE_FETCH] $($period.Tag): fetch exit $periodExit (rows=$periodRows) -- continuing" -ForegroundColor Yellow
@@ -1522,6 +1522,15 @@ if (-not $rebuildTickets) {
     }
     # NBA1H/1Q post on their own clock; do not leave step1-only when stamp skipped -NBAOnly.
     Invoke-NBAPeriodStep8RebuildIfNeeded
+    $nbaStep1Final = Join-Path $Root "outputs\$PipeDate\nba\step1_pp_props_today.csv"
+    $nbaStep8Final = Join-Path $Root "outputs\$PipeDate\nba\step8_nba_direction_clean.xlsx"
+    if (-not $NBAOffSeason -and (Get-CsvDataRowCount -CsvPath $nbaStep1Final) -gt 0 -and -not (Test-Path -LiteralPath $nbaStep8Final)) {
+        Write-LateFetch "NBA step1 has rows and dated step8 is missing -- rebuilding NBA from disk" -Color Cyan
+        & pwsh -NoProfile -File $pipeScript -Date $PipeDate -NBAOnly -SkipFetch -SkipCombined -SkipLivePayoutCapture -SkipPush -SkipDailyGrader
+        if ($LASTEXITCODE -ne 0) {
+            Write-LateFetch "NBA disk rebuild failed (exit $LASTEXITCODE)" -Color Yellow
+        }
+    }
 }
 else {
 Write-LateFetch "Ticket rebuild START (lines moved or new props)" -Color Cyan
@@ -1690,5 +1699,9 @@ if ($script:Nba1hBoardStale) {
     Write-LateFetchRunReport -Note "fail_nba1h_board_stale" -ExitCode 1
     exit 1
 }
-Write-LateFetchRunReport -Note "complete" -ExitCode 0
+$doneNote = "complete"
+if ("$($script:LateFetchAbortedAfter)".Trim()) {
+    $doneNote = "aborted_after_$($script:LateFetchAbortedAfter)_rebuilt_disk"
+}
+Write-LateFetchRunReport -Note $doneNote -ExitCode 0
 exit 0
