@@ -798,11 +798,53 @@ def write_shared_league_counts(counts: dict[str, int]) -> None:
     )
 
 
+def fetch_league_projection_counts_http() -> dict[str, int]:
+    """HTTP GET /leagues. Used before any Chrome pull. Empty dict means fail open."""
+    try:
+        from utils.prizepicks_http import make_pp_session
+
+        session = make_pp_session(
+            {
+                "accept": "application/json",
+                "referer": "https://app.prizepicks.com/",
+            }
+        )
+        resp = session.get(
+            "https://api.prizepicks.com/leagues",
+            params={"game_mode": "pickem"},
+            timeout=20,
+        )
+        status = int(getattr(resp, "status_code", 0) or 0)
+        if status in (401, 403, 429):
+            mark_datadome_cooldown(minutes=240, detail=f"http_leagues_{status}")
+            print(f"  [leagues] HTTP status={status} -- fetching every board")
+            return {}
+        body = None
+        try:
+            body = resp.json()
+        except Exception:
+            body = None
+        counts = projection_counts_from_leagues_payload(body)
+        if status != 200 or not counts or not any(n > 0 for n in counts.values()):
+            print(
+                f"  [leagues] HTTP status={status} leagues={len(counts)} -- fetching every board"
+            )
+            return {}
+        print(f"  [leagues] HTTP projection counts for {len(counts)} leagues")
+        return counts
+    except Exception as exc:
+        print(
+            f"  [leagues] HTTP lookup failed ({type(exc).__name__}: {exc}) -- fetching every board"
+        )
+        return {}
+
+
 def shared_league_counts(cdp_url: str = "", page: Any = None) -> dict[str, int]:
     """One /leagues read per window, shared across board processes.
 
     A missing, failed, or empty read returns {} so callers fetch every board.
     A real zero for a league is a skip. Do not treat {} as 'every league is empty'.
+    HTTP is the default. CDP is used only when a caller already has Chrome up.
     """
     cached = read_shared_league_counts()
     if cached:
@@ -816,6 +858,8 @@ def shared_league_counts(cdp_url: str = "", page: Any = None) -> dict[str, int]:
         counts = fetch_league_projection_counts_inpage(page)
     elif (cdp_url or "").strip():
         counts = league_projection_counts_via_cdp(cdp_url)
+    else:
+        counts = fetch_league_projection_counts_http()
     if counts:
         write_shared_league_counts(counts)
     return counts

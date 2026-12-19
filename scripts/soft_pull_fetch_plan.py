@@ -2,9 +2,9 @@
 """Soft-pull fetch plan: which sports hit PrizePicks this window.
 
 Product cadence (stop at first 403; cooldown is 4 hours, then the next window may fetch):
-  9PM  -- Day-ahead seed. Early posters first: NFL, soccer, tennis, CFB, CBB, NHL.
-         NBA last -- tomorrow's NBA board is often still unposted at 9PM.
-  1AM  -- Overnight posters / gaps vs 9PM (NHL, soccer, NBA, periods often land).
+  9PM  -- Day-ahead seed. Early posters first: NFL, CFB, CBB, NHL, then NBA.
+         Soccer and tennis last. Tomorrow's NBA board is often still unposted at 9PM.
+  1AM  -- Overnight posters / gaps vs 9PM (NHL, soccer, NBA). NBA1H/NBA1Q wait for 3:45.
          Skip a fresh day-ahead board. Goal: most of the slate on disk before 3:45.
   5AM  -- Fires 3:45. Finish full-game gaps, then period boards last so the site
          has the full morning card before ~5AM. Skip fresh day-ahead boards.
@@ -38,11 +38,12 @@ if str(_REPO) not in sys.path:
 
 # Sports that may call PrizePicks step1 for each soft-pull window.
 _WINDOW_BASE: dict[str, list[str]] = {
-    # Order is fetch order. Day-ahead: early posters first, NBA last.
-    # WCBB stays with the CBB job; golf sits before NBA so NBA remains last.
-    "9PM": ["NFL", "SOCCER", "TENNIS", "CFB", "CBB", "WCBB", "NHL", "GOLF", "NBA"],
-    # 1AM: overnight posters first; periods last so a 1H/1Q 403 does not burn NHL.
-    "1AM": ["NHL", "SOCCER", "NBA", "CBB", "CFB", "WCBB", "NFL", "TENNIS", "NBA1H", "NBA1Q"],
+    # Order is fetch order. Day-ahead: early posters first, NBA, then soccer/tennis last.
+    # Tennis and soccer stay CDP-first on a standalone cascade; they must not run before
+    # the other 9PM boards. WCBB stays with the CBB job.
+    "9PM": ["NFL", "CFB", "CBB", "WCBB", "NHL", "GOLF", "NBA", "SOCCER", "TENNIS"],
+    # 1AM: overnight posters / gaps. NBA1H and NBA1Q wait for 3:45 and 8AM.
+    "1AM": ["NHL", "SOCCER", "NBA", "CBB", "CFB", "WCBB", "NFL", "TENNIS"],
     # 5AM (3:45): full-game gaps first, period boards last -- full card before ~5AM.
     "5AM": ["NBA", "NHL", "CBB", "CFB", "WCBB", "SOCCER", "NBA1H", "NBA1Q"],
     # 8AM additional lines (alias 945AM): refill failed/empty/stale only.
@@ -227,6 +228,10 @@ def build_plan(
     notes: list[str] = []
     radar_refill, radar_body = _load_radar_refill(root, slate)
     radar_force = set(radar_refill) if win in {"1AM", "5AM", "945AM"} else set()
+    # 1AM must not pull NBA period boards, even when yesterday's radar marked them failed.
+    if win == "1AM":
+        radar_force -= {"NBA1H", "NBA1Q"}
+        radar_refill = [sp for sp in radar_refill if sp not in {"NBA1H", "NBA1Q"}]
 
     for sport in base:
         sp = sport.upper()
@@ -289,8 +294,8 @@ def build_plan(
         # Period boards + WCBB usually post after the full-game NBA card.
         skip_window = ["NBA1H", "NBA1Q", "WCBB"]
     elif win == "1AM":
-        # Overnight gaps only; leave golf/MLB/WNBA for later windows.
-        skip_window = ["GOLF", "MLB", "WNBA"]
+        # Overnight gaps only. Period boards wait for 3:45 and 8AM.
+        skip_window = ["GOLF", "MLB", "WNBA", "NBA1H", "NBA1Q"]
     elif win == "5AM":
         # Full morning card before ~5AM: periods are in the fetch list (last).
         # Keep NFL/tennis/golf off unless radar forces them.

@@ -577,6 +577,176 @@ function Get-PrizePicksStep1Health {
     return @{ ok = ($match.Count -gt 0); rows = $rows.Count; reason = $reason }
 }
 
+function Test-PrizePicksDeferCdp {
+    return ("$($env:PROPORACLE_PP_DEFER_CDP)".Trim().ToLowerInvariant() -in @("1", "true", "yes", "on"))
+}
+
+function Get-PrizePicksRepoRoot {
+    if ("$($env:PROPORACLE_REPO)".Trim()) { return "$($env:PROPORACLE_REPO)".Trim() }
+    return (Split-Path -Parent $PSScriptRoot)
+}
+
+function Get-PrizePicksDeferredCdpQueuePath {
+    return (Join-Path (Get-PrizePicksRepoRoot) "data\cache\pp_deferred_cdp_queue.jsonl")
+}
+
+function Clear-PrizePicksDeferredCdpQueue {
+    $path = Get-PrizePicksDeferredCdpQueuePath
+    if (Test-Path -LiteralPath $path) {
+        Remove-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
+    }
+}
+
+function Add-PrizePicksDeferredCdp {
+    param(
+        [Parameter(Mandatory)][string]$Kind,
+        [Parameter(Mandatory)][string]$SportLabel,
+        [string]$WorkDir = "",
+        [string]$ScriptRel = "",
+        [string]$OutputPath = "",
+        [string]$PipelineDate = "",
+        [string[]]$HttpArgs = @(),
+        [string[]]$CdpExtraArgs = @(),
+        [string[]]$PlaywrightExtraArgs = @(),
+        [switch]$SkipDateHealth,
+        [string]$FailFastFlag = "--fail-fast",
+        [int]$TimeoutSec = 180,
+        [string]$CdpUrl = ""
+    )
+    $path = Get-PrizePicksDeferredCdpQueuePath
+    $dir = Split-Path -Parent $path
+    if (-not (Test-Path -LiteralPath $dir)) {
+        New-Item -ItemType Directory -Force -Path $dir | Out-Null
+    }
+    $rec = [ordered]@{
+        kind                 = "$Kind"
+        sport                = "$SportLabel"
+        work_dir             = "$WorkDir"
+        script_rel           = "$ScriptRel"
+        output               = "$OutputPath"
+        pipeline_date        = "$PipelineDate"
+        http_args            = @($HttpArgs)
+        cdp_extra            = @($CdpExtraArgs)
+        playwright_extra     = @($PlaywrightExtraArgs)
+        skip_date_health     = [bool]$SkipDateHealth
+        fail_fast            = "$FailFastFlag"
+        timeout_sec          = [int]$TimeoutSec
+        cdp_url              = "$CdpUrl"
+        queued_at            = (Get-Date).ToString("yyyy-MM-ddTHH:mm:ss")
+    }
+    $line = ($rec | ConvertTo-Json -Compress -Depth 6)
+    $mutex = $null
+    try {
+        $mutex = [System.Threading.Mutex]::new($false, "Global\PropOraclePpDeferCdpQueue")
+        [void]$mutex.WaitOne(30000)
+        Add-Content -LiteralPath $path -Value $line -Encoding utf8
+    } finally {
+        if ($mutex) { try { [void]$mutex.ReleaseMutex() } catch { }; try { $mutex.Dispose() } catch { } }
+    }
+}
+
+function Read-PrizePicksDeferredCdpQueue {
+    $path = Get-PrizePicksDeferredCdpQueuePath
+    if (-not (Test-Path -LiteralPath $path)) { return @() }
+    $out = New-Object System.Collections.Generic.List[object]
+    foreach ($line in @(Get-Content -LiteralPath $path -Encoding utf8)) {
+        if (-not "$line".Trim()) { continue }
+        try { [void]$out.Add(($line | ConvertFrom-Json)) } catch { }
+    }
+    return @($out)
+}
+
+function Start-PrizePicksChromeForDeferredCdp {
+    param([string]$CdpUrl = "")
+    if (-not $CdpUrl) { $CdpUrl = Get-PrizePicksCdpUrl }
+    if (Test-PrizePicksCdpHttp -CdpUrl $CdpUrl) { return $true }
+    $launch = Join-Path (Get-PrizePicksRepoRoot) "scripts\launch_prizepicks_chrome_cdp.ps1"
+    if (-not (Test-Path -LiteralPath $launch)) { return $false }
+    Write-Host "[PP-CDP] HTTP pass done -- launching Chrome for sports that still failed" -ForegroundColor Cyan
+    & pwsh -NoProfile -File $launch -OpenBoard -LeagueId 9 | Out-Null
+    Start-Sleep -Seconds 6
+    return (Test-PrizePicksCdpHttp -CdpUrl $CdpUrl)
+}
+
+function Invoke-PrizePicksDeferredCdpBatch {
+    <#
+      After every league has tried HTTP, CDP only the sports that still failed.
+      Stop the batch on the first 403 / cooldown.
+    #>
+    param([string]$CdpUrl = "")
+    if (-not $CdpUrl) { $CdpUrl = Get-PrizePicksCdpUrl }
+    $queue = @(Read-PrizePicksDeferredCdpQueue)
+    if ($queue.Count -eq 0) {
+        Write-Host "[PP-CDP] No HTTP failures queued -- Chrome not opened" -ForegroundColor DarkGray
+        return @()
+    }
+    if (Test-PrizePicksFetchBlockedNow) {
+        Write-Host "[PP-CDP] SKIP deferred CDP -- cooldown/403 abort active" -ForegroundColor Yellow
+        return @()
+    }
+    $prevDefer = "$($env:PROPORACLE_PP_DEFER_CDP)"
+    $env:PROPORACLE_PP_DEFER_CDP = ""
+    $filled = New-Object System.Collections.Generic.List[string]
+    try {
+        [void](Start-PrizePicksChromeForDeferredCdp -CdpUrl $CdpUrl)
+        foreach ($item in $queue) {
+            if (Test-PrizePicksFetchBlockedNow) {
+                Write-Host "[PP-CDP] STOP deferred CDP -- cooldown/403 abort" -ForegroundColor Yellow
+                break
+            }
+            $sport = "$($item.sport)"
+            $kind = "$($item.kind)"
+            Write-Host "[PP-CDP] $sport -- HTTP failed earlier; CDP now" -ForegroundColor Yellow
+            if ($kind -eq "cascade") {
+                $httpArgs = @()
+                if ($null -ne $item.http_args) { $httpArgs = @($item.http_args) }
+                $cdpExtra = @()
+                if ($null -ne $item.cdp_extra) { $cdpExtra = @($item.cdp_extra) }
+                $pwExtra = @()
+                if ($null -ne $item.playwright_extra) { $pwExtra = @($item.playwright_extra) }
+                $ok = Invoke-PrizePicksStep1Cascade -CdpOnly -SportLabel $sport `
+                    -WorkDir "$($item.work_dir)" -ScriptRel "$($item.script_rel)" `
+                    -OutputPath "$($item.output)" -PipelineDate "$($item.pipeline_date)" `
+                    -HttpArgs $httpArgs -CdpExtraArgs $cdpExtra -PlaywrightExtraArgs $pwExtra `
+                    -SkipDateHealth:([bool]$item.skip_date_health) -FailFastFlag "$($item.fail_fast)"
+                if ($ok -and "$($item.output)" -and (Test-Path -LiteralPath "$($item.output)")) {
+                    [void]$filled.Add($sport)
+                }
+            } else {
+                $work = "$($item.work_dir)"
+                $scriptRel = "$($item.script_rel)"
+                $argList = @()
+                if ($null -ne $item.http_args) { $argList = @($item.http_args) }
+                if ($argList -notcontains "--cdp") { $argList += @("--cdp", $CdpUrl) }
+                $timeout = 180
+                if ("$($item.timeout_sec)" -match '^\d+$') { $timeout = [int]$item.timeout_sec }
+                Push-Location $work
+                try {
+                    $null = Invoke-PrizePicksStep1Timed -ScriptRel $scriptRel -ArgList $argList -TimeoutSec $timeout
+                    $exit = [int]$script:PrizePicksLastStep1Exit
+                } finally {
+                    Pop-Location
+                }
+                $textBlocked = $false
+                if ((Get-Command Test-PrizePicksFetchBlockedNow -ErrorAction SilentlyContinue) -and (Test-PrizePicksFetchBlockedNow)) {
+                    $textBlocked = $true
+                }
+                if ($textBlocked) {
+                    Write-Host "[PP-CDP] $sport CDP hit cooldown/403 -- stop batch" -ForegroundColor Yellow
+                    break
+                }
+                if ($exit -eq 0 -and "$($item.output)" -and (Test-Path -LiteralPath "$($item.output)")) {
+                    [void]$filled.Add($sport)
+                }
+            }
+        }
+    } finally {
+        $env:PROPORACLE_PP_DEFER_CDP = $prevDefer
+        Clear-PrizePicksDeferredCdpQueue
+    }
+    return @($filled)
+}
+
 function Invoke-PrizePicksStep1Cascade {
     param(
         [string]$SportLabel,
@@ -590,6 +760,7 @@ function Invoke-PrizePicksStep1Cascade {
         [switch]$SkipDateHealth,
         [switch]$AsJobOutput,
         [switch]$HttpOnly,
+        [switch]$CdpOnly,
         [string]$FailFastFlag = "--fail-fast"
     )
 
@@ -624,14 +795,23 @@ function Invoke-PrizePicksStep1Cascade {
     }
 
     $cdpUrl = Get-PrizePicksCdpUrl
-    $cdpReachable = Test-PrizePicksCdpReachable -CdpUrl $cdpUrl
-    # Tennis/soccer HTTP almost always 403 -- CDP first. After any HTTP 403 we never
-    # fall through to CDP (same session/IP); that used to burn Chrome after the block.
-    $httpOnly = $HttpOnly.IsPresent
-    $cdpFirst = -not $httpOnly -and $cdpReachable -and ($SportLabel -in @("Tennis", "Soccer"))
+    $deferCdp = Test-PrizePicksDeferCdp
+    $cdpOnly = $CdpOnly.IsPresent
+    # Do not probe or repair Chrome during the HTTP pass. That probe can restart Chrome.
+    $cdpReachable = $false
+    if ($cdpOnly -or (-not $deferCdp -and -not $HttpOnly.IsPresent)) {
+        $cdpReachable = Test-PrizePicksCdpReachable -CdpUrl $cdpUrl
+    }
+    # Tennis/soccer HTTP almost always 403 -- CDP first only when this sport is allowed
+    # to open Chrome immediately. The scheduled HTTP pass defers every sport.
+    $httpOnly = $HttpOnly.IsPresent -or ($deferCdp -and -not $cdpOnly)
+    $cdpFirst = -not $httpOnly -and -not $cdpOnly -and $cdpReachable -and ($SportLabel -in @("Tennis", "Soccer"))
     Write-PP "  --> $SportLabel Step 1 - Fetch PrizePicks (HTTP first, then CDP, then Playwright)" "Yellow"
-    if ($httpOnly) {
-        Write-PP "      [$SportLabel] HTTP only -- CDP/Playwright disabled" "DarkCyan"
+    if ($cdpOnly) {
+        Write-PP "      [$SportLabel] CDP only -- HTTP already tried this run" "DarkCyan"
+    }
+    elseif ($httpOnly) {
+        Write-PP "      [$SportLabel] HTTP only -- CDP waits until every league finishes HTTP" "DarkCyan"
         $cdpReachable = $false
     }
     elseif ($cdpFirst) {
@@ -670,7 +850,7 @@ function Invoke-PrizePicksStep1Cascade {
             if ($http -notcontains $FailFastFlag) { $http += $FailFastFlag }
         }
 
-        if (-not $cdpFirst) {
+        if (-not $cdpFirst -and -not $cdpOnly) {
         Write-PP "        CMD: py -3.14 -u $ScriptRel $($http -join ' ')"
         $httpTimeout = Get-PrizePicksStep1TimeoutSec -SportLabel $SportLabel -Mode "http"
         Write-PP "        Timeout: ${httpTimeout}s (hard)" "DarkGray"
@@ -703,6 +883,15 @@ function Invoke-PrizePicksStep1Cascade {
                 return $true
             }
             if ($httpOnly) {
+                if ($deferCdp -and -not $cdpOnly) {
+                    Add-PrizePicksDeferredCdp -Kind "cascade" -SportLabel $SportLabel -WorkDir $WorkDir `
+                        -ScriptRel $ScriptRel -OutputPath $OutputPath -PipelineDate $PipelineDate `
+                        -HttpArgs $HttpArgs -CdpExtraArgs $CdpExtraArgs -PlaywrightExtraArgs $PlaywrightExtraArgs `
+                        -SkipDateHealth:$SkipDateHealth -FailFastFlag $FailFastFlag
+                    Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_$($h.reason)_defer_cdp" -PipelineDate $PipelineDate
+                    Write-PP "      [$SportLabel] HTTP unhealthy ($($h.reason)) -- queued for CDP after every league HTTP" "Yellow"
+                    return $false
+                }
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_$($h.reason)" -PipelineDate $PipelineDate
                 Write-PP "      [$SportLabel] HTTP unhealthy ($($h.reason)) -- not falling back to CDP" "Yellow"
                 return $false
@@ -722,6 +911,15 @@ function Invoke-PrizePicksStep1Cascade {
                 return $false
             }
             if ($httpOnly) {
+                if ($deferCdp -and -not $cdpOnly) {
+                    Add-PrizePicksDeferredCdp -Kind "cascade" -SportLabel $SportLabel -WorkDir $WorkDir `
+                        -ScriptRel $ScriptRel -OutputPath $OutputPath -PipelineDate $PipelineDate `
+                        -HttpArgs $HttpArgs -CdpExtraArgs $CdpExtraArgs -PlaywrightExtraArgs $PlaywrightExtraArgs `
+                        -SkipDateHealth:$SkipDateHealth -FailFastFlag $FailFastFlag
+                    Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_exit_${exit}_defer_cdp" -PipelineDate $PipelineDate
+                    Write-PP "      [$SportLabel] HTTP failed (exit $exit) -- queued for CDP after every league HTTP" "Yellow"
+                    return $false
+                }
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_exit_$exit" -PipelineDate $PipelineDate
                 Write-PP "      [$SportLabel] HTTP failed (exit $exit) -- not falling back to CDP" "Yellow"
                 return $false

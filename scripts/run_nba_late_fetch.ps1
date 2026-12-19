@@ -694,6 +694,18 @@ function Invoke-LateFetchHttpThenCdp {
         return $exit
     }
     if ($exit -eq 0) { return $exit }
+    if ((Get-Command Test-PrizePicksDeferCdp -ErrorAction SilentlyContinue) -and (Test-PrizePicksDeferCdp)) {
+        $scriptRel = ""
+        $argList = @()
+        if ($HttpArgs -and $HttpArgs.Count -ge 2) {
+            $scriptRel = "$($HttpArgs[1])"
+            if ($HttpArgs.Count -gt 2) { $argList = @($HttpArgs[2..($HttpArgs.Count - 1)]) }
+        }
+        Add-PrizePicksDeferredCdp -Kind "late" -SportLabel $Label -WorkDir $WorkingDirectory `
+            -ScriptRel $scriptRel -HttpArgs $argList -TimeoutSec $CdpTimeoutSec -CdpUrl $CdpUrl
+        Write-Host "[LATE_FETCH] ${Label}: HTTP failed (exit $exit) -- queued for CDP after every league HTTP" -ForegroundColor Yellow
+        return $exit
+    }
     if (-not $CdpReachable) { return $exit }
     Write-Host "[LATE_FETCH] ${Label}: HTTP failed (exit $exit) -- CDP fallback" -ForegroundColor Yellow
     $cdpArgs = @($HttpArgs) + @("--cdp", $CdpUrl)
@@ -775,43 +787,27 @@ function Copy-SiblingDatedStep1 {
 $MaxRetries = Resolve-LateFetchMaxRetries -Label $RunLabel
 $Quiet403 = ($MaxRetries -le 2)
 $CdpUrl = if ($env:PROPORACLE_MLB_CDP_URL) { "$($env:PROPORACLE_MLB_CDP_URL)".Trim() } else { "http://127.0.0.1:9222" }
-$httpUp = if (Get-Command Test-PrizePicksCdpHttp -ErrorAction SilentlyContinue) {
-    Test-PrizePicksCdpHttp -CdpUrl $CdpUrl
-} else {
-    Test-LateFetchCdp -BaseUrl $CdpUrl
+# HTTP pass first. Do not launch or probe Chrome until every league has tried HTTP.
+$env:PROPORACLE_PP_DEFER_CDP = "1"
+if (Get-Command Clear-PrizePicksDeferredCdpQueue -ErrorAction SilentlyContinue) {
+    Clear-PrizePicksDeferredCdpQueue
 }
-if (-not $httpUp) {
-    $ppChromePs1 = Join-Path $Root "scripts\launch_prizepicks_chrome_cdp.ps1"
-    if (Test-Path -LiteralPath $ppChromePs1) {
-        Write-Host "[LATE_FETCH] CDP down ($CdpUrl) -- launching PP Chrome (same as daily STEP C0a)" -ForegroundColor Yellow
-        & pwsh -NoProfile -File $ppChromePs1 -OpenBoard -LeagueId 2
-        Start-Sleep -Seconds 8
-    }
+$CdpReachable = $false
+Write-Host "[LATE_FETCH] HTTP pass first -- Chrome stays closed until every league has tried HTTP" -ForegroundColor Cyan
+& py -3.14 -c "from utils.prizepicks_cdp import shared_league_counts; shared_league_counts()"
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "[LATE_FETCH] HTTP /leagues read failed -- each board will fetch (fail open)" -ForegroundColor Yellow
 }
-$CdpReachable = if (Get-Command Test-PrizePicksCdpReachable -ErrorAction SilentlyContinue) {
-    Test-PrizePicksCdpReachable -CdpUrl $CdpUrl
-} else {
-    Test-LateFetchCdp -BaseUrl $CdpUrl
-}
-if ($CdpReachable) {
-    Write-Host "[LATE_FETCH] CDP attach OK at $CdpUrl" -ForegroundColor Green
-    & py -3.14 -c "from utils.prizepicks_cdp import shared_league_counts; shared_league_counts(cdp_url=r'$CdpUrl')"
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "[LATE_FETCH] /leagues read failed -- each board will fetch (fail open)" -ForegroundColor Yellow
+# /leagues 403 stamps cooldown -- stop before any board fetch.
+if ((Get-Command Test-PrizePicksFetchBlockedNow -ErrorAction SilentlyContinue) -and (Test-PrizePicksFetchBlockedNow)) {
+    if (Get-Command Set-PrizePicksFetchAbort -ErrorAction SilentlyContinue) {
+        Set-PrizePicksFetchAbort -Reason "leagues_probe_blocked"
+    } else {
+        $env:PROPORACLE_PP_FETCH_ABORT = "1"
     }
-    # /leagues 403 stamps cooldown -- stop before any board fetch burns Chrome again.
-    if ((Get-Command Test-PrizePicksFetchBlockedNow -ErrorAction SilentlyContinue) -and (Test-PrizePicksFetchBlockedNow)) {
-        if (Get-Command Set-PrizePicksFetchAbort -ErrorAction SilentlyContinue) {
-            Set-PrizePicksFetchAbort -Reason "leagues_probe_blocked"
-        } else {
-            $env:PROPORACLE_PP_FETCH_ABORT = "1"
-        }
-        Write-Host "[LATE_FETCH] STOP -- /leagues probe hit cooldown/403; no board fetches this run" -ForegroundColor Yellow
-        Write-LateFetchRunReport -Note "aborted_leagues_probe_403" -ExitCode 0
-        exit 0
-    }
-} else {
-    Write-Host "[LATE_FETCH] CDP attach failed -- HTTP/fail-fast (empty boards likely)" -ForegroundColor Yellow
+    Write-Host "[LATE_FETCH] STOP -- HTTP /leagues hit cooldown/403; no board fetches this run" -ForegroundColor Yellow
+    Write-LateFetchRunReport -Note "aborted_leagues_probe_403" -ExitCode 0
+    exit 0
 }
 if ($RunLabel) {
     Write-Host "[LATE_FETCH] RunLabel=$RunLabel max_retries=$MaxRetries quiet_403=$Quiet403 cdp=$CdpReachable" -ForegroundColor DarkGray
@@ -1166,15 +1162,23 @@ else {
     $cfbExit = Invoke-TimedCommand -Label "CFB step1" -FilePath "py" -ArgumentList $cfbArgs -WorkingDirectory $CFBDir -TimeoutSec $cfbTimeout
     [void](Stop-LateFetchIfPpBlocked -AfterLabel "CFB-HTTP")
     $cfbFailed = ($cfbExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $cfbStep1) -eq 0)
-    if ($cfbFailed -and $CdpReachable -and -not (Test-PrizePicksFetchBlockedNow)) {
-        Write-Host "[LATE_FETCH] CFB HTTP empty/failed -- CDP pickem fallback" -ForegroundColor Yellow
-        $cfbCdpArgs = @(
-            "-3.14", ".\scripts\pipeline\step1_pp_cfb_scraper.py",
-            "--out", $cfbStep1, "--cdp", $CdpUrl
-        )
-        $cfbExit = Invoke-TimedCommand -Label "CFB step1 CDP" -FilePath "py" -ArgumentList $cfbCdpArgs -WorkingDirectory $CFBDir -TimeoutSec 240
-        [void](Stop-LateFetchIfPpBlocked -AfterLabel "CFB-CDP")
-        $cfbFailed = ($cfbExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $cfbStep1) -eq 0)
+    # Successful empty HTTP is no slate, not a CDP fallback.
+    if (($cfbExit -ne 0) -and -not (Test-PrizePicksFetchBlockedNow)) {
+        if ((Get-Command Test-PrizePicksDeferCdp -ErrorAction SilentlyContinue) -and (Test-PrizePicksDeferCdp)) {
+            Add-PrizePicksDeferredCdp -Kind "late" -SportLabel "CFB" -WorkDir $CFBDir `
+                -ScriptRel ".\scripts\pipeline\step1_pp_cfb_scraper.py" `
+                -HttpArgs @("--out", $cfbStep1) -OutputPath $cfbStep1 -TimeoutSec 240 -CdpUrl $CdpUrl
+            Write-Host "[LATE_FETCH] CFB HTTP empty/failed -- queued for CDP after every league HTTP" -ForegroundColor Yellow
+        } elseif ($CdpReachable) {
+            Write-Host "[LATE_FETCH] CFB HTTP empty/failed -- CDP pickem fallback" -ForegroundColor Yellow
+            $cfbCdpArgs = @(
+                "-3.14", ".\scripts\pipeline\step1_pp_cfb_scraper.py",
+                "--out", $cfbStep1, "--cdp", $CdpUrl
+            )
+            $cfbExit = Invoke-TimedCommand -Label "CFB step1 CDP" -FilePath "py" -ArgumentList $cfbCdpArgs -WorkingDirectory $CFBDir -TimeoutSec 240
+            [void](Stop-LateFetchIfPpBlocked -AfterLabel "CFB-CDP")
+            $cfbFailed = ($cfbExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $cfbStep1) -eq 0)
+        }
     }
     if ($cfbFailed) {
         [void](Resolve-Step1MorningFallback -Sport "CFB" -Step1Path $cfbStep1 -MaxRetries $MaxRetries -FetchFailed $true)
@@ -1387,7 +1391,14 @@ if (-not $NHLOffSeason) {
 
 
 # Period boards last. A 1H/1Q 403 must not burn NHL / soccer / other full-game boards.
-if (-not $NBAOffSeason) {
+# 1AM leaves NBA1H/NBA1Q for 3:45 and 8AM -- those boards are the most 403-prone.
+$lateWin = "$($env:PROPORACLE_SOFT_PULL_WINDOW)".Trim().ToUpperInvariant()
+if (-not $lateWin) { $lateWin = "$RunLabel".Trim().ToUpperInvariant() }
+$skipNbaPeriodsThisRun = ($lateWin -eq "1AM")
+if ($skipNbaPeriodsThisRun) {
+    Write-Host "[LATE_FETCH] NBA1H/NBA1Q SKIP -- 1AM leaves period boards for 3:45 and 8AM" -ForegroundColor DarkGray
+}
+if (-not $NBAOffSeason -and -not $skipNbaPeriodsThisRun) {
     if (-not $NBADir) { $NBADir = Join-Path $SportsRoot "NBA" }
     foreach ($period in @(
         @{ Tag = "nba1h"; LeagueId = "84"; File = "step1_nba1h_props.csv" },
@@ -1428,6 +1439,35 @@ if (-not $NBAOffSeason) {
             Copy-Step1Mirror -Source $periodStep1 -MirrorPath (Join-Path $NBADir "data\outputs\$($period.File)")
         }
     }
+}
+
+# HTTP pass is done. CDP only the leagues whose HTTP failed, in one short batch.
+if ((Get-Command Invoke-PrizePicksDeferredCdpBatch -ErrorAction SilentlyContinue) -and -not (Test-PrizePicksFetchBlockedNow)) {
+    Write-Host "[LATE_FETCH] HTTP pass complete -- CDP only sports whose HTTP failed" -ForegroundColor Cyan
+    $cdpFilled = @(Invoke-PrizePicksDeferredCdpBatch -CdpUrl $CdpUrl)
+    if ($cdpFilled.Count -gt 0) {
+        Write-Host ("[LATE_FETCH] CDP filled: " + ($cdpFilled -join ", ")) -ForegroundColor Green
+    }
+    $env:PROPORACLE_PP_DEFER_CDP = ""
+    $CdpReachable = if (Get-Command Test-PrizePicksCdpHttp -ErrorAction SilentlyContinue) {
+        Test-PrizePicksCdpHttp -CdpUrl $CdpUrl
+    } else { $false }
+    $nflStep1After = Join-Path $Root "outputs\$PipeDate\nfl\step1_pp_props_today.csv"
+    if ((Get-CsvDataRowCount -CsvPath $nflStep1After) -gt 0) {
+        Invoke-NFLStep8RebuildIfNeeded -Step1Path $nflStep1After
+    }
+    $cbbAfter = Join-Path $Root "outputs\$PipeDate\cbb\step1_cbb.csv"
+    $wcbbAfter = Join-Path $Root "outputs\$PipeDate\wcbb\step1_wcbb.csv"
+    if (((Get-CsvDataRowCount -CsvPath $cbbAfter) -gt 0) -or ((Get-CsvDataRowCount -CsvPath $wcbbAfter) -gt 0)) {
+        Invoke-CBBStep8RebuildIfNeeded -CbbStep1Path $cbbAfter -WcbbStep1Path $wcbbAfter
+    }
+    $cfbAfter = Join-Path $Root "outputs\$PipeDate\cfb\step1_cfb.csv"
+    if ((Get-CsvDataRowCount -CsvPath $cfbAfter) -gt 0) {
+        Invoke-CFBStep8RebuildIfNeeded -Step1Path $cfbAfter
+    }
+} elseif (Get-Command Clear-PrizePicksDeferredCdpQueue -ErrorAction SilentlyContinue) {
+    Clear-PrizePicksDeferredCdpQueue
+    $env:PROPORACLE_PP_DEFER_CDP = ""
 }
 
 $stampPy = Join-Path $Root "scripts\stamp_fetch_window.py"

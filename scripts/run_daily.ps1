@@ -1222,38 +1222,19 @@ if (-not $SkipPipeline) {
         }
     }
 
-    # STEP C0a -- PrizePicks Chrome CDP warmup (MLB board). One human captcha solve keeps session warm all day.
+    # STEP C0a -- do not open Chrome before the HTTP pass. CDP runs only after every league tried HTTP.
     if ($script:PpCooldownActive) {
         Write-Host ("  [C0a] {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
         Write-Log ("STEP C0a - PP Chrome CDP: {0}" -f $ppCooldown.Message)
     }
     elseif (-not $SkipFetch) {
-        $ppChromePs1 = Join-Path $Root "scripts\launch_prizepicks_chrome_cdp.ps1"
-        $ppCdpUrl = if ($env:PROPORACLE_MLB_CDP_URL) { "$($env:PROPORACLE_MLB_CDP_URL)".Trim() } else { "http://127.0.0.1:9222" }
-        if (Test-Path -LiteralPath $ppChromePs1) {
-            if (Test-PpCdpReachable -CdpBaseUrl $ppCdpUrl) {
-                Write-Host "  [C0a] PP Chrome CDP already up ($ppCdpUrl)" -ForegroundColor DarkGray
-                Write-Log "STEP C0a - PP Chrome CDP: SKIP (already running)"
-            }
-            else {
-                $c0aBoard = @(@("MLB", 2), @("NBA", 7), @("NFL", 9), @("NHL", 8), @("CBB", 20)) | Where-Object { Test-SportOn $_[0] } | Select-Object -First 1
-                if (-not $c0aBoard) { $c0aBoard = @("NBA", 7) }
-                Write-Host "  [C0a] Launching PP Chrome ($($c0aBoard[0]) board) for DataDome bypass..." -ForegroundColor Cyan
-                Write-Log "STEP C0a - PP Chrome CDP: START (launch $($c0aBoard[0]) board)"
-                & pwsh -NoProfile -File $ppChromePs1 -OpenBoard -LeagueId $c0aBoard[1]
-                Start-Sleep -Seconds 5
-                if (Test-PpCdpReachable -CdpBaseUrl $ppCdpUrl) {
-                    Write-Log "STEP C0a - PP Chrome CDP: OK (CDP ready -- solve captcha if board blocked)"
-                }
-                else {
-                    Write-Log "STEP C0a - PP Chrome CDP: WARN (CDP not responding yet)"
-                }
-            }
-            Write-Host "  [C0a] PP Chrome CDP is optional fallback for MLB step1 (HTTP is primary)." -ForegroundColor DarkGray
+        . (Join-Path $Root "scripts\prizepicks_step1_cascade.ps1")
+        $env:PROPORACLE_PP_DEFER_CDP = "1"
+        if (Get-Command Clear-PrizePicksDeferredCdpQueue -ErrorAction SilentlyContinue) {
+            Clear-PrizePicksDeferredCdpQueue
         }
-        else {
-            Write-Log "STEP C0a - PP Chrome CDP: SKIP (launcher missing)"
-        }
+        Write-Host "  [C0a] HTTP pass first -- Chrome stays closed until every league has tried HTTP" -ForegroundColor Cyan
+        Write-Log "STEP C0a - PP Chrome CDP: DEFERRED until HTTP pass finishes"
     }
     else {
         Write-Log "STEP C0a - PP Chrome CDP: SKIPPED (-SkipFetch)"
@@ -1464,8 +1445,23 @@ if (-not $SkipPipeline) {
         $tzEt = [System.TimeZoneInfo]::FindSystemTimeZoneById("Eastern Standard Time")
         $calTodayEt = [System.TimeZoneInfo]::ConvertTimeFromUtc((Get-Date).ToUniversalTime(), $tzEt).ToString("yyyy-MM-dd")
     } catch { }
-    # 9PM day-ahead: early posters first, NBA last. Tomorrow's NBA board is often unposted at 9PM.
+    # 9PM day-ahead: early posters first, NBA, then soccer/tennis. Tomorrow's NBA board is often unposted at 9PM.
     $dayAheadNbaLast = ($Today -gt $calTodayEt)
+    $script:DayAheadTailSports = @()
+    if ($dayAheadNbaLast -and -not $SkipFetch -and -not $script:PpCooldownActive) {
+        $fetchNow = @("$($env:PROPORACLE_PP_FETCH_SPORTS)" -split '[,\s]+' | ForEach-Object { "$_".Trim().ToUpperInvariant() } | Where-Object { $_ })
+        $script:DayAheadTailSports = @($fetchNow | Where-Object { $_ -in @("SOCCER", "TENNIS") })
+        if ($script:DayAheadTailSports.Count -gt 0) {
+            $keepFetch = @($fetchNow | Where-Object { $_ -notin @("SOCCER", "TENNIS") })
+            $env:PROPORACLE_PP_FETCH_SPORTS = ($keepFetch -join ",")
+            $pipeNow = @("$($env:PROPORACLE_PIPELINE_SPORTS)" -split '[,\s]+' | ForEach-Object { "$_".Trim().ToUpperInvariant() } | Where-Object { $_ })
+            if ($pipeNow.Count -gt 0) {
+                $env:PROPORACLE_PIPELINE_SPORTS = (@($pipeNow | Where-Object { $_ -notin @("SOCCER", "TENNIS") }) -join ",")
+            }
+            Write-Host ("STEP C day-ahead: holding {0} until after NBA HTTP" -f ($script:DayAheadTailSports -join ", ")) -ForegroundColor Cyan
+            Write-Log ("STEP C day-ahead: soccer/tennis deferred until after NBA ({0})" -f ($script:DayAheadTailSports -join ","))
+        }
+    }
     $nbaPipeArgs = @("-NoProfile", "-File", $pipeScript, "-Date", $Today, "-NBAOnly", "-SkipCombined", "-SkipPush", "-SkipDailyGrader", "-SkipLivePayoutCapture")
     if ($script:PpCooldownActive) {
         $nbaPipeArgs += "-SkipFetch"
@@ -1586,15 +1582,66 @@ if (-not $SkipPipeline) {
                 }
             }
         }
-        if (-not $AllowMissingSlates -and -not $script:PipelineFailed) {
-            $missingToday = Get-MissingTodaySlateOutputs -RunDate $Today -TennisSlateDate $TennisDate
-            if ($missingToday.Count -gt 0) {
-                $script:PipelineFailed = $true
-                Write-Log "STEP C - Pipeline ($Today): FAILED (missing outputs after NBA last: $($missingToday -join ', '))"
-                Write-Host "Pipeline finished, but required today outputs are missing:" -ForegroundColor Red
-                foreach ($m in $missingToday) {
-                    Write-Host "  - $m" -ForegroundColor Red
-                }
+        foreach ($tailSport in @("SOCCER", "TENNIS")) {
+            if ($script:DayAheadTailSports -notcontains $tailSport) { continue }
+            if ($script:PpCooldownActive) { break }
+            if ((Get-Command Test-PrizePicksFetchBlockedNow -ErrorAction SilentlyContinue) -and (Test-PrizePicksFetchBlockedNow)) { break }
+            $tailSwitch = if ($tailSport -eq "SOCCER") { "-SoccerOnly" } else { "-TennisOnly" }
+            Write-Host "STEP C day-ahead: $tailSport after NBA" -ForegroundColor Cyan
+            Write-Log "STEP C day-ahead $tailSport last: START"
+            & pwsh -NoProfile -File $pipeScript -Date $Today -TennisDate $TennisDate $tailSwitch -SkipCombined -SkipPush -SkipDailyGrader -SkipLivePayoutCapture
+            if ($LASTEXITCODE -ne 0) {
+                Write-Host "$tailSport day-ahead failed (exit $LASTEXITCODE)" -ForegroundColor Yellow
+                Write-Log "STEP C day-ahead $tailSport last: FAILED (exit $LASTEXITCODE)"
+            } else {
+                Write-Log "STEP C day-ahead $tailSport last: OK"
+            }
+        }
+    }
+    if (-not $SkipFetch -and -not $script:PpCooldownActive) {
+        . (Join-Path $Root "scripts\prizepicks_step1_cascade.ps1")
+        Write-Host "STEP C -- HTTP pass complete; CDP only sports whose HTTP failed" -ForegroundColor Cyan
+        Write-Log "STEP C - deferred CDP batch: START"
+        $cdpFilled = @(Invoke-PrizePicksDeferredCdpBatch)
+        $env:PROPORACLE_PP_DEFER_CDP = ""
+        $rebuildOnly = @{
+            NBA = "-NBAOnly"; NBA1H = "-NBAOnly"; NBA1Q = "-NBAOnly"
+            NHL = "-NHLOnly"; NHL1P = "-NHLOnly"
+            SOCCER = "-SoccerOnly"; TENNIS = "-TennisOnly"
+            CFB = "-CFBOnly"; CFB1H = "-CFBOnly"
+            CBB = "-CBBOnly"; WCBB = "-CBBOnly"
+            NFL = "-NFLOnly"; NFL1H = "-NFLOnly"; NFL1Q = "-NFLOnly"
+            GOLF = "-GolfOnly"; EUROGOLF = "-GolfOnly"
+            MLB = "-MLBOnly"; WNBA = "-WNBAOnly"
+        }
+        $rebuilt = @{}
+        foreach ($sport in $cdpFilled) {
+            $key = "$sport".Trim().ToUpperInvariant()
+            if ($key -match '^(NBA|NHL|SOCCER|TENNIS|CFB|CBB|WCBB|NFL|GOLF|MLB|WNBA)') {
+                $key = $Matches[1]
+            }
+            if (-not $rebuildOnly.ContainsKey($key)) { continue }
+            $flag = [string]$rebuildOnly[$key]
+            if ($rebuilt.ContainsKey($flag)) { continue }
+            $rebuilt[$flag] = $true
+            Write-Log "STEP C - deferred CDP rebuild $key : START"
+            & pwsh -NoProfile -File $pipeScript -Date $Today -TennisDate $TennisDate $flag -SkipFetch -SkipCombined -SkipPush -SkipDailyGrader -SkipLivePayoutCapture
+            if ($LASTEXITCODE -ne 0) {
+                Write-Log "STEP C - deferred CDP rebuild $key : WARN (exit $LASTEXITCODE)"
+            } else {
+                Write-Log "STEP C - deferred CDP rebuild $key : OK"
+            }
+        }
+        Write-Log "STEP C - deferred CDP batch: DONE"
+    }
+    if ($dayAheadNbaLast -and -not $AllowMissingSlates -and -not $script:PipelineFailed) {
+        $missingToday = Get-MissingTodaySlateOutputs -RunDate $Today -TennisSlateDate $TennisDate
+        if ($missingToday.Count -gt 0) {
+            $script:PipelineFailed = $true
+            Write-Log "STEP C - Pipeline ($Today): FAILED (missing outputs after NBA last: $($missingToday -join ', '))"
+            Write-Host "Pipeline finished, but required today outputs are missing:" -ForegroundColor Red
+            foreach ($m in $missingToday) {
+                Write-Host "  - $m" -ForegroundColor Red
             }
         }
     }

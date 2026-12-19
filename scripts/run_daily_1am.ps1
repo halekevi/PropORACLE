@@ -8,8 +8,9 @@
   This job is the overnight **update** + payout CDP republish of that slate.
   Same change-check as 10:30 / 4:30 (stamp_fetch_window → last_line_window.json):
   skip pipeline + tickets when lines/props are unchanged; rebuild only sports that
-  gained new props (or full rebuild when lines moved). Catches NBA1H / NHL / soccer
+  gained new props (or full rebuild when lines moved). Catches NHL / soccer
   props that post after 9PM without a quiet-night 68-minute full rebuild.
+  NBA1H and NBA1Q stay off this run; 3:45 and 8AM fetch those boards.
   Grader + A1 stay at 3AM. Registered as "PropOracle - Daily 1AM".
 #>
 param()
@@ -111,7 +112,7 @@ try {
 # Same gate as 10:30 / 4:30: fetch -> stamp -> skip rebuild when nothing moved.
 $env:PROPORACLE_BET_WINDOW = "1AM"
 if (-not "$($env:PROPORACLE_LATE_SPORT_REBUILD)".Trim()) {
-    $env:PROPORACLE_LATE_SPORT_REBUILD = "TENNIS,NBA,NHL,SOCCER,CBB,WCBB,CFB,NFL,MLB,NBA1H,NBA1Q"
+    $env:PROPORACLE_LATE_SPORT_REBUILD = "TENNIS,NBA,NHL,SOCCER,CBB,WCBB,CFB,NFL,MLB"
 }
 # Soft-pull overnight gaps only (skip fresh 9PM boards; stop on first 403).
 $softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
