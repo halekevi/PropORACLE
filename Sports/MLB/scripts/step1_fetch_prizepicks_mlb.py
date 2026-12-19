@@ -1194,10 +1194,27 @@ def main():
             ]
             if dedup_cols:
                 combined = combined.drop_duplicates(subset=dedup_cols, keep="last")
+            # A line move keeps the same projection_id. The line key above would
+            # retain the old snapshot beside the new line.
+            id_col = next((c for c in ("projection_id", "pp_projection_id") if c in combined.columns), None)
+            if id_col is not None:
+                ids = (
+                    combined[id_col]
+                    .astype(str)
+                    .str.strip()
+                    .str.replace(r"\.0$", "", regex=True)
+                )
+                has_id = ids.ne("") & ~ids.str.lower().isin(["nan", "none", "<na>"])
+                keyed = combined.loc[has_id].copy()
+                keyed["_pp_projection_key"] = ids.loc[has_id]
+                kept = keyed.drop_duplicates(subset=["_pp_projection_key"], keep="last").drop(
+                    columns=["_pp_projection_key"]
+                )
+                combined = pd.concat([kept, combined.loc[~has_id]], ignore_index=True)
             df = combined
             print(
                 f"[step1 MLB append] {n_existing} existing + {rows_n_new} new → "
-                f"{len(df)} after dedup (subset={dedup_cols})"
+                f"{len(df)} after dedup (subset={dedup_cols}, projection_id keep=last)"
             )
         except Exception as e:
             print(f"  [WARN] --append merge failed ({e}); writing new fetch only")

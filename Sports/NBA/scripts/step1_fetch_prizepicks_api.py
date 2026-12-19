@@ -921,11 +921,22 @@ def collapse_append_projection_ids(df: pd.DataFrame) -> pd.DataFrame:
     id_col = next((c for c in ("projection_id", "pp_projection_id") if c in df.columns), None)
     if id_col is None:
         return df
-    ids = df[id_col].astype(str).str.strip()
+    # CSV reads projection_id as int; the API fetch stores it as str. drop_duplicates
+    # treats 18312691 and "18312691" as different ids, so a moved line kept both rows.
+    ids = (
+        df[id_col]
+        .astype(str)
+        .str.strip()
+        .str.replace(r"\.0$", "", regex=True)
+    )
     has_id = ids.ne("") & ~ids.str.lower().isin({"nan", "none", "<na>"})
     if not bool(has_id.any()):
         return df
-    kept = df.loc[has_id].drop_duplicates(subset=[id_col], keep="last")
+    keyed = df.loc[has_id].copy()
+    keyed["_pp_projection_key"] = ids.loc[has_id]
+    kept = keyed.drop_duplicates(subset=["_pp_projection_key"], keep="last").drop(
+        columns=["_pp_projection_key"]
+    )
     blank = df.loc[~has_id]
     if blank.empty:
         return kept.reset_index(drop=True)

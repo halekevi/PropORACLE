@@ -532,13 +532,20 @@ def _write_nhl_output(rows: list, out_path: Path, append: bool) -> None:
             if dedup_cols:
                 combined = combined.drop_duplicates(subset=dedup_cols, keep="last")
             if "projection_id" in combined.columns:
-                ids = combined["projection_id"].astype(str).str.strip()
+                ids = (
+                    combined["projection_id"]
+                    .astype(str)
+                    .str.strip()
+                    .str.replace(r"\.0$", "", regex=True)
+                )
                 has_id = ids.ne("") & ~ids.str.lower().isin(["nan", "none", "<na>"])
+                keyed = combined.loc[has_id].copy()
+                keyed["_pp_projection_key"] = ids.loc[has_id]
+                kept = keyed.drop_duplicates(subset=["_pp_projection_key"], keep="last").drop(
+                    columns=["_pp_projection_key"]
+                )
                 combined = pd.concat(
-                    [
-                        combined.loc[has_id].drop_duplicates(subset=["projection_id"], keep="last"),
-                        combined.loc[~has_id],
-                    ],
+                    [kept, combined.loc[~has_id]],
                     ignore_index=True,
                 )
             combined.to_csv(out_path, index=False, encoding="utf-8-sig")

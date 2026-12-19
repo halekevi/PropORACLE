@@ -583,13 +583,20 @@ def main():
                 combined = combined.drop_duplicates(subset=dedup_cols, keep="last")
             id_col = next((c for c in ("projection_id", "pp_projection_id") if c in combined.columns), None)
             if id_col is not None:
-                ids = combined[id_col].astype(str).str.strip()
+                ids = (
+                    combined[id_col]
+                    .astype(str)
+                    .str.strip()
+                    .str.replace(r"\.0$", "", regex=True)
+                )
                 has_id = ids.ne("") & ~ids.str.lower().isin(["nan", "none", "<na>"])
+                keyed = combined.loc[has_id].copy()
+                keyed["_pp_projection_key"] = ids.loc[has_id]
+                kept = keyed.drop_duplicates(subset=["_pp_projection_key"], keep="last").drop(
+                    columns=["_pp_projection_key"]
+                )
                 combined = pd.concat(
-                    [
-                        combined.loc[has_id].drop_duplicates(subset=[id_col], keep="last"),
-                        combined.loc[~has_id],
-                    ],
+                    [kept, combined.loc[~has_id]],
                     ignore_index=True,
                 )
             df = combined

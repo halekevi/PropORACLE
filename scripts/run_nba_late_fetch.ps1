@@ -1035,10 +1035,13 @@ if ($NFLOffSeason) {
     Write-Host "[LATE_FETCH] Skipping NFL fetch (off-season until $NFL_SEASON_RESUME)" -ForegroundColor DarkGray
 }
 else {
-    Write-Host "[LATE_FETCH] Fetching NFL + NFLP props..."
     $NFLDir = Join-Path $SportsRoot "NFL"
     $nflRunOut = Ensure-RunOutDir -SportTag "nfl"
     $nflStep1 = Join-Path $nflRunOut "step1_pp_props_today.csv"
+    if (-not (Test-LateFetchShouldPullSport -SportTag "NFL" -Step1Path $nflStep1 -LeagueId "9")) {
+        Write-Host "[LATE_FETCH] NFL SKIP -- soft-pull fetch list" -ForegroundColor DarkGray
+    } else {
+    Write-Host "[LATE_FETCH] Fetching NFL + NFLP props..."
     $nflArgs = @(
         "-3.14", ".\scripts\step1_fetch_prizepicks_nfl.py",
         "--output", $nflStep1,
@@ -1089,6 +1092,7 @@ else {
             )
             [void](Invoke-LateFetchHttpThenCdp -Label "$($tag.ToUpper()) step1" -HttpArgs $pArgs -WorkingDirectory $NFLDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl)
         }
+    }
     }
 }
 
