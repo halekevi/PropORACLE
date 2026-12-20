@@ -428,14 +428,14 @@ def prune_live_tickets_from_capture(
 
     pruned, counts = filter_payload_playable(payload, unplayable_ticket_ids=unplayable)
     after = counts["kept"]
-    # Refuse mixer-only / empty outcomes after prune.
+    # Refuse empty outcomes after prune. Mixer-only is the live card.
     from utils.ui_live_json import tickets_card_kind  # local import
 
     kind = tickets_card_kind(pruned)
-    if kind in ("mixer_only", "goblin70_only", "empty"):
+    if kind in ("empty", "missing"):
         print(
             f"  [ticket-run] live prune SKIP: result would be {kind} "
-            f"(kept={after}) — keep dual card"
+            f"(kept={after}) — keep last good card"
         )
         return {
             "ok": True,

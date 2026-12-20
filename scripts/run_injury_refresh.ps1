@@ -117,9 +117,8 @@ $before = Get-TicketSig
     Tee-Object -FilePath $log -Append | Out-Host
 $g70Exit = $LASTEXITCODE
 if ($g70Exit -ne 0) {
-    Write-Log "FAIL: build_goblin70_tickets exit $g70Exit - not publishing"
+    Write-Log "WARN: build_goblin70_tickets exit $g70Exit - publishing board/tickets if the card is still non-empty"
     & $Py @PyArgs -c "import sys; sys.path.insert(0, r'$Root'); from utils.pipeline_alerts import emit_pipeline_alert; emit_pipeline_alert('injury-refresh', 'Goblin-70 rebuild failed (exit $g70Exit) for $Date window $Window')"
-    exit $g70Exit
 }
 $after = Get-TicketSig
 if ($before -and $before -eq $after) {

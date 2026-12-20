@@ -2072,6 +2072,21 @@ function Run-Combined {
 
     Write-Host "  [combined] Step8 inputs: auto-resolve in combined_slate_tickets.py (outputs\$Date\ + Sports\...)" -ForegroundColor DarkGray
 
+    # Board first: publish the explorer as soon as dated step8 exists.
+    # Ticket search and Goblin-70 must not hold the live site.
+    $slateOutDir = if ($WebOutDir) { $WebOutDir } else { Join-Path $Root "ui_runner\templates" }
+    $slateOnlyArgs = "--date $Date --tennis-date $TennisDate --soccer-date $Date --wnba-date $WnbaMlbExtraDate --mlb-date $WnbaMlbExtraDate --write-slate-web-only --web-outdir `"$slateOutDir`""
+    $okSlate = Run-Step "Slate web JSON (board first)" $Root ".\scripts\combined_slate_tickets.py" $slateOnlyArgs
+    if ($okSlate) {
+        if ($SkipPush) {
+            Write-Host "  [git] Board JSON written; skipping live publish (-SkipPush)" -ForegroundColor DarkGray
+        } else {
+            Publish-LiveSiteJsonToMain -CommitMessage "chore: live slate $Date $(Get-Date -Format 'HH:mm')"
+        }
+    } else {
+        Write-Host "  [combined] WARN: board-first slate write failed; continuing to tickets" -ForegroundColor Yellow
+    }
+
     Invoke-AltBookFetches
 
     $CombinedOut  = Join-Path $Root "combined_slate_tickets_$Date.xlsx"
@@ -2260,12 +2275,9 @@ function Run-Combined {
         Write-Host "  Saved -> $canonicalFrozenPath" -ForegroundColor Green
         $g70Ok = Invoke-Goblin70DualCard -SlateDate $Date
         if (-not $g70Ok) {
-            Write-Host "  [goblin70] FAILED -- refusing live publish of mixer-only card" -ForegroundColor Red
-            Write-Host "  Combined OK locally; fix Goblin-70 then re-run publish" -ForegroundColor Yellow
-            Write-Host ""
-            return $okC
+            Write-Host "  [goblin70] WARN: Goblin-70 rebuild failed; publishing mixer /tickets" -ForegroundColor Yellow
         }
-        # Scrape the dual card (Goblin-70 + mixer) so N-correct floors come from PrizePicks.
+        # Scrape the live tickets card so N-correct floors come from PrizePicks.
         $skipLivePay = $SkipLivePayoutCapture -or ($env:PROPORACLE_SKIP_LIVE_PAYOUT -eq "1")
         if ($skipLivePay) {
             Write-Host "  [PAYOUT] Skipping live CDP capture (-SkipLivePayoutCapture / PROPORACLE_SKIP_LIVE_PAYOUT=1)" -ForegroundColor DarkGray

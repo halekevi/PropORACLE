@@ -12956,6 +12956,22 @@ def write_slate_json(nba, cbb, nhl, soccer, date_str, outdir,
     )
     print(f"  slate_sport_combined.json -> {combined_path}  ({len(combined_rows)} rows)")
 
+    display_payload = {"date": str(date_str)[:10]}
+    display_text = json.dumps(display_payload, ensure_ascii=True) + "\n"
+    for display_dir in (
+        outdir,
+        os.path.join(REPO_ROOT, "ui_runner", "runtime"),
+        os.path.join(REPO_ROOT, "ui_runner", "templates"),
+        os.path.join(REPO_ROOT, "mobile", "www"),
+    ):
+        try:
+            os.makedirs(display_dir, exist_ok=True)
+            display_path = os.path.join(display_dir, "slate_display_date.json")
+            with open(display_path, "w", encoding="utf-8") as fh:
+                fh.write(display_text)
+        except OSError as exc:
+            print(f"  [WARN] slate_display_date stamp skipped for {display_dir}: {exc}")
+
 
 def render_tickets_html(payload: dict) -> str:
     """Build full tickets page HTML from the same structure as tickets_latest.json."""
@@ -23086,7 +23102,7 @@ def main():
     cfb = drop_demon_over_rows(cfb, "CFB")
     cfb1h = drop_demon_over_rows(cfb1h, "CFB1H")
 
-    if bool(getattr(args, "write_slate_web_only", False)):
+    if bool(getattr(args, "write_web", False)) or bool(getattr(args, "write_slate_web_only", False)):
         write_slate_json(
             nba,
             cbb,
@@ -23115,6 +23131,8 @@ def main():
             mlb_date=getattr(args, "mlb_date", None),
             board_origins=getattr(args, "_board_origins", None),
         )
+        print("[OK] Slate web JSON written before ticket search.")
+    if bool(getattr(args, "write_slate_web_only", False)):
         print("[OK] Slate web JSON only (skipped workbook + tickets).")
         return
 

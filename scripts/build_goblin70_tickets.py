@@ -1868,7 +1868,7 @@ def write_web(payload: dict, board: list[dict] | None = None) -> list[Path]:
                 continue
             old_date = str(old.get("date") or "")[:10]
             old_n = _slip_count(old)
-            if old_n > 0 and (not date or old_date == date or not old_date):
+            if old_n > 0:
                 print(
                     f"web REFUSE empty overwrite of {cand.name} "
                     f"(keeping {old_n} slip(s) date={old_date or '?'})"
@@ -2420,8 +2420,8 @@ def main() -> int:
             except (OSError, json.JSONDecodeError):
                 kind = "missing"
             break
-        if kind != "dual":
-            print(f"write-web exit: card_kind={kind} (need Goblin-70 and mixer)")
+        if kind in ("empty", "missing"):
+            print(f"write-web exit: card_kind={kind} (need a non-empty tickets card)")
             return 2
         if args.publish_live:
             rc = publish_live(args.date)

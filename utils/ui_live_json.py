@@ -270,8 +270,8 @@ def refresh_pipeline_status_from_slate(root: Path | None = None) -> Path | None:
     return dest
 
 
-def dual_card_errors(root: Path | None = None) -> list[str]:
-    """Errors if tickets_latest is Goblin-only or mixer-only (live /tickets contract)."""
+def live_ticket_errors(root: Path | None = None) -> list[str]:
+    """Errors if tickets_latest is empty. Mixer-only is the live /tickets card."""
     if os.environ.get("PROPORACLE_ALLOW_PARTIAL_TICKETS", "").strip() in ("1", "true", "yes"):
         return []
     errors: list[str] = []
@@ -280,8 +280,8 @@ def dual_card_errors(root: Path | None = None) -> list[str]:
             if not path.is_file():
                 continue
             kind = tickets_card_kind(_load_json_obj(path))
-            if kind in ("goblin70_only", "mixer_only", "empty"):
-                errors.append(f"{path}: tickets card is {kind} (need Goblin-70 then mixer)")
+            if kind in ("empty", "missing"):
+                errors.append(f"{path}: tickets card is {kind} (need a non-empty mixer card)")
     for label, name in (("tickets", "tickets_latest.json"), ("slate", "slate_latest.json")):
         rt = runtime_dir(root) / name
         tmpl = github_mirror_dir(root) / name
@@ -291,3 +291,8 @@ def dual_card_errors(root: Path | None = None) -> list[str]:
             if d_rt and d_tmpl and d_rt != d_tmpl:
                 errors.append(f"{label} date mismatch runtime={d_rt} templates={d_tmpl}")
     return errors
+
+
+def dual_card_errors(root: Path | None = None) -> list[str]:
+    """Back-compat alias. Live publish no longer requires Goblin-70 + mixer."""
+    return live_ticket_errors(root)

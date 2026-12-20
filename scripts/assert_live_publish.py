@@ -2,7 +2,7 @@
 """Guard live tickets/slate JSON before Publish-LiveSite.ps1.
 
 Syncs runtime/ <-> templates/, refreshes pipeline_status from slate_latest,
-and refuses Goblin-only or mixer-only tickets_latest.json.
+and refuses an empty tickets_latest.json. Mixer-only is allowed.
 
   py -3.14 scripts/assert_live_publish.py --root H:\\PropORACLE_main_cp --fix
 """
@@ -48,7 +48,7 @@ def main() -> int:
         for err in errors:
             print(f"[assert-live] FAILED: {err}", file=sys.stderr)
         print(
-            "[assert-live] need Goblin-70 groups first then mixer; "
+            "[assert-live] need a non-empty tickets card; "
             "runtime/templates dates must match. "
             "Set PROPORACLE_ALLOW_PARTIAL_TICKETS=1 to override.",
             file=sys.stderr,

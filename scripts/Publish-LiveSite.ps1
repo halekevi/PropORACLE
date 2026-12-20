@@ -205,103 +205,52 @@ function Get-TicketsCardKind {
     return "empty"
 }
 
-function Ensure-DualCardTickets {
+function Restore-LastGoodTickets {
+    param([string]$RepoRoot)
+    $rels = @(
+        "ui_runner/templates/tickets_latest.json",
+        "ui_runner/runtime/tickets_latest.json"
+    )
+    $restored = $false
+    foreach ($rel in $rels) {
+        $dst = Join-Path $RepoRoot ($rel -replace "/", "\")
+        $raw = git -C $RepoRoot show ("origin/main:" + $rel) 2>$null | Out-String
+        if (-not $raw.Trim()) { continue }
+        try {
+            $j = $raw | ConvertFrom-Json
+            $n = @($j.groups).Count
+            if ($n -le 0) { continue }
+        } catch { continue }
+        $dstDir = Split-Path $dst -Parent
+        if (-not (Test-Path -LiteralPath $dstDir)) {
+            New-Item -ItemType Directory -Path $dstDir -Force | Out-Null
+        }
+        [IO.File]::WriteAllText($dst, $raw.TrimEnd() + "`n")
+        $restored = $true
+        Write-Host ('[PUBLISH] restored last good {0} from origin/main' -f $rel) -ForegroundColor Yellow
+    }
+    return $restored
+}
+
+function Ensure-PublishableTickets {
     param([string]$RepoRoot)
     $tpl = Join-Path $RepoRoot "ui_runner\templates\tickets_latest.json"
     $rt = Join-Path $RepoRoot "ui_runner\runtime\tickets_latest.json"
     $kind = Get-TicketsCardKind -TicketsPath $tpl
-    if ($kind -eq "dual") { return $true }
-
-    Write-Host ('[PUBLISH] tickets card is ''{0}'' - rebuilding Goblin-70 dual card before push' -f $kind) -ForegroundColor Yellow
-    $slateDate = (Get-Date).ToString("yyyy-MM-dd")
-    try {
-        $tz = [System.TimeZoneInfo]::FindSystemTimeZoneById("Eastern Standard Time")
-        $et = [System.TimeZoneInfo]::ConvertTimeFromUtc((Get-Date).ToUniversalTime(), $tz)
-        # After 8PM ET day-ahead owns tomorrow's slate.
-        if ($et.Hour -ge 20) { $slateDate = $et.Date.AddDays(1).ToString("yyyy-MM-dd") }
-        else { $slateDate = $et.ToString("yyyy-MM-dd") }
-    } catch { }
-    if (Test-Path -LiteralPath $tpl) {
-        try {
-            $j = Get-Content -LiteralPath $tpl -Raw -Encoding utf8 | ConvertFrom-Json
-            $d = [string]$j.date
-            if ($d -match '^\d{4}-\d{2}-\d{2}') { $slateDate = $d.Substring(0, 10) }
-        } catch { }
+    if ($kind -in @("empty", "missing")) {
+        Write-Host ('[PUBLISH] tickets card is ''{0}'' - restoring last good /tickets before slate push' -f $kind) -ForegroundColor Yellow
+        [void](Restore-LastGoodTickets -RepoRoot $RepoRoot)
+        $kind = Get-TicketsCardKind -TicketsPath $tpl
     }
-    $g70 = Join-Path $RepoRoot "scripts\build_goblin70_tickets.py"
-    if (-not (Test-Path -LiteralPath $g70)) {
-        Write-Host '[PUBLISH] FAILED: build_goblin70_tickets.py missing' -ForegroundColor Red
-        return $false
-    }
-    $logsDir = Join-Path $RepoRoot "logs"
-    if (-not (Test-Path -LiteralPath $logsDir)) {
-        New-Item -ItemType Directory -Path $logsDir -Force | Out-Null
-    }
-    $loggedHelper = Join-Path $RepoRoot "scripts\Invoke-LoggedPwsh.ps1"
-    $g70Log = Join-Path $logsDir ("g70_writeweb_publish_{0}_{1:yyyyMMdd_HHmmss}.log" -f $slateDate, (Get-Date))
-    $g70Exit = 1
-    if (Test-Path -LiteralPath $loggedHelper) {
-        . $loggedHelper
-        $g70Exit = Invoke-G70WriteWebStandalone -ScriptPath $g70 -Date $slateDate -LogPath $g70Log -WorkingDirectory $RepoRoot
-    }
-    else {
-        Write-Host '[PUBLISH] WARN: Invoke-LoggedPwsh.ps1 missing -- falling back to Tee-Object for --write-web' -ForegroundColor Yellow
-        & py -3.14 -u -X utf8 $g70 --date $slateDate --write-web 2>&1 | Tee-Object -FilePath $g70Log
-        $g70Exit = $LASTEXITCODE
-        Write-Host ("write-web exit code: {0}" -f $g70Exit)
-    }
-    if ($g70Exit -ne 0) {
-        Write-Host ('[PUBLISH] FAILED: Goblin-70 rebuild exit {0}' -f $g70Exit) -ForegroundColor Red
-        $named = ""
-        try {
-            $hit = Select-String -LiteralPath $g70Log -Pattern "WRITE_WEB_NOT_DUAL" | Select-Object -Last 1
-            if ($hit) { $named = [string]$hit.Line }
-        } catch { }
-        if ($named.Trim()) {
-            $script:G70FailReason = $named.Trim()
-        }
-        else {
-            $tail = ""
-            try { $tail = ((Get-Content -LiteralPath $g70Log -Tail 3 -ErrorAction Stop) -join ' | ').Trim() } catch { }
-            $script:G70FailReason = ('Goblin-70 rebuild exit {0} for {1}; log {2}; tail: {3}' -f $g70Exit, $slateDate, $g70Log, $tail)
-        }
-        return $false
+    if ($kind -in @("empty", "missing")) {
+        Write-Host '[PUBLISH] WARN: no non-empty tickets card locally or on origin/main; publishing slate only' -ForegroundColor Yellow
+        $script:SkipTicketPublish = $true
+        return $true
     }
     if ((Test-Path -LiteralPath $tpl) -and (Test-Path -LiteralPath (Split-Path $rt -Parent))) {
         Copy-Item -LiteralPath $tpl -Destination $rt -Force -ErrorAction SilentlyContinue
     }
-    $kind2 = Get-TicketsCardKind -TicketsPath $tpl
-    if ($kind2 -ne "dual") {
-        Write-Host ('[PUBLISH] FAILED: after rebuild card is still ''{0}'' (need Goblin-70 + mixer)' -f $kind2) -ForegroundColor Red
-        $names = @()
-        try {
-            $j2 = Get-Content -LiteralPath $tpl -Raw -Encoding utf8 | ConvertFrom-Json
-            foreach ($g in @($j2.groups)) { $names += [string]$g.group_name }
-        } catch { }
-        $gateNote = "schedule-gate report missing"
-        $gatePath = Join-Path $RepoRoot ("data\reports\schedule_gate_blocked_{0}.json" -f $slateDate)
-        if (Test-Path -LiteralPath $gatePath) {
-            try {
-                $gate = Get-Content -LiteralPath $gatePath -Raw -Encoding utf8 | ConvertFrom-Json
-                $bits = @()
-                foreach ($p in @($gate.by_sport.PSObject.Properties)) {
-                    $reasons = @($p.Value.reasons.PSObject.Properties | ForEach-Object { "{0}={1}" -f $_.Name, $_.Value }) -join ","
-                    $bits += ("{0}:{1} ({2})" -f $p.Name, $p.Value.n, $reasons)
-                }
-                $gateNote = ("schedule-gate blocked {0} [{1}]" -f $gate.n_blocked, ($bits -join "; "))
-            } catch {
-                $gateNote = "schedule-gate report unreadable"
-            }
-        }
-        $nba8 = Join-Path $RepoRoot ("outputs\{0}\nba\step8_all_direction_clean.xlsx" -f $slateDate)
-        $nbaNote = if (Test-Path -LiteralPath $nba8) { "NBA step8 present" } else { "NBA step8 missing for $slateDate" }
-        $script:G70FailReason = (
-            "after rebuild card is still '{0}' for {1}; groups=[{2}]; {3}; {4}. log {5}" -f `
-                $kind2, $slateDate, ($names -join " | "), $gateNote, $nbaNote, $g70Log
-        )
-        return $false
-    }
-    Write-Host ('[PUBLISH] dual card OK ({0})' -f $slateDate) -ForegroundColor Green
+    Write-Host ('[PUBLISH] tickets card OK ({0})' -f $kind) -ForegroundColor Green
     return $true
 }
 
@@ -357,10 +306,11 @@ if ($SkipTreeCheck) {
     }
 }
 
-# Hard gate: never push mixer-only / Goblin-only to Railway.
-if (-not (Ensure-DualCardTickets -RepoRoot $Root)) {
-    $r = if ($script:G70FailReason) { $script:G70FailReason } else { "Goblin-70 dual card could not be built (see [PUBLISH] lines above)" }
-    Fail-Publish "dual-card" $r
+# Board can publish as soon as slate JSON exists. Tickets must stay non-empty.
+$script:SkipTicketPublish = $false
+if (-not (Ensure-PublishableTickets -RepoRoot $Root)) {
+    $r = if ($script:G70FailReason) { $script:G70FailReason } else { "tickets card could not be kept non-empty (see [PUBLISH] lines above)" }
+    Fail-Publish "tickets" $r
 }
 
 # Hard gate: never leave empty/thin NBA / NBA1H / NBA1Q boards live when step1 has games.
@@ -398,17 +348,28 @@ if (-not (Test-Path -LiteralPath $assertPy)) {
     }
 }
 if (Test-Path -LiteralPath $assertPy) {
-    Write-Host '[PUBLISH] assert dual-card + runtime/templates sync' -ForegroundColor DarkGray
-    & py -3.14 $assertPy --root $Root --fix
-    if ($LASTEXITCODE -ne 0) {
-        Fail-Publish "assert-live" 'live JSON guard failed (Goblin-70 and mixer, matching dates); see assert_live_publish.py output above'
+    Write-Host '[PUBLISH] assert tickets + runtime/templates sync' -ForegroundColor DarkGray
+    $prevAllowPartial = $env:PROPORACLE_ALLOW_PARTIAL_TICKETS
+    if ($script:SkipTicketPublish) { $env:PROPORACLE_ALLOW_PARTIAL_TICKETS = "1" }
+    try {
+        & py -3.14 $assertPy --root $Root --fix
+        $assertExit = $LASTEXITCODE
+    } finally {
+        if ($null -eq $prevAllowPartial) {
+            Remove-Item Env:PROPORACLE_ALLOW_PARTIAL_TICKETS -ErrorAction SilentlyContinue
+        } else {
+            $env:PROPORACLE_ALLOW_PARTIAL_TICKETS = $prevAllowPartial
+        }
+    }
+    if ($assertExit -ne 0) {
+        Fail-Publish "assert-live" 'live JSON guard failed (non-empty tickets, matching dates); see assert_live_publish.py output above'
     }
 } else {
     $kind = Get-TicketsCardKind -TicketsPath (Join-Path $Root "ui_runner\templates\tickets_latest.json")
-    if ($kind -ne "dual") {
+    if ($kind -in @("empty", "missing") -and -not $script:SkipTicketPublish) {
         Fail-Publish "assert-live" ("assert_live_publish.py missing and card is '{0}'" -f $kind)
     }
-    Write-Host '[PUBLISH] dual-card PowerShell guard OK (assert script missing)' -ForegroundColor DarkGray
+    Write-Host '[PUBLISH] tickets PowerShell guard OK (assert script missing)' -ForegroundColor DarkGray
 }
 
 $maxGatesPy = Join-Path $Root "scripts\_nba_max_gates.py"
@@ -455,6 +416,7 @@ Get-ChildItem -LiteralPath (Join-Path $Root "ui_runner\templates") -Filter "*_ma
 
 $toPublish = @()
 foreach ($rel in $liveRel) {
+    if ($script:SkipTicketPublish -and ($rel -match 'tickets_latest\.json$')) { continue }
     $full = Join-Path $Root ($rel -replace "/", "\")
     if (Test-Path -LiteralPath $full) { $toPublish += $rel }
 }

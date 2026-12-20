@@ -1,33 +1,27 @@
 ---
-description: Push /tickets JSON to origin/main after rebuilding the dual playable card
+description: Push live slate JSON as soon as step8 exists; /tickets is the mixer card
 alwaysApply: true
 ---
 
-# Live /tickets publish
+# Live site publish
 
-The Railway site reads `ui_runner/templates/tickets_latest.json` from **origin/main** (GitHub raw). Writing the file in this Cursor checkout does **not** update the live site.
+The Railway site reads `ui_runner/templates/*.json` from **origin/main** (GitHub raw). Writing the file in this Cursor checkout does **not** update the live site.
 
-**Always both sets.** `/tickets` is Goblin-70 groups first, then the graded-main mixer under them. Never publish Goblin-70-only or mixer-only after combined.
+**Board first.** As soon as dated step8 exists, write `slate_latest.json` / `slate_sport_*.json` and run `Publish-LiveSite.ps1`. Do not wait on ticket search or Goblin-70.
+
+**`/tickets` is the combined mixer card.** Goblin-70 is optional and must not block publish. Never publish an empty `tickets_latest.json`. If a rebuild would blank the card, keep the last good tickets.
 
 **Payout rates:** first Force scrape of slate **D** is **D-1 9PM** for sports that are posted (`run_daily_day_ahead.ps1`). **1AM** republishes the overnight update so props are live before 5AM. MLB often posts later — the 5AM window picks it up (there is no separate MLB fill). Later windows (1AM / 5AM / 10:30 / 4:30) re-scrape missing `live_cdp` / moved lines. Default capture `-Date` follows `tickets_latest.json`.
 
 Order on every slate (9PM day-ahead / 1AM / 5AM / 10:30 / 4:30):
 
-1. Combined writes the mixer
-2. `scripts/build_goblin70_tickets.py --write-web` rebuilds Goblin-70 + merges mixer
+1. Write slate JSON from dated step8 and `Publish-LiveSite.ps1`
+2. Combined writes the mixer
 3. CDP / payout engine patches floors (`run_live_payout_capture.ps1`)
-4. `Publish-LiveSite.ps1`
+4. `Publish-LiveSite.ps1` again so `/tickets` catches up
 
 A 10:30 or 4:30 refetch must update live tickets when the board changed. Do not leave 5AM lines on `/tickets` after those jobs.
 
 ```powershell
-py -3.14 scripts\build_goblin70_tickets.py --date YYYY-MM-DD --write-web --publish-live
+.\scripts\Publish-LiveSite.ps1 -CommitMessage "chore: live slate/tickets YYYY-MM-DD"
 ```
-
-Or, if the JSON is already the dual card:
-
-```powershell
-.\scripts\Publish-LiveSite.ps1 -CommitMessage "chore: Goblin-70 + mixer tickets YYYY-MM-DD"
-```
-
-Do not leave `tickets_latest.json` as graded-main-only or goblin70-only on main.

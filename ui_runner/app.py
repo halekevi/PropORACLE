@@ -822,11 +822,44 @@ else:
     _PIPELINE_JSON_TTL = float(os.environ.get("PIPELINE_JSON_TTL_SEC", "300"))
 
 
+_GITHUB_MAIN_SHA: dict[str, Any] = {"sha": "", "ts": 0.0}
+
+
+def _github_main_sha() -> str:
+    """Resolve origin/main to a commit SHA so raw JSON fetches are not CDN-stale."""
+    now = time.time()
+    cached = str(_GITHUB_MAIN_SHA.get("sha") or "")
+    if cached and now - float(_GITHUB_MAIN_SHA.get("ts") or 0) < 20:
+        return cached
+    try:
+        req = urllib.request.Request(
+            "https://api.github.com/repos/halekevi/PropORACLE/git/ref/heads/main",
+            headers={
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "PropORACLE-live-json",
+                "Cache-Control": "no-cache",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        sha = str(((payload.get("object") or {}).get("sha")) or "").strip()
+        if sha:
+            _GITHUB_MAIN_SHA["sha"] = sha
+            _GITHUB_MAIN_SHA["ts"] = now
+            return sha
+    except Exception:
+        pass
+    return cached
+
+
 def _github_raw_fetch_url(url: str) -> str:
     """
     raw.githubusercontent.com is often cached at the edge; client Cache-Control is ignored.
-    Append a unique query param on each HTTP fetch so new pipeline commits are visible quickly.
+    Pin the URL to the current main SHA, then append a unique query param.
     """
+    sha = _github_main_sha()
+    if sha and "/PropORACLE/main/" in url:
+        url = url.replace("/PropORACLE/main/", f"/PropORACLE/{sha}/", 1)
     if os.environ.get("GITHUB_JSON_FETCH_BUST", "1").strip() in ("0", "false", "no"):
         return url
     sep = "&" if "?" in url else "?"
@@ -902,7 +935,8 @@ def read_json_cached(path: Path, ttl: float | None = None) -> Any:
                         "Pragma": "no-cache",
                     },
                 )
-                with urllib.request.urlopen(req, timeout=25) as resp:
+                timeout = 60 if path.name in _LARGE_JSON_NAMES else 25
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                 _json_file_cache[key] = {"data": data, "ts": time.time(), "mtime": None}
                 if path.name in _LARGE_JSON_NAMES:
@@ -6037,6 +6071,18 @@ def _eastern_today_ymd() -> str:
     return datetime.now(ZoneInfo("America/New_York")).date().strftime("%Y-%m-%d")
 
 
+def _display_horizon_ymd() -> str:
+    """Latest slate date the home chip may advertise.
+
+    After 8PM ET the live board is the day-ahead slate, so tomorrow is in range
+    even while tickets_latest still carries yesterday's card.
+    """
+    now = datetime.now(ZoneInfo("America/New_York"))
+    if now.hour >= 20:
+        return (now.date() + timedelta(days=1)).strftime("%Y-%m-%d")
+    return now.date().strftime("%Y-%m-%d")
+
+
 def _ymd10(raw: object) -> str | None:
     ds = str(raw or "").strip()[:10]
     if len(ds) == 10 and ds[4] == "-" and ds[7] == "-":
@@ -6173,15 +6219,16 @@ def api_slate_display_date():
         pass
 
     et_today = _eastern_today_ymd()
-    # Prefer the newest board that is not in the future. Tickets can lag the
-    # explorer (9AM slate landed while tickets_latest stayed on yesterday).
-    board_dates = [d for d in (tickets_date, slate_date) if d and d <= et_today]
+    horizon = _display_horizon_ymd()
+    # Prefer the newest board in range. Tickets can lag the explorer
+    # (day-ahead slate landed while tickets_latest stayed on yesterday).
+    board_dates = [d for d in (tickets_date, slate_date) if d and d <= horizon]
     if board_dates:
         best = max(board_dates)
     elif tickets_date:
         best = tickets_date
     else:
-        not_future = [c for c in candidates if c <= et_today]
+        not_future = [c for c in candidates if c <= horizon]
         best = max(not_future) if not_future else (max(candidates) if candidates else None)
     meta = _home_board_display_meta(tickets_payload, slate_payload)
     if not meta.get("slate_date") and slate_date:
