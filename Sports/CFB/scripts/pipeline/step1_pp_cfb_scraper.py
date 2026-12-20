@@ -267,6 +267,9 @@ def fetch_cfb_projections(
     max_pages: Optional[int] = None,
     fail_fast: bool = False,
 ) -> pd.DataFrame:
+    from utils.pp_boards import require_league_fetch_allowed
+
+    require_league_fetch_allowed(league_id)
     session = requests.Session()
     session.headers.update(PP_HEADERS)
 
@@ -291,10 +294,16 @@ def fetch_cfb_projections(
 
         for attempt in range(1 if fail_fast else 6):
             try:
-                r = session.get(url, params=params, timeout=30)
+                r = session.get(url, params=params, timeout=12)
 
-                if r.status_code == 403 and fail_fast:
-                    print("  [403] fail-fast — not retrying")
+                if r.status_code == 403:
+                    print("  [403] Forbidden -- stop immediately (no retries)")
+                    try:
+                        from utils.prizepicks_cdp import mark_datadome_cooldown
+
+                        mark_datadome_cooldown(minutes=240)
+                    except Exception:
+                        pass
                     _backfill_opponents(rows, game_teams)
                     return pd.DataFrame(rows)
 
@@ -523,6 +532,14 @@ def main():
     ap.add_argument("--cdp", default="", help="Chrome DevTools URL for in-page fetch.")
     ap.add_argument("--playwright", action="store_true", help="Launch Chromium and fetch in-page.")
     args = ap.parse_args()
+
+    from utils.pp_boards import league_fetch_skip_reason
+
+    skip = league_fetch_skip_reason(args.league_id)
+    if skip:
+        print(f"  [pp_boards] {skip} -- no PrizePicks call")
+        pd.DataFrame().to_csv(args.out, index=False)
+        return
 
     single_stat = args.single_stat and not args.include_combos
     cdp_url = str(args.cdp or "").strip()

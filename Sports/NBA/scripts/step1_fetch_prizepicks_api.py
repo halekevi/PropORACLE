@@ -369,7 +369,7 @@ def _api_get(
     url: str,
     params: dict,
     retries: int = 5,
-    timeout: Tuple[float, float] = (10.0, 30.0),
+    timeout: Tuple[float, float] = (10.0, 12.0),
     *,
     fail_fast: bool = False,
     forbid_cooldown_threshold: int = 3,
@@ -518,6 +518,9 @@ def fetch_projections(
         wait, open a fresh session, and retry (helps PrizePicks MLB fetches).
     wave_gap_seconds: Random pause between session waves (min, max); wider = less aggressive.
     """
+    from utils.pp_boards import require_league_fetch_allowed, skip_in_game_supplement
+
+    require_league_fetch_allowed(league_id)
     fail_fast_http = _http_fail_fast(
         fail_fast=fail_fast, forbid_max_cooldown_windows=forbid_max_cooldown_windows
     )
@@ -543,6 +546,9 @@ def fetch_projections(
                 base_url=PARTNER_URL,
             )
         except Exception as e:
+            msg = str(e).upper()
+            if "403" in msg or "COOLDOWN" in msg or "DATADOME" in msg or "BOARD_FETCH" in msg:
+                raise
             print(f"  [WARN] partner-api failed ({e}); falling back to api.prizepicks.com")
 
     all_data: List[dict] = []
@@ -699,7 +705,11 @@ def fetch_projections(
             break
         page += 1
 
-    # Pregame (in_game=false) holds FG/FT/2PT. Always merge live markets after.
+    # Pregame (in_game=false) holds FG/FT/2PT. Skip live markets on future slates.
+    if skip_in_game_supplement():
+        print("  Skipping in_game=true -- future slate / overnight window")
+        session.close()
+        return all_data, all_included
     print("  Supplementing in_game=true (live markets)...")
     try:
         live_params = dict(params)
@@ -762,6 +772,9 @@ def fetch_projections(
                 break
             live_page += 1
     except Exception as e:
+        msg = str(e).upper()
+        if "403" in msg or "COOLDOWN" in msg or "DATADOME" in msg:
+            raise
         print(f"  [WARN] in_game=true supplement skipped: {e}")
 
     session.close()
@@ -1020,10 +1033,17 @@ def main() -> None:
     out_path = Path(args.output)
     cdp_url = str(args.cdp or "").strip()
     use_browser = bool(cdp_url) or bool(args.playwright)
+    from utils.pp_boards import filter_allowed_boards
+
     boards = resolve_nba_fetch_boards(
         include_preseason=not bool(args.no_preseason),
         league_id=str(args.league_id or "").strip(),
     )
+    boards = filter_allowed_boards(boards, slate=args.date)
+    if not boards:
+        print("  [pp_boards] no enabled in-season board for this request -- no PrizePicks call")
+        pd.DataFrame(columns=EMPTY_COLS).to_csv(args.output, index=False, encoding="utf-8-sig")
+        sys.exit(0)
     if use_browser:
         via = f"CDP {cdp_url}" if cdp_url else "playwright"
         print(f"📡 PrizePicks fetch | boards={boards} | in-page ({via})")
@@ -1074,6 +1094,9 @@ def main() -> None:
         except Exception as e:
             last_err = e
             print(f"  [WARN] {league_name} fetch failed ({e})")
+            msg = str(e).upper()
+            if "403" in msg or "COOLDOWN" in msg or "DATADOME" in msg:
+                break
             continue
         print(f"  {league_name}: {len(data)} projections")
         if args.raw_json:

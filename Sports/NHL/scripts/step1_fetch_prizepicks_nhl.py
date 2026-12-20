@@ -336,9 +336,15 @@ def fetch_via_requests(game_mode: str, league_id: str = NHL_LEAGUE_ID) -> list:
             "page": page,
         }
         try:
-            r = session.get("https://api.prizepicks.com/projections", params=params, timeout=20)
+            r = session.get("https://api.prizepicks.com/projections", params=params, timeout=12)
             if r.status_code == 403:
-                print(f"  ✗ 403 on {game_mode}")
+                print(f"  [403] Forbidden -- stop immediately (no retries)")
+                try:
+                    from utils.prizepicks_cdp import mark_datadome_cooldown
+
+                    mark_datadome_cooldown(minutes=240)
+                except Exception:
+                    pass
                 return []
             if r.status_code != 200:
                 print(f"  ✗ HTTP {r.status_code}")
@@ -607,6 +613,13 @@ def main():
     out_path = Path(args.output)
     league_id = str(args.league_id or "").strip() or str(NHL_LEAGUE_ID)
     sport_tag = "NHL1P" if league_id == str(NHL1P_LEAGUE_ID) else "NHL"
+    from utils.pp_boards import league_fetch_skip_reason
+
+    skip = league_fetch_skip_reason(league_id, slate=args.date)
+    if skip:
+        print(f"  [pp_boards] {skip} -- no PrizePicks call")
+        pd.DataFrame().to_csv(out_path, index=False)
+        return
 
     cdp_url = str(args.cdp or "").strip()
     if cdp_url:

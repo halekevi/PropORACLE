@@ -263,7 +263,7 @@ def _api_get(
     url: str,
     params: dict,
     retries: int = 5,
-    timeout: Tuple[float, float] = (10.0, 30.0),
+    timeout: Tuple[float, float] = (10.0, 12.0),
 ) -> dict:
     import urllib.parse
 
@@ -292,15 +292,16 @@ def _api_get(
             if r.status_code == 403:
                 consecutive_403 += 1
                 try:
-                    session.cookies.clear()
-                except Exception:
-                    pass
-                if consecutive_403 >= 2:
-                    _rotate_session_headers(session)
-                wait = random.uniform(10.0 + attempt * 3.0, 26.0 + attempt * 4.0)
-                print(f"  [403] Backing off {wait:.1f}s ({attempt}/{retries})")
-                time.sleep(wait)
-                continue
+                    from utils.prizepicks_cdp import mark_datadome_cooldown
+
+                    mark_datadome_cooldown(minutes=240)
+                except Exception as _cd_exc:
+                    print(f"  [DataDome] could not write cooldown stamp: {_cd_exc}")
+                print(
+                    f"  [403] Forbidden -- stop immediately "
+                    f"(attempt {attempt}/{retries}; no retries)"
+                )
+                raise RuntimeError(f"HTTP_403_FAIL_FAST: {url}")
             if r.status_code >= 500:
                 wait = min(60.0, (2 ** (attempt - 1)) * 3.0) + random.uniform(1.0, 4.0)
                 print(f"  [{r.status_code}] Server error — wait {wait:.1f}s")
@@ -308,6 +309,8 @@ def _api_get(
                 continue
             r.raise_for_status()
             return r.json()
+        except RuntimeError:
+            raise
         except Exception as e:
             last_exc = e
             time.sleep(min(30.0, (2 ** (attempt - 1)) * 2.0) + random.uniform(1.0, 3.0))
@@ -322,6 +325,9 @@ def fetch_projections(
     *,
     first_page_waves: int = 3,
 ) -> Tuple[List[dict], List[dict]]:
+    from utils.pp_boards import require_league_fetch_allowed
+
+    require_league_fetch_allowed(league_id)
     try:
         print("  Trying partner-api.prizepicks.com ...")
         data, included = _fetch_projections_from(
@@ -334,6 +340,9 @@ def fetch_projections(
         )
         return data, included
     except Exception as e:
+        msg = str(e).upper()
+        if "403" in msg or "COOLDOWN" in msg or "DATADOME" in msg or "BOARD_FETCH" in msg:
+            raise
         print(f"  [WARN] partner-api failed ({e}); falling back to api.prizepicks.com")
     return _fetch_projections_from(
         BASE_URL,
@@ -713,6 +722,13 @@ def main() -> int:
             or f"NFL_{single}"
         )
         boards = {single: name}
+
+    from utils.pp_boards import filter_allowed_boards
+
+    boards = filter_allowed_boards(boards, slate=fetch_date)
+    if not boards:
+        print("[NFL step1] no enabled in-season board for this request -- no PrizePicks call")
+        return 0
 
     cdp_url = str(args.cdp or "").strip()
     if cdp_url and not single:

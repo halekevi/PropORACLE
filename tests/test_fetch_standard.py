@@ -1,0 +1,221 @@
+"""PrizePicks fetch standard: sequential HTTP, no 403 retries, short timeouts."""
+
+from __future__ import annotations
+
+import ast
+import re
+from pathlib import Path
+
+from utils.pp_boards import (
+    HTTP_REQUEST_TIMEOUT_MAX_SEC,
+    HTTP_REQUEST_TIMEOUT_SEC,
+    SKIP_1AM_BOARDS,
+    BoardFetchBlocked,
+    boards_for_run,
+    board_by_id,
+    filter_allowed_boards,
+    league_fetch_skip_reason,
+    require_league_fetch_allowed,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+
+FETCH_PY = (
+    "Sports/NBA/scripts/step1_fetch_prizepicks_api.py",
+    "Sports/NFL/scripts/step1_fetch_prizepicks_nfl.py",
+    "Sports/NHL/scripts/step1_fetch_prizepicks_nhl.py",
+    "Sports/Soccer/scripts/step1_fetch_prizepicks_soccer.py",
+    "Sports/Tennis/scripts/step1_fetch_prizepicks_tennis.py",
+    "Sports/Golf/scripts/step1_fetch_prizepicks_golf.py",
+    "Sports/WNBA/step1_fetch_prizepicks.py",
+    "Sports/MLB/scripts/step1_fetch_prizepicks_mlb.py",
+    "Sports/CFB/scripts/pipeline/step1_pp_cfb_scraper.py",
+    "Sports/CBB/scripts/pipeline/step1_pp_cbb_scraper.py",
+    "utils/prizepicks_cdp.py",
+    "utils/prizepicks_http.py",
+)
+
+SCHEDULED_PS1 = (
+    "run_pipeline.ps1",
+    "scripts/run_daily.ps1",
+    "scripts/run_nba_late_fetch.ps1",
+    "scripts/run_nfl_pipeline.ps1",
+    "scripts/prizepicks_step1_cascade.ps1",
+    "scripts/run_daily_day_ahead.ps1",
+)
+
+_TIMEOUT_CALL = re.compile(
+    r"""(?x)
+    (?:session\.get|requests\.get|urlopen)\([^)]*timeout\s*=\s*
+    (?:
+        \(\s*([0-9]+(?:\.[0-9]+)?)\s*,\s*([0-9]+(?:\.[0-9]+)?)\s*\)
+        |
+        ([0-9]+(?:\.[0-9]+)?)
+    )
+    """
+)
+
+
+def _read(rel: str) -> str:
+    return (ROOT / rel).read_text(encoding="utf-8")
+
+
+def test_standard_doc_and_cursor_rule_exist():
+    doc = _read("docs/FETCH_STANDARD.md")
+    rule = _read(".cursor/rules/prizepicks-fetch.mdc")
+    assert "utils/pp_boards.py is the single source of truth" in doc
+    assert "NBA1Q/NBA1H never in the 1 AM run" in doc
+    assert "docs/FETCH_STANDARD.md" in rule
+    assert "alwaysApply: true" in rule
+
+
+def test_board_config_fields_and_period_folders():
+    nba = board_by_id("NBA")
+    nba1q = board_by_id("NBA1Q")
+    nflszn = board_by_id("NFLSZN")
+    assert nba is not None and nba1q is not None and nflszn is not None
+    assert nba.output_folder != nba1q.output_folder
+    assert nba1q.period is True
+    assert nflszn.enabled is False
+    assert HTTP_REQUEST_TIMEOUT_SEC <= HTTP_REQUEST_TIMEOUT_MAX_SEC
+
+
+def test_december_run_skips_disabled_and_out_of_season_boards():
+    boards = {item.board for item in boards_for_run("2026-12-20")}
+    assert "NBA" in boards and "NFL" in boards and "NHL" in boards
+    for banned in ("MLB", "WNBA", "WNBA1H", "WNBA1Q", "NFLSZN", "NFLP", "NBAP", "EUROGOLF", "NFL2H", "NHL2P"):
+        assert banned not in boards
+
+
+def test_1am_never_fetches_nba_period_boards():
+    boards = {item.board for item in boards_for_run("2026-12-20", window="1AM")}
+    assert SKIP_1AM_BOARDS.isdisjoint(boards)
+    late = _read("scripts/run_nba_late_fetch.ps1")
+    assert 'NBA1H/NBA1Q SKIP -- 1AM leaves period boards' in late
+
+
+def test_scheduled_fetch_is_serialized_not_parallel_boards():
+    cascade = _read("scripts/prizepicks_step1_cascade.ps1")
+    late = _read("scripts/run_nba_late_fetch.ps1")
+    pipe = _read("run_pipeline.ps1")
+    assert "Enter-PropOraclePpFetchSlot" in cascade
+    assert "Start-Job" not in late
+    # Parallel sport jobs may score, but step1 still takes the single PP fetch slot.
+    assert "Invoke-PrizePicksStep1Cascade" in pipe
+    assert "PP fetch slot acquired" in cascade
+
+
+def test_scheduled_http_pass_does_not_open_cdp_early():
+    daily = _read("scripts/run_daily.ps1")
+    late = _read("scripts/run_nba_late_fetch.ps1")
+    cascade = _read("scripts/prizepicks_step1_cascade.ps1")
+    pipe = _read("run_pipeline.ps1")
+    assert '$env:PROPORACLE_PP_DEFER_CDP = "1"' in daily
+    assert '$env:PROPORACLE_PP_DEFER_CDP = "1"' in late
+    assert "Do not probe or repair Chrome during the HTTP pass" in cascade
+    period = pipe.split("NBA PERIOD PIPELINE", 1)[1][:2500]
+    assert 'BeginConnect("127.0.0.1", 9222' not in period
+    assert "Fetch PrizePicks (HTTP first)" in period
+
+
+def test_fetch_http_timeouts_are_at_most_15s():
+    too_long: list[str] = []
+    for rel in FETCH_PY:
+        text = _read(rel)
+        for match in _TIMEOUT_CALL.finditer(text):
+            values = [float(v) for v in match.groups() if v]
+            worst = max(values) if values else 0.0
+            if worst > HTTP_REQUEST_TIMEOUT_MAX_SEC:
+                line = text[: match.start()].count("\n") + 1
+                too_long.append(f"{rel}:{line} timeout={worst}")
+        tree = ast.parse(text)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.keyword) and node.arg == "timeout":
+                raw = ast.literal_eval(node.value) if isinstance(node.value, (ast.Constant, ast.Tuple)) else None
+                if isinstance(raw, tuple):
+                    worst = max(float(x) for x in raw)
+                elif isinstance(raw, (int, float)):
+                    worst = float(raw)
+                else:
+                    continue
+                # Playwright uses milliseconds; HTTP request timeouts stay in seconds.
+                if worst > 1000:
+                    continue
+                if worst > HTTP_REQUEST_TIMEOUT_MAX_SEC:
+                    too_long.append(f"{rel}:{getattr(node, 'lineno', '?')} timeout={worst}")
+    assert too_long == [], "HTTP request timeout > 15s:\n" + "\n".join(too_long)
+
+
+def test_fetchers_do_not_retry_after_403():
+    offenders: list[str] = []
+    retry_tokens = ("continue", "Backing off", "rotate", "retrying")
+    for rel in FETCH_PY:
+        text = _read(rel)
+        lines = text.splitlines()
+        for idx, line in enumerate(lines):
+            if "status_code == 403" not in line and "status_code==403" not in line:
+                continue
+            window = "\n".join(lines[idx : idx + 12])
+            if "fail_fast" in window and "if r.status_code == 403 and fail_fast" in window:
+                # A fail-fast-only stop still retries when fail_fast is off.
+                offenders.append(f"{rel}:{idx+1} 403 stop is fail-fast only")
+                continue
+            if any(token in window for token in retry_tokens) and "no retries" not in window.lower() and "not retrying" not in window.lower() and "stopping immediately" not in window.lower() and "stop immediately" not in window.lower():
+                offenders.append(f"{rel}:{idx+1} retries after 403")
+    # CBB currently retries via raise_for_status; require an explicit 403 stop.
+    cbb = _read("Sports/CBB/scripts/pipeline/step1_pp_cbb_scraper.py")
+    if "status_code == 403" not in cbb:
+        offenders.append("Sports/CBB/scripts/pipeline/step1_pp_cbb_scraper.py missing 403 stop")
+    cfb = _read("Sports/CFB/scripts/pipeline/step1_pp_cfb_scraper.py")
+    if "status_code == 403 and fail_fast" in cfb:
+        offenders.append("Sports/CFB/scripts/pipeline/step1_pp_cfb_scraper.py retries 403 unless fail-fast")
+    assert offenders == [], "403 retry / missing stop:\n" + "\n".join(offenders)
+
+
+def test_seasonal_boards_are_not_bundled_into_main_fetches():
+    nfl = _read("scripts/run_nfl_pipeline.ps1")
+    late = _read("scripts/run_nba_late_fetch.ps1")
+    pipe = _read("run_pipeline.ps1")
+    assert '"--no-season"' in nfl
+    assert '"--no-season"' in late
+    assert '"--no-preseason"' in pipe
+    cascade_call = nfl.split("Invoke-PrizePicksStep1Cascade", 1)[1][:500]
+    assert "--league_id" in cascade_call or "--no-season" in nfl
+    assert "163" not in cascade_call
+
+
+def test_fetch_code_consults_board_config():
+    missing = [rel for rel in FETCH_PY if "pp_boards" not in _read(rel)]
+    # Shared HTTP helper delegates to the NBA fetcher, which is gated.
+    missing = [rel for rel in missing if rel != "utils/prizepicks_http.py"]
+    assert missing == [], "fetch code does not consult utils/pp_boards.py:\n" + "\n".join(missing)
+
+
+def test_disabled_and_out_of_season_boards_are_blocked_without_network():
+    assert league_fetch_skip_reason("163", "2026-12-20")
+    assert league_fetch_skip_reason("237", "2026-12-20")
+    assert league_fetch_skip_reason("44", "2026-12-20")
+    assert league_fetch_skip_reason("2", "2026-12-20")
+    assert league_fetch_skip_reason("3", "2026-12-20")
+    assert league_fetch_skip_reason("131", "2026-12-20")
+    assert league_fetch_skip_reason("241", "2026-12-20")
+    assert league_fetch_skip_reason("7", "2026-12-20") is None
+    assert league_fetch_skip_reason("192", "2026-12-20", window="1AM")
+    try:
+        require_league_fetch_allowed("163", "2026-12-20")
+        raise AssertionError("NFLSZN should be blocked")
+    except BoardFetchBlocked:
+        pass
+    kept = filter_allowed_boards({"7": "NBA", "237": "NBAP"}, "2026-12-20")
+    assert kept == {"7": "NBA"}
+
+
+def test_nfl_403_is_not_swallowed_by_generic_retry():
+    nfl = _read("Sports/NFL/scripts/step1_fetch_prizepicks_nfl.py")
+    assert "except RuntimeError:" in nfl
+    assert "stop immediately" in nfl
+    nba = _read("Sports/NBA/scripts/step1_fetch_prizepicks_api.py")
+    partner = nba.split("Trying partner-api.prizepicks.com", 1)[1]
+    fallback = partner.split("falling back to api.prizepicks.com", 1)[0]
+    assert "raise" in fallback
+    assert "403" in fallback

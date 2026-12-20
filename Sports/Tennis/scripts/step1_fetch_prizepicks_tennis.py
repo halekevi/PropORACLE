@@ -64,7 +64,16 @@ def list_leagues_and_print(*, retries: int = 5) -> None:
         try:
             if attempt > 1:
                 time.sleep(random.uniform(2.0, 5.0))
-            r = requests.get(LEAGUES_URL, headers=_leagues_request_headers(), timeout=(10.0, 45.0))
+            r = requests.get(LEAGUES_URL, headers=_leagues_request_headers(), timeout=(10.0, 12.0))
+            if r.status_code == 403:
+                print("  [403] Forbidden -- stop immediately (no retries)")
+                try:
+                    from utils.prizepicks_cdp import mark_datadome_cooldown
+
+                    mark_datadome_cooldown(minutes=240)
+                except Exception:
+                    pass
+                sys.exit(1)
             if r.status_code == 429:
                 wait = random.uniform(45.0, 95.0)
                 print(f"  [429] Rate limited — waiting {wait:.0f}s (attempt {attempt}/{retries})")
@@ -485,8 +494,14 @@ def main() -> None:
 
     if not args.list_leagues:
         try:
+            from utils.pp_boards import league_fetch_skip_reason
             from utils.prizepicks_cdp import assert_prizepicks_fetch_allowed
 
+            lid = "5" if str(args.league_id).strip().lower() == "auto" else str(args.league_id).strip()
+            skip = league_fetch_skip_reason(lid)
+            if skip:
+                print(f"[Tennis step1] [pp_boards] {skip} -- no PrizePicks call", flush=True)
+                sys.exit(0)
             assert_prizepicks_fetch_allowed()
         except Exception as _gate_exc:
             print(f"[Tennis step1] PrizePicks fetch gate blocked — abort ({_gate_exc})", flush=True)

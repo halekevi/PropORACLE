@@ -1001,6 +1001,13 @@ def main():
         _blocked = inactive_fetch_block(key="MLB")
     except Exception:
         _blocked = None
+    from utils.pp_boards import league_fetch_skip_reason
+
+    skip = league_fetch_skip_reason(MLB_LEAGUE_ID, slate=args.date)
+    if skip:
+        print(f"  [pp_boards] {skip} -- no PrizePicks call")
+        pd.DataFrame(columns=EMPTY_COLS).to_csv(out_path, index=False, encoding="utf-8-sig")
+        sys.exit(0)
     if _blocked:
         print(f"  [inactive] {_blocked} is inactive in config/active_sports.json — no PrizePicks call")
         pd.DataFrame(columns=EMPTY_COLS).to_csv(out_path, index=False, encoding="utf-8-sig")

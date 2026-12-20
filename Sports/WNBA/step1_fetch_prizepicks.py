@@ -461,9 +461,9 @@ def _fetch_one_page(
         if page == 1:
             qs = urllib.parse.urlencode(params)
             url = f"{API_URL}?{qs}" if qs else API_URL
-            r = session.get(url, timeout=30)
+            r = session.get(url, timeout=12)
         else:
-            r = session.get(API_URL, params=params, timeout=30)
+            r = session.get(API_URL, params=params, timeout=12)
 
         if r.status_code == 429:
             cooldowns_used += 1
@@ -1046,6 +1046,17 @@ def main():
         _blocked = inactive_fetch_block(key=str(args.sport_tag or ""), league_id=lid_s)
     except Exception:
         _blocked = None
+    from utils.pp_boards import league_fetch_skip_reason
+
+    skip = league_fetch_skip_reason(lid_s)
+    if skip:
+        print(f"  [pp_boards] {skip} -- no PrizePicks call")
+        pd.DataFrame(columns=[
+            "projection_id", "pp_projection_id", "player_id", "pp_game_id", "start_time",
+            "player", "pos", "team", "opp_team", "prop_type", "line", "pick_type", "game_date",
+            "board_date", "line_asof", "fetched_at", "pp_updated_at", "sport", "ticketable",
+        ]).to_csv(out_path, index=False, encoding="utf-8-sig")
+        sys.exit(0)
     if _blocked:
         print(f"  [inactive] {_blocked} (league_id={lid_s}) is inactive in config/active_sports.json — no PrizePicks call")
         pd.DataFrame(columns=[

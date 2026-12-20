@@ -92,8 +92,10 @@ def _fetch_board_urllib(
     all_data = []
     all_included = []
     max_attempts = 1 if fail_fast else 3
+    from utils.pp_boards import skip_in_game_supplement
 
-    for in_game in ("false", "true"):
+    in_game_flags = ("false",) if skip_in_game_supplement() else ("false", "true")
+    for in_game in in_game_flags:
         url = (
             f"https://api.prizepicks.com/projections"
             f"?league_id={league_id}"
@@ -105,7 +107,7 @@ def _fetch_board_urllib(
         for attempt in range(1, max_attempts + 1):
             try:
                 req = urllib.request.Request(url, headers=HEADERS)
-                with urllib.request.urlopen(req, timeout=20 if fail_fast else 30) as resp:
+                with urllib.request.urlopen(req, timeout=12) as resp:
                     j = json.loads(resp.read())
                 data = j.get("data") or []
                 incl = j.get("included") or []
@@ -114,6 +116,15 @@ def _fetch_board_urllib(
                 print(f"    urllib in_game={in_game}: {len(data)} props")
                 break
             except urllib.error.HTTPError as e:
+                if e.code == 403:
+                    print("    [403] Forbidden -- stop immediately (no retries)")
+                    try:
+                        from utils.prizepicks_cdp import mark_datadome_cooldown
+
+                        mark_datadome_cooldown(minutes=240)
+                    except Exception:
+                        pass
+                    return all_data, all_included
                 if e.code == 429 and not fail_fast:
                     wait = 60 * attempt
                     print(f"    429 rate limit — waiting {wait}s (attempt {attempt})")
@@ -138,8 +149,10 @@ def fetch_board(
 ) -> tuple[list, list]:
     """Fetch props for a board — HTTP (curl_cffi) first, urllib fallback."""
     try:
+        from utils.pp_boards import require_league_fetch_allowed
         from utils.prizepicks_cdp import assert_prizepicks_fetch_allowed
 
+        require_league_fetch_allowed(league_id)
         assert_prizepicks_fetch_allowed()
     except Exception as _gate_exc:
         print(f"    PrizePicks fetch gate blocked — skipping {league_name} ({_gate_exc})")
@@ -196,6 +209,11 @@ def fetch_board(
         )
 
     # Live in-game board supplement (not covered by fetch_pp_projections defaults)
+    from utils.pp_boards import skip_in_game_supplement
+
+    if skip_in_game_supplement():
+        print("    Skipping in_game=true -- future slate / overnight window")
+        return all_data, all_included
     try:
         session = make_pp_session(HEADERS)
         url = (
@@ -206,14 +224,20 @@ def fetch_board(
             f"&in_game=true"
             f"&game_mode=pickem"
         )
-        r = session.get(url, timeout=15 if fail_fast else 30)
+        r = session.get(url, timeout=12)
         if r.status_code == 200:
             j = r.json()
             n = _extend(j.get("data") or [], j.get("included") or [])
             if n:
                 print(f"    HTTP in_game=true supplement: +{n} props")
         elif r.status_code == 403:
-            print("    HTTP in_game=true: 403 (skipped)")
+            print("    [403] Forbidden -- stop immediately (no retries)")
+            try:
+                from utils.prizepicks_cdp import mark_datadome_cooldown
+
+                mark_datadome_cooldown(minutes=240)
+            except Exception:
+                pass
         else:
             print(f"    HTTP in_game=true: status {r.status_code}")
     except Exception as e:
@@ -472,15 +496,29 @@ def main():
             seen_ids.add(lid)
             boards_to_fetch.append((lid, lname))
 
+    from utils.pp_boards import league_fetch_skip_reason
+
     if not args.no_world_cup:
         for lid, lname in WORLD_CUP_BOARDS.items():
+            if league_fetch_skip_reason(lid, slate=args.date):
+                print(f"  [pp_boards] skip {lname} league_id={lid}")
+                continue
             _add_board(lid, lname)
+    if league_fetch_skip_reason(primary_id, slate=args.date):
+        print(f"  [pp_boards] skip primary league_id={primary_id} -- no PrizePicks call")
+        sys.exit(0)
     _add_board(primary_id, SOCCER_BOARDS.get(primary_id, "SOCCER"))
     if args.include_halves:
-        _add_board("242", "SOCCER1H")
-        _add_board("243", "SOCCER2H")
+        for lid, lname in (("242", "SOCCER1H"), ("243", "SOCCER2H")):
+            if league_fetch_skip_reason(lid, slate=args.date):
+                print(f"  [pp_boards] skip {lname} league_id={lid}")
+                continue
+            _add_board(lid, lname)
     if args.include_season:
-        _add_board("262", "SOCCERSZN")
+        if league_fetch_skip_reason("262", slate=args.date):
+            print("  [pp_boards] skip SOCCERSZN league_id=262")
+        else:
+            _add_board("262", "SOCCERSZN")
 
     print(f"📡 Fetching PrizePicks Soccer | boards: {[n for _, n in boards_to_fetch]}")
     if fail_fast:

@@ -66,7 +66,16 @@ def list_leagues_and_print(*, retries: int = 5) -> None:
         try:
             if attempt > 1:
                 time.sleep(random.uniform(2.0, 5.0))
-            r = requests.get(LEAGUES_URL, headers=_leagues_request_headers(), timeout=(10.0, 45.0))
+            r = requests.get(LEAGUES_URL, headers=_leagues_request_headers(), timeout=(10.0, 12.0))
+            if r.status_code == 403:
+                print("  [403] Forbidden -- stop immediately (no retries)")
+                try:
+                    from utils.prizepicks_cdp import mark_datadome_cooldown
+
+                    mark_datadome_cooldown(minutes=240)
+                except Exception:
+                    pass
+                sys.exit(1)
             if r.status_code == 429:
                 wait = random.uniform(45.0, 95.0)
                 print(f"  [429] Rate limited — waiting {wait:.0f}s (attempt {attempt}/{retries})")
@@ -307,6 +316,8 @@ def main() -> None:
         list_leagues_and_print(retries=args.retries)
         return
 
+    from utils.pp_boards import league_fetch_skip_reason
+
     print("[Golf step1] Starting...")
     nba = _load_nba_step1()
     root = Path(__file__).resolve().parent.parent
@@ -332,6 +343,10 @@ def main() -> None:
         best_score = -1e10
         print("[Golf step1] Auto-detecting golf league_id...", flush=True)
         for lid in GOLF_LEAGUE_CANDIDATES:
+            skip = league_fetch_skip_reason(lid)
+            if skip:
+                print(f"  league_id={lid}  skip ({skip})", flush=True)
+                continue
             try:
                 time.sleep(2.5)
                 data, inc = nba.fetch_projections(
@@ -355,6 +370,12 @@ def main() -> None:
         print(f"[Golf step1] Using league_id={use_id} (golf_score={best_score:.1f})")
     else:
         use_id = str(args.league_id).strip()
+
+    skip = league_fetch_skip_reason(use_id)
+    if skip:
+        print(f"[Golf step1] [pp_boards] {skip} -- no PrizePicks call")
+        pd.DataFrame().to_csv(out_path, index=False)
+        return
 
     try:
         cdp_url = str(args.cdp or "").strip()

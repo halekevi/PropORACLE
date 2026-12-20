@@ -812,13 +812,13 @@ def fetch_league_projection_counts_http() -> dict[str, int]:
         resp = session.get(
             "https://api.prizepicks.com/leagues",
             params={"game_mode": "pickem"},
-            timeout=20,
+            timeout=12,
         )
         status = int(getattr(resp, "status_code", 0) or 0)
         if status in (401, 403, 429):
             mark_datadome_cooldown(minutes=240, detail=f"http_leagues_{status}")
-            print(f"  [leagues] HTTP status={status} -- fetching every board")
-            return {}
+            print(f"  [leagues] HTTP status={status} -- stop immediately (no retries)")
+            raise PrizePicksFetchBlocked(f"leagues HTTP {status}")
         body = None
         try:
             body = resp.json()
@@ -832,6 +832,8 @@ def fetch_league_projection_counts_http() -> dict[str, int]:
             return {}
         print(f"  [leagues] HTTP projection counts for {len(counts)} leagues")
         return counts
+    except PrizePicksFetchBlocked:
+        raise
     except Exception as exc:
         print(
             f"  [leagues] HTTP lookup failed ({type(exc).__name__}: {exc}) -- fetching every board"
@@ -890,6 +892,9 @@ def session_fetch_projections(
     if not cdp and not playwright:
         raise ValueError("session_fetch_projections requires cdp_url or playwright=True")
 
+    from utils.pp_boards import require_league_fetch_allowed
+
+    require_league_fetch_allowed(lid)
     assert_prizepicks_fetch_allowed()
 
     with sync_playwright() as p:
