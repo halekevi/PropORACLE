@@ -1,6 +1,6 @@
 {
  "slate": "2026-12-20",
- "generated_at": "2026-12-20 05:15:35 UTC",
+ "generated_at": "2026-12-20 09:28:02 UTC",
  "legs": [
   {
    "player": "Giannis Antetokounmpo",
@@ -518,6 +518,16 @@
    "pick_type": "Standard",
    "side": "OVER",
    "line": 1.5,
+   "hold_hit": 60.7,
+   "hold_n": 28,
+   "gate": "L5 4+ \u00b7 team strong at stat"
+  },
+  {
+   "player": "James Harden",
+   "prop": "3-PT Made",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 2.5,
    "hold_hit": 60.7,
    "hold_n": 28,
    "gate": "L5 4+ \u00b7 team strong at stat"
