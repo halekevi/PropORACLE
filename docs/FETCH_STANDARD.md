@@ -11,7 +11,7 @@ THREE PHASES (every run)
 
 FETCH RULES
 - One board at a time. Never parallel. Never two runs at once (lock).
-- Random 20-45s gap between boards.
+- 60s gap between boards.
 - curl_cffi (chrome131), one shared session per run.
 - Timeout 12s, 2 retries with backoff.
 - 403: stop ALL PrizePicks requests, write cooldown, no CDP, no retries during cooldown.

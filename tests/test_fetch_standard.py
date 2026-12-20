@@ -225,6 +225,10 @@ def test_scheduled_http_uses_manual_commands_sequentially():
     assert "run_scheduled_pp_http.ps1" in late
     assert "boards_for_run" in runner
     assert "Start-Sleep" in runner
+    assert "$gap = 60" in runner
+    assert "Get-Random -Minimum 20" not in runner
+    assert "Test-PrizePicksHttpBlockedText" in runner
+    assert "60s gap between boards" in _read("docs/FETCH_STANDARD.md")
     assert "--fail-fast" in manual
     assert '"--retries", "2"' in manual
     assert '"--max_pages", "20"' in manual

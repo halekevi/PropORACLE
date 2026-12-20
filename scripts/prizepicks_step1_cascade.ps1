@@ -88,6 +88,16 @@ function Set-PrizePicksFetchAbort {
     }
 }
 
+function Test-PrizePicksHttpBlockedText {
+    <#
+      True only for a real PrizePicks 403/cooldown stop.
+      Banner lines such as "no long 403 cooldown stacks" and "not a 403" are not a block.
+    #>
+    param([string]$Text)
+    if (-not "$Text") { return $false }
+    return [bool]("$Text" -match '\[403\]|HTTP_403|403 Forbidden|\[DataDome\]|skipped: cooldown')
+}
+
 function Test-PrizePicksFetchBlockedNow {
     <#
       True when DataDome cooldown stamp is live OR this run already hit a 403.
@@ -276,7 +286,7 @@ function Test-PrizePicksHttpOtherDateOnly {
         $Health
     )
     $text = ($Output | Out-String)
-    if ($text -match '403|Forbidden|DataDome|HTTP_403') { return $false }
+    if (Test-PrizePicksHttpBlockedText -Text $text) { return $false }
     $reason = ""
     if ($null -ne $Health) { $reason = "$($Health.reason)" }
     if ($reason -eq "date_mismatch") { return $true }
@@ -814,7 +824,7 @@ function Invoke-PrizePicksStep1Cascade {
                 Write-PP "      OK (HTTP)" "Green"
                 return $true
             }
-            $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
+            $httpBlocked = Test-PrizePicksHttpBlockedText -Text ($output | Out-String)
             if ($httpBlocked) {
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel `
                     -Reason "http_403_no_cdp_fallback" -PipelineDate $PipelineDate -Blocked $true
@@ -836,7 +846,7 @@ function Invoke-PrizePicksStep1Cascade {
             Write-PP "      [$SportLabel] HTTP unhealthy ($($h.reason)) -- staying on HTTP, Chrome stays closed" "Yellow"
             return $false
         } else {
-            $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
+            $httpBlocked = Test-PrizePicksHttpBlockedText -Text ($output | Out-String)
             if ($httpBlocked) {
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel `
                     -Reason "http_403_exit_no_cdp_fallback" -PipelineDate $PipelineDate -Blocked $true

@@ -808,7 +808,7 @@ function Invoke-MLBStep1Fetch {
             return $false
         }
 
-        $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
+        $httpBlocked = Test-PrizePicksHttpBlockedText -Text ($output | Out-String)
         if ($httpBlocked -or (Test-PrizePicksFetchBlockedNow)) {
             Write-Host "      [MLB] HTTP 403/DataDome -- abort run (no CDP/Playwright)" -ForegroundColor Yellow
             return $false
@@ -4411,7 +4411,7 @@ $MLBJob = Start-Job -ScriptBlock {
                 return $false
             }
 
-            $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
+            $httpBlocked = Test-PrizePicksHttpBlockedText -Text ($output | Out-String)
             if ($httpBlocked -or (Test-PrizePicksFetchBlockedNow)) {
                 Write-Output "[MLB] HTTP 403/DataDome -- abort run (no CDP/Playwright)"
                 return $false

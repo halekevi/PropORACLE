@@ -109,7 +109,10 @@ function Test-ScheduledLogBlocked {
     if ((Get-Command Test-PrizePicksFetchBlockedNow -ErrorAction SilentlyContinue) -and (Test-PrizePicksFetchBlockedNow)) {
         return $true
     }
-    return [bool]($Text -match '403|Forbidden|DataDome|HTTP_403|cooldown')
+    if (Get-Command Test-PrizePicksHttpBlockedText -ErrorAction SilentlyContinue) {
+        return (Test-PrizePicksHttpBlockedText -Text $Text)
+    }
+    return [bool]($Text -match '\[403\]|HTTP_403|403 Forbidden|\[DataDome\]|skipped: cooldown')
 }
 
 $boards = @(Get-ScheduledBoardList | Where-Object { Test-ScheduledAllowBoard $_ })
@@ -144,7 +147,7 @@ foreach ($board in $boards) {
         continue
     }
     if ($index -gt 1 -and $fetched -gt 0) {
-        $gap = Get-Random -Minimum 20 -Maximum 46
+        $gap = 60
         Write-Host "[PP-HTTP] gap ${gap}s before $name" -ForegroundColor DarkGray
         Start-Sleep -Seconds $gap
     }
