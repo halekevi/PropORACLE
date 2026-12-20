@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T09:45:42.838327-05:00",
+ "generated_at": "2026-12-20T12:12:17.430262-05:00",
  "legs": [
   {
    "sport": "NHL",
@@ -221,6 +221,57 @@
    "l5_vals": "7/0/2/7/4",
    "own_off_rank": 32,
    "opp_def_rank": 32
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-20",
+   "player": "Mercy Miller",
+   "prop": "Assists",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 2.5,
+   "hold_hit": 66.7,
+   "hold_n": 18,
+   "gate": "season avg 5%+ past line \u00b7 opp not strong vs stat",
+   "season_avg": 2.917,
+   "l5": 1,
+   "l5_vals": "1/2/2/2/5",
+   "own_off_rank": 73,
+   "opp_def_rank": 173
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-20",
+   "player": "Yaroslav Nikonov",
+   "prop": "Assists",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 2.5,
+   "hold_hit": 66.7,
+   "hold_n": 18,
+   "gate": "season avg 5%+ past line \u00b7 opp not strong vs stat",
+   "season_avg": 3.5,
+   "l5": 2,
+   "l5_vals": "1/4/1/6/2",
+   "own_off_rank": 31,
+   "opp_def_rank": 258
+  },
+  {
+   "sport": "CBB",
+   "date": "2026-12-20",
+   "player": "Jaquay Randolph",
+   "prop": "Assists",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 1.5,
+   "hold_hit": 66.7,
+   "hold_n": 18,
+   "gate": "season avg 5%+ past line \u00b7 opp not strong vs stat",
+   "season_avg": 2.417,
+   "l5": 4,
+   "l5_vals": "4/3/4/1/3",
+   "own_off_rank": 31,
+   "opp_def_rank": 258
   },
   {
    "sport": "NFL",
