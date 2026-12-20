@@ -1236,9 +1236,9 @@ else {
         "-3.14", ".\scripts\pipeline\step1_pp_cfb_scraper.py",
         "--out", $cfbStep1
     )
-    # Prefer HTTP prizepools (combos). CDP pickem only when HTTP failed *without* a 403 --
+    # CFB HTTP uses the NBA/NFL curl_cffi client. CDP only when HTTP failed *without* a 403 --
     # never burn Chrome after DataDome already stamped the session.
-    Write-Host "[LATE_FETCH] CFB: HTTP prizepools first; CDP pickem only if not blocked" -ForegroundColor DarkGray
+    Write-Host "[LATE_FETCH] CFB: NBA-style HTTP first; CDP only if not blocked" -ForegroundColor DarkGray
     $cfbTimeout = 150
     if (Test-LateFetchHttpPrefetched) {
         Write-Host "[LATE_FETCH] CFB HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray

@@ -178,19 +178,18 @@ def fetch_board(
         # Fail-fast: one session wave, short gaps, no 90s DataDome cooldown windows.
         kw: dict = {
             "per_page": per_page,
-            "max_pages": 4 if fail_fast else 10,
-            "retries": max(1, min(retries, 2 if fail_fast else retries)),
+            "max_pages": 20,
+            "retries": max(1, min(int(retries), 2)),
         }
-        if fail_fast:
-            kw.update(
-                fail_fast=True,
-                first_page_waves=1,
-                forbid_cooldown_threshold=99,
-                forbid_max_cooldown_windows=0,
-                inter_page_delay=(0.4, 1.0),
-                session_jitter=(0.2, 0.8),
-                wave_gap_seconds=(0.5, 1.0),
-            )
+        kw.update(
+            fail_fast=True,
+            first_page_waves=1,
+            forbid_cooldown_threshold=99,
+            forbid_max_cooldown_windows=0,
+            inter_page_delay=(0.4, 1.0),
+            session_jitter=(0.2, 0.8),
+            wave_gap_seconds=(0.5, 1.0),
+        )
         data, included = fetch_pp_projections(str(league_id), **kw)
         if data:
             n = _extend(data, included)
@@ -200,13 +199,8 @@ def fetch_board(
         print(f"    HTTP fetch failed ({type(e).__name__}: {e})")
 
     if not http_ok:
-        if fail_fast:
-            print(f"    Fail-fast: skipping urllib long-retry fallback for {league_name}")
-            return all_data, all_included
-        print(f"    Falling back to urllib for {league_name}...")
-        return _fetch_board_urllib(
-            league_id, league_name, per_page=per_page, fail_fast=fail_fast
-        )
+        print(f"    HTTP miss for {league_name}; urllib fallback stays off")
+        return all_data, all_included
 
     # Live in-game board supplement (not covered by fetch_pp_projections defaults)
     from utils.pp_boards import skip_in_game_supplement
@@ -456,9 +450,9 @@ def main():
         "--max-retries",
         "--api-retries",
         type=int,
-        default=5,
+        default=2,
         dest="max_retries",
-        help="HTTP retries per board fetch (default 5).",
+        help="HTTP retries per board fetch (default 2).",
     )
     ap.add_argument(
         "--fail-fast",

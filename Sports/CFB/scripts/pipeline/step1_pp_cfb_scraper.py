@@ -23,14 +23,11 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import random
 import sys
-import time
 from pathlib import Path
 from typing import Dict, Any, Optional, List, Tuple
 
 import pandas as pd
-import requests
 
 # Ensure <repo>/PropOracle is on sys.path so we can import PropOracle-level helpers.
 _PROPORACLE_ROOT = Path(__file__).resolve().parents[4]
@@ -41,14 +38,6 @@ from scripts.db_utils import log_pipeline_health
 from scripts.line_history_archive import try_archive_lines
 from utils.pp_fetch_stamp import extract_pp_updated_at, now_et_iso, stamp_fetched_at
 
-PP_URL = "https://api.prizepicks.com/projections"
-
-PP_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-    "Accept": "application/json",
-    "Origin": "https://app.prizepicks.com",
-    "Referer": "https://app.prizepicks.com/",
-}
 
 TEAM_ALIASES: Dict[str, str] = {
     "GCU":   "GC",
@@ -266,252 +255,35 @@ def fetch_cfb_projections(
     sleep_s: float,
     max_pages: Optional[int] = None,
     fail_fast: bool = False,
+    retries: int = 2,
 ) -> pd.DataFrame:
-    from utils.pp_boards import require_league_fetch_allowed
+    """HTTP fetch on the same curl_cffi client as NBA/NFL. Combo props stay included."""
+    from utils.prizepicks_http import fetch_pp_board_pages
 
-    require_league_fetch_allowed(league_id)
-    session = requests.Session()
-    session.headers.update(PP_HEADERS)
-
-    params: Optional[Dict[str, Any]] = {
-        "league_id": league_id,
-        "per_page":  per_page,
-        "game_mode": game_mode,
-    }
-    if single_stat:
-        params["single_stat"] = "true"
-
-    url: Optional[str] = PP_URL
-    rows: List[Dict[str, Any]] = []
-    seen_proj_ids: set = set()
-    page = 1
-    # game_teams accumulates across ALL pages so cross-page opponents resolve correctly
-    game_teams: Dict[str, set] = {}
-
-    while url:
-        if max_pages is not None and page > max_pages:
-            break
-
-        for attempt in range(1 if fail_fast else 6):
-            try:
-                r = session.get(url, params=params, timeout=12)
-
-                if r.status_code == 403:
-                    print("  [403] Forbidden -- stop immediately (no retries)")
-                    try:
-                        from utils.prizepicks_cdp import mark_datadome_cooldown
-
-                        mark_datadome_cooldown(minutes=240)
-                    except Exception:
-                        pass
-                    _backfill_opponents(rows, game_teams)
-                    return pd.DataFrame(rows)
-
-                if r.status_code == 429:
-                    if fail_fast:
-                        print("  [429] fail-fast — not retrying")
-                        _backfill_opponents(rows, game_teams)
-                        return pd.DataFrame(rows)
-                    wait = min(20 * (1.5 ** attempt), 90) + random.uniform(0, 3)
-                    print(f"  ⚠️  429 — waiting {wait:.0f}s")
-                    time.sleep(wait)
-                    continue
-
-                r.raise_for_status()
-                j = r.json()
-
-                data     = j.get("data") or []
-                included = j.get("included") or []
-
-                if not data:
-                    print(f"  ⛔ No data on page {page}. Done.")
-                    return pd.DataFrame(rows)
-
-                # Build lookups in a single pass over included
-                players:   Dict[str, Dict[str, Any]] = {}
-                games:     Dict[str, Dict[str, Any]] = {}
-                # team_name/market -> abbreviation map (CBB: new_player.team is full name)
-                name_to_abbr: Dict[str, str] = {}
-                durations: Dict[str, str] = {}  # duration_id -> name e.g. "Full Game" / "2nd Half"
-                for obj in included:
-                    otype = obj.get("type", "")
-                    oid   = str(obj.get("id", ""))
-                    attrs = obj.get("attributes") or {}
-                    if otype in ("new_player", "player", "players"):
-                        players[oid] = attrs
-                    elif otype in ("game", "games", "new_game"):
-                        games[oid] = attrs
-                    elif otype == "duration":
-                        durations[oid] = str(attrs.get("name", "")).strip()
-                    elif otype == "team":
-                        abbr = norm_team(attrs.get("abbreviation") or "")
-                        if abbr:
-                            for key in (attrs.get("name",""), attrs.get("market",""),
-                                        attrs.get("abbreviation","")):
-                                k = str(key).strip().upper()
-                                if k:
-                                    name_to_abbr[k] = abbr
-
-                def resolve_team(raw: str) -> str:
-                    """Try norm_team first, then name_to_abbr lookup."""
-                    if not raw: return ""
-                    direct = norm_team(raw)
-                    # if direct is a short code (<=5 chars) trust it
-                    if len(direct) <= 5 and direct.isalpha():
-                        return direct
-                    # try lookup by full name
-                    return name_to_abbr.get(str(raw).strip().upper(), direct)
-
-                # Build game_id -> set of teams from projection data (CBB fix)
-                # CBB game objects don't have home/away fields, so we derive
-                # the two teams from all players in each game.
-                # NOTE: game_teams is declared outside the loop and persists
-                # across pages so cross-page opponents always resolve correctly.
-                for proj in data:
-                    rel  = proj.get("relationships") or {}
-                    pid_data = (rel.get("new_player") or rel.get("player") or {}).get("data") or {}
-                    pid  = str(pid_data.get("id", ""))
-                    p    = players.get(pid, {})
-                    team = norm_team(p.get("team") or p.get("team_abbreviation") or "")
-                    game_rel = (rel.get("game") or rel.get("new_game") or {}).get("data") or {}
-                    gid  = str(game_rel.get("id", "")) if isinstance(game_rel, dict) else ""
-                    if gid and team:
-                        game_teams.setdefault(gid, set()).add(team)
-
-                added = 0
-                bounced_blank_player = 0
-                bounced_blank_team = 0
-                for proj in data:
-                    proj_id = str(proj.get("id", ""))
-                    if not proj_id or proj_id in seen_proj_ids:
-                        continue
-                    seen_proj_ids.add(proj_id)
-
-                    attr = proj.get("attributes") or {}
-                    rel  = proj.get("relationships") or {}
-
-                    pid_data = (rel.get("new_player") or rel.get("player") or {}).get("data") or {}
-                    pid      = str(pid_data.get("id", ""))
-                    p        = players.get(pid, {})
-
-                    # Player name can appear under different keys depending on PP API version.
-                    # Keep this upstream so downstream steps never see blank players.
-                    player_name = (
-                        p.get("display_name")
-                        or p.get("name")
-                        or p.get("full_name")
-                        or p.get("fullName")
-                        or p.get("short_name")
-                        or p.get("shortName")
-                        or ""
-                    )
-                    if not player_name:
-                        first = str(p.get("first_name") or p.get("firstName") or "").strip()
-                        last  = str(p.get("last_name")  or p.get("lastName")  or "").strip()
-                        if first or last:
-                            player_name = f"{first} {last}".strip()
-                    pp_team     = resolve_team(p.get("team") or p.get("team_abbreviation") or "")
-
-                    # ── Bouncer (strict): never emit blank player/team ──────────────
-                    if not str(player_name).strip():
-                        bounced_blank_player += 1
-                        continue
-                    if not str(pp_team).strip():
-                        bounced_blank_team += 1
-                        continue
-
-                    # Derive opponent using game_teams map
-                    pp_opp_team = ""
-                    game_rel = (rel.get("game") or rel.get("new_game") or {}).get("data") or {}
-                    if isinstance(game_rel, dict):
-                        gid = str(game_rel.get("id", ""))
-                        teams_in_game = game_teams.get(gid, set())
-                        others = teams_in_game - {pp_team}
-                        if others:
-                            pp_opp_team = next(iter(others))
-                        # fallback: try game attributes home/away
-                        if not pp_opp_team:
-                            home, away = extract_home_away(games.get(gid, {}))
-                            if pp_team and home and away:
-                                pp_opp_team = away if pp_team == home else (home if pp_team == away else "")
-
-                    stat_type  = attr.get("stat_type") or attr.get("display_stat_type") or ""
-                    line       = attr.get("line_score") if attr.get("line_score") is not None else attr.get("line")
-                    odds_type  = str(attr.get("odds_type") or "standard")
-                    start_time = attr.get("start_time") or ""
-
-                    # Capture duration (Full Game vs 2nd Half)
-                    dur_rel  = (rel.get("duration") or {}).get("data") or {}
-                    dur_id   = str(dur_rel.get("id", "")) if isinstance(dur_rel, dict) else ""
-                    duration = durations.get(dur_id, "Full Game") if dur_id else "Full Game"
-
-                    rows.append({
-                        "proj_id":      proj_id,
-                        "player_id":    pid,
-                        "player":       player_name,
-                        "team":         p.get("team") or "",
-                        "pp_team":      pp_team,
-                        "pp_opp_team":  pp_opp_team,
-                        "pp_game_id":   game_rel.get("id", "") if isinstance(game_rel, dict) else "",
-                        "pos":          p.get("position") or "",
-                        "stat_type":    stat_type,
-                        "line":         line,
-                        "odds_type":    _norm_pick_type(odds_type),
-                        "start_time":   start_time,
-                        "league_id":    league_id,
-                        "duration":     duration,
-                        "pp_updated_at": extract_pp_updated_at(attr),
-                    })
-                    added += 1
-
-                if bounced_blank_player or bounced_blank_team:
-                    log_pipeline_health(
-                        "cfb.step1_pp_cfb_scraper",
-                        "bouncer_blank_identity",
-                        extra={
-                            "page": page,
-                            "bounced_blank_player": bounced_blank_player,
-                            "bounced_blank_team": bounced_blank_team,
-                        },
-                        start=Path(__file__),
-                    )
-
-                print(
-                    f"  ✓ Page {page}: +{added} new projections (unique total {len(seen_proj_ids)})"
-                    + (f" | bounced blank player={bounced_blank_player}, blank team={bounced_blank_team}"
-                       if (bounced_blank_player or bounced_blank_team) else "")
-                )
-
-                next_url = safe_get(j, "links", "next", default=None)
-                if not next_url:
-                    print("  ✅ No links.next — pagination complete.")
-                    _backfill_opponents(rows, game_teams)
-                    return pd.DataFrame(rows)
-
-                url    = next_url
-                params = None   # cursor URL already embeds query params
-                page  += 1
-                time.sleep(max(0.0, sleep_s))
-                break
-
-            except Exception as e:
-                last_attempt = 0 if fail_fast else 5
-                if attempt != last_attempt:
-                    time.sleep(2 ** attempt)
-                    continue
-                if fail_fast:
-                    print(f"  [fail-fast] page {page} stopped after one attempt: {e}")
-                print(f"  ❌ Failed after retries on page {page}: {e}")
-                log_pipeline_health(
-                    "cfb.step1_pp_cfb_scraper",
-                    "page_failed_after_retries",
-                    extra={"page": page, "error": f"{type(e).__name__}: {e}"},
-                    start=Path(__file__),
-                )
-                _backfill_opponents(rows, game_teams)
-                return pd.DataFrame(rows)
-
-    _backfill_opponents(rows, game_teams)
+    _ = (game_mode, sleep_s, fail_fast)  # Client already stops on 403 and caps retries at 2.
+    try:
+        data, included = fetch_pp_board_pages(
+            str(league_id),
+            per_page=int(per_page),
+            max_pages=int(max_pages or 20),
+            retries=int(retries or 2),
+            single_stat=bool(single_stat),
+        )
+    except Exception as exc:
+        msg = str(exc).upper()
+        if "403" in msg or "COOLDOWN" in msg or "DATADOME" in msg:
+            print("  [403] Forbidden -- stop immediately (no retries)")
+            return pd.DataFrame()
+        print(f"  ❌ CFB HTTP fetch failed: {type(exc).__name__}: {exc}")
+        log_pipeline_health(
+            "cfb.step1_pp_cfb_scraper",
+            "page_failed_after_retries",
+            extra={"page": 1, "error": f"{type(exc).__name__}: {exc}"},
+            start=Path(__file__),
+        )
+        return pd.DataFrame()
+    rows = rows_from_api_payload(data, included, int(league_id))
+    print(f"  CFB HTTP rows={len(rows)} league_id={league_id}")
     return pd.DataFrame(rows)
 
 
@@ -522,9 +294,10 @@ def main():
     ap.add_argument("--single_stat",    action="store_true")
     ap.add_argument("--include_combos", action="store_true",
                     help="Disables single_stat filter")
-    ap.add_argument("--game_mode",      default="prizepools")
+    ap.add_argument("--game_mode",      default="pickem")
     ap.add_argument("--sleep",          type=float, default=0.5)
-    ap.add_argument("--max_pages",      type=int,   default=None)
+    ap.add_argument("--max_pages",      type=int,   default=20)
+    ap.add_argument("--retries",        type=int,   default=2)
     ap.add_argument("--out",            required=True)
     ap.add_argument("--out_json",       default="")
     ap.add_argument("--fail-fast",      action="store_true",
@@ -544,11 +317,7 @@ def main():
     single_stat = args.single_stat and not args.include_combos
     cdp_url = str(args.cdp or "").strip()
     use_browser = bool(cdp_url) or bool(args.playwright)
-    max_pages = args.max_pages
-    if max_pages is None:
-        max_pages = 20 if use_browser else None
-    if args.fail_fast and not use_browser and max_pages is None:
-        max_pages = 4
+    max_pages = int(args.max_pages or 20)
 
     if use_browser:
         via = f"CDP {cdp_url}" if cdp_url else "playwright"
@@ -569,7 +338,7 @@ def main():
     else:
         print(
             f"📡 Fetching PrizePicks | league_id={args.league_id} | per_page={args.per_page} "
-            f"| single_stat={single_stat}"
+            f"| single_stat={single_stat} | retries={args.retries} | max_pages={max_pages}"
         )
         df = fetch_cfb_projections(
             league_id=args.league_id,
@@ -579,6 +348,7 @@ def main():
             sleep_s=args.sleep,
             max_pages=max_pages,
             fail_fast=bool(args.fail_fast),
+            retries=args.retries,
         )
 
     if df.empty:

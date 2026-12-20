@@ -303,8 +303,8 @@ def main() -> None:
     ap.add_argument("--output", default="outputs/step1_golf_props.csv")
     ap.add_argument("--league_id", default="1", help="PrizePicks league_id or 'auto'")
     ap.add_argument("--per_page", type=int, default=250)
-    ap.add_argument("--max_pages", type=int, default=10)
-    ap.add_argument("--retries", type=int, default=5)
+    ap.add_argument("--max_pages", type=int, default=20)
+    ap.add_argument("--retries", type=int, default=2)
     ap.add_argument("--min_rows", type=int, default=3)
     ap.add_argument("--replace", action="store_true")
     ap.add_argument("--fail-fast", action="store_true")
@@ -405,9 +405,11 @@ def main() -> None:
             data, included = nba.fetch_projections(
                 league_id=use_id,
                 per_page=args.per_page,
-                max_pages=min(4, args.max_pages) if args.fail_fast else args.max_pages,
-                retries=min(2, args.retries) if args.fail_fast else args.retries,
-                first_page_waves=1 if args.fail_fast else 3,
+                max_pages=int(args.max_pages),
+                retries=min(2, int(args.retries)),
+                first_page_waves=1,
+                fail_fast=True,
+                forbid_max_cooldown_windows=0,
             )
     except Exception as e:
         if _fallback_to_existing_csv(f"fetch failed ({e})"):

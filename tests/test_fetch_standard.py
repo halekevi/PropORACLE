@@ -164,10 +164,19 @@ def test_fetchers_do_not_retry_after_403():
                 continue
             if any(token in window for token in retry_tokens) and "no retries" not in window.lower() and "not retrying" not in window.lower() and "stopping immediately" not in window.lower() and "stop immediately" not in window.lower():
                 offenders.append(f"{rel}:{idx+1} retries after 403")
-    # CBB currently retries via raise_for_status; require an explicit 403 stop.
-    cbb = _read("Sports/CBB/scripts/pipeline/step1_pp_cbb_scraper.py")
-    if "status_code == 403" not in cbb:
-        offenders.append("Sports/CBB/scripts/pipeline/step1_pp_cbb_scraper.py missing 403 stop")
+    # CBB/CFB stop on the shared NBA client, which raises after the first 403.
+    for rel in (
+        "Sports/CBB/scripts/pipeline/step1_pp_cbb_scraper.py",
+        "Sports/CFB/scripts/pipeline/step1_pp_cfb_scraper.py",
+    ):
+        text = _read(rel)
+        if "fetch_pp_board_pages" not in text or "stop immediately" not in text:
+            offenders.append(f"{rel} missing shared-client 403 stop")
+        if "requests.Session()" in text:
+            offenders.append(f"{rel} still uses requests.Session")
+    http = _read("utils/prizepicks_http.py")
+    if "fail_fast=True" not in http or "forbid_max_cooldown_windows=0" not in http:
+        offenders.append("utils/prizepicks_http.py shared board fetch is not fail-fast")
     cfb = _read("Sports/CFB/scripts/pipeline/step1_pp_cfb_scraper.py")
     if "status_code == 403 and fail_fast" in cfb:
         offenders.append("Sports/CFB/scripts/pipeline/step1_pp_cfb_scraper.py retries 403 unless fail-fast")
@@ -196,8 +205,15 @@ def test_scheduled_http_uses_manual_commands_sequentially():
     assert "Start-Sleep" in runner
     assert "--fail-fast" in manual
     assert '"--retries", "2"' in manual
+    assert '"--max_pages", "20"' in manual
+    assert '"--max-pages", "20"' in manual
     assert "--no-preseason" in manual
     assert "--no-season" in manual
+    cbb = _read("Sports/CBB/scripts/pipeline/step1_pp_cbb_scraper.py")
+    cfb = _read("Sports/CFB/scripts/pipeline/step1_pp_cfb_scraper.py")
+    assert "fetch_pp_board_pages" in cbb and "fetch_pp_board_pages" in cfb
+    assert 'default="prizepools"' not in cbb and 'default="prizepools"' not in cfb
+    assert "max_pages = 4" not in cbb and "max_pages = 4" not in cfb
     assert "NFLSZN" not in runner
     assert "163" not in manual
 

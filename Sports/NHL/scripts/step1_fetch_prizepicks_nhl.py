@@ -598,8 +598,8 @@ def main():
         help="Skip same-day date filter (keep full API board; explicit opt-in only).",
     )
     parser.add_argument("--per-page", type=int, default=PER_PAGE, help="HTTP: per_page (default 250).")
-    parser.add_argument("--max-pages", type=int, default=10, help="HTTP: max pagination pages (default 10).")
-    parser.add_argument("--api-retries", "--max-retries", type=int, default=5, help="HTTP: retries per GET (default 5).")
+    parser.add_argument("--max-pages", type=int, default=20, help="HTTP: max pagination pages (default 20).")
+    parser.add_argument("--api-retries", "--max-retries", type=int, default=2, help="HTTP: retries per GET (default 2).")
     parser.add_argument(
         "--api-session-waves",
         type=int,
@@ -646,26 +646,13 @@ def main():
         rows = fetch_via_direct_api(
             league_id=str(league_id),
             per_page=int(args.per_page),
-            max_pages=min(4, int(args.max_pages)) if args.fail_fast else int(args.max_pages),
-            retries=min(2, int(args.api_retries)) if args.fail_fast else int(args.api_retries),
-            first_page_waves=waves,
-            fail_fast=bool(args.fail_fast),
+            max_pages=int(args.max_pages),
+            retries=min(2, int(args.api_retries)),
+            first_page_waves=1 if args.fail_fast else waves,
+            fail_fast=True,
         )
-
-        if not rows and not args.fail_fast:
-            print("  [NHL] HTTP empty — trying plain requests (prizepools + pickem)...")
-            rows_pp = fetch_via_requests("prizepools", league_id=str(league_id))
-            rows_pk = fetch_via_requests("pickem", league_id=str(league_id))
-            rows = _merge_projection_boards(rows_pp or [], rows_pk or [])
-
-        if not rows and not args.fail_fast:
-            try:
-                rows = fetch_via_playwright()
-            except ImportError:
-                print("\n❌ Playwright not installed:")
-                print("   pip install playwright --break-system-packages")
-                print("   playwright install chromium")
-                sys.exit(1)
+        if not rows:
+            print("  [NHL] HTTP returned no props; plain requests and Playwright stay off")
 
     if not rows:
         print("⚠️  No NHL props found. NHL may not be active on PrizePicks today.")

@@ -467,8 +467,8 @@ def main() -> None:
         help="PrizePicks tennis league_id (default 5). Pass 'auto' to scan candidates.",
     )
     ap.add_argument("--per_page", type=int, default=250)
-    ap.add_argument("--max_pages", type=int, default=10)
-    ap.add_argument("--retries", type=int, default=5)
+    ap.add_argument("--max_pages", type=int, default=20)
+    ap.add_argument("--retries", type=int, default=2)
     ap.add_argument("--min_rows", type=int, default=5)
     ap.add_argument("--min_teams", type=int, default=1)
     ap.add_argument("--replace", action="store_true", help="Do not merge with existing output")
@@ -643,19 +643,18 @@ def main() -> None:
             fetch_kw = {
                 "league_id": use_id,
                 "per_page": args.per_page,
-                "max_pages": min(4, int(args.max_pages)) if fail_fast else args.max_pages,
-                "retries": min(2, int(args.retries)) if fail_fast else args.retries,
+                "max_pages": int(args.max_pages),
+                "retries": min(2, int(args.retries)),
             }
-            if fail_fast:
-                fetch_kw.update(
-                    fail_fast=True,
-                    first_page_waves=1,
-                    forbid_cooldown_threshold=99,
-                    forbid_max_cooldown_windows=0,
-                    inter_page_delay=(0.4, 1.0),
-                    session_jitter=(0.2, 0.8),
-                    wave_gap_seconds=(0.5, 1.0),
-                )
+            fetch_kw.update(
+                fail_fast=True,
+                first_page_waves=1,
+                forbid_cooldown_threshold=99,
+                forbid_max_cooldown_windows=0,
+                inter_page_delay=(0.4, 1.0),
+                session_jitter=(0.2, 0.8),
+                wave_gap_seconds=(0.5, 1.0),
+            )
             data, included = nba.fetch_projections(**fetch_kw)
         except Exception as e:
             if _fallback_to_existing_csv(f"fetch failed ({e})"):

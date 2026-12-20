@@ -68,13 +68,28 @@ function Get-PpManualStep1Spec {
         "NHL" {
             $spec.WorkDir = Join-Path $sports "NHL"
             $spec.ScriptRel = ".\scripts\step1_fetch_prizepicks_nhl.py"
-            $spec.Args = @("--date", $Date, "--output", $csv, "--fail-fast")
+            $spec.Args = @(
+                "--date", $Date,
+                "--output", $csv,
+                "--per-page", "250",
+                "--max-pages", "20",
+                "--api-retries", "2",
+                "--fail-fast"
+            )
         }
         "NHL1P" {
             $spec.WorkDir = Join-Path $sports "NHL"
             $spec.ScriptRel = ".\scripts\step1_fetch_prizepicks_nhl.py"
             $lid = if ($LeagueId) { $LeagueId } else { "227" }
-            $spec.Args = @("--league_id", $lid, "--date", $Date, "--output", $csv, "--fail-fast")
+            $spec.Args = @(
+                "--league_id", $lid,
+                "--date", $Date,
+                "--output", $csv,
+                "--per-page", "250",
+                "--max-pages", "20",
+                "--api-retries", "2",
+                "--fail-fast"
+            )
         }
         { $_ -in @("NBA", "NBA1Q", "NBA1H", "WNBA", "WNBA1Q", "WNBA1H", "NBAP") } {
             $spec.WorkDir = Join-Path $sports "NBA"
@@ -132,17 +147,27 @@ function Get-PpManualStep1Spec {
             $spec.WorkDir = Join-Path $sports "CBB"
             $spec.ScriptRel = ".\scripts\pipeline\step1_pp_cbb_scraper.py"
             $lid = if ($LeagueId) { $LeagueId } elseif ($boardU -eq "WCBB") { "176" } else { "20" }
-            $spec.Args = @("--league_id", $lid, "--out", $csv, "--fail-fast")
+            $spec.Args = @(
+                "--league_id", $lid,
+                "--per_page", "250",
+                "--max_pages", "20",
+                "--retries", "2",
+                "--out", $csv,
+                "--fail-fast"
+            )
         }
         { $_ -in @("CFB", "CFB1H") } {
             $spec.WorkDir = Join-Path $sports "CFB"
             $spec.ScriptRel = ".\scripts\pipeline\step1_pp_cfb_scraper.py"
-            if ($boardU -eq "CFB1H") {
-                $lid = if ($LeagueId) { $LeagueId } else { "184" }
-                $spec.Args = @("--league_id", $lid, "--out", $csv, "--fail-fast")
-            } else {
-                $spec.Args = @("--out", $csv, "--fail-fast")
-            }
+            $lid = if ($LeagueId) { $LeagueId } elseif ($boardU -eq "CFB1H") { "184" } else { "15" }
+            $spec.Args = @(
+                "--league_id", $lid,
+                "--per_page", "250",
+                "--max_pages", "20",
+                "--retries", "2",
+                "--out", $csv,
+                "--fail-fast"
+            )
         }
         "SOCCER" {
             $spec.WorkDir = Join-Path $sports "Soccer"
@@ -161,6 +186,8 @@ function Get-PpManualStep1Spec {
             $spec.ScriptRel = ".\scripts\step1_fetch_prizepicks_tennis.py"
             $spec.Args = @(
                 "--league_id", "5",
+                "--per_page", "250",
+                "--max_pages", "20",
                 "--replace",
                 "--output", $csv,
                 "--retries", "2",
@@ -172,7 +199,15 @@ function Get-PpManualStep1Spec {
             $spec.WorkDir = Join-Path $sports "Golf"
             $spec.ScriptRel = ".\scripts\step1_fetch_prizepicks_golf.py"
             $lid = if ($LeagueId) { $LeagueId } else { "1" }
-            $spec.Args = @("--league_id", $lid, "--replace", "--output", $csv, "--retries", "2", "--fail-fast")
+            $spec.Args = @(
+                "--league_id", $lid,
+                "--per_page", "250",
+                "--max_pages", "20",
+                "--replace",
+                "--output", $csv,
+                "--retries", "2",
+                "--fail-fast"
+            )
         }
         "MLB" {
             $spec.WorkDir = Join-Path $sports "MLB"
