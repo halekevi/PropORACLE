@@ -887,7 +887,9 @@ def main() -> int:
             out_df[c] = ""
     out_df = out_df[OUTPUT_COLS]
     out_df = stamp_fetched_at(out_df, when=pull_ts, overwrite=True)
-    try_archive_lines(out_df, sport="NFL", only_fetched_at=pull_ts)
+    from scripts.line_history_archive import try_archive_by_board
+
+    try_archive_by_board(out_df, fallback="NFL", only_fetched_at=pull_ts)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_df.to_csv(out_path, index=False, encoding="utf-8-sig")
     _log_health(out_df)

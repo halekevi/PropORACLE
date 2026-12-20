@@ -508,7 +508,20 @@ def _archive_nhl_lines(df: pd.DataFrame) -> None:
             pull_ts = str(stamped["fetched_at"].iloc[0])
     except Exception:
         pull_ts = None
-    archive_fresh_board(df, "NHL", pull_ts=pull_ts)
+    sport = "NHL"
+    league_id = ""
+    if df is not None and not df.empty:
+        if "league_id" in df.columns:
+            league_id = str(df["league_id"].iloc[0] or "").strip()
+        for col in ("sport", "league"):
+            if col in df.columns:
+                val = str(df[col].iloc[0] or "").strip().upper()
+                if val:
+                    sport = val
+                    break
+    from scripts.line_history_archive import board_archive_key
+
+    archive_fresh_board(df, board_archive_key(league_id, fallback=sport), pull_ts=pull_ts)
 
 
 def _write_nhl_output(rows: list, out_path: Path, append: bool) -> None:

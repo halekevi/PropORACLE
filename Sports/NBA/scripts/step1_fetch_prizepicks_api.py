@@ -1322,9 +1322,14 @@ def main() -> None:
         _root = Path(__file__).resolve().parents[3]
         if str(_root) not in sys.path:
             sys.path.insert(0, str(_root))
-        from scripts.line_history_archive import try_archive_lines
+        from scripts.line_history_archive import try_archive_by_board
 
-        try_archive_lines(df, sport=_assert_sport, only_fetched_at=pull_ts)
+        try_archive_by_board(
+            df,
+            fallback=_assert_sport,
+            league_id=str(getattr(args, "league_id", "") or "").strip(),
+            only_fetched_at=pull_ts,
+        )
     except Exception as _arch_exc:
         print(f"  [WARN] line_history archive skipped: {_arch_exc}")
     print(f"\n✅ Saved → {args.output}")

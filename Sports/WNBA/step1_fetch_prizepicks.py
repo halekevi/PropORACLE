@@ -1364,9 +1364,14 @@ def main():
         _root = Path(__file__).resolve().parents[2]
         if str(_root) not in sys.path:
             sys.path.insert(0, str(_root))
-        from scripts.line_history_archive import try_archive_lines
+        from scripts.line_history_archive import try_archive_by_board
         pull_ts = str(df["fetched_at"].iloc[0]) if len(df) else ""
-        try_archive_lines(df, sport=sport_tag, only_fetched_at=pull_ts)
+        try_archive_by_board(
+            df,
+            fallback=sport_tag,
+            league_id=str(getattr(args, "league_id", "") or "").strip(),
+            only_fetched_at=pull_ts,
+        )
     except Exception as _arch_exc:
         print(f"  [WARN] line_history archive skipped: {_arch_exc}")
     # Snapshots are full-game WNBA only (period boards skip dated snapshot clutter).

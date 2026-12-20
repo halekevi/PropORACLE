@@ -122,6 +122,19 @@ def _pick(raw: object) -> str:
     return str(raw or "").strip()
 
 
+def board_archive_key(league_id: object = "", fallback: str = "") -> str:
+    """Archive key is the PrizePicks board, never the parent sport family."""
+    from utils.pp_boards import board_by_id, board_by_league_id
+
+    board = board_by_league_id(league_id)
+    if board is not None:
+        return board.board
+    named = board_by_id(fallback)
+    if named is not None:
+        return named.board
+    return str(fallback or "").strip().upper()
+
+
 def _num(raw: object) -> float | None:
     try:
         if raw is None or str(raw).strip() == "":
@@ -280,6 +293,14 @@ def diff_snapshots(prev: list[dict], curr: list[dict]) -> list[dict]:
             and _pick_key(r, prefer_game_id=prefer_game_id) not in prev_pick
         ]
         if alts:
+            # Prefer the replacement that kept the same number, then one whose
+            # line also moved. A Standard→Goblin cut still carries both lines.
+            alts.sort(
+                key=lambda r: (
+                    0 if _line_token(r) == _line_token(then) else 1,
+                    _line_token(r),
+                )
+            )
             now = alts[0]
             emit("cut", then, now)
             seen_curr.add(_pick_key(now, prefer_game_id=prefer_game_id))
@@ -322,7 +343,7 @@ def _ensure_partial(conn: sqlite3.Connection) -> None:
 
 
 def _prev_clock(conn: sqlite3.Connection, sport: str, current_ts: str) -> str | None:
-    """Latest earlier full pull; partial pulls are stored but never a diff baseline."""
+    """Latest earlier full pull; partial pulls are stored but never a disappeared baseline."""
     _ensure_partial(conn)
     row = conn.execute(
         """
@@ -334,6 +355,70 @@ def _prev_clock(conn: sqlite3.Connection, sport: str, current_ts: str) -> str | 
     ).fetchone()
     ts = (row[0] if row else None) or ""
     return ts or None
+
+
+def _latest_clock(conn: sqlite3.Connection, sport: str, current_ts: str) -> str | None:
+    """Immediately previous pull of this board, including a partial one."""
+    row = conn.execute(
+        """
+        SELECT MAX(fetched_at) FROM line_history
+        WHERE sport = ? AND fetched_at < ? AND fetched_at IS NOT NULL AND fetched_at != ''
+        """,
+        (sport, current_ts),
+    ).fetchone()
+    ts = (row[0] if row else None) or ""
+    return ts or None
+
+
+def _scope_dates(rows: list[dict], dates: set[str]) -> list[dict]:
+    """Keep rows for the slate dates in this pull. Other dates are a different board window."""
+    if not dates:
+        return rows
+    return [r for r in rows if not r.get("game_date") or r.get("game_date") in dates]
+
+
+def _clock_for_dates(
+    conn: sqlite3.Connection,
+    sport: str,
+    current_ts: str,
+    dates: set[str],
+    *,
+    full_only: bool,
+) -> str | None:
+    """Newest earlier clock that still has rows for these game dates."""
+    tables = {
+        str(r[0])
+        for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")
+    }
+    if "line_history" not in tables:
+        return None
+    _ensure_partial(conn)
+    partials = {
+        str(r[0])
+        for r in conn.execute(
+            "SELECT fetched_at FROM line_partial_snapshots WHERE sport = ?",
+            (sport,),
+        )
+    }
+    clocks = [
+        str(r[0])
+        for r in conn.execute(
+            """
+            SELECT DISTINCT fetched_at FROM line_history
+            WHERE sport = ? AND fetched_at < ? AND fetched_at IS NOT NULL AND fetched_at != ''
+            ORDER BY fetched_at DESC
+            """,
+            (sport, current_ts),
+        )
+        if r[0]
+    ]
+    for ts in clocks:
+        if full_only and ts in partials:
+            continue
+        snap = _scope_dates(load_snapshot(conn, sport, ts), dates)
+        if snap:
+            return ts
+    return None
 
 
 def load_snapshot(conn: sqlite3.Connection, sport: str, fetched_at: str) -> list[dict]:
@@ -400,11 +485,38 @@ def write_events(
     return dict(counts)
 
 
+def _write_pull_events(
+    conn: sqlite3.Connection,
+    sport: str,
+    current: list[dict],
+    pull_ts: str,
+    *,
+    prev_any_rows: list[dict],
+    prev_full_rows: list[dict],
+    prev_any_ts: str,
+    prev_full_ts: str,
+    partial: bool,
+) -> dict[str, int]:
+    """Moves and pick cuts vs the previous fetch; disappeared vs the last full fetch."""
+    if not current or not prev_any_rows:
+        return {}
+    events = diff_snapshots(prev_any_rows, current)
+    if partial:
+        events = [ev for ev in events if ev.get("event") != "disappeared"]
+    elif prev_full_ts and prev_full_ts != prev_any_ts and prev_full_rows:
+        full_events = diff_snapshots(prev_full_rows, current)
+        events = [ev for ev in events if ev.get("event") != "disappeared"]
+        events.extend(ev for ev in full_events if ev.get("event") == "disappeared")
+    return write_events(conn, sport, pull_ts, events)
+
+
 def record_events_for_pull(
     conn: sqlite3.Connection,
     sport: str,
     current: list[dict],
     pull_ts: str,
+    *,
+    include_disappeared: bool = True,
 ) -> dict[str, int]:
     prev_ts = _prev_clock(conn, sport, pull_ts)
     if not prev_ts or not current:
@@ -413,6 +525,8 @@ def record_events_for_pull(
     if not prev:
         return {}
     events = diff_snapshots(prev, current)
+    if not include_disappeared:
+        events = [ev for ev in events if ev.get("event") != "disappeared"]
     return write_events(conn, sport, pull_ts, events)
 
 
@@ -448,8 +562,24 @@ def archive_lines(
     # instead of failing after sqlite's 5s default (11-24 1AM kept only SOCCER).
     with sqlite3.connect(ARCHIVE_DB, timeout=_LOCK_WAIT_SEC) as conn:
         _ensure_columns(conn, _EXTRA_COLS)
-        prev_ts = _prev_clock(conn, sport_u, pull_ts)
-        prev_n = _snapshot_count(conn, sport_u, prev_ts) if prev_ts else 0
+        current_dates = {r["game_date"] for r in current if r.get("game_date")}
+        prev_full_ts = _clock_for_dates(
+            conn, sport_u, pull_ts, current_dates, full_only=True
+        )
+        prev_any_ts = _clock_for_dates(
+            conn, sport_u, pull_ts, current_dates, full_only=False
+        )
+        prev_full_rows = (
+            _scope_dates(load_snapshot(conn, sport_u, prev_full_ts), current_dates)
+            if prev_full_ts
+            else []
+        )
+        prev_any_rows = (
+            _scope_dates(load_snapshot(conn, sport_u, prev_any_ts), current_dates)
+            if prev_any_ts
+            else []
+        )
+        prev_n = len(prev_full_rows)
         partial = bool(prev_n and len(current) < _PARTIAL_FLOOR * prev_n)
         table_cols = {
             r[1] for r in conn.execute("PRAGMA table_info(line_history)").fetchall()
@@ -473,7 +603,8 @@ def archive_lines(
             except sqlite3.OperationalError:
                 pass
         if partial:
-            # Stored for early-vs-late history; no line_events, and later pulls diff past it.
+            # Keep the snapshot out of the disappeared baseline, but still record
+            # line moves and Standard/Goblin/Demon cuts for props on both pulls.
             conn.execute(
                 "INSERT OR REPLACE INTO line_partial_snapshots (sport, fetched_at, rows, prev_rows) "
                 "VALUES (?, ?, ?, ?)",
@@ -482,12 +613,46 @@ def archive_lines(
             print(
                 f"  [line_events] {sport_u} fresh rows={len(current)} "
                 f"below {int(_PARTIAL_FLOOR * 100)}% of previous {prev_n} — "
-                "snapshot stored, diff skipped"
+                "moves and pick cuts kept, disappeared skipped"
             )
-        else:
-            counts = record_events_for_pull(conn, sport_u, current, pull_ts)
+        counts = _write_pull_events(
+            conn,
+            sport_u,
+            current,
+            pull_ts,
+            prev_any_rows=prev_any_rows,
+            prev_full_rows=prev_full_rows,
+            prev_any_ts=prev_any_ts or "",
+            prev_full_ts=prev_full_ts or "",
+            partial=partial,
+        )
         conn.commit()
     return counts
+
+
+def try_archive_by_board(
+    df: pd.DataFrame,
+    *,
+    fallback: str,
+    league_id: object = "",
+    only_fetched_at: str | None = None,
+) -> None:
+    """Archive under the PrizePicks board. Split a mixed frame by league_id when present."""
+    if df is None or df.empty:
+        return
+    if "league_id" in df.columns and df["league_id"].astype(str).str.strip().ne("").any():
+        for lid, part in df.groupby(df["league_id"].astype(str).str.strip()):
+            try_archive_lines(
+                part,
+                sport=board_archive_key(lid, fallback=fallback),
+                only_fetched_at=only_fetched_at,
+            )
+        return
+    try_archive_lines(
+        df,
+        sport=board_archive_key(league_id, fallback=fallback),
+        only_fetched_at=only_fetched_at,
+    )
 
 
 def archive_fresh_board(df: pd.DataFrame, sport: str, *, pull_ts: str | None = None) -> None:
@@ -602,10 +767,28 @@ def backfill_events(*, since: str = "", sports: list[str] | None = None) -> None
                 )
                 if r[0] and (not since or str(r[0]) >= since)
             ]
+            _ensure_partial(conn)
+            partials = {
+                str(r[0])
+                for r in conn.execute(
+                    "SELECT fetched_at FROM line_partial_snapshots WHERE sport = ?",
+                    (sport,),
+                )
+            }
             for prev_ts, curr_ts in zip(clocks, clocks[1:]):
                 prev = load_snapshot(conn, sport, prev_ts)
                 curr = load_snapshot(conn, sport, curr_ts)
-                events = diff_snapshots(prev, curr)
+                dates = {r["game_date"] for r in curr if r.get("game_date")}
+                prev_scoped = _scope_dates(prev, dates)
+                curr_scoped = _scope_dates(curr, dates) if dates else curr
+                if not prev_scoped or not curr_scoped:
+                    write_events(conn, sport, curr_ts, [])
+                    continue
+                events = diff_snapshots(prev_scoped, curr_scoped)
+                if curr_ts in partials or (
+                    len(prev_scoped) and len(curr_scoped) < _PARTIAL_FLOOR * len(prev_scoped)
+                ):
+                    events = [ev for ev in events if ev.get("event") != "disappeared"]
                 write_events(conn, sport, curr_ts, events)
                 n_pairs += 1
                 n_events += len(events)

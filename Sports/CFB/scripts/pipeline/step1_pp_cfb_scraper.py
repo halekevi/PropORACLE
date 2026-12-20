@@ -410,7 +410,13 @@ def main():
     from utils.pick_type_persist import assert_pick_type_persisted
 
     assert_pick_type_persisted(args.out, sport="CFB")
-    try_archive_lines(df, sport="CFB", only_fetched_at=pull_ts)
+    from scripts.line_history_archive import board_archive_key
+
+    try_archive_lines(
+        df,
+        sport=board_archive_key(args.league_id, fallback="CFB"),
+        only_fetched_at=pull_ts,
+    )
     print(f"✅ Saved CSV → {args.out} | rows={len(df)} | unique proj_id={df['proj_id'].nunique()}")
 
     if "pp_opp_team" in df.columns:

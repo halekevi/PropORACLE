@@ -480,7 +480,9 @@ def main() -> None:
     from utils.pick_type_persist import assert_pick_type_persisted
 
     assert_pick_type_persisted(out_path, sport="Golf")
-    archive_sport = "EUROGOLF" if str(use_id) == "131" else "GOLF"
+    from scripts.line_history_archive import board_archive_key
+
+    archive_sport = board_archive_key(use_id, fallback="EUROGOLF" if str(use_id) == "131" else "GOLF")
     try_archive_lines(df, sport=archive_sport, only_fetched_at=pull_ts)
     print(f"[Golf step1] Saved → {out_path}")
     print("[Golf step1] BOARD_OK")

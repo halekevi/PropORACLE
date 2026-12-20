@@ -27,17 +27,26 @@ from utils.bet_windows import (  # noqa: E402
 )
 from utils.pp_fetch_stamp import now_et_iso, stamp_fetched_at  # noqa: E402
 
-STEP1_FILES: tuple[tuple[str, str], ...] = (
-    ("WNBA", "wnba/step1_wnba_props.csv"),
-    ("MLB", "mlb/step1_mlb_props.csv"),
-    ("SOCCER", "soccer/step1_soccer_props.csv"),
-    ("TENNIS", "tennis/step1_tennis_props.csv"),
-    ("NFL", "nfl/step1_pp_props_today.csv"),
-    ("NBA", "nba/step1_pp_props_today.csv"),
-    ("NHL", "nhl/step1_nhl_props.csv"),
-    ("CFB", "cfb/step1_cfb.csv"),
-    ("CBB", "cbb/step1_cbb_props.csv"),
-)
+def _step1_files() -> tuple[tuple[str, str], ...]:
+    """Board-keyed step1 paths. Stamp must not fold period boards into the parent sport."""
+    from utils.pp_boards import BOARDS
+
+    rows: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for board in BOARDS:
+        rel = board.output_csv().replace("outputs/<date>/", "").replace("\\", "/")
+        item = (board.board, rel)
+        if item not in seen:
+            rows.append(item)
+            seen.add(item)
+    # Older CBB pulls wrote this name; keep the backup archive able to find it.
+    legacy = ("CBB", "cbb/step1_cbb_props.csv")
+    if legacy not in seen:
+        rows.append(legacy)
+    return tuple(rows)
+
+
+STEP1_FILES: tuple[tuple[str, str], ...] = _step1_files()
 
 
 def archive_missing_step1s(date: str) -> int:

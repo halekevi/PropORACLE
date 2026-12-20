@@ -400,7 +400,13 @@ def main():
 
     sport_tag = "WCBB" if int(args.league_id) in {176, 272} else "CBB"
     assert_pick_type_persisted(args.out, sport=sport_tag)
-    try_archive_lines(df, sport=sport_tag, only_fetched_at=pull_ts)
+    from scripts.line_history_archive import board_archive_key
+
+    try_archive_lines(
+        df,
+        sport=board_archive_key(args.league_id, fallback=sport_tag),
+        only_fetched_at=pull_ts,
+    )
     print(f"✅ Saved CSV → {args.out} | rows={len(df)} | unique proj_id={df['proj_id'].nunique()}")
 
     if "pp_opp_team" in df.columns:

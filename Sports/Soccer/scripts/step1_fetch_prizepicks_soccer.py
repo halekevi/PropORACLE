@@ -675,7 +675,13 @@ def main():
         include_tomorrow=bool(args.include_tomorrow),
         allow_nearest_future=bool(args.allow_nearest_future),
     )
-    archive_fresh_board(fresh_filtered, "SOCCER", pull_ts=pull_ts)
+    from scripts.line_history_archive import board_archive_key
+
+    archive_fresh_board(
+        fresh_filtered,
+        board_archive_key(primary_id, fallback="SOCCER"),
+        pull_ts=pull_ts,
+    )
 
     if len(df) == 0:
         print(no_props_log_line("Soccer", str(args.date).strip()))
