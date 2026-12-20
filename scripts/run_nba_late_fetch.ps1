@@ -829,6 +829,47 @@ function Stop-LateFetchIfPpBlocked {
     return $true
 }
 
+# One sequential HTTP pass, same commands as the manual fetches. Later blocks
+# score and rebuild from the CSVs this pass writes.
+$script:LateFetchHttpPrefetched = $false
+$ppHttp = Join-Path $Root "scripts\run_scheduled_pp_http.ps1"
+if (Test-Path -LiteralPath $ppHttp) {
+    $lateWindow = "$($env:PROPORACLE_BET_WINDOW)".Trim()
+    if (-not $lateWindow) { $lateWindow = "$($env:PROPORACLE_SOFT_PULL_WINDOW)".Trim() }
+    if (-not $lateWindow) { $lateWindow = "$RunLabel".Trim() }
+    Write-Host "[LATE_FETCH] sequential PrizePicks HTTP -- same commands as the manual fetches" -ForegroundColor Cyan
+    $lateHttpArgs = @("-NoProfile", "-File", $ppHttp, "-Date", $PipeDate, "-Window", $lateWindow, "-KeepQueue")
+    if ($script:RefillOnly) { $lateHttpArgs += "-RefillOnly" }
+    & pwsh @lateHttpArgs
+    if ($LASTEXITCODE -eq 0 -or $LASTEXITCODE -eq 2) {
+        $script:LateFetchHttpPrefetched = $true
+    }
+    if ($LASTEXITCODE -eq 2) {
+        [void](Stop-LateFetchIfPpBlocked -AfterLabel "sequential HTTP")
+    }
+} else {
+    Write-Host "[LATE_FETCH] WARN: missing $ppHttp -- falling back to per-sport HTTP" -ForegroundColor Yellow
+}
+
+function Test-LateFetchHttpPrefetched {
+    return [bool]$script:LateFetchHttpPrefetched
+}
+
+function Get-LateFetchPrefetchExit {
+    param([string]$Step1Path)
+    if ((Get-CsvDataRowCount -CsvPath $Step1Path) -gt 0) { return 0 }
+    $statusPath = Join-Path (Split-Path -Parent $Step1Path) "step1_fetch_status.json"
+    if (Test-Path -LiteralPath $statusPath) {
+        try {
+            $st = Get-Content -LiteralPath $statusPath -Raw -Encoding utf8 | ConvertFrom-Json
+            if ("$($st.status)".Trim().ToLowerInvariant() -in @("failed", "blocked") -or [bool]$st.blocked) {
+                return 1
+            }
+        } catch { }
+    }
+    return 0
+}
+
 # NHL -- append
 if ($NHLOffSeason) {
     Write-Host "[LATE_FETCH] Skipping NHL fetch (off-season until $NHL_SEASON_RESUME)" -ForegroundColor DarkGray
@@ -844,7 +885,12 @@ else {
         "--append", "--date", "$PipeDate", "--output", $nhlStep1,
         "--max-retries", "$MaxRetries"
     )
-    $nhlExit = Invoke-LateFetchHttpThenCdp -Label "NHL step1" -HttpArgs $nhlArgs -WorkingDirectory $NHLDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+    if (Test-LateFetchHttpPrefetched) {
+        Write-Host "[LATE_FETCH] NHL HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
+        $nhlExit = Get-LateFetchPrefetchExit -Step1Path $nhlStep1
+    } else {
+        $nhlExit = Invoke-LateFetchHttpThenCdp -Label "NHL step1" -HttpArgs $nhlArgs -WorkingDirectory $NHLDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+    }
     [void](Stop-LateFetchIfPpBlocked -AfterLabel "NHL")
     $nhlRows = Get-CsvDataRowCount -CsvPath $nhlStep1
     if ($nhlExit -ne 0) {
@@ -870,7 +916,12 @@ $soccerArgs = @(
     "--append", "--date", "$PipeDate", "--output", $soccerStep1,
     "--max-retries", "$MaxRetries", "--include-tomorrow"
 )
-$soccerExit = Invoke-LateFetchHttpThenCdp -Label "Soccer step1" -HttpArgs $soccerArgs -WorkingDirectory $SoccerDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+if (Test-LateFetchHttpPrefetched) {
+    Write-Host "[LATE_FETCH] Soccer HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
+    $soccerExit = Get-LateFetchPrefetchExit -Step1Path $soccerStep1
+} else {
+    $soccerExit = Invoke-LateFetchHttpThenCdp -Label "Soccer step1" -HttpArgs $soccerArgs -WorkingDirectory $SoccerDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+}
 [void](Stop-LateFetchIfPpBlocked -AfterLabel "Soccer")
 $soccerFailed = ($soccerExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $soccerStep1) -eq 0)
 if ($soccerFailed) {
@@ -916,7 +967,12 @@ else {
     if ("$($env:PROPORACLE_NBA_STEP1_TIMEOUT_SEC)".Trim() -match '^\d+$') {
         $nbaCdpTimeout = [Math]::Max(60, [int]$Matches[0])
     }
-    $nbaExit = Invoke-LateFetchHttpThenCdp -Label "NBA step1" -HttpArgs $nbaArgs -WorkingDirectory $NBADir -HttpTimeoutSec $nbaHttpTimeout -CdpTimeoutSec $nbaCdpTimeout -CdpUrl $CdpUrl
+    if (Test-LateFetchHttpPrefetched) {
+        Write-Host "[LATE_FETCH] NBA HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
+        $nbaExit = Get-LateFetchPrefetchExit -Step1Path $nbaStep1
+    } else {
+        $nbaExit = Invoke-LateFetchHttpThenCdp -Label "NBA step1" -HttpArgs $nbaArgs -WorkingDirectory $NBADir -HttpTimeoutSec $nbaHttpTimeout -CdpTimeoutSec $nbaCdpTimeout -CdpUrl $CdpUrl
+    }
     [void](Stop-LateFetchIfPpBlocked -AfterLabel "NBA")
     if ($nbaExit -ne 0) {
         [void](Resolve-Step1MorningFallback -Sport "NBA" -Step1Path $nbaStep1 -MaxRetries $MaxRetries -FetchFailed $true -Reason "fetch")
@@ -942,7 +998,12 @@ else {
         $wnbaArgs = @("-NoProfile", "-File", $wnbaPs1, "-Date", $PipeDate, "-Step1Only", "-Max403Retries", "$MaxRetries")
         if ($Quiet403) { $wnbaArgs += "-Quiet403" }
         $wnbaTimeout = 240
-        $wnbaExit = Invoke-TimedCommand -Label "WNBA step1" -FilePath "pwsh" -ArgumentList $wnbaArgs -WorkingDirectory $Root -TimeoutSec $wnbaTimeout
+        if (Test-LateFetchHttpPrefetched) {
+            Write-Host "[LATE_FETCH] WNBA HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
+            $wnbaExit = Get-LateFetchPrefetchExit -Step1Path $wnbaStep1
+        } else {
+            $wnbaExit = Invoke-TimedCommand -Label "WNBA step1" -FilePath "pwsh" -ArgumentList $wnbaArgs -WorkingDirectory $Root -TimeoutSec $wnbaTimeout
+        }
         $wnbaRows = Get-CsvDataRowCount -CsvPath $wnbaStep1
         if ($wnbaExit -eq 0 -and $wnbaRows -eq 0) {
             Write-Host "[LATE_FETCH] WNBA: no games on $PipeDate (playoff board can be a later day) -- not a failure" -ForegroundColor DarkGray
@@ -970,7 +1031,12 @@ $tennisArgs = @(
     "--retries", "$MaxRetries",
     "--replace"
 )
-$tennisExit = Invoke-LateFetchHttpThenCdp -Label "Tennis step1" -HttpArgs $tennisArgs -WorkingDirectory $TennisDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+if (Test-LateFetchHttpPrefetched) {
+    Write-Host "[LATE_FETCH] Tennis HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
+    $tennisExit = Get-LateFetchPrefetchExit -Step1Path $tennisStep1
+} else {
+    $tennisExit = Invoke-LateFetchHttpThenCdp -Label "Tennis step1" -HttpArgs $tennisArgs -WorkingDirectory $TennisDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+}
 [void](Stop-LateFetchIfPpBlocked -AfterLabel "Tennis")
 $tennisFailed = ($tennisExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $tennisStep1) -eq 0)
 if ($tennisFailed) {
@@ -1003,7 +1069,12 @@ foreach ($golfBoard in @(
         "--retries", "$MaxRetries",
         "--replace"
     )
-    $golfExit = Invoke-LateFetchHttpThenCdp -Label "$gLabel step1" -HttpArgs $golfArgs -WorkingDirectory $GolfDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+    if (Test-LateFetchHttpPrefetched) {
+        Write-Host "[LATE_FETCH] $gLabel HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
+        $golfExit = Get-LateFetchPrefetchExit -Step1Path $golfStep1
+    } else {
+        $golfExit = Invoke-LateFetchHttpThenCdp -Label "$gLabel step1" -HttpArgs $golfArgs -WorkingDirectory $GolfDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+    }
     [void](Stop-LateFetchIfPpBlocked -AfterLabel $gLabel)
     $golfFailed = ($golfExit -ne 0)
     if ($golfFailed) {
@@ -1043,7 +1114,12 @@ else {
     $nflMonth = 0
     try { $nflMonth = [int]("$PipeDate".Substring(5, 2)) } catch { $nflMonth = 0 }
     if ($nflMonth -notin @(7, 8)) { $nflArgs += "--no-preseason" }
-    $nflExit = Invoke-LateFetchHttpThenCdp -Label "NFL step1" -HttpArgs $nflArgs -WorkingDirectory $NFLDir -HttpTimeoutSec 300 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+    if (Test-LateFetchHttpPrefetched) {
+        Write-Host "[LATE_FETCH] NFL HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
+        $nflExit = Get-LateFetchPrefetchExit -Step1Path $nflStep1
+    } else {
+        $nflExit = Invoke-LateFetchHttpThenCdp -Label "NFL step1" -HttpArgs $nflArgs -WorkingDirectory $NFLDir -HttpTimeoutSec 300 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+    }
     [void](Stop-LateFetchIfPpBlocked -AfterLabel "NFL")
     $nflFailed = ($nflExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $nflStep1) -eq 0)
     if ($nflFailed) {
@@ -1068,10 +1144,12 @@ else {
         $lid = [string]$period.LeagueId
         Write-Host "[LATE_FETCH] Fetching $($tag.ToUpper()) (league_id=$lid)..."
         if (Test-Path -LiteralPath $nflPs1) {
-            $pExit = Invoke-TimedCommand -Label "$($tag.ToUpper()) pipeline" -FilePath "pwsh" -ArgumentList @(
+            $pArgsNfl = @(
                 "-NoProfile", "-File", $nflPs1,
                 "-Date", $PipeDate, "-PeriodTag", $tag, "-LeagueId", $lid
-            ) -WorkingDirectory $Root -TimeoutSec 1800
+            )
+            if (Test-LateFetchHttpPrefetched) { $pArgsNfl += "-SkipFetch" }
+            $pExit = Invoke-TimedCommand -Label "$($tag.ToUpper()) pipeline" -FilePath "pwsh" -ArgumentList $pArgsNfl -WorkingDirectory $Root -TimeoutSec 1800
             if ($pExit -ne 0) {
                 Write-Host "[LATE_FETCH] WARNING: $($tag.ToUpper()) pipeline exit $pExit" -ForegroundColor Yellow
             }
@@ -1083,7 +1161,9 @@ else {
                 "--output", $pStep1, "--date", "$PipeDate", "--replace", "--horizon-days", "7",
                 "--league_id", $lid, "--no-preseason", "--no-season"
             )
-            [void](Invoke-LateFetchHttpThenCdp -Label "$($tag.ToUpper()) step1" -HttpArgs $pArgs -WorkingDirectory $NFLDir -HttpTimeoutSec 300 -CdpTimeoutSec 240 -CdpUrl $CdpUrl)
+            if (-not (Test-LateFetchHttpPrefetched)) {
+                [void](Invoke-LateFetchHttpThenCdp -Label "$($tag.ToUpper()) step1" -HttpArgs $pArgs -WorkingDirectory $NFLDir -HttpTimeoutSec 300 -CdpTimeoutSec 240 -CdpUrl $CdpUrl)
+            }
         }
     }
     }
@@ -1113,7 +1193,12 @@ else {
             "-3.14", ".\scripts\pipeline\step1_pp_cbb_scraper.py",
             "--league_id", $lid, "--out", $step1
         )
-        $cbbExit = Invoke-LateFetchHttpThenCdp -Label "$label step1" -HttpArgs $cbbArgs -WorkingDirectory $CBBDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+        if (Test-LateFetchHttpPrefetched) {
+            Write-Host "[LATE_FETCH] $label HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
+            $cbbExit = Get-LateFetchPrefetchExit -Step1Path $step1
+        } else {
+            $cbbExit = Invoke-LateFetchHttpThenCdp -Label "$label step1" -HttpArgs $cbbArgs -WorkingDirectory $CBBDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+        }
         [void](Stop-LateFetchIfPpBlocked -AfterLabel $label)
         if (($cbbExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $step1) -eq 0)) {
             Write-Host "[LATE_FETCH] WARNING: $label step1 empty/failed (exit $cbbExit)" -ForegroundColor Yellow
@@ -1155,11 +1240,16 @@ else {
     # never burn Chrome after DataDome already stamped the session.
     Write-Host "[LATE_FETCH] CFB: HTTP prizepools first; CDP pickem only if not blocked" -ForegroundColor DarkGray
     $cfbTimeout = 150
-    $cfbExit = Invoke-TimedCommand -Label "CFB step1" -FilePath "py" -ArgumentList $cfbArgs -WorkingDirectory $CFBDir -TimeoutSec $cfbTimeout
+    if (Test-LateFetchHttpPrefetched) {
+        Write-Host "[LATE_FETCH] CFB HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
+        $cfbExit = Get-LateFetchPrefetchExit -Step1Path $cfbStep1
+    } else {
+        $cfbExit = Invoke-TimedCommand -Label "CFB step1" -FilePath "py" -ArgumentList $cfbArgs -WorkingDirectory $CFBDir -TimeoutSec $cfbTimeout
+    }
     [void](Stop-LateFetchIfPpBlocked -AfterLabel "CFB-HTTP")
     $cfbFailed = ($cfbExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $cfbStep1) -eq 0)
     # Successful empty HTTP is no slate, not a CDP fallback.
-    if (($cfbExit -ne 0) -and -not (Test-PrizePicksFetchBlockedNow)) {
+    if ((-not (Test-LateFetchHttpPrefetched)) -and ($cfbExit -ne 0) -and -not (Test-PrizePicksFetchBlockedNow)) {
         if ((Get-Command Test-PrizePicksDeferCdp -ErrorAction SilentlyContinue) -and (Test-PrizePicksDeferCdp)) {
             Add-PrizePicksDeferredCdp -Kind "late" -SportLabel "CFB" -WorkDir $CFBDir `
                 -ScriptRel ".\scripts\pipeline\step1_pp_cfb_scraper.py" `
@@ -1197,7 +1287,12 @@ else {
         "--league_id", "184",
         "--out", $cfb1hStep1
     )
-    $cfb1hExit = Invoke-TimedCommand -Label "CFB1H step1" -FilePath "py" -ArgumentList $cfb1hArgs -WorkingDirectory $CFBDir -TimeoutSec 150
+    if (Test-LateFetchHttpPrefetched) {
+        Write-Host "[LATE_FETCH] CFB1H HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
+        $cfb1hExit = Get-LateFetchPrefetchExit -Step1Path $cfb1hStep1
+    } else {
+        $cfb1hExit = Invoke-TimedCommand -Label "CFB1H step1" -FilePath "py" -ArgumentList $cfb1hArgs -WorkingDirectory $CFBDir -TimeoutSec 150
+    }
     if (($cfb1hExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $cfb1hStep1) -eq 0)) {
         Write-Host "[LATE_FETCH] WARNING: CFB1H step1 empty/failed (exit $cfb1hExit)" -ForegroundColor Yellow
     } else {
@@ -1299,7 +1394,12 @@ else {
         "--api-403-cooldown-jitter-max", "40",
         "--append"
     )
-    $mlbExit = Invoke-LateFetchHttpThenCdp -Label "MLB step1" -HttpArgs $mlbArgs -WorkingDirectory $MLBDir -HttpTimeoutSec 240 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+    if (Test-LateFetchHttpPrefetched) {
+        Write-Host "[LATE_FETCH] MLB HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
+        $mlbExit = Get-LateFetchPrefetchExit -Step1Path $mlbStep1
+    } else {
+        $mlbExit = Invoke-LateFetchHttpThenCdp -Label "MLB step1" -HttpArgs $mlbArgs -WorkingDirectory $MLBDir -HttpTimeoutSec 240 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+    }
     [void](Stop-LateFetchIfPpBlocked -AfterLabel "MLB")
     if ($mlbExit -ne 0) {
         $mlbRows = Get-CsvDataRowCount -CsvPath $mlbStep1
@@ -1329,7 +1429,12 @@ if (-not $NHLOffSeason) {
         "--date", "$PipeDate",
         "--output", $nhl1pStep1
     )
-    $nhl1pExit = Invoke-LateFetchHttpThenCdp -Label "NHL1P step1" -HttpArgs $nhl1pArgs -WorkingDirectory $NHLDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+    if (Test-LateFetchHttpPrefetched) {
+        Write-Host "[LATE_FETCH] NHL1P HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
+        $nhl1pExit = Get-LateFetchPrefetchExit -Step1Path $nhl1pStep1
+    } else {
+        $nhl1pExit = Invoke-LateFetchHttpThenCdp -Label "NHL1P step1" -HttpArgs $nhl1pArgs -WorkingDirectory $NHLDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+    }
     [void](Stop-LateFetchIfPpBlocked -AfterLabel "NHL1P")
     if (($nhl1pExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $nhl1pStep1) -eq 0)) {
         Write-Host "[LATE_FETCH] WARNING: NHL1P step1 empty/failed (exit $nhl1pExit)" -ForegroundColor Yellow
@@ -1376,7 +1481,12 @@ if (-not $NBAOffSeason -and -not $skipNbaPeriodsThisRun) {
             "--date", $PipeDate,
             "--output", $periodStep1
         )
-        $periodExit = Invoke-LateFetchHttpThenCdp -Label "$($period.Tag) step1" -HttpArgs $periodArgs -WorkingDirectory $NBADir -HttpTimeoutSec 300 -CdpTimeoutSec 600 -CdpUrl $CdpUrl
+        if (Test-LateFetchHttpPrefetched) {
+            Write-Host "[LATE_FETCH] $($period.Tag) HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
+            $periodExit = Get-LateFetchPrefetchExit -Step1Path $periodStep1
+        } else {
+            $periodExit = Invoke-LateFetchHttpThenCdp -Label "$($period.Tag) step1" -HttpArgs $periodArgs -WorkingDirectory $NBADir -HttpTimeoutSec 300 -CdpTimeoutSec 600 -CdpUrl $CdpUrl
+        }
         [void](Stop-LateFetchIfPpBlocked -AfterLabel $period.Tag)
         $periodRows = Get-CsvDataRowCount -CsvPath $periodStep1
         if ($periodExit -ne 0) {

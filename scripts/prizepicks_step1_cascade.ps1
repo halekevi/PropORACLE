@@ -10,6 +10,10 @@ $script:PpFetchStaggerPs1 = Join-Path $PSScriptRoot "pp_fetch_stagger.ps1"
 if ((Test-Path -LiteralPath $script:PpFetchStaggerPs1) -and -not (Get-Command Enter-PropOraclePpFetchSlot -ErrorAction SilentlyContinue)) {
     . $script:PpFetchStaggerPs1
 }
+$script:PpManualStep1Ps1 = Join-Path $PSScriptRoot "pp_manual_step1.ps1"
+if ((Test-Path -LiteralPath $script:PpManualStep1Ps1) -and -not (Get-Command Get-PpManualStep1Args -ErrorAction SilentlyContinue)) {
+    . $script:PpManualStep1Ps1
+}
 
 function Add-PropOracleStepTiming {
     param(
@@ -240,7 +244,15 @@ function Invoke-PrizePicksStep1Timed {
         try { $proc.Kill() } catch { }
         try { [void]$proc.WaitForExit(5000) } catch { }
         $script:PrizePicksLastStep1Exit = 124
-        return @("TIMEOUT after ${TimeoutSec}s -- killed hung step1 process tree")
+        $stdout = ""
+        $stderr = ""
+        try { $stdout = [string]$outTask.Result } catch { }
+        try { $stderr = [string]$errTask.Result } catch { }
+        $lines = @()
+        if ($stdout) { $lines += @($stdout -split "`r?`n") }
+        if ($stderr) { $lines += @($stderr -split "`r?`n") }
+        $lines += "TIMEOUT after ${TimeoutSec}s -- killed hung step1 process tree"
+        return @($lines | Where-Object { $_ -ne $null })
     }
     $stdout = ""
     $stderr = ""
@@ -656,7 +668,7 @@ function Read-PrizePicksDeferredCdpQueue {
         if (-not "$line".Trim()) { continue }
         try { [void]$out.Add(($line | ConvertFrom-Json)) } catch { }
     }
-    return @($out)
+    return @($out.ToArray())
 }
 
 function Start-PrizePicksChromeForDeferredCdp {
@@ -847,11 +859,13 @@ function Invoke-PrizePicksStep1Cascade {
         $base = @($HttpArgs | Where-Object { $_ -notin @("--fail-fast", "--fail-fast-403") })
         $http = @($HttpArgs)
         $nbaFamily = $SportLabel -in @("NBA", "NBA1H", "NBA1Q")
-        # NBA fail-fast caps pagination at 4 pages (~1k rows). A full slate is
-        # one 3k page today, but a 10k night paginates -- keep the 20-page pull.
-        # HTTP-only scheduled pass matches the manual fetch: full retries, no fail-fast.
-        # Fail-fast is only for the old "Chrome is up, fail HTTP quickly, then CDP" path.
-        if ($FailFastFlag -and -not $nbaFamily -and $cdpReachable -and -not $httpOnly) {
+        # Scheduled HTTP uses the same flags as the successful manual fetches.
+        # NBA keeps the 20-page pull and --retries 2. Other boards use --fail-fast
+        # so a miss does not fall through to plain requests or Playwright.
+        if ($httpOnly -and (Get-Command Get-PpManualStep1Args -ErrorAction SilentlyContinue)) {
+            $manualArgs = Get-PpManualStep1Args -SportLabel $SportLabel -PipelineDate $PipelineDate -OutputPath $OutputPath
+            if ($manualArgs -and @($manualArgs).Count -gt 0) { $http = @($manualArgs) }
+        } elseif ($FailFastFlag -and -not $nbaFamily -and $cdpReachable -and -not $httpOnly) {
             if ($http -notcontains $FailFastFlag) { $http += $FailFastFlag }
         }
 

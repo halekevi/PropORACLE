@@ -42,6 +42,8 @@ SCHEDULED_PS1 = (
     "scripts/run_nfl_pipeline.ps1",
     "scripts/prizepicks_step1_cascade.ps1",
     "scripts/run_daily_day_ahead.ps1",
+    "scripts/run_scheduled_pp_http.ps1",
+    "scripts/pp_manual_step1.ps1",
 )
 
 _TIMEOUT_CALL = re.compile(
@@ -172,12 +174,29 @@ def test_fetchers_do_not_retry_after_403():
     assert offenders == [], "403 retry / missing stop:\n" + "\n".join(offenders)
 
 
+def test_scheduled_http_uses_manual_commands_sequentially():
+    daily = _read("scripts/run_daily.ps1")
+    late = _read("scripts/run_nba_late_fetch.ps1")
+    runner = _read("scripts/run_scheduled_pp_http.ps1")
+    manual = _read("scripts/pp_manual_step1.ps1")
+    assert "run_scheduled_pp_http.ps1" in daily
+    assert "run_scheduled_pp_http.ps1" in late
+    assert "boards_for_run" in runner
+    assert "Start-Sleep" in runner
+    assert "--fail-fast" in manual
+    assert '"--retries", "2"' in manual
+    assert "--no-preseason" in manual
+    assert "--no-season" in manual
+    assert "NFLSZN" not in runner
+    assert "163" not in manual
+
+
 def test_seasonal_boards_are_not_bundled_into_main_fetches():
     nfl = _read("scripts/run_nfl_pipeline.ps1")
     late = _read("scripts/run_nba_late_fetch.ps1")
     pipe = _read("run_pipeline.ps1")
     assert '"--no-season"' in nfl
-    assert '"--no-season"' in late
+    assert '"--no-season"' in late or '"--no-season"' in _read("scripts/pp_manual_step1.ps1")
     assert '"--no-preseason"' in pipe
     cascade_call = nfl.split("Invoke-PrizePicksStep1Cascade", 1)[1][:500]
     assert "--league_id" in cascade_call or "--no-season" in nfl

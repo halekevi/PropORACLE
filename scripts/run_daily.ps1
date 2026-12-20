@@ -1439,6 +1439,30 @@ if (-not $SkipPipeline) {
     }
 
     Write-Log "STEP C - Pipeline ($Today): START"
+    $script:PpHttpPrefetched = $false
+    if (-not $SkipFetch -and -not $script:PpCooldownActive) {
+        $ppHttp = Join-Path $Root "scripts\run_scheduled_pp_http.ps1"
+        if (Test-Path -LiteralPath $ppHttp) {
+            $ppWindow = "$($env:PROPORACLE_BET_WINDOW)".Trim()
+            Write-Host "STEP C - sequential PrizePicks HTTP (same commands as the manual fetches)" -ForegroundColor Cyan
+            Write-Log "STEP C - sequential PP HTTP: START"
+            & pwsh -NoProfile -File $ppHttp -Date $Today -Window $ppWindow -TennisDate $TennisDate
+            $ppHttpExit = $LASTEXITCODE
+            if ($ppHttpExit -eq 0 -or $ppHttpExit -eq 2) {
+                $script:PpHttpPrefetched = $true
+            }
+            if ($ppHttpExit -eq 2) {
+                $script:PpCooldownActive = $true
+                Write-Log "STEP C - sequential PP HTTP: STOP (403/cooldown)"
+            } elseif ($ppHttpExit -ne 0) {
+                Write-Log "STEP C - sequential PP HTTP: WARN (exit $ppHttpExit)"
+            } else {
+                Write-Log "STEP C - sequential PP HTTP: OK"
+            }
+        } else {
+            Write-Log "STEP C - sequential PP HTTP: SKIP (missing $ppHttp)"
+        }
+    }
     $pipeScript = Join-Path $Root "run_pipeline.ps1"
     $calTodayEt = (Get-Date).ToString("yyyy-MM-dd")
     try {
@@ -1463,9 +1487,13 @@ if (-not $SkipPipeline) {
         }
     }
     $nbaPipeArgs = @("-NoProfile", "-File", $pipeScript, "-Date", $Today, "-NBAOnly", "-SkipCombined", "-SkipPush", "-SkipDailyGrader", "-SkipLivePayoutCapture")
-    if ($script:PpCooldownActive) {
+    if ($script:PpCooldownActive -or $script:PpHttpPrefetched) {
         $nbaPipeArgs += "-SkipFetch"
-        Write-Log ("STEP C-NBA sequential: {0}" -f $ppCooldown.Message)
+        if ($script:PpCooldownActive) {
+            Write-Log ("STEP C-NBA sequential: {0}" -f $ppCooldown.Message)
+        } else {
+            Write-Log "STEP C-NBA sequential: SkipFetch (HTTP already pulled)"
+        }
     }
     $nbaSeq = 0
     if (-not $dayAheadNbaLast) {
@@ -1513,9 +1541,13 @@ if (-not $SkipPipeline) {
     $pipeArgs += "-ForceAll"
     $pipeArgs += "-SkipCombined"
     $pipeArgs += "-SkipPush"
-    if ($script:PpCooldownActive) {
+    if ($script:PpCooldownActive -or $script:PpHttpPrefetched) {
         $pipeArgs += "-SkipFetch"
-        Write-Log ("STEP C - Pipeline: {0}" -f $ppCooldown.Message)
+        if ($script:PpCooldownActive) {
+            Write-Log ("STEP C - Pipeline: {0}" -f $ppCooldown.Message)
+        } else {
+            Write-Log "STEP C - Pipeline: SkipFetch (HTTP already pulled)"
+        }
     }
     if (-not $dayAheadNbaLast -and $nbaSeq -eq 0) {
         $env:PROPORACLE_SKIP_NBA_PERIOD = "1"
@@ -1589,7 +1621,9 @@ if (-not $SkipPipeline) {
             $tailSwitch = if ($tailSport -eq "SOCCER") { "-SoccerOnly" } else { "-TennisOnly" }
             Write-Host "STEP C day-ahead: $tailSport after NBA" -ForegroundColor Cyan
             Write-Log "STEP C day-ahead $tailSport last: START"
-            & pwsh -NoProfile -File $pipeScript -Date $Today -TennisDate $TennisDate $tailSwitch -SkipCombined -SkipPush -SkipDailyGrader -SkipLivePayoutCapture
+            $tailArgs = @("-NoProfile", "-File", $pipeScript, "-Date", $Today, "-TennisDate", $TennisDate, $tailSwitch, "-SkipCombined", "-SkipPush", "-SkipDailyGrader", "-SkipLivePayoutCapture")
+            if ($script:PpHttpPrefetched -or $script:PpCooldownActive) { $tailArgs += "-SkipFetch" }
+            & pwsh @tailArgs
             if ($LASTEXITCODE -ne 0) {
                 Write-Host "$tailSport day-ahead failed (exit $LASTEXITCODE)" -ForegroundColor Yellow
                 Write-Log "STEP C day-ahead $tailSport last: FAILED (exit $LASTEXITCODE)"

@@ -3507,10 +3507,12 @@ $NBAJob = Start-Job -ScriptBlock {
     $nbaStep1 = Join-Path $NBARunOutDir "step1_pp_props_today.csv"
     if (-not $SkipFetch) {
         if ($ok) {
-            $ok = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NBA" -WorkDir $NBADir `
+            $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NBA" -WorkDir $NBADir `
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_api.py" `
                 -OutputPath $nbaStep1 -PipelineDate $Date `
-                -HttpArgs @("--league_id", "7", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--replace", "--output", $nbaStep1, "--date", $Date, "--no-preseason")
+                -HttpArgs @("--league_id", "7", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--replace", "--output", $nbaStep1, "--date", $Date, "--no-preseason"))
+            Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
+            $ok = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
         }
     } else {
         Write-Output "[NBA] Skipping step1 fetch"
@@ -3658,11 +3660,13 @@ $CBBJob = Start-Job -ScriptBlock {
         if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "CBB" }
     } elseif (-not $SkipFetch) {
         if ($ok) {
-            $ok = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "CBB" -WorkDir $CBBDir `
+            $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "CBB" -WorkDir $CBBDir `
                 -ScriptRel ".\scripts\pipeline\step1_pp_cbb_scraper.py" `
                 -OutputPath "$CBBRunOutDir\step1_cbb.csv" -PipelineDate $Date `
                 -HttpArgs @("--league_id", "20", "--out", "$CBBRunOutDir\step1_cbb.csv") `
-                -SkipDateHealth
+                -SkipDateHealth)
+            Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
+            $ok = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
         }
         if ($ok -and (Test-Step1NoSlate-Job -CsvPath "$CBBRunOutDir\step1_cbb.csv")) {
             Write-Output "[CBB] no slate -- skipping steps 2-6"
@@ -3699,11 +3703,13 @@ $CBBJob = Start-Job -ScriptBlock {
         $wcbbOk = $true
         if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "WCBB" }
     } elseif (-not $skipWcbb) {
-        $wcbbOk = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "WCBB" -WorkDir $CBBDir `
+        $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "WCBB" -WorkDir $CBBDir `
             -ScriptRel ".\scripts\pipeline\step1_pp_cbb_scraper.py" `
             -OutputPath $wcbb1 -PipelineDate $Date `
             -HttpArgs @("--league_id", "176", "--out", $wcbb1) `
-            -SkipDateHealth
+            -SkipDateHealth)
+        Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
+        $wcbbOk = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
     } else {
         Write-Output "[WCBB] Skipping step1 fetch"
         if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "WCBB" }
@@ -3777,11 +3783,13 @@ $CFBJob = Start-Job -ScriptBlock {
     $cfbStep1 = Join-Path $CFBRunOutDir "step1_cfb.csv"
     if (-not $SkipFetch) {
         if ($ok) {
-            $ok = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "CFB" -WorkDir $CFBDir `
+            $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "CFB" -WorkDir $CFBDir `
                 -ScriptRel ".\scripts\pipeline\step1_pp_cfb_scraper.py" `
                 -OutputPath $cfbStep1 -PipelineDate $Date `
                 -HttpArgs @("--out", $cfbStep1) `
-                -SkipDateHealth
+                -SkipDateHealth)
+            Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
+            $ok = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
         }
     } else {
         Write-Output "[CFB] Skipping step1 fetch"
@@ -3814,11 +3822,13 @@ $CFBJob = Start-Job -ScriptBlock {
     $cfb1h1 = Join-Path $CFB1HRunOutDir "step1_cfb1h.csv"
     $ok1h = $true
     if (-not $SkipFetch) {
-        $ok1h = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "CFB1H" -WorkDir $CFBDir `
+        $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "CFB1H" -WorkDir $CFBDir `
             -ScriptRel ".\scripts\pipeline\step1_pp_cfb_scraper.py" `
             -OutputPath $cfb1h1 -PipelineDate $Date `
             -HttpArgs @("--league_id", "184", "--out", $cfb1h1) `
-            -SkipDateHealth
+            -SkipDateHealth)
+        Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
+        $ok1h = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
     } else { Write-Output "[CFB1H] Skipping step1 fetch" }
     if ($ok1h -and (Test-Step1NoSlate-Job -CsvPath $cfb1h1)) {
         Write-Output "[CFB1H] No slate today -- skipping remaining 1H steps."
@@ -3944,16 +3954,18 @@ $NHLJob = Start-Job -ScriptBlock {
     }
     $ok = $true
     $nhlStep1 = Join-Path $NHLRunOutDir "step1_nhl_props.csv"
-    if (-not $SkipFetch) { if ($ok) { $ok = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NHL" -WorkDir $NHLDir -ScriptRel ".\scripts\step1_fetch_prizepicks_nhl.py" -OutputPath $nhlStep1 -PipelineDate $Date -HttpArgs @("--output", $nhlStep1, "--date", $Date) } } else { Write-Output "[NHL] Skipping step1 fetch"; if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "NHL" } }
+    if (-not $SkipFetch) { if ($ok) { $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NHL" -WorkDir $NHLDir -ScriptRel ".\scripts\step1_fetch_prizepicks_nhl.py" -OutputPath $nhlStep1 -PipelineDate $Date -HttpArgs @("--output", $nhlStep1, "--date", $Date)); Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut; $ok = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut } } else { Write-Output "[NHL] Skipping step1 fetch"; if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "NHL" } }
     # NHL1P (227) -- always pull with the morning NHL job (empty board is fine).
     if (-not $SkipFetch) {
         if (-not (Test-Path -LiteralPath $NHL1PRunOutDir)) { New-Item -ItemType Directory -Force -Path $NHL1PRunOutDir | Out-Null }
         $nhl1pStep1 = Join-Path $NHL1PRunOutDir "step1_nhl1p_props.csv"
         Write-Output "[NHL1P] Fetching 1st-period board (league_id=227)"
-        $nhl1pOk = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NHL1P" -WorkDir $NHLDir `
+        $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NHL1P" -WorkDir $NHLDir `
             -ScriptRel ".\scripts\step1_fetch_prizepicks_nhl.py" `
             -OutputPath $nhl1pStep1 -PipelineDate $Date -SkipDateHealth `
-            -HttpArgs @("--league_id", "227", "--output", $nhl1pStep1, "--date", $Date)
+            -HttpArgs @("--league_id", "227", "--output", $nhl1pStep1, "--date", $Date))
+        Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
+        $nhl1pOk = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
         if (-not $nhl1pOk) {
             Write-Output "[NHL1P] WARN step1 failed -- continuing full-game NHL"
         } elseif (Test-Step1NoSlate -CsvPath $nhl1pStep1 -SkipDateMatch) {
@@ -4089,10 +4101,12 @@ $SoccerJob = Start-Job -ScriptBlock {
     $soccerStep1 = Join-Path $SoccerRunOutDir "step1_soccer_props.csv"
         if (-not $SkipFetch) {
         if ($ok) {
-            $ok = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "Soccer" -WorkDir $SoccerDir `
+            $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "Soccer" -WorkDir $SoccerDir `
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_soccer.py" `
                 -OutputPath $soccerStep1 -PipelineDate $Date `
-                -HttpArgs @("--output", $soccerStep1, "--date", $Date, "--include-tomorrow")
+                -HttpArgs @("--output", $soccerStep1, "--date", $Date, "--include-tomorrow"))
+            Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
+            $ok = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
         }
     } else {
         Write-Output "[Soccer] Skipping step1 fetch"
@@ -4297,10 +4311,12 @@ $GolfJob = Start-Job -ScriptBlock {
         $boardOk = $true
         $step1 = Join-Path $BoardOutDir "step1_golf_props.csv"
         if (-not $SkipFetch) {
-            $boardOk = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel $Label -WorkDir $GolfDir `
+            $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel $Label -WorkDir $GolfDir `
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_golf.py" `
                 -OutputPath $step1 -SkipDateHealth `
-                -HttpArgs @("--league_id", $LeagueId, "--replace", "--output", $step1)
+                -HttpArgs @("--league_id", $LeagueId, "--replace", "--output", $step1))
+            Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
+            $boardOk = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
         } else {
             Write-Output "[$Label] Skipping step1 fetch"
             if ("$Label" -eq "Golf" -and (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue)) { Complete-PropOraclePpFetchTurn -Sport "GOLF" }
