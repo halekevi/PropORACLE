@@ -17,22 +17,37 @@ function Get-PpManualOutputName {
         "NFL" { return "step1_pp_props_today.csv" }
         "NFL1Q" { return "step1_pp_props_today.csv" }
         "NFL1H" { return "step1_pp_props_today.csv" }
+        "NFL2H" { return "step1_pp_props_today.csv" }
+        "NFL4Q" { return "step1_pp_props_today.csv" }
         "NFLP" { return "step1_pp_props_today.csv" }
         "NBA1Q" { return "step1_nba1q_props.csv" }
         "NBA1H" { return "step1_nba1h_props.csv" }
+        "NBA2H" { return "step1_nba2h_props.csv" }
+        "NBA4Q" { return "step1_nba4q_props.csv" }
         "NHL" { return "step1_nhl_props.csv" }
         "NHL1P" { return "step1_nhl1p_props.csv" }
+        "NHL2P" { return "step1_nhl2p_props.csv" }
+        "NHL3P" { return "step1_nhl3p_props.csv" }
         "SOCCER" { return "step1_soccer_props.csv" }
+        "SOCCER1H" { return "step1_soccer_props.csv" }
+        "SOCCER2H" { return "step1_soccer_props.csv" }
         "TENNIS" { return "step1_tennis_props.csv" }
         "GOLF" { return "step1_golf_props.csv" }
         "MLB" { return "step1_mlb_props.csv" }
         "WNBA" { return "step1_wnba_props.csv" }
         "WNBA1Q" { return "step1_wnba1q_props.csv" }
         "WNBA1H" { return "step1_wnba1h_props.csv" }
+        "WNBA2H" { return "step1_wnba2h_props.csv" }
+        "WNBA4Q" { return "step1_wnba4q_props.csv" }
         "CBB" { return "step1_cbb.csv" }
+        "CBB1H" { return "step1_cbb1h.csv" }
+        "CBB2H" { return "step1_cbb2h.csv" }
         "WCBB" { return "step1_wcbb.csv" }
+        "WCBB2H" { return "step1_wcbb2h.csv" }
         "CFB" { return "step1_cfb.csv" }
         "CFB1H" { return "step1_cfb1h.csv" }
+        "CFB2H" { return "step1_cfb2h.csv" }
+        "CFB4Q" { return "step1_cfb4q.csv" }
         default { return ("step1_{0}.csv" -f $Board.ToLowerInvariant()) }
     }
 }
@@ -66,10 +81,18 @@ function Get-PpManualStep1Spec {
     }
 
     switch ($boardU) {
-        "NHL" {
+        { $_ -in @("NHL", "NHL1P", "NHL2P", "NHL3P") } {
             $spec.WorkDir = Join-Path $sports "NHL"
             $spec.ScriptRel = ".\scripts\step1_fetch_prizepicks_nhl.py"
-            $lid = if ($LeagueId) { $LeagueId } else { "8" }
+            $lid = $LeagueId
+            if (-not $lid) {
+                $lid = switch ($boardU) {
+                    "NHL" { "8" }
+                    "NHL1P" { "227" }
+                    "NHL2P" { "234" }
+                    "NHL3P" { "226" }
+                }
+            }
             $spec.Args = @(
                 "--league_id", $lid,
                 "--date", $Date,
@@ -80,21 +103,7 @@ function Get-PpManualStep1Spec {
                 "--fail-fast"
             )
         }
-        "NHL1P" {
-            $spec.WorkDir = Join-Path $sports "NHL"
-            $spec.ScriptRel = ".\scripts\step1_fetch_prizepicks_nhl.py"
-            $lid = if ($LeagueId) { $LeagueId } else { "227" }
-            $spec.Args = @(
-                "--league_id", $lid,
-                "--date", $Date,
-                "--output", $csv,
-                "--per-page", "250",
-                "--max-pages", "20",
-                "--api-retries", "2",
-                "--fail-fast"
-            )
-        }
-        { $_ -in @("NBA", "NBA1Q", "NBA1H", "WNBA", "WNBA1Q", "WNBA1H", "NBAP") } {
+        { $_ -in @("NBA", "NBA1Q", "NBA1H", "NBA2H", "NBA4Q", "WNBA", "WNBA1Q", "WNBA1H", "WNBA2H", "WNBA4Q", "NBAP") } {
             $spec.WorkDir = Join-Path $sports "NBA"
             $spec.ScriptRel = ".\scripts\step1_fetch_prizepicks_api.py"
             $lid = $LeagueId
@@ -103,9 +112,13 @@ function Get-PpManualStep1Spec {
                     "NBA" { "7" }
                     "NBA1Q" { "192" }
                     "NBA1H" { "84" }
+                    "NBA2H" { "80" }
+                    "NBA4Q" { "149" }
                     "WNBA" { "3" }
                     "WNBA1Q" { "308" }
                     "WNBA1H" { "193" }
+                    "WNBA2H" { "194" }
+                    "WNBA4Q" { "195" }
                     "NBAP" { "237" }
                 }
             }
@@ -122,7 +135,7 @@ function Get-PpManualStep1Spec {
                 "--output", $csv
             )
         }
-        { $_ -in @("NFL", "NFL1Q", "NFL1H", "NFLP") } {
+        { $_ -in @("NFL", "NFL1Q", "NFL1H", "NFL2H", "NFL4Q", "NFLP") } {
             $spec.WorkDir = Join-Path $sports "NFL"
             $spec.ScriptRel = ".\scripts\step1_fetch_prizepicks_nfl.py"
             $spec.TimeoutSec = 360
@@ -142,17 +155,32 @@ function Get-PpManualStep1Spec {
             if ($boardU -eq "NFLP") {
                 $lid = if ($LeagueId) { $LeagueId } else { "44" }
                 $spec.Args += @("--league_id", $lid)
-            } elseif ($boardU -in @("NFL1Q", "NFL1H")) {
-                $lid = if ($LeagueId) { $LeagueId } elseif ($boardU -eq "NFL1Q") { "245" } else { "35" }
+            } elseif ($boardU -in @("NFL1Q", "NFL1H", "NFL2H", "NFL4Q")) {
+                $lid = if ($LeagueId) { $LeagueId } else {
+                    switch ($boardU) {
+                        "NFL1Q" { "245" }
+                        "NFL1H" { "35" }
+                        "NFL2H" { "25" }
+                        "NFL4Q" { "152" }
+                    }
+                }
                 $spec.Args += @("--league_id", $lid, "--no-preseason")
             } elseif ($month -notin @(7, 8)) {
                 $spec.Args += "--no-preseason"
             }
         }
-        { $_ -in @("CBB", "WCBB") } {
+        { $_ -in @("CBB", "CBB1H", "CBB2H", "WCBB", "WCBB2H") } {
             $spec.WorkDir = Join-Path $sports "CBB"
             $spec.ScriptRel = ".\scripts\pipeline\step1_pp_cbb_scraper.py"
-            $lid = if ($LeagueId) { $LeagueId } elseif ($boardU -eq "WCBB") { "176" } else { "20" }
+            $lid = if ($LeagueId) { $LeagueId } else {
+                switch ($boardU) {
+                    "WCBB" { "176" }
+                    "WCBB2H" { "272" }
+                    "CBB1H" { "290" }
+                    "CBB2H" { "155" }
+                    default { "20" }
+                }
+            }
             $spec.Args = @(
                 "--league_id", $lid,
                 "--per_page", "250",
@@ -162,10 +190,17 @@ function Get-PpManualStep1Spec {
                 "--fail-fast"
             )
         }
-        { $_ -in @("CFB", "CFB1H") } {
+        { $_ -in @("CFB", "CFB1H", "CFB2H", "CFB4Q") } {
             $spec.WorkDir = Join-Path $sports "CFB"
             $spec.ScriptRel = ".\scripts\pipeline\step1_pp_cfb_scraper.py"
-            $lid = if ($LeagueId) { $LeagueId } elseif ($boardU -eq "CFB1H") { "184" } else { "15" }
+            $lid = if ($LeagueId) { $LeagueId } else {
+                switch ($boardU) {
+                    "CFB1H" { "184" }
+                    "CFB2H" { "150" }
+                    "CFB4Q" { "153" }
+                    default { "15" }
+                }
+            }
             $spec.Args = @(
                 "--league_id", $lid,
                 "--per_page", "250",
@@ -175,10 +210,10 @@ function Get-PpManualStep1Spec {
                 "--fail-fast"
             )
         }
-        "SOCCER" {
+        { $_ -in @("SOCCER", "SOCCER1H", "SOCCER2H") } {
             $spec.WorkDir = Join-Path $sports "Soccer"
             $spec.ScriptRel = ".\scripts\step1_fetch_prizepicks_soccer.py"
-            $lid = if ($LeagueId) { $LeagueId } else { "82" }
+            $lid = if ($LeagueId) { $LeagueId } elseif ($boardU -eq "SOCCER1H") { "242" } elseif ($boardU -eq "SOCCER2H") { "243" } else { "82" }
             $spec.Args = @(
                 "--league_id", $lid,
                 "--output", $csv,

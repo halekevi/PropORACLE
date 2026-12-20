@@ -818,7 +818,7 @@ def _board_size_ok(df: pd.DataFrame, min_rows: int, min_teams: int) -> bool:
         return n >= 5 and n_teams >= min(int(min_teams), 2)
     # NBA1H / NBA1Q often post only early games at 5AM / day-ahead — keep a real
     # thin board (e.g. 46 props / 2 teams) instead of hard-failing at full-game 50.
-    if leagues and leagues <= {"NBA1H", "NBA1Q"}:
+    if leagues and leagues <= {"NBA1H", "NBA1Q", "NBA2H", "NBA4Q", "WNBA1H", "WNBA1Q", "WNBA2H", "WNBA4Q"}:
         period_floor = min(int(min_rows), 15)
         return n >= period_floor and n_teams >= min(int(min_teams), 2)
     return n >= int(min_rows) and n_teams >= int(min_teams)
@@ -1312,7 +1312,7 @@ def main() -> None:
     # Period boards (NBA1H/1Q) often post Standards first; Fantasy Goblins land later.
     # Do not treat that early Standard-only face as the Week-1 odds_type hole.
     _assert_sport = _hoops_sport_for_assert(args.league_id, fallback="NBA")
-    _period_std_ok = _assert_sport.upper() in {"NBA1H", "NBA1Q", "WNBA1H", "WNBA1Q"}
+    _period_std_ok = _assert_sport.upper() in {"NBA1H", "NBA1Q", "NBA2H", "NBA4Q", "WNBA1H", "WNBA1Q", "WNBA2H", "WNBA4Q"}
     assert_pick_type_persisted(
         args.output,
         sport=_assert_sport,

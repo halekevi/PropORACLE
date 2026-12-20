@@ -50,6 +50,8 @@ def test_warns_when_points_without_fga(capsys):
 def test_period_league_ids_are_not_full_game():
     assert hoops_sport_for_league("84") == "NBA1H"
     assert hoops_sport_for_league("192") == "NBA1Q"
+    assert hoops_sport_for_league("80") == "NBA2H"
+    assert hoops_sport_for_league("149") == "NBA4Q"
     log_shooting_coverage(["Points"] * 25, sport="NBA1Q", n_points=25)
 
 

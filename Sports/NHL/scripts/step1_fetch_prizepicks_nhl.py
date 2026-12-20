@@ -45,6 +45,11 @@ except ImportError:
 
 NHL_LEAGUE_ID = "8"
 NHL1P_LEAGUE_ID = "227"
+NHL_PERIOD_TAGS = {
+    "227": "NHL1P",
+    "234": "NHL2P",
+    "226": "NHL3P",
+}
 PER_PAGE = 250
 # PrizePicks occasionally paginates deep on busy slates; stop only after an empty page.
 MAX_PAGES = 40
@@ -614,7 +619,7 @@ def main():
     force_http_board_fetch(args)
     out_path = Path(args.output)
     league_id = str(args.league_id or "").strip() or str(NHL_LEAGUE_ID)
-    sport_tag = "NHL1P" if league_id == str(NHL1P_LEAGUE_ID) else "NHL"
+    sport_tag = NHL_PERIOD_TAGS.get(league_id, "NHL")
     from utils.pp_boards import league_fetch_skip_reason
 
     skip = league_fetch_skip_reason(league_id, slate=args.date)

@@ -66,8 +66,15 @@ HOOPS_SPORT_BY_LEAGUE_ID: dict[str, str] = {
     "176": "WCBB",
     "84": "NBA1H",
     "192": "NBA1Q",
+    "80": "NBA2H",
+    "149": "NBA4Q",
     "193": "WNBA1H",
     "308": "WNBA1Q",
+    "194": "WNBA2H",
+    "195": "WNBA4Q",
+    "290": "CBB1H",
+    "155": "CBB2H",
+    "272": "WCBB2H",
 }
 
 

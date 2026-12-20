@@ -21,7 +21,7 @@ HTTP_REQUEST_TIMEOUT_MAX_SEC = 15
 HTTP_RETRIES = 2
 BOARD_GAP_SEC = (20, 45)
 MIN_REAL_BOARD_PROPS = 6
-SKIP_1AM_BOARDS = frozenset({"NBA1Q", "NBA1H"})
+SKIP_1AM_BOARDS = frozenset({"NBA1Q", "NBA1H", "NBA2H", "NBA4Q"})
 
 FULL_GAME_ORDER = (
     "NFL",
@@ -39,12 +39,27 @@ FULL_GAME_ORDER = (
 PERIOD_ORDER = (
     "NFL1Q",
     "NFL1H",
+    "NFL2H",
+    "NFL4Q",
     "NHL1P",
+    "NHL2P",
+    "NHL3P",
     "CFB1H",
+    "CFB2H",
+    "CFB4Q",
+    "CBB1H",
+    "CBB2H",
+    "WCBB2H",
     "NBA1Q",
     "NBA1H",
+    "NBA2H",
+    "NBA4Q",
+    "SOCCER1H",
+    "SOCCER2H",
     "WNBA1Q",
     "WNBA1H",
+    "WNBA2H",
+    "WNBA4Q",
 )
 
 
@@ -63,13 +78,13 @@ class Board:
 
     def output_csv(self) -> str:
         folder = self.output_folder.strip("/\\")
-        if self.board in {"NBA", "NFL", "NFL1Q", "NFL1H", "NFLP"}:
+        if self.board in {"NBA", "NFL", "NFL1Q", "NFL1H", "NFL2H", "NFL4Q", "NFLP"}:
             name = "step1_pp_props_today.csv"
-        elif self.board.startswith("NBA1"):
+        elif self.board.startswith("NBA1") or self.board in {"NBA2H", "NBA4Q"}:
             name = f"step1_{self.board.lower()}_props.csv"
-        elif self.board in {"NHL", "NHL1P"}:
+        elif self.board in {"NHL", "NHL1P", "NHL2P", "NHL3P"}:
             name = f"step1_{self.board.lower()}_props.csv"
-        elif self.board == "SOCCER":
+        elif self.board in {"SOCCER", "SOCCER1H", "SOCCER2H"}:
             name = "step1_soccer_props.csv"
         elif self.board == "TENNIS":
             name = "step1_tennis_props.csv"
@@ -118,26 +133,31 @@ BOARDS: tuple[Board, ...] = (
     _b("NFL", "NFLSZN", "163", enabled=False, season_start="08-13", season_end="02-15", output_folder="nfl", seasonal=True, scoring_track=False),
     _b("NFL", "NFL1Q", "245", enabled=True, season_start="08-13", season_end="02-15", output_folder="nfl1q", period=True),
     _b("NFL", "NFL1H", "35", enabled=True, season_start="08-13", season_end="02-15", output_folder="nfl1h", period=True),
-    _b("NFL", "NFL2H", "", enabled=False, season_start="08-13", season_end="02-15", output_folder="nfl2h", period=True, scoring_track=False),
-    _b("NFL", "NFL4Q", "", enabled=False, season_start="08-13", season_end="02-15", output_folder="nfl4q", period=True, scoring_track=False),
+    _b("NFL", "NFL2H", "25", enabled=True, season_start="08-13", season_end="02-15", output_folder="nfl2h", period=True),
+    _b("NFL", "NFL4Q", "152", enabled=True, season_start="08-13", season_end="02-15", output_folder="nfl4q", period=True),
     _b("NBA", "NBA", "7", enabled=True, season_start="10-01", season_end="06-30", output_folder="nba"),
     _b("NBA", "NBAP", "237", enabled=True, season_start="10-01", season_end="10-20", output_folder="nba", seasonal=True),
     _b("NBA", "NBA1Q", "192", enabled=True, season_start="10-01", season_end="06-30", output_folder="nba1q", period=True),
     _b("NBA", "NBA1H", "84", enabled=True, season_start="10-01", season_end="06-30", output_folder="nba1h", period=True),
-    _b("NBA", "NBA2H", "80", enabled=False, season_start="10-01", season_end="06-30", output_folder="nba2h", period=True, scoring_track=False),
-    _b("NBA", "NBA4Q", "149", enabled=False, season_start="10-01", season_end="06-30", output_folder="nba4q", period=True, scoring_track=False),
+    _b("NBA", "NBA2H", "80", enabled=True, season_start="10-01", season_end="06-30", output_folder="nba2h", period=True),
+    _b("NBA", "NBA4Q", "149", enabled=True, season_start="10-01", season_end="06-30", output_folder="nba4q", period=True),
     _b("NBA", "NBASZN", "173", enabled=False, season_start="10-01", season_end="06-30", output_folder="nbaszn", seasonal=True, scoring_track=False),
     _b("CBB", "CBB", "20", enabled=True, season_start="10-20", season_end="04-07", output_folder="cbb"),
+    _b("CBB", "CBB1H", "290", enabled=True, season_start="10-20", season_end="04-07", output_folder="cbb1h", period=True),
+    _b("CBB", "CBB2H", "155", enabled=True, season_start="10-20", season_end="04-07", output_folder="cbb2h", period=True),
     _b("WCBB", "WCBB", "176", enabled=True, season_start="10-20", season_end="04-07", output_folder="wcbb"),
+    _b("WCBB", "WCBB2H", "272", enabled=True, season_start="10-20", season_end="04-07", output_folder="wcbb2h", period=True),
     _b("NHL", "NHL", "8", enabled=True, season_start="09-01", season_end="06-30", output_folder="nhl"),
     _b("NHL", "NHL1P", "227", enabled=True, season_start="09-01", season_end="06-30", output_folder="nhl1p", period=True),
-    _b("NHL", "NHL2P", "", enabled=False, season_start="09-01", season_end="06-30", output_folder="nhl2p", period=True, scoring_track=False),
-    _b("NHL", "NHL3P", "", enabled=False, season_start="09-01", season_end="06-30", output_folder="nhl3p", period=True, scoring_track=False),
+    _b("NHL", "NHL2P", "234", enabled=True, season_start="09-01", season_end="06-30", output_folder="nhl2p", period=True),
+    _b("NHL", "NHL3P", "226", enabled=True, season_start="09-01", season_end="06-30", output_folder="nhl3p", period=True),
     _b("CFB", "CFB", "15", enabled=True, season_start="08-18", season_end="01-25", output_folder="cfb"),
     _b("CFB", "CFB1H", "184", enabled=True, season_start="08-18", season_end="01-25", output_folder="cfb1h", period=True),
+    _b("CFB", "CFB2H", "150", enabled=True, season_start="08-18", season_end="01-25", output_folder="cfb2h", period=True),
+    _b("CFB", "CFB4Q", "153", enabled=True, season_start="08-18", season_end="01-25", output_folder="cfb4q", period=True),
     _b("SOCCER", "SOCCER", "82", enabled=True, season_start="01-01", season_end="12-31", output_folder="soccer"),
-    _b("SOCCER", "SOCCER1H", "242", enabled=False, season_start="01-01", season_end="12-31", output_folder="soccer1h", period=True, scoring_track=False),
-    _b("SOCCER", "SOCCER2H", "243", enabled=False, season_start="01-01", season_end="12-31", output_folder="soccer2h", period=True, scoring_track=False),
+    _b("SOCCER", "SOCCER1H", "242", enabled=True, season_start="01-01", season_end="12-31", output_folder="soccer1h", period=True),
+    _b("SOCCER", "SOCCER2H", "243", enabled=True, season_start="01-01", season_end="12-31", output_folder="soccer2h", period=True),
     _b("SOCCER", "SOCCERSZN", "262", enabled=False, season_start="01-01", season_end="12-31", output_folder="soccerszn", seasonal=True, scoring_track=False),
     _b("SOCCER", "WORLDCUP", "241", enabled=False, season_start="06-01", season_end="07-20", output_folder="worldcup", seasonal=True, scoring_track=False),
     _b("SOCCER", "WORLDCUP1H", "458", enabled=False, season_start="06-01", season_end="07-20", output_folder="worldcup1h", period=True, scoring_track=False),
@@ -152,6 +172,8 @@ BOARDS: tuple[Board, ...] = (
     _b("WNBA", "WNBA", "3", enabled=True, season_start="05-01", season_end="10-15", output_folder="wnba"),
     _b("WNBA", "WNBA1Q", "308", enabled=True, season_start="05-01", season_end="10-15", output_folder="wnba1q", period=True),
     _b("WNBA", "WNBA1H", "193", enabled=True, season_start="05-01", season_end="10-15", output_folder="wnba1h", period=True),
+    _b("WNBA", "WNBA2H", "194", enabled=True, season_start="05-01", season_end="10-15", output_folder="wnba2h", period=True),
+    _b("WNBA", "WNBA4Q", "195", enabled=True, season_start="05-01", season_end="10-15", output_folder="wnba4q", period=True),
 )
 
 

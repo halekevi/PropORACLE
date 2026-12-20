@@ -66,7 +66,7 @@ def test_standard_doc_and_cursor_rule_exist():
     doc = _read("docs/FETCH_STANDARD.md")
     rule = _read(".cursor/rules/prizepicks-fetch.mdc")
     assert "utils/pp_boards.py is the single source of truth" in doc
-    assert "NBA1Q/NBA1H never in the 1 AM run" in doc
+    assert "NBA1Q/NBA1H/NBA2H/NBA4Q never in the 1 AM run" in doc
     assert "docs/FETCH_STANDARD.md" in rule
     assert "alwaysApply: true" in rule
 
@@ -85,13 +85,44 @@ def test_board_config_fields_and_period_folders():
 def test_december_run_skips_disabled_and_out_of_season_boards():
     boards = {item.board for item in boards_for_run("2026-12-20")}
     assert "NBA" in boards and "NFL" in boards and "NHL" in boards
-    for banned in ("MLB", "WNBA", "WNBA1H", "WNBA1Q", "NFLSZN", "NFLP", "NBAP", "EUROGOLF", "NFL2H", "NHL2P"):
+    for wanted in (
+        "NFL2H",
+        "NFL4Q",
+        "NBA2H",
+        "NBA4Q",
+        "NHL2P",
+        "NHL3P",
+        "CFB2H",
+        "CFB4Q",
+        "CBB1H",
+        "CBB2H",
+        "WCBB2H",
+        "SOCCER1H",
+        "SOCCER2H",
+    ):
+        assert wanted in boards
+    for banned in (
+        "MLB",
+        "WNBA",
+        "WNBA1H",
+        "WNBA1Q",
+        "WNBA2H",
+        "WNBA4Q",
+        "NFLSZN",
+        "NFLP",
+        "NBAP",
+        "NBASZN",
+        "SOCCERSZN",
+        "WORLDCUP",
+        "EUROGOLF",
+    ):
         assert banned not in boards
 
 
 def test_1am_never_fetches_nba_period_boards():
     boards = {item.board for item in boards_for_run("2026-12-20", window="1AM")}
     assert SKIP_1AM_BOARDS.isdisjoint(boards)
+    assert "NBA2H" not in boards and "NBA4Q" not in boards
     late = _read("scripts/run_nba_late_fetch.ps1")
     assert 'NBA1H/NBA1Q SKIP -- 1AM leaves period boards' in late
 
@@ -274,7 +305,12 @@ def test_disabled_and_out_of_season_boards_are_blocked_without_network():
     assert league_fetch_skip_reason("131", "2026-12-20")
     assert league_fetch_skip_reason("241", "2026-12-20")
     assert league_fetch_skip_reason("7", "2026-12-20") is None
+    assert league_fetch_skip_reason("25", "2026-12-20") is None
+    assert league_fetch_skip_reason("80", "2026-12-20") is None
+    assert league_fetch_skip_reason("242", "2026-12-20") is None
     assert league_fetch_skip_reason("192", "2026-12-20", window="1AM")
+    assert league_fetch_skip_reason("80", "2026-12-20", window="1AM")
+    assert league_fetch_skip_reason("194", "2026-12-20")
     try:
         require_league_fetch_allowed("163", "2026-12-20")
         raise AssertionError("NFLSZN should be blocked")

@@ -24,13 +24,13 @@ FETCH RULES
 
 ORDER
 Full-game first (NFL, NBA, CBB, NHL, CFB, WCBB, Soccer, Tennis, Golf), period boards last
-(NFL1Q, NFL1H, NHL1P, CFB1H, NBA1Q, NBA1H). NBA1Q/NBA1H never in the 1 AM run.
+(NFL1Q, NFL1H, NFL2H, NFL4Q, NHL1P, NHL2P, NHL3P, CFB1H, CFB2H, CFB4Q, CBB1H, CBB2H, WCBB2H, NBA1Q, NBA1H, NBA2H, NBA4Q, SOCCER1H, SOCCER2H). NBA1Q/NBA1H/NBA2H/NBA4Q never in the 1 AM run.
 
 BOARD CONFIG (utils/pp_boards.py is the single source of truth)
 - Every board: sport, board, league_id, enabled, season window, output folder, period flag.
 - Each board writes its own folder/CSV. Period boards never merge into full-game files.
 - Auto-enable only inside its season window AND with a real board (not 1-5 stray props).
-- 2H/4Q/2P/3P and season-long boards stay off pregame unless a scoring track exists.
+- In-season 2H/4Q/2P/3P boards fetch on their own league ids. Season-long boards stay off pregame.
 - New sport/board = add it to the config only; it inherits these rules automatically.
 
 DATA INTEGRITY
