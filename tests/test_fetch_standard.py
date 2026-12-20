@@ -229,6 +229,8 @@ def test_scheduled_http_uses_manual_commands_sequentially():
     assert '"--retries", "2"' in manual
     assert '"--max_pages", "20"' in manual
     assert '"--max-pages", "20"' in manual
+    assert "Get-PpManualStep1Launch" in manual
+    assert "Get-LateFetchManualPyArgs" in late
     assert "--no-preseason" in manual
     assert "--no-season" in manual
     cbb = _read("Sports/CBB/scripts/pipeline/step1_pp_cbb_scraper.py")

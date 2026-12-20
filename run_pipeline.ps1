@@ -721,9 +721,8 @@ function Invoke-NBAStep1Fetch {
             New-Item -ItemType Directory -Force -Path $outDir | Out-Null
         }
         $output = & py -3.14 ".\scripts\step1_fetch_prizepicks_api.py" `
-            --league_id 7 --game_mode pickem --per_page 250 --max_pages 20 `
-            --sleep 2.0 --cooldown_seconds 90 --max_cooldowns 3 --jitter_seconds 10.0 `
-            --replace --date $PipelineDate --no-preseason `
+            --league_id 7 --no-preseason --game_mode pickem --per_page 250 --max_pages 20 `
+            --retries 2 --replace --date $PipelineDate `
             --output $OutputPath 2>&1
         $exit = $LASTEXITCODE
         foreach ($line in $output) { Write-Host "        $line" -ForegroundColor DarkGray }
@@ -746,34 +745,16 @@ function Get-MlbStep1HttpArgList {
         [switch]$AllowNearestFuture,
         [switch]$FailFast403
     )
-    if ($FailFast403) {
-        $list = @(
-            "--date", $PipelineDate,
-            "--output", $OutputPath,
-            "--per-page", "250",
-            "--max-pages", "40",
-            "--fail-fast",
-            "--api-retries", "2",
-            "--api-session-waves", "1",
-            "--api-403-cooldown-after", "1",
-            "--api-403-cooldown-seconds", "12",
-            "--api-403-cooldown-jitter-min", "2",
-            "--api-403-cooldown-jitter-max", "6"
-        )
-    } else {
-        $list = @(
-            "--date", $PipelineDate,
-            "--output", $OutputPath,
-            "--per-page", "250",
-            "--max-pages", "40",
-            "--api-retries", "5",
-            "--api-session-waves", "3",
-            "--api-403-cooldown-after", "5",
-            "--api-403-cooldown-seconds", "90",
-            "--api-403-cooldown-jitter-min", "12",
-            "--api-403-cooldown-jitter-max", "40"
-        )
-    }
+    $null = $FailFast403
+    $list = @(
+        "--date", $PipelineDate,
+        "--output", $OutputPath,
+        "--per-page", "250",
+        "--max-pages", "40",
+        "--fail-fast",
+        "--api-retries", "2",
+        "--api-session-waves", "1"
+    )
     if ($Append) { $list += "--append" }
     if ($AllowNearestFuture) { $list += "--allow-nearest-future" }
     $list += "--include-tomorrow"
@@ -952,7 +933,7 @@ function Invoke-WcbbPipeline {
         $ok = Invoke-PrizePicksStep1Cascade -SportLabel "WCBB" -WorkDir $CBBDir `
             -ScriptRel ".\scripts\pipeline\step1_pp_cbb_scraper.py" `
             -OutputPath $step1 -PipelineDate $Date `
-            -HttpArgs @("--league_id", "176", "--out", $step1) `
+            -HttpArgs @("--league_id", "176", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--out", $step1, "--fail-fast") `
             -SkipDateHealth
     } else {
         Write-Host "  [WCBB] Skipping step1 fetch -- using existing $step1" -ForegroundColor DarkGray
@@ -1194,11 +1175,9 @@ function Run-NBAPeriodPipeline {
             -ScriptRel ".\scripts\step1_fetch_prizepicks_api.py" `
             -OutputPath $step1 -PipelineDate $Date `
             -HttpArgs @(
-                "--league_id", "$LeagueId", "--game_mode", "pickem",
+                "--league_id", "$LeagueId", "--no-preseason", "--game_mode", "pickem",
                 "--per_page", "250", "--max_pages", "20",
-                "--sleep", "2.0", "--cooldown_seconds", "90", "--max_cooldowns", "3",
-                "--jitter_seconds", "10.0", "--replace", "--output", $step1, "--date", $Date,
-                "--no-preseason"
+                "--retries", "2", "--replace", "--output", $step1, "--date", $Date
             )
         $periodRowsOnDisk = 0
         if (Test-Path -LiteralPath $step1) {
@@ -2368,7 +2347,7 @@ if ($NHLOnly) {
     Write-Host "[ NHL PIPELINE ]" -ForegroundColor Magenta
     Write-Host ""
     $ok = $true
-    if (-not $SkipFetch) { if ($ok) { $ok = Invoke-PrizePicksStep1Cascade -SportLabel "NHL" -WorkDir $NHLDir -ScriptRel ".\scripts\step1_fetch_prizepicks_nhl.py" -OutputPath "$NHLRunOutDir\step1_nhl_props.csv" -PipelineDate $Date -HttpArgs @("--output", "$NHLRunOutDir\step1_nhl_props.csv", "--date", $Date) } } else { Write-Host "  [NHL] Skipping step1 fetch -- using existing $NHLRunOutDir\step1_nhl_props.csv" -ForegroundColor DarkGray }
+    if (-not $SkipFetch) { if ($ok) { $ok = Invoke-PrizePicksStep1Cascade -SportLabel "NHL" -WorkDir $NHLDir -ScriptRel ".\scripts\step1_fetch_prizepicks_nhl.py" -OutputPath "$NHLRunOutDir\step1_nhl_props.csv" -PipelineDate $Date -HttpArgs @("--league_id", "8", "--date", $Date, "--output", "$NHLRunOutDir\step1_nhl_props.csv", "--per-page", "250", "--max-pages", "20", "--api-retries", "2", "--fail-fast") } } else { Write-Host "  [NHL] Skipping step1 fetch -- using existing $NHLRunOutDir\step1_nhl_props.csv" -ForegroundColor DarkGray }
     if ($ok -and (Test-Step1NoSlate -CsvPath "$NHLRunOutDir\step1_nhl_props.csv" -TargetDate $Date)) {
         Write-Host "  [NHL] No slate today -- skipping steps 2-8." -ForegroundColor DarkGray
         Clear-NHLGeneratedOutputs -BaseDir $NHLRunOutDir
@@ -2629,7 +2608,7 @@ if ($SoccerOnly) {
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_soccer.py" `
                 -OutputPath "$SoccerRunOutDir\step1_soccer_props.csv" `
                 -PipelineDate $Date `
-                -HttpArgs @("--output", "$SoccerRunOutDir\step1_soccer_props.csv", "--date", $Date, "--include-tomorrow")
+                -HttpArgs @("--league_id", "82", "--output", "$SoccerRunOutDir\step1_soccer_props.csv", "--date", $Date, "--include-tomorrow", "--max-retries", "2", "--fail-fast", "--no-world-cup")
         }
     } else {
         Write-Host "  [Soccer] Skipping step1 fetch -- using existing $SoccerRunOutDir\step1_soccer_props.csv" -ForegroundColor DarkGray
@@ -2704,7 +2683,7 @@ if ($GolfOnly) {
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_golf.py" `
                 -OutputPath $step1 `
                 -SkipDateHealth `
-                -HttpArgs @("--league_id", $LeagueId, "--replace", "--output", $step1)
+                -HttpArgs @("--league_id", $LeagueId, "--per_page", "250", "--max_pages", "20", "--replace", "--output", $step1, "--retries", "2", "--fail-fast")
         } else {
             Write-Host "  [$Label] Skipping step1 fetch -- using existing $step1" -ForegroundColor DarkGray
         }
@@ -2792,7 +2771,7 @@ if ($TennisOnly) {
                 -OutputPath "$TennisRunOutDir\step1_tennis_props.csv" `
                 -PipelineDate $TennisDate `
                 -SkipDateHealth `
-                -HttpArgs @("--league_id", "5", "--replace", "--output", "$TennisRunOutDir\step1_tennis_props.csv")
+                -HttpArgs @("--league_id", "5", "--per_page", "250", "--max_pages", "20", "--replace", "--output", "$TennisRunOutDir\step1_tennis_props.csv", "--retries", "2", "--fail-fast")
         }
     } else {
         Write-Host "  [Tennis] Skipping step1 fetch -- using existing $TennisRunOutDir\step1_tennis_props.csv" -ForegroundColor DarkGray
@@ -2850,7 +2829,7 @@ if ($CFBOnly) {
             $ok = Invoke-PrizePicksStep1Cascade -SportLabel "CFB" -WorkDir $CFBDir `
                 -ScriptRel ".\scripts\pipeline\step1_pp_cfb_scraper.py" `
                 -OutputPath "$CFBRunOutDir\step1_cfb.csv" -PipelineDate $Date `
-                -HttpArgs @("--out", "$CFBRunOutDir\step1_cfb.csv") `
+                -HttpArgs @("--league_id", "15", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--out", "$CFBRunOutDir\step1_cfb.csv", "--fail-fast") `
                 -SkipDateHealth
         }
     } else { Write-Host "  [CFB] Skipping step1 fetch -- using existing $CFBRunOutDir\step1_cfb.csv" -ForegroundColor DarkGray }
@@ -2888,7 +2867,7 @@ if ($CFBOnly) {
         $ok1h = Invoke-PrizePicksStep1Cascade -SportLabel "CFB1H" -WorkDir $CFBDir `
             -ScriptRel ".\scripts\pipeline\step1_pp_cfb_scraper.py" `
             -OutputPath "$CFB1HRunOutDir\step1_cfb1h.csv" -PipelineDate $Date `
-            -HttpArgs @("--league_id", "184", "--out", "$CFB1HRunOutDir\step1_cfb1h.csv") `
+            -HttpArgs @("--league_id", "184", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--out", "$CFB1HRunOutDir\step1_cfb1h.csv", "--fail-fast") `
             -SkipDateHealth
     } else { Write-Host "  [CFB1H] Skipping step1 fetch -- using existing $CFB1HRunOutDir\step1_cfb1h.csv" -ForegroundColor DarkGray }
     if (-not $skipCfb1h) {
@@ -2938,7 +2917,7 @@ if ($CBBOnly) {
             $ok = Invoke-PrizePicksStep1Cascade -SportLabel "CBB" -WorkDir $CBBDir `
                 -ScriptRel ".\scripts\pipeline\step1_pp_cbb_scraper.py" `
                 -OutputPath "$CBBRunOutDir\step1_cbb.csv" -PipelineDate $Date `
-                -HttpArgs @("--league_id", "20", "--out", "$CBBRunOutDir\step1_cbb.csv") `
+                -HttpArgs @("--league_id", "20", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--out", "$CBBRunOutDir\step1_cbb.csv", "--fail-fast") `
                 -SkipDateHealth
         }
     } else { Write-Host "  [CBB] Skipping step1 fetch -- using existing $CBBRunOutDir\step1_cbb.csv" -ForegroundColor DarkGray }
@@ -3040,7 +3019,7 @@ if ($NBAOnly) {
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_api.py" `
                 -OutputPath $nbaStep1Solo `
                 -PipelineDate $Date `
-                -HttpArgs @("--league_id", "7", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--replace", "--output", $nbaStep1Solo, "--date", $Date, "--no-preseason")
+                -HttpArgs @("--league_id", "7", "--no-preseason", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--replace", "--output", $nbaStep1Solo, "--date", $Date)
         }
     } else {
         Write-Host "  [NBA] Skipping step1 fetch -- using existing $nbaStep1Solo" -ForegroundColor DarkGray
@@ -3419,9 +3398,8 @@ $NBAJob = Start-Job -ScriptBlock {
                 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
             }
             $output = & py -3.14 ".\scripts\step1_fetch_prizepicks_api.py" `
-                --league_id 7 --game_mode pickem --per_page 250 --max_pages 20 `
-                --sleep 2.0 --cooldown_seconds 90 --max_cooldowns 3 --jitter_seconds 10.0 `
-                --replace --date $PipelineDate --no-preseason `
+                --league_id 7 --no-preseason --game_mode pickem --per_page 250 --max_pages 20 `
+                --retries 2 --replace --date $PipelineDate `
                 --output $OutputPath 2>&1
             $exit = $LASTEXITCODE
             foreach ($line in $output) { Write-Output "        $line" }
@@ -3444,7 +3422,7 @@ $NBAJob = Start-Job -ScriptBlock {
             $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NBA" -WorkDir $NBADir `
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_api.py" `
                 -OutputPath $nbaStep1 -PipelineDate $Date `
-                -HttpArgs @("--league_id", "7", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--replace", "--output", $nbaStep1, "--date", $Date, "--no-preseason"))
+                -HttpArgs @("--league_id", "7", "--no-preseason", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--replace", "--output", $nbaStep1, "--date", $Date))
             Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
             $ok = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
         }
@@ -3597,7 +3575,7 @@ $CBBJob = Start-Job -ScriptBlock {
             $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "CBB" -WorkDir $CBBDir `
                 -ScriptRel ".\scripts\pipeline\step1_pp_cbb_scraper.py" `
                 -OutputPath "$CBBRunOutDir\step1_cbb.csv" -PipelineDate $Date `
-                -HttpArgs @("--league_id", "20", "--out", "$CBBRunOutDir\step1_cbb.csv") `
+                -HttpArgs @("--league_id", "20", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--out", "$CBBRunOutDir\step1_cbb.csv", "--fail-fast") `
                 -SkipDateHealth)
             Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
             $ok = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
@@ -3640,7 +3618,7 @@ $CBBJob = Start-Job -ScriptBlock {
         $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "WCBB" -WorkDir $CBBDir `
             -ScriptRel ".\scripts\pipeline\step1_pp_cbb_scraper.py" `
             -OutputPath $wcbb1 -PipelineDate $Date `
-            -HttpArgs @("--league_id", "176", "--out", $wcbb1) `
+            -HttpArgs @("--league_id", "176", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--out", $wcbb1, "--fail-fast") `
             -SkipDateHealth)
         Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
         $wcbbOk = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
@@ -3720,7 +3698,7 @@ $CFBJob = Start-Job -ScriptBlock {
             $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "CFB" -WorkDir $CFBDir `
                 -ScriptRel ".\scripts\pipeline\step1_pp_cfb_scraper.py" `
                 -OutputPath $cfbStep1 -PipelineDate $Date `
-                -HttpArgs @("--out", $cfbStep1) `
+                -HttpArgs @("--league_id", "15", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--out", $cfbStep1, "--fail-fast") `
                 -SkipDateHealth)
             Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
             $ok = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
@@ -3759,7 +3737,7 @@ $CFBJob = Start-Job -ScriptBlock {
         $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "CFB1H" -WorkDir $CFBDir `
             -ScriptRel ".\scripts\pipeline\step1_pp_cfb_scraper.py" `
             -OutputPath $cfb1h1 -PipelineDate $Date `
-            -HttpArgs @("--league_id", "184", "--out", $cfb1h1) `
+            -HttpArgs @("--league_id", "184", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--out", $cfb1h1, "--fail-fast") `
             -SkipDateHealth)
         Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
         $ok1h = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
@@ -3888,7 +3866,7 @@ $NHLJob = Start-Job -ScriptBlock {
     }
     $ok = $true
     $nhlStep1 = Join-Path $NHLRunOutDir "step1_nhl_props.csv"
-    if (-not $SkipFetch) { if ($ok) { $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NHL" -WorkDir $NHLDir -ScriptRel ".\scripts\step1_fetch_prizepicks_nhl.py" -OutputPath $nhlStep1 -PipelineDate $Date -HttpArgs @("--output", $nhlStep1, "--date", $Date)); Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut; $ok = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut } } else { Write-Output "[NHL] Skipping step1 fetch"; if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "NHL" } }
+    if (-not $SkipFetch) { if ($ok) { $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NHL" -WorkDir $NHLDir -ScriptRel ".\scripts\step1_fetch_prizepicks_nhl.py" -OutputPath $nhlStep1 -PipelineDate $Date -HttpArgs @("--league_id", "8", "--date", $Date, "--output", $nhlStep1, "--per-page", "250", "--max-pages", "20", "--api-retries", "2", "--fail-fast")); Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut; $ok = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut } } else { Write-Output "[NHL] Skipping step1 fetch"; if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "NHL" } }
     # NHL1P (227) -- always pull with the morning NHL job (empty board is fine).
     if (-not $SkipFetch) {
         if (-not (Test-Path -LiteralPath $NHL1PRunOutDir)) { New-Item -ItemType Directory -Force -Path $NHL1PRunOutDir | Out-Null }
@@ -3897,7 +3875,7 @@ $NHLJob = Start-Job -ScriptBlock {
         $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NHL1P" -WorkDir $NHLDir `
             -ScriptRel ".\scripts\step1_fetch_prizepicks_nhl.py" `
             -OutputPath $nhl1pStep1 -PipelineDate $Date -SkipDateHealth `
-            -HttpArgs @("--league_id", "227", "--output", $nhl1pStep1, "--date", $Date))
+            -HttpArgs @("--league_id", "227", "--date", $Date, "--output", $nhl1pStep1, "--per-page", "250", "--max-pages", "20", "--api-retries", "2", "--fail-fast"))
         Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
         $nhl1pOk = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
         if (-not $nhl1pOk) {
@@ -4038,7 +4016,7 @@ $SoccerJob = Start-Job -ScriptBlock {
             $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "Soccer" -WorkDir $SoccerDir `
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_soccer.py" `
                 -OutputPath $soccerStep1 -PipelineDate $Date `
-                -HttpArgs @("--output", $soccerStep1, "--date", $Date, "--include-tomorrow"))
+                -HttpArgs @("--league_id", "82", "--output", $soccerStep1, "--date", $Date, "--include-tomorrow", "--max-retries", "2", "--fail-fast", "--no-world-cup"))
             Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
             $ok = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
         }
@@ -4140,7 +4118,7 @@ $TennisJob = Start-Job -ScriptBlock {
             -ScriptRel ".\scripts\step1_fetch_prizepicks_tennis.py" `
             -OutputPath (Join-Path $TennisRunOutDir "step1_tennis_props.csv") `
             -SkipDateHealth `
-            -HttpArgs @("--league_id", "5", "--replace", "--output", (Join-Path $TennisRunOutDir "step1_tennis_props.csv")))
+            -HttpArgs @("--league_id", "5", "--per_page", "250", "--max_pages", "20", "--replace", "--output", (Join-Path $TennisRunOutDir "step1_tennis_props.csv"), "--retries", "2", "--fail-fast"))
         foreach ($line in $cascadeOut) {
             if ($line -is [bool]) { continue }
             Write-Output $line
@@ -4248,7 +4226,7 @@ $GolfJob = Start-Job -ScriptBlock {
             $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel $Label -WorkDir $GolfDir `
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_golf.py" `
                 -OutputPath $step1 -SkipDateHealth `
-                -HttpArgs @("--league_id", $LeagueId, "--replace", "--output", $step1))
+                -HttpArgs @("--league_id", $LeagueId, "--per_page", "250", "--max_pages", "20", "--replace", "--output", $step1, "--retries", "2", "--fail-fast"))
             Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
             $boardOk = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
         } else {
@@ -4389,34 +4367,16 @@ $MLBJob = Start-Job -ScriptBlock {
             [switch]$AllowNearestFuture,
             [switch]$FailFast403
         )
-        if ($FailFast403) {
-            $list = @(
-                "--date", $PipelineDate,
-                "--output", $OutputPath,
-                "--per-page", "250",
-                "--max-pages", "40",
-                "--fail-fast",
-                "--api-retries", "2",
-                "--api-session-waves", "1",
-                "--api-403-cooldown-after", "1",
-                "--api-403-cooldown-seconds", "12",
-                "--api-403-cooldown-jitter-min", "2",
-                "--api-403-cooldown-jitter-max", "6"
-            )
-        } else {
-            $list = @(
-                "--date", $PipelineDate,
-                "--output", $OutputPath,
-                "--per-page", "250",
-                "--max-pages", "40",
-                "--api-retries", "5",
-                "--api-session-waves", "3",
-                "--api-403-cooldown-after", "5",
-                "--api-403-cooldown-seconds", "90",
-                "--api-403-cooldown-jitter-min", "12",
-                "--api-403-cooldown-jitter-max", "40"
-            )
-        }
+        $null = $FailFast403
+        $list = @(
+            "--date", $PipelineDate,
+            "--output", $OutputPath,
+            "--per-page", "250",
+            "--max-pages", "40",
+            "--fail-fast",
+            "--api-retries", "2",
+            "--api-session-waves", "1"
+        )
         if ($Append) { $list += "--append" }
         if ($AllowNearestFuture) { $list += "--allow-nearest-future" }
         $list += "--include-tomorrow"

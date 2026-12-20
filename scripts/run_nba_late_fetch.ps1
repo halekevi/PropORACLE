@@ -29,6 +29,21 @@ $SportsRoot = Join-Path $Root "Sports"
 Set-Location $Root
 $cascade = Join-Path $PSScriptRoot "prizepicks_step1_cascade.ps1"
 if (Test-Path -LiteralPath $cascade) { . $cascade }
+$manualStep1 = Join-Path $PSScriptRoot "pp_manual_step1.ps1"
+if ((Test-Path -LiteralPath $manualStep1) -and -not (Get-Command Get-PpManualStep1Launch -ErrorAction SilentlyContinue)) {
+    . $manualStep1
+}
+
+function Get-LateFetchManualPyArgs {
+    param(
+        [Parameter(Mandatory)][string]$Board,
+        [string]$OutputPath = "",
+        [string]$LeagueId = ""
+    )
+    if (-not (Get-Command Get-PpManualStep1Launch -ErrorAction SilentlyContinue)) { return $null }
+    $folder = $Board.Trim().ToLowerInvariant()
+    return Get-PpManualStep1Launch -Board $Board -Date $PipeDate -LeagueId $LeagueId -OutputFolder $folder -RepoRoot $Root -OutputPath $OutputPath
+}
 $script:FetchStarted = (Get-Date).ToUniversalTime().ToString("o")
 $script:RunReportWritten = $false
 
@@ -865,11 +880,12 @@ else {
     $nhlStep1 = Join-Path $nhlRunOut "step1_nhl_props.csv"
     if (Test-LateFetchShouldPullSport -SportTag "NHL" -Step1Path $nhlStep1 -LeagueId "8") {
     Write-Host "[LATE_FETCH] Fetching NHL props (append)..."
-    $nhlArgs = @(
+    $nhlLaunch = Get-LateFetchManualPyArgs -Board "NHL" -OutputPath $nhlStep1 -LeagueId "8"
+    $nhlArgs = if ($nhlLaunch) { @($nhlLaunch.PyArgs) } else { @(
         "-3.14", ".\scripts\step1_fetch_prizepicks_nhl.py",
-        "--append", "--date", "$PipeDate", "--output", $nhlStep1,
-        "--max-retries", "$MaxRetries"
-    )
+        "--league_id", "8", "--date", "$PipeDate", "--output", $nhlStep1,
+        "--per-page", "250", "--max-pages", "20", "--api-retries", "2"
+    ) }
     if (Test-LateFetchHttpPrefetched) {
         Write-Host "[LATE_FETCH] NHL HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
         $nhlExit = Get-LateFetchPrefetchExit -Step1Path $nhlStep1
@@ -896,11 +912,12 @@ $soccerRunOut = Ensure-RunOutDir -SportTag "soccer"
 $soccerStep1 = Join-Path $soccerRunOut "step1_soccer_props.csv"
 if (Test-LateFetchShouldPullSport -SportTag "Soccer" -Step1Path $soccerStep1 -LeagueId "82") {
 Write-Host "[LATE_FETCH] Fetching Soccer props (append)..."
-$soccerArgs = @(
+$soccerLaunch = Get-LateFetchManualPyArgs -Board "SOCCER" -OutputPath $soccerStep1 -LeagueId "82"
+$soccerArgs = if ($soccerLaunch) { @($soccerLaunch.PyArgs) } else { @(
     "-3.14", ".\scripts\step1_fetch_prizepicks_soccer.py",
-    "--append", "--date", "$PipeDate", "--output", $soccerStep1,
-    "--max-retries", "$MaxRetries", "--include-tomorrow"
-)
+    "--league_id", "82", "--date", "$PipeDate", "--output", $soccerStep1,
+    "--max-retries", "2", "--include-tomorrow"
+) }
 if (Test-LateFetchHttpPrefetched) {
     Write-Host "[LATE_FETCH] Soccer HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
     $soccerExit = Get-LateFetchPrefetchExit -Step1Path $soccerStep1
@@ -929,22 +946,19 @@ else {
     $nbaLegacy = Join-Path $NBADir "data\outputs\step1_pp_props_today.csv"
     if (Test-LateFetchShouldPullSport -SportTag "NBA" -Step1Path $nbaStep1 -LeagueId "7") {
     Write-Host "[LATE_FETCH] Fetching NBA props (append)..."
-    $nbaArgs = @(
+    $nbaLaunch = Get-LateFetchManualPyArgs -Board "NBA" -OutputPath $nbaStep1 -LeagueId "7"
+    $nbaArgs = if ($nbaLaunch) { @($nbaLaunch.PyArgs) } else { @(
         "-3.14", ".\scripts\step1_fetch_prizepicks_api.py",
         "--league_id", "7",
         "--game_mode", "pickem",
         "--per_page", "250",
         "--max_pages", "20",
-        "--retries", "$MaxRetries",
-        "--sleep", "2.0",
-        "--cooldown_seconds", "180",
-        "--max_cooldowns", "0",
-        "--jitter_seconds", "14.0",
-        "--append",
+        "--retries", "2",
+        "--replace",
         "--no-preseason",
         "--date", $PipeDate,
         "--output", $nbaStep1
-    )
+    ) }
     # Hard wall: silent CDP hang used to hold the parent refresh for 3h (10800s).
     # Healthy full NBA CDP board finishes in minutes; 10m is the ceiling.
     $nbaHttpTimeout = 300
@@ -1009,13 +1023,16 @@ $tennisRunOut = Ensure-RunOutDir -SportTag "tennis"
 $tennisStep1 = Join-Path $tennisRunOut "step1_tennis_props.csv"
 if (Test-LateFetchShouldPullSport -SportTag "Tennis" -Step1Path $tennisStep1 -LeagueId "5") {
 Write-Host "[LATE_FETCH] Fetching Tennis props..."
-$tennisArgs = @(
+$tennisLaunch = Get-LateFetchManualPyArgs -Board "TENNIS" -OutputPath $tennisStep1 -LeagueId "5"
+$tennisArgs = if ($tennisLaunch) { @($tennisLaunch.PyArgs) } else { @(
     "-3.14", ".\scripts\step1_fetch_prizepicks_tennis.py",
     "--league_id", "5",
+    "--per_page", "250",
+    "--max_pages", "20",
     "--output", $tennisStep1,
-    "--retries", "$MaxRetries",
+    "--retries", "2",
     "--replace"
-)
+) }
 if (Test-LateFetchHttpPrefetched) {
     Write-Host "[LATE_FETCH] Tennis HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
     $tennisExit = Get-LateFetchPrefetchExit -Step1Path $tennisStep1
@@ -1047,13 +1064,17 @@ foreach ($golfBoard in @(
     $golfStep1 = Join-Path $golfRunOut "step1_golf_props.csv"
     if (-not (Test-LateFetchShouldPullSport -SportTag $gLabel -Step1Path $golfStep1 -LeagueId $gLid)) { continue }
     Write-Host "[LATE_FETCH] Fetching $gLabel props (league_id=$gLid)..."
-    $golfArgs = @(
+    $golfBoardName = if ($gLabel -eq "EuroGolf") { "EUROGOLF" } else { "GOLF" }
+    $golfLaunch = Get-LateFetchManualPyArgs -Board $golfBoardName -OutputPath $golfStep1 -LeagueId $gLid
+    $golfArgs = if ($golfLaunch) { @($golfLaunch.PyArgs) } else { @(
         "-3.14", ".\scripts\step1_fetch_prizepicks_golf.py",
         "--league_id", $gLid,
+        "--per_page", "250",
+        "--max_pages", "20",
         "--output", $golfStep1,
-        "--retries", "$MaxRetries",
+        "--retries", "2",
         "--replace"
-    )
+    ) }
     if (Test-LateFetchHttpPrefetched) {
         Write-Host "[LATE_FETCH] $gLabel HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
         $golfExit = Get-LateFetchPrefetchExit -Step1Path $golfStep1
@@ -1088,17 +1109,21 @@ else {
         Write-Host "[LATE_FETCH] NFL SKIP -- soft-pull fetch list" -ForegroundColor DarkGray
     } else {
     Write-Host "[LATE_FETCH] Fetching NFL + NFLP props..."
-    $nflArgs = @(
+    $nflLaunch = Get-LateFetchManualPyArgs -Board "NFL" -OutputPath $nflStep1 -LeagueId "9"
+    $nflArgs = if ($nflLaunch) { @($nflLaunch.PyArgs) } else { @(
         "-3.14", ".\scripts\step1_fetch_prizepicks_nfl.py",
         "--output", $nflStep1,
         "--date", "$PipeDate",
         "--replace",
         "--horizon-days", "7",
+        "--per_page", "250",
+        "--max_pages", "20",
+        "--retries", "2",
         "--no-season"
-    )
+    ) }
     $nflMonth = 0
     try { $nflMonth = [int]("$PipeDate".Substring(5, 2)) } catch { $nflMonth = 0 }
-    if ($nflMonth -notin @(7, 8)) { $nflArgs += "--no-preseason" }
+    if ((-not $nflLaunch) -and ($nflMonth -notin @(7, 8))) { $nflArgs += "--no-preseason" }
     if (Test-LateFetchHttpPrefetched) {
         Write-Host "[LATE_FETCH] NFL HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
         $nflExit = Get-LateFetchPrefetchExit -Step1Path $nflStep1
@@ -1141,11 +1166,13 @@ else {
         } else {
             $pOut = Ensure-RunOutDir -SportTag $tag
             $pStep1 = Join-Path $pOut "step1_pp_props_today.csv"
-            $pArgs = @(
+            $pLaunch = Get-LateFetchManualPyArgs -Board $tag.ToUpperInvariant() -OutputPath $pStep1 -LeagueId $lid
+            $pArgs = if ($pLaunch) { @($pLaunch.PyArgs) } else { @(
                 "-3.14", ".\scripts\step1_fetch_prizepicks_nfl.py",
                 "--output", $pStep1, "--date", "$PipeDate", "--replace", "--horizon-days", "7",
+                "--per_page", "250", "--max_pages", "20", "--retries", "2",
                 "--league_id", $lid, "--no-preseason", "--no-season"
-            )
+            ) }
             if (-not (Test-LateFetchHttpPrefetched)) {
                 [void](Invoke-LateFetchHttpThenCdp -Label "$($tag.ToUpper()) step1" -HttpArgs $pArgs -WorkingDirectory $NFLDir -HttpTimeoutSec 300 -CdpTimeoutSec 240 -CdpUrl $CdpUrl)
             }
@@ -1174,10 +1201,11 @@ else {
         $step1 = Join-Path $runOut $board.File
         if (-not (Test-LateFetchShouldPullSport -SportTag $label -Step1Path $step1 -LeagueId $lid)) { continue }
         Write-Host "[LATE_FETCH] Fetching $label props (league_id=$lid)..."
-        $cbbArgs = @(
+        $cbbLaunch = Get-LateFetchManualPyArgs -Board $label -OutputPath $step1 -LeagueId $lid
+        $cbbArgs = if ($cbbLaunch) { @($cbbLaunch.PyArgs) } else { @(
             "-3.14", ".\scripts\pipeline\step1_pp_cbb_scraper.py",
-            "--league_id", $lid, "--out", $step1
-        )
+            "--league_id", $lid, "--per_page", "250", "--max_pages", "20", "--retries", "2", "--out", $step1
+        ) }
         if (Test-LateFetchHttpPrefetched) {
             Write-Host "[LATE_FETCH] $label HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
             $cbbExit = Get-LateFetchPrefetchExit -Step1Path $step1
@@ -1217,10 +1245,11 @@ else {
         Write-Host "[LATE_FETCH] CFB SKIP refill/cooldown gate" -ForegroundColor DarkGray
     } else {
     Write-Host "[LATE_FETCH] Fetching CFB props..."
-    $cfbArgs = @(
+    $cfbLaunch = Get-LateFetchManualPyArgs -Board "CFB" -OutputPath $cfbStep1 -LeagueId "15"
+    $cfbArgs = if ($cfbLaunch) { @($cfbLaunch.PyArgs) } else { @(
         "-3.14", ".\scripts\pipeline\step1_pp_cfb_scraper.py",
-        "--out", $cfbStep1
-    )
+        "--league_id", "15", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--out", $cfbStep1
+    ) }
     # CFB HTTP uses the NBA/NFL curl_cffi client. A miss stays on HTTP.
     Write-Host "[LATE_FETCH] CFB: NBA-style HTTP" -ForegroundColor DarkGray
     $cfbTimeout = 150
@@ -1252,11 +1281,12 @@ else {
     Write-Host "[LATE_FETCH] Fetching CFB1H props (league_id=184)..."
     $cfb1hRunOut = Ensure-RunOutDir -SportTag "cfb1h"
     $cfb1hStep1 = Join-Path $cfb1hRunOut "step1_cfb1h.csv"
-    $cfb1hArgs = @(
+    $cfb1hLaunch = Get-LateFetchManualPyArgs -Board "CFB1H" -OutputPath $cfb1hStep1 -LeagueId "184"
+    $cfb1hArgs = if ($cfb1hLaunch) { @($cfb1hLaunch.PyArgs) } else { @(
         "-3.14", ".\scripts\pipeline\step1_pp_cfb_scraper.py",
-        "--league_id", "184",
+        "--league_id", "184", "--per_page", "250", "--max_pages", "20", "--retries", "2",
         "--out", $cfb1hStep1
-    )
+    ) }
     if (Test-LateFetchHttpPrefetched) {
         Write-Host "[LATE_FETCH] CFB1H HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
         $cfb1hExit = Get-LateFetchPrefetchExit -Step1Path $cfb1hStep1
@@ -1350,20 +1380,17 @@ else {
     $mlbRunOut = Ensure-RunOutDir -SportTag "mlb"
     $mlbStep1 = Join-Path $mlbRunOut "step1_mlb_props.csv"
     $env:PROPORACLE_CURL_IMPERSONATE = "chrome131"
-    $mlbArgs = @(
+    $mlbLaunch = Get-LateFetchManualPyArgs -Board "MLB" -OutputPath $mlbStep1 -LeagueId "2"
+    $mlbArgs = if ($mlbLaunch) { @($mlbLaunch.PyArgs) } else { @(
         "-3.14", ".\scripts\step1_fetch_prizepicks_mlb.py",
         "--date", "$PipeDate",
         "--output", $mlbStep1,
         "--per-page", "250",
-        "--max-pages", "10",
-        "--max-retries", "$MaxRetries",
-        "--api-session-waves", "3",
-        "--api-403-cooldown-after", "$([Math]::Max(2, $MaxRetries + 1))",
-        "--api-403-cooldown-seconds", "90",
-        "--api-403-cooldown-jitter-min", "12",
-        "--api-403-cooldown-jitter-max", "40",
-        "--append"
-    )
+        "--max-pages", "40",
+        "--api-retries", "2",
+        "--api-session-waves", "1",
+        "--include-tomorrow"
+    ) }
     if (Test-LateFetchHttpPrefetched) {
         Write-Host "[LATE_FETCH] MLB HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
         $mlbExit = Get-LateFetchPrefetchExit -Step1Path $mlbStep1
@@ -1393,12 +1420,16 @@ if (-not $NHLOffSeason) {
     $nhl1pStep1 = Join-Path $nhl1pRunOut "step1_nhl1p_props.csv"
     if (Test-LateFetchShouldPullSport -SportTag "NHL1P" -Step1Path $nhl1pStep1 -LeagueId "227" -PeriodBoard) {
     Write-Host "[LATE_FETCH] Fetching NHL1P props (league_id=227)..."
-    $nhl1pArgs = @(
+    $nhl1pLaunch = Get-LateFetchManualPyArgs -Board "NHL1P" -OutputPath $nhl1pStep1 -LeagueId "227"
+    $nhl1pArgs = if ($nhl1pLaunch) { @($nhl1pLaunch.PyArgs) } else { @(
         "-3.14", ".\scripts\step1_fetch_prizepicks_nhl.py",
         "--league_id", "227",
         "--date", "$PipeDate",
-        "--output", $nhl1pStep1
-    )
+        "--output", $nhl1pStep1,
+        "--per-page", "250",
+        "--max-pages", "20",
+        "--api-retries", "2"
+    ) }
     if (Test-LateFetchHttpPrefetched) {
         Write-Host "[LATE_FETCH] NHL1P HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
         $nhl1pExit = Get-LateFetchPrefetchExit -Step1Path $nhl1pStep1
@@ -1435,22 +1466,19 @@ if (-not $NBAOffSeason -and -not $skipNbaPeriodsThisRun) {
             continue
         }
         Write-Host "[LATE_FETCH] Fetching $($period.Tag) props (league_id=$($period.LeagueId))..." -ForegroundColor Cyan
-        $periodArgs = @(
+        $periodLaunch = Get-LateFetchManualPyArgs -Board $period.Tag.ToUpperInvariant() -OutputPath $periodStep1 -LeagueId $period.LeagueId
+        $periodArgs = if ($periodLaunch) { @($periodLaunch.PyArgs) } else { @(
             "-3.14", ".\scripts\step1_fetch_prizepicks_api.py",
             "--league_id", $period.LeagueId,
             "--game_mode", "pickem",
             "--per_page", "250",
             "--max_pages", "20",
-            "--retries", "$MaxRetries",
-            "--sleep", "2.0",
-            "--cooldown_seconds", "180",
-            "--max_cooldowns", "0",
-            "--jitter_seconds", "14.0",
+            "--retries", "2",
             "--replace",
             "--no-preseason",
             "--date", $PipeDate,
             "--output", $periodStep1
-        )
+        ) }
         if (Test-LateFetchHttpPrefetched) {
             Write-Host "[LATE_FETCH] $($period.Tag) HTTP already pulled by sequential manual pass" -ForegroundColor DarkGray
             $periodExit = Get-LateFetchPrefetchExit -Step1Path $periodStep1

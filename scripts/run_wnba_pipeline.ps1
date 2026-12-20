@@ -106,11 +106,7 @@ function Get-WnbaStep1BrowserArgs {
         "--timeout", "120",
         "--game_mode", "pickem",
         "--per_page", "250",
-        "--max_pages", "10",
-        "--sleep", "1.2",
-        "--cooldown_seconds", "90",
-        "--max_cooldowns", "3",
-        "--jitter_seconds", "10.0",
+        "--max_pages", "20",
         "--output", $OutCsv,
         "--date", $SlateDate
     )
@@ -134,23 +130,19 @@ function Get-WnbaStep1HttpArgs {
         [int]$Max403Retries = 5,
         [switch]$FailFast403
     )
-    $waves = if ($FailFast403) { 1 } else { 3 }
+    $null = $FailFast403
+    $null = $Max403Retries
     $argsList = @(
         "--league_id", "3",
+        "--no-preseason",
         "--game_mode", "pickem",
         "--per_page", "250",
-        "--max_pages", "10",
-        "--sleep", "2.0",
-        "--cooldown_seconds", "90",
-        "--max_cooldowns", "3",
-        "--jitter_seconds", "10.0",
-        "--max_403_retries", "$Max403Retries",
-        "--first-page-waves", "$waves",
+        "--max_pages", "20",
+        "--retries", "2",
+        "--replace",
         "--output", $OutCsv,
         "--date", $SlateDate
     )
-    if ($FailFast403) { $argsList += "--fail-fast-403" }
-    if ($Quiet403) { $argsList += "--quiet-403" }
     return ($argsList -join " ")
 }
 
@@ -168,9 +160,18 @@ function Invoke-WnbaStep1Http {
         $env:PROPORACLE_CURL_IMPERSONATE = "chrome131"
     }
     try {
-        $max403 = if ($Max403Retries -gt 0) { $Max403Retries } elseif ($FailFast403) { 2 } else { 5 }
-        $httpArgs = Get-WnbaStep1HttpArgs -OutCsv $outCsv -SlateDate $Date -Max403Retries $max403 -FailFast403:$FailFast403
-        return (Run-Step $Label $WNBADir ".\step1_fetch_prizepicks.py" $httpArgs)
+        # Same NBA HTTP command the scheduled sequential pass uses for WNBA.
+        $launch = $null
+        if (Get-Command Get-PpManualStep1Launch -ErrorAction SilentlyContinue) {
+            $launch = Get-PpManualStep1Launch -Board "WNBA" -Date $Date -LeagueId "3" -OutputFolder "wnba" -RepoRoot $Root -OutputPath $outCsv
+        }
+        if ($launch) {
+            $quoted = @($launch.Args | ForEach-Object { if ("$_" -match '\s') { '"' + $_ + '"' } else { "$_" } })
+            return (Run-Step $Label $launch.WorkDir $launch.ScriptRel ($quoted -join " "))
+        }
+        $nbaDir = Join-Path $Root "Sports\NBA"
+        $httpArgs = Get-WnbaStep1HttpArgs -OutCsv $outCsv -SlateDate $Date -Max403Retries $Max403Retries -FailFast403:$FailFast403
+        return (Run-Step $Label $nbaDir ".\scripts\step1_fetch_prizepicks_api.py" $httpArgs)
     } finally {
         if ($Impersonate) {
             if ($savedImp) { $env:PROPORACLE_CURL_IMPERSONATE = $savedImp }
@@ -186,10 +187,11 @@ function Invoke-WnbaStep1HttpNbaFallback {
     }
     $outCsv = Join-Path $WnbaRunOutDir "step1_wnba_props.csv"
     $savedImp = [string]$env:PROPORACLE_CURL_IMPERSONATE
-    $env:PROPORACLE_CURL_IMPERSONATE = "chrome120"
+    $env:PROPORACLE_CURL_IMPERSONATE = "chrome131"
     try {
-        $step1Args = "--league_id 3 --game_mode pickem --per_page 250 --max_pages 5 --sleep 2.0 --cooldown_seconds 90 --max_cooldowns 3 --jitter_seconds 10.0 --replace --output `"$outCsv`" --date $Date"
-        return (Run-Step "WNBA Step 1 - Fetch PrizePicks (NBA API fallback, chrome120)" $WNBADir $NbaApiStep1 $step1Args)
+        $nbaDir = Join-Path $Root "Sports\NBA"
+        $step1Args = "--league_id 3 --no-preseason --game_mode pickem --per_page 250 --max_pages 20 --retries 2 --replace --output `"$outCsv`" --date $Date"
+        return (Run-Step "WNBA Step 1 - Fetch PrizePicks (NBA API fallback)" $nbaDir ".\scripts\step1_fetch_prizepicks_api.py" $step1Args)
     } finally {
         if ($savedImp) { $env:PROPORACLE_CURL_IMPERSONATE = $savedImp }
         else { Remove-Item Env:PROPORACLE_CURL_IMPERSONATE -ErrorAction SilentlyContinue }
@@ -333,14 +335,15 @@ if (-not $SkipFetch) {
     if (-not $HttpOnly -and -not $useBrowserFirst) {
         if ($Cdp) { $env:PROPORACLE_PP_CDP = $Cdp }
         $httpList = @(
-            "--league_id", "3", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "10",
-            "--output", $step1Csv, "--date", $Date
+            "--league_id", "3", "--no-preseason", "--game_mode", "pickem",
+            "--per_page", "250", "--max_pages", "20", "--retries", "2",
+            "--replace", "--output", $step1Csv, "--date", $Date
         )
         if ($ok) {
-            $ok = Invoke-PrizePicksStep1Cascade -SportLabel "WNBA" -WorkDir $WNBADir `
-                -ScriptRel ".\step1_fetch_prizepicks.py" `
+            $ok = Invoke-PrizePicksStep1Cascade -SportLabel "WNBA" -WorkDir (Join-Path $Root "Sports\NBA") `
+                -ScriptRel ".\scripts\step1_fetch_prizepicks_api.py" `
                 -OutputPath $step1Csv -PipelineDate $Date `
-                -HttpArgs $httpList -FailFastFlag "--fail-fast-403"
+                -HttpArgs $httpList
         }
     } elseif ($useBrowserFirst) {
         if ($autoBrowserFirst -and -not $PreferBrowser -and -not $CdpWhenListening -and -not $Cdp -and -not $UsePlaywright) {

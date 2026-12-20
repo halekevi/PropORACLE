@@ -1,7 +1,8 @@
 # Canonical PrizePicks step1 commands for scheduled HTTP.
 # Flags match the successful manual pulls:
-#   NHL  py -3.14 -u .\scripts\step1_fetch_prizepicks_nhl.py --date D --output CSV --fail-fast
+#   NHL  py -3.14 -u .\scripts\step1_fetch_prizepicks_nhl.py --league_id 8 --date D --output CSV --per-page 250 --max-pages 20 --api-retries 2 --fail-fast
 #   NBA  py -3.14 -u .\scripts\step1_fetch_prizepicks_api.py --league_id 7 --no-preseason --game_mode pickem --per_page 250 --max_pages 20 --retries 2 --replace --date D --output CSV
+#   NFL  py -3.14 -u .\scripts\step1_fetch_prizepicks_nfl.py --output CSV --date D --replace --horizon-days 7 --per_page 250 --max_pages 20 --retries 2 --no-season --fail-fast --no-preseason
 # Seasonal boards stay separate (--no-preseason / --no-season). One board per command.
 
 function Get-PpManualRepoRoot {
@@ -68,7 +69,9 @@ function Get-PpManualStep1Spec {
         "NHL" {
             $spec.WorkDir = Join-Path $sports "NHL"
             $spec.ScriptRel = ".\scripts\step1_fetch_prizepicks_nhl.py"
+            $lid = if ($LeagueId) { $LeagueId } else { "8" }
             $spec.Args = @(
+                "--league_id", $lid,
                 "--date", $Date,
                 "--output", $csv,
                 "--per-page", "250",
@@ -128,6 +131,9 @@ function Get-PpManualStep1Spec {
                 "--date", $Date,
                 "--replace",
                 "--horizon-days", "7",
+                "--per_page", "250",
+                "--max_pages", "20",
+                "--retries", "2",
                 "--no-season",
                 "--fail-fast"
             )
@@ -172,7 +178,9 @@ function Get-PpManualStep1Spec {
         "SOCCER" {
             $spec.WorkDir = Join-Path $sports "Soccer"
             $spec.ScriptRel = ".\scripts\step1_fetch_prizepicks_soccer.py"
+            $lid = if ($LeagueId) { $LeagueId } else { "82" }
             $spec.Args = @(
+                "--league_id", $lid,
                 "--output", $csv,
                 "--date", $Date,
                 "--include-tomorrow",
@@ -195,10 +203,10 @@ function Get-PpManualStep1Spec {
             )
             if ($slate) { $null = $slate }
         }
-        "GOLF" {
+        { $_ -in @("GOLF", "EUROGOLF") } {
             $spec.WorkDir = Join-Path $sports "Golf"
             $spec.ScriptRel = ".\scripts\step1_fetch_prizepicks_golf.py"
-            $lid = if ($LeagueId) { $LeagueId } else { "1" }
+            $lid = if ($LeagueId) { $LeagueId } elseif ($boardU -eq "EUROGOLF") { "131" } else { "1" }
             $spec.Args = @(
                 "--league_id", $lid,
                 "--per_page", "250",
@@ -228,6 +236,40 @@ function Get-PpManualStep1Spec {
         }
     }
     return [pscustomobject]$spec
+}
+
+function Get-PpManualStep1Launch {
+    param(
+        [Parameter(Mandatory)][string]$Board,
+        [Parameter(Mandatory)][string]$Date,
+        [string]$LeagueId = "",
+        [string]$OutputFolder = "",
+        [string]$RepoRoot = "",
+        [string]$TennisDate = "",
+        [string]$OutputPath = ""
+    )
+    $spec = Get-PpManualStep1Spec -Board $Board -Date $Date -LeagueId $LeagueId -OutputFolder $OutputFolder -RepoRoot $RepoRoot -TennisDate $TennisDate
+    if (-not $spec) { return $null }
+    $launchArgs = @($spec.Args)
+    $outPath = $spec.OutputPath
+    if ($OutputPath) {
+        $outPath = $OutputPath
+        for ($i = 0; $i -lt $launchArgs.Count; $i++) {
+            if ($launchArgs[$i] -in @("--output", "--out") -and ($i + 1) -lt $launchArgs.Count) {
+                $launchArgs[$i + 1] = $OutputPath
+            }
+        }
+    }
+    return [pscustomobject]@{
+        Board      = $spec.Board
+        WorkDir    = $spec.WorkDir
+        ScriptRel  = $spec.ScriptRel
+        OutputPath = $outPath
+        Args       = $launchArgs
+        PyArgs     = @("-3.14", "-u", $spec.ScriptRel) + $launchArgs
+        TimeoutSec = [int]$spec.TimeoutSec
+        Command    = ("py -3.14 -u {0} {1}" -f $spec.ScriptRel, ($launchArgs -join " "))
+    }
 }
 
 function Get-PpManualStep1Args {

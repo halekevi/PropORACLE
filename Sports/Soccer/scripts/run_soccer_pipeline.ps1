@@ -76,9 +76,18 @@ if ($SkipFetch) {
         exit 1
     }
 } else {
-    $s1args = [System.Collections.Generic.List[string]]@("--output", "$OutputsDir\step1_soccer_props.csv", "--date", $Date)
-    if ($LeagueId -ne "") { $s1args.Add("--league_id"); $s1args.Add($LeagueId) }
-    Run-Step "S1" "step1_fetch_prizepicks_soccer.py" $s1args.ToArray()
+    $manualPs1 = Join-Path $RepoRoot "scripts\pp_manual_step1.ps1"
+    if (Test-Path -LiteralPath $manualPs1) { . $manualPs1 }
+    $lid = if ($LeagueId -ne "") { $LeagueId } else { "82" }
+    $soccerOut = Join-Path $OutputsDir "step1_soccer_props.csv"
+    $launch = $null
+    if (Get-Command Get-PpManualStep1Launch -ErrorAction SilentlyContinue) {
+        $launch = Get-PpManualStep1Launch -Board "SOCCER" -Date $Date -LeagueId $lid -OutputFolder "soccer" -RepoRoot $RepoRoot -OutputPath $soccerOut
+    }
+    $s1args = if ($launch) { @($launch.Args) } else {
+        @("--league_id", $lid, "--output", $soccerOut, "--date", $Date, "--include-tomorrow", "--max-retries", "2", "--fail-fast", "--no-world-cup")
+    }
+    Run-Step "S1" "step1_fetch_prizepicks_soccer.py" $s1args
 }
 
 # ── S2: Attach Pick Types + ESPN IDs ─────────────────────────────────────────

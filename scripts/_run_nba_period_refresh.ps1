@@ -69,10 +69,9 @@ function Run-NBAPeriodOnly {
     try {
         $periodArgs = @(
             ".\scripts\step1_fetch_prizepicks_api.py",
-            "--league_id", $LeagueId, "--game_mode", "pickem",
+            "--league_id", $LeagueId, "--no-preseason", "--game_mode", "pickem",
             "--per_page", "250", "--max_pages", "20",
-            "--sleep", "2.0", "--cooldown_seconds", "90", "--max_cooldowns", "3",
-            "--jitter_seconds", "10.0", "--replace", "--no-preseason",
+            "--retries", "2", "--replace",
             "--output", $step1, "--date", $Date
         )
         # HTTP first, same as the manual period pulls. Chrome on 9222 is not a CDP trigger.

@@ -125,15 +125,18 @@ try {
     if ($probe) { $CdpReachable = $true }
 } catch { $CdpReachable = $false }
 
-$mlbHttpArgs = @(
+. (Join-Path $Root "scripts\pp_manual_step1.ps1")
+$mlbLaunch = Get-PpManualStep1Launch -Board "MLB" -Date $SlateDate -LeagueId "2" -OutputFolder "mlb" -RepoRoot $Root -OutputPath $mlbStep1
+$mlbHttpArgs = if ($mlbLaunch) { @($mlbLaunch.Args) } else { @(
     "--date", "$SlateDate",
     "--output", $mlbStep1,
     "--per-page", "250",
-    "--max-pages", "10",
-    "--max-retries", "4",
-    "--api-session-waves", "3",
-    "--append"
-)
+    "--max-pages", "40",
+    "--fail-fast",
+    "--api-retries", "2",
+    "--api-session-waves", "1",
+    "--include-tomorrow"
+) }
 
 Write-Host "[MLB FILL $Window] Fetching PrizePicks MLB for $SlateDate (HTTP)..." -ForegroundColor Cyan
 Push-Location $MLBDir

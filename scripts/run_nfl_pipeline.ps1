@@ -130,7 +130,7 @@ $ok = $true
 if (-not $SkipFetch) {
     if ($ok) {
         # horizon-days 7: keep Thu/Sun/Mon (and midweek) tips on the current PP week board.
-        $httpArgs = @("--output", $s1, "--date", $Date, "--replace", "--horizon-days", "7", "--no-season")
+        $httpArgs = @("--output", $s1, "--date", $Date, "--replace", "--horizon-days", "7", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--no-season", "--fail-fast")
         $nflMonth = 0
         try { $nflMonth = [int]("$Date".Substring(5, 2)) } catch { $nflMonth = 0 }
         # NFLP is a July/August board. After that it is empty extra PrizePicks traffic.

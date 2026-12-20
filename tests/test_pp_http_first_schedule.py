@@ -39,7 +39,7 @@ def test_late_fetch_http_matches_manual_pull():
     assert "-CdpWhenListening" not in late
     assert "browser-first" not in late
     start = late.index("Fetching NFL + NFLP props")
-    chunk = late[start : start + 900]
+    chunk = late[start : start + 1400]
     assert "--no-season" in chunk
     assert "--no-preseason" in chunk
     assert "-HttpTimeoutSec 300" in chunk
@@ -47,6 +47,33 @@ def test_late_fetch_http_matches_manual_pull():
     nba_chunk = late[nba_start : nba_start + 900]
     assert "--no-preseason" in nba_chunk
     assert "--fail-fast" not in nba_chunk
+
+
+def test_fallback_fetch_commands_use_the_manual_spec():
+    late = _read("scripts/run_nba_late_fetch.ps1")
+    daily = _read("scripts/run_daily.ps1")
+    manual = _read("scripts/pp_manual_step1.ps1")
+    cascade = _read("scripts/prizepicks_step1_cascade.ps1")
+    assert "Get-PpManualStep1Launch" in manual
+    assert "Get-LateFetchManualPyArgs" in late
+    assert "Get-PpManualStep1Launch" in daily
+    assert "callerScript -eq $manualScript" in cascade
+    assert '"--retries", "2"' in manual
+    assert '"--max_pages", "20"' in manual
+    assert '"--per_page", "250"' in manual
+    nfl = manual.split('{ $_ -in @("NFL", "NFL1Q", "NFL1H", "NFLP") }', 1)[1]
+    nfl = nfl.split('{ $_ -in @("CBB", "WCBB") }', 1)[0]
+    assert '"--retries", "2"' in nfl
+    assert '"--max_pages", "20"' in nfl
+    assert '"--per_page", "250"' in nfl
+    period = _read("scripts/_run_nba_period_refresh.ps1")
+    wnba = _read("scripts/run_wnba_pipeline.ps1")
+    soccer = _read("Sports/Soccer/scripts/run_soccer_pipeline.ps1")
+    assert '"--retries", "2"' in period
+    assert "--cooldown_seconds" not in period
+    assert "step1_fetch_prizepicks_api.py" in wnba
+    assert "--retries 2" in wnba or '"--retries", "2"' in wnba
+    assert "Get-PpManualStep1Launch" in soccer
 
 
 def test_period_refresh_does_not_cdp_just_because_chrome_is_up():

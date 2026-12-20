@@ -780,9 +780,22 @@ function Invoke-PrizePicksStep1Cascade {
         # Scheduled HTTP uses the same flags as the successful manual fetches.
         # NBA keeps the 20-page pull and --retries 2. Other boards use --fail-fast
         # so a miss does not fall through to plain requests or Playwright.
-        if ($httpOnly -and (Get-Command Get-PpManualStep1Args -ErrorAction SilentlyContinue)) {
-            $manualArgs = Get-PpManualStep1Args -SportLabel $SportLabel -PipelineDate $PipelineDate -OutputPath $OutputPath
-            if ($manualArgs -and @($manualArgs).Count -gt 0) { $http = @($manualArgs) }
+        if ($httpOnly -and (Get-Command Get-PpManualStep1Launch -ErrorAction SilentlyContinue)) {
+            $manualLeague = ""
+            for ($hi = 0; $hi -lt @($HttpArgs).Count; $hi++) {
+                if (@($HttpArgs)[$hi] -eq "--league_id" -and ($hi + 1) -lt @($HttpArgs).Count) {
+                    $manualLeague = [string]@($HttpArgs)[$hi + 1]
+                    break
+                }
+            }
+            $manualLaunch = Get-PpManualStep1Launch -Board $SportLabel -Date $PipelineDate -LeagueId $manualLeague -OutputPath $OutputPath
+            $callerScript = [IO.Path]::GetFileName("$ScriptRel")
+            $manualScript = if ($manualLaunch) { [IO.Path]::GetFileName("$($manualLaunch.ScriptRel)") } else { "" }
+            # Use the manual command only when this caller runs the same fetcher.
+            # WNBA's own script does not accept the NBA fetcher flags.
+            if ($manualLaunch -and $callerScript -and ($callerScript -eq $manualScript) -and @($manualLaunch.Args).Count -gt 0) {
+                $http = @($manualLaunch.Args)
+            }
         } elseif ($FailFastFlag -and -not $nbaFamily -and $cdpReachable -and -not $httpOnly) {
             if ($http -notcontains $FailFastFlag) { $http += $FailFastFlag }
         }

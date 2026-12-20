@@ -3209,18 +3209,21 @@ if ($NowHour -ge 22) {
     if (-not (Test-Path -LiteralPath $lateNbaOutDir)) {
         New-Item -ItemType Directory -Force -Path $lateNbaOutDir | Out-Null
     }
-    $lateNbaArgs = @(
+    if (-not (Get-Command Get-PpManualStep1Launch -ErrorAction SilentlyContinue)) {
+        . (Join-Path $Root "scripts\pp_manual_step1.ps1")
+    }
+    $nbaLaunch = Get-PpManualStep1Launch -Board "NBA" -Date $Today -LeagueId "7" -OutputFolder "nba" -RepoRoot $Root
+    $lateNbaArgs = if ($nbaLaunch) { @($nbaLaunch.Args) } else { @(
         "--league_id", "7",
         "--game_mode", "pickem",
         "--per_page", "250",
         "--max_pages", "20",
         "--retries", "2",
-        "--sleep", "2.0",
-        "--append",
+        "--replace",
         "--no-preseason",
         "--date", $Today,
         "--output", (Join-Path $Root "outputs\$Today\nba\step1_pp_props_today.csv")
-    )
+    ) }
     Push-Location $NBADir
     try {
         & py -3.14 ".\scripts\step1_fetch_prizepicks_api.py" @lateNbaArgs
@@ -3242,7 +3245,15 @@ if ($NowHour -ge 22) {
     $NHLDir = Join-Path $SportsRoot "NHL"
     Push-Location $NHLDir
     try {
-        & py -3.14 ".\scripts\step1_fetch_prizepicks_nhl.py" "--append" "--fail-fast" "--output" "outputs\step1_nhl_props.csv"
+        $nhlLateOut = Join-Path $Root "outputs\$Today\nhl\step1_nhl_props.csv"
+        $nhlLateDir = Split-Path $nhlLateOut -Parent
+        if (-not (Test-Path -LiteralPath $nhlLateDir)) { New-Item -ItemType Directory -Force -Path $nhlLateDir | Out-Null }
+        if (-not (Get-Command Get-PpManualStep1Launch -ErrorAction SilentlyContinue)) {
+            . (Join-Path $Root "scripts\pp_manual_step1.ps1")
+        }
+        $nhlLaunch = Get-PpManualStep1Launch -Board "NHL" -Date $Today -LeagueId "8" -OutputFolder "nhl" -RepoRoot $Root -OutputPath $nhlLateOut
+        $nhlLateArgs = if ($nhlLaunch) { @($nhlLaunch.Args) } else { @("--league_id", "8", "--date", $Today, "--output", $nhlLateOut, "--per-page", "250", "--max-pages", "20", "--api-retries", "2", "--fail-fast") }
+        & py -3.14 ".\scripts\step1_fetch_prizepicks_nhl.py" @nhlLateArgs
     }
     finally {
         Pop-Location
@@ -3260,7 +3271,15 @@ if ($NowHour -ge 22) {
     $SoccerDir = Join-Path $SportsRoot "Soccer"
     Push-Location $SoccerDir
     try {
-        & py -3.14 ".\scripts\step1_fetch_prizepicks_soccer.py" "--append" "--fail-fast" "--date" "$Today" "--output" "outputs\step1_soccer_props.csv"
+        $soccerLateOut = Join-Path $Root "outputs\$Today\soccer\step1_soccer_props.csv"
+        $soccerLateDir = Split-Path $soccerLateOut -Parent
+        if (-not (Test-Path -LiteralPath $soccerLateDir)) { New-Item -ItemType Directory -Force -Path $soccerLateDir | Out-Null }
+        if (-not (Get-Command Get-PpManualStep1Launch -ErrorAction SilentlyContinue)) {
+            . (Join-Path $Root "scripts\pp_manual_step1.ps1")
+        }
+        $soccerLaunch = Get-PpManualStep1Launch -Board "SOCCER" -Date $Today -LeagueId "82" -OutputFolder "soccer" -RepoRoot $Root -OutputPath $soccerLateOut
+        $soccerLateArgs = if ($soccerLaunch) { @($soccerLaunch.Args) } else { @("--league_id", "82", "--date", $Today, "--output", $soccerLateOut, "--include-tomorrow", "--max-retries", "2", "--fail-fast", "--no-world-cup") }
+        & py -3.14 ".\scripts\step1_fetch_prizepicks_soccer.py" @soccerLateArgs
     }
     finally {
         Pop-Location
@@ -3286,17 +3305,20 @@ if ($NowHour -ge 22) {
     $mlbLateDir = Split-Path $mlbLateOut -Parent
     if (-not (Test-Path $mlbLateDir)) { New-Item -ItemType Directory -Force -Path $mlbLateDir | Out-Null }
     $env:PROPORACLE_CURL_IMPERSONATE = "chrome131"
-    $mlbHttpArgs = @(
+    if (-not (Get-Command Get-PpManualStep1Launch -ErrorAction SilentlyContinue)) {
+        . (Join-Path $Root "scripts\pp_manual_step1.ps1")
+    }
+    $mlbLaunch = Get-PpManualStep1Launch -Board "MLB" -Date $Today -LeagueId "2" -OutputFolder "mlb" -RepoRoot $Root -OutputPath $mlbLateOut
+    $mlbHttpArgs = if ($mlbLaunch) { @($mlbLaunch.Args) } else { @(
         "--date", "$Today",
         "--output", $mlbLateOut,
         "--per-page", "250",
-        "--max-pages", "3",
-        "--api-retries", "1",
+        "--max-pages", "40",
+        "--fail-fast",
+        "--api-retries", "2",
         "--api-session-waves", "1",
-        "--api-403-cooldown-after", "1",
-        "--append",
-        "--allow-nearest-future"
-    )
+        "--include-tomorrow"
+    ) }
     Push-Location $MLBDir
     try {
         & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" @mlbHttpArgs
