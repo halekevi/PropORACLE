@@ -1024,6 +1024,8 @@ def main() -> None:
     ap.add_argument("--cdp", default="", help="Attach to Chrome DevTools and fetch in-page.")
     ap.add_argument("--playwright", action="store_true", help="Launch Chromium and fetch in-page.")
     args = ap.parse_args()
+    from utils.prizepicks_http import force_http_board_fetch
+    force_http_board_fetch(args)
     _ensure_utf8_stdio()
     if args.append and args.replace:
         ap.error("Use either --append or --replace, not both.")

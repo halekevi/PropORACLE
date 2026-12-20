@@ -610,6 +610,8 @@ def main():
     parser.add_argument("--cdp", default="", help="Chrome DevTools URL for in-page fetch.")
     parser.add_argument("--playwright", action="store_true", help="Launch Chromium for in-page fetch.")
     args = parser.parse_args()
+    from utils.prizepicks_http import force_http_board_fetch
+    force_http_board_fetch(args)
     out_path = Path(args.output)
     league_id = str(args.league_id or "").strip() or str(NHL_LEAGUE_ID)
     sport_tag = "NHL1P" if league_id == str(NHL1P_LEAGUE_ID) else "NHL"

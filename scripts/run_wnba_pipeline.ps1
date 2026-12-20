@@ -320,13 +320,15 @@ if ($SkipFetch -and (Get-CsvDataRowCount -CsvPath $step1Csv) -eq 0) {
 }
 
 if (-not $SkipFetch) {
-    $cdpDefault = if ($Cdp) { $Cdp } else { "http://127.0.0.1:9222" }
-    $cdpReachable = Test-CdpEndpoint -BaseUrl $cdpDefault
-    # Default: MLB-style HTTP → CDP → Playwright (see prizepicks_step1_cascade.ps1).
-    # Opt into old browser-first with -PreferBrowser / -CdpWhenListening / -UsePlaywright.
+    # Board fetch stays HTTP. Ignore browser-first and CDP flags.
+    $HttpOnly = $true
+    $Cdp = ""
+    $cdpDefault = "http://127.0.0.1:9222"
+    $cdpReachable = $false
     $autoBrowserFirst = $false
-    $browserFirst = $UsePlaywright -or $PreferBrowser -or $CdpWhenListening
-    $useBrowserFirst = $browserFirst -and ($Cdp -or $UsePlaywright -or $cdpReachable)
+    $browserFirst = $false
+    $useBrowserFirst = $false
+    Write-Host "  [WNBA step1] HTTP only -- Chrome stays closed" -ForegroundColor DarkCyan
 
     if (-not $HttpOnly -and -not $useBrowserFirst) {
         if ($Cdp) { $env:PROPORACLE_PP_CDP = $Cdp }

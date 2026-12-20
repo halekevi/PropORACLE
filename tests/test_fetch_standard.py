@@ -112,12 +112,34 @@ def test_scheduled_http_pass_does_not_open_cdp_early():
     late = _read("scripts/run_nba_late_fetch.ps1")
     cascade = _read("scripts/prizepicks_step1_cascade.ps1")
     pipe = _read("run_pipeline.ps1")
-    assert '$env:PROPORACLE_PP_DEFER_CDP = "1"' in daily
-    assert '$env:PROPORACLE_PP_DEFER_CDP = "1"' in late
-    assert "Do not probe or repair Chrome during the HTTP pass" in cascade
+    runner = _read("scripts/run_scheduled_pp_http.ps1")
+    doc = _read("docs/FETCH_STANDARD.md")
+    assert "Board fetch stays HTTP" in doc
+    assert "Chrome stays closed" in cascade
+    assert "HTTP miss -- Chrome stays closed" in cascade
+    board_cdp = re.compile(r"--cdp(?!-url)")
+    assert board_cdp.search(cascade) is None
+    assert "--playwright" not in cascade
+    assert "Add-PrizePicksDeferredCdp" not in runner
+    assert "queued for CDP" not in runner
+    assert "queued for CDP" not in late
+    assert board_cdp.search(late) is None
+    assert "deferred CDP batch" not in daily
+    assert board_cdp.search(daily) is None
+    assert board_cdp.search(pipe) is None
+    assert "--playwright" not in pipe
+    assert "queued for CDP" not in pipe
     period = pipe.split("NBA PERIOD PIPELINE", 1)[1][:2500]
     assert 'BeginConnect("127.0.0.1", 9222' not in period
     assert "Fetch PrizePicks (HTTP first)" in period
+
+
+def test_board_fetchers_ignore_cdp_and_playwright():
+    for rel in FETCH_PY:
+        if rel.startswith("utils/"):
+            continue
+        text = _read(rel)
+        assert "force_http_board_fetch" in text, rel
 
 
 def test_fetch_http_timeouts_are_at_most_15s():

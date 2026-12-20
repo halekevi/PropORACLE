@@ -699,6 +699,8 @@ def main() -> int:
     ap.add_argument("--include-halves", action="store_true", help="Also fetch NFL1H/2H/1Q/4Q boards.")
     ap.add_argument("--league_id", default="", help="Fetch a single league_id only.")
     args = ap.parse_args()
+    from utils.prizepicks_http import force_http_board_fetch
+    force_http_board_fetch(args)
     _ensure_utf8_stdio()
 
     fetch_date = _resolve_date_arg(args.date)

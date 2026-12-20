@@ -25,6 +25,18 @@ def ensure_chrome131() -> None:
         os.environ["PROPORACLE_CURL_IMPERSONATE"] = DEFAULT_IMPERSONATE
 
 
+def force_http_board_fetch(args: Any) -> None:
+    """Board pulls stay on HTTP. CDP and Playwright flags are ignored."""
+    cdp = str(getattr(args, "cdp", "") or "").strip()
+    playwright = bool(getattr(args, "playwright", False))
+    if cdp or playwright:
+        print("[PP] Board fetch stays HTTP -- CDP/Playwright ignored")
+    if hasattr(args, "cdp"):
+        args.cdp = ""
+    if hasattr(args, "playwright"):
+        args.playwright = False
+
+
 def log_http_backend_once() -> None:
     global _HTTP_BACKEND_LOGGED
     if _HTTP_BACKEND_LOGGED:

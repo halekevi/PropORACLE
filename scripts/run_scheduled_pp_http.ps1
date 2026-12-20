@@ -3,7 +3,7 @@
 .SYNOPSIS
   Sequential PrizePicks HTTP pass for scheduled runs.
   One board at a time, same py -3.14 -u commands as the successful manual fetches.
-  Chrome stays closed. Misses are queued for the existing deferred CDP batch.
+  Chrome stays closed. A miss stays a miss; board fetch does not open CDP.
 #>
 param(
     [string]$Date = "",
@@ -211,16 +211,11 @@ foreach ($board in $boards) {
         continue
     }
 
-    $reason = if (-not $finished) { "http_timeout_defer_cdp" } else { "http_exit_${exit}_defer_cdp" }
+    $reason = if (-not $finished) { "http_timeout" } else { "http_exit_${exit}" }
     if (Get-Command Write-Step1FetchStatus -ErrorAction SilentlyContinue) {
         Write-Step1FetchStatus -OutputPath $spec.OutputPath -Status failed -SportLabel $name -Reason $reason -PipelineDate $Date
     }
-    if (Get-Command Add-PrizePicksDeferredCdp -ErrorAction SilentlyContinue) {
-        Add-PrizePicksDeferredCdp -Kind "late" -SportLabel $name -WorkDir $spec.WorkDir `
-            -ScriptRel $spec.ScriptRel -OutputPath $spec.OutputPath -PipelineDate $Date `
-            -HttpArgs @($spec.Args) -TimeoutSec 240
-    }
-    Write-Host "[PP-HTTP] $name HTTP failed (exit $exit rows=$rows) -- queued for CDP after every league HTTP" -ForegroundColor Yellow
+    Write-Host "[PP-HTTP] $name HTTP failed (exit $exit rows=$rows) -- staying on HTTP, Chrome stays closed" -ForegroundColor Yellow
     $failed++
 }
 

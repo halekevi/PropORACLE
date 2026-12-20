@@ -1032,6 +1032,8 @@ def main():
     ap.add_argument("--timeout",          type=int,   default=90)
     ap.add_argument("--print-leagues",    action="store_true")
     args = ap.parse_args()
+    from utils.prizepicks_http import force_http_board_fetch
+    force_http_board_fetch(args)
     global _QUIET_403
     _QUIET_403 = bool(args.quiet_403)
     out_path = Path(args.output)

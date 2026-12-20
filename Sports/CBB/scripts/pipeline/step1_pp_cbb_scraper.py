@@ -305,6 +305,8 @@ def main():
     ap.add_argument("--cdp", default="", help="Chrome DevTools URL for in-page fetch.")
     ap.add_argument("--playwright", action="store_true", help="Launch Chromium and fetch in-page.")
     args = ap.parse_args()
+    from utils.prizepicks_http import force_http_board_fetch
+    force_http_board_fetch(args)
 
     from utils.pp_boards import league_fetch_skip_reason
 

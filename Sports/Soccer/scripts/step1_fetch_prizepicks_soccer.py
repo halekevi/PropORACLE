@@ -472,8 +472,10 @@ def main():
     )
     ap.add_argument("--playwright", action="store_true", help="Launch Chromium if CDP is not used.")
     args = ap.parse_args()
+    from utils.prizepicks_http import force_http_board_fetch
+    force_http_board_fetch(args)
     out_path = Path(args.output)
-    fail_fast = bool(args.fail_fast) or bool(str(args.cdp).strip())
+    fail_fast = bool(args.fail_fast)
 
     primary_id = str(args.league_id).strip() if args.league_id is not None else "82"
     if not primary_id.isdigit():

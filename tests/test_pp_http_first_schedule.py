@@ -13,9 +13,10 @@ def _read(rel: str) -> str:
 
 def test_cascade_http_pass_does_not_fail_fast_or_drop_timeouts():
     text = _read("scripts/prizepicks_step1_cascade.ps1")
-    assert "$cdpReachable -and -not $httpOnly" in text
-    assert "queued for CDP after every league HTTP" in text
-    assert "http_timeout_defer_cdp" in text
+    assert "HTTP only -- Chrome stays closed" in text
+    assert "staying on HTTP, Chrome stays closed" in text
+    assert "queued for CDP after every league HTTP" not in text
+    assert "http_timeout_defer_cdp" not in text
     assert "if ($nfl -and \"$Mode\" -eq \"http\") { return 360 }" in text
 
 
@@ -29,7 +30,7 @@ def test_nba_and_nfl_scheduled_fetches_skip_empty_side_boards():
     assert '"--no-season"' in late
     assert "Fetch PrizePicks (HTTP first)" in pipe
     assert "BeginConnect(\"127.0.0.1\", 9222" not in pipe.split("NBA PERIOD PIPELINE")[1][:2500]
-    assert "HTTP first -- CDP waits until every league finishes HTTP" in pipe
+    assert "HTTP only -- Chrome stays closed" in pipe
 
 
 def test_late_fetch_http_matches_manual_pull():

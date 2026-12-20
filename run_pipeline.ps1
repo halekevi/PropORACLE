@@ -261,13 +261,8 @@ if (-not $OddsApiKey) {
     $OddsApiKey = [string]$env:ODDS_API_KEY
 }
 
-$WNBACdp = $WNBACdp.Trim()
-if (-not $WNBACdp) { $WNBACdp = [string]$env:PROPORACLE_PP_CDP }
-if (-not $WNBACdp) { $WNBACdp = [string]$env:PRIZEPICKS_CDP }
-$WNBACdp = $WNBACdp.Trim()
-if ($WNBACdp) {
-    Write-Host "  [WNBA] CDP for step1 fetch: $WNBACdp" -ForegroundColor DarkGray
-}
+$WNBACdp = ""
+Write-Host "  [WNBA] Board fetch stays HTTP -- Chrome stays closed" -ForegroundColor DarkGray
 
 # -- Date ---------------------------------------------------------------------
 if (-not $Date) {
@@ -804,27 +799,15 @@ function Invoke-MLBStep1Fetch {
         [string]$PipelineDate,
         [string]$OutputPath = "step1_mlb_props.csv"
     )
-    Write-Host "  --> MLB Step 1 - Fetch PrizePicks (HTTP first, then CDP, then Playwright)" -ForegroundColor Yellow
+    Write-Host "  --> MLB Step 1 - Fetch PrizePicks (HTTP)" -ForegroundColor Yellow
     Push-Location $WorkDir
     try {
         $env:PYTHONUTF8       = "1"
         $env:PYTHONIOENCODING = "utf-8"
         $env:PROPORACLE_CURL_IMPERSONATE = "chrome131"   # match WNBA -- chrome120 hits DataDome 403
 
-        $cdpUrl = if ($env:PROPORACLE_MLB_CDP_URL) { "$($env:PROPORACLE_MLB_CDP_URL)".Trim() } else { "http://127.0.0.1:9222" }
-        $deferCdp = Test-PrizePicksDeferCdp
-        # HTTP pass: do not probe Chrome or fail-fast just because 9222 is listening.
-        $cdpReachable = $false
-        if (-not $deferCdp) {
-            $cdpReachable = Test-MlbCdpReachable -CdpUrl $cdpUrl
-            if ($cdpReachable) {
-                Write-Host "      [MLB] CDP up - using fail-fast HTTP (quick 403 exit -> CDP)" -ForegroundColor DarkCyan
-            }
-        } else {
-            Write-Host "      [MLB] HTTP first -- CDP waits until every league finishes HTTP" -ForegroundColor DarkCyan
-        }
-
-        $httpArgs = Get-MlbStep1HttpArgList -PipelineDate $PipelineDate -OutputPath $OutputPath -FailFast403:($cdpReachable -and -not $deferCdp)
+        Write-Host "      [MLB] HTTP only -- Chrome stays closed" -ForegroundColor DarkCyan
+        $httpArgs = Get-MlbStep1HttpArgList -PipelineDate $PipelineDate -OutputPath $OutputPath
         $cmdHttpDisplay = "py -3.14 -u .\scripts\step1_fetch_prizepicks_mlb.py $($httpArgs -join ' ')"
         Write-Host "        CMD: $cmdHttpDisplay" -ForegroundColor DarkGray
         $output = & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" @httpArgs 2>&1
@@ -840,9 +823,8 @@ function Invoke-MLBStep1Fetch {
                 Write-Host "      OK (HTTP, 0 props -- no slate)" -ForegroundColor DarkGray
                 return $true
             }
-            Write-Host "      [MLB] HTTP returned exit 0 but step1 is unhealthy ($($httpHealth.reason)) -- falling back to CDP..." -ForegroundColor Yellow
-        } else {
-            Write-Host "      MLB HTTP fetch failed (exit $exit); falling back to CDP..." -ForegroundColor Yellow
+            Write-Host "      [MLB] HTTP unhealthy ($($httpHealth.reason)) -- staying on HTTP, Chrome stays closed" -ForegroundColor Yellow
+            return $false
         }
 
         $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
@@ -850,56 +832,8 @@ function Invoke-MLBStep1Fetch {
             Write-Host "      [MLB] HTTP 403/DataDome -- abort run (no CDP/Playwright)" -ForegroundColor Yellow
             return $false
         }
-        if ($deferCdp) {
-            Add-PrizePicksDeferredCdp -Kind "cascade" -SportLabel "MLB" -WorkDir $WorkDir `
-                -ScriptRel ".\scripts\step1_fetch_prizepicks_mlb.py" -OutputPath $OutputPath `
-                -PipelineDate $PipelineDate -HttpArgs $httpArgs
-            Write-Host "      [MLB] HTTP failed -- queued for CDP after every league HTTP" -ForegroundColor Yellow
-            return $false
-        }
-
-        if ($cdpReachable) {
-            $cmd0Display = "py -3.14 -u .\scripts\step1_fetch_prizepicks_mlb.py --cdp $cdpUrl --date $PipelineDate --output $OutputPath"
-            Write-Host "        CMD: $cmd0Display" -ForegroundColor DarkGray
-            $output = & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" `
-                --cdp $cdpUrl --timeout 120 --retries 1 --retry_delay 5 `
-                --date $PipelineDate --include-tomorrow --output $OutputPath 2>&1
-            $exit = $LASTEXITCODE
-            foreach ($line in $output) { Write-Host "        $line" -ForegroundColor DarkGray }
-            if ($exit -eq 0) {
-                $cdpHealth = Get-MLBStep1DateHealth -CsvPath $OutputPath -TargetDate $PipelineDate
-                if ($cdpHealth.ok) {
-                    Write-Host "      OK (CDP)" -ForegroundColor Green
-                    return $true
-                }
-                Write-Host "      [MLB] CDP returned exit 0 but step1 is unhealthy ($($cdpHealth.reason)) -- trying Playwright..." -ForegroundColor Yellow
-            } else {
-                Write-Host "      MLB CDP fetch failed (exit $exit); trying Playwright..." -ForegroundColor Yellow
-            }
-        } else {
-            Write-Host "      CDP endpoint not reachable at $cdpUrl; trying Playwright fallback." -ForegroundColor Yellow
-        }
-
-        if ($exit -ne 0 -or -not (Get-MLBStep1DateHealth -CsvPath $OutputPath -TargetDate $PipelineDate).ok) {
-            $cmd2Display = "py -3.14 -u .\scripts\step1_fetch_prizepicks_mlb.py --playwright --date $PipelineDate --output $OutputPath"
-            Write-Host "        CMD: $cmd2Display" -ForegroundColor DarkGray
-            $output = & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" `
-                --playwright --timeout 120 --retries 1 --retry_delay 5 `
-                --date $PipelineDate --include-tomorrow --output $OutputPath 2>&1
-            $exit = $LASTEXITCODE
-            foreach ($line in $output) { Write-Host "        $line" -ForegroundColor DarkGray }
-        }
-        if ($exit -ne 0) { Write-Host "      FAILED (exit $exit)" -ForegroundColor Red; return $false }
-        $finalHealth = Get-MLBStep1DateHealth -CsvPath $OutputPath -TargetDate $PipelineDate
-        if (-not $finalHealth.ok) {
-            if ($finalHealth.reason -in @('empty_file', 'missing_file')) {
-                Write-Host "      OK (0 props -- no slate for $PipelineDate)" -ForegroundColor DarkGray
-                return $true
-            }
-            Write-Host "      FAILED: step1 unhealthy after all fetch paths ($($finalHealth.reason))" -ForegroundColor Red
-            return $false
-        }
-        Write-Host "      OK" -ForegroundColor Green; return $true
+        Write-Host "      [MLB] HTTP failed (exit $exit) -- staying on HTTP, Chrome stays closed" -ForegroundColor Yellow
+        return $false
     } catch {
         Write-Host "      EXCEPTION: $_" -ForegroundColor Red; return $false
     } finally {
@@ -2377,7 +2311,7 @@ if ($WNBAOnly) {
     }
     # WNBA cache wipe only via scripts\run_wnba_pipeline.ps1 -RefreshCache (not NBA -RefreshCache).
     if ($SkipFetch) { $wnbaInvoke["SkipFetch"] = $true }
-    if ($WNBACdp) { $wnbaInvoke["Cdp"] = $WNBACdp }
+    $wnbaInvoke["HttpOnly"] = $true
     & $wnbaPs1 @wnbaInvoke
     $wnbaOk = ($LASTEXITCODE -eq 0)
     if ($wnbaOk) {
@@ -4490,29 +4424,15 @@ $MLBJob = Start-Job -ScriptBlock {
     }
     function Invoke-MLBStep1Fetch-Job {
         param([string]$Dir, [string]$PipelineDate, [string]$OutputPath)
-        Write-Output "[MLB] --> MLB Step 1 - Fetch PrizePicks (HTTP first, then CDP, then Playwright)"
+        Write-Output "[MLB] --> MLB Step 1 - Fetch PrizePicks (HTTP)"
         Push-Location $Dir
         try {
             $env:PYTHONUTF8 = "1"
             $env:PYTHONIOENCODING = "utf-8"
             $env:PROPORACLE_CURL_IMPERSONATE = "chrome131"
 
-            $cdpUrl = if ($env:PROPORACLE_MLB_CDP_URL) { "$($env:PROPORACLE_MLB_CDP_URL)".Trim() } else { "http://127.0.0.1:9222" }
-            $deferCdp = Test-PrizePicksDeferCdp
-            $cdpReachable = $false
-            if (-not $deferCdp) {
-                try {
-                    $probe = Invoke-RestMethod -Uri "$cdpUrl/json/version" -TimeoutSec 2 -ErrorAction Stop
-                    if ($probe) { $cdpReachable = $true }
-                } catch { $cdpReachable = $false }
-                if ($cdpReachable) {
-                    Write-Output "[MLB] CDP up - using fail-fast HTTP (quick 403 exit -> CDP)"
-                }
-            } else {
-                Write-Output "[MLB] HTTP first -- CDP waits until every league finishes HTTP"
-            }
-
-            $httpArgs = Get-MlbStep1HttpArgList-Job -PipelineDate $PipelineDate -OutputPath $OutputPath -FailFast403:($cdpReachable -and -not $deferCdp)
+            Write-Output "[MLB] HTTP only -- Chrome stays closed"
+            $httpArgs = Get-MlbStep1HttpArgList-Job -PipelineDate $PipelineDate -OutputPath $OutputPath
             Write-Output "        CMD: py -3.14 -u .\scripts\step1_fetch_prizepicks_mlb.py $($httpArgs -join ' ')"
             $output = & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" @httpArgs 2>&1
             $exit = $LASTEXITCODE
@@ -4527,9 +4447,8 @@ $MLBJob = Start-Job -ScriptBlock {
                     Write-Output "[MLB] OK: MLB Step 1 (HTTP, 0 props -- no slate)"
                     return $true
                 }
-                Write-Output "[MLB] HTTP returned exit 0 but step1 is unhealthy ($($httpHealth.reason)) -- falling back to CDP"
-            } else {
-                Write-Output "[MLB] HTTP failed (exit $exit); falling back to CDP"
+                Write-Output "[MLB] HTTP unhealthy ($($httpHealth.reason)) -- staying on HTTP, Chrome stays closed"
+                return $false
             }
 
             $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
@@ -4537,54 +4456,8 @@ $MLBJob = Start-Job -ScriptBlock {
                 Write-Output "[MLB] HTTP 403/DataDome -- abort run (no CDP/Playwright)"
                 return $false
             }
-            if ($deferCdp) {
-                Add-PrizePicksDeferredCdp -Kind "cascade" -SportLabel "MLB" -WorkDir $Dir `
-                    -ScriptRel ".\scripts\step1_fetch_prizepicks_mlb.py" -OutputPath $OutputPath `
-                    -PipelineDate $PipelineDate -HttpArgs $httpArgs
-                Write-Output "[MLB] HTTP failed -- queued for CDP after every league HTTP"
-                return $false
-            }
-
-            if ($cdpReachable) {
-                Write-Output "        CMD: py -3.14 -u .\scripts\step1_fetch_prizepicks_mlb.py --cdp $cdpUrl --date $PipelineDate --output $OutputPath"
-                $output = & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" `
-                    --cdp $cdpUrl --timeout 120 --retries 1 --retry_delay 5 `
-                    --date $PipelineDate --include-tomorrow --output $OutputPath 2>&1
-                $exit = $LASTEXITCODE
-                foreach ($line in $output) { Write-Output "        $line" }
-                if ($exit -eq 0) {
-                    $cdpHealth = Get-MLBStep1DateHealth-Job -CsvPath $OutputPath -TargetDate $PipelineDate
-                    if ($cdpHealth.ok) {
-                        Write-Output "[MLB] OK: MLB Step 1 (CDP)"
-                        return $true
-                    }
-                    Write-Output "[MLB] CDP returned exit 0 but step1 is unhealthy ($($cdpHealth.reason)) -- trying Playwright"
-                } else {
-                    Write-Output "[MLB] CDP failed (exit $exit); trying Playwright"
-                }
-            } else {
-                Write-Output "[MLB] CDP endpoint not reachable at $cdpUrl; trying Playwright fallback"
-            }
-
-            if ($exit -ne 0 -or -not (Get-MLBStep1DateHealth-Job -CsvPath $OutputPath -TargetDate $PipelineDate).ok) {
-                Write-Output "        CMD: py -3.14 -u .\scripts\step1_fetch_prizepicks_mlb.py --playwright --date $PipelineDate --output $OutputPath"
-                $output = & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" `
-                    --playwright --timeout 120 --retries 1 --retry_delay 5 `
-                    --date $PipelineDate --include-tomorrow --output $OutputPath 2>&1
-                $exit = $LASTEXITCODE
-                foreach ($line in $output) { Write-Output "        $line" }
-            }
-            if ($exit -ne 0) { Write-Output "[MLB] FAILED: MLB Step 1 (exit $exit)"; return $false }
-            $finalHealth = Get-MLBStep1DateHealth-Job -CsvPath $OutputPath -TargetDate $PipelineDate
-            if (-not $finalHealth.ok) {
-                if ($finalHealth.reason -in @('empty_file', 'missing_file')) {
-                    Write-Output "[MLB] OK: MLB Step 1 (0 props -- no slate for $PipelineDate)"
-                    return $true
-                }
-                Write-Output "[MLB] FAILED: step1 unhealthy after all fetch paths ($($finalHealth.reason))"
-                return $false
-            }
-            Write-Output "[MLB] OK: MLB Step 1"; return $true
+            Write-Output "[MLB] HTTP failed (exit $exit) -- staying on HTTP, Chrome stays closed"
+            return $false
         } catch {
             Write-Output "[MLB] EXCEPTION: $_"; return $false
         } finally {
@@ -4754,7 +4627,7 @@ if ($wnbaParallel -and (Test-SoftPullAllowJob "WNBA")) {
                 $wnbaInvoke["SkipFetch"] = $true
                 if (Get-Command Complete-PropOraclePpFetchTurn -ErrorAction SilentlyContinue) { Complete-PropOraclePpFetchTurn -Sport "WNBA" }
             }
-            if ($WnbaCdp) { $wnbaInvoke["Cdp"] = $WnbaCdp }
+            $wnbaInvoke["HttpOnly"] = $true
             & $wnbaPs1 @wnbaInvoke
             if ($LASTEXITCODE -ne 0) {
                 Write-Output "[WNBA] WARN runner exit $LASTEXITCODE"

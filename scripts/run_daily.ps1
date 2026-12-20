@@ -1222,7 +1222,7 @@ if (-not $SkipPipeline) {
         }
     }
 
-    # STEP C0a -- do not open Chrome before the HTTP pass. CDP runs only after every league tried HTTP.
+    # STEP C0a -- board fetch stays HTTP. Chrome stays closed.
     if ($script:PpCooldownActive) {
         Write-Host ("  [C0a] {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
         Write-Log ("STEP C0a - PP Chrome CDP: {0}" -f $ppCooldown.Message)
@@ -1233,8 +1233,8 @@ if (-not $SkipPipeline) {
         if (Get-Command Clear-PrizePicksDeferredCdpQueue -ErrorAction SilentlyContinue) {
             Clear-PrizePicksDeferredCdpQueue
         }
-        Write-Host "  [C0a] HTTP pass first -- Chrome stays closed until every league has tried HTTP" -ForegroundColor Cyan
-        Write-Log "STEP C0a - PP Chrome CDP: DEFERRED until HTTP pass finishes"
+        Write-Host "  [C0a] Board fetch stays HTTP -- Chrome stays closed" -ForegroundColor Cyan
+        Write-Log "STEP C0a - PP board fetch: HTTP only, Chrome stays closed"
     }
     else {
         Write-Log "STEP C0a - PP Chrome CDP: SKIPPED (-SkipFetch)"
@@ -1632,41 +1632,13 @@ if (-not $SkipPipeline) {
             }
         }
     }
-    if (-not $SkipFetch -and -not $script:PpCooldownActive) {
-        . (Join-Path $Root "scripts\prizepicks_step1_cascade.ps1")
-        Write-Host "STEP C -- HTTP pass complete; CDP only sports whose HTTP failed" -ForegroundColor Cyan
-        Write-Log "STEP C - deferred CDP batch: START"
-        $cdpFilled = @(Invoke-PrizePicksDeferredCdpBatch)
+    if (-not $SkipFetch) {
+        Write-Host "STEP C -- HTTP pass complete; Chrome stays closed" -ForegroundColor Cyan
+        Write-Log "STEP C - board fetch stayed HTTP"
+        if (Get-Command Clear-PrizePicksDeferredCdpQueue -ErrorAction SilentlyContinue) {
+            Clear-PrizePicksDeferredCdpQueue
+        }
         $env:PROPORACLE_PP_DEFER_CDP = ""
-        $rebuildOnly = @{
-            NBA = "-NBAOnly"; NBA1H = "-NBAOnly"; NBA1Q = "-NBAOnly"
-            NHL = "-NHLOnly"; NHL1P = "-NHLOnly"
-            SOCCER = "-SoccerOnly"; TENNIS = "-TennisOnly"
-            CFB = "-CFBOnly"; CFB1H = "-CFBOnly"
-            CBB = "-CBBOnly"; WCBB = "-CBBOnly"
-            NFL = "-NFLOnly"; NFL1H = "-NFLOnly"; NFL1Q = "-NFLOnly"
-            GOLF = "-GolfOnly"; EUROGOLF = "-GolfOnly"
-            MLB = "-MLBOnly"; WNBA = "-WNBAOnly"
-        }
-        $rebuilt = @{}
-        foreach ($sport in $cdpFilled) {
-            $key = "$sport".Trim().ToUpperInvariant()
-            if ($key -match '^(NBA|NHL|SOCCER|TENNIS|CFB|CBB|WCBB|NFL|GOLF|MLB|WNBA)') {
-                $key = $Matches[1]
-            }
-            if (-not $rebuildOnly.ContainsKey($key)) { continue }
-            $flag = [string]$rebuildOnly[$key]
-            if ($rebuilt.ContainsKey($flag)) { continue }
-            $rebuilt[$flag] = $true
-            Write-Log "STEP C - deferred CDP rebuild $key : START"
-            & pwsh -NoProfile -File $pipeScript -Date $Today -TennisDate $TennisDate $flag -SkipFetch -SkipCombined -SkipPush -SkipDailyGrader -SkipLivePayoutCapture
-            if ($LASTEXITCODE -ne 0) {
-                Write-Log "STEP C - deferred CDP rebuild $key : WARN (exit $LASTEXITCODE)"
-            } else {
-                Write-Log "STEP C - deferred CDP rebuild $key : OK"
-            }
-        }
-        Write-Log "STEP C - deferred CDP batch: DONE"
     }
     if ($dayAheadNbaLast -and -not $AllowMissingSlates -and -not $script:PipelineFailed) {
         $missingToday = Get-MissingTodaySlateOutputs -RunDate $Today -TennisSlateDate $TennisDate
@@ -3308,7 +3280,7 @@ if ($NowHour -ge 22) {
         Write-Log "[NBA_LATE_FETCH] SKIP: MLB off-season"
     }
     else {
-    Write-Host "[MLB] Fetching MLB props (HTTP first, then CDP, then Playwright)..." -ForegroundColor Cyan
+    Write-Host "[MLB] Fetching MLB props (HTTP)..." -ForegroundColor Cyan
     $MLBDir = Join-Path $SportsRoot "MLB"
     $mlbLateOut = Join-Path $Root "outputs\$Today\mlb\step1_mlb_props.csv"
     $mlbLateDir = Split-Path $mlbLateOut -Parent
@@ -3325,26 +3297,12 @@ if ($NowHour -ge 22) {
         "--append",
         "--allow-nearest-future"
     )
-    $mlbCdpUrl = if ($env:PROPORACLE_MLB_CDP_URL) { "$($env:PROPORACLE_MLB_CDP_URL)".Trim() } else { "http://127.0.0.1:9222" }
-    $mlbCdpReachable = $false
-    try {
-        $mlbProbe = Invoke-RestMethod -Uri "$mlbCdpUrl/json/version" -TimeoutSec 2 -ErrorAction Stop
-        if ($mlbProbe) { $mlbCdpReachable = $true }
-    } catch { $mlbCdpReachable = $false }
     Push-Location $MLBDir
     try {
         & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" @mlbHttpArgs
         if ($LASTEXITCODE -ne 0) {
-            Write-Warning "[NBA_LATE_FETCH] MLB HTTP fetch failed (exit $LASTEXITCODE) -- trying CDP"
-            if ($mlbCdpReachable) {
-                & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" `
-                    --cdp $mlbCdpUrl --timeout 120 --retries 1 --retry_delay 5 `
-                    --append --allow-nearest-future --date "$Today" --output $mlbLateOut
-            }
-        }
-        if ($LASTEXITCODE -ne 0) {
-            Write-Warning "[NBA_LATE_FETCH] MLB step1 failed -- skipping Playwright (extra Chrome burns DataDome)"
-            Write-Log "[NBA_LATE_FETCH] SKIP Playwright after MLB HTTP/CDP fail"
+            Write-Warning "[NBA_LATE_FETCH] MLB HTTP fetch failed (exit $LASTEXITCODE) -- Chrome stays closed"
+            Write-Log "[NBA_LATE_FETCH] MLB HTTP miss -- staying on HTTP"
         }
     }
     finally {

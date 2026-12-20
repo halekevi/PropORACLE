@@ -135,25 +135,10 @@ $mlbHttpArgs = @(
     "--append"
 )
 
-Write-Host "[MLB FILL $Window] Fetching PrizePicks MLB for $SlateDate (cdp=$CdpReachable)..." -ForegroundColor Cyan
+Write-Host "[MLB FILL $Window] Fetching PrizePicks MLB for $SlateDate (HTTP)..." -ForegroundColor Cyan
 Push-Location $MLBDir
 try {
-    if ($CdpReachable) {
-        & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" `
-            "--cdp" $CdpUrl `
-            "--timeout" "120" `
-            "--retries" "1" `
-            "--retry_delay" "5" `
-            "--append" `
-            "--date" "$SlateDate" `
-            "--output" $mlbStep1
-        if ($LASTEXITCODE -ne 0) {
-            Write-Host "[MLB FILL $Window] CDP failed -- HTTP fallback" -ForegroundColor Yellow
-            & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" @mlbHttpArgs
-        }
-    } else {
-        & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" @mlbHttpArgs
-    }
+    & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" @mlbHttpArgs
 } finally {
     Pop-Location
 }

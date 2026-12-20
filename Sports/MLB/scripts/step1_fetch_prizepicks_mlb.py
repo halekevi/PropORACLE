@@ -991,6 +991,8 @@ def main():
         help="Direct API: extra random cooldown seconds (max) after repeated 403s.",
     )
     args     = ap.parse_args()
+    from utils.prizepicks_http import force_http_board_fetch
+    force_http_board_fetch(args)
     _ensure_utf8_stdio()
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)

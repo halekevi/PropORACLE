@@ -490,7 +490,9 @@ def main() -> None:
     )
     ap.add_argument("--playwright", action="store_true")
     args = ap.parse_args()
-    fail_fast = bool(args.fail_fast) or bool(str(args.cdp).strip())
+    from utils.prizepicks_http import force_http_board_fetch
+    force_http_board_fetch(args)
+    fail_fast = bool(args.fail_fast)
 
     if not args.list_leagues:
         try:

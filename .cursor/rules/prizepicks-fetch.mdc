@@ -15,7 +15,7 @@ Applies to:
 
 Hard constraints:
 - FETCH is sequential HTTP only. SCORE (steps 2-8) may run in parallel with `--skip-fetch`.
-- Do not open CDP or Chrome until every HTTP board in the run has finished.
+- Board fetch stays HTTP. Do not open CDP, Chrome, or Playwright for a board pull.
 - A 403 stops all PrizePicks traffic, writes cooldown, and does not retry or fall back to CDP.
 - HTTP request timeout is 12s (never above 15s). Two retries with backoff, except after 403.
 - Only enabled, in-season boards from `utils/pp_boards.py`. Seasonal boards are separate requests.

@@ -311,6 +311,8 @@ def main() -> None:
     ap.add_argument("--cdp", default="")
     ap.add_argument("--playwright", action="store_true")
     args = ap.parse_args()
+    from utils.prizepicks_http import force_http_board_fetch
+    force_http_board_fetch(args)
 
     if args.list_leagues:
         list_leagues_and_print(retries=args.retries)

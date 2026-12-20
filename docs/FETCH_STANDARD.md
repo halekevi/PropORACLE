@@ -16,7 +16,7 @@ FETCH RULES
 - Timeout 12s, 2 retries with backoff.
 - 403: stop ALL PrizePicks requests, write cooldown, no CDP, no retries during cooldown.
 - 429: wait Retry-After; skip optional/empty boards.
-- Timeouts/other misses: queue -> ONE CDP batch after all HTTP boards finish. Never Chrome mid-loop.
+- Board fetch stays HTTP. A timeout or miss does not open Chrome, CDP, or Playwright.
 - Skip in_game=true on future slates.
 - Only enabled, in-season boards (board config + season windows). Seasonal boards are separate
   requests, never bundled into a main board.
