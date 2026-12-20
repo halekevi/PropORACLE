@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20 05:15:03 UTC",
+  "generated_at": "2026-12-20 14:44:21 UTC",
   "date": "2026-12-20",
   "tennis_date": "2026-12-20",
   "filters": {
@@ -4028,29 +4028,25 @@
           "cold_legs": 0,
           "payout": {
             "ticket_type": "power",
-            "payout": 1.5,
-            "min_guarantee": 1.5,
-            "min_payout_x": 1.5,
+            "payout": 1.6954,
+            "min_guarantee": 1.6954,
+            "min_payout_x": 1.6954,
             "min_guarantee_adjustment": 1.0,
             "payout_adjustment": 1.0,
             "p_all_win": 0.8075,
             "p_miss_1": 0.185,
-            "ev": 0.2112,
+            "ev": 0.369,
             "recommendation": "STRONG",
-            "entry_10_to_win_guarantee": 15.0,
-            "entry_20_to_win_guarantee": 30.0,
-            "sweep_payout": 1.5,
-            "sweep_payout_x": 1.5,
+            "entry_10_to_win_guarantee": 16.95,
+            "entry_20_to_win_guarantee": 33.91,
+            "sweep_payout": 1.6954,
+            "sweep_payout_x": 1.6954,
             "audit_all_hit_x": 1.6954,
-            "entry_10_to_win_sweep": 15.0,
+            "entry_10_to_win_sweep": 16.95,
             "payout_confidence_score": 1.369,
-            "payout_source": "live_cdp",
-            "ev_formula": "EV = P(all)*1.50 - 1.0",
-            "model_min_payout_x": 1.6954,
-            "power_min_x": 1.5,
-            "display_min_x": 1.5,
-            "power_first_x": 3.0,
-            "captured_at": "2026-12-20T01:15:38-05:00"
+            "payout_source": "pending_live",
+            "ev_formula": "EV = P(all)*1.70 - 1.0",
+            "model_min_payout_x": 1.6954
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
@@ -4058,8 +4054,7 @@
           "run_id": "20261220_050529_044363",
           "first_seen_run_id": "20261220_050529_044363",
           "run_archived_at": "2026-12-20T05:05:29.048587+00:00",
-          "playable": true,
-          "display_min_x": 1.5
+          "playable": true
         }
       ],
       "hot_legs": 30,
@@ -4854,29 +4849,25 @@
           "cold_legs": 0,
           "payout": {
             "ticket_type": "power",
-            "payout": 1.2,
-            "min_guarantee": 1.2,
-            "min_payout_x": 1.2,
+            "payout": 1.0992,
+            "min_guarantee": 1.0992,
+            "min_payout_x": 1.0992,
             "min_guarantee_adjustment": 1.0,
             "payout_adjustment": 1.0,
             "p_all_win": 0.9801,
             "p_miss_1": 0.0198,
-            "ev": 0.1761,
+            "ev": 0.0773,
             "recommendation": "SKIP",
-            "entry_10_to_win_guarantee": 12.0,
-            "entry_20_to_win_guarantee": 24.0,
-            "sweep_payout": 1.2,
-            "sweep_payout_x": 1.2,
+            "entry_10_to_win_guarantee": 10.99,
+            "entry_20_to_win_guarantee": 21.98,
+            "sweep_payout": 1.0992,
+            "sweep_payout_x": 1.0992,
             "audit_all_hit_x": 1.0992,
-            "entry_10_to_win_sweep": 12.0,
+            "entry_10_to_win_sweep": 10.99,
             "payout_confidence_score": 1.0773,
-            "payout_source": "live_cdp",
-            "ev_formula": "EV = P(all)*1.20 - 1.0",
-            "model_min_payout_x": 1.0992,
-            "power_min_x": 1.2,
-            "display_min_x": 1.2,
-            "power_first_x": 3.0,
-            "captured_at": "2026-12-20T01:45:25-05:00"
+            "payout_source": "pending_live",
+            "ev_formula": "EV = P(all)*1.10 - 1.0",
+            "model_min_payout_x": 1.0992
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
@@ -4884,8 +4875,7 @@
           "run_id": "20261220_050529_044363",
           "first_seen_run_id": "20261220_050529_044363",
           "run_archived_at": "2026-12-20T05:05:29.048587+00:00",
-          "playable": true,
-          "display_min_x": 1.2
+          "playable": true
         }
       ],
       "hot_legs": 2,
@@ -5285,7 +5275,7 @@
             "p_all_win": 0.2908,
             "p_miss_1": 0.4444,
             "ev": 0.0945,
-            "recommendation": "SKIP",
+            "recommendation": "MARGINAL",
             "entry_10_to_win_guarantee": 5.0,
             "entry_20_to_win_guarantee": 10.0,
             "sweep_payout": 0.5,
@@ -5299,7 +5289,7 @@
           },
           "p_win": 0.373248,
           "expected_wins_per_100": 37.3,
-          "empirical_recommendation": "SKIP",
+          "empirical_recommendation": "MARGINAL",
           "run_id": "20261220_050529_044363",
           "first_seen_run_id": "20261220_050529_044363",
           "run_archived_at": "2026-12-20T05:05:29.048587+00:00",
@@ -5625,20 +5615,20 @@
   "hot_legs": 5,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 0.4898,
-    "ok": 0.4416399999999999,
-    "marginal": 0.21132
+    "strong": 1.4,
+    "ok": 1.15,
+    "marginal": 1.0
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 0.4898,
-      "ok": 0.4416399999999999,
-      "marginal": 0.21132
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     },
     "3": {
-      "strong": 0.4898,
-      "ok": 0.4898,
-      "marginal": 0.38047000000000003
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     }
   },
   "tier_ev_percentiles": {
@@ -5661,7 +5651,7 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 29,
+    "legs_checked": 0,
     "failed_goblin": 0,
     "failed_tier": 0,
     "failed_streak": 0
@@ -5695,30 +5685,11 @@
   "allow_standard": true,
   "strong_builder_count": 23,
   "core_build_count": 8,
-  "slate_exposure_dropped": 20,
+  "slate_exposure_dropped": 1,
   "slate_exposure_reasons": [
-    "2026-12-20|STRONG 2-Leg|1:nonanchor_cap:marcus smart:1>=1",
-    "2026-12-20|STRONG 2-Leg|2:nonanchor_cap:tari eason:1>=1",
-    "2026-12-20|STRONG 2-Leg|3:nonanchor_cap:devin vassell:1>=1",
-    "2026-12-20|STRONG 2-Leg|4:anchor_cap:donovan mitchell:1>=1",
-    "2026-12-20|STRONG 2-Leg|5:anchor_cap:stephon castle:1>=1",
-    "2026-12-20|STRONG 2-Leg|6:nonanchor_cap:zach edey:1>=1",
-    "2026-12-20|STRONG 2-Leg|7:nonanchor_cap:trae young:1>=1",
-    "2026-12-20|STRONG 2-Leg|8:nonanchor_cap:bam adebayo:1>=1",
-    "2026-12-20|STRONG 2-Leg|9:anchor_cap:kevin durant:1>=1",
-    "2026-12-20|STRONG 2-Leg|10:same_prop:precious achiuwa::points::OVER",
-    "2026-12-20|STRONG 2-Leg|11:nonanchor_cap:cam spencer:1>=1",
-    "2026-12-20|STRONG 2-Leg|13:anchor_cap:ace bailey:1>=1",
-    "2026-12-20|STRONG 2-Leg|14:nonanchor_cap:alperen sengun:1>=1",
-    "2026-12-20|STRONG 2-Leg|15:nonanchor_cap:jabari smith:1>=1",
-    "2026-12-20|NBA Core Flex 3 #2|1:nonanchor_cap:anthony davis:1>=1",
-    "2026-12-20|NBA Core Power 2 #2|1:anchor_cap:julius randle:1>=1",
-    "2026-12-20|NFL Core Flex 3 #2|1:nonanchor_cap:baker mayfield:1>=1",
-    "2026-12-20|NFL Core Power 2 #2|1:anchor_cap:isaiah likely:1>=1",
-    "2026-12-20|NBA1Q 2-Leg Goblin OVER|1:anchor_cap:fred vanvleet:1>=1",
-    "2026-12-20|NBA1Q 3-Leg Goblin OVER|1:anchor_cap:fred vanvleet:1>=1"
+    "2026-12-20|STRONG 2-Leg|1:nonanchor_cap:pelle larsson:1>=1"
   ],
-  "player_slip_cap_dropped": 20,
+  "player_slip_cap_dropped": 1,
   "slate_exposure_snapshot": {
     "ace bailey": {
       "anchor_tickets": 1,
@@ -5979,8 +5950,10 @@
   "run_archived_at": "2026-12-20T05:05:29.048587+00:00",
   "grade_pool": true,
   "run_ids": [
-    "20261220_050529_044363"
+    "20261220_050529_044363",
+    "20261220_143311_039868"
   ],
+  "latest_run_id": "20261220_143311_039868",
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "step8_root": "H:\\PropORACLE_main_cp",
   "pool": {
