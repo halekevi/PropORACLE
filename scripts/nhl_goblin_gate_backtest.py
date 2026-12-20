@@ -5,7 +5,7 @@ Reads graded props and the dated NHL pipeline outputs under ``--root`` (the live
 writes ``data/reports/nhl_goblin_gate_backtest.json`` under ``--out-root`` (default: this repo).
 Nothing in the live checkout is modified.
 
-Bar (set before looking at results): n >= 100 per cell and hit rate >= 0.745 (the Goblin-70
+Bar (set before looking at results): n >= 100 per cell and hit rate >= 0.745 (the Goblin-100
 book). Anything below stays off tickets. ``shadow_watch`` lists thinner cells for shadow
 grading only; they are directional, not a gate.
 

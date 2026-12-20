@@ -43,11 +43,11 @@ def nba1q_tickets_held(*, env: dict[str, str] | None = None) -> bool:
     return True
 
 
-NBA_G70_HOLD_REASON = (
-    "NBA Goblin-70 held: the generic L5=5+L10>=8+D stack is 0.668 vs ~0.737 "
+NBA_G100_HOLD_REASON = (
+    "NBA Goblin-100 held: the generic L5=5+L10>=8+D stack is 0.668 vs ~0.737 "
     "breakeven at 2.5x (~-0.07 EV/leg). Live Goblin quotes (2-leg ~1.4x, "
     "3-leg ~1.65x) raise that bar. Shadow/observe until a +EV gate "
-    "(proj_edge scout) is chosen. Re-enable with PROPORACLE_NBA_G70_TICKETS=1."
+    "(proj_edge scout) is chosen. Re-enable with PROPORACLE_NBA_G100_TICKETS=1."
 )
 
 NBA_MIXER_HOLD_REASON = (
@@ -75,9 +75,16 @@ def _hold_flag(src: dict[str, str], key: str, *, default: bool = True) -> bool:
     return default
 
 
-def nba_g70_tickets_held(*, env: dict[str, str] | None = None) -> bool:
+def nba_g100_tickets_held(*, env: dict[str, str] | None = None) -> bool:
     src = env if env is not None else os.environ
+    if str(src.get("PROPORACLE_NBA_G100_TICKETS") or "").strip():
+        return _hold_flag(src, "PROPORACLE_NBA_G100_TICKETS")
     return _hold_flag(src, "PROPORACLE_NBA_G70_TICKETS")
+
+
+def nba_g70_tickets_held(*, env: dict[str, str] | None = None) -> bool:
+    """Legacy alias for the NBA Goblin-100 hold."""
+    return nba_g100_tickets_held(env=env)
 
 
 def nba_mixer_tickets_held(*, env: dict[str, str] | None = None) -> bool:

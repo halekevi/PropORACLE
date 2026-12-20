@@ -35,7 +35,7 @@ Graded Std+Goblin combo catalog (listed L5/L10/D/Off stacks):
   Fade. Demons fade. Combos fade.
 
 List / pool entry uses the per-prop gates above (SOT/Saves may clear at
-L5>=4). Goblin-70 / Standard Flex tickets still require directional
+L5>=4). Goblin-100 / Standard Flex tickets still require directional
 **L5 = 5** on top of that — the L5>=4 cell is pool entry, not a ticket
 pass. Mixer hygiene still allows these three props without the full
 L5/L10/D/Off cut (combined seed stays L5>=4 until that mixer is retuned).
@@ -251,7 +251,7 @@ def soccer_list_eligible(r: dict[str, Any]) -> bool:
 
 
 def soccer_ticket_gate_passes(r: dict[str, Any]) -> bool:
-    """Goblin-70 + Standard Flex.
+    """Goblin-100 + Standard Flex.
 
     Pool gate first (Shots / SOT+Off / Saves+own D), then directional L5=5.
     L5>=4 on SOT/Saves is list entry only — not enough for a ticket.

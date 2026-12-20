@@ -9,7 +9,7 @@ Goblin hit rate from 75% to 80% still loses if Power-3 pays 1.65x (needs
 This package is **not** the ticket-probability model in `docs/ml/` and
 `data/ml/`. Nothing here is auto-wired into `*_keep_gates.py`.
 
-NBA Goblin-70 stays **shadow / hold** until a slice clears the Wilson lower
+NBA Goblin-100 stays **shadow / hold** until a slice clears the Wilson lower
 bound at a scraped quote on dates the search has not seen.
 
 NBA factor stack and quote gaps live in [`nba_prop_assessment.md`](nba_prop_assessment.md).
@@ -40,7 +40,7 @@ Every other sport uses the same stack
 | Note | Status | First step |
 |---|---|---|
 | [`nba_prop_assessment.md`](nba_prop_assessment.md) | Scout closed Oct 25. Next 2026-11-20 | Pre-tip minutes only |
-| [`nfl_prop_assessment.md`](nfl_prop_assessment.md) | Volume through week 7. G70 shadow | Calibration prereg; do not run yet |
+| [`nfl_prop_assessment.md`](nfl_prop_assessment.md) | Volume through week 7. G100 shadow | Calibration prereg; do not run yet |
 | [`nhl_prop_assessment.md`](nhl_prop_assessment.md) | In season. Mixer held. No keep file | Daily Faceoff goalies, totals, ESPN vs NHL API |
 | [`soccer_prop_assessment.md`](soccer_prop_assessment.md) | Keep cells unverified | Rerun step4; re-measure Shots / SOT |
 | [`tennis_prop_assessment.md`](tennis_prop_assessment.md) | Goblin verified. Total Games held | Replace stale Sackmann; ML → Total Games |

@@ -71,7 +71,7 @@ def test_snap_maps_to_support_role():
 
 def test_promotion_bar_is_frozen_before_the_sample():
     nfl = CRITERIA["paths"]["nfl_standard_under_3leg_flex"]
-    gob = CRITERIA["paths"]["goblin70_on_2x_plus"]
+    gob = CRITERIA["paths"]["goblin100_on_2x_plus"]
     assert CRITERIA["discovery_sample_counts"] is False
     assert CRITERIA["observe_after"] == "2026-10-11"
     assert "100 decided" in nfl["promotion_requires_all"][0]
@@ -80,7 +80,7 @@ def test_promotion_bar_is_frozen_before_the_sample():
     assert abs(FLEX_BAR - (1 / 3) ** 0.5) < 1e-12
 
 
-def test_goblin70_status_needs_a_complete_window():
+def test_goblin100_status_needs_a_complete_window():
     base = {
         "player": "Kelsey Mitchell",
         "prop": "Assists",
@@ -94,12 +94,12 @@ def test_goblin70_status_needs_a_complete_window():
         "def_tier": "Below Avg",
     }
     snap = leg_snapshot(base)
-    assert snap["goblin70"] is True
+    assert snap["goblin100"] is True
     assert snap["gap"] == 2.0
     missing = dict(base)
     missing["l5_over"] = ""
     assert count_gate(missing) is None
-    assert leg_snapshot(missing)["goblin70"] is None
+    assert leg_snapshot(missing)["goblin100"] is None
     fail = dict(base)
     fail["def_tier"] = "Elite"
     assert count_gate(fail) is False
@@ -142,7 +142,7 @@ def test_ladder_row_stores_the_quote_time_leg(monkeypatch):
     row = cap._capture_to_ladder_row(rec, "2026-10-12")
     assert row is not None
     assert len(row["legs"]) == 2
-    assert row["legs"][0]["goblin70"] is True
+    assert row["legs"][0]["goblin100"] is True
     assert row["legs"][0]["standard_line"] == 6.5
     assert row["legs"][0]["gap"] == 2.0
-    assert row["legs"][1]["goblin70"] is False
+    assert row["legs"][1]["goblin100"] is False

@@ -16,9 +16,9 @@ from build_ticket_eval import (  # noqa: E402
     _leg_match_buckets,
 )
 from prop_hit_tiers import ACTIVE, assign_tier, cover_need, norm_sport  # noqa: E402
-from utils.ticket_70_pool import (  # noqa: E402
+from utils.ticket_100_pool import (  # noqa: E402
     TICKET_SPORTS,
-    goblin_70_eligible,
+    goblin_100_eligible,
     standard_flex_kind,
     ticket_gate_passes,
 )
@@ -74,9 +74,9 @@ def test_wnba1q_and_cfb_clear_ticket_gate():
         "def": "Weak",
     }
     assert ticket_gate_passes(q)
-    assert goblin_70_eligible(q)
+    assert goblin_100_eligible(q)
     thin = dict(q, cover=0.2)
-    assert not goblin_70_eligible(thin)
+    assert not goblin_100_eligible(thin)
 
 
 def test_ticket_eval_allows_period_golf_and_football():
@@ -107,7 +107,7 @@ def test_combo_canon_keeps_sd_and_flex_kind():
 
 
 def test_sport_pure_ticket_ids_do_not_collide():
-    from build_goblin70_tickets import SPORT_PURE, SPORT_TID_PREFIX
+    from build_goblin100_tickets import SPORT_PURE, SPORT_TID_PREFIX
 
     prefixes = []
     for sport, *_ in SPORT_PURE:

@@ -242,7 +242,7 @@ def main() -> int:
             "date_status default_labels = graded set had zero Goblin/Demon that day (pick_type defaulted). "
             "Verdicts come from the ladder of lines seen for that player-prop-date: min of 3+ = Goblin rung, "
             "max of 3+ = Demon rung, 2 rungs without a cross-book line = ambiguous. A single line stays valid "
-            "but face_unverified. 'placed' is the Goblin-70 EV flag, not a PrizePicks submit; "
+            "but face_unverified. 'placed' is the Goblin-100 EV flag, not a PrizePicks submit; "
             "account_placed_rows is the website checkbox."
         ),
     }

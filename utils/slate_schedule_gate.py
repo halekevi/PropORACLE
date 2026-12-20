@@ -115,7 +115,7 @@ def _soccer_pp_to_espn_abbr() -> dict[str, str]:
 
     Schedule-gate boards use ESPN abbrevs (GRE@MIR); PrizePicks legs use full
     club names (GREMIO / MIRASSOL). Without this invert, Brasileirão (and similar)
-    Goblin-70 slips false-block as team_not_on_scoreboard.
+    Goblin-100 slips false-block as team_not_on_scoreboard.
     """
     global _SOCCER_PP_TO_ESPN_CACHE
     if _SOCCER_PP_TO_ESPN_CACHE is not None:

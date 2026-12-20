@@ -265,7 +265,7 @@ foreach ($inj in @(@{ Name = "PropOracle - Injury Refresh 11PM"; At = "23:00"; W
                    @{ Name = "PropOracle - Injury Refresh 9AM"; At = "09:00"; Win = "9AM" })) {
     Register-PropTask `
         -TaskName $inj.Name `
-        -Description "Injury collect + sidecars + board attach + Goblin-70/mixer rebuild from on-disk step8 + publish when slips change. No PP fetch." `
+        -Description "Injury collect + sidecars + board attach + Goblin-100/mixer rebuild from on-disk step8 + publish when slips change. No PP fetch." `
         -ScriptPath $ScriptInjuryRefresh `
         -At $inj.At `
         -ExtraArgs "-Window $($inj.Win)" `

@@ -1,6 +1,6 @@
 ﻿# Soft-fail capture of FanDuel / DraftKings / Underdog ladders for a slate date.
 # Archives history + refreshes data/reports/book_line_softness_latest.md
-# Never blocks Goblin-70 / publish. No Odds API.
+# Never blocks Goblin-100 / publish. No Odds API.
 #
 # Keep ENABLED on every live window until the FD/DK/UD ladder book is complete.
 # Then turn off with either:

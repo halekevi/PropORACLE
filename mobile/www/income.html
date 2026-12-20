@@ -626,7 +626,7 @@
           <p class="panel-note" id="chart-scope-note">Playable card · day rollup</p>
         </div>
         <div class="toolbar" role="group" aria-label="Track scope">
-          <button type="button" class="chip active" data-scope="card" title="Graded card (MAIN + Goblin-70) — paper excluded">Card</button>
+          <button type="button" class="chip active" data-scope="card" title="Graded card (MAIN + Goblin-100) — paper excluded">Card</button>
           <button type="button" class="chip" data-scope="manual" title="Placed / manual slips">Manual</button>
           <button type="button" class="chip" data-scope="paper" title="Paper tickets — excluded from real P&amp;L">Paper</button>
         </div>
@@ -647,7 +647,7 @@
         <div class="panel-head">
           <div>
             <h2>Daily P&amp;L</h2>
-            <p class="panel-note">Tabs stay separate (Card / Manual / Paper) — never one combined total. Card includes Goblin-70. Paper is off real P&amp;L. Defaults to last 30 days; load older for the rest.</p>
+            <p class="panel-note">Tabs stay separate (Card / Manual / Paper) — never one combined total. Card includes Goblin-100. Paper is off real P&amp;L. Defaults to last 30 days; load older for the rest.</p>
           </div>
           <div class="toolbar" role="group" aria-label="Daily view mode">
             <button type="button" class="chip active" data-daily-mode="rollup">By day</button>
@@ -769,7 +769,8 @@
         high_prob_std_gob: 'MAIN',
         MANUAL: 'Manual',
         manual: 'Manual',
-        goblin70: 'G70',
+        goblin100: 'G100',
+        goblin70: 'G100',
         goblin_only: 'Goblin',
         goblin_only_3leg: 'Goblin',
         long_parlay: 'Long',
@@ -777,7 +778,7 @@
         strong_standard_shadow: 'Shadow',
         strong_mix_shadow: 'Shadow',
         winrate_goblin_opt3_shadow: 'WR shadow',
-        goblin70_yolo: 'YOLO',
+        goblin100_yolo: 'YOLO',
         legacy: 'Legacy',
       };
       const TRACK_CLASS = {
@@ -785,17 +786,18 @@
         high_prob_std_gob: 'main',
         MANUAL: 'main',
         manual: 'main',
+        goblin100: 'goblin',
         goblin70: 'goblin',
         goblin_only: 'goblin',
         goblin_only_3leg: 'goblin',
         long_parlay: 'long',
-        goblin70_yolo: 'long',
+        goblin100_yolo: 'long',
         legacy: 'legacy',
       };
-      // Keep in sync with utils/income_tracks (Card includes G70; Paper separate).
+      // Keep in sync with utils/income_tracks (Card includes G100; Paper separate).
       const CARD_TRACKS = new Set([
         '', 'legacy', 'unknown', 'graded_main', 'high_prob_std_gob', 'standard_only',
-        'goblin70', 'goblin_only', 'goblin_only_3leg',
+        'goblin100', 'goblin70', 'goblin_only', 'goblin_only_3leg',
       ]);
       let incomeSummary = null;
       try {
@@ -834,9 +836,9 @@
       function isCardTrack(t) {
         const s = String(t || '').trim().toLowerCase();
         if (s.includes('yolo') || s.startsWith('paper')) return false;
-        if (s === 'long_parlay' || s === 'goblin70_yolo') return false;
+        if (s === 'long_parlay' || s === 'goblin100_yolo' || s === 'goblin70_yolo') return false;
         if (s.startsWith('strong_') || s.startsWith('winrate_')) return false;
-        if (s.startsWith('goblin70') || s === 'goblin_only' || s === 'goblin_only_3leg') return true;
+        if (s.startsWith('goblin100') || s.startsWith('goblin70') || s === 'goblin_only' || s === 'goblin_only_3leg') return true;
         return CARD_TRACKS.has(s);
       }
       function tabDailyFromSummary(scope) {
@@ -857,8 +859,8 @@
           if (fromSum) return fromSum;
           return Array.isArray(paperDailyRows) ? paperDailyRows.slice() : [];
         }
-        // g70 chip removed — treat as Card
-        const scope = trackScope === 'g70' ? 'card' : trackScope;
+        // g100 chip removed — treat as Card
+        const scope = trackScope === 'g100' ? 'card' : trackScope;
         const fromSum = tabDailyFromSummary(scope);
         if (fromSum) return fromSum;
         return dailyRaw.filter((r) => isCardTrack(r.track));

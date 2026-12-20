@@ -24,7 +24,7 @@ from utils.comparison_tracks import wilson_band
 from utils.fantasy_prop_filter import is_fantasy_prop_label
 from utils.postseason_slate import is_regular_season_row, season_class
 from utils.prop_norm import canon_prop
-from utils.ticket_70_pool import directional_l5, skip_combo_player
+from utils.ticket_100_pool import directional_l5, skip_combo_player
 from utils.ticket_ev_build import power_multiplier, score_slip, slip_family
 
 TRACK_L5_SHADOW = "l5_only_shadow"

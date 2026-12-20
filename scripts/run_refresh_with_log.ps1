@@ -231,9 +231,9 @@ function Publish-RefreshWindow {
         [string]$Date,
         [string]$Label,
         [string]$Suffix = "",
-        # late_fetch already built Goblin-70 when lines moved; Publish-LiveSite
+        # late_fetch already built Goblin-100 when lines moved; Publish-LiveSite
         # Ensure-DualCardTickets rebuilds only if the card drifted off dual.
-        [switch]$RebuildGoblin70
+        [switch]$RebuildGoblin100
     )
     $publish = Join-Path $Root "scripts\Publish-LiveSite.ps1"
     if (-not (Test-Path -LiteralPath $publish)) {
@@ -244,26 +244,26 @@ function Publish-RefreshWindow {
         Write-Host "[REFRESH $Label] WARN: Publish-LiveSite.ps1 missing -- site may stay on prior board" -ForegroundColor Yellow
         return
     }
-    if ($RebuildGoblin70) {
-        $g70 = Join-Path $Root "scripts\build_goblin70_tickets.py"
-        if (Test-Path -LiteralPath $g70) {
-            Write-Host "[REFRESH $Label] Ensuring Goblin-70 dual card before publish..." -ForegroundColor Cyan
+    if ($RebuildGoblin100) {
+        $g100 = Join-Path $Root "scripts\build_goblin100_tickets.py"
+        if (Test-Path -LiteralPath $g100) {
+            Write-Host "[REFRESH $Label] Ensuring Goblin-100 dual card before publish..." -ForegroundColor Cyan
             $loggedHelper = Join-Path $PSScriptRoot "Invoke-LoggedPwsh.ps1"
             if (-not (Test-Path -LiteralPath $loggedHelper)) { $loggedHelper = Join-Path $Root "scripts\Invoke-LoggedPwsh.ps1" }
-            $g70Log = Join-Path $LogsDir ("g70_writeweb_refresh_{0}_{1}_{2:yyyyMMdd_HHmmss}.log" -f $Label, $Date, (Get-Date))
-            $g70Exit = 1
+            $g100Log = Join-Path $LogsDir ("g100_writeweb_refresh_{0}_{1}_{2:yyyyMMdd_HHmmss}.log" -f $Label, $Date, (Get-Date))
+            $g100Exit = 1
             if (Test-Path -LiteralPath $loggedHelper) {
                 . $loggedHelper
-                $g70Exit = Invoke-G70WriteWebStandalone -ScriptPath $g70 -Date $Date -LogPath $g70Log -WorkingDirectory $Root
+                $g100Exit = Invoke-G100WriteWebStandalone -ScriptPath $g100 -Date $Date -LogPath $g100Log -WorkingDirectory $Root
             }
             else {
                 Write-Host "[REFRESH $Label] WARN: Invoke-LoggedPwsh.ps1 missing -- falling back to Tee-Object for --write-web" -ForegroundColor Yellow
-                & py -3.14 -u -X utf8 $g70 --date $Date --write-web 2>&1 | Tee-Object -FilePath $g70Log
-                $g70Exit = $LASTEXITCODE
-                Write-Host "write-web exit code: $g70Exit"
+                & py -3.14 -u -X utf8 $g100 --date $Date --write-web 2>&1 | Tee-Object -FilePath $g100Log
+                $g100Exit = $LASTEXITCODE
+                Write-Host "write-web exit code: $g100Exit"
             }
-            if ($g70Exit -ne 0) {
-                Write-Host "[REFRESH $Label] WARN: Goblin-70 rebuild exit $g70Exit" -ForegroundColor Yellow
+            if ($g100Exit -ne 0) {
+                Write-Host "[REFRESH $Label] WARN: Goblin-100 rebuild exit $g100Exit" -ForegroundColor Yellow
             }
         }
     }

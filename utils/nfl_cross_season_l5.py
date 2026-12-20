@@ -1,7 +1,7 @@
 """NFL L5 window: current RS → current preseason → prior RS → prior preseason.
 
 Weeks 1–4 of the regular season often have 0–2 current-season boxes. The
-Goblin-70 / list L5 count is hits vs today's line in this assembled window,
+Goblin-100 / list L5 count is hits vs today's line in this assembled window,
 not current-season games only. Disable with ``ALLOW_CROSS_SEASON_L5`` or
 ``PROPORACLE_ALLOW_CROSS_SEASON_L5=0``. CFB and other sports are untouched.
 """

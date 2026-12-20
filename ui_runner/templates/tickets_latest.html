@@ -247,9 +247,9 @@
     <span class="hero-meta-counts" id="ticket-hero-counts">4 groups &nbsp;·&nbsp; 12 slips</span>
   </div>
 </div><div class="ticket-filter-bar" role="toolbar" aria-label="Filter ticket groups"><button type="button" class="ticket-filter-pill active" data-filter="all">ALL</button><button type="button" class="ticket-filter-pill" data-filter="nba">NBA</button><button type="button" class="ticket-filter-pill" data-filter="nba1q">NBA1Q</button><button type="button" class="ticket-filter-pill" data-filter="soccer">SOCCER</button><button type="button" class="ticket-filter-pill" data-filter="pp" title="Any leg priced from PrizePicks row">PP</button><button type="button" class="ticket-filter-pill" data-filter="ud" title="Any leg from Underdog-only ladder row">UD</button><button type="button" class="ticket-filter-pill" data-filter="dk" title="Any leg from DraftKings-only ladder row">DK</button><button type="button" class="ticket-filter-pill" data-filter="power">POWER</button><button type="button" class="ticket-filter-pill" data-filter="goblin">GOBLIN</button><button type="button" class="ticket-filter-pill" data-filter="strong">⚡ STRONG</button><button type="button" class="ticket-filter-pill" data-filter="top-payout" title="Highest payout × win probability (top 3 groups)">🏆 TOP PAYOUT</button><label class="ticket-filter-sort-wrap" for="ticket-sort-select" title="Sort groups. Payout rate = N-correct board x (not 1st-place). v20260915"><span class="ticket-filter-sort-label">Sort</span><!-- payout-sort-v20260915 --><select id="ticket-sort-select" class="ticket-filter-sort" aria-label="Sort ticket groups"><option value="ev_desc" selected>EV ↓</option><option value="ev_asc">EV ↑</option><option value="payout_desc">Payout rate ↓</option><option value="payout_asc">Payout rate ↑</option><option value="pwin_desc">P(WIN) ↓</option><option value="pwin_asc">P(WIN) ↑</option><option value="legs_desc">Legs ↓</option><option value="group">Group #</option><option value="hit_rate">Hit Rate</option></select></label><button type="button" class="ticket-filter-bar-action active" id="show-skip-toggle" style="border-radius:999px;" aria-pressed="true">SHOW SKIP</button><button type="button" class="ticket-filter-bar-action" id="expand-all" style="border-radius:999px;">EXPAND ALL</button><button type="button" class="ticket-filter-bar-action" id="collapse-all" style="border-radius:999px;">COLLAPSE ALL</button></div>
-<div class="ticket-group-section collapsed group-rec-skip" data-sport="soccer" data-type="power" data-pick="goblin" data-ev="skip" data-ev-score="0.0220" data-p-win="0.000000" data-hit-score="1.0000" data-payout-confidence="0.00" data-payout-rate="2.3000" data-n-legs="3" data-original-index="0" data-platforms="pp" data-group-name="SOCCER Goblin-70 Power 3" data-track="goblin70">
+<div class="ticket-group-section collapsed group-rec-skip" data-sport="soccer" data-type="power" data-pick="goblin" data-ev="skip" data-ev-score="0.0220" data-p-win="0.000000" data-hit-score="1.0000" data-payout-confidence="0.00" data-payout-rate="2.3000" data-n-legs="3" data-original-index="0" data-platforms="pp" data-group-name="SOCCER Goblin-100 Power 3" data-track="goblin100">
   <div class="ticket-group-header collapsible-header" role="button" tabindex="0" aria-expanded="false">
-    <span class="group-title" style="color:#7DFF6B;">SOCCER Goblin-70 Power 3</span>
+    <span class="group-title" style="color:#7DFF6B;">SOCCER Goblin-100 Power 3</span>
     <span class="group-meta">3-leg &nbsp;·&nbsp; 2.3×</span>
     <span class="group-ev-badge ev-skip">EV 0.02 — SKIP</span>
     <button type="button" class="ticket-copy-btn ticket-copy-btn--group" data-copy="group" title="Copy every slip in this group to paste while building on PrizePicks">Copy group</button>
@@ -258,12 +258,12 @@
   </div>
   <div class="ticket-group-body">
 
-<div class="ticket" style="border-left:4px solid #7DFF6B;" data-group-name="SOCCER Goblin-70 Power 3" data-ticket-no="1" data-fp="guillermo varela|shots|0.5|OVER;joão pedro|shots|0.5|OVER;neymar|shots on target|0.5|OVER" data-payout-rate="0.0000">
+<div class="ticket" style="border-left:4px solid #7DFF6B;" data-group-name="SOCCER Goblin-100 Power 3" data-ticket-no="1" data-fp="guillermo varela|shots|0.5|OVER;joão pedro|shots|0.5|OVER;neymar|shots on target|0.5|OVER" data-payout-rate="0.0000">
   <div class="ticket-body">
       <div class="ticket-hdr">
         <span class="ticket-no">#1</span>
         
-        <span class="ticket-hdr-bracket">[SOCCER Goblin-70 Power 3]</span>
+        <span class="ticket-hdr-bracket">[SOCCER Goblin-100 Power 3]</span>
         <span class="payout-rec-badge ev-skip">[⏭ SKIP — EV 0.02]</span>
         <span class="payout-x-badge" title="Waiting for verified lines (live CDP or same-line SG-Δ evidence)">[—]</span><span class="payout-source-badge payout-source-pending_live" title="Payout source: pending_live">pending</span>
         <span class="sig-risk" title="Empirical EV tier (fallback to modeled EV when payout block is missing)">LOW</span>
@@ -2580,11 +2580,11 @@
   var sortMode = 'ev_desc';
   var hideSkip = true;
 
-  function isGoblin70(group){
+  function isGoblin100(group){
     var track = (group.getAttribute('data-track') || '').toLowerCase();
-    if(track === 'goblin70') return true;
+    if(track === 'goblin100' || track === 'goblin70') return true;
     var name = (group.getAttribute('data-group-name') || '').toLowerCase();
-    return name.indexOf('goblin-70') >= 0 || name.indexOf('nfl power') === 0;
+    return name.indexOf('goblin-100') >= 0 || name.indexOf('goblin-70') >= 0 || name.indexOf('nfl power') === 0;
   }
 
   function parseNum(el, attr){
@@ -2603,13 +2603,13 @@
       return;
     }
 
-    var g70 = [];
+    var g100 = [];
     var rest = [];
     groups.forEach(function(g){
-      if(isGoblin70(g)) g70.push(g);
+      if(isGoblin100(g)) g100.push(g);
       else rest.push(g);
     });
-    g70.sort(function(a,b){
+    g100.sort(function(a,b){
       return parseNum(a, 'data-original-index') - parseNum(b, 'data-original-index');
     });
     function sortRest(mode){
@@ -2647,7 +2647,7 @@
     }
     sortRest(sortMode);
     groups.length = 0;
-    g70.concat(rest).forEach(function(g){ groups.push(g); });
+    g100.concat(rest).forEach(function(g){ groups.push(g); });
   }
 
   function sortTicketsInGroup(group){
@@ -2667,7 +2667,7 @@
     if(filter === 'all') return true;
     if(filter === 'top-payout') return true;
     if(filter === 'mine'){
-      if(isGoblin70(group)) return true;
+      if(isGoblin100(group)) return true;
       var mineName = (group.getAttribute('data-group-name') || '').toLowerCase();
       if(mineName.indexOf('manual') >= 0 || mineName.indexOf('my slip') >= 0) return true;
       var prefs = (window.__ACCOUNT_PREFERRED_GROUPS || []);

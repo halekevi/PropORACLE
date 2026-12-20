@@ -172,22 +172,22 @@ else {
     Write-Host "[1AM DAILY] WARN: Write-DailyRunHealth.ps1 missing" -ForegroundColor Yellow
 }
 
-# late_fetch already stamps + rebuilds G70 when needed. Re-run G70 only if lines/props moved
+# late_fetch already stamps + rebuilds G100 when needed. Re-run G100 only if lines/props moved
 # and late_fetch somehow skipped write-web (tickets exist but stamp says rebuild).
-$goblin70 = Join-Path $Root "scripts\build_goblin70_tickets.py"
-if ($rebuildTickets -and (Test-Path -LiteralPath $goblin70)) {
-    Write-Host "[1AM DAILY] Goblin-70 + mixer dual card for $Today (post late_fetch)..." -ForegroundColor Cyan
-    $g70Log = Join-Path $LogsDir ("g70_writeweb_1am_{0}_{1:yyyyMMdd_HHmmss}.log" -f $Today, (Get-Date))
-    $g70Exit = 1
-    if ((Test-Path -LiteralPath $loggedHelper) -and (Get-Command Invoke-G70WriteWebStandalone -ErrorAction SilentlyContinue)) {
-        $g70Exit = Invoke-G70WriteWebStandalone -ScriptPath $goblin70 -Date $Today -LogPath $g70Log -WorkingDirectory $Root
+$goblin100 = Join-Path $Root "scripts\build_goblin100_tickets.py"
+if ($rebuildTickets -and (Test-Path -LiteralPath $goblin100)) {
+    Write-Host "[1AM DAILY] Goblin-100 + mixer dual card for $Today (post late_fetch)..." -ForegroundColor Cyan
+    $g100Log = Join-Path $LogsDir ("g100_writeweb_1am_{0}_{1:yyyyMMdd_HHmmss}.log" -f $Today, (Get-Date))
+    $g100Exit = 1
+    if ((Test-Path -LiteralPath $loggedHelper) -and (Get-Command Invoke-G100WriteWebStandalone -ErrorAction SilentlyContinue)) {
+        $g100Exit = Invoke-G100WriteWebStandalone -ScriptPath $goblin100 -Date $Today -LogPath $g100Log -WorkingDirectory $Root
     }
     else {
-        & py -3.14 -u -X utf8 $goblin70 --date $Today --write-web 2>&1 | Tee-Object -FilePath $g70Log
-        $g70Exit = $LASTEXITCODE
+        & py -3.14 -u -X utf8 $goblin100 --date $Today --write-web 2>&1 | Tee-Object -FilePath $g100Log
+        $g100Exit = $LASTEXITCODE
     }
-    if ($g70Exit -ne 0) {
-        Write-Host "[1AM DAILY] WARN: Goblin-70 dual card exit $g70Exit" -ForegroundColor Yellow
+    if ($g100Exit -ne 0) {
+        Write-Host "[1AM DAILY] WARN: Goblin-100 dual card exit $g100Exit" -ForegroundColor Yellow
     }
 }
 elseif (-not $rebuildTickets) {

@@ -115,7 +115,7 @@ NFL_GOBLIN_TICKETS_ENABLED = True
 NFL_GOBLIN_WAVE1_FLIP_MIN_HR = 0.75
 NFL_GOBLIN_WAVE1_FLIP_MIN_N = 5
 
-# Weeks 1–4 G70 / list L5: fill the 5-game window from current RS, then
+# Weeks 1–4 G100 / list L5: fill the 5-game window from current RS, then
 # current preseason, then prior RS, then prior preseason. Env override:
 # PROPORACLE_ALLOW_CROSS_SEASON_L5=0. Does not print READY and does not
 # flip NFL_WIDER_WINDOW_TICKET_L5_ENABLED.
@@ -634,7 +634,7 @@ def _sport_is_nfl(r: dict[str, Any]) -> bool:
 
 
 def nfl_standard_ticket_eligible(r: dict[str, Any]) -> bool:
-    """True when this Standard leg is allowed on Goblin-70 / Flex tickets."""
+    """True when this Standard leg is allowed on Goblin-100 / Flex tickets."""
     if _pick(r) != "Standard":
         return False
     side = _side(r)

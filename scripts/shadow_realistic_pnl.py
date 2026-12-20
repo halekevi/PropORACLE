@@ -2,7 +2,7 @@
 """Shadow a month of $20 slips from scraped N-correct payouts and graded hit rates.
 
 Hit rates come from graded_props, split by sport, pick type, and direction.
-A Goblin-70 sleeve (L5=5, L10>=8, directional D) is a second rate. Each
+A Goblin-100 sleeve (L5=5, L10>=8, directional D) is a second rate. Each
 scraped slip keeps its own multiplier. Legs are not all priced at 55%.
 
 Playbook shapes are 3-leg Power and 3-leg Flex. 4-leg and 6-leg are omitted.
@@ -358,7 +358,7 @@ def load_grade_bundle(templates: Path, join_dates: set[str] | None = None) -> di
     """Graded hit rates, push/void audit, and a leg index for scrape joins.
 
     HIT and MISS are the only decided results. PUSH and VOID stay out of the rate.
-    Goblin-70 and the same L5=5, L10>=8, directional-D gate on Standard are separate sleeves.
+    Goblin-100 and the same L5=5, L10>=8, directional-D gate on Standard are separate sleeves.
     """
     cells: dict[tuple[str, str, str], dict[str, int]] = defaultdict(lambda: {"n": 0, "hits": 0})
     prop_cells: dict[tuple[str, str, str], dict[str, int]] = defaultdict(lambda: {"n": 0, "hits": 0})
@@ -411,7 +411,7 @@ def load_grade_bundle(templates: Path, join_dates: set[str] | None = None) -> di
                 _bump(cells[("*", pick, side)], hit)
                 if not _passes_count_gate(row, side, sport, prop):
                     continue
-                sleeve = "G70" if pick == "Goblin" else "S70"
+                sleeve = "G100" if pick == "Goblin" else "S70"
                 _bump(cells[(sleeve, sport, side)], hit)
                 _bump(cells[(sleeve, "*", side)], hit)
                 if pick == "Standard":
@@ -441,7 +441,7 @@ def rate_table(cells: dict[tuple[str, str, str], dict[str, int]], *, min_n: int 
     for (sport, pick, side), cell in sorted(cells.items()):
         if cell["n"] < min_n:
             continue
-        if sport in ("*", "G70", "S70"):
+        if sport in ("*", "G100", "S70"):
             continue
         rows.append(
             {
@@ -459,7 +459,7 @@ def rate_table(cells: dict[tuple[str, str, str], dict[str, int]], *, min_n: int 
 def sleeve_table(cells: dict[tuple[str, str, str], dict[str, int]]) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for (kind, sport, side), cell in sorted(cells.items()):
-        if kind != "G70" or cell["n"] <= 0:
+        if kind != "G100" or cell["n"] <= 0:
             continue
         lo = wilson_lower(cell["hits"], cell["n"])
         rows.append(
@@ -528,9 +528,9 @@ def leg_hit_rate(
     sleeve: bool,
 ) -> tuple[float | None, int]:
     if sleeve and pick == "Goblin":
-        rate, n = _rate(cells, ("G70", sport, side))
+        rate, n = _rate(cells, ("G100", sport, side))
         if rate is None:
-            rate, n = _rate(cells, ("G70", "*", side))
+            rate, n = _rate(cells, ("G100", "*", side))
         return rate, n
     rate, n = _rate(cells, (sport, pick, side))
     if rate is None:
@@ -746,7 +746,7 @@ def _gate_status(row: dict, side: str) -> str:
     l10 = _dir_count(row, side, "l10")
     tier = str(row.get("def_tier") or "").strip()
     if _passes_count_gate(row, side, sport, prop):
-        return "g70"
+        return "g100"
     if l5 is None or l10 is None or not tier:
         return "unknown"
     return "fail"
@@ -759,11 +759,11 @@ def _quote_band(slips: list[dict[str, Any]]) -> dict[str, Any]:
         "n_slips": len(slips),
         "slips_with_gap": slips_with_gap,
         "legs_matched": sum(slip["matched"] for slip in slips),
-        "g70_legs": sum(slip["g70"] for slip in slips),
+        "g100_legs": sum(slip["g100"] for slip in slips),
         "gate_fail_legs": sum(slip["fail"] for slip in slips),
         "unknown_legs": sum(slip["unknown"] for slip in slips),
         "unmatched_legs": sum(slip["unmatched"] for slip in slips),
-        "slips_with_any_g70": sum(1 for slip in slips if slip["g70"] > 0),
+        "slips_with_any_g100": sum(1 for slip in slips if slip["g100"] > 0),
         "median_gap": None if not gaps else round(statistics.median(gaps), 3),
     }
 
@@ -772,7 +772,7 @@ def join_goblin_quotes(
     rows: list[dict[str, Any]],
     legs_index: dict[tuple[str, str, str, str], list[dict]],
 ) -> dict[str, Any]:
-    """Pair each all-Goblin 2-leg N-correct quote with its line gap and Goblin-70 legs."""
+    """Pair each all-Goblin 2-leg N-correct quote with its line gap and Goblin-100 legs."""
     slips: list[dict[str, Any]] = []
     unique: dict[tuple[str, str, str], dict[str, Any]] = {}
     for row in rows:
@@ -784,7 +784,7 @@ def join_goblin_quotes(
         date = str(row.get("date") or "")[:10]
         raw_gaps = row.get("goblin_deltas")
         gaps = [g for raw in (raw_gaps if isinstance(raw_gaps, list) else []) if (g := _f(raw)) is not None]
-        counts = {"g70": 0, "fail": 0, "unknown": 0, "unmatched": 0}
+        counts = {"g100": 0, "fail": 0, "unknown": 0, "unmatched": 0}
         for leg in parse_dedupe_legs(row.get("_dedupe_key")):
             key = (date, _fold(leg["player"]), _fold(leg["prop"]), leg["side"])
             chosen = _closest_graded(legs_index.get(key) or [], leg.get("line"))
@@ -806,26 +806,26 @@ def join_goblin_quotes(
                     "quotes": [],
                 },
             )
-            if status == "g70":
-                slot["status"] = "g70"
+            if status == "g100":
+                slot["status"] = "g100"
             slot["quotes"].append(px)
         slips.append(
             {
                 "x": px,
                 "gaps": gaps,
-                "matched": counts["g70"] + counts["fail"] + counts["unknown"],
-                "g70": counts["g70"],
+                "matched": counts["g100"] + counts["fail"] + counts["unknown"],
+                "g100": counts["g100"],
                 "fail": counts["fail"],
                 "unknown": counts["unknown"],
                 "unmatched": counts["unmatched"],
             }
         )
-    g70_legs = []
+    g100_legs = []
     for slot in unique.values():
         hi = [q for q in slot["quotes"] if q + 1e-9 >= 2.0]
-        if slot["status"] != "g70" or not hi:
+        if slot["status"] != "g100" or not hi:
             continue
-        g70_legs.append(
+        g100_legs.append(
             {
                 "date": slot["date"],
                 "player": slot["player"],
@@ -835,13 +835,13 @@ def join_goblin_quotes(
                 "max_x": round(max(hi), 2),
             }
         )
-    g70_legs.sort(key=lambda r: (-r["n_slips"], r["player"]))
+    g100_legs.sort(key=lambda r: (-r["n_slips"], r["player"]))
     return {
         "n_slips": len(slips),
         "under_1_5": _quote_band([s for s in slips if s["x"] < 1.5]),
         "from_1_5_to_2": _quote_band([s for s in slips if 1.5 <= s["x"] < 2.0]),
         "at_least_2": _quote_band([s for s in slips if s["x"] + 1e-9 >= 2.0]),
-        "g70_legs_on_2x": g70_legs,
+        "g100_legs_on_2x": g100_legs,
         "quote_breakeven": [
             {"quote": q, "per_leg_rate": round((1.0 / q) ** 0.5, 4)}
             for q in (1.4, 1.7, 2.0, 2.5)
@@ -973,7 +973,7 @@ def run_shadow(*, stake: float, n_bets: int, rows: list[dict[str, Any]] | None =
     std_over, std_over_n = _rate(graded, ("*", "Standard", "OVER"))
     std_under, std_under_n = _rate(graded, ("*", "Standard", "UNDER"))
     gob_over, gob_over_n = _rate(graded, ("*", "Goblin", "OVER"))
-    g70_over, g70_over_n = _rate(graded, ("G70", "*", "OVER"))
+    g100_over, g100_over_n = _rate(graded, ("G100", "*", "OVER"))
 
     published: list[dict[str, Any]] = []
     if std_over is not None:
@@ -1015,7 +1015,7 @@ def run_shadow(*, stake: float, n_bets: int, rows: list[dict[str, Any]] | None =
             if summary is None:
                 continue
             summary["label"] = label
-            summary["rate_source"] = "goblin70_sleeve" if sleeve else "graded_sport_pick_direction"
+            summary["rate_source"] = "goblin100_sleeve" if sleeve else "graded_sport_pick_direction"
             goblin_shapes.append(summary)
 
     return {
@@ -1026,7 +1026,7 @@ def run_shadow(*, stake: float, n_bets: int, rows: list[dict[str, Any]] | None =
         "rule9_min_x": RULE9_MIN_X,
         "note": (
             "Hit rates are graded HIT and MISS only. PUSH and VOID are excluded. "
-            "Goblin-70 and gated Standard are L5=5, L10>=8, and directional D. "
+            "Goblin-100 and gated Standard are L5=5, L10>=8, and directional D. "
             "3-leg Flex return is 3p^2, so the per-leg bar is 1/sqrt(3). "
             "Each scraped slip uses its own N-correct multiplier. "
             "All-hit under 2x fails the $20 to $40 rule. "
@@ -1038,11 +1038,11 @@ def run_shadow(*, stake: float, n_bets: int, rows: list[dict[str, Any]] | None =
             "standard_over": {"rate": std_over, "n": std_over_n},
             "standard_under": {"rate": std_under, "n": std_under_n},
             "goblin_over": {"rate": gob_over, "n": gob_over_n},
-            "goblin70_over": {"rate": g70_over, "n": g70_over_n},
+            "goblin100_over": {"rate": g100_over, "n": g100_over_n},
         },
         "result_audit": _audit_public(bundle.get("audit") or {}),
         "hit_rates": rate_table(graded),
-        "goblin70": sleeve_table(graded),
+        "goblin100": sleeve_table(graded),
         "gated_standard_flex": gated_standard_flex(graded, stake=stake, n_bets=n_bets),
         "gated_standard_props": gated_standard_props(bundle.get("prop_cells") or {}),
         "grade_extra_dates": bundle.get("extra_dates") or [],
@@ -1118,7 +1118,7 @@ def print_report(report: dict[str, Any]) -> None:
         ("standard_over", "Standard OVER"),
         ("standard_under", "Standard UNDER"),
         ("goblin_over", "Goblin OVER"),
-        ("goblin70_over", "Goblin-70 OVER"),
+        ("goblin100_over", "Goblin-100 OVER"),
     ):
         cell = pooled.get(key) or {}
         rate = cell.get("rate")
@@ -1138,18 +1138,18 @@ def print_report(report: dict[str, Any]) -> None:
             f"other={under_audit.get('OTHER', 0)}."
         )
     print()
-    g70 = report.get("goblin70") or []
-    wnba = next((r for r in g70 if r["sport"] == "WNBA" and r["direction"] == "OVER"), None)
-    nfl = next((r for r in g70 if r["sport"] == "NFL" and r["direction"] == "OVER"), None)
-    pooled_g70 = pooled.get("goblin70_over") or {}
-    if wnba and pooled_g70.get("n"):
+    g100 = report.get("goblin100") or []
+    wnba = next((r for r in g100 if r["sport"] == "WNBA" and r["direction"] == "OVER"), None)
+    nfl = next((r for r in g100 if r["sport"] == "NFL" and r["direction"] == "OVER"), None)
+    pooled_g100 = pooled.get("goblin100_over") or {}
+    if wnba and pooled_g100.get("n"):
         print(
-            f"Goblin-70 OVER is mostly WNBA: {wnba['hits']}/{wnba['n']} "
-            f"of the pooled {pooled_g70.get('n')} legs."
+            f"Goblin-100 OVER is mostly WNBA: {wnba['hits']}/{wnba['n']} "
+            f"of the pooled {pooled_g100.get('n')} legs."
         )
     if nfl:
         print(
-            f"NFL Goblin-70 OVER {nfl['hits']}/{nfl['n']} "
+            f"NFL Goblin-100 OVER {nfl['hits']}/{nfl['n']} "
             f"({_pct(nfl['rate'])}), Wilson 95% lower bound {_pct(nfl.get('wilson_lo'))}. "
             "Promising. The lower bound is under the 84.5% a 1.4x 2-leg needs, "
             "so this cell has not cleared that bar."
@@ -1175,7 +1175,7 @@ def print_report(report: dict[str, Any]) -> None:
             f"  {label}: {band.get('n_slips', 0)} slips, "
             f"gap on {band.get('slips_with_gap', 0)} "
             f"(median {band.get('median_gap')}). "
-            f"Goblin-70 legs {band.get('g70_legs', 0)}, "
+            f"Goblin-100 legs {band.get('g100_legs', 0)}, "
             f"gate fail {band.get('gate_fail_legs', 0)}, "
             f"window incomplete {band.get('unknown_legs', 0)}, "
             f"no graded row {band.get('unmatched_legs', 0)}."
@@ -1185,10 +1185,10 @@ def print_report(report: dict[str, Any]) -> None:
     _band("Under 1.5x", low)
     _band("1.5x to under 2x", mid)
     _band("2x or more", at2)
-    names = join.get("g70_legs_on_2x") or []
+    names = join.get("g100_legs_on_2x") or []
     if names:
         print(
-            f"  Unique Goblin-70 legs on a 2x-or-better slip: {len(names)}. "
+            f"  Unique Goblin-100 legs on a 2x-or-better slip: {len(names)}. "
             "Same leg on several tickets counts once."
         )
         for leg in names:
@@ -1196,9 +1196,9 @@ def print_report(report: dict[str, Any]) -> None:
                 f"    {leg['date']} {leg['player']} {leg['prop']}: "
                 f"{leg['n_slips']} slip(s), {leg['min_x']:g}x to {leg['max_x']:g}x"
             )
-        print("  Goblin-70 legs do show up on 2x-plus slips. That is a candidate rule, not a ticket rule yet.")
+        print("  Goblin-100 legs do show up on 2x-plus slips. That is a candidate rule, not a ticket rule yet.")
     elif at2.get("n_slips", 0):
-        print("  No Goblin-70 leg landed on a 2x-or-better slip. Goblin Power stays closed.")
+        print("  No Goblin-100 leg landed on a 2x-or-better slip. Goblin Power stays closed.")
     print()
     print("Gated Standard on 3-leg Flex (L5=5, L10>=8, directional D). Bar is about 58% a leg.")
     gated = report.get("gated_standard_flex") or []
@@ -1245,7 +1245,7 @@ def print_report(report: dict[str, Any]) -> None:
     print()
     print("Scraped slips, each multiplier paired with that slip's graded leg rates")
     for row in report["scraped_shapes"]:
-        where = "Goblin-70 sleeve" if row["sleeve"] else "graded sport, pick, direction"
+        where = "Goblin-100 sleeve" if row["sleeve"] else "graded sport, pick, direction"
         print(
             f"  {row['label']} [{where}]: median {row['median_x']:g}x  "
             f"scrapes={row['n_scrapes']}  matched={row['matched_slips']}"

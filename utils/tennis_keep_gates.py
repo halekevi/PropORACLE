@@ -39,7 +39,7 @@ Graded catalog + Standard-Line join (Games Won Goblin discount window
   - L10>=8 and L5 2nd-won% >=45.7 (75.0% 30/40)
 - Goblin OVER / Standard OVER Aces/DF and Demons: fade.
 
-Same gates for the printed list and Goblin-70 / Standard Flex.
+Same gates for the printed list and Goblin-100 / Standard Flex.
 
 Row fields for the new cuts (filled in tennis step6):
   opp_lefty / vs_lefty / opponent_hand
@@ -275,7 +275,7 @@ def tennis_list_eligible(r: dict[str, Any]) -> bool:
 def tennis_total_games_ticket_held(r: dict[str, Any]) -> bool:
     """True when this row is Goblin OVER Total Games and the ticket hold is on.
 
-    List output still shows the prop; only ticket paths (Goblin-70, Standard
+    List output still shows the prop; only ticket paths (Goblin-100, Standard
     Flex, mixer) call this. See ``ticket_sport_holds.TENNIS_TOTAL_GAMES_HOLD_REASON``.
     """
     if _prop(r) != MATCH_TOTAL:
@@ -286,7 +286,7 @@ def tennis_total_games_ticket_held(r: dict[str, Any]) -> bool:
 
 
 def tennis_ticket_gate_passes(r: dict[str, Any]) -> bool:
-    """Goblin-70 + Standard Flex keep props."""
+    """Goblin-100 + Standard Flex keep props."""
     if tennis_total_games_ticket_held(r):
         return False
     return tennis_list_eligible(r)

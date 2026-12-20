@@ -4,7 +4,7 @@
   py -3.14 -m ml.discover_gates
   py -3.14 -m ml.discover_gates --sport NBA --book "Goblin OVER"
 
-Does not wire keep_gates. NBA G70 stays shadow until a slice clears Wilson
+Does not wire keep_gates. NBA G100 stays shadow until a slice clears Wilson
 at a scraped quote on dates the search has not seen.
 """
 from __future__ import annotations
@@ -289,7 +289,7 @@ def write_outputs(results: list[dict], tools: dict[str, str]) -> Path:
         "# Gate discovery — all sports vs scraped quotes",
         "",
         "Search target is EV at the real quote, not hit rate. "
-        "Nothing here is wired into keep_gates. NBA G70 stays shadow.",
+        "Nothing here is wired into keep_gates. NBA G100 stays shadow.",
         "",
         "Face filter (2026-10-24): rows on sport-dates whose graded faces were default labels "
         "(zero Goblin/Demon, e.g. NFL 09-09..10-19) or Standard ladders are dropped before scoring. "
@@ -363,7 +363,7 @@ def write_outputs(results: list[dict], tools: dict[str, str]) -> Path:
                     )
                 lines.append("")
             if rec.get("line_0_5"):
-                lines += ["NBA `L5=5 + L10>=8 + line_0.5` by prop (not a general G70 sleeve):", ""]
+                lines += ["NBA `L5=5 + L10>=8 + line_0.5` by prop (not a general G100 sleeve):", ""]
                 lines += ["| prop | HR | n | Wilson lo | train_n |", "|---|---|---|---|---|"]
                 for p in rec["line_0_5"].get("by_prop") or []:
                     lines.append(
@@ -374,7 +374,7 @@ def write_outputs(results: list[dict], tools: dict[str, str]) -> Path:
     lines += [
         "## Decision",
         "",
-        "NBA Goblin-70 stays shadow. Do not wire a catalog slice that only clears "
+        "NBA Goblin-100 stays shadow. Do not wire a catalog slice that only clears "
         "because it is a 0.5-line counting prop or because train_n is near zero.",
         "",
         "Scout (proj_edge) vs generic gate at scraped quotes: `py -3.14 -m ml.nba_scout_quotes` "

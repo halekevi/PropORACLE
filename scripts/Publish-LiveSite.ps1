@@ -24,7 +24,7 @@ $env:GIT_ASK_YESNO = "false"
 $Root = if ($RepoRoot) { $RepoRoot } else { Split-Path $PSScriptRoot -Parent }
 
 # ---------------------------------------------------------------------------
-# Failure alerting. 2026-10-20 -> 10-21: seven publishes failed (Goblin-70 build died on a
+# Failure alerting. 2026-10-20 -> 10-21: seven publishes failed (Goblin-100 build died on a
 # missing module) and the only trace was a red line inside a task log.
 #   logs\publish_alerts.log        append-only, one line per FAIL / WARN
 #   logs\LAST_PUBLISH_STATUS.json  ok flag, reason, last_ok_at (point a watcher at this)
@@ -191,16 +191,16 @@ function Get-TicketsCardKind {
     try {
         $j = Get-Content -LiteralPath $TicketsPath -Raw -Encoding utf8 | ConvertFrom-Json
     } catch { return "missing" }
-    # Do not trust mode alone -- mixer-only cards have shipped tagged goblin70+graded_main.
-    $hasG70 = $false
+    # Do not trust mode alone -- mixer-only cards have shipped tagged goblin100+graded_main.
+    $hasG100 = $false
     $hasMixer = $false
     foreach ($g in @($j.groups)) {
         $n = [string]$g.group_name
-        if ($n -match 'Goblin-70|YOLO Goblin') { $hasG70 = $true }
+        if ($n -match 'Goblin-100|Goblin-70|YOLO Goblin') { $hasG100 = $true }
         else { $hasMixer = $true }
     }
-    if ($hasG70 -and $hasMixer) { return "dual" }
-    if ($hasG70) { return "goblin70_only" }
+    if ($hasG100 -and $hasMixer) { return "dual" }
+    if ($hasG100) { return "goblin100_only" }
     if ($hasMixer) { return "mixer_only" }
     return "empty"
 }
@@ -264,7 +264,7 @@ Write-Host ('[PUBLISH] Live site JSON -> origin/main ({0})' -f $MainRoot) -Foreg
 # ---------------------------------------------------------------------------
 # Pre-publish tree check. The checkout is always dirty with data, so only the code the
 # publish path runs is checked (scripts\check_publish_tree.py: import closure of the
-# Goblin-70 builder + live guard). Missing local imports / syntax errors always refuse
+# Goblin-100 builder + live guard). Missing local imports / syntax errors always refuse
 # (the build would die anyway). Modified/untracked publish-path code and a non-main
 # build checkout alert as WARN, and refuse under -StrictTree / PROPORACLE_PUBLISH_STRICT_TREE=1.
 # ---------------------------------------------------------------------------
@@ -309,7 +309,7 @@ if ($SkipTreeCheck) {
 # Board can publish as soon as slate JSON exists. Tickets must stay non-empty.
 $script:SkipTicketPublish = $false
 if (-not (Ensure-PublishableTickets -RepoRoot $Root)) {
-    $r = if ($script:G70FailReason) { $script:G70FailReason } else { "tickets card could not be kept non-empty (see [PUBLISH] lines above)" }
+    $r = if ($script:G100FailReason) { $script:G100FailReason } else { "tickets card could not be kept non-empty (see [PUBLISH] lines above)" }
     Fail-Publish "tickets" $r
 }
 

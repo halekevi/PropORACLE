@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Manual / CDP slip exposure — same ledger as mixer + Goblin-70.
+"""Manual / CDP slip exposure — same ledger as mixer + Goblin-100.
 
 Session builds must call ``assert_clears_exposure`` (or
 ``submit_lineup_guarded``) before clicking PrizePicks Submit. That closes the
@@ -45,6 +45,8 @@ def load_published_tickets(slate_date: str) -> dict:
         _REPO / "ui_runner" / "runtime" / "tickets_latest.json",
         _REPO.parent / "PropORACLE_main_cp" / "ui_runner" / "templates" / "tickets_latest.json",
         _REPO / "ui_runner" / "templates" / "tickets_latest.json",
+        _REPO / "data" / "reports" / f"goblin100_tickets_{d}.json",
+        _REPO.parent / "PropORACLE_main_cp" / "data" / "reports" / f"goblin100_tickets_{d}.json",
         _REPO / "data" / "reports" / f"goblin70_tickets_{d}.json",
         _REPO.parent / "PropORACLE_main_cp" / "data" / "reports" / f"goblin70_tickets_{d}.json",
     ]
@@ -111,7 +113,7 @@ def save_session_slip(
 def build_seeded_ledger(slate_date: str) -> SlateExposureLedger:
     """Ledger seeded from published dual card + same-day manual session slips."""
     published = load_published_tickets(slate_date)
-    seeded = trim_payload_slate_exposure(dict(published), include_goblin70=True)
+    seeded = trim_payload_slate_exposure(dict(published), include_goblin100=True)
     ledger = SlateExposureLedger()
     for g in seeded.get("groups") or []:
         for t in g.get("tickets") or []:

@@ -173,20 +173,20 @@ def run(*, base: str, alert: bool) -> dict:
         out["max_age_hours"] = limit
         if age_h > limit:
             problems.append(f"served card generated {age_h:.1f}h ago (limit {limit:.0f}h at this hour) - publish windows are not landing")
-    # Dual card = Goblin-70 groups first, mixer under. The `mode` tag alone is not proof: the
-    # 2026-10-25 01:22 card said goblin70+graded_main and carried NFL mixer groups only
-    # (NBA step4 died, combined + Goblin-70 were skipped, a bypass path pushed the stale file).
+    # Dual card = Goblin-100 groups first, mixer under. The `mode` tag alone is not proof: the
+    # 2026-10-25 01:22 card said goblin100+graded_main and carried NFL mixer groups only
+    # (NBA step4 died, combined + Goblin-100 were skipped, a bypass path pushed the stale file).
     names = [str(g.get("group_name") or "") for g in groups if isinstance(g, dict)]
-    has_g70 = any(("Goblin-70" in n) or ("YOLO Goblin" in n) for n in names)
-    has_mixer = any(not (("Goblin-70" in n) or ("YOLO Goblin" in n)) for n in names)
-    out["served_has_goblin70"] = has_g70
+    has_g100 = any(("Goblin-100" in n) or ("YOLO Goblin" in n) for n in names)
+    has_mixer = any(not (("Goblin-100" in n) or ("YOLO Goblin" in n)) for n in names)
+    out["served_has_goblin100"] = has_g100
     out["served_has_mixer"] = has_mixer
-    if "goblin70+graded_main" not in mode:
+    if "goblin100+graded_main" not in mode:
         out["warnings"].append(f"served mode is {mode!r}, not the dual card")
     if not groups:
         problems.append("served card has no groups")
-    elif not has_g70:
-        problems.append("served card has no Goblin-70 groups (mixer-only) - Goblin-70 build did not land")
+    elif not has_g100:
+        problems.append("served card has no Goblin-100 groups (mixer-only) - Goblin-100 build did not land")
 
     origin = _origin_main_card()
     if origin:

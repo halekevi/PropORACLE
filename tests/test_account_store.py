@@ -25,13 +25,13 @@ def test_create_login_prefs_placed(tmp_path, monkeypatch):
         store.create_user("a@b.com", "password123")
 
     updated = store.update_prefs(
-        user["id"], default_stake=25.0, preferred_groups=["Goblin-70", "WNBA", ""]
+        user["id"], default_stake=25.0, preferred_groups=["Goblin-100", "WNBA", ""]
     )
     assert updated["default_stake"] == 25.0
-    assert updated["preferred_groups"] == ["Goblin-70", "WNBA"]
+    assert updated["preferred_groups"] == ["Goblin-100", "WNBA"]
 
     fp = "aja wilson|points|22.5|OVER;jackie young|assists|5.5|OVER"
-    snap = {"group_name": "Goblin-70 Power 3", "n_correct": {"3": 2.0}, "stake": 25.0}
+    snap = {"group_name": "Goblin-100 Power 3", "n_correct": {"3": 2.0}, "stake": 25.0}
     store.set_placed(user["id"], "2026-08-27", fp, True, stake=25.0, snapshot=snap)
     assert store.list_placed(user["id"], "2026-08-27") == [fp]
     placed_rows = store.list_placed_rows(user["id"])

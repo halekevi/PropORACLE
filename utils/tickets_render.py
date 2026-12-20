@@ -1002,22 +1002,27 @@ _TICKET_GROUP_SPORT_SORT_ORDER: dict[str, int] = {
 }
 
 
-def _group_is_goblin70(group: dict | None, group_name: str = "") -> bool:
+def _group_is_goblin100(group: dict | None, group_name: str = "") -> bool:
     """True for the 70% Goblin card (plus NFL Power fill from that builder)."""
     name = str(group_name or (group or {}).get("group_name") or "")
-    if "Goblin-70" in name or "GOBLIN-70" in name.upper():
+    name_u = name.upper()
+    if "GOBLIN-100" in name_u or "GOBLIN-70" in name_u:
         return True
-    if name.upper().startswith("NFL POWER"):
+    if name_u.startswith("NFL POWER"):
         return True
     for t in (group or {}).get("tickets") or []:
-        if isinstance(t, dict) and str(t.get("ticket_track") or "").lower() == "goblin70":
+        if isinstance(t, dict) and str(t.get("ticket_track") or "").lower() in {"goblin100", "goblin70"}:
             return True
     return False
 
 
+def _display_group_name(group_name: str) -> str:
+    return str(group_name or "").replace("Goblin-70", "Goblin-100").replace("GOBLIN-70", "GOBLIN-100")
+
+
 def _ticket_group_sort_rank(group_name: str) -> int:
     name = (group_name or "").upper()
-    if "GOBLIN-70" in name:
+    if "GOBLIN-100" in name or "GOBLIN-70" in name:
         return -300
     if name.startswith("NFL POWER"):
         return -250
@@ -1997,12 +2002,13 @@ def render_tickets_body_html(
         rec_cls = d_ev if d_ev in ("strong", "ok", "marginal", "low", "skip") else "skip"
         d_plat = _ticket_group_platforms_attr(group)
         d_n_legs = int(n_legs) if n_legs else _ticket_group_leg_count(group_name)
-        d_track = "goblin70" if _group_is_goblin70(group, group_name) else ""
+        d_track = "goblin100" if _group_is_goblin100(group, group_name) else ""
+        display_name = _display_group_name(group_name)
 
         parts.append(f'''
-<div class="ticket-group-section collapsed group-rec-{_h(rec_cls)}" data-sport="{_h(d_sport)}" data-type="{_h(d_type)}" data-pick="{_h(d_pick)}" data-ev="{_h(d_ev)}" data-ev-score="{_fmt(d_ev_score, 4)}" data-p-win="{_fmt(d_p_win_score, 6)}" data-hit-score="{_fmt(d_hit_score, 4)}" data-payout-confidence="{_fmt(d_pc, 2)}" data-payout-rate="{_fmt(d_pay_rate, 4)}" data-n-legs="{d_n_legs}" data-original-index="{d_oi}" data-platforms="{_h(d_plat)}" data-group-name="{_h(group_name)}" data-track="{_h(d_track)}">
+<div class="ticket-group-section collapsed group-rec-{_h(rec_cls)}" data-sport="{_h(d_sport)}" data-type="{_h(d_type)}" data-pick="{_h(d_pick)}" data-ev="{_h(d_ev)}" data-ev-score="{_fmt(d_ev_score, 4)}" data-p-win="{_fmt(d_p_win_score, 6)}" data-hit-score="{_fmt(d_hit_score, 4)}" data-payout-confidence="{_fmt(d_pc, 2)}" data-payout-rate="{_fmt(d_pay_rate, 4)}" data-n-legs="{d_n_legs}" data-original-index="{d_oi}" data-platforms="{_h(d_plat)}" data-group-name="{_h(display_name)}" data-track="{_h(d_track)}">
   <div class="ticket-group-header collapsible-header" role="button" tabindex="0" aria-expanded="false">
-    <span class="group-title" style="color:{accent};">{_h(group_name)}</span>
+    <span class="group-title" style="color:{accent};">{_h(display_name)}</span>
     <span class="group-meta">{group_meta_html}</span>
     {ev_badge_html}
     <button type="button" class="ticket-copy-btn ticket-copy-btn--group" data-copy="group" title="Copy every slip in this group to paste while building on PrizePicks">Copy group</button>
@@ -2081,13 +2087,13 @@ def render_tickets_body_html(
                 ev_cls = _payout_ev_class(rec_s)
                 pre = _payout_rec_prefix(rec_s)
                 hdr_brackets = f'''
-        <span class="ticket-hdr-bracket">[{_h(group_name)}]</span>
+        <span class="ticket-hdr-bracket">[{_h(display_name)}]</span>
         <span class="payout-rec-badge {ev_cls}">[{_h(pre)} {_h(rec_s)} — EV {_fmt(display_ev, 2)}]</span>
         {_board_payout_badge_html(board_pay_x, board_pay_src, captured_at=board_captured_at)}
         <span class="{sig_cls}" title="Empirical EV tier (fallback to modeled EV when payout block is missing)">{sig_lbl}</span>'''
             if not hdr_brackets:
                 hdr_brackets = (
-                    f'<span class="ticket-hdr-bracket">[{_h(group_name)}]</span>'
+                    f'<span class="ticket-hdr-bracket">[{_h(display_name)}]</span>'
                     f'<span class="{sig_cls}">{sig_lbl}</span>'
                 )
 
@@ -2115,7 +2121,7 @@ def render_tickets_body_html(
             fp = _ticket_fingerprint(legs)
 
             parts.append(f'''
-<div class="ticket" style="border-left:4px solid {accent};" data-group-name="{_h(group_name)}" data-ticket-no="{_h(ticket_no)}" data-fp="{_h(fp)}" data-payout-rate="{_fmt(_safe_positive_float(kpi_payout) or 0.0, 4)}">
+<div class="ticket" style="border-left:4px solid {accent};" data-group-name="{_h(display_name)}" data-ticket-no="{_h(ticket_no)}" data-fp="{_h(fp)}" data-payout-rate="{_fmt(_safe_positive_float(kpi_payout) or 0.0, 4)}">
   <div class="ticket-body">
       <div class="ticket-hdr">
         <span class="ticket-no">#{_h(ticket_no)}</span>
@@ -2362,11 +2368,11 @@ def render_tickets_body_html(
   var sortMode = 'ev_desc';
   var hideSkip = true;
 
-  function isGoblin70(group){
+  function isGoblin100(group){
     var track = (group.getAttribute('data-track') || '').toLowerCase();
-    if(track === 'goblin70') return true;
+    if(track === 'goblin100' || track === 'goblin70') return true;
     var name = (group.getAttribute('data-group-name') || '').toLowerCase();
-    return name.indexOf('goblin-70') >= 0 || name.indexOf('nfl power') === 0;
+    return name.indexOf('goblin-100') >= 0 || name.indexOf('goblin-70') >= 0 || name.indexOf('nfl power') === 0;
   }
 
   function parseNum(el, attr){
@@ -2385,13 +2391,13 @@ def render_tickets_body_html(
       return;
     }
 
-    var g70 = [];
+    var g100 = [];
     var rest = [];
     groups.forEach(function(g){
-      if(isGoblin70(g)) g70.push(g);
+      if(isGoblin100(g)) g100.push(g);
       else rest.push(g);
     });
-    g70.sort(function(a,b){
+    g100.sort(function(a,b){
       return parseNum(a, 'data-original-index') - parseNum(b, 'data-original-index');
     });
     function sortRest(mode){
@@ -2429,7 +2435,7 @@ def render_tickets_body_html(
     }
     sortRest(sortMode);
     groups.length = 0;
-    g70.concat(rest).forEach(function(g){ groups.push(g); });
+    g100.concat(rest).forEach(function(g){ groups.push(g); });
   }
 
   function sortTicketsInGroup(group){
@@ -2449,7 +2455,7 @@ def render_tickets_body_html(
     if(filter === 'all') return true;
     if(filter === 'top-payout') return true;
     if(filter === 'mine'){
-      if(isGoblin70(group)) return true;
+      if(isGoblin100(group)) return true;
       var mineName = (group.getAttribute('data-group-name') || '').toLowerCase();
       if(mineName.indexOf('manual') >= 0 || mineName.indexOf('my slip') >= 0) return true;
       var prefs = (window.__ACCOUNT_PREFERRED_GROUPS || []);

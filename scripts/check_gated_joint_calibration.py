@@ -2,7 +2,7 @@
 """Compare gated-ticket joint hit rates to graded results, and quote ROI to scrape ROI.
 
 The +9.8% Goblin ROI is the gated-construction rollup. This script grades the
-same Goblin-70 archives and does not write grade_history.
+same Goblin-100 archives and does not write grade_history.
 """
 from __future__ import annotations
 
@@ -16,15 +16,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
 import build_ticket_eval as te  # noqa: E402
-from build_goblin70_tickets import fold_name  # noqa: E402
+from build_goblin100_tickets import fold_name  # noqa: E402
 from report_gated_construction_efficiency import (  # noqa: E402
-    discover_g70_archives,
-    payload_from_g70,
+    discover_g100_archives,
+    payload_from_g100,
 )
 from utils.category_hit_rate import load_category_hr_index, lookup_category_hr  # noqa: E402
 from utils.gated_construction_tracks import GATED_GOBLIN, construction_track  # noqa: E402
 from utils.player_prob_shrinkage import shrink_prob_toward_baseline  # noqa: E402
-from utils.ticket_70_pool import P_GOBLIN_L5EQ5  # noqa: E402
+from utils.ticket_100_pool import P_GOBLIN_L5EQ5  # noqa: E402
 from utils.ticket_ev_build import GATE_SHRINK_K, _parent_hr, attach_leg_p  # noqa: E402
 from utils.ticket_keep_registry import rule_for  # noqa: E402
 
@@ -203,7 +203,7 @@ def _void_reasons(rows: list[dict]) -> None:
 def _fit_gate_forward(forward_legs: list[dict]) -> None:
     """Gate-cell hit rate on graded props before Aug 26, scored on the later slips."""
     from utils.pp_vegas_gap import is_grading_suspect
-    from utils.ticket_70_pool import canon_prop, norm_sport, ticket_gate_passes
+    from utils.ticket_100_pool import canon_prop, norm_sport, ticket_gate_passes
 
     cut = "2026-08-26"
     templates = ROOT / "ui_runner" / "templates"
@@ -395,11 +395,11 @@ def _print_buckets(title: str, rows: list[dict], key: str) -> None:
 def main() -> int:
     index = load_category_hr_index()
     scrapes = _load_scrapes()
-    archives = discover_g70_archives(start=None, end=None)
+    archives = discover_g100_archives(start=None, end=None)
     rows: list[dict] = []
     floor_legs = gate_legs = 0
     for date_s, path in archives:
-        payload = payload_from_g70(path, date_s)
+        payload = payload_from_g100(path, date_s)
         graded_merge_dates, _ = te.resolve_ticket_eval_graded_merge_dates(date_s, payload, [])
         if date_s not in graded_merge_dates:
             graded_merge_dates = [date_s] + list(graded_merge_dates)

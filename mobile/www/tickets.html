@@ -2400,11 +2400,11 @@
   var sortMode = 'ev_desc';
   var hideSkip = true;
 
-  function isGoblin70(group){
+  function isGoblin100(group){
     var track = (group.getAttribute('data-track') || '').toLowerCase();
-    if(track === 'goblin70') return true;
+    if(track === 'goblin100' || track === 'goblin70') return true;
     var name = (group.getAttribute('data-group-name') || '').toLowerCase();
-    return name.indexOf('goblin-70') >= 0 || name.indexOf('nfl power') === 0;
+    return name.indexOf('goblin-100') >= 0 || name.indexOf('goblin-70') >= 0 || name.indexOf('nfl power') === 0;
   }
 
   function parseNum(el, attr){
@@ -2423,13 +2423,13 @@
       return;
     }
 
-    var g70 = [];
+    var g100 = [];
     var rest = [];
     groups.forEach(function(g){
-      if(isGoblin70(g)) g70.push(g);
+      if(isGoblin100(g)) g100.push(g);
       else rest.push(g);
     });
-    g70.sort(function(a,b){
+    g100.sort(function(a,b){
       return parseNum(a, 'data-original-index') - parseNum(b, 'data-original-index');
     });
     function sortRest(mode){
@@ -2467,7 +2467,7 @@
     }
     sortRest(sortMode);
     groups.length = 0;
-    g70.concat(rest).forEach(function(g){ groups.push(g); });
+    g100.concat(rest).forEach(function(g){ groups.push(g); });
   }
 
   function sortTicketsInGroup(group){
@@ -2487,7 +2487,7 @@
     if(filter === 'all') return true;
     if(filter === 'top-payout') return true;
     if(filter === 'mine'){
-      if(isGoblin70(group)) return true;
+      if(isGoblin100(group)) return true;
       var mineName = (group.getAttribute('data-group-name') || '').toLowerCase();
       if(mineName.indexOf('manual') >= 0 || mineName.indexOf('my slip') >= 0) return true;
       var prefs = (window.__ACCOUNT_PREFERRED_GROUPS || []);

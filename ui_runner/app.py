@@ -74,7 +74,7 @@ from utils.income_sport_breakdown import (
     refresh_cache as refresh_income_sport_breakdown_cache,
 )
 from utils.income_summary import load_income_summary, write_income_summary
-from utils.income_tracks import G70_START, is_card_track
+from utils.income_tracks import G100_START, is_card_track
 from utils.proporacle_data_root import (
     grade_history_read_paths,
     load_best_grade_history_runs,
@@ -2363,8 +2363,8 @@ def api_uniform_tickets_for_date(date_str: str):
 @app.get("/tickets")
 def page_tickets():
     """
-    Today's built ticket slips from tickets_latest.json (Goblin-70 groups first,
-    graded-main mixer under). Writer: build_goblin70_tickets.py --write-web after
+    Today's built ticket slips from tickets_latest.json (Goblin-100 groups first,
+    graded-main mixer under). Writer: build_goblin100_tickets.py --write-web after
     combined_slate_tickets.py. Render: utils.tickets_render (not the mixer).
     Live site reads origin/main, not this checkout.
 
@@ -8042,7 +8042,7 @@ def _income_summary_from_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "streak": _current_streak_label(rows),
         "date_min": min(dates) if dates else None,
         "date_max": max(dates) if dates else None,
-        "g70_start": G70_START,
+        "g100_start": G100_START,
     }
 
 
@@ -8265,7 +8265,7 @@ def _income_page_summary_from_file() -> tuple[dict[str, Any], list[dict[str, Any
                 "streak": "—",
                 "date_min": None,
                 "date_max": None,
-                "g70_start": G70_START,
+                "g100_start": G100_START,
                 "built_at": None,
             },
             [],
@@ -8286,7 +8286,7 @@ def _income_page_summary_from_file() -> tuple[dict[str, Any], list[dict[str, Any
         "streak": "—",
         "date_min": head.get("date_min"),
         "date_max": head.get("date_max"),
-        "g70_start": bundle.get("g70_start") or G70_START,
+        "g100_start": bundle.get("g100_start") or G100_START,
         "built_at": bundle.get("built_at"),
     }
     # Newest-first for the table (same shape the template/JS already expect).

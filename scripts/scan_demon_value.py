@@ -14,7 +14,7 @@ only Demon OVER rows whose exact-line Wilson low can possibly alert
 current minutes >= 0.85 × last season. Do not scrape thousands.
 
 Adds picks, reads payout, clears the slip. Never presses Submit.
-Does not write /tickets. Demons stay off Goblin-70 and the mixer.
+Does not write /tickets. Demons stay off Goblin-100 and the mixer.
 """
 from __future__ import annotations
 

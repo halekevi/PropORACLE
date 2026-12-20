@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Pre-publish tree check for the live checkout.
 
-Why: on 2026-10-20 a half-landed edit to ``scripts/build_goblin70_tickets.py`` imported
-``utils.postseason_slate`` (never committed). Every Goblin-70 build then died with
+Why: on 2026-10-20 a half-landed edit to ``scripts/build_goblin100_tickets.py`` imported
+``utils.postseason_slate`` (never committed). Every Goblin-100 build then died with
 ModuleNotFoundError and seven publishes failed with only a line in a log nobody read.
 
 The live checkout is *always* dirty with data files and unrelated WIP, so a blanket
 "git status must be clean" would block every publish. This checks only the code the
-publish path actually runs: the transitive local-import closure of the Goblin-70 builder
+publish path actually runs: the transitive local-import closure of the Goblin-100 builder
 and the live-publish guard. It fails when any file in that closure is
 
   * modified / staged / untracked (code that differs from what main will run), or
@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 ENTRY_POINTS = (
-    "scripts/build_goblin70_tickets.py",
+    "scripts/build_goblin100_tickets.py",
     "scripts/assert_live_publish.py",
     "scripts/check_publish_tree.py",
 )
@@ -40,7 +40,7 @@ SCHEDULED_PS1 = (
     "scripts/run_daily_5am.ps1",
     "scripts/run_daily_8am.ps1",
     "scripts/run_daily_day_ahead.ps1",
-    "scripts/run_g70_keep_scrub.ps1",
+    "scripts/run_g100_keep_scrub.ps1",
     "scripts/run_grader_evening.ps1",
     "scripts/run_mlb_day_ahead_fill.ps1",
     "scripts/run_refresh_with_log.ps1",

@@ -15,7 +15,7 @@ from ui_runner.placed_pnl import (
 
 def _power_ticket():
     return {
-        "web_group_name": "X-Sport Goblin-70 Power 3",
+        "web_group_name": "X-Sport Goblin-100 Power 3",
         "power_payout": 2.0,
         "display_min_x": 2.0,
         "payout": {"n_correct": {"3": 2.0}, "sweep_payout": 99.0, "first_place": 99.0},
@@ -33,7 +33,7 @@ def test_fingerprint_sorts():
 
 
 def test_snapshot_ignores_first_place():
-    snap = snapshot_from_ticket(_power_ticket(), group_name="X-Sport Goblin-70 Power 3", stake=20)
+    snap = snapshot_from_ticket(_power_ticket(), group_name="X-Sport Goblin-100 Power 3", stake=20)
     assert snap["product"] == "Power"
     assert snap["n_correct"] == {"3": 2.0}
     assert 99.0 not in snap["n_correct"].values()
@@ -62,7 +62,7 @@ def test_flex_partial_cash():
         "payout": {"n_correct": {"3": 1.7, "2": 0.5}},
         "legs": _power_ticket()["legs"],
     }
-    snap = snapshot_from_ticket(ticket, group_name="Goblin-70 Flex 3", stake=20)
+    snap = snapshot_from_ticket(ticket, group_name="Goblin-100 Flex 3", stake=20)
     assert snap["product"] == "Flex"
     grades = {
         ("a", "points", "10.50", "OVER"): "HIT",

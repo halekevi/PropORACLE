@@ -2,7 +2,7 @@
   "built_at": "2026-12-18T10:46:31.556180Z",
   "source": "grade_history",
   "stake_per_ticket": 10.0,
-  "g70_start": "2026-08-26",
+  "g100_start": "2026-08-26",
   "defaults": {
     "tab": "card",
     "chart_days": 30,

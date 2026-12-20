@@ -2608,7 +2608,7 @@ def _payload_pool_mode(hdr: dict[str, Any] | None) -> str:
         if fpm:
             return fpm
     mode = str(hdr.get("mode") or "").strip().lower()
-    if mode in ("goblin70", "goblin70+graded_main", "goblin_70"):
+    if mode in ("goblin100", "goblin100+graded_main", "goblin_100"):
         return mode
     return ""
 
@@ -3458,14 +3458,14 @@ def _group_is_core_power_shipped(group_name: str) -> bool:
     )
 
 
-def _group_is_goblin70_shipped(group_name: str) -> bool:
-    """Goblin-70 dual-card groups (+ YOLO), e.g. 'X-Sport Goblin-70 Power 3'."""
+def _group_is_goblin100_shipped(group_name: str) -> bool:
+    """Goblin-100 dual-card groups (+ YOLO), e.g. 'X-Sport Goblin-100 Power 3'."""
     n = str(group_name or "").strip()
     if re.match(r"^YOLO\b", n, re.I):
         return True
     return bool(
         re.match(
-            r"^(?:X-Sport|[A-Za-z0-9]+)\s+Goblin-70\s+(?:Power|Flex)\s+\d+$",
+            r"^(?:X-Sport|[A-Za-z0-9]+)\s+Goblin-100\s+(?:Power|Flex)\s+\d+$",
             n,
             re.I,
         )
@@ -3490,23 +3490,23 @@ def _group_is_allowed(group_name: str, *, pool_mode: str = "") -> bool:
         return True
     if _group_is_strong_recombo(group_name):
         return True
-    # Goblin-70 / Core / OVER-suffixed mixer titles are first-class live cards.
-    if _group_is_goblin70_shipped(group_name) or _group_is_core_power_shipped(group_name):
+    # Goblin-100 / Core / OVER-suffixed mixer titles are first-class live cards.
+    if _group_is_goblin100_shipped(group_name) or _group_is_core_power_shipped(group_name):
         return True
-    if pool_mode in ("goblin70", "goblin70+graded_main", "goblin_70") and _group_is_goblin70_shipped(
+    if pool_mode in ("goblin100", "goblin100+graded_main", "goblin_100") and _group_is_goblin100_shipped(
         group_name
     ):
         return True
     if pool_mode == "high_prob_std_gob" and (
         _group_is_high_prob_main_shipped(group_name)
         or _group_is_core_power_shipped(group_name)
-        or _group_is_goblin70_shipped(group_name)
+        or _group_is_goblin100_shipped(group_name)
     ):
         return True
     if pool_mode in ("goblin_only", "goblin_only_3leg") and (
         _group_is_goblin_only_3leg_shipped(group_name)
         or _group_is_high_prob_main_shipped(group_name)
-        or _group_is_goblin70_shipped(group_name)
+        or _group_is_goblin100_shipped(group_name)
     ):
         return True
     if pool_mode == "standard_only" and _group_is_high_prob_main_shipped(group_name):
@@ -3517,7 +3517,7 @@ def _group_is_allowed(group_name: str, *, pool_mode: str = "") -> bool:
         _group_is_goblin_only_3leg_shipped(group_name)
         or _group_is_high_prob_main_shipped(group_name)
         or _group_is_core_power_shipped(group_name)
-        or _group_is_goblin70_shipped(group_name)
+        or _group_is_goblin100_shipped(group_name)
     ):
         return True
     n = str(group_name or "").strip()
@@ -3915,7 +3915,7 @@ def _build_html(
     all_legs: list[tuple[dict, dict | None, str]] = []
     tickets_flat: list[dict] = []
 
-    from utils.ticket_70_pool import ticket_excluded_from_winrate
+    from utils.ticket_100_pool import ticket_excluded_from_winrate
 
     for g in groups:
         gname = str(g.get("group_name") or "Group")

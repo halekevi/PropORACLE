@@ -12,7 +12,7 @@
    - `scripts/claude_*.py` (one-offs / studies)
    - `scripts/claude_<sport>/` (e.g. `scripts/claude_nfl/`)
    Do not scatter into sport roots or repo root. Fold stragglers into this prefix; do not rename production step1–8.
-5. **Alert watch** — After each change, check for new **missing board** / step8-not-found warnings. Those are the first sign combined/G70 lost a sport board.
+5. **Alert watch** — After each change, check for new **missing board** / step8-not-found warnings. Those are the first sign combined/G100 lost a sport board.
 6. **Small commits** — Tested, small changes only; confirm 4:30 PM / 5 AM (or next window) afterward.
 
 ## Canonical step meaning (all sports)
@@ -29,24 +29,24 @@
 | **7** | Rank / score | `step7_*_ranked.xlsx` |
 | **7b** | Shared edge overlay | same entry path for every sport that uses it |
 | **8** | Direction + clean board | **`step8_<sport>_direction_clean.xlsx`** |
-| **9** | Sport-local tickets (optional) | local only; live card is combined + Goblin-70 |
+| **9** | Sport-local tickets (optional) | local only; live card is combined + Goblin-100 |
 
 Optional lettered steps (4b, 6e, …) are inserts. Core numbers stay 1–8.
 
 ## Output contract (source of truth)
 
-- **Canonical step8 for combined / Goblin-70 / rankers:**  
+- **Canonical step8 for combined / Goblin-100 / rankers:**  
   `outputs/<YYYY-MM-DD>/<sport>/step8_<sport>_direction_clean.xlsx`  
   (or dated filename `step8_<sport>_direction_clean_<date>.xlsx` under that tree).
 - Undated copies under `Sports/<SPORT>/` may remain as **legacy mirrors** until the clean-run week passes.
-- Combined (`scripts/combined_slate_tickets.py`) and Goblin-70 (`scripts/build_goblin70_tickets.py`) must prefer dated outputs. Do not make undated sport-root files the sole input.
+- Combined (`scripts/combined_slate_tickets.py`) and Goblin-100 (`scripts/build_goblin100_tickets.py`) must prefer dated outputs. Do not make undated sport-root files the sole input.
 - **Railway / live paths stay fixed** while the site depends on them (`ui_runner/templates/tickets_latest.json`, publish scripts). Do not relocate those in the same change as sport step moves.
 
 ## Layout (target; migrate slowly)
 
 ```text
 run_pipeline.ps1                 # orchestrator entry
-scripts/                         # cross-sport + claude_* + combined/G70/grader
+scripts/                         # cross-sport + claude_* + combined/G100/grader
 utils/                           # shared libs
 Sports/<SPORT>/scripts/          # sport step1–8 (or scripts/pipeline/ — one style per sport)
 outputs/<date>/<sport>/          # canonical step artifacts
@@ -58,10 +58,10 @@ data/reports/  logs/             # reports + alerts
 - **One sport at a time.** Soccer is the cleanest template when a migration is requested.
 - Never rename step numbers mid-season without updating `run_pipeline.ps1` and every sport runner in the **same** change.
 
-## Combined / Goblin-70
+## Combined / Goblin-100
 
 - One combined engine: `scripts/combined_slate_tickets.py`.
-- One Goblin-70 engine: `scripts/build_goblin70_tickets.py --write-web` (then payout capture + `Publish-LiveSite.ps1`).
+- One Goblin-100 engine: `scripts/build_goblin100_tickets.py --write-web` (then payout capture + `Publish-LiveSite.ps1`).
 - Variant JSON files (`*_goblin_only`, strong recombo, …) are **outputs**, not parallel engines.
 
 ## Safe rollout order

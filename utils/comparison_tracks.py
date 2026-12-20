@@ -21,7 +21,7 @@ from utils.scraped_quote import (  # noqa: F401 — re-export for callers/tests
     is_real_scraped_quote,
     real_scraped_payout_x,
 )
-from utils.ticket_70_pool import directional_l5
+from utils.ticket_100_pool import directional_l5
 from utils.ticket_ev_build import leg_id, score_slip
 
 TRACK_GOBLIN = "gated_goblin"

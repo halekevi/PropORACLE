@@ -54,7 +54,7 @@ SCHEDULED_PS1 = (
 
 ALWAYS_PY = (
     "scripts/combined_slate_tickets.py",
-    "scripts/build_goblin70_tickets.py",
+    "scripts/build_goblin100_tickets.py",
     "scripts/check_publish_tree.py",
     "scripts/check_scheduled_syntax.py",
     "scripts/assert_live_publish.py",

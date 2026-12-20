@@ -3,13 +3,13 @@
 These tracks answer \"are we constructing efficiently?\" They are *not* the
 ungated book catalog. Only slips that already cleared L5=5 + sport keep gates
 belong here. YOLO stays on its own side tracks (``standard_yolo`` /
-``goblin70_yolo``) and is excluded from the gated-construction totals.
+``goblin100_yolo``) and is excluded from the gated-construction totals.
 """
 from __future__ import annotations
 
 from typing import Any
 
-from utils.ticket_70_pool import yolo_ticket_track
+from utils.ticket_100_pool import yolo_ticket_track
 from utils.ticket_ev_build import slip_family
 
 # grade_history track keys for the construction instrument.
@@ -20,14 +20,14 @@ GATED_MIXED = "gated_mixed"
 GATED_CONSTRUCTION_TRACKS = frozenset({GATED_GOBLIN, GATED_STANDARD, GATED_MIXED})
 
 # Side tracks that measure the off-Income YOLO packs the same way.
-YOLO_SIDE_TRACKS = frozenset({"standard_yolo", "goblin70_yolo"})
+YOLO_SIDE_TRACKS = frozenset({"standard_yolo", "goblin100_yolo", "goblin70_yolo"})
 
 TRACK_LABELS: dict[str, str] = {
     GATED_GOBLIN: "Gated Goblin-only (L5=5 keep)",
     GATED_STANDARD: "Gated Standard-only (L5=5 keep)",
     GATED_MIXED: "Gated Mixed Goblin+Standard (L5=5 keep)",
     "standard_yolo": "Standard YOLO (off card)",
-    "goblin70_yolo": "Goblin-70 YOLO (off card)",
+    "goblin100_yolo": "Goblin-100 YOLO (off card)",
 }
 
 
@@ -51,7 +51,7 @@ def _family_from_legs(legs: list[Any]) -> str:
 
 def _family_from_track(track: str) -> str:
     t = str(track or "").strip().lower()
-    if t in {"goblin70", "goblin", GATED_GOBLIN}:
+    if t in {"goblin100", "goblin70", "goblin", GATED_GOBLIN}:
         return "goblin"
     if t in {"standard_ev", "standard", GATED_STANDARD}:
         return "standard"
@@ -64,7 +64,7 @@ def construction_family(t: dict[str, Any], group_name: str = "") -> str | None:
     """Return ``goblin`` / ``standard`` / ``mix`` for a keep-gated card slip.
 
     Returns ``None`` for YOLO, Demons, NFLP-only packs, or slips we cannot
-    classify. Mixer / graded_main leftovers without a Goblin-70 family are
+    classify. Mixer / graded_main leftovers without a Goblin-100 family are
     also ``None`` — this instrument only prices the keep-gate EV card.
     """
     if yolo_ticket_track(t, group_name) is not None:
@@ -79,9 +79,9 @@ def construction_family(t: dict[str, Any], group_name: str = "") -> str | None:
     if from_track:
         return from_track
 
-    # Only infer from legs when the slip already claims a G70 / EV track.
+    # Only infer from legs when the slip already claims a G100 / EV track.
     if track in {
-        "goblin70",
+        "goblin100",
         "standard_ev",
         "mixed_ev",
         GATED_GOBLIN,
@@ -108,7 +108,7 @@ def construction_family(t: dict[str, Any], group_name: str = "") -> str | None:
         or t.get("_group_name")
         or ""
     ).upper()
-    if "GOBLIN-70" in name or "GOBLIN 70" in name:
+    if "GOBLIN-100" in name or "GOBLIN 70" in name:
         if "MIX" in name:
             return "mix"
         if "STANDARD" in name:

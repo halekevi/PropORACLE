@@ -22,7 +22,7 @@ from flask import (
 account_bp = Blueprint("account", __name__)
 
 _GROUP_CHOICES = (
-    "Goblin-70",
+    "Goblin-100",
     "WNBA",
     "MLB",
     "Soccer",
@@ -154,7 +154,10 @@ def _pnl_for_user(user: dict | None):
 
 def _account_page(*, error: str = "", message: str = "", status: int = 200):
     user = _load_user() if accounts_enabled() else None
-    chosen = list((user or {}).get("preferred_groups") or [])
+    chosen = [
+        "Goblin-100" if g == "Goblin-70" else g
+        for g in list((user or {}).get("preferred_groups") or [])
+    ]
     extra_groups = [g for g in chosen if g not in _GROUP_CHOICES]
     html = render_template(
         "account.html",
@@ -272,7 +275,11 @@ def page_account_post():
                 return redirect(
                     url_for("account.page_account", err="Stake must be a number between 0 and 10000.")
                 )
-        groups = [g for g in request.form.getlist("preferred_groups") if g.strip()]
+        groups = [
+            "Goblin-100" if g.strip() == "Goblin-70" else g.strip()
+            for g in request.form.getlist("preferred_groups")
+            if g.strip()
+        ]
         extra = str(request.form.get("preferred_extra") or "")
         for part in extra.split(","):
             tok = part.strip()

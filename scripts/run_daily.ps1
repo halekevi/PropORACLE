@@ -6,13 +6,13 @@
 .NOTES
   Order: (A1) Refresh historical game logs → (A) Grader for yesterday → (A1b) build_ticket_eval for yesterday → (A1b-sync) grade_history → templates → (A1c) optional CLV Excel columns → (A2) consistency
          → (B) Archive outputs\<yesterday>\ step8 copies → (C0) fetch game lines → (C0b) rolling NBA 1Q/2Q DB sync
-         → (D) combined_slate (-SkipLivePayoutCapture) → (D-G70) Goblin-70 dual card
+         → (D) combined_slate (-SkipLivePayoutCapture) → (D-G100) Goblin-100 dual card
          → (D-ME) matchup edge → (D-MOBILE) → (E) git commit/push → (E1) optional payout hand CSV
          → (D-payout) live CDP on dual card (AFTER publish so tickets go live first; updates write-back)
          → (F) optional night poll of historical actuals.
          Board floors require exact per-ticket live_cdp (peer SG-Δ rate cards off by default).
          STEP D-payout: after STEP E; first scrape of the day is full Force; later windows re-scrape
-         missing live_cdp + tickets whose lines/types moved. 9PM day-ahead scrapes after its G70 rebuild.
+         missing live_cdp + tickets whose lines/types moved. 9PM day-ahead scrapes after its G100 rebuild.
          Every cadence window (9PM / 1AM / 8AM / 9AM / 9:45 / 10:30 / 1PM / 4:30) writes scrape logs.
          A1 + grader run at Grader 3AM (run_grader_evening.ps1); 9PM is initial fetch + live publish for tomorrow; Daily 1AM is update + payout CDP.
          Disk preflight logs to run_daily_<date>.log first and only aborts if C: AND the repo drive are both critical.
@@ -1732,7 +1732,7 @@ if ($script:PipelineFailed) {
                 Write-Log "STEP D - Combined slate: OK"
             }
             # Combined can race / load a thinner Sports/NBA copy than dated step8.
-            # Force NBA section back to full step1 team coverage before G70/publish.
+            # Force NBA section back to full step1 team coverage before G100/publish.
             $nbaSlatePub = Join-Path $Root "scripts\_publish_nba_slate_only.py"
             if (Test-Path -LiteralPath $nbaSlatePub) {
                 Write-Log "STEP D-NBA slate coverage: START"
@@ -1779,41 +1779,41 @@ if (Test-Path $d2xScript) {
 }
 
 # =============================================================================
-# STEP D-G70 -- Goblin-70 + graded-main dual card (before publish)
+# STEP D-G100 -- Goblin-100 + graded-main dual card (before publish)
 # Live /tickets must never ship mixer-only after a combined rebuild.
 # Payout CDP (after STEP E) scrapes this dual card; later windows re-scrape
 # missing live_cdp and slips whose lines/types moved.
 # =============================================================================
 if ($script:PipelineFailed) {
-    Write-Log "STEP D-G70 - Goblin-70 dual card: SKIPPED (pipeline failed)"
+    Write-Log "STEP D-G100 - Goblin-100 dual card: SKIPPED (pipeline failed)"
 }
 else {
-    $goblin70Script = Join-Path $Root "scripts\build_goblin70_tickets.py"
-    if (Test-Path -LiteralPath $goblin70Script) {
-        Write-Log "STEP D-G70 - Goblin-70 dual card: START"
+    $goblin100Script = Join-Path $Root "scripts\build_goblin100_tickets.py"
+    if (Test-Path -LiteralPath $goblin100Script) {
+        Write-Log "STEP D-G100 - Goblin-100 dual card: START"
         try {
-            & py -3.14 -X utf8 $goblin70Script --date $Today --write-web
+            & py -3.14 -X utf8 $goblin100Script --date $Today --write-web
             if ($LASTEXITCODE -ne 0) {
-                Write-Warning "Goblin-70 dual card failed (non-fatal, exit $LASTEXITCODE)"
-                Write-Log "STEP D-G70 - Goblin-70 dual card: WARN (py exit $LASTEXITCODE)"
+                Write-Warning "Goblin-100 dual card failed (non-fatal, exit $LASTEXITCODE)"
+                Write-Log "STEP D-G100 - Goblin-100 dual card: WARN (py exit $LASTEXITCODE)"
             }
             else {
-                Write-Log "STEP D-G70 - Goblin-70 dual card: OK"
+                Write-Log "STEP D-G100 - Goblin-100 dual card: OK"
             }
         }
         catch {
-            Write-Warning "Goblin-70 dual card error: $($_.Exception.Message)"
-            Write-Log "STEP D-G70 - Goblin-70 dual card: WARN ($($_.Exception.Message))"
+            Write-Warning "Goblin-100 dual card error: $($_.Exception.Message)"
+            Write-Log "STEP D-G100 - Goblin-100 dual card: WARN ($($_.Exception.Message))"
         }
     }
     else {
-        Write-Log "STEP D-G70 - Goblin-70 dual card: SKIP (build_goblin70_tickets.py missing)"
+        Write-Log "STEP D-G100 - Goblin-100 dual card: SKIP (build_goblin100_tickets.py missing)"
     }
 }
 
 # =============================================================================
 # STEP D-payout -- deferred until AFTER STEP E publish (tickets live first).
-# Scrapes the dual card from D-G70. Mid-day refreshes re-scrape on line moves /
+# Scrapes the dual card from D-G100. Mid-day refreshes re-scrape on line moves /
 # missing live_cdp. 5AM may use -SkipLivePayout when a parent owns CDP.
 # =============================================================================
 Write-Log "STEP D-payout - deferred until after STEP E (publish-first; scrape dual card)"

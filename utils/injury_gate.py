@@ -277,7 +277,7 @@ def is_injury_out(row_or_raw: object) -> bool:
     """Hard ticket / list drop: player cannot play.
 
     Uses the row's injury columns first; if blank, falls back to
-    ``data/injuries/injuries_latest.csv`` so Goblin-70 / mixer still drop
+    ``data/injuries/injuries_latest.csv`` so Goblin-100 / mixer still drop
     OUT when step8 was built before the injury collect.
     """
     if normalize_inj_status(row_or_raw) == "OUT":

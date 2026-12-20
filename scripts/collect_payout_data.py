@@ -3243,7 +3243,7 @@ def sync_tickets_json_mirrors(
         if not path.parent.is_dir():
             continue
         # Only overwrite same-date live files (or empty/missing).
-        # Never replace the Goblin-70 playable card with graded_main CDP write-back.
+        # Never replace the Goblin-100 playable card with graded_main CDP write-back.
         try:
             if path.is_file():
                 existing = json.loads(path.read_text(encoding="utf-8"))
@@ -3254,8 +3254,9 @@ def sync_tickets_json_mirrors(
                     existing.get("ticket_track") or existing.get("mode") or ""
                 ).lower()
                 in_track = str(data.get("ticket_track") or data.get("mode") or "").lower()
-                if ex_track == "goblin70" and in_track != "goblin70":
-                    print(f"[PAYOUT] skip mirror {path.name} (live card is goblin70)")
+                g100_tracks = {"goblin100", "goblin70", "goblin100+graded_main", "goblin70+graded_main"}
+                if ex_track in g100_tracks and in_track not in g100_tracks:
+                    print(f"[PAYOUT] skip mirror {path.name} (live card is goblin100)")
                     continue
             path.write_text(body, encoding="utf-8")
             print(f"[PAYOUT] mirrored -> {path}")

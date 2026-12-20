@@ -19,7 +19,7 @@ _KEEP_GROUP_HINTS = (
     "strong",
     "main",
     "goblin",
-    "g70",
+    "g100",
     "power",
     "flex",
     "mixer",
@@ -82,7 +82,7 @@ def classify_slip(slip: dict[str, Any], *, seen_fps: set[str] | None = None) -> 
     # Always keep Ladder Fill / probe quotes and STRONG/MAIN builders.
     if slip.get("ladder_fill") or slip.get("probe") == "ladder_fill" or "ladder" in gl:
         return TrimDecision("keep", "ladder_fill", tid, group, fp)
-    if slip.get("strong_builder") or slip.get("slip_type") in {"strong", "main", "g70"}:
+    if slip.get("strong_builder") or slip.get("slip_type") in {"strong", "main", "g100"}:
         return TrimDecision("keep", "tracked_ticket", tid, group, fp)
     if any(h in gl for h in _KEEP_GROUP_HINTS) and not any(h in gl for h in _SKIP_GROUP_HINTS):
         # First occurrence of a keep-ish group wins; later exact dupes can skip.

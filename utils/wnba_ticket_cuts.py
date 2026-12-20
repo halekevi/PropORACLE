@@ -1,4 +1,4 @@
-"""WNBA Goblin-70 line cuts: Rebounds 3.5+ skip D, Assists 2.5 / high-poss fade,
+"""WNBA Goblin-100 line cuts: Rebounds 3.5+ skip D, Assists 2.5 / high-poss fade,
 Fantasy off (all sports), Points/Rebounds/Pts+Reb/Pts+Ast season-avg cover,
 3PM vol observe."""
 from __future__ import annotations
@@ -22,7 +22,7 @@ from utils.player_name_utils import normalize_player_name  # noqa: E402
 CACHE = _ROOT / "Sports" / "WNBA" / "wnba_espn_cache.csv"
 ASSISTS_HIGH_POSS = 18.0
 # Season avg >= line+cover_unit. A-only drag is on these four; Assists/3PM/RA
-# invert or go flat, so they stay on plain G70 (same scoping as PRA Off).
+# invert or go flat, so they stay on plain G100 (same scoping as PRA Off).
 AVG_COVER_PROPS = frozenset({"points", "rebounds", "pts+reb", "pts+ast"})
 # box: (date, fga, fta, tov, pts, reb, ast)
 _AVG_COVER_STAT = {

@@ -313,7 +313,7 @@ def synthetic_legs_for_combo(combo_id: str, n_legs: int) -> list[dict[str, Any]]
         _set_goblin(0, 0.90)
     elif cid == "1_goblin_80":
         _set_goblin(0, 0.80)
-    elif cid == "1_goblin_70":
+    elif cid == "1_goblin_100":
         _set_goblin(0, 0.70)
     elif cid == "1_goblin_60":
         _set_goblin(0, 0.60)

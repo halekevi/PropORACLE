@@ -1,4 +1,4 @@
-"""Goblin-70 ticket pool and /tickets publish payload."""
+"""Goblin-100 ticket pool and /tickets publish payload."""
 from __future__ import annotations
 
 import sys
@@ -8,12 +8,12 @@ _REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_REPO / "scripts"))
 sys.path.insert(0, str(_REPO))
 
-from build_goblin70_tickets import (  # noqa: E402
+from build_goblin100_tickets import (  # noqa: E402
     playable_tickets,
     to_web_payload,
 )
-from utils.ticket_70_pool import (  # noqa: E402
-    goblin_70_eligible,
+from utils.ticket_100_pool import (  # noqa: E402
+    goblin_100_eligible,
     nflp_std_over_eligible,
     nflp_ticket_eligible,
     standard_ticket_eligible,
@@ -40,16 +40,16 @@ def _gob(**kwargs) -> dict:
 
 
 def test_cover_floor_blocks_wnba_under_2():
-    assert not goblin_70_eligible(_gob(cover=1.1))
+    assert not goblin_100_eligible(_gob(cover=1.1))
     # Cover floor still applies. D is now required except tennis/golf.
-    assert goblin_70_eligible(_gob(prop="Points", cover=4.3, l5_over=5, l10_over=8))
+    assert goblin_100_eligible(_gob(prop="Points", cover=4.3, l5_over=5, l10_over=8))
     # Per-prop units: 3s +0.8 is a real cover; PRA +2.5 is not.
-    assert goblin_70_eligible(_gob(prop="3-PT Made", cover=0.8, l5_over=5, l10_over=8))
-    assert goblin_70_eligible(_gob(prop="FG Attempted", cover=1.2, l5_over=5, l10_over=8))
-    assert not goblin_70_eligible(_gob(prop="Pts+Rebs+Asts", cover=2.5, l5_over=5, l10_over=8))
-    assert not goblin_70_eligible(_gob(cover=4.3, l5_over=5, l10_over=8, **{"def": "Avg"}))
+    assert goblin_100_eligible(_gob(prop="3-PT Made", cover=0.8, l5_over=5, l10_over=8))
+    assert goblin_100_eligible(_gob(prop="FG Attempted", cover=1.2, l5_over=5, l10_over=8))
+    assert not goblin_100_eligible(_gob(prop="Pts+Rebs+Asts", cover=2.5, l5_over=5, l10_over=8))
+    assert not goblin_100_eligible(_gob(cover=4.3, l5_over=5, l10_over=8, **{"def": "Avg"}))
     # MLB counting Goblins can ticket when L5=5+L10>=8+D+cover hold.
-    assert goblin_70_eligible(
+    assert goblin_100_eligible(
         _gob(sport="MLB", prop="Hits", cover=1.5, l5_over=5, l10_over=8, **{"def": "Weak"})
     )
     hitter_k = _gob(
@@ -61,7 +61,7 @@ def test_cover_floor_blocks_wnba_under_2():
         checks={"D": True},
     )
     hitter_k["def"] = "Elite"
-    assert not goblin_70_eligible(hitter_k)
+    assert not goblin_100_eligible(hitter_k)
     hrrbi_ok = _gob(
         sport="MLB",
         prop="Hits+Runs+RBIs",
@@ -71,7 +71,7 @@ def test_cover_floor_blocks_wnba_under_2():
         checks={"D": True},
     )
     hrrbi_ok["def"] = "Weak"
-    assert goblin_70_eligible(hrrbi_ok)
+    assert goblin_100_eligible(hrrbi_ok)
     hrrbi_no_d = _gob(
         sport="MLB",
         prop="Hits+Runs+RBIs",
@@ -81,7 +81,7 @@ def test_cover_floor_blocks_wnba_under_2():
         checks={"D": False},
     )
     hrrbi_no_d["def"] = "Avg"
-    assert not goblin_70_eligible(hrrbi_no_d)
+    assert not goblin_100_eligible(hrrbi_no_d)
 
 
 def test_nflp_ticket_gate():
@@ -128,7 +128,7 @@ def test_tennis_is_l5_only_golf_skips_d():
         **{"def": "Elite"},
     )
     assert ticket_gate_passes(tennis)
-    assert goblin_70_eligible(tennis)
+    assert goblin_100_eligible(tennis)
     golf = _gob(
         sport="GOLF",
         prop="Strokes",
@@ -138,7 +138,7 @@ def test_tennis_is_l5_only_golf_skips_d():
         **{"def": "N/A"},
     )
     assert ticket_gate_passes(golf)
-    assert goblin_70_eligible(golf)
+    assert goblin_100_eligible(golf)
     assert not ticket_gate_passes(dict(golf, l10_over=7))
     cfb = _gob(
         sport="CFB",
@@ -148,8 +148,8 @@ def test_tennis_is_l5_only_golf_skips_d():
         l10_over=8,
         **{"def": "Weak"},
     )
-    assert goblin_70_eligible(cfb)
-    assert not goblin_70_eligible({**cfb, "def": "Avg"})
+    assert goblin_100_eligible(cfb)
+    assert not goblin_100_eligible({**cfb, "def": "Avg"})
     nfl = _gob(
         sport="NFL",
         prop="Receiving Yards",
@@ -159,7 +159,7 @@ def test_tennis_is_l5_only_golf_skips_d():
         **{"def": "Below Avg"},
         league="NFL",
     )
-    assert goblin_70_eligible(nfl)
+    assert goblin_100_eligible(nfl)
     cbb = _gob(
         sport="CBB",
         prop="Points",
@@ -168,7 +168,7 @@ def test_tennis_is_l5_only_golf_skips_d():
         l10_over=8,
         **{"def": "Weak"},
     )
-    assert goblin_70_eligible(cbb)
+    assert goblin_100_eligible(cbb)
 
 
 def test_standard_over_under_use_same_gate():
@@ -206,24 +206,24 @@ def test_standard_over_under_use_same_gate():
         **{"def": "Avg"},
     )
     assert standard_ticket_eligible(tennis_std)
-    assert not goblin_70_eligible(
+    assert not goblin_100_eligible(
         _gob(sport="TENNIS", prop="Aces", cover=3.0, l5_over=5)
     )
-    assert not goblin_70_eligible(
+    assert not goblin_100_eligible(
         _gob(sport="SOCCER", prop="Shots On Target", cover=1.5, l5_over=5)
     )
-    assert not goblin_70_eligible(
+    assert not goblin_100_eligible(
         _gob(sport="MLB", prop="Singles", cover=1.2, l5_over=5)
     )
-    assert not goblin_70_eligible(_gob(pick_type="Demon", cover=4.0))
-    assert not goblin_70_eligible(_gob(pick_type="Standard", cover=4.0))
+    assert not goblin_100_eligible(_gob(pick_type="Demon", cover=4.0))
+    assert not goblin_100_eligible(_gob(pick_type="Standard", cover=4.0))
 
 
 def test_l5_and_mlb_floor():
-    assert not goblin_70_eligible(_gob(l5_over=3, cover=4.0))
-    assert not goblin_70_eligible(_gob(l5_over=4, l10_over=8, cover=4.0))
-    assert not goblin_70_eligible(_gob(l5_over=5, l10_over=7, cover=4.0))
-    assert goblin_70_eligible(
+    assert not goblin_100_eligible(_gob(l5_over=3, cover=4.0))
+    assert not goblin_100_eligible(_gob(l5_over=4, l10_over=8, cover=4.0))
+    assert not goblin_100_eligible(_gob(l5_over=5, l10_over=7, cover=4.0))
+    assert goblin_100_eligible(
         _gob(
             sport="MLB",
             player="MacKenzie Gore",
@@ -233,7 +233,7 @@ def test_l5_and_mlb_floor():
             l10_over=8,
         )
     )
-    assert not goblin_70_eligible(
+    assert not goblin_100_eligible(
         _gob(
             sport="MLB",
             player="MacKenzie Gore",
@@ -249,7 +249,7 @@ def test_web_payload_keeps_standard_gate_and_uses_n_correct():
     payload = {
         "date": "2026-08-26",
         "payout_note": "N-correct / To Win only.",
-        "pool": {"goblin_70": 1},
+        "pool": {"goblin_100": 1},
         "tickets": [
             {
                 "id": "P3-1",
@@ -334,7 +334,7 @@ def test_web_payload_keeps_standard_gate_and_uses_n_correct():
     assert len(playable_tickets(payload)) == 2
     web = to_web_payload(payload)
     assert web["allow_standard"] is True
-    assert web["ticket_track"] == "goblin70"
+    assert web["ticket_track"] == "goblin100"
     slips = [t for g in web["groups"] for t in g["tickets"]]
     assert len(slips) == 2
     slip = next(
@@ -354,14 +354,14 @@ def test_web_payload_keeps_standard_gate_and_uses_n_correct():
 def test_named_wnba_and_nfl_groups_are_playable():
     payload = {
         "date": "2026-08-27",
-        "pool": {"goblin_70": 2, "nflp_goblin": 2},
+        "pool": {"goblin_100": 2, "nflp_goblin": 2},
         "tickets": [
             {
                 "id": "WNB3-1",
                 "family": "goblin",
                 "product": "Power",
                 "n_legs": 2,
-                "web_group": "WNBA Goblin-70 Power 2",
+                "web_group": "WNBA Goblin-100 Power 2",
                 "mean_leg_p": 0.763,
                 "sweep_pct": 58.2,
                 "cash_pct": 58.2,
@@ -427,7 +427,7 @@ def test_named_wnba_and_nfl_groups_are_playable():
     assert len(playable_tickets(payload)) == 2
     web = to_web_payload(payload)
     names = {g["group_name"] for g in web["groups"]}
-    assert "WNBA Goblin-70 Power 2" in names
+    assert "WNBA Goblin-100 Power 2" in names
     assert "NFL Power 2" in names
     sports = {
         leg["sport"]
@@ -440,7 +440,7 @@ def test_named_wnba_and_nfl_groups_are_playable():
 
 
 def test_goblin_power3_n_correct_is_live_2x():
-    from build_goblin70_tickets import PAY, ticket_math
+    from build_goblin100_tickets import PAY, ticket_math
 
     assert PAY[("goblin", 3, "Power")]["n_correct"][3] == 2.0
     math = ticket_math(
@@ -452,8 +452,8 @@ def test_goblin_power3_n_correct_is_live_2x():
     assert abs(math["ev_n_correct"] - (0.763 ** 3) * 2.0) < 0.001
 
 
-def test_goblin70_web_leg_splits_hr_and_ml():
-    from build_goblin70_tickets import _leg_to_web
+def test_goblin100_web_leg_splits_hr_and_ml():
+    from build_goblin100_tickets import _leg_to_web
 
     web = _leg_to_web(
         {
@@ -481,17 +481,17 @@ def test_goblin70_web_leg_splits_hr_and_ml():
     assert web["standard_line"] == 5.5
 
 
-def test_merge_keeps_goblin70_and_graded_main():
-    from build_goblin70_tickets import is_g70_group, merge_web_payload
+def test_merge_keeps_goblin100_and_graded_main():
+    from build_goblin100_tickets import is_g100_group, merge_web_payload
 
-    g70 = {
+    g100 = {
         "date": "2026-08-27",
-        "ticket_track": "goblin70",
-        "mode": "goblin70",
+        "ticket_track": "goblin100",
+        "mode": "goblin100",
         "groups": [
             {
-                "group_name": "X-Sport Goblin-70 Power 3",
-                "tickets": [{"ticket_track": "goblin70", "ticket_id": "g70-1"}],
+                "group_name": "X-Sport Goblin-100 Power 3",
+                "tickets": [{"ticket_track": "goblin100", "ticket_id": "g100-1"}],
             }
         ],
     }
@@ -501,8 +501,8 @@ def test_merge_keeps_goblin70_and_graded_main():
         "filters": {"min_hit_rate": 0.72},
         "groups": [
             {
-                "group_name": "X-Sport Goblin-70 Power 3",
-                "tickets": [{"ticket_track": "goblin70"}],
+                "group_name": "X-Sport Goblin-100 Power 3",
+                "tickets": [{"ticket_track": "goblin100"}],
             },
             {
                 "group_name": "STRONG 3-Leg",
@@ -514,19 +514,19 @@ def test_merge_keeps_goblin70_and_graded_main():
             },
         ],
     }
-    mixer = [g for g in main["groups"] if not is_g70_group(g)]
-    merged = merge_web_payload(g70, main, mixer)
+    mixer = [g for g in main["groups"] if not is_g100_group(g)]
+    merged = merge_web_payload(g100, main, mixer)
     names = [g["group_name"] for g in merged["groups"]]
-    assert names[0] == "X-Sport Goblin-70 Power 3"
+    assert names[0] == "X-Sport Goblin-100 Power 3"
     assert "STRONG 3-Leg" in names
     assert "MLB 2-Leg Goblin OVER" in names
-    assert names.count("X-Sport Goblin-70 Power 3") == 1
-    assert merged["mode"] == "goblin70+graded_main"
-    assert merged["tracks"] == ["goblin70", "graded_main"]
+    assert names.count("X-Sport Goblin-100 Power 3") == 1
+    assert merged["mode"] == "goblin100+graded_main"
+    assert merged["tracks"] == ["goblin100", "graded_main"]
 
 
 def test_union_mixer_keeps_live_core_and_pool_tennis():
-    from build_goblin70_tickets import union_mixer_groups
+    from build_goblin100_tickets import union_mixer_groups
 
     live = [
         {"group_name": "STRONG 3-Leg", "tickets": [{"ticket_id": "s1"}]},
@@ -547,7 +547,7 @@ def test_union_mixer_keeps_live_core_and_pool_tennis():
 
 
 def test_patch_mixer_updates_line_and_keeps_unmatched():
-    from build_goblin70_tickets import patch_mixer_groups
+    from build_goblin100_tickets import patch_mixer_groups
 
     groups = [
         {
@@ -623,7 +623,7 @@ def test_patch_mixer_updates_line_and_keeps_unmatched():
 
 
 def test_patch_mixer_keeps_leg_when_sport_not_fetched():
-    from build_goblin70_tickets import patch_mixer_groups
+    from build_goblin100_tickets import patch_mixer_groups
 
     groups = [
         {

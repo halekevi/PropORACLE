@@ -1053,7 +1053,7 @@ else {
     elseif ((Get-CsvDataRowCount -CsvPath $nflStep1) -gt 0) {
         Copy-Step1Mirror -Source $nflStep1 -MirrorPath (Join-Path $NFLDir "outputs\step1_pp_props_today.csv")
     }
-    # TNF / midweek boards: step1 alone is not enough -- attach L5 before G70.
+    # TNF / midweek boards: step1 alone is not enough -- attach L5 before G100.
     if ((Get-CsvDataRowCount -CsvPath $nflStep1) -gt 0) {
         Invoke-NFLStep8RebuildIfNeeded -Step1Path $nflStep1
     }
@@ -1183,7 +1183,7 @@ else {
     elseif ((Get-CsvDataRowCount -CsvPath $cfbStep1) -gt 0) {
         Copy-Step1Mirror -Source $cfbStep1 -MirrorPath (Join-Path $CFBDir "outputs\step1_cfb.csv")
     }
-    # Daily CFB board: step1 alone looks like "no CFB" in G70 until step8 exists.
+    # Daily CFB board: step1 alone looks like "no CFB" in G100 until step8 exists.
     if ((Get-CsvDataRowCount -CsvPath $cfbStep1) -gt 0) {
         Invoke-CFBStep8RebuildIfNeeded -Step1Path $cfbStep1
     }
@@ -1588,37 +1588,37 @@ if (Test-Path -LiteralPath $logSportPy) {
 }
 
 # Combined / full pipeline may rewrite slate_latest from a thinner Sports copy --
-# force full dated NBA coverage onto the board before G70/publish.
+# force full dated NBA coverage onto the board before G100/publish.
 $nbaPubExit2 = Publish-NbaSlateAfterRebuild -Date $PipeDate
 if ($nbaPubExit2 -ne 0) {
     Write-Host "[LATE_FETCH] HIGH: post-pipeline NBA slate coverage failed (exit $nbaPubExit2)" -ForegroundColor Red
 }
 
-$goblin70 = Join-Path $Root "scripts\build_goblin70_tickets.py"
-if (Test-Path -LiteralPath $goblin70) {
-    Write-LateFetch "Rebuilding Goblin-70 + patching mixer from this fetch..." -Color Cyan
+$goblin100 = Join-Path $Root "scripts\build_goblin100_tickets.py"
+if (Test-Path -LiteralPath $goblin100) {
+    Write-LateFetch "Rebuilding Goblin-100 + patching mixer from this fetch..." -Color Cyan
     $logsDir = Join-Path $Root "logs"
     if (-not (Test-Path -LiteralPath $logsDir)) {
         New-Item -ItemType Directory -Path $logsDir -Force | Out-Null
     }
     $loggedHelper = Join-Path $PSScriptRoot "Invoke-LoggedPwsh.ps1"
     if (-not (Test-Path -LiteralPath $loggedHelper)) { $loggedHelper = Join-Path $Root "scripts\Invoke-LoggedPwsh.ps1" }
-    $g70Log = Join-Path $logsDir ("g70_writeweb_late_fetch_{0}_{1:yyyyMMdd_HHmmss}.log" -f $PipeDate, (Get-Date))
-    $g70Exit = 1
+    $g100Log = Join-Path $logsDir ("g100_writeweb_late_fetch_{0}_{1:yyyyMMdd_HHmmss}.log" -f $PipeDate, (Get-Date))
+    $g100Exit = 1
     try {
         if (Test-Path -LiteralPath $loggedHelper) {
             . $loggedHelper
-            $g70Exit = Invoke-G70WriteWebStandalone -ScriptPath $goblin70 -Date $PipeDate -LogPath $g70Log -WorkingDirectory $Root
+            $g100Exit = Invoke-G100WriteWebStandalone -ScriptPath $goblin100 -Date $PipeDate -LogPath $g100Log -WorkingDirectory $Root
         }
         else {
             Write-Host "[LATE_FETCH] WARN: Invoke-LoggedPwsh.ps1 missing -- falling back to Tee-Object for --write-web" -ForegroundColor Yellow
-            & py -3.14 -u -X utf8 $goblin70 --date $PipeDate --write-web 2>&1 | Tee-Object -FilePath $g70Log
-            $g70Exit = $LASTEXITCODE
-            Write-Host "write-web exit code: $g70Exit"
+            & py -3.14 -u -X utf8 $goblin100 --date $PipeDate --write-web 2>&1 | Tee-Object -FilePath $g100Log
+            $g100Exit = $LASTEXITCODE
+            Write-Host "write-web exit code: $g100Exit"
         }
-        Write-Host "[LATE_FETCH] Goblin-70 dual card exit $g70Exit" -ForegroundColor DarkGray
+        Write-Host "[LATE_FETCH] Goblin-100 dual card exit $g100Exit" -ForegroundColor DarkGray
     } catch {
-        Write-Host "[LATE_FETCH] WARN: Goblin-70 rebuild failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
+        Write-Host "[LATE_FETCH] WARN: Goblin-100 rebuild failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
     }
 }
 }
@@ -1630,7 +1630,7 @@ if ($SkipPayout) {
 elseif (Test-Path -LiteralPath $livePayScript) {
     # New tickets after a line-move rebuild need fresh live_cdp (≥1.5x) or the web
     # filter ships an empty board. Re-scrape all slips on the dual card (Force) so
-    # Goblin-70 + mixer get N-correct floors -- UpdateOnly/missing-only is not enough.
+    # Goblin-100 + mixer get N-correct floors -- UpdateOnly/missing-only is not enough.
     $cdpReady = $false
     try {
         $null = Invoke-RestMethod -Uri "http://127.0.0.1:9222/json/version" -TimeoutSec 2 -ErrorAction Stop

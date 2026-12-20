@@ -61,7 +61,7 @@ SPORT_RULES: dict[str, tuple[str, RuleFn | None]] = {
     "CFB": ("add", lambda r: not cfb_ticket_fade(r)),
     "CFB1H": ("add", lambda r: not cfb_ticket_fade(r)),
     # Default stack. WNBA line cuts (assists, rebounds, PRA, cover) stay in
-    # goblin_70_eligible on top of this.
+    # goblin_100_eligible on top of this.
     "WNBA": ("add", None),
     "WNBA1Q": ("add", None),
     "WNBA1H": ("add", None),

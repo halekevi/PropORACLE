@@ -2,7 +2,7 @@
 
 Working note next to this folder’s `README.md` and `nba_prop_assessment.md`.
 How to judge every PrizePicks NFL face, what is already attached, and what
-is worth building. Nothing here is a keep gate. NFL Goblin-70 stays
+is worth building. Nothing here is a keep gate. NFL Goblin-100 stays
 **shadow / hold**. Pre-registered experiments: Standard UNDER tackles
 (`ml/prereg/nfl_standard_under_2026-10-24.md`) and Demon volume
 (`ml/prereg/nfl_demon_volume_2026-10-25.md`, rush-attempt lead backs and

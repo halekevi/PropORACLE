@@ -1,6 +1,6 @@
 """Shared FanDuel / DraftKings / Underdog ladder schema + history helpers.
 
-Reference tape only — never feed into ticket EV / Goblin-70 gates.
+Reference tape only — never feed into ticket EV / Goblin-100 gates.
 """
 from __future__ import annotations
 

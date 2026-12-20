@@ -223,10 +223,10 @@ from utils.goblin_demon_multiplier import (
     multiplier_summary as gd_multiplier_summary,
 )
 from utils.ticket_diversity import apply_diversity_filter
-from utils.ticket_70_pool import (
+from utils.ticket_100_pool import (
     _is_earned_runs as _t70_is_earned_runs,
     era_half_gate as _t70_era_half_gate,
-    goblin_70_eligible as _t70_goblin_70_eligible,
+    goblin_100_eligible as _t70_goblin_100_eligible,
     hitter_counting_gate as _t70_hitter_counting_gate,
     skip_hitter_counting as _t70_is_hitter_counting,
 )
@@ -2541,7 +2541,7 @@ def apply_payout_patch_to_payload(payload: dict) -> int:
 def seed_live_cdp_from_day_ahead_archive(payload: dict) -> int:
     """
     Re-apply live_cdp floors from outputs/<date>/tickets_day_ahead.json (9PM D-1 archive)
-    onto matching slips that still lack live_cdp after patch apply / G70 rebuild.
+    onto matching slips that still lack live_cdp after patch apply / G100 rebuild.
     """
     if not isinstance(payload, dict):
         return 0
@@ -5457,7 +5457,7 @@ MAIN_STANDARD_OVER_MIN_L10_HITS: float = float(
 MAIN_STANDARD_UNDER_MIN_L10_HITS: float = float(
     os.getenv("PROPORACLE_MAIN_STANDARD_UNDER_MIN_L10_HITS", "8")
 )
-# Mixer / graded-main: directional L5 = 5 for Standard O/U (same as Goblin-70 floor).
+# Mixer / graded-main: directional L5 = 5 for Standard O/U (same as Goblin-100 floor).
 MAIN_STANDARD_OVER_MIN_L5_HITS: float = float(
     os.getenv("PROPORACLE_MAIN_STANDARD_OVER_MIN_L5_HITS", "5")
 )
@@ -6980,7 +6980,7 @@ def _leg_standard_prop_direction_gated(row_d: dict | pd.Series) -> bool:
 def _main_mlb_prop_is_hitter_core(prop_norm: str) -> bool:
     """True for MLB counting props that drove Jul-18 OVER 0.5 miss volume.
 
-    Hits/TB can ticket when the Goblin-70 gate passes, but same-game stacks
+    Hits/TB can ticket when the Goblin-100 gate passes, but same-game stacks
     are still the hitter-core correlation we audit.
     """
     if not prop_norm:
@@ -7019,7 +7019,7 @@ _ERA_PROP_NORMS: frozenset[str] = frozenset(
 
 
 def _ticket70_row(row_d: dict) -> dict:
-    """Map a mixer/STRONG leg onto ticket_70_pool field names."""
+    """Map a mixer/STRONG leg onto ticket_100_pool field names."""
     side = str(row_d.get("direction") or row_d.get("side") or "").strip().upper()
     if side in ("O", "OVER"):
         side = "OVER"
@@ -11295,21 +11295,21 @@ def filter_main_goblin_only_3leg_payload(payload: dict) -> dict:
     return filter_main_high_prob_payload(payload)
 
 
-def _ticket_is_goblin70_family(ticket: dict, group_name: str = "") -> bool:
-    """True for Goblin-70 / YOLO slips (own pack gates; not MAIN structure rules)."""
+def _ticket_is_goblin100_family(ticket: dict, group_name: str = "") -> bool:
+    """True for Goblin-100 / YOLO slips (own pack gates; not MAIN structure rules)."""
     if not isinstance(ticket, dict):
         return False
     track = str(ticket.get("ticket_track") or "").strip().lower()
-    if track.startswith("goblin70"):
+    if track.startswith("goblin100") or track.startswith("goblin70"):
         return True
     policy = str(ticket.get("pool_policy") or ticket.get("core_recipe") or "").strip().lower()
-    if policy.startswith("goblin70"):
+    if policy.startswith("goblin100") or policy.startswith("goblin70"):
         return True
     mode = str(ticket.get("mode") or "").strip().lower()
-    if mode.startswith("goblin70"):
+    if mode.startswith("goblin100") or mode.startswith("goblin70"):
         return True
     gn = str(group_name or "").upper()
-    return "GOBLIN-70" in gn or "YOLO" in gn
+    return "GOBLIN-100" in gn or "GOBLIN-70" in gn or "YOLO" in gn
 
 
 def scrub_payload_construction_hygiene(payload: dict) -> dict:
@@ -11317,8 +11317,8 @@ def scrub_payload_construction_hygiene(payload: dict) -> dict:
     Drop slips whose legs fail MLB keep/construction bans.
 
     Applies to CORE / STRONG / mixer on every card — including dual-card
-    ``pool_mode=goblin70``. Goblin-70 family slips are left alone here (they
-    are rebuilt from the board on each G70 --write-web; published web legs
+    ``pool_mode=goblin100``. Goblin-100 family slips are left alone here (they
+    are rebuilt from the board on each G100 --write-web; published web legs
     often lack L10/own-def and would false-fail a keep re-check).
     """
     if not isinstance(payload, dict):
@@ -11330,10 +11330,10 @@ def scrub_payload_construction_hygiene(payload: dict) -> dict:
         if not isinstance(g, dict):
             continue
         gname = str(g.get("group_name") or "")
-        # Keep empty Goblin-70 header stubs so dual-card publish can ship
+        # Keep empty Goblin-100 header stubs so dual-card publish can ship
         # nights with zero keep-gate legs above the mixer.
         if g.get("empty_pool") and (
-            "GOBLIN-70" in gname.upper() or "YOLO" in gname.upper()
+            "GOBLIN-100" in gname.upper() or "GOBLIN-70" in gname.upper() or "YOLO" in gname.upper()
         ):
             new_groups.append(dict(g))
             continue
@@ -11341,7 +11341,7 @@ def scrub_payload_construction_hygiene(payload: dict) -> dict:
         for t in g.get("tickets") or []:
             if not isinstance(t, dict):
                 continue
-            if _ticket_is_goblin70_family(t, gname):
+            if _ticket_is_goblin100_family(t, gname):
                 kept.append(t)
                 continue
             legs = [leg for leg in (t.get("legs") or []) if isinstance(leg, dict)]
@@ -11367,19 +11367,19 @@ def trim_payload_max_slips_per_player(
     cap: int = MAX_SLIPS_PER_PLAYER,
 ) -> dict:
     """
-    Enforce slate exposure across the full dual card (Goblin-70 + mixer).
+    Enforce slate exposure across the full dual card (Goblin-100 + mixer).
 
     Primary policy is the anchor-cap ledger (utils.slate_exposure_ledger /
     .cursor/rules/cross-ticket-anchor-cap.mdc). ``cap`` is the derived total
-    (anchor + non-anchor); it is not a separate competing rule. Goblin-70 is
-    included so STRONG/Core and G70 share one ledger (fixes 9/19 McGreevy×4).
+    (anchor + non-anchor); it is not a separate competing rule. Goblin-100 is
+    included so STRONG/Core and G100 share one ledger (fixes 9/19 McGreevy×4).
     """
     if not isinstance(payload, dict):
         return payload
     try:
         from utils.slate_exposure_ledger import trim_payload_slate_exposure
 
-        out = trim_payload_slate_exposure(payload, include_goblin70=True)
+        out = trim_payload_slate_exposure(payload, include_goblin100=True)
         for g in out.get("groups") or []:
             if isinstance(g, dict) and (g.get("tickets") or []):
                 g["n_legs"] = int(g.get("n_legs") or _slip_leg_count(g["tickets"][0], g))
@@ -11399,7 +11399,7 @@ def trim_payload_max_slips_per_player(
             continue
         gname = str(g.get("group_name") or "")
         if g.get("empty_pool") and (
-            "GOBLIN-70" in gname.upper() or "YOLO" in gname.upper()
+            "GOBLIN-100" in gname.upper() or "GOBLIN-70" in gname.upper() or "YOLO" in gname.upper()
         ):
             new_groups.append(dict(g))
             continue
@@ -11434,11 +11434,11 @@ def filter_main_high_prob_payload(payload: dict) -> dict:
     Drops Demon / banned props / excluded sports.
 
     ``pool_mode`` routes MAIN *structure* rules (leg caps / pick mix). It does
-    **not** disable construction hygiene — dual-card ``goblin70`` still scrubs
+    **not** disable construction hygiene — dual-card ``goblin100`` still scrubs
     CORE/mixer keep failures (Sep-15 one-way door).
     """
     mode_raw = str(payload.get("pool_mode") or "").strip().lower()
-    # Always scrub CORE/mixer construction bans, including dual-card goblin70.
+    # Always scrub CORE/mixer construction bans, including dual-card goblin100.
     payload = scrub_payload_construction_hygiene(payload)
     if mode_raw and mode_raw not in MAIN_POOL_MODES:
         # Dual card / non-MAIN: hygiene only. Preserve pool_mode for routing.
@@ -13796,7 +13796,7 @@ def write_web_outputs(
     """Write tickets_latest.json for /tickets; graded HTML is build_ticket_eval.py → ticket_eval_<date>.html."""
     if Path(str(json_filename or "tickets_latest.json")).name == "tickets_latest.json":
         try:
-            from build_goblin70_tickets import freeze_served_card
+            from build_goblin100_tickets import freeze_served_card
 
             freeze_served_card()
         except Exception as exc:
@@ -18989,7 +18989,7 @@ def _strong_sport_leg_allowed(row: dict | pd.Series) -> bool:
         return bool(nhl_allowed_leg(row_d))
     if sp == "MLB":
         rec = _ticket70_row(row_d)
-        return bool(_t70_goblin_70_eligible(rec))
+        return bool(_t70_goblin_100_eligible(rec))
     return True
 
 
@@ -25610,7 +25610,7 @@ def main():
 from utils.tickets_render import (  # noqa: E402
     _TICKETS_BUILT_PAYOUT_CSS,
     _cap_ticket_groups_for_ui,
-    _group_is_goblin70,
+    _group_is_goblin100,
     _group_sport,
     _h,
     _sport_accent,

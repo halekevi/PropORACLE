@@ -30,14 +30,14 @@ MODULES = [
     "utils.mlb_keep_gates",
     "utils.soccer_keep_gates",
     "utils.tennis_keep_gates",
-    "utils.ticket_70_pool",
+    "utils.ticket_100_pool",
     "utils.step4_asof",
     "utils.proporacle_ref_db",
     "utils.stat_attach_guard",
     "utils.ticket_sport_holds",
     "utils.ui_live_json",
     "rank_best_props_today",
-    "build_goblin70_tickets",
+    "build_goblin100_tickets",
     "combined_slate_tickets",
 ]
 

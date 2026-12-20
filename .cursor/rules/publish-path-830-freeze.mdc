@@ -7,7 +7,7 @@ alwaysApply: true
 
 From **8:30 PM Eastern** until the **DayAhead 9PM** run has finished (publish ok or failed and the job exited), do **not** edit publish-path files in `PropORACLE_main_cp`.
 
-Publish-path = anything `scripts/check_publish_tree.py` watches (Goblin-70 / live-publish Python closure, scheduled `.ps1` scripts, and root `run_pipeline.ps1`). Dirty files there make `Publish-LiveSite` refuse the card.
+Publish-path = anything `scripts/check_publish_tree.py` watches (Goblin-100 / live-publish Python closure, scheduled `.ps1` scripts, and root `run_pipeline.ps1`). Dirty files there make `Publish-LiveSite` refuse the card.
 
 The 8:30 preflight (`PropOracle - Publish Tree Preflight 830PM`) alerts on an already-dirty tree **and** on scheduled-script PowerShell parse / Python compile failures (`scripts/check_scheduled_syntax.py`). It cannot stop an edit made at 8:45. If you need a change in that window: wait until day-ahead finishes, then commit immediately so the next window is clean.
 

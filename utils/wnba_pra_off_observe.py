@@ -2,7 +2,7 @@
 
 Live tickets still require Off + prop-tier S/A. This logs the sleeve that
 would ticket if S/A were dropped (L5=5+L10>=8+D+cover+Off). Result is filled
-from graded_props_{date}.json; do not pack these legs onto Goblin-70.
+from graded_props_{date}.json; do not pack these legs onto Goblin-100.
 """
 from __future__ import annotations
 
@@ -27,10 +27,10 @@ GO_LIVE_WILSON_LB = 65.0
 WILSON_Z = 1.96
 
 from utils.prop_norm import canon_prop  # noqa: E402
-from utils.ticket_70_pool import (  # noqa: E402
+from utils.ticket_100_pool import (  # noqa: E402
     directional_l10,
     directional_l5,
-    goblin_70_eligible,
+    goblin_100_eligible,
     wnba_pra_off_observe_eligible,
 )
 
@@ -82,7 +82,7 @@ def _grade_key(date: str, r: dict[str, Any]) -> tuple[str, str, str, str]:
 
 
 def snapshot_row(date: str, r: dict[str, Any]) -> dict[str, Any]:
-    live = goblin_70_eligible(r)
+    live = goblin_100_eligible(r)
     return {
         "slate_date": date,
         "logged_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -157,7 +157,7 @@ def _write_date_snapshot(date: str, rows: list[dict[str, Any]], extra: dict[str,
         "n_already_live": live_n,
         "n_proposed": len(rows) - live_n,
         "note": (
-            "Observe-only. Goblin-70 still requires PRA Off+S/A. "
+            "Observe-only. Goblin-100 still requires PRA Off+S/A. "
             "These rows would ticket if S/A were dropped."
         ),
         "rows": rows,
@@ -368,7 +368,7 @@ def _go_live(proposed_n: int, wilson_lo: float | None) -> dict[str, Any]:
     return {
         "pass": ok,
         "rule": (
-            f"Flip goblin_70_eligible only if proposed_decided>={GO_LIVE_MIN_N} "
+            f"Flip goblin_100_eligible only if proposed_decided>={GO_LIVE_MIN_N} "
             f"and Wilson 95% LB>={GO_LIVE_WILSON_LB}% on the not-already-live sleeve. "
             "Clustering is diagnostic, not a gate."
         ),

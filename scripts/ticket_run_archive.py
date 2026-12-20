@@ -410,7 +410,7 @@ def prune_live_tickets_from_capture(
     if before <= 0:
         return {"ok": True, "skipped": True, "reason": "empty_tickets", "path": str(latest)}
     # Never destroy the dual card: keep at least half the slips, and keep any
-    # Goblin-70 track when the capture only partially failed.
+    # Goblin-100 track when the capture only partially failed.
     max_remove = max(1, before // 2)
     if len(unplayable) >= before or len(unplayable) > max_remove:
         print(

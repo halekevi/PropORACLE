@@ -1,4 +1,4 @@
-"""Demon value scanner. ALERT ONLY — never tickets, Goblin-70, or mixer.
+"""Demon value scanner. ALERT ONLY — never tickets, Goblin-100, or mixer.
 
 PrizePicks prices each Demon on its own. Back out implied_p from a 2-leg
 Power slip pairing that Demon with one fixed reference leg, then compare

@@ -156,7 +156,7 @@ def _agg_group(g: pd.DataFrame) -> dict[str, Any]:
     h = int((g["result"] == "HIT").sum())
     g4 = g[g["l5"] >= 4]
     g5 = g[g["l5"] == 5]
-    g70 = g[g["gate70"]]
+    g100 = g[g["gate70"]]
     return {
         "n": n,
         "hits": h,
@@ -165,8 +165,8 @@ def _agg_group(g: pd.DataFrame) -> dict[str, Any]:
         "l5_ge4_hr": rate(int((g4["result"] == "HIT").sum()), len(g4)),
         "l5_eq5_n": len(g5),
         "l5_eq5_hr": rate(int((g5["result"] == "HIT").sum()), len(g5)),
-        "gate70_n": len(g70),
-        "gate70_hr": rate(int((g70["result"] == "HIT").sum()), len(g70)),
+        "gate70_n": len(g100),
+        "gate70_hr": rate(int((g100["result"] == "HIT").sum()), len(g100)),
         "players": int(g["player"].nunique()),
     }
 
@@ -286,7 +286,7 @@ def goblin_diagnostic_report(boxes: list[pd.DataFrame]) -> dict[str, Any]:
             return {"n": 0}
         l5 = g[g["l5"] == 5]
         l5l10 = l5[l5["l10"] >= 8]
-        g70 = g[g["gate70"]]
+        g100 = g[g["gate70"]]
         return {
             "n": len(g),
             "hr": rate(int(g["hit"].sum()), len(g)),
@@ -294,8 +294,8 @@ def goblin_diagnostic_report(boxes: list[pd.DataFrame]) -> dict[str, Any]:
             "l5_eq5_hr": rate(int(l5["hit"].sum()), len(l5)),
             "l5_l10_n": len(l5l10),
             "l5_l10_hr": rate(int(l5l10["hit"].sum()), len(l5l10)),
-            "gate70_n": len(g70),
-            "gate70_hr": rate(int(g70["hit"].sum()), len(g70)),
+            "gate70_n": len(g100),
+            "gate70_hr": rate(int(g100["hit"].sum()), len(g100)),
         }
 
     # Cover % buckets on Goblin OVER with L5=5
@@ -350,7 +350,7 @@ def print_goblin_diagnostics(report: dict[str, Any]) -> None:
             f"  {side}: n={a.get('n')} hr={a.get('hr')} "
             f"L5=5 {a.get('l5_eq5_n')}/{a.get('l5_eq5_hr')} "
             f"L5+L10 {a.get('l5_l10_n')}/{a.get('l5_l10_hr')} "
-            f"G70 {a.get('gate70_n')}/{a.get('gate70_hr')}"
+            f"G100 {a.get('gate70_n')}/{a.get('gate70_hr')}"
         )
     ext = report.get("extreme_low_over") or {}
     rest = report.get("non_extreme_over") or {}
@@ -373,5 +373,5 @@ def print_goblin_diagnostics(report: dict[str, Any]) -> None:
         for c in chips[:12]:
             print(
                 f"    {c['prop']} {c['side']}: n={c['n']} hr={c['hr']} "
-                f"g70={c['gate70_n']}/{c['gate70_hr']}"
+                f"g100={c['gate70_n']}/{c['gate70_hr']}"
             )

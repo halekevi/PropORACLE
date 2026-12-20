@@ -4,7 +4,7 @@ from utils.nfl_keep_gates import (
     nfl_standard_ticket_eligible,
     nfl_ticket_priority,
 )
-from utils.ticket_70_pool import standard_sort_key, standard_ticket_eligible
+from utils.ticket_100_pool import standard_sort_key, standard_ticket_eligible
 
 
 def _row(**kwargs):

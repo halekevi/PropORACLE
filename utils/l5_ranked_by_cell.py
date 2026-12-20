@@ -38,7 +38,7 @@ from utils.fantasy_prop_filter import is_fantasy_prop_label
 from utils.gap_ranker import wilson_low
 from utils.postseason_slate import is_regular_season_row, season_class
 from utils.prop_norm import canon_prop, fold
-from utils.ticket_70_pool import skip_combo_player
+from utils.ticket_100_pool import skip_combo_player
 from utils.slip_correlation import (
     annotate_slip,
     hard_block_reason,

@@ -249,22 +249,22 @@ if ($healthExit -ne 0) {
 }
 
 # Dual card → publish first (hit ~5AM), then optional payout CDP + republish floors.
-$goblin70 = Join-Path $Root "scripts\build_goblin70_tickets.py"
-if (Test-Path -LiteralPath $goblin70) {
-    Write-Host "[5AM DAILY] Goblin-70 + mixer dual card for $Today..." -ForegroundColor Cyan
-    $g70Log = Join-Path $LogsDir ("g70_writeweb_5am_{0}_{1:yyyyMMdd_HHmmss}.log" -f $Today, (Get-Date))
-    $g70Exit = 1
-    if ($loggedHelperLoaded -and (Get-Command Invoke-G70WriteWebStandalone -ErrorAction SilentlyContinue)) {
-        $g70Exit = Invoke-G70WriteWebStandalone -ScriptPath $goblin70 -Date $Today -LogPath $g70Log -WorkingDirectory $Root
+$goblin100 = Join-Path $Root "scripts\build_goblin100_tickets.py"
+if (Test-Path -LiteralPath $goblin100) {
+    Write-Host "[5AM DAILY] Goblin-100 + mixer dual card for $Today..." -ForegroundColor Cyan
+    $g100Log = Join-Path $LogsDir ("g100_writeweb_5am_{0}_{1:yyyyMMdd_HHmmss}.log" -f $Today, (Get-Date))
+    $g100Exit = 1
+    if ($loggedHelperLoaded -and (Get-Command Invoke-G100WriteWebStandalone -ErrorAction SilentlyContinue)) {
+        $g100Exit = Invoke-G100WriteWebStandalone -ScriptPath $goblin100 -Date $Today -LogPath $g100Log -WorkingDirectory $Root
     }
     else {
         Write-Host "[5AM DAILY] WARN: Invoke-LoggedPwsh.ps1 missing -- falling back to Tee-Object for --write-web" -ForegroundColor Yellow
-        & py -3.14 -u -X utf8 $goblin70 --date $Today --write-web 2>&1 | Tee-Object -FilePath $g70Log
-        $g70Exit = $LASTEXITCODE
-        Write-Host "write-web exit code: $g70Exit"
+        & py -3.14 -u -X utf8 $goblin100 --date $Today --write-web 2>&1 | Tee-Object -FilePath $g100Log
+        $g100Exit = $LASTEXITCODE
+        Write-Host "write-web exit code: $g100Exit"
     }
-    if ($g70Exit -ne 0) {
-        Write-Host "[5AM DAILY] WARN: Goblin-70 dual card exit $g70Exit" -ForegroundColor Yellow
+    if ($g100Exit -ne 0) {
+        Write-Host "[5AM DAILY] WARN: Goblin-100 dual card exit $g100Exit" -ForegroundColor Yellow
     }
 }
 

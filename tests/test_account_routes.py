@@ -105,7 +105,7 @@ def test_account_http_flow(tmp_path, monkeypatch):
         data={
             "action": "save_prefs",
             "default_stake": "20",
-            "preferred_groups": ["WNBA", "Goblin-70"],
+            "preferred_groups": ["WNBA", "Goblin-100"],
         },
         follow_redirects=True,
     )

@@ -1,4 +1,4 @@
-"""Watch ledger: WNBA Standard UNDER that already tickets G70 Flex.
+"""Watch ledger: WNBA Standard UNDER that already tickets G100 Flex.
 
 Not a proposed flip — this sleeve is live on the generic L5=5+L10>=8+D+cover
 stack with no per-prop keep pass. Same n>=50 / Wilson 95% LB>=65% bar as
@@ -19,7 +19,7 @@ LEDGER = _REPO / "data" / "reports" / "wnba_std_under_watch.jsonl"
 LATEST = _REPO / "data" / "reports" / "wnba_std_under_watch_latest.json"
 
 from utils.prop_norm import canon_prop  # noqa: E402
-from utils.ticket_70_pool import (  # noqa: E402
+from utils.ticket_100_pool import (  # noqa: E402
     directional_l10,
     directional_l5,
     standard_ticket_eligible,
@@ -163,7 +163,7 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "verdict": "PASS" if not reasons else "HOLD",
             "reasons": reasons,
             "rule": (
-                f"Treat WNBA Standard UNDER G70 as a real keep only if decided>="
+                f"Treat WNBA Standard UNDER G100 as a real keep only if decided>="
                 f"{WATCH_MIN_N} and Wilson 95% LB>={WATCH_WILSON_LB}% overall, "
                 "then still split by prop before promoting any one market."
             ),

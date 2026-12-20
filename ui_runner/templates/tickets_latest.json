@@ -6,28 +6,28 @@
     "pick_types": "Goblin OVER + Standard O/U",
     "allow_standard": true,
     "goblin_only": false,
-    "pool_mode": "goblin70",
+    "pool_mode": "goblin100",
     "min_l5": 5,
     "min_l10": 8,
     "cover_floor": "per-prop unit (PRA 3.7, pass yds 15, else sport floor)",
     "note": "Keep-file gates only; a sport with no rule is off. Leg p is the shrunk gate-cell hit rate. 2- or 3-leg, Power unless Flex N-correct EV is higher. Stop when the next slip EV is not positive or all-hit payout is under 2x. Goblin and Standard stay separate. Flat $10. N-correct / To Win only."
   },
   "bankroll": null,
-  "ticket_track": "goblin70",
-  "mode": "goblin70+graded_main",
+  "ticket_track": "goblin100",
+  "mode": "goblin100+graded_main",
   "groups": [
     {
-      "group_name": "CFB Goblin-70 Mix Power 2",
+      "group_name": "CFB Goblin-100 Mix Power 2",
       "n_legs": 2,
       "power_payout": 2.0,
       "flex_payout": null,
       "tickets": [
         {
-          "web_group_name": "CFB Goblin-70 Mix Power 2",
-          "ticket_id": "2026-12-19|CFB Goblin-70 Mix Power 2|1",
+          "web_group_name": "CFB Goblin-100 Mix Power 2",
+          "ticket_id": "2026-12-19|CFB Goblin-100 Mix Power 2|1",
           "ticket_no": 1,
           "ticket_track": "mixed_ev",
-          "mode": "goblin70",
+          "mode": "goblin100",
           "exclude_from_winrate": false,
           "avg_hit_rate": 1.0,
           "est_win_prob": 0.535,
@@ -35,13 +35,13 @@
           "base_power_payout": 2.0,
           "ev_power": 0.068,
           "core_build": true,
-          "core_recipe": "goblin70",
-          "core_label": "Goblin-70 (L5=5 + L10>=8 + D + cover; Platinum preferred)",
-          "pool_policy": "goblin70",
+          "core_recipe": "goblin100",
+          "core_label": "Goblin-100 (L5=5 + L10>=8 + D + cover; Platinum preferred)",
+          "pool_policy": "goblin100",
           "strong_builder": false,
           "legs": [
             {
-              "ticket_id": "2026-12-19|CFB Goblin-70 Mix Power 2|1",
+              "ticket_id": "2026-12-19|CFB Goblin-100 Mix Power 2|1",
               "ticket_track": "mixed_ev",
               "sport": "CFB",
               "player": "Maddux Madsen",
@@ -69,7 +69,7 @@
               "l5_under": null,
               "l5_side_hit_rate": 1.0,
               "leg_prob_used": 0.763,
-              "leg_prob_source": "goblin70_hist",
+              "leg_prob_source": "goblin100_hist",
               "canonical_leg_id": "leg_22ae84602422e700f413",
               "game_date": "2026-12-19",
               "badge": "Diamond",
@@ -77,7 +77,7 @@
               "matchup": "BSU vs BSU/TEX"
             },
             {
-              "ticket_id": "2026-12-19|CFB Goblin-70 Mix Power 2|1",
+              "ticket_id": "2026-12-19|CFB Goblin-100 Mix Power 2|1",
               "ticket_track": "mixed_ev",
               "sport": "CFB",
               "player": "Mark Fletcher Jr.",
@@ -105,7 +105,7 @@
               "l5_under": 5.0,
               "l5_side_hit_rate": 1.0,
               "leg_prob_used": 0.7,
-              "leg_prob_source": "goblin70_hist",
+              "leg_prob_source": "goblin100_hist",
               "canonical_leg_id": "leg_8f6e720d45bd0c636c39",
               "game_date": "2026-12-19",
               "badge": "Diamond",
@@ -134,11 +134,11 @@
           }
         },
         {
-          "web_group_name": "CFB Goblin-70 Mix Power 2",
-          "ticket_id": "2026-12-19|CFB Goblin-70 Mix Power 2|3",
+          "web_group_name": "CFB Goblin-100 Mix Power 2",
+          "ticket_id": "2026-12-19|CFB Goblin-100 Mix Power 2|3",
           "ticket_no": 3,
           "ticket_track": "mixed_ev",
-          "mode": "goblin70",
+          "mode": "goblin100",
           "exclude_from_winrate": false,
           "avg_hit_rate": 1.0,
           "est_win_prob": 0.535,
@@ -146,13 +146,13 @@
           "base_power_payout": 2.0,
           "ev_power": 0.068,
           "core_build": true,
-          "core_recipe": "goblin70",
-          "core_label": "Goblin-70 (L5=5 + L10>=8 + D + cover; Platinum preferred)",
-          "pool_policy": "goblin70",
+          "core_recipe": "goblin100",
+          "core_label": "Goblin-100 (L5=5 + L10>=8 + D + cover; Platinum preferred)",
+          "pool_policy": "goblin100",
           "strong_builder": false,
           "legs": [
             {
-              "ticket_id": "2026-12-19|CFB Goblin-70 Mix Power 2|3",
+              "ticket_id": "2026-12-19|CFB Goblin-100 Mix Power 2|3",
               "ticket_track": "mixed_ev",
               "sport": "CFB",
               "player": "Mark Fletcher Jr.",
@@ -180,7 +180,7 @@
               "l5_under": 5.0,
               "l5_side_hit_rate": 1.0,
               "leg_prob_used": 0.7,
-              "leg_prob_source": "goblin70_hist",
+              "leg_prob_source": "goblin100_hist",
               "canonical_leg_id": "leg_1bdc2785ad88ae02bffc",
               "game_date": "2026-12-19",
               "badge": "Diamond",
@@ -188,7 +188,7 @@
               "matchup": "MIA vs TTU"
             },
             {
-              "ticket_id": "2026-12-19|CFB Goblin-70 Mix Power 2|3",
+              "ticket_id": "2026-12-19|CFB Goblin-100 Mix Power 2|3",
               "ticket_track": "mixed_ev",
               "sport": "CFB",
               "player": "Vandrevius Jacobs",
@@ -216,7 +216,7 @@
               "l5_under": null,
               "l5_side_hit_rate": 1.0,
               "leg_prob_used": 0.763,
-              "leg_prob_source": "goblin70_hist",
+              "leg_prob_source": "goblin100_hist",
               "canonical_leg_id": "leg_6acb07f43b1ca9329ba7",
               "game_date": "2026-12-19",
               "badge": "Diamond",
@@ -7062,8 +7062,8 @@
   "core_build_count": 2,
   "slate_exposure_dropped": 5,
   "slate_exposure_reasons": [
-    "2026-12-19|CFB Goblin-70 Mix Power 2|2:nonanchor_cap:mark fletcher:1>=1",
-    "2026-12-19|CFB Goblin-70 Mix Power 3|1:nonanchor_cap:vandrevius jacobs:1>=1",
+    "2026-12-19|CFB Goblin-100 Mix Power 2|2:nonanchor_cap:mark fletcher:1>=1",
+    "2026-12-19|CFB Goblin-100 Mix Power 3|1:nonanchor_cap:vandrevius jacobs:1>=1",
     "2026-12-19|YOLO Standard Power 3|1:total_cap:mark fletcher:2>=2",
     "2026-12-19|CFB Goblin 3-Leg #6|1:total_cap:mark fletcher:2>=2",
     "2026-12-19|High-Prob Parlay · Cross-Sport|1:same_prop:maddux madsen::pass yards::OVER"
@@ -7405,7 +7405,7 @@
     }
   },
   "player_slip_cap": 2,
-  "pool_mode": "goblin70",
+  "pool_mode": "goblin100",
   "run_id": "20261219_093353_194502",
   "run_source": "grade_pool_merge",
   "run_archived_at": "2026-12-19T09:33:53.197382+00:00",
@@ -7420,8 +7420,8 @@
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "step8_root": "H:\\PropORACLE_main_cp",
   "pool": {
-    "goblin_70": 6,
-    "goblin_70_raw": 6,
+    "goblin_100": 6,
+    "goblin_100_raw": 6,
     "standard_allowlist": 6,
     "standard_allowlist_raw": 6,
     "standard_yolo": 3,
@@ -7432,7 +7432,7 @@
     "nflp_goblin_raw": 0
   },
   "tracks": [
-    "goblin70",
+    "goblin100",
     "graded_main"
   ],
   "schedule_gate_blocked": 8,

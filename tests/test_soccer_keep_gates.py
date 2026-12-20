@@ -1,4 +1,4 @@
-"""Soccer keep props (list + Goblin-70): Shots / SOT / Saves per-prop gates."""
+"""Soccer keep props (list + Goblin-100): Shots / SOT / Saves per-prop gates."""
 from __future__ import annotations
 
 import sys
@@ -14,7 +14,7 @@ from utils.soccer_keep_gates import (  # noqa: E402
     soccer_keep_prop,
     soccer_ticket_gate_passes,
 )
-from utils.ticket_70_pool import goblin_70_eligible, standard_ticket_eligible  # noqa: E402
+from utils.ticket_100_pool import goblin_100_eligible, standard_ticket_eligible  # noqa: E402
 
 
 def _soc(**kwargs) -> dict:
@@ -38,7 +38,7 @@ def _soc(**kwargs) -> dict:
 
 def test_shots_need_l5eq5_and_l10():
     assert soccer_keep_eligible(_soc())
-    assert goblin_70_eligible(_soc())
+    assert goblin_100_eligible(_soc())
     assert _clears_list_gate(_soc())
     assert not soccer_keep_eligible(_soc(l5_over=4))
     assert not soccer_keep_eligible(_soc(l10_over=7))
@@ -50,10 +50,10 @@ def test_sot_needs_l5_and_off():
     assert soccer_keep_eligible(sot)
     # L5>=4 is list/pool only — tickets need L5=5.
     assert not soccer_ticket_gate_passes(sot)
-    assert not goblin_70_eligible(sot)
+    assert not goblin_100_eligible(sot)
     sot5 = dict(sot, l5_over=5)
     assert soccer_ticket_gate_passes(sot5)
-    assert goblin_70_eligible(sot5)
+    assert goblin_100_eligible(sot5)
     assert not soccer_keep_eligible(dict(sot, shot_volume="", starter_tier="", team_top3_rank=9))
     assert soccer_keep_eligible(dict(sot, shot_volume="HIGH_VOL", starter_tier=""))
     assert not soccer_keep_eligible(dict(sot, l5_over=3))
@@ -71,10 +71,10 @@ def test_saves_need_l5_and_own_d():
     sv.pop("def", None)
     assert soccer_keep_eligible(sv)
     assert not soccer_ticket_gate_passes(sv)
-    assert not goblin_70_eligible(sv)
+    assert not goblin_100_eligible(sv)
     sv5 = dict(sv, l5_over=5)
     assert soccer_ticket_gate_passes(sv5)
-    assert goblin_70_eligible(sv5)
+    assert goblin_100_eligible(sv5)
     # Own Elite D fails OVER (Weak|Below required).
     assert not soccer_keep_eligible(dict(sv, own_def_tier="Elite"))
     assert not soccer_keep_eligible(dict(sv, l5_over=3))

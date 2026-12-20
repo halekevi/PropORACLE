@@ -1,4 +1,4 @@
-"""MLB Goblin OVER keep props 1–10 (list + Goblin-70)."""
+"""MLB Goblin OVER keep props 1–10 (list + Goblin-100)."""
 from __future__ import annotations
 
 import sys
@@ -10,7 +10,7 @@ sys.path.insert(0, str(_REPO))
 
 from rank_best_props_today import _clears_list_gate  # noqa: E402
 from utils.mlb_keep_gates import mlb_goblin_keep_eligible  # noqa: E402
-from utils.ticket_70_pool import goblin_70_eligible, standard_ticket_eligible  # noqa: E402
+from utils.ticket_100_pool import goblin_100_eligible, standard_ticket_eligible  # noqa: E402
 
 
 def _mlb(**kwargs) -> dict:
@@ -32,7 +32,7 @@ def _mlb(**kwargs) -> dict:
 
 def test_walks_pitches_era_pitcher_ks():
     assert mlb_goblin_keep_eligible(_mlb())
-    assert goblin_70_eligible(_mlb())
+    assert goblin_100_eligible(_mlb())
     assert _clears_list_gate(_mlb())
     assert not mlb_goblin_keep_eligible(_mlb(own_def_tier="Elite"))
     assert mlb_goblin_keep_eligible(
@@ -59,7 +59,7 @@ def test_hits_allowed_hrrbi_hitter_ks_counting():
         **{"def": "Weak"},
     )
     assert mlb_goblin_keep_eligible(hrrbi)
-    assert goblin_70_eligible(hrrbi)
+    assert goblin_100_eligible(hrrbi)
     assert not mlb_goblin_keep_eligible(dict(hrrbi, batting_avg=0.250))
     assert not mlb_goblin_keep_eligible(dict(hrrbi, l5_over=4))
     hk = _mlb(
@@ -70,7 +70,7 @@ def test_hits_allowed_hrrbi_hitter_ks_counting():
         **{"def": "Elite"},
     )
     assert mlb_goblin_keep_eligible(hk)
-    assert goblin_70_eligible(hk)
+    assert goblin_100_eligible(hk)
     assert _clears_list_gate(hk)
     assert not mlb_goblin_keep_eligible(dict(hk, **{"def": "Weak"}))
     assert not mlb_goblin_keep_eligible(dict(hk, k_rate=0.20))
@@ -82,7 +82,7 @@ def test_hits_allowed_hrrbi_hitter_ks_counting():
         **{"def": "Weak"},
     )
     assert mlb_goblin_keep_eligible(hits)
-    assert goblin_70_eligible(hits)
+    assert goblin_100_eligible(hits)
     assert mlb_goblin_keep_eligible(dict(hits, cover=0.4))
     assert not mlb_goblin_keep_eligible(dict(hits, l5_over=4))
     assert not mlb_goblin_keep_eligible(dict(hits, batting_avg=0.260))
@@ -98,9 +98,9 @@ def test_hits_allowed_hrrbi_hitter_ks_counting():
 def test_fade_runs_standard_and_list():
     runs = _mlb(prop="Runs", l5_over=5, l10_over=10, **{"def": "Weak"})
     assert not mlb_goblin_keep_eligible(runs)
-    assert not goblin_70_eligible(runs)
+    assert not goblin_100_eligible(runs)
     assert not _clears_list_gate(runs)
     std = _mlb(pick_type="Standard", l5_over=5, l10_over=10)
     assert not _clears_list_gate(std)
     assert not standard_ticket_eligible(std)
-    assert not goblin_70_eligible(std)
+    assert not goblin_100_eligible(std)

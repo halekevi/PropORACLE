@@ -19,17 +19,17 @@ def test_refresh_holds_lock_through_payout():
     assert finally_at > payout_at
 
 
-def test_refresh_skips_unconditional_goblin70_before_publish():
+def test_refresh_skips_unconditional_goblin100_before_publish():
     # Publish-LiveSite Ensure-DualCard handles drift; late_fetch builds when lines move.
-    assert "[switch]$RebuildGoblin70" in REFRESH
+    assert "[switch]$RebuildGoblin100" in REFRESH
     assert "ignoring stale/other line stamp" in REFRESH
     assert "$forcePayout = $false" in REFRESH
-    # Default publish path must not always rebuild Goblin-70.
+    # Default publish path must not always rebuild Goblin-100.
     publish_fn_start = REFRESH.find("function Publish-RefreshWindow")
     publish_fn_end = REFRESH.find("$scriptExit = 0", publish_fn_start)
     body = REFRESH[publish_fn_start:publish_fn_end]
-    assert "if ($RebuildGoblin70)" in body
-    assert body.count("Ensuring Goblin-70 dual card before publish") == 1
+    assert "if ($RebuildGoblin100)" in body
+    assert body.count("Ensuring Goblin-100 dual card before publish") == 1
 
 
 def test_late_fetch_parent_keeps_lock_for_payout():

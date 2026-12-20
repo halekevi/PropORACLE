@@ -1,6 +1,6 @@
 """Observe-only ledger: WNBA Goblin 3PM L5=5 + 5+ looks + 3P%>=33 (replace L10+D).
 
-Live goblin_70_eligible is unchanged. Flip only after proposed_decided>=50
+Live goblin_100_eligible is unchanged. Flip only after proposed_decided>=50
 and Wilson 95% LB>=65% on the not-already-live sleeve (same bar as PRA Off).
 """
 from __future__ import annotations
@@ -26,10 +26,10 @@ WILSON_Z = 1.96
 
 from utils.player_name_utils import normalize_player_name  # noqa: E402
 from utils.prop_norm import canon_prop  # noqa: E402
-from utils.ticket_70_pool import (  # noqa: E402
+from utils.ticket_100_pool import (  # noqa: E402
     directional_l10,
     directional_l5,
-    goblin_70_eligible,
+    goblin_100_eligible,
     wnba_threes_vol_observe_eligible,
 )
 
@@ -124,7 +124,7 @@ def attach_vol(r: dict[str, Any], date: str) -> dict[str, Any]:
 
 
 def snapshot_row(date: str, r: dict[str, Any]) -> dict[str, Any]:
-    live = goblin_70_eligible(r)
+    live = goblin_100_eligible(r)
     return {
         "slate_date": date,
         "logged_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -209,7 +209,7 @@ def log_board(date: str, board: list[dict[str, Any]] | None) -> dict[str, Any]:
         "n_already_live": live_n,
         "n_proposed": len(rows) - live_n,
         "note": (
-            "Observe-only. Goblin-70 still uses L5=5+L10>=8+D+cover for 3PM. "
+            "Observe-only. Goblin-100 still uses L5=5+L10>=8+D+cover for 3PM. "
             "These rows are the replace sleeve (L5=5 + 5+ L10 3PA/g + season 3P%>=33)."
         ),
         "rows": rows,
@@ -280,7 +280,7 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "verdict": "PASS" if not reasons else "FAIL",
             "reasons": reasons,
             "rule": (
-                f"Flip goblin_70_eligible only if proposed_decided>={GO_LIVE_MIN_N} "
+                f"Flip goblin_100_eligible only if proposed_decided>={GO_LIVE_MIN_N} "
                 f"and Wilson 95% LB>={GO_LIVE_WILSON_LB}% on the not-already-live sleeve."
             ),
         },

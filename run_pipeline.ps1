@@ -1830,18 +1830,18 @@ function Run-GitPush {
     Publish-LiveSiteJsonToMain
 }
 
-function Invoke-Goblin70DualCard {
+function Invoke-Goblin100DualCard {
     param([string]$SlateDate = $Date)
     # Last writer of tickets_latest.json before live publish.
-    # Goblin-70 groups first, graded-main mixer under. Do not skip this step.
-    $goblin70 = Join-Path $Root "scripts\build_goblin70_tickets.py"
-    if (-not (Test-Path -LiteralPath $goblin70)) {
-        Write-Host "  [goblin70] WARN: scripts\build_goblin70_tickets.py missing -- /tickets stays mixer-only" -ForegroundColor Yellow
+    # Goblin-100 groups first, graded-main mixer under. Do not skip this step.
+    $goblin100 = Join-Path $Root "scripts\build_goblin100_tickets.py"
+    if (-not (Test-Path -LiteralPath $goblin100)) {
+        Write-Host "  [goblin100] WARN: scripts\build_goblin100_tickets.py missing -- /tickets stays mixer-only" -ForegroundColor Yellow
         return $false
     }
-    $okG70 = Run-Step "Goblin-70 + mixer /tickets" $Root ".\scripts\build_goblin70_tickets.py" "--date $SlateDate --write-web"
-    if (-not $okG70) {
-        Write-Host "  [goblin70] WARN: builder failed -- /tickets may be mixer-only" -ForegroundColor Yellow
+    $okG100 = Run-Step "Goblin-100 + mixer /tickets" $Root ".\scripts\build_goblin100_tickets.py" "--date $SlateDate --write-web"
+    if (-not $okG100) {
+        Write-Host "  [goblin100] WARN: builder failed -- /tickets may be mixer-only" -ForegroundColor Yellow
         return $false
     }
     $TicketsLatestJson = Join-Path $WebOutDir "tickets_latest.json"
@@ -2073,7 +2073,7 @@ function Run-Combined {
     Write-Host "  [combined] Step8 inputs: auto-resolve in combined_slate_tickets.py (outputs\$Date\ + Sports\...)" -ForegroundColor DarkGray
 
     # Board first: publish the explorer as soon as dated step8 exists.
-    # Ticket search and Goblin-70 must not hold the live site.
+    # Ticket search and Goblin-100 must not hold the live site.
     $slateOutDir = if ($WebOutDir) { $WebOutDir } else { Join-Path $Root "ui_runner\templates" }
     $slateOnlyArgs = "--date $Date --tennis-date $TennisDate --soccer-date $Date --wnba-date $WnbaMlbExtraDate --mlb-date $WnbaMlbExtraDate --write-slate-web-only --web-outdir `"$slateOutDir`""
     $okSlate = Run-Step "Slate web JSON (board first)" $Root ".\scripts\combined_slate_tickets.py" $slateOnlyArgs
@@ -2273,9 +2273,9 @@ function Run-Combined {
         Write-Host "  Saved -> $toGradeTomorrowPath" -ForegroundColor Green
         Write-Host "  Saved -> $canonicalCombinedPath" -ForegroundColor Green
         Write-Host "  Saved -> $canonicalFrozenPath" -ForegroundColor Green
-        $g70Ok = Invoke-Goblin70DualCard -SlateDate $Date
-        if (-not $g70Ok) {
-            Write-Host "  [goblin70] WARN: Goblin-70 rebuild failed; publishing mixer /tickets" -ForegroundColor Yellow
+        $g100Ok = Invoke-Goblin100DualCard -SlateDate $Date
+        if (-not $g100Ok) {
+            Write-Host "  [goblin100] WARN: Goblin-100 rebuild failed; publishing mixer /tickets" -ForegroundColor Yellow
         }
         # Scrape the live tickets card so N-correct floors come from PrizePicks.
         $skipLivePay = $SkipLivePayoutCapture -or ($env:PROPORACLE_SKIP_LIVE_PAYOUT -eq "1")

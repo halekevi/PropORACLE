@@ -20,7 +20,7 @@ COMBO_IDS = [
     "all_standard",
     "1_goblin_90",
     "1_goblin_80",
-    "1_goblin_70",
+    "1_goblin_100",
     "1_goblin_60",
     "all_goblins_80",
     "all_goblins_70",

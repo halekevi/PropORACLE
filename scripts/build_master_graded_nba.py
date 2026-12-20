@@ -893,15 +893,15 @@ def main() -> None:
     print(f"  pace_flag filled:        {int(pace_ok.sum()):,}/{n:,} ({100*pace_ok.mean():.1f}%)")
     print(f"  opp_def_rank min/max:    {feat['opp_def_rank'].min()} / {feat['opp_def_rank'].max()}")
     # Sanity: no cross-rung first/last for Goblin when matched
-    g70 = feat[(feat["pick_type"] == "Goblin") & lm_ok].copy()
-    if not g70.empty:
-        bad = g70[
-            (g70["first_line"] - g70["line"]).abs() > 5
+    g100 = feat[(feat["pick_type"] == "Goblin") & lm_ok].copy()
+    if not g100.empty:
+        bad = g100[
+            (g100["first_line"] - g100["line"]).abs() > 5
         ]
         print(f"  Goblin matched with |first_line-line|>5: {len(bad):,} (should be rare within-rung moves)")
         print(
             "  Goblin line_move describe:\n"
-            + g70["line_move"].describe().to_string()
+            + g100["line_move"].describe().to_string()
         )
     # Season-only fill (where history exists)
     seas = feat[feat["season_tag"] == "2026-27"]

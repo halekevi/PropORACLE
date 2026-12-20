@@ -1,7 +1,7 @@
 """MLB Goblin OVER keep props 1–10 and per-prop gates.
 
 Fade 11–21 (Runs, Singles, batter Walks, PA, RBIs, 1st-inning, HR/2B/3B/SB),
-Standard, and Demons. Same gate for the printed Goblin list and Goblin-70.
+Standard, and Demons. Same gate for the printed Goblin list and Goblin-100.
 
   1 Walks Allowed:     L5>=4 + L10>=8 + Own pitch Weak|Below (leaky staff)
   2 Pitches Thrown:    L10>=8 + Own pitch Weak|Below

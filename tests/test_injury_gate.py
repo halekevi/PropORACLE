@@ -93,8 +93,8 @@ def test_feed_out_matches_late_scratch(capsys) -> None:
     assert "Victor Wembanyama" in log
 
 
-def test_goblin70_drops_out() -> None:
-    from utils.ticket_70_pool import goblin_70_eligible
+def test_goblin100_drops_out() -> None:
+    from utils.ticket_100_pool import goblin_100_eligible
 
     row = {
         "pick_type": "Goblin",
@@ -107,4 +107,4 @@ def test_goblin70_drops_out() -> None:
         "l10_over": 8,
         "injury_status": "Out",
     }
-    assert goblin_70_eligible(row) is False
+    assert goblin_100_eligible(row) is False

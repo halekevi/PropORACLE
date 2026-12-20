@@ -108,13 +108,13 @@ CRITERIA: dict[str, Any] = {
                 ),
             },
         },
-        "goblin70_on_2x_plus": {
+        "goblin100_on_2x_plus": {
             "shape": "Goblin Power quoted at 2x or more",
             "promotion_requires_all": [
                 "At least 100 decided legs whose slate date is after 2026-10-11.",
                 "Those legs come from several weeks and several players.",
-                "Each quote is stored at scrape time with standard_line, the Goblin-to-Standard gap, and Goblin-70 status.",
-                "The hit rate is graded on those 2x-plus slips' own legs, not the pooled Goblin-70 sleeve.",
+                "Each quote is stored at scrape time with standard_line, the Goblin-to-Standard gap, and Goblin-100 status.",
+                "The hit rate is graded on those 2x-plus slips' own legs, not the pooled Goblin-100 sleeve.",
                 "Wilson 95% lower bound at or above the per-leg breakeven of that slip's own quote.",
             ],
         },
@@ -531,7 +531,7 @@ def main() -> int:
         "face_label_caveat": FACE_LABEL_CAVEAT,
         "face_verified_dates_in_sample": list(FACE_VERIFIED_DATES_IN_SAMPLE),
         "nfl_standard_under": nfl_cells(),
-        "goblin70_2x_anecdote": anecdote_results(),
+        "goblin100_2x_anecdote": anecdote_results(),
         "flex_quotes": flex_quote_status(),
         "week4_gate": {
             "finding": "real defense miss, not a blank L5 or L10",
@@ -542,7 +542,7 @@ def main() -> int:
             "opponents": ["IND Weak", "ATL Weak", "WSH Weak", "DET Weak", "NO Avg"],
         },
         "forward_capture": (
-            "New CDP ladder rows store each leg's standard_line, gap, and Goblin-70 "
+            "New CDP ladder rows store each leg's standard_line, gap, and Goblin-100 "
             "status from the ticket at scrape time. Older rows are not backfilled."
         ),
     }
@@ -550,7 +550,7 @@ def main() -> int:
     ledger = {
         "criteria": str(CRITERIA_PATH),
         "observe_after": OBSERVE_AFTER,
-        "forward_legs": {"nfl_standard_under_3leg_flex": 0, "goblin70_on_2x_plus": 0},
+        "forward_legs": {"nfl_standard_under_3leg_flex": 0, "goblin100_on_2x_plus": 0},
         "last_diagnostic": str(OUT_PATH),
         "face_label_caveat": FACE_LABEL_CAVEAT,
         "forward_legs_require": "utils.face_ladder status == verified for the leg's sport-date",
@@ -628,8 +628,8 @@ def _print(report: dict[str, Any]) -> None:
         else:
             print(f"  date-split: {oos.get('status')} {oos.get('note', '')}")
         print()
-    print("Goblin-70 legs that sat on a 2x-plus slip. One result each, not a rate.")
-    for leg in report["goblin70_2x_anecdote"]:
+    print("Goblin-100 legs that sat on a 2x-plus slip. One result each, not a rate.")
+    for leg in report["goblin100_2x_anecdote"]:
         rows = leg["rows"]
         if not rows:
             print(f"  {leg['date']} {leg['player']} {leg['prop']}: no graded row")

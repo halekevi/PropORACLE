@@ -218,7 +218,7 @@ function Invoke-LoggedPy {
     return $code
 }
 
-function Invoke-G70WriteWebStandalone {
+function Invoke-G100WriteWebStandalone {
     param(
         [Parameter(Mandatory = $true)][string]$ScriptPath,
         [Parameter(Mandatory = $true)][string]$Date,

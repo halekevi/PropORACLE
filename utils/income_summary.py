@@ -6,7 +6,7 @@ Built from grade_history.json after each ticket-eval / sync. The page and
 Tabs stay separate (never one combined total):
   card | manual | paper
 
-Card includes MAIN + Goblin-70. Within card, pick_blocks are Goblin /
+Card includes MAIN + Goblin-100. Within card, pick_blocks are Goblin /
 Standard / Demon / Discount. Paper is its own tab and is excluded from
 Card / Manual.
 """
@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from utils.income_tracks import (
-    G70_START,
+    G100_START,
     is_card_track,
     is_paper_track,
     norm_track,
@@ -201,7 +201,7 @@ def _headline_from_daily(daily: list[dict[str, Any]]) -> dict[str, Any]:
 def _pick_bucket(track: str) -> str | None:
     """Map history track → Goblin/Standard/Demon/Discount when possible."""
     t = norm_track(track)
-    if t in {"goblin70", "goblin_only", "goblin_only_3leg"} or t.startswith("goblin"):
+    if t in {"goblin100", "goblin70", "goblin_only", "goblin_only_3leg"} or t.startswith("goblin"):
         return "goblin"
     if t in {"standard_only"} or t.startswith("standard"):
         return "standard"
@@ -351,7 +351,7 @@ def build_income_summary(
         "built_at": built,
         "source": "grade_history",
         "stake_per_ticket": STAKE_PER_TICKET,
-        "g70_start": G70_START,
+        "g100_start": G100_START,
         "defaults": {
             "tab": "card",
             "chart_days": DEFAULT_CHART_DAYS,

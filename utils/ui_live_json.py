@@ -147,29 +147,30 @@ def _load_json_obj(path: Path) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
-def _is_g70_group(group: dict) -> bool:
+def _is_g100_group(group: dict) -> bool:
     name = str(group.get("group_name") or "")
-    if "Goblin-70" in name:
+    if "Goblin-100" in name or "Goblin-70" in name:
         return True
     tickets = group.get("tickets") or []
     if tickets and isinstance(tickets[0], dict):
-        return str(tickets[0].get("ticket_track") or "").lower() == "goblin70"
+        track = str(tickets[0].get("ticket_track") or "").lower()
+        return track in {"goblin100", "goblin70"}
     return False
 
 
 def tickets_card_kind(payload: dict | None) -> str:
-    """dual | goblin70_only | mixer_only | empty | missing."""
+    """dual | goblin100_only | mixer_only | empty | missing."""
     if not isinstance(payload, dict):
         return "missing"
     groups = [g for g in (payload.get("groups") or []) if isinstance(g, dict)]
     if not groups:
         return "empty"
-    has_g70 = any(_is_g70_group(g) for g in groups)
-    has_mixer = any(not _is_g70_group(g) for g in groups)
-    if has_g70 and has_mixer:
+    has_g100 = any(_is_g100_group(g) for g in groups)
+    has_mixer = any(not _is_g100_group(g) for g in groups)
+    if has_g100 and has_mixer:
         return "dual"
-    if has_g70:
-        return "goblin70_only"
+    if has_g100:
+        return "goblin100_only"
     if has_mixer:
         return "mixer_only"
     return "empty"
@@ -294,5 +295,5 @@ def live_ticket_errors(root: Path | None = None) -> list[str]:
 
 
 def dual_card_errors(root: Path | None = None) -> list[str]:
-    """Back-compat alias. Live publish no longer requires Goblin-70 + mixer."""
+    """Back-compat alias. Live publish no longer requires Goblin-100 + mixer."""
     return live_ticket_errors(root)

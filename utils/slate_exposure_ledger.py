@@ -155,7 +155,7 @@ class PlayerExposure:
 
 @dataclass
 class SlateExposureLedger:
-    """Shared day ledger for mixer + Goblin-70 + manual check CLI."""
+    """Shared day ledger for mixer + Goblin-100 + manual check CLI."""
 
     max_anchor: int = MAX_ANCHOR_TICKETS_PER_PLAYER
     max_nonanchor: int = MAX_NONANCHOR_TICKETS_PER_PLAYER
@@ -270,12 +270,12 @@ class SlateExposureLedger:
 def trim_payload_slate_exposure(
     payload: dict[str, Any],
     *,
-    include_goblin70: bool = True,
+    include_goblin100: bool = True,
 ) -> dict[str, Any]:
     """
     Walk all groups in order; keep first tickets that clear the ledger.
 
-    Unlike the old trim, Goblin-70 is included by default so the dual card
+    Unlike the old trim, Goblin-100 is included by default so the dual card
     shares one exposure ledger (the 9/19 McGreevy failure mode).
     """
     if not isinstance(payload, dict):
@@ -286,26 +286,26 @@ def trim_payload_slate_exposure(
     dropped = 0
     reasons: list[str] = []
 
-    def _is_g70(ticket: dict, gname: str) -> bool:
+    def _is_g100(ticket: dict, gname: str) -> bool:
         track = str(ticket.get("ticket_track") or "").lower()
-        if "goblin70" in track or track == "g70":
+        if "goblin100" in track or "goblin70" in track or track in {"g100", "g70"}:
             return True
         gn = (gname or "").lower()
-        return "goblin-70" in gn or "goblin70" in gn
+        return "goblin-100" in gn or "goblin-70" in gn or "goblin100" in gn or "goblin70" in gn
 
     for g in out.get("groups") or []:
         if not isinstance(g, dict):
             continue
         gname = str(g.get("group_name") or "")
-        # Preserve empty Goblin-70 header stubs (dual-card nights with 0 keep legs).
-        if g.get("empty_pool") and ("goblin-70" in gname.lower() or "yolo" in gname.lower()):
+        # Preserve empty Goblin-100 header stubs (dual-card nights with 0 keep legs).
+        if g.get("empty_pool") and ("goblin-100" in gname.lower() or "yolo" in gname.lower()):
             new_groups.append(dict(g))
             continue
         kept: list[dict] = []
         for t in g.get("tickets") or []:
             if not isinstance(t, dict):
                 continue
-            if not include_goblin70 and _is_g70(t, gname):
+            if not include_goblin100 and _is_g100(t, gname):
                 kept.append(t)
                 continue
             legs = [leg for leg in (t.get("legs") or []) if isinstance(leg, dict)]

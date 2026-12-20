@@ -19,7 +19,7 @@ def test_build_income_summary_keeps_tabs_separate(tmp_path: Path):
     assert payload.get("built_at")
     tabs = payload["tabs"]
     assert set(tabs) >= {"card", "manual", "paper"}
-    assert "g70" not in tabs
+    assert "g100" not in tabs
     # Never expose a combined all-tabs total.
     assert "all" not in tabs
     card = tabs["card"]["headline"]

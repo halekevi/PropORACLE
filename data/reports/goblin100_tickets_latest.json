@@ -4,8 +4,8 @@
   "step8_root": "H:\\PropORACLE_main_cp",
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "pool": {
-    "goblin_70": 6,
-    "goblin_70_raw": 6,
+    "goblin_100": 6,
+    "goblin_100_raw": 6,
     "standard_allowlist": 1,
     "standard_allowlist_raw": 1,
     "standard_yolo": 0,
@@ -336,7 +336,7 @@
           "cross_edge_vs_pp": null
         }
       ],
-      "web_group": "CBB Goblin-70 Mix Power 2",
+      "web_group": "CBB Goblin-100 Mix Power 2",
       "stake": 20,
       "ticket_track": "mixed_ev",
       "p_win": 0.5341,
@@ -463,9 +463,9 @@
           "cross_edge_vs_pp": null
         }
       ],
-      "web_group": "CBB Goblin-70 Power 3",
+      "web_group": "CBB Goblin-100 Power 3",
       "stake": 20,
-      "ticket_track": "goblin70",
+      "ticket_track": "goblin100",
       "p_win": 0.4442
     }
   ],

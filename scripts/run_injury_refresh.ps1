@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 <#
 .SYNOPSIS
-  Light injury refresh (11 PM / 9 AM ET): collect -> board attach -> Goblin-70 + mixer rebuild -> publish.
+  Light injury refresh (11 PM / 9 AM ET): collect -> board attach -> Goblin-100 + mixer rebuild -> publish.
 
 .DESCRIPTION
   No PrizePicks fetch and no full pipeline. Uses the step8 boards already on disk for the live
@@ -9,7 +9,7 @@
 
   1. collect_injuries_daily.py  -> data/injuries/injuries_latest.csv + outputs/<date>/injuries_<sport>_<date>.csv
   2. attach_injury_board.py     -> data/injuries/<date>/board_injury_<date>.csv
-  3. build_goblin70_tickets.py --write-web (ticket pools drop OUT players from injuries_latest;
+  3. build_goblin100_tickets.py --write-web (ticket pools drop OUT players from injuries_latest;
      prior live_cdp quotes are re-applied by the scrape patch)
   4. Publish-LiveSite.ps1
 
@@ -113,12 +113,12 @@ print(hashlib.sha1(json.dumps([d.get("date"), legs], sort_keys=True).encode()).h
 '@
 function Get-TicketSig { & $Py @PyArgs -c $sigPy $tickets }
 $before = Get-TicketSig
-& $Py @PyArgs (Join-Path $Root "scripts\build_goblin70_tickets.py") --date $Date --write-web 2>&1 |
+& $Py @PyArgs (Join-Path $Root "scripts\build_goblin100_tickets.py") --date $Date --write-web 2>&1 |
     Tee-Object -FilePath $log -Append | Out-Host
-$g70Exit = $LASTEXITCODE
-if ($g70Exit -ne 0) {
-    Write-Log "WARN: build_goblin70_tickets exit $g70Exit - publishing board/tickets if the card is still non-empty"
-    & $Py @PyArgs -c "import sys; sys.path.insert(0, r'$Root'); from utils.pipeline_alerts import emit_pipeline_alert; emit_pipeline_alert('injury-refresh', 'Goblin-70 rebuild failed (exit $g70Exit) for $Date window $Window')"
+$g100Exit = $LASTEXITCODE
+if ($g100Exit -ne 0) {
+    Write-Log "WARN: build_goblin100_tickets exit $g100Exit - publishing board/tickets if the card is still non-empty"
+    & $Py @PyArgs -c "import sys; sys.path.insert(0, r'$Root'); from utils.pipeline_alerts import emit_pipeline_alert; emit_pipeline_alert('injury-refresh', 'Goblin-100 rebuild failed (exit $g100Exit) for $Date window $Window')"
 }
 $after = Get-TicketSig
 if ($before -and $before -eq $after) {
@@ -131,7 +131,7 @@ if ($NoPublish) {
 }
 
 & (Join-Path $Root "scripts\Publish-LiveSite.ps1") -RepoRoot $Root `
-    -CommitMessage "chore: injury refresh $Window $Date (Goblin-70 + mixer)" 2>&1 |
+    -CommitMessage "chore: injury refresh $Window $Date (Goblin-100 + mixer)" 2>&1 |
     Tee-Object -FilePath $log -Append | Out-Host
 $pubExit = $LASTEXITCODE
 Write-Log "Publish exit $pubExit"

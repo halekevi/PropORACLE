@@ -1,4 +1,4 @@
-"""Tennis Goblin keep gates (list + Goblin-70)."""
+"""Tennis Goblin keep gates (list + Goblin-100)."""
 from __future__ import annotations
 
 import sys
@@ -13,8 +13,8 @@ from utils.tennis_keep_gates import (  # noqa: E402
     tennis_goblin_keep_eligible,
     tennis_standard_under_serve_eligible,
 )
-from utils.ticket_70_pool import (  # noqa: E402
-    goblin_70_eligible,
+from utils.ticket_100_pool import (  # noqa: E402
+    goblin_100_eligible,
     standard_ticket_eligible,
 )
 
@@ -40,11 +40,11 @@ def _ten(**kwargs) -> dict:
 def test_games_won_needs_std_discount_4():
     ok = _ten()
     assert tennis_goblin_keep_eligible(ok)
-    assert goblin_70_eligible(ok)  # cover floor skipped for juiced Games Won
+    assert goblin_100_eligible(ok)  # cover floor skipped for juiced Games Won
     assert _clears_list_gate(ok)
     soft = _ten(standard_line=9.5)  # only 2 under Standard
     assert not tennis_goblin_keep_eligible(soft)
-    assert not goblin_70_eligible(soft)
+    assert not goblin_100_eligible(soft)
     assert not _clears_list_gate(soft)
     missing_std = _ten()
     missing_std.pop("standard_line")
@@ -60,7 +60,7 @@ def test_games_won_needs_std_discount_4():
     # Gap keep still ignores thin L10.
     thin_l10 = _ten(l10_over=3)
     assert tennis_goblin_keep_eligible(thin_l10)
-    assert goblin_70_eligible(thin_l10)
+    assert goblin_100_eligible(thin_l10)
     # D is not part of the tennis keep gate.
     assert tennis_goblin_keep_eligible(_ten(**{"def": "Elite"}))
 
@@ -121,15 +121,15 @@ def test_total_games_needs_l5_4_and_l10_8():
     assert tennis_goblin_keep_eligible(tg)
     assert _clears_list_gate(tg)
     # Ticket hold (2026-10-24): verified-face cell 35/62 = 56.5% vs 70.2% price.
-    # The list still shows Total Games; Goblin-70 / Flex / mixer do not ticket it
+    # The list still shows Total Games; Goblin-100 / Flex / mixer do not ticket it
     # unless PROPORACLE_TENNIS_TOTAL_GAMES_TICKETS=1.
     import os
 
     os.environ.pop("PROPORACLE_TENNIS_TOTAL_GAMES_TICKETS", None)
-    assert not goblin_70_eligible(tg)
+    assert not goblin_100_eligible(tg)
     os.environ["PROPORACLE_TENNIS_TOTAL_GAMES_TICKETS"] = "1"
     try:
-        assert goblin_70_eligible(tg)
+        assert goblin_100_eligible(tg)
     finally:
         os.environ.pop("PROPORACLE_TENNIS_TOTAL_GAMES_TICKETS", None)
     assert not tennis_goblin_keep_eligible(dict(tg, l5_over=3))
@@ -142,7 +142,7 @@ def test_total_games_needs_l5_4_and_l10_8():
 
 def test_fade_aces_df_standard_demon():
     assert not tennis_goblin_keep_eligible(_ten(prop="Aces"))
-    assert not goblin_70_eligible(_ten(prop="Aces", cover=4.0))
+    assert not goblin_100_eligible(_ten(prop="Aces", cover=4.0))
     assert not tennis_goblin_keep_eligible(_ten(prop="Double Faults"))
     std = _ten(pick_type="Standard")
     assert not tennis_goblin_keep_eligible(std)

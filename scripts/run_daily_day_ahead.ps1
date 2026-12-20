@@ -6,7 +6,7 @@
 .NOTES
   First scrape of slate D happens the evening of D-1. Most of today's props have
   already started or finished by 9PM ET, so this job publishes tomorrow's dual
-  card (Goblin-70 + mixer) to Railway. 1AM / 5AM / 8AM+ on day D are updates.
+  card (Goblin-100 + mixer) to Railway. 1AM / 5AM / 8AM+ on day D are updates.
   Grader 3AM is unchanged (yesterday).
 
   Registered by scripts\Register_Daily_Task.ps1 as "PropOracle - DayAhead 9PM".
@@ -164,7 +164,7 @@ if (Test-Path -LiteralPath $paceReuse) {
 # 64 first-leg seeds took 35+ min on the day-ahead combined; 12 keeps the 9PM publish on time.
 # Env (not -TicketGenStarts) so run_pipeline does not treat this as a mid-day rebuild.
 if (-not ($env:PROPORACLE_TICKET_GEN_STARTS -match '^\d+$')) { $env:PROPORACLE_TICKET_GEN_STARTS = "12" }
-# Skip D-payout inside daily: G70 is rebuilt below, then we scrape that dual card
+# Skip D-payout inside daily: G100 is rebuilt below, then we scrape that dual card
 # before Publish-LiveSite so Railway gets live N-correct floors (not pending_live).
 $dailyArgs = @(
     "-Date", $SlateDate,
@@ -173,7 +173,7 @@ $dailyArgs = @(
     "-SkipHistoricalActuals",
     "-SkipLivePayout"
 )
-Write-Host ("[DAY-AHEAD] Running run_daily.ps1 {0} (G70 + payout CDP + live publish after)" -f ($dailyArgs -join " ")) -ForegroundColor Cyan
+Write-Host ("[DAY-AHEAD] Running run_daily.ps1 {0} (G100 + payout CDP + live publish after)" -f ($dailyArgs -join " ")) -ForegroundColor Cyan
 $loggedHelper = Join-Path $PSScriptRoot "Invoke-LoggedPwsh.ps1"
 if (-not (Test-Path -LiteralPath $loggedHelper)) { $loggedHelper = Join-Path $Root "scripts\Invoke-LoggedPwsh.ps1" }
 $childLog = Join-Path $LogsDir ("run_daily_child_dayahead_{0:yyyy-MM-dd_HHmmss}.log" -f (Get-Date))
@@ -189,22 +189,22 @@ if (Test-Path -LiteralPath $loggedHelper) {
     $dailyExit = $LASTEXITCODE
 }
 
-$goblin70 = Join-Path $Root "scripts\build_goblin70_tickets.py"
-if (Test-Path -LiteralPath $goblin70) {
-    Write-Host "[DAY-AHEAD] Goblin-70 + mixer dual card for $SlateDate..." -ForegroundColor Cyan
-    $g70Log = Join-Path $LogsDir ("g70_writeweb_dayahead_{0}_{1:yyyyMMdd_HHmmss}.log" -f $SlateDate, (Get-Date))
-    $g70Exit = 1
-    if ($loggedHelperLoaded -and (Get-Command Invoke-G70WriteWebStandalone -ErrorAction SilentlyContinue)) {
-        $g70Exit = Invoke-G70WriteWebStandalone -ScriptPath $goblin70 -Date $SlateDate -LogPath $g70Log -WorkingDirectory $Root
+$goblin100 = Join-Path $Root "scripts\build_goblin100_tickets.py"
+if (Test-Path -LiteralPath $goblin100) {
+    Write-Host "[DAY-AHEAD] Goblin-100 + mixer dual card for $SlateDate..." -ForegroundColor Cyan
+    $g100Log = Join-Path $LogsDir ("g100_writeweb_dayahead_{0}_{1:yyyyMMdd_HHmmss}.log" -f $SlateDate, (Get-Date))
+    $g100Exit = 1
+    if ($loggedHelperLoaded -and (Get-Command Invoke-G100WriteWebStandalone -ErrorAction SilentlyContinue)) {
+        $g100Exit = Invoke-G100WriteWebStandalone -ScriptPath $goblin100 -Date $SlateDate -LogPath $g100Log -WorkingDirectory $Root
     }
     else {
         Write-Host "[DAY-AHEAD] WARN: Invoke-LoggedPwsh.ps1 missing -- falling back to Tee-Object for --write-web" -ForegroundColor Yellow
-        & py -3.14 -u -X utf8 $goblin70 --date $SlateDate --write-web 2>&1 | Tee-Object -FilePath $g70Log
-        $g70Exit = $LASTEXITCODE
-        Write-Host "write-web exit code: $g70Exit"
+        & py -3.14 -u -X utf8 $goblin100 --date $SlateDate --write-web 2>&1 | Tee-Object -FilePath $g100Log
+        $g100Exit = $LASTEXITCODE
+        Write-Host "write-web exit code: $g100Exit"
     }
-    if ($g70Exit -ne 0) {
-        Write-Host "[DAY-AHEAD] WARN: Goblin-70 dual card exit $g70Exit" -ForegroundColor Yellow
+    if ($g100Exit -ne 0) {
+        Write-Host "[DAY-AHEAD] WARN: Goblin-100 dual card exit $g100Exit" -ForegroundColor Yellow
     }
 }
 

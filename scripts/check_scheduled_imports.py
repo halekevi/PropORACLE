@@ -35,7 +35,7 @@ _PS1_REF = re.compile(
     r"(?:(?:scripts|Sports)[\\/][A-Za-z0-9_\\/.-]+?\.py)|(?:-m\s+(scripts\.[A-Za-z0-9_.]+))",
 )
 ALWAYS = (
-    "scripts/build_goblin70_tickets.py",
+    "scripts/build_goblin100_tickets.py",
     "scripts/combined_slate_tickets.py",
     "scripts/report_track_comparison.py",
     "scripts/check_leg_ledger.py",

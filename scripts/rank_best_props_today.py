@@ -85,7 +85,7 @@ from prop_hit_tiers import (  # noqa: E402
     norm_sport,
     sort_key_tier_then_badge,
 )
-from utils.ticket_70_pool import skip_earned_runs  # noqa: E402
+from utils.ticket_100_pool import skip_earned_runs  # noqa: E402
 from utils.mlb_keep_gates import mlb_goblin_keep_eligible  # noqa: E402
 from utils.mlb_prop_matchup import format_mlb_matchup, mlb_matchup_parts  # noqa: E402
 from utils.soccer_keep_gates import soccer_list_eligible  # noqa: E402
@@ -102,7 +102,7 @@ from utils.stat_attach_guard import row_qualifies_for_list  # noqa: E402
 from utils.season_prop_leaders import annotate_rows as annotate_season_leaders  # noqa: E402
 from utils.l5_recency_policy import WNBA_L5_MIN, is_wnba_family  # noqa: E402
 from utils.pp_board_prop_map import is_ou_ranker_prop  # noqa: E402
-from utils.ticket_70_pool import skip_combo_player  # noqa: E402
+from utils.ticket_100_pool import skip_combo_player  # noqa: E402
 
 WEAK = {"weak", "easy", "easiest"}
 ELITE = {"elite", "hard", "hardest", "tough"}
@@ -696,7 +696,7 @@ def _badge(rec: dict, n_teams: int | None) -> dict:
 
     prop = str(rec.get("prop") or "")
     hitter_ks = sport == "MLB" and is_hitter_strikeout_prop(prop)
-    # Same exemption as Goblin-70 tickets — one answer for "does D apply".
+    # Same exemption as Goblin-100 tickets — one answer for "does D apply".
     skip_d = cfb_pass_yards_goblin_skip_d(rec)
     skip_matchup = not tier and rank is None
     if skip_matchup:

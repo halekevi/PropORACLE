@@ -1,6 +1,6 @@
 """Leg fields stored with a payout quote at scrape time.
 
-Goblin-70 status is computed from the leg's L5, L10, and D as posted then.
+Goblin-100 status is computed from the leg's L5, L10, and D as posted then.
 A missing window stays null. It is not treated as a gate failure.
 """
 from __future__ import annotations
@@ -95,5 +95,5 @@ def leg_snapshot(leg: dict) -> dict[str, Any]:
         "def_tier": str(leg.get("def_tier") or "").strip(),
         "role_tier": str(leg.get("role_tier") or "").strip(),
         "count_gate": gate,
-        "goblin70": gate if pick == "Goblin" else None,
+        "goblin100": gate if pick == "Goblin" else None,
     }

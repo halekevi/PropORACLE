@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pin tonight's PrizePicks N-correct / To Win rates from a live slip.
 
-Emergency only. Normal path is CDP scrape after Goblin-70 merge.
+Emergency only. Normal path is CDP scrape after Goblin-100 merge.
 Never pin 1st-place. Example:
 
   py -3.14 scripts/pin_payout_n_correct.py --date 2026-08-27 --legs 3 --goblins 3 --product Power --pays 3=2.0
@@ -10,7 +10,7 @@ Never pin 1st-place. Example:
 
 Then rebuild:
 
-  py -3.14 scripts/build_goblin70_tickets.py --date 2026-08-27 --write-web --publish-live
+  py -3.14 scripts/build_goblin100_tickets.py --date 2026-08-27 --write-web --publish-live
 """
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ def main() -> int:
         print(
             f"  {e['n_s']}S+{e['n_g']}G {e['product']} {e['n_legs']}  {e['n_correct']}"
         )
-    print("Rebuild: py -3.14 scripts/build_goblin70_tickets.py --date", args.date, "--write-web --publish-live")
+    print("Rebuild: py -3.14 scripts/build_goblin100_tickets.py --date", args.date, "--write-web --publish-live")
     return 0
 
 

@@ -18,33 +18,33 @@ def test_ticket_fingerprint_sorts_and_normalizes():
     assert fp == ";".join(sorted(fp.split(";")))
 
 
-def test_group_is_goblin70_from_name_and_track():
-    assert m._group_is_goblin70({"group_name": "X-Sport Goblin-70 Power 3"}, "X-Sport Goblin-70 Power 3")
-    assert m._group_is_goblin70({"group_name": "NFL Power 3"}, "NFL Power 3")
-    assert m._group_is_goblin70(
-        {"group_name": "WNBA Power 3", "tickets": [{"ticket_track": "goblin70"}]},
+def test_group_is_goblin100_from_name_and_track():
+    assert m._group_is_goblin100({"group_name": "X-Sport Goblin-100 Power 3"}, "X-Sport Goblin-100 Power 3")
+    assert m._group_is_goblin100({"group_name": "NFL Power 3"}, "NFL Power 3")
+    assert m._group_is_goblin100(
+        {"group_name": "WNBA Power 3", "tickets": [{"ticket_track": "goblin100"}]},
         "WNBA Power 3",
     )
-    assert not m._group_is_goblin70(
+    assert not m._group_is_goblin100(
         {"group_name": "MLB Core Power 2 #3", "tickets": [{"ticket_track": "graded_main"}]},
         "MLB Core Power 2 #3",
     )
 
 
-def test_tickets_html_hides_skip_including_goblin70():
+def test_tickets_html_hides_skip_including_goblin100():
     payload = {
         "date": "2026-08-28",
         "generated_at": "2026-08-28 14:41:26 UTC",
         "groups": [
             {
-                "group_name": "X-Sport Goblin-70 Power 3",
+                "group_name": "X-Sport Goblin-100 Power 3",
                 "n_legs": 3,
                 "power_payout": 2.0,
                 "tickets": [
                     {
-                        "ticket_id": "g70-1",
+                        "ticket_id": "g100-1",
                         "ticket_no": 1,
-                        "ticket_track": "goblin70",
+                        "ticket_track": "goblin100",
                         "est_win_prob": 0.34,
                         "ev_power": -0.11,
                         "payout": {"recommendation": "SKIP", "ev": -0.11, "p_all_win": 0.34},
@@ -89,10 +89,10 @@ def test_tickets_html_hides_skip_including_goblin70():
         ],
     }
     html, _title = m.render_tickets_body_html(payload)
-    assert 'data-track="goblin70"' in html
-    assert "function isGoblin70" in html
+    assert 'data-track="goblin100"' in html
+    assert "function isGoblin100" in html
     assert "if(hideSkip){" in html
-    assert "if(hideSkip && !isGoblin70(g))" not in html
+    assert "if(hideSkip && !isGoblin100(g))" not in html
     assert 'id="show-skip-toggle"' in html
     assert "tickets-hide-skip" in html
-    assert "if(isGoblin70(group)) return true;" in html
+    assert "if(isGoblin100(group)) return true;" in html
