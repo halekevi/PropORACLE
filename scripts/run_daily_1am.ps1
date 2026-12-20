@@ -1,28 +1,46 @@
 ﻿#requires -Version 5.1
 <#
 .SYNOPSIS
-  Scheduled 1:00 AM overnight update: fetch, change-check vs 9PM, conditional rebuild, publish.
+  Scheduled 1:00 AM full daily: git pull main, run_daily.ps1, prop snapshot, publish.
 
 .NOTES
-  Initial scrape + live publish is 9PM day-ahead (run_daily_day_ahead.ps1).
-  This job is the overnight **update** + payout CDP republish of that slate.
-  Same change-check as 10:30 / 4:30 (stamp_fetch_window → last_line_window.json):
-  skip pipeline + tickets when lines/props are unchanged; rebuild only sports that
-  gained new props (or full rebuild when lines moved). Catches NHL / soccer
-  props that post after 9PM without a quiet-night 68-minute full rebuild.
-  NBA1H and NBA1Q stay off this run; 3:45 and 8AM fetch those boards.
-  Grader + A1 stay at 3AM. Registered as "PropOracle - Daily 1AM".
+  Same run path as 9PM and 5AM. Sequential PrizePicks HTTP, then score, tickets, and publish.
+  Grader + A1 stay at 3AM. NBA1H and NBA1Q stay off this window.
+  Registered as "PropOracle - Daily 1AM".
 #>
 param()
 
 $ErrorActionPreference = "Continue"
 try { $Host.UI.RawUI.WindowTitle = "PropOracle - Daily 1AM" } catch { }
 $Root = Split-Path $PSScriptRoot -Parent
-$LateFetch = Join-Path $Root "scripts\run_nba_late_fetch.ps1"
+$Daily = Join-Path $Root "scripts\run_daily.ps1"
 $Snapshot = Join-Path $Root "scripts\log_prop_snapshot.ps1"
+$script:OneAmStarted = (Get-Date).ToUniversalTime().ToString("o")
+$script:OneAmReportWritten = $false
 
-if (-not (Test-Path $LateFetch)) {
-    Write-Error "Missing late-fetch script: $LateFetch"
+function Write-OneAmRunReport {
+    param([string]$Note = "", [int]$ExitCode = 0, [string]$Slate = "")
+    if ($script:OneAmReportWritten) { return }
+    $script:OneAmReportWritten = $true
+    $rr = Join-Path $Root "scripts\Write-PropOracleRunReport.ps1"
+    if (-not (Test-Path -LiteralPath $rr)) { return }
+    $d = if ("$Slate".Trim()) { "$Slate" } elseif ("$Today".Trim()) { "$Today" } else { "" }
+    try {
+        Write-Host "[1AM DAILY] Writing run report..." -ForegroundColor DarkGray
+        $path = & $rr -Date $d -Window "1AM" -RepoRoot $Root `
+            -Started $script:OneAmStarted -Note $Note -ExitCode $ExitCode
+        if (-not "$path" -or -not (Test-Path -LiteralPath "$path")) {
+            Write-Host "[1AM DAILY] WARN: run report file missing after write" -ForegroundColor Yellow
+        } else {
+            Write-Host "[1AM DAILY] Run report OK -> $path" -ForegroundColor DarkGray
+        }
+    } catch {
+        Write-Host "[1AM DAILY] WARN: run report failed: $($_.Exception.Message)" -ForegroundColor Yellow
+    }
+}
+
+if (-not (Test-Path $Daily)) {
+    Write-Error "Missing daily script: $Daily"
     exit 1
 }
 if (-not (Test-Path $Snapshot)) {
@@ -51,9 +69,9 @@ $branch = (git rev-parse --abbrev-ref HEAD 2>$null | Out-String).Trim()
 $mainWt = Get-MainWorktreeRoot
 if ($branch -ne "main") {
     if ($mainWt -and (Test-Path -LiteralPath (Join-Path $mainWt "scripts\run_daily.ps1"))) {
-        Write-Host "[1AM DAILY] On '$branch' - running overnight update inside main worktree: $mainWt" -ForegroundColor Yellow
+        Write-Host "[1AM DAILY] On '$branch' - running daily inside main worktree: $mainWt" -ForegroundColor Yellow
         $Root = $mainWt
-        $LateFetch = Join-Path $Root "scripts\run_nba_late_fetch.ps1"
+        $Daily = Join-Path $Root "scripts\run_daily.ps1"
         $Snapshot = Join-Path $Root "scripts\log_prop_snapshot.ps1"
         Set-Location $Root
     }
@@ -109,49 +127,38 @@ try {
     $Today = [System.TimeZoneInfo]::ConvertTimeFromUtc((Get-Date).ToUniversalTime(), $tz).ToString("yyyy-MM-dd")
 } catch { }
 
-# Same gate as 10:30 / 4:30: fetch -> stamp -> skip rebuild when nothing moved.
+# Grader 3AM owns grader + A1. 1AM is the overnight full daily, not a grade pass.
+$dailyArgs = @(
+    "-Date", $Today,
+    "-SkipGrader",
+    "-SkipHistoricalActuals"
+)
+Write-Host ("[1AM DAILY] Running run_daily.ps1 {0}" -f ($dailyArgs -join " ")) -ForegroundColor Cyan
 $env:PROPORACLE_BET_WINDOW = "1AM"
-if (-not "$($env:PROPORACLE_LATE_SPORT_REBUILD)".Trim()) {
-    $env:PROPORACLE_LATE_SPORT_REBUILD = "TENNIS,NBA,NHL,SOCCER,CBB,WCBB,CFB,NFL,MLB"
-}
-# Soft-pull overnight gaps only (skip fresh 9PM boards; stop on first 403).
+# Soft-pull: overnight window. NBA1H/NBA1Q stay off until 3:45 and 8AM.
 $softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
 if (Test-Path -LiteralPath $softPull) {
     . $softPull
     [void](Set-SoftPullFetchPlan -Window "1AM" -Date $Today -RepoRoot $Root)
 }
-Write-Host "[1AM DAILY] Overnight update via late_fetch (change-check vs 9PM; grader is 3AM)..." -ForegroundColor Cyan
+$paceReuse = Join-Path $Root "scripts\Apply-PaceDailyReuse.ps1"
+if (Test-Path -LiteralPath $paceReuse) {
+    . $paceReuse
+    [void](Set-PaceDailyReuse -Window "1AM" -Date $Today -RepoRoot $Root)
+}
 $loggedHelper = Join-Path $PSScriptRoot "Invoke-LoggedPwsh.ps1"
 if (-not (Test-Path -LiteralPath $loggedHelper)) { $loggedHelper = Join-Path $Root "scripts\Invoke-LoggedPwsh.ps1" }
-$childLog = Join-Path $LogsDir ("run_late_fetch_1am_{0:yyyy-MM-dd_HHmmss}.log" -f (Get-Date))
-$lateArgs = @("-Date", $Today, "-RunLabel", "1AM", "-SkipPayout")
-$dailyExit = 0
+$childLog = Join-Path $LogsDir ("run_daily_child_1am_{0:yyyy-MM-dd_HHmmss}.log" -f (Get-Date))
+$loggedHelperLoaded = $false
+$dailyExit = 1
 if (Test-Path -LiteralPath $loggedHelper) {
     . $loggedHelper
-    $dailyExit = Invoke-LoggedPwsh -File $LateFetch -ArgumentList $lateArgs -LogPath $childLog -WorkingDirectory $Root
+    $loggedHelperLoaded = $true
+    $dailyExit = Invoke-LoggedPwsh -File $Daily -ArgumentList $dailyArgs -LogPath $childLog -WorkingDirectory $Root
 } else {
     Write-Host "[1AM DAILY] WARN: Invoke-LoggedPwsh.ps1 missing -- child output may not be logged" -ForegroundColor Yellow
-    & pwsh -NoProfile -File $LateFetch @lateArgs
+    & pwsh -NoProfile -File $Daily @dailyArgs
     $dailyExit = $LASTEXITCODE
-}
-
-$rebuildTickets = $true
-$forcePayout = $false
-$deltaPath = Join-Path $Root "data\cache\last_line_window.json"
-if (Test-Path -LiteralPath $deltaPath) {
-    try {
-        $delta = Get-Content -LiteralPath $deltaPath -Raw | ConvertFrom-Json
-        if ($null -ne $delta.rebuild_tickets) { $rebuildTickets = [bool]$delta.rebuild_tickets }
-        if (($null -ne $delta.rebuild_sports) -and (@($delta.rebuild_sports).Count -gt 0)) {
-            $rebuildTickets = $true
-        }
-        if ([string]$delta.date -eq $Today -and [string]$delta.window -and [string]$delta.window -ne "other") {
-            $forcePayout = [bool]$delta.force_payout
-        }
-        Write-Host ("[1AM DAILY] stamp window={0} moved={1} rebuild_tickets={2} rebuild_sports={3}" -f `
-            $delta.window, $delta.n_moved_this_window, $rebuildTickets, `
-            (($delta.rebuild_sports | ForEach-Object { "$_" }) -join ",")) -ForegroundColor DarkGray
-    } catch { }
 }
 
 Write-Host "[1AM DAILY] Logging fetched prop snapshot..." -ForegroundColor Cyan
@@ -160,38 +167,61 @@ if ($LASTEXITCODE -ne 0) {
     Write-Host "[1AM DAILY] Snapshot logging failed" -ForegroundColor Yellow
 }
 
+$stampPy = Join-Path $Root "scripts\stamp_fetch_window.py"
+if (Test-Path -LiteralPath $stampPy) {
+    & py -3.14 -X utf8 $stampPy --date $Today --window "1AM" --archive-missing | Out-Null
+}
+
 $Health = Join-Path $Root "scripts\Write-DailyRunHealth.ps1"
+$healthExit = 0
 if (Test-Path -LiteralPath $Health) {
-    Write-Host "[1AM DAILY] Writing health stamp (empty no_slate is OK at 1AM; 5AM keeps updating)..." -ForegroundColor Cyan
-    & pwsh -NoProfile -File $Health -RepoRoot $Root -Label "1AM"
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "[1AM DAILY] Health stamp not green (exit $LASTEXITCODE) -- continuing; later windows update" -ForegroundColor Yellow
-    }
+    Write-Host "[1AM DAILY] Writing health stamp..." -ForegroundColor Cyan
+    & pwsh -NoProfile -File $Health -RepoRoot $Root -Label "1AM" -RequireTickets
+    $healthExit = $LASTEXITCODE
 }
 else {
     Write-Host "[1AM DAILY] WARN: Write-DailyRunHealth.ps1 missing" -ForegroundColor Yellow
 }
 
-# late_fetch already stamps + rebuilds G100 when needed. Re-run G100 only if lines/props moved
-# and late_fetch somehow skipped write-web (tickets exist but stamp says rebuild).
+if ($dailyExit -ne 0) {
+    Write-Host "[1AM DAILY] run_daily failed (exit $dailyExit)" -ForegroundColor Red
+    Write-OneAmRunReport -Note "run_daily_failed" -ExitCode ([int]$dailyExit) -Slate $Today
+    try { Stop-Transcript | Out-Null } catch { }
+    exit $dailyExit
+}
+if ($healthExit -ne 0) {
+    Write-Host "[1AM DAILY] HEALTH CHECK FAILED (exit $healthExit) -- Task Scheduler will show non-zero LastTaskResult" -ForegroundColor Red
+    Write-OneAmRunReport -Note "health_check_failed" -ExitCode ([int]$healthExit) -Slate $Today
+    try { Stop-Transcript | Out-Null } catch { }
+    exit $healthExit
+}
+
 $goblin100 = Join-Path $Root "scripts\build_goblin100_tickets.py"
-if ($rebuildTickets -and (Test-Path -LiteralPath $goblin100)) {
-    Write-Host "[1AM DAILY] Goblin-100 + mixer dual card for $Today (post late_fetch)..." -ForegroundColor Cyan
+if (Test-Path -LiteralPath $goblin100) {
+    Write-Host "[1AM DAILY] Goblin-100 + mixer dual card for $Today..." -ForegroundColor Cyan
     $g100Log = Join-Path $LogsDir ("g100_writeweb_1am_{0}_{1:yyyyMMdd_HHmmss}.log" -f $Today, (Get-Date))
     $g100Exit = 1
-    if ((Test-Path -LiteralPath $loggedHelper) -and (Get-Command Invoke-G100WriteWebStandalone -ErrorAction SilentlyContinue)) {
+    if ($loggedHelperLoaded -and (Get-Command Invoke-G100WriteWebStandalone -ErrorAction SilentlyContinue)) {
         $g100Exit = Invoke-G100WriteWebStandalone -ScriptPath $goblin100 -Date $Today -LogPath $g100Log -WorkingDirectory $Root
     }
     else {
+        Write-Host "[1AM DAILY] WARN: Invoke-LoggedPwsh.ps1 missing -- falling back to Tee-Object for --write-web" -ForegroundColor Yellow
         & py -3.14 -u -X utf8 $goblin100 --date $Today --write-web 2>&1 | Tee-Object -FilePath $g100Log
         $g100Exit = $LASTEXITCODE
+        Write-Host "write-web exit code: $g100Exit"
     }
     if ($g100Exit -ne 0) {
         Write-Host "[1AM DAILY] WARN: Goblin-100 dual card exit $g100Exit" -ForegroundColor Yellow
     }
 }
-elseif (-not $rebuildTickets) {
-    Write-Host "[1AM DAILY] Lines/props unchanged vs 9PM -- skipped ticket rebuild" -ForegroundColor DarkGray
+
+$publish = Join-Path $Root "scripts\Publish-LiveSite.ps1"
+if (Test-Path -LiteralPath $publish) {
+    Write-Host "[1AM DAILY] Publishing live site JSON to origin/main (before payout CDP)..." -ForegroundColor Cyan
+    & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today 1AM"
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[1AM DAILY] LIVE SITE PUBLISH FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
+    }
 }
 
 $bookLines = Join-Path $Root "scripts\run_book_line_capture.ps1"
@@ -207,45 +237,45 @@ if (Test-Path -LiteralPath $bookLines) {
 
 $livePayScript = Join-Path $Root "scripts\run_live_payout_capture.ps1"
 $dualTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
-if (Test-Path -LiteralPath $livePayScript) {
-    $rescrapeMode = if ($forcePayout) { "Force" } else { "Auto" }
-    Write-Host "[1AM DAILY] Payout CDP update (RescrapeMode=$rescrapeMode)..." -ForegroundColor Cyan
+$ppCd1 = $null
+if (Get-Command Get-PrizePicksCooldown -ErrorAction SilentlyContinue) {
+    $ppCd1 = Get-PrizePicksCooldown -Root $Root
+} elseif (Test-Path -LiteralPath (Join-Path $Root "scripts\Test-PrizePicksCooldown.ps1")) {
+    . (Join-Path $Root "scripts\Test-PrizePicksCooldown.ps1")
+    if (Get-Command Get-PrizePicksCooldown -ErrorAction SilentlyContinue) {
+        $ppCd1 = Get-PrizePicksCooldown -Root $Root
+    }
+}
+if ($ppCd1 -and $ppCd1.Active) {
+    Write-Host ("[1AM DAILY] payout {0}" -f $ppCd1.Message) -ForegroundColor Yellow
+} elseif (Test-Path -LiteralPath $livePayScript) {
+    Write-Host "[1AM DAILY] Payout CDP update (missing live + changed props)..." -ForegroundColor Cyan
     try {
         & pwsh -NoProfile -File $livePayScript -Date $Today -Root $Root -TicketsPath $dualTickets `
-            -RescrapeMode $rescrapeMode -Window "1AM" -RebuildRateCard -FillMissingTickets
+            -RescrapeMode Auto -Window "1AM" -RebuildRateCard -FillMissingTickets
         Write-Host "[1AM DAILY] Payout scrape exit $LASTEXITCODE" -ForegroundColor DarkGray
+        if ((Test-Path -LiteralPath $publish) -and $LASTEXITCODE -eq 0) {
+            Write-Host "[1AM DAILY] Republishing after payout floors..." -ForegroundColor Cyan
+            & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today 1AM payout floors"
+        }
     } catch {
         Write-Host "[1AM DAILY] WARN: payout scrape failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
     }
 }
 
-$publish = Join-Path $Root "scripts\Publish-LiveSite.ps1"
-if (Test-Path -LiteralPath $publish) {
-    Write-Host "[1AM DAILY] Publishing live site JSON to origin/main..." -ForegroundColor Cyan
-    & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today 1AM"
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "[1AM DAILY] LIVE SITE PUBLISH FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
-    }
-}
-else {
-    Write-Host "[1AM DAILY] WARN: Publish-LiveSite.ps1 missing" -ForegroundColor Yellow
-}
-
-if ($dailyExit -ne 0) {
-    Write-Host "[1AM DAILY] late_fetch failed (exit $dailyExit) -- publish still attempted" -ForegroundColor Red
-    try { Stop-Transcript | Out-Null } catch { }
-    exit $dailyExit
-}
-
 $AssertFresh = Join-Path $Root "scripts\Assert-ActiveSportsFresh.ps1"
 if (Test-Path -LiteralPath $AssertFresh) {
-    Write-Host "[1AM DAILY] Asserting active sports FRESH (soft -- no_slate expected overnight)..." -ForegroundColor Cyan
+    Write-Host "[1AM DAILY] Asserting active sports FRESH..." -ForegroundColor Cyan
     & pwsh -NoProfile -File $AssertFresh -RepoRoot $Root -Today $Today -JsonOut (Join-Path $Root "logs\LAST_ACTIVE_SPORTS_FRESH.json")
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "[1AM DAILY] Freshness not all-green (exit $LASTEXITCODE) -- not failing 1AM; 8AM re-checks" -ForegroundColor Yellow
+        Write-Host "[1AM DAILY] ACTIVE SPORTS FRESHNESS GATE FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
+        Write-OneAmRunReport -Note "freshness_gate_failed" -ExitCode ([int]$LASTEXITCODE) -Slate $Today
+        try { Stop-Transcript | Out-Null } catch { }
+        exit $LASTEXITCODE
     }
 }
 
 Write-Host "[1AM DAILY] Complete" -ForegroundColor Green
+Write-OneAmRunReport -Note "complete" -ExitCode 0 -Slate $Today
 try { Stop-Transcript | Out-Null } catch { }
 exit 0

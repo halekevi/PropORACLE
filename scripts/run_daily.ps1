@@ -14,7 +14,7 @@
          STEP D-payout: after STEP E; first scrape of the day is full Force; later windows re-scrape
          missing live_cdp + tickets whose lines/types moved. 9PM day-ahead scrapes after its G100 rebuild.
          Every cadence window (9PM / 1AM / 8AM / 9AM / 9:45 / 10:30 / 1PM / 4:30) writes scrape logs.
-         A1 + grader run at Grader 3AM (run_grader_evening.ps1); 9PM is initial fetch + live publish for tomorrow; Daily 1AM is update + payout CDP.
+         A1 + grader run at Grader 3AM (run_grader_evening.ps1); 9PM is initial fetch + live publish for tomorrow; Daily 1AM and 5AM both run this daily path.
          Disk preflight logs to run_daily_<date>.log first and only aborts if C: AND the repo drive are both critical.
          11:00 / 15:00 Payout CDP tasks are catchup only.
          Tennis: -TennisDate defaults to same day as -Date (9PM day-ahead + 1AM/8AM+ refreshes); override when needed.

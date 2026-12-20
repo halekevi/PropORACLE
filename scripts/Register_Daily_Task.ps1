@@ -208,7 +208,7 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - Daily 1AM" `
-    -Description "Overnight soft-pull vs 9PM: gaps/posters (NHL/soccer/NBA), skip fresh boards, leave NBA1H/NBA1Q for 3:45, stop on 403, publish. Part of full-card-before-5AM cadence." `
+    -Description "Overnight full daily, same path as 5AM: run_daily.ps1, tickets, payout, publish. NBA1H/NBA1Q stay off until 3:45. Grader stays at 3AM." `
     -ScriptPath $Script1 `
     -At "01:00"
 

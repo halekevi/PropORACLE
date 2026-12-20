@@ -174,6 +174,17 @@ def test_fetchers_do_not_retry_after_403():
     assert offenders == [], "403 retry / missing stop:\n" + "\n".join(offenders)
 
 
+def test_1am_runs_the_same_daily_path_as_5am():
+    one = _read("scripts/run_daily_1am.ps1")
+    five = _read("scripts/run_daily_5am.ps1")
+    assert "scripts\\run_daily.ps1" in one or "scripts/run_daily.ps1" in one
+    assert "run_nba_late_fetch.ps1" not in one
+    assert 'PROPORACLE_BET_WINDOW = "1AM"' in one
+    assert "-SkipGrader" in one
+    assert "Set-SoftPullFetchPlan -Window \"1AM\"" in one
+    assert "scripts\\run_daily.ps1" in five or "scripts/run_daily.ps1" in five
+
+
 def test_scheduled_http_uses_manual_commands_sequentially():
     daily = _read("scripts/run_daily.ps1")
     late = _read("scripts/run_nba_late_fetch.ps1")
