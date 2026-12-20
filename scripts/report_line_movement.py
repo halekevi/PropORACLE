@@ -74,6 +74,22 @@ def main() -> None:
             params.append(sport)
         sql += " ORDER BY sport, fetched_at"
         rows = list(conn.execute(sql, params))
+        # Older period pulls were filed under the parent sport. A clock far smaller
+        # than that board's largest pull for this date is not the same board.
+        # A real slate pull that was only marked partial because yesterday's board
+        # was larger is kept.
+        clock_n: dict[tuple[str, str], int] = defaultdict(int)
+        for row in rows:
+            clock_n[(str(row["sport"]).upper(), str(row["fetched_at"]))] += 1
+        peak: dict[str, int] = defaultdict(int)
+        for (board, _clock), n in clock_n.items():
+            peak[board] = max(peak[board], n)
+        rows = [
+            row
+            for row in rows
+            if clock_n[(str(row["sport"]).upper(), str(row["fetched_at"]))]
+            >= 0.25 * peak[str(row["sport"]).upper()]
+        ]
 
         events = []
         try:
@@ -216,6 +232,7 @@ def main() -> None:
     ]
 
     print(f"line movement game_date={game_date} props_changed={len(moved_props)}")
+    print("  first offer is the first kept fetch; clocks under 25% of that board's peak are left out")
     print(f"  line moves={line_moves} pick moves={sum(pick_moves.values())} adjusted_and_moved={both}")
     if pick_moves:
         print("  pick path", dict(pick_moves))
