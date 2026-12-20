@@ -1,6 +1,7 @@
 ﻿# PrizePicks step1 cascade: HTTP (chrome131) → CDP → Playwright.
 # Dot-source from run_pipeline.ps1 / run_wnba_pipeline.ps1 / parallel jobs.
-# Most reliable path matches MLB: fail-fast HTTP when Chrome 9222 is up, then CDP, then Playwright.
+# Scheduled path: HTTP first for every league, then one CDP batch for HTTP misses.
+# Never open Chrome just because port 9222 is listening.
 
 $script:PrizePicksCascadeDir = $PSScriptRoot
 
@@ -189,6 +190,8 @@ function Get-PrizePicksStep1TimeoutSec {
     $raw = "$($env:PROPORACLE_NBA_STEP1_TIMEOUT_SEC)".Trim()
     if ($nba -and $raw -match '^\d+$') { return [Math]::Max(60, [int]$raw) }
     if ($nba) { return 600 }
+    $nfl = "$SportLabel".Trim().ToUpperInvariant() -in @("NFL", "NFL1H", "NFL1Q")
+    if ($nfl -and "$Mode" -eq "http") { return 360 }
     if ("$Mode" -eq "http") { return 240 }
     return 180
 }
@@ -846,7 +849,9 @@ function Invoke-PrizePicksStep1Cascade {
         $nbaFamily = $SportLabel -in @("NBA", "NBA1H", "NBA1Q")
         # NBA fail-fast caps pagination at 4 pages (~1k rows). A full slate is
         # one 3k page today, but a 10k night paginates -- keep the 20-page pull.
-        if ($FailFastFlag -and -not $nbaFamily -and ($cdpReachable -or $httpOnly)) {
+        # HTTP-only scheduled pass matches the manual fetch: full retries, no fail-fast.
+        # Fail-fast is only for the old "Chrome is up, fail HTTP quickly, then CDP" path.
+        if ($FailFastFlag -and -not $nbaFamily -and $cdpReachable -and -not $httpOnly) {
             if ($http -notcontains $FailFastFlag) { $http += $FailFastFlag }
         }
 
@@ -906,6 +911,15 @@ function Invoke-PrizePicksStep1Cascade {
                 return $false
             }
             if ($exit -eq 124) {
+                if ($deferCdp -and -not $cdpOnly) {
+                    Add-PrizePicksDeferredCdp -Kind "cascade" -SportLabel $SportLabel -WorkDir $WorkDir `
+                        -ScriptRel $ScriptRel -OutputPath $OutputPath -PipelineDate $PipelineDate `
+                        -HttpArgs $HttpArgs -CdpExtraArgs $CdpExtraArgs -PlaywrightExtraArgs $PlaywrightExtraArgs `
+                        -SkipDateHealth:$SkipDateHealth -FailFastFlag $FailFastFlag
+                    Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_timeout_defer_cdp" -PipelineDate $PipelineDate
+                    Write-PP "      [$SportLabel] HTTP timed out -- queued for CDP after every league HTTP" "Yellow"
+                    return $false
+                }
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_timeout" -PipelineDate $PipelineDate
                 Write-PP "      [$SportLabel] HTTP timed out -- not falling back to CDP" "Yellow"
                 return $false

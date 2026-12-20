@@ -842,8 +842,7 @@ else {
     $nhlArgs = @(
         "-3.14", ".\scripts\step1_fetch_prizepicks_nhl.py",
         "--append", "--date", "$PipeDate", "--output", $nhlStep1,
-        "--max-retries", "$MaxRetries",
-        "--fail-fast"
+        "--max-retries", "$MaxRetries"
     )
     $nhlExit = Invoke-LateFetchHttpThenCdp -Label "NHL step1" -HttpArgs $nhlArgs -WorkingDirectory $NHLDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
     [void](Stop-LateFetchIfPpBlocked -AfterLabel "NHL")
@@ -869,7 +868,7 @@ Write-Host "[LATE_FETCH] Fetching Soccer props (append)..."
 $soccerArgs = @(
     "-3.14", ".\scripts\step1_fetch_prizepicks_soccer.py",
     "--append", "--date", "$PipeDate", "--output", $soccerStep1,
-    "--max-retries", "$MaxRetries", "--fail-fast", "--include-tomorrow"
+    "--max-retries", "$MaxRetries", "--include-tomorrow"
 )
 $soccerExit = Invoke-LateFetchHttpThenCdp -Label "Soccer step1" -HttpArgs $soccerArgs -WorkingDirectory $SoccerDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
 [void](Stop-LateFetchIfPpBlocked -AfterLabel "Soccer")
@@ -912,12 +911,11 @@ else {
     )
     # Hard wall: silent CDP hang used to hold the parent refresh for 3h (10800s).
     # Healthy full NBA CDP board finishes in minutes; 10m is the ceiling.
-    $nbaHttpTimeout = 180
+    $nbaHttpTimeout = 300
     $nbaCdpTimeout = 600
     if ("$($env:PROPORACLE_NBA_STEP1_TIMEOUT_SEC)".Trim() -match '^\d+$') {
         $nbaCdpTimeout = [Math]::Max(60, [int]$Matches[0])
     }
-    $nbaArgs += "--fail-fast"
     $nbaExit = Invoke-LateFetchHttpThenCdp -Label "NBA step1" -HttpArgs $nbaArgs -WorkingDirectory $NBADir -HttpTimeoutSec $nbaHttpTimeout -CdpTimeoutSec $nbaCdpTimeout -CdpUrl $CdpUrl
     [void](Stop-LateFetchIfPpBlocked -AfterLabel "NBA")
     if ($nbaExit -ne 0) {
@@ -943,13 +941,7 @@ else {
     if (Test-Path -LiteralPath $wnbaPs1) {
         $wnbaArgs = @("-NoProfile", "-File", $wnbaPs1, "-Date", $PipeDate, "-Step1Only", "-Max403Retries", "$MaxRetries")
         if ($Quiet403) { $wnbaArgs += "-Quiet403" }
-        # Prefer CDP whenever Chrome is listening -- not only MANUAL_CDP labels.
-        # HTTP-first with high retries was hanging refreshes on DataDome.
-        if ($CdpReachable) {
-            $wnbaArgs += "-CdpWhenListening"
-            Write-Host "[LATE_FETCH] WNBA: CDP reachable -- browser-first" -ForegroundColor DarkGray
-        }
-        $wnbaTimeout = if ($CdpReachable) { 240 } else { 180 }
+        $wnbaTimeout = 240
         $wnbaExit = Invoke-TimedCommand -Label "WNBA step1" -FilePath "pwsh" -ArgumentList $wnbaArgs -WorkingDirectory $Root -TimeoutSec $wnbaTimeout
         $wnbaRows = Get-CsvDataRowCount -CsvPath $wnbaStep1
         if ($wnbaExit -eq 0 -and $wnbaRows -eq 0) {
@@ -976,7 +968,6 @@ $tennisArgs = @(
     "--league_id", "5",
     "--output", $tennisStep1,
     "--retries", "$MaxRetries",
-    "--fail-fast",
     "--replace"
 )
 $tennisExit = Invoke-LateFetchHttpThenCdp -Label "Tennis step1" -HttpArgs $tennisArgs -WorkingDirectory $TennisDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
@@ -1010,7 +1001,6 @@ foreach ($golfBoard in @(
         "--league_id", $gLid,
         "--output", $golfStep1,
         "--retries", "$MaxRetries",
-        "--fail-fast",
         "--replace"
     )
     $golfExit = Invoke-LateFetchHttpThenCdp -Label "$gLabel step1" -HttpArgs $golfArgs -WorkingDirectory $GolfDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
@@ -1048,9 +1038,12 @@ else {
         "--date", "$PipeDate",
         "--replace",
         "--horizon-days", "7",
-        "--fail-fast"
+        "--no-season"
     )
-    $nflExit = Invoke-LateFetchHttpThenCdp -Label "NFL step1" -HttpArgs $nflArgs -WorkingDirectory $NFLDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+    $nflMonth = 0
+    try { $nflMonth = [int]("$PipeDate".Substring(5, 2)) } catch { $nflMonth = 0 }
+    if ($nflMonth -notin @(7, 8)) { $nflArgs += "--no-preseason" }
+    $nflExit = Invoke-LateFetchHttpThenCdp -Label "NFL step1" -HttpArgs $nflArgs -WorkingDirectory $NFLDir -HttpTimeoutSec 300 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
     [void](Stop-LateFetchIfPpBlocked -AfterLabel "NFL")
     $nflFailed = ($nflExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $nflStep1) -eq 0)
     if ($nflFailed) {
@@ -1087,10 +1080,10 @@ else {
             $pStep1 = Join-Path $pOut "step1_pp_props_today.csv"
             $pArgs = @(
                 "-3.14", ".\scripts\step1_fetch_prizepicks_nfl.py",
-                "--output", $pStep1, "--date", "$PipeDate", "--replace", "--horizon-days", "7", "--fail-fast",
+                "--output", $pStep1, "--date", "$PipeDate", "--replace", "--horizon-days", "7",
                 "--league_id", $lid, "--no-preseason", "--no-season"
             )
-            [void](Invoke-LateFetchHttpThenCdp -Label "$($tag.ToUpper()) step1" -HttpArgs $pArgs -WorkingDirectory $NFLDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl)
+            [void](Invoke-LateFetchHttpThenCdp -Label "$($tag.ToUpper()) step1" -HttpArgs $pArgs -WorkingDirectory $NFLDir -HttpTimeoutSec 300 -CdpTimeoutSec 240 -CdpUrl $CdpUrl)
         }
     }
     }
@@ -1118,7 +1111,7 @@ else {
         Write-Host "[LATE_FETCH] Fetching $label props (league_id=$lid)..."
         $cbbArgs = @(
             "-3.14", ".\scripts\pipeline\step1_pp_cbb_scraper.py",
-            "--league_id", $lid, "--out", $step1, "--fail-fast"
+            "--league_id", $lid, "--out", $step1
         )
         $cbbExit = Invoke-LateFetchHttpThenCdp -Label "$label step1" -HttpArgs $cbbArgs -WorkingDirectory $CBBDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
         [void](Stop-LateFetchIfPpBlocked -AfterLabel $label)
@@ -1156,8 +1149,7 @@ else {
     Write-Host "[LATE_FETCH] Fetching CFB props..."
     $cfbArgs = @(
         "-3.14", ".\scripts\pipeline\step1_pp_cfb_scraper.py",
-        "--out", $cfbStep1,
-        "--fail-fast"
+        "--out", $cfbStep1
     )
     # Prefer HTTP prizepools (combos). CDP pickem only when HTTP failed *without* a 403 --
     # never burn Chrome after DataDome already stamped the session.
@@ -1203,8 +1195,7 @@ else {
     $cfb1hArgs = @(
         "-3.14", ".\scripts\pipeline\step1_pp_cfb_scraper.py",
         "--league_id", "184",
-        "--out", $cfb1hStep1,
-        "--fail-fast"
+        "--out", $cfb1hStep1
     )
     $cfb1hExit = Invoke-TimedCommand -Label "CFB1H step1" -FilePath "py" -ArgumentList $cfb1hArgs -WorkingDirectory $CFBDir -TimeoutSec 150
     if (($cfb1hExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $cfb1hStep1) -eq 0)) {
@@ -1288,14 +1279,14 @@ if (Test-SportInactive "MLB") {
     Write-Host "[LATE_FETCH] Skipping MLB fetch (inactive in config\active_sports.json)" -ForegroundColor DarkGray
 }
 else {
-    # MLB -- CDP-first when Chrome is listening (same DataDome pattern as WNBA).
-    # HTTP full waves only when CDP is down; never burn 20-40 min of 403 stacks with CDP already up.
+    # MLB -- HTTP first, same as the other boards. Chrome on 9222 is not a CDP trigger.
     Write-Host "[LATE_FETCH] Fetching MLB props (append)..." -ForegroundColor Cyan
     $MLBDir = Join-Path $SportsRoot "MLB"
     $mlbRunOut = Ensure-RunOutDir -SportTag "mlb"
     $mlbStep1 = Join-Path $mlbRunOut "step1_mlb_props.csv"
     $env:PROPORACLE_CURL_IMPERSONATE = "chrome131"
-    $mlbHttpArgs = @(
+    $mlbArgs = @(
+        "-3.14", ".\scripts\step1_fetch_prizepicks_mlb.py",
         "--date", "$PipeDate",
         "--output", $mlbStep1,
         "--per-page", "250",
@@ -1308,53 +1299,9 @@ else {
         "--api-403-cooldown-jitter-max", "40",
         "--append"
     )
-    $mlbCdpUrl = if ($env:PROPORACLE_MLB_CDP_URL) { "$($env:PROPORACLE_MLB_CDP_URL)".Trim() } else { $CdpUrl }
-    $mlbCdpReachable = $CdpReachable
-    if (-not $mlbCdpReachable) {
-        try {
-            $mlbCdpProbe = Invoke-RestMethod -Uri "$mlbCdpUrl/json/version" -TimeoutSec 2 -ErrorAction Stop
-            if ($mlbCdpProbe) { $mlbCdpReachable = $true }
-        }
-        catch { $mlbCdpReachable = $false }
-    }
-
-    Push-Location $MLBDir
-    try {
-        if ($mlbCdpReachable) {
-            Write-Host "[LATE_FETCH] MLB: CDP reachable -- browser-first ($mlbCdpUrl)" -ForegroundColor DarkGray
-            & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" `
-                "--cdp" $mlbCdpUrl `
-                "--timeout" "120" `
-                "--retries" "1" `
-                "--retry_delay" "5" `
-                "--append" `
-                "--date" "$PipeDate" `
-                "--output" $mlbStep1
-            if ($LASTEXITCODE -ne 0) {
-                Write-Host "[LATE_FETCH] MLB CDP failed (exit $LASTEXITCODE) -- HTTP fallback (full 403 backoff)" -ForegroundColor Yellow
-                & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" @mlbHttpArgs
-            }
-        }
-        else {
-            Write-Host "[LATE_FETCH] MLB: CDP down -- HTTP first (full 403 backoff)" -ForegroundColor DarkGray
-            & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" @mlbHttpArgs
-        }
-        if ($LASTEXITCODE -ne 0) {
-            Write-Host "[LATE_FETCH] MLB falling back to Playwright" -ForegroundColor Yellow
-            & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" `
-                "--playwright" `
-                "--timeout" "240" `
-                "--retries" "1" `
-                "--retry_delay" "5" `
-                "--append" `
-                "--date" "$PipeDate" `
-                "--output" $mlbStep1
-        }
-    }
-    finally {
-        Pop-Location
-    }
-    if ($LASTEXITCODE -ne 0) {
+    $mlbExit = Invoke-LateFetchHttpThenCdp -Label "MLB step1" -HttpArgs $mlbArgs -WorkingDirectory $MLBDir -HttpTimeoutSec 240 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
+    [void](Stop-LateFetchIfPpBlocked -AfterLabel "MLB")
+    if ($mlbExit -ne 0) {
         $mlbRows = Get-CsvDataRowCount -CsvPath $mlbStep1
         if (-not (Resolve-Step1MorningFallback -Sport "MLB" -Step1Path $mlbStep1 -MaxRetries $MaxRetries -FetchFailed $true)) {
             Write-Host "[LATE_FETCH][HIGH] MLB step1 failed and no fallback rows are available. Continuing pipeline for other sports." -ForegroundColor Red
@@ -1380,8 +1327,7 @@ if (-not $NHLOffSeason) {
         "-3.14", ".\scripts\step1_fetch_prizepicks_nhl.py",
         "--league_id", "227",
         "--date", "$PipeDate",
-        "--output", $nhl1pStep1,
-        "--fail-fast"
+        "--output", $nhl1pStep1
     )
     $nhl1pExit = Invoke-LateFetchHttpThenCdp -Label "NHL1P step1" -HttpArgs $nhl1pArgs -WorkingDirectory $NHLDir -HttpTimeoutSec 150 -CdpTimeoutSec 240 -CdpUrl $CdpUrl
     [void](Stop-LateFetchIfPpBlocked -AfterLabel "NHL1P")
@@ -1427,11 +1373,10 @@ if (-not $NBAOffSeason -and -not $skipNbaPeriodsThisRun) {
             "--jitter_seconds", "14.0",
             "--replace",
             "--no-preseason",
-            "--fail-fast",
             "--date", $PipeDate,
             "--output", $periodStep1
         )
-        $periodExit = Invoke-LateFetchHttpThenCdp -Label "$($period.Tag) step1" -HttpArgs $periodArgs -WorkingDirectory $NBADir -HttpTimeoutSec 180 -CdpTimeoutSec 600 -CdpUrl $CdpUrl
+        $periodExit = Invoke-LateFetchHttpThenCdp -Label "$($period.Tag) step1" -HttpArgs $periodArgs -WorkingDirectory $NBADir -HttpTimeoutSec 300 -CdpTimeoutSec 600 -CdpUrl $CdpUrl
         [void](Stop-LateFetchIfPpBlocked -AfterLabel $period.Tag)
         $periodRows = Get-CsvDataRowCount -CsvPath $periodStep1
         if ($periodExit -ne 0) {

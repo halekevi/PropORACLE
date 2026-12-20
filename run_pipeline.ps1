@@ -728,7 +728,7 @@ function Invoke-NBAStep1Fetch {
         $output = & py -3.14 ".\scripts\step1_fetch_prizepicks_api.py" `
             --league_id 7 --game_mode pickem --per_page 250 --max_pages 20 `
             --sleep 2.0 --cooldown_seconds 90 --max_cooldowns 3 --jitter_seconds 10.0 `
-            --replace --date $PipelineDate `
+            --replace --date $PipelineDate --no-preseason `
             --output $OutputPath 2>&1
         $exit = $LASTEXITCODE
         foreach ($line in $output) { Write-Host "        $line" -ForegroundColor DarkGray }
@@ -812,12 +812,19 @@ function Invoke-MLBStep1Fetch {
         $env:PROPORACLE_CURL_IMPERSONATE = "chrome131"   # match WNBA -- chrome120 hits DataDome 403
 
         $cdpUrl = if ($env:PROPORACLE_MLB_CDP_URL) { "$($env:PROPORACLE_MLB_CDP_URL)".Trim() } else { "http://127.0.0.1:9222" }
-        $cdpReachable = Test-MlbCdpReachable -CdpUrl $cdpUrl
-        if ($cdpReachable) {
-            Write-Host "      [MLB] CDP up - using fail-fast HTTP (quick 403 exit -> CDP)" -ForegroundColor DarkCyan
+        $deferCdp = Test-PrizePicksDeferCdp
+        # HTTP pass: do not probe Chrome or fail-fast just because 9222 is listening.
+        $cdpReachable = $false
+        if (-not $deferCdp) {
+            $cdpReachable = Test-MlbCdpReachable -CdpUrl $cdpUrl
+            if ($cdpReachable) {
+                Write-Host "      [MLB] CDP up - using fail-fast HTTP (quick 403 exit -> CDP)" -ForegroundColor DarkCyan
+            }
+        } else {
+            Write-Host "      [MLB] HTTP first -- CDP waits until every league finishes HTTP" -ForegroundColor DarkCyan
         }
 
-        $httpArgs = Get-MlbStep1HttpArgList -PipelineDate $PipelineDate -OutputPath $OutputPath -FailFast403:$cdpReachable
+        $httpArgs = Get-MlbStep1HttpArgList -PipelineDate $PipelineDate -OutputPath $OutputPath -FailFast403:($cdpReachable -and -not $deferCdp)
         $cmdHttpDisplay = "py -3.14 -u .\scripts\step1_fetch_prizepicks_mlb.py $($httpArgs -join ' ')"
         Write-Host "        CMD: $cmdHttpDisplay" -ForegroundColor DarkGray
         $output = & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" @httpArgs 2>&1
@@ -829,9 +836,26 @@ function Invoke-MLBStep1Fetch {
                 Write-Host "      OK (HTTP)" -ForegroundColor Green
                 return $true
             }
+            if ($httpHealth.reason -in @("empty_file", "missing_file")) {
+                Write-Host "      OK (HTTP, 0 props -- no slate)" -ForegroundColor DarkGray
+                return $true
+            }
             Write-Host "      [MLB] HTTP returned exit 0 but step1 is unhealthy ($($httpHealth.reason)) -- falling back to CDP..." -ForegroundColor Yellow
         } else {
             Write-Host "      MLB HTTP fetch failed (exit $exit); falling back to CDP..." -ForegroundColor Yellow
+        }
+
+        $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
+        if ($httpBlocked -or (Test-PrizePicksFetchBlockedNow)) {
+            Write-Host "      [MLB] HTTP 403/DataDome -- abort run (no CDP/Playwright)" -ForegroundColor Yellow
+            return $false
+        }
+        if ($deferCdp) {
+            Add-PrizePicksDeferredCdp -Kind "cascade" -SportLabel "MLB" -WorkDir $WorkDir `
+                -ScriptRel ".\scripts\step1_fetch_prizepicks_mlb.py" -OutputPath $OutputPath `
+                -PipelineDate $PipelineDate -HttpArgs $httpArgs
+            Write-Host "      [MLB] HTTP failed -- queued for CDP after every league HTTP" -ForegroundColor Yellow
+            return $false
         }
 
         if ($cdpReachable) {
@@ -1226,101 +1250,37 @@ function Run-NBAPeriodPipeline {
 
     $ok = $true
     if (-not $SkipFetchStep) {
-        Write-Host "  --> ${tagLower} Step 1 - Fetch PrizePicks" -ForegroundColor Yellow
-        Push-Location $NBADir
-        try {
-            $argList = @(
-                ".\scripts\step1_fetch_prizepicks_api.py",
+        Write-Host "  --> ${tagLower} Step 1 - Fetch PrizePicks (HTTP first)" -ForegroundColor Yellow
+        if ((Get-Command Test-PrizePicksFetchBlockedNow -ErrorAction SilentlyContinue) -and (Test-PrizePicksFetchBlockedNow)) {
+            Write-Host "      SKIP $tagLower -- cooldown/403 abort active" -ForegroundColor Yellow
+            return $true
+        }
+        $periodLabel = $tagLower.ToUpperInvariant()
+        $ok = Invoke-PrizePicksStep1Cascade -SportLabel $periodLabel -WorkDir $NBADir `
+            -ScriptRel ".\scripts\step1_fetch_prizepicks_api.py" `
+            -OutputPath $step1 -PipelineDate $Date `
+            -HttpArgs @(
                 "--league_id", "$LeagueId", "--game_mode", "pickem",
                 "--per_page", "250", "--max_pages", "20",
                 "--sleep", "2.0", "--cooldown_seconds", "90", "--max_cooldowns", "3",
                 "--jitter_seconds", "10.0", "--replace", "--output", $step1, "--date", $Date,
                 "--no-preseason"
             )
-            $cdpUrl = if ($env:PROPORACLE_CDP_URL) { "$($env:PROPORACLE_CDP_URL)".Trim() } else { "http://127.0.0.1:9222" }
-            $cdpUp = $false
-            try {
-                $tcp = New-Object System.Net.Sockets.TcpClient
-                $iar = $tcp.BeginConnect("127.0.0.1", 9222, $null, $null)
-                $cdpUp = $iar.AsyncWaitHandle.WaitOne(400) -and $tcp.Connected
-                $tcp.Close()
-            } catch { $cdpUp = $false }
-            if ($cdpUp) {
-                $argList += @("--cdp", $cdpUrl)
-            } else {
-                $argList += "--fail-fast"
-            }
-            Write-Host "        CMD: py -3.14 $($argList -join ' ')" -ForegroundColor DarkGray
-
-            if ((Get-Command Test-PrizePicksFetchBlockedNow -ErrorAction SilentlyContinue) -and (Test-PrizePicksFetchBlockedNow)) {
-                Write-Host "      SKIP $tagLower -- cooldown/403 abort active" -ForegroundColor Yellow
+        $periodRowsOnDisk = 0
+        if (Test-Path -LiteralPath $step1) {
+            try { $periodRowsOnDisk = (Import-Csv -LiteralPath $step1 | Measure-Object).Count } catch { $periodRowsOnDisk = 0 }
+        }
+        if (-not $ok) {
+            if ($periodRowsOnDisk -le 0) {
+                Write-Host "      No usable $tagLower board right now -- clearing stale period files and skipping." -ForegroundColor DarkGray
+                foreach ($stale in @($step1, $step2, $step3, $step4, $step5, $step6, $step7, $step8Csv, $step8Xlsx)) {
+                    Remove-Item $stale -Force -ErrorAction SilentlyContinue
+                }
+                Remove-Item $datedOut -Force -ErrorAction SilentlyContinue
                 return $true
             }
-            # Hard wall so a silent PP hang cannot hold Daily refresh.lock.
-            # NBA period boards stay under 10m (was 20m); still longer than non-NBA inpage walls.
-            $periodFetchTimeoutSec = 600
-            if ("$($env:PROPORACLE_PERIOD_STEP1_TIMEOUT_SEC)".Trim() -match '^\d+$') {
-                $periodFetchTimeoutSec = [Math]::Max(60, [int]$Matches[0])
-            }
-            Write-Host "        Timeout: ${periodFetchTimeoutSec}s (hard)" -ForegroundColor DarkGray
-            $job = Start-Job -ScriptBlock {
-                param($Payload)
-                Set-Location $Payload.Dir
-                $env:PYTHONUTF8 = "1"
-                $env:PYTHONIOENCODING = "utf-8"
-                $output = & py -3.14 @($Payload.Args) 2>&1
-                [pscustomobject]@{ Output = $output; Exit = [int]$LASTEXITCODE }
-            } -ArgumentList @{ Dir = (Get-Location).Path; Args = $argList }
-            $completed = Wait-Job -Job $job -Timeout $periodFetchTimeoutSec
-            if (-not $completed) {
-                Stop-Job -Job $job -ErrorAction SilentlyContinue
-                Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
-                # Also kill orphan py children that may outlive the job on some hosts.
-                Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
-                    Where-Object { $_.CommandLine -and $_.CommandLine -match [regex]::Escape($step1) } |
-                    ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-                Write-Host "      FAILED (timeout after ${periodFetchTimeoutSec}s) -- skipping $tagLower so Daily can continue" -ForegroundColor Red
-                return $true
-            }
-            $result = Receive-Job -Job $job
-            Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
-            $out = @($result.Output)
-            $exit = [int]$result.Exit
-            foreach ($line in $out) { Write-Host "        $line" -ForegroundColor DarkGray }
-            $joined = ($out | Out-String)
-            if ($joined -match '403|Forbidden|DataDome|HTTP_403|cooldown|inpage-eval-failed') {
-                if (Get-Command Set-PrizePicksFetchAbort -ErrorAction SilentlyContinue) {
-                    Set-PrizePicksFetchAbort -Reason ("${tagLower}_period_403")
-                } else {
-                    $env:PROPORACLE_PP_FETCH_ABORT = "1"
-                }
-            }
-            if ($exit -ne 0) {
-                # Empty / still-thin period board = no_slate (soft). Clear step1+dated
-                # roots so combined never sees a stale Sports/ undated repair.
-                if ($joined -match "No projections returned|BOARD_EMPTY|BOARD_TOO_SMALL|0 projections|survived=0") {
-                    Write-Host "      No usable $tagLower board right now -- clearing stale period files and skipping." -ForegroundColor DarkGray
-                    foreach ($stale in @($step1, $step2, $step3, $step4, $step5, $step6, $step7, $step8Csv, $step8Xlsx)) {
-                        Remove-Item $stale -Force -ErrorAction SilentlyContinue
-                    }
-                    Remove-Item $datedOut -Force -ErrorAction SilentlyContinue
-                    return $true
-                }
-                # Early NBA1H boards can be Standard-only before Fantasy Goblins post.
-                # If step1 still wrote rows, continue into steps 2-8 instead of marking failed.
-                $periodRowsOnDisk = 0
-                if (Test-Path -LiteralPath $step1) {
-                    try { $periodRowsOnDisk = (Import-Csv -LiteralPath $step1 | Measure-Object).Count } catch { $periodRowsOnDisk = 0 }
-                }
-                if ($periodRowsOnDisk -gt 0 -and ($joined -match "100% Standard|allow_standard_only")) {
-                    Write-Host "      WARN: $tagLower step1 exit $exit with $periodRowsOnDisk rows (Standard-only / pick_type) -- continuing steps 2-8" -ForegroundColor Yellow
-                } else {
-                    Write-Host "      FAILED (exit $exit)" -ForegroundColor Red
-                    return $false
-                }
-            }
-        } finally {
-            Pop-Location
+            Write-Host "      FAILED ($tagLower HTTP)" -ForegroundColor Red
+            return $false
         }
     } else {
         Write-Host "  [$tagLower] Skipping step1 fetch -- using existing $step1" -ForegroundColor DarkGray
@@ -3134,7 +3094,7 @@ if ($NBAOnly) {
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_api.py" `
                 -OutputPath $nbaStep1Solo `
                 -PipelineDate $Date `
-                -HttpArgs @("--league_id", "7", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--replace", "--output", $nbaStep1Solo, "--date", $Date)  # NBA 7 + NBAP 237
+                -HttpArgs @("--league_id", "7", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--replace", "--output", $nbaStep1Solo, "--date", $Date, "--no-preseason")
         }
     } else {
         Write-Host "  [NBA] Skipping step1 fetch -- using existing $nbaStep1Solo" -ForegroundColor DarkGray
@@ -3515,7 +3475,7 @@ $NBAJob = Start-Job -ScriptBlock {
             $output = & py -3.14 ".\scripts\step1_fetch_prizepicks_api.py" `
                 --league_id 7 --game_mode pickem --per_page 250 --max_pages 20 `
                 --sleep 2.0 --cooldown_seconds 90 --max_cooldowns 3 --jitter_seconds 10.0 `
-                --replace --date $PipelineDate `
+                --replace --date $PipelineDate --no-preseason `
                 --output $OutputPath 2>&1
             $exit = $LASTEXITCODE
             foreach ($line in $output) { Write-Output "        $line" }
@@ -3538,7 +3498,7 @@ $NBAJob = Start-Job -ScriptBlock {
             $ok = Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NBA" -WorkDir $NBADir `
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_api.py" `
                 -OutputPath $nbaStep1 -PipelineDate $Date `
-                -HttpArgs @("--league_id", "7", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--replace", "--output", $nbaStep1, "--date", $Date)
+                -HttpArgs @("--league_id", "7", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--replace", "--output", $nbaStep1, "--date", $Date, "--no-preseason")
         }
     } else {
         Write-Output "[NBA] Skipping step1 fetch"
@@ -4510,16 +4470,21 @@ $MLBJob = Start-Job -ScriptBlock {
             $env:PROPORACLE_CURL_IMPERSONATE = "chrome131"
 
             $cdpUrl = if ($env:PROPORACLE_MLB_CDP_URL) { "$($env:PROPORACLE_MLB_CDP_URL)".Trim() } else { "http://127.0.0.1:9222" }
+            $deferCdp = Test-PrizePicksDeferCdp
             $cdpReachable = $false
-            try {
-                $probe = Invoke-RestMethod -Uri "$cdpUrl/json/version" -TimeoutSec 2 -ErrorAction Stop
-                if ($probe) { $cdpReachable = $true }
-            } catch { $cdpReachable = $false }
-            if ($cdpReachable) {
-                Write-Output "[MLB] CDP up - using fail-fast HTTP (quick 403 exit -> CDP)"
+            if (-not $deferCdp) {
+                try {
+                    $probe = Invoke-RestMethod -Uri "$cdpUrl/json/version" -TimeoutSec 2 -ErrorAction Stop
+                    if ($probe) { $cdpReachable = $true }
+                } catch { $cdpReachable = $false }
+                if ($cdpReachable) {
+                    Write-Output "[MLB] CDP up - using fail-fast HTTP (quick 403 exit -> CDP)"
+                }
+            } else {
+                Write-Output "[MLB] HTTP first -- CDP waits until every league finishes HTTP"
             }
 
-            $httpArgs = Get-MlbStep1HttpArgList-Job -PipelineDate $PipelineDate -OutputPath $OutputPath -FailFast403:$cdpReachable
+            $httpArgs = Get-MlbStep1HttpArgList-Job -PipelineDate $PipelineDate -OutputPath $OutputPath -FailFast403:($cdpReachable -and -not $deferCdp)
             Write-Output "        CMD: py -3.14 -u .\scripts\step1_fetch_prizepicks_mlb.py $($httpArgs -join ' ')"
             $output = & py -3.14 -u ".\scripts\step1_fetch_prizepicks_mlb.py" @httpArgs 2>&1
             $exit = $LASTEXITCODE
@@ -4530,9 +4495,26 @@ $MLBJob = Start-Job -ScriptBlock {
                     Write-Output "[MLB] OK: MLB Step 1 (HTTP)"
                     return $true
                 }
+                if ($httpHealth.reason -in @("empty_file", "missing_file")) {
+                    Write-Output "[MLB] OK: MLB Step 1 (HTTP, 0 props -- no slate)"
+                    return $true
+                }
                 Write-Output "[MLB] HTTP returned exit 0 but step1 is unhealthy ($($httpHealth.reason)) -- falling back to CDP"
             } else {
                 Write-Output "[MLB] HTTP failed (exit $exit); falling back to CDP"
+            }
+
+            $httpBlocked = [bool](($output | Out-String) -match '403|Forbidden|DataDome|HTTP_403|cooldown')
+            if ($httpBlocked -or (Test-PrizePicksFetchBlockedNow)) {
+                Write-Output "[MLB] HTTP 403/DataDome -- abort run (no CDP/Playwright)"
+                return $false
+            }
+            if ($deferCdp) {
+                Add-PrizePicksDeferredCdp -Kind "cascade" -SportLabel "MLB" -WorkDir $Dir `
+                    -ScriptRel ".\scripts\step1_fetch_prizepicks_mlb.py" -OutputPath $OutputPath `
+                    -PipelineDate $PipelineDate -HttpArgs $httpArgs
+                Write-Output "[MLB] HTTP failed -- queued for CDP after every league HTTP"
+                return $false
             }
 
             if ($cdpReachable) {

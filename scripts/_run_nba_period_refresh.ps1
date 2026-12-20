@@ -75,15 +75,7 @@ function Run-NBAPeriodOnly {
             "--jitter_seconds", "10.0", "--replace", "--no-preseason",
             "--output", $step1, "--date", $Date
         )
-        $cdpUp = $false
-        try {
-            $tcp = New-Object System.Net.Sockets.TcpClient
-            $iar = $tcp.BeginConnect("127.0.0.1", 9222, $null, $null)
-            $cdpUp = $iar.AsyncWaitHandle.WaitOne(400) -and $tcp.Connected
-            $tcp.Close()
-        } catch { $cdpUp = $false }
-        if ($cdpUp) { $periodArgs += @("--cdp", "http://127.0.0.1:9222") }
-        else { $periodArgs += "--fail-fast" }
+        # HTTP first, same as the manual period pulls. Chrome on 9222 is not a CDP trigger.
         & py -3.14 @periodArgs
         if ($LASTEXITCODE -ne 0) { throw "step1 failed (exit $LASTEXITCODE)" }
     } finally {
