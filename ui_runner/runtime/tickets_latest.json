@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21 10:07:45 UTC",
+  "generated_at": "2026-12-21 10:09:08 UTC",
   "date": "2026-12-21",
   "tennis_date": "2026-12-21",
   "filters": {
@@ -5954,12 +5954,11 @@
   "main_rank_mode": "floor_ev",
   "strong_builder_count": 22,
   "core_build_count": 8,
-  "slate_exposure_dropped": 2,
+  "slate_exposure_dropped": 1,
   "slate_exposure_reasons": [
-    "2026-12-21|STRONG 2-Leg|2:anchor_cap:jaden mcdaniels:1>=1",
     "2026-12-21|NBA Core Power 2 #1|1:nonanchor_cap:derrick jones:1>=1"
   ],
-  "player_slip_cap_dropped": 2,
+  "player_slip_cap_dropped": 1,
   "slate_exposure_snapshot": {
     "austin reaves": {
       "anchor_tickets": 1,
@@ -6177,11 +6176,6 @@
       "props": [
         "pelle larsson::points::OVER"
       ]
-    },
-    "peyton watson": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
     },
     "quentin grimes": {
       "anchor_tickets": 1,
