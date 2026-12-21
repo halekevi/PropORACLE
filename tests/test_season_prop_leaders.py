@@ -156,3 +156,19 @@ def test_annotate_nba1q_stamps_sea_from_period_db():
     # Other period boards without history stay cleared.
     assert "season_n" not in rows[1]
     assert "intel_season_games" not in rows[1]
+
+
+def test_period_sea_kept_without_period_db(monkeypatch):
+    import utils.season_prop_leaders as spl
+
+    monkeypatch.setattr(spl, "_nba1q_db_path", lambda: None)
+    clear_caches()
+    stamped = {
+        "sport": "NBA1H", "player": "A", "prop": "Points", "line": 4.5, "side": "UNDER",
+        "season_scope": "period:1H", "season_n": 25, "season_hit_pct_over": 4.0, "games_played": 25,
+    }
+    proxy = {"sport": "NBA1H", "player": "B", "prop": "Points", "line": 4.5, "season_n": 30, "games_played": 30}
+    annotate_rows([stamped, proxy], as_of="2026-12-21")
+    clear_caches()
+    assert stamped["season_n"] == 25 and stamped["season_hit_pct_over"] == 4.0
+    assert "season_n" not in proxy and "games_played" not in proxy

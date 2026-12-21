@@ -1363,9 +1363,12 @@ def annotate_rows(rows: Iterable[dict[str, Any]], *, as_of: str) -> int:
         sport = str(r.get("sport") or "")
         sport_u = sport.strip().upper()
         if _is_period_sport(sport):
-            # Never keep full-game Sea on a period line.
-            for k in _SEA_CLEAR_KEYS:
-                r.pop(k, None)
+            # Never keep full-game Sea on a period line. Rows already stamped from
+            # period history keep it when this host has no period DB (Railway).
+            period_stamped = str(r.get("season_scope") or "").startswith("period:")
+            if not period_stamped:
+                for k in _SEA_CLEAR_KEYS:
+                    r.pop(k, None)
             segment = _period_segment(sport_u) if _has_nba_period_history(sport_u) else None
             if not segment:
                 # Other period boards still lack a period-history Sea path.
@@ -1399,6 +1402,10 @@ def annotate_rows(rows: Iterable[dict[str, Any]], *, as_of: str) -> int:
             trimmed = _trim_stat_before(stat, row_as_of)
             if trimmed is None:
                 continue
+            if period_stamped:
+                for k in _SEA_CLEAR_KEYS:
+                    r.pop(k, None)
+            r["season_scope"] = f"period:{used_segment}"
             if _apply_season_tags(
                 r,
                 stat=trimmed,
