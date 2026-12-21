@@ -33,7 +33,9 @@ from utils.book_line_ladder import (  # noqa: E402
     american_to_prob,
     append_history,
     dk_frame_to_ladder,
+    no_vig_over_prob,
     normalize_ladder,
+    two_sided_pairs,
     ud_need_from_mult,
     utc_now_iso,
 )
@@ -92,6 +94,13 @@ def _join_same_line(pp: pd.DataFrame, book: pd.DataFrame, *, pick: str, exact_on
     if legs.empty or book.empty:
         return pd.DataFrame(columns=PP_SAME_LINE_COLUMNS)
     b = book.copy()
+    unders = pd.DataFrame()
+    if "side" in b.columns:
+        side = b["side"].astype(str).str.upper()
+        unders = b[side.eq("UNDER")]
+        b = b[~side.eq("UNDER")]
+        if b.empty:
+            return pd.DataFrame(columns=PP_SAME_LINE_COLUMNS)
     if pick == "Standard" and "kind" in b.columns:
         mains = b[b["kind"].astype(str).str.lower().eq("main")]
         if not mains.empty:
@@ -112,6 +121,20 @@ def _join_same_line(pp: pd.DataFrame, book: pd.DataFrame, *, pick: str, exact_on
     m = m.sort_values("book_implied_p", ascending=True).drop_duplicates(
         ["_js", "_jp", "_jpr", "line_pp", "book"], keep="first"
     )
+    m["book_under_american_odds"] = ""
+    if not unders.empty and "kind" in m.columns:
+        ukeys = ["_js", "_jp", "_jpr", "book", "kind"]
+        u = unders[ukeys + ["line", "american_odds"]].rename(
+            columns={"line": "line_book", "american_odds": "book_under_american_odds"}
+        )
+        u["line_book"] = pd.to_numeric(u["line_book"], errors="coerce")
+        u = u.drop_duplicates(ukeys + ["line_book"], keep="last")
+        m = m.drop(columns=["book_under_american_odds"]).merge(u, on=ukeys + ["line_book"], how="left")
+        m["book_under_american_odds"] = m["book_under_american_odds"].fillna("").astype(str)
+    m["book_fair_over_p"] = [
+        no_vig_over_prob(o, u) if u else float("nan")
+        for o, u in zip(m["american_odds"], m["book_under_american_odds"])
+    ]
     out = pd.DataFrame(
         {
             "fetched_at": m["fetched_at"] if "fetched_at" in m.columns else utc_now_iso(),
@@ -126,6 +149,8 @@ def _join_same_line(pp: pd.DataFrame, book: pd.DataFrame, *, pick: str, exact_on
             "american_odds": m["american_odds"] if "american_odds" in m.columns else pd.NA,
             "payout_multiplier": m["payout_multiplier"] if "payout_multiplier" in m.columns else pd.NA,
             "book_implied_p": m["book_implied_p"],
+            "book_under_american_odds": m["book_under_american_odds"],
+            "book_fair_over_p": m["book_fair_over_p"],
         }
     )
     out["pp_need_p"] = PP_NEED[pick]
@@ -212,6 +237,12 @@ def main() -> None:
     all_rungs = pd.concat(ladders, ignore_index=True)
     rpath = append_history(root, "rungs", slate, all_rungs)
     print(f"[archive] rungs history -> {rpath}")
+    pairs = two_sided_pairs(all_rungs)
+    if not pairs.empty:
+        ppath = append_history(root, "fair_two_sided", slate, pairs)
+        print(f"[archive] two-sided no-vig pairs: {len(pairs)} -> {ppath}")
+    else:
+        print("[archive] two-sided no-vig pairs: 0 (no book posted both sides)")
 
     pp_root = Path(args.pp_root) if args.pp_root else root / "outputs" / slate
     if not any((pp_root / s / "step1_pp_props_today.csv").is_file() for s in ("nba", "nfl", "nhl")):

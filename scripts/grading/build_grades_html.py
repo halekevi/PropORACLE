@@ -45,6 +45,7 @@ from grading.leg_grade_utils import is_unplayable_for_grading  # noqa: E402
 
 import pandas as pd
 from utils.group_rank_tier import apply_prop_tier_adjustments, assign_tier_column
+from utils.graded_archive_cols import archive_values_for_api
 
 # ── openpyxl guard ────────────────────────────────────────────────────────────
 try:
@@ -777,7 +778,7 @@ def prop_row_for_api(
         except Exception:
             pass
 
-    return {
+    out = {
         "sport": sport,
         "player": player,
         "team": team or "—",
@@ -840,6 +841,10 @@ def prop_row_for_api(
         "hit": hit_val,
         "graded_at": _pick("graded_at", "Graded At", "date", "Date") or "",
     }
+    for k, v in archive_values_for_api(row).items():
+        if out.get(k) in (None, ""):
+            out[k] = v
+    return out
 
 
 def export_graded_props_json(

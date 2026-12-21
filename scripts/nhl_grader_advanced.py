@@ -202,6 +202,13 @@ def run_nhl_grading_core(
 
     grader = NHLGrader(opp_cache=opp_cache)
     graded: List[dict] = []
+    try:
+        from utils.graded_archive_cols import ARCHIVE_COLS, add_archive_columns  # noqa: WPS433
+
+        slate = add_archive_columns(slate, sport="NHL", date_str=date_str, repo_root=_REPO_ROOT)
+    except Exception as exc:
+        ARCHIVE_COLS = ()
+        print(f"  [archive-cols] skipped: {exc}")
 
     for _, slate_row in slate.iterrows():
         player = slate_row.get("player", "")
@@ -274,6 +281,7 @@ def run_nhl_grading_core(
                 "opp_avg": opp_analysis["opp_avg"],
                 "opp_games": opp_analysis["opp_games"],
                 "opp_trend": opp_analysis["opp_trend"],
+                **{c: slate_row.get(c) for c in ARCHIVE_COLS},
             }
         )
 

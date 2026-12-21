@@ -31,6 +31,11 @@ from utils.slate_fields import (  # noqa: E402
     first_over_under_in_slate_row,
 )
 from utils.group_rank_tier import assign_tier_column  # noqa: E402
+from utils.graded_archive_cols import (  # noqa: E402
+    ARCHIVE_COLS,
+    add_archive_columns,
+    archive_fill_report,
+)
 from utils.fantasy_prop_filter import drop_fantasy_props  # noqa: E402
 from utils.nba_fantasy_score import keep_nba_fantasy_sport  # noqa: E402
 from scripts.l10_streak_utils import enrich_graded_l10_columns  # noqa: E402
@@ -2175,6 +2180,8 @@ def write_raw(wb,df):
              'projection','rank_score','ml_prob','ml_edge',
              'edge_score','blended_score',
              'deviation_level',
+             'team_star_out','key_facilitator_out','usage_pct','usage_tier',
+             *[c for c in ARCHIVE_COLS if c not in ('season_avg','projection')],
              'actual','result','margin','void_reason_grade']
     cols=[c for c in desired if c in df.columns]
     widths={'pp_projection_id':14,'ticket_id':28,'player':22,'team':6,'opp_team':6,'league':12,'prop_type_norm':20,'pick_type':10,
@@ -2484,6 +2491,13 @@ def main():
 
     if "pp_projection_id" not in df.columns and "projection_id" in df.columns:
         df["pp_projection_id"] = df["projection_id"]
+
+    try:
+        df = add_archive_columns(df, sport=args.sport, date_str=args.date, repo_root=_REPO_ROOT)
+        fill = archive_fill_report(df)
+        print("  [archive-cols] fill%: " + ", ".join(f"{k}={v:g}" for k, v in fill.items()))
+    except Exception as exc:
+        print(f"  [archive-cols] skipped: {exc}")
 
     wb=Workbook(); wb.remove(wb.active)
     write_dashboard(wb,df,args.sport,args.date)

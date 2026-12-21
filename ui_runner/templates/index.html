@@ -4012,7 +4012,7 @@ function syncHeroLiveChips() {
   const eye = document.getElementById("hero-live-eyebrow");
   if (!host) return;
   const labels = {
-    nba: "NBA", nba1h: "NBA 1H", nba1q: "NBA 1Q", cbb: "CBB", cfb: "CFB",
+    nba: "NBA", nba1h: "NBA 1H", nba1q: "NBA 1Q", cbb: "CBB", wcbb: "WCBB", cfb: "CFB",
     nhl: "NHL", soccer: "Soccer", mlb: "MLB", nfl: "NFL", tennis: "Tennis", wnba: "WNBA",
     wnba1h: "WNBA 1H", wnba1q: "WNBA 1Q",
   };
@@ -4361,7 +4361,8 @@ async function refreshStatus() {
 
 const SPORT_PICKER_GROUPS = [
   { id: "nba", label: "NBA", periods: [["nba", "Full"], ["nba1h", "1H"], ["nba1q", "1Q"]] },
-  { id: "cbb", label: "CBB", periods: [["cbb", "Full"], ["wcbb", "WCBB"]] },
+  { id: "cbb", label: "CBB", periods: [["cbb", "Full"]] },
+  { id: "wcbb", label: "WCBB", periods: [["wcbb", "Full"]] },
   { id: "cfb", label: "CFB", periods: [["cfb", "Full"], ["cfb1h", "1H"]] },
   { id: "nhl", label: "NHL", periods: [["nhl", "Full"], ["nhl1p", "1P"]] },
   { id: "soccer", label: "Soccer", periods: [["soccer", "Full"]] },
@@ -4404,7 +4405,7 @@ const SPORT_PICKER_ICON = {
   combined: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.4" width="6.6" height="6.6" rx="1.2"/><rect x="13.4" y="4.4" width="6.6" height="6.6" rx="1.2"/><rect x="4" y="13.4" width="6.6" height="6.2" rx="1.2"/><rect x="13.4" y="13.4" width="6.6" height="6.2" rx="1.2"/></svg>',
 };
 const SPORT_PICKER_KIND = {
-  nba: "basketball", cbb: "basketball", wnba: "basketball",
+  nba: "basketball", cbb: "basketball", wcbb: "basketball", wnba: "basketball",
   cfb: "football", nfl: "football",
   nhl: "hockey", soccer: "soccer", tennis: "tennis", golf: "golf", mlb: "baseball",
 };

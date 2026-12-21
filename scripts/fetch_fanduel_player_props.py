@@ -188,7 +188,12 @@ def parse_markets(sport: str, markets: dict) -> List[dict]:
             if not isinstance(rn, dict):
                 continue
             nm = str(rn.get("runnerName") or "")
-            if not nm.lower().endswith(" over"):
+            nm_l = nm.lower()
+            if nm_l.endswith(" over"):
+                side, player = "OVER", nm[:-5].strip()
+            elif nm_l.endswith(" under"):
+                side, player = "UNDER", nm[:-6].strip()
+            else:
                 continue
             try:
                 ln = float(rn.get("handicap"))
@@ -200,12 +205,12 @@ def parse_markets(sport: str, markets: dict) -> List[dict]:
             rows.append(
                 {
                     "sport": sport_u,
-                    "player": nm[:-5].strip(),
+                    "player": player,
                     "prop": prop,
                     "line": ln,
                     "american_odds": _fd_odds(rn),
                     "kind": kind,
-                    "side": "OVER",
+                    "side": side,
                     "source_event_id": "",
                 }
             )
@@ -276,7 +281,8 @@ def main() -> None:
         os.makedirs(out_dir, exist_ok=True)
     ladder.to_csv(args.output, index=False, encoding="utf-8-sig")
     n_main = int((ladder["kind"] == "main").sum()) if len(ladder) else 0
-    print(f"[ok] FanDuel {len(ladder)} rungs ({n_main} main) -> {args.output}")
+    n_under = int((ladder["side"] == "UNDER").sum()) if len(ladder) else 0
+    print(f"[ok] FanDuel {len(ladder)} rungs ({n_main} main, {n_under} under) -> {args.output}")
     if len(ladder) < args.min_rows:
         sys.exit(1)
 

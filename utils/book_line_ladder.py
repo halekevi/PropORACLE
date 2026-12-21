@@ -41,6 +41,26 @@ PP_SAME_LINE_COLUMNS = [
     "pp_need_p",
     "ud_need_p",
     "book_below_pp_need",
+    "book_under_american_odds",
+    "book_fair_over_p",
+]
+
+FAIR_TWO_SIDED_COLUMNS = [
+    "fetched_at",
+    "slate_date",
+    "book",
+    "sport",
+    "player",
+    "prop",
+    "line",
+    "kind",
+    "over_american_odds",
+    "under_american_odds",
+    "over_implied_p",
+    "under_implied_p",
+    "overround",
+    "fair_over_p",
+    "fair_under_p",
 ]
 
 PP_NEED = {
@@ -67,6 +87,48 @@ def american_to_prob(a) -> float:
     if v < 0:
         return -v / (-v + 100.0)
     return 100.0 / (v + 100.0)
+
+
+def no_vig_over_prob(over_odds, under_odds) -> float:
+    """Multiplicative de-vig of one Over/Under pair; NaN unless both sides price."""
+    po = american_to_prob(over_odds)
+    pu = american_to_prob(under_odds)
+    if pd.isna(po) or pd.isna(pu) or po + pu <= 0:
+        return float("nan")
+    return po / (po + pu)
+
+
+def two_sided_pairs(ladder: pd.DataFrame) -> pd.DataFrame:
+    """Pair OVER/UNDER rungs at the same book/player/prop/line/kind into no-vig rows."""
+    if ladder is None or ladder.empty or "side" not in ladder.columns:
+        return pd.DataFrame(columns=FAIR_TWO_SIDED_COLUMNS)
+    df = ladder.copy()
+    df["side"] = df["side"].astype(str).str.upper()
+    df["line"] = pd.to_numeric(df["line"], errors="coerce")
+    keys = ["book", "sport", "player", "prop", "line", "kind"]
+    for c in keys + ["fetched_at", "slate_date", "american_odds"]:
+        if c not in df.columns:
+            df[c] = ""
+    ov = df[df["side"].eq("OVER")].drop_duplicates(keys, keep="last")
+    un = df[df["side"].eq("UNDER")].drop_duplicates(keys, keep="last")
+    if ov.empty or un.empty:
+        return pd.DataFrame(columns=FAIR_TWO_SIDED_COLUMNS)
+    m = ov.merge(
+        un[keys + ["american_odds"]].rename(columns={"american_odds": "under_american_odds"}),
+        on=keys,
+    )
+    if m.empty:
+        return pd.DataFrame(columns=FAIR_TWO_SIDED_COLUMNS)
+    m = m.rename(columns={"american_odds": "over_american_odds"})
+    m["over_implied_p"] = m["over_american_odds"].map(american_to_prob)
+    m["under_implied_p"] = m["under_american_odds"].map(american_to_prob)
+    m = m.dropna(subset=["over_implied_p", "under_implied_p"])
+    tot = m["over_implied_p"] + m["under_implied_p"]
+    m = m[tot > 0]
+    m["overround"] = tot.loc[m.index] - 1.0
+    m["fair_over_p"] = m["over_implied_p"] / tot.loc[m.index]
+    m["fair_under_p"] = 1.0 - m["fair_over_p"]
+    return m[FAIR_TWO_SIDED_COLUMNS].reset_index(drop=True)
 
 
 def ud_need_from_mult(mult) -> float:
@@ -188,7 +250,7 @@ def load_history(repo_root: Path, prefix: str = "rungs", months: Optional[Iterab
 
 
 def dk_frame_to_ladder(dk: pd.DataFrame) -> pd.DataFrame:
-    """DraftKings step1-shaped CSV → ladder rows (Over + N+ only)."""
+    """DraftKings step1-shaped CSV → ladder rows (Over / Under mains + N+ alts)."""
     if dk is None or dk.empty:
         return pd.DataFrame(columns=["sport", "player", "prop", "line", "american_odds", "kind", "source_event_id", "side"])
     raw = dk.copy()
@@ -202,11 +264,13 @@ def dk_frame_to_ladder(dk: pd.DataFrame) -> pd.DataFrame:
         ]
     lab = raw.get("dk_selection_label", pd.Series(dtype=str)).astype(str)
     is_over = lab.str.lower().eq("over")
+    is_under = lab.str.lower().eq("under")
     is_plus = lab.str.match(r"^\d+\+$")
-    raw = raw[is_over | is_plus].copy()
+    raw = raw[is_over | is_under | is_plus].copy()
     if raw.empty:
         return pd.DataFrame(columns=["sport", "player", "prop", "line", "american_odds", "kind", "source_event_id", "side"])
-    raw["kind"] = ["main" if o else "alt" for o in is_over.loc[raw.index]]
+    raw["kind"] = ["alt" if p else "main" for p in is_plus.loc[raw.index]]
+    raw["side"] = ["UNDER" if u else "OVER" for u in is_under.loc[raw.index]]
     sport = raw["board_sport"] if "board_sport" in raw.columns else raw.get("sport", "NFL")
     prop = raw["prop_type"] if "prop_type" in raw.columns else raw.get("prop", "")
     odds = raw["dk_american_odds"] if "dk_american_odds" in raw.columns else raw.get("american_odds", pd.NA)
@@ -220,7 +284,7 @@ def dk_frame_to_ladder(dk: pd.DataFrame) -> pd.DataFrame:
             "american_odds": odds,
             "kind": raw["kind"],
             "source_event_id": eid,
-            "side": "OVER",
+            "side": raw["side"],
             "payout_multiplier": pd.NA,
         }
     )
