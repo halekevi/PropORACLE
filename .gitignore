@@ -245,3 +245,4 @@ data/reports/slip_slice_*.csv
 data/reports/slip_void_*.csv
 data/reports/supplement_sports_slices.csv
 data/reports/winrate_goblin_policy_backtest.json
+data/reports/manual_daily_pnl_latest.json

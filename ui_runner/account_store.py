@@ -110,6 +110,16 @@ def _prefs_from_row(row: sqlite3.Row) -> dict[str, Any]:
     }
 
 
+def list_user_ids() -> list[int]:
+    with _LOCK:
+        conn = _connect()
+        try:
+            rows = conn.execute("SELECT id FROM users ORDER BY id").fetchall()
+            return [int(r["id"]) for r in rows]
+        finally:
+            conn.close()
+
+
 def get_user(user_id: int) -> dict[str, Any] | None:
     with _LOCK:
         conn = _connect()

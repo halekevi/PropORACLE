@@ -2689,6 +2689,14 @@ else {
                     Write-Log "STEP E - income summary: WARN $($_.Exception.Message)"
                 }
             }
+            $manualPnl = Join-Path $MainRoot "scripts\refresh_manual_daily_pnl.py"
+            if (Test-Path -LiteralPath $manualPnl) {
+                try {
+                    & py -3.14 $manualPnl --skip-actuals 2>&1 | ForEach-Object { Write-Log "STEP E - manual pnl: $_" }
+                } catch {
+                    Write-Log "STEP E - manual pnl: WARN $($_.Exception.Message)"
+                }
+            }
             foreach ($gd in @($Yesterday, $Today)) {
                 foreach ($pat in @(
                     "ui_runner/templates/slate_eval_$gd.html",
