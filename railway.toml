@@ -16,7 +16,7 @@
 #   - Settings → Custom Start Command: leave EMPTY so startCommand below is used, OR set explicitly:
 #     sh scripts/railway_gunicorn.sh
 #     If root is ui_runner only: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --worker-class gthread --timeout 180
-#   - Settings → Watch Paths: leave empty (watch whole repo) or include ui_runner/**
+#   - Settings → Watch Paths: paste build.watchPatterns below (code overrides the dashboard).
 #   - Deployments: confirm latest deploy shows the same commit as GitHub main (not Failed/Crashed)
 #
 # Verify live revision: View Source on home → <meta name="proporacle-build" ...> or curl -I /ping → X-PropOracle-Build
@@ -26,6 +26,45 @@
 
 [build]
 builder = "NIXPACKS"
+# Watch Paths. A commit outside this list does not redeploy, so box scores, docs,
+# and tests do not remount the volume. Live tickets still come from GitHub raw.
+# Dashboard Watch Paths: paste the same list. Code overrides the dashboard.
+watchPatterns = [
+  "requirements.txt",
+  "Dockerfile",
+  ".dockerignore",
+  "nixpacks.toml",
+  "railway.toml",
+  "Procfile",
+  "main.py",
+  "ui_runner/**/*.py",
+  "ui_runner/requirements.txt",
+  "ui_runner/static/**",
+  "ui_runner/templates/_*.html",
+  "ui_runner/templates/index.html",
+  "ui_runner/templates/indexGrades.html",
+  "ui_runner/templates/account.html",
+  "ui_runner/templates/dashboard_income.html",
+  "ui_runner/templates/payout_calculator.html",
+  "ui_runner/templates/payout_examples.html",
+  "ui_runner/templates/payout_ladder.html",
+  "ui_runner/templates/payout_log.html",
+  "ui_runner/templates/tickets_built.html",
+  "ui_runner/templates/tickets_ev_top20.html",
+  "scripts/railway_gunicorn.sh",
+  "scripts/railway_serve.py",
+  "scripts/payout_leg_resolver.py",
+  "scripts/ingest_graded_to_income_db.py",
+  "scripts/build_player_consistency_ui.py",
+  "scripts/build_matchup_edge_json.py",
+  "scripts/combined_slate_tickets.py",
+  "scripts/usage_redistribution.py",
+  "scripts/l10_streak_utils.py",
+  "utils/**/*.py",
+  "proporacle/monitoring/**/*.py",
+  "proporacle/risk/drawdown.py",
+  "proporacle/data/schema/**",
+]
 
 [deploy]
 # workers=1: large slate JSON + gzip cache; two processes doubled RAM and OOM risk on small plans.
@@ -33,6 +72,7 @@ builder = "NIXPACKS"
 startCommand = "sh scripts/railway_gunicorn.sh"
 healthcheckPath = "/ping"
 healthcheckTimeout = 180
+restartPolicyType = "ALWAYS"
 
 # cache-bust: 2026-05-20 19:35 — grades HTML + report_dates from GitHub raw when disk stale
 #

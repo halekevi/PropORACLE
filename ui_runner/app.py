@@ -234,8 +234,30 @@ app = Flask(
 )
 
 
+_CANONICAL_PUBLIC_ORIGIN = "https://web-production-f280f.up.railway.app"
+
+
 def _on_railway() -> bool:
     return bool((os.environ.get("RAILWAY_ENVIRONMENT") or "").strip())
+
+
+def public_site_origin() -> str:
+    """Public origin for bundled-mobile API calls.
+
+    ``PROPORACLE_PUBLIC_BASE_URL`` wins, then Railway's ``RAILWAY_PUBLIC_DOMAIN``,
+    then the canonical host baked into the Android shell.
+    """
+    explicit = (os.environ.get("PROPORACLE_PUBLIC_BASE_URL") or "").strip().rstrip("/")
+    if explicit:
+        if not re.match(r"^https?://", explicit, re.I):
+            explicit = "https://" + explicit.lstrip("/")
+        return explicit.rstrip("/")
+    domain = (os.environ.get("RAILWAY_PUBLIC_DOMAIN") or "").strip().strip("/")
+    if domain:
+        if re.match(r"^https?://", domain, re.I):
+            return domain.rstrip("/")
+        return "https://" + domain
+    return _CANONICAL_PUBLIC_ORIGIN
 
 
 def _configure_app_sessions() -> None:
@@ -286,7 +308,11 @@ def _account_nav_ctx() -> dict[str, Any]:
                 user = None
             if user:
                 email = user.get("email")
-    return {"account_email": email, "account_logged_in": bool(email)}
+    return {
+        "account_email": email,
+        "account_logged_in": bool(email),
+        "proporacle_public_base": public_site_origin(),
+    }
 
 
 def _register_consistency_blueprint() -> None:
@@ -4065,17 +4091,40 @@ def api_grades_report_dates():
     return r
 
 
+def _grade_history_etag() -> str:
+    """Weak validator from grade_history file size and mtime. Not used for tickets_latest."""
+    parts: list[str] = []
+    for path in _grade_history_candidate_paths():
+        try:
+            st = path.stat()
+        except OSError:
+            continue
+        parts.append(f"{path}:{st.st_mtime_ns}:{st.st_size}")
+    digest = hashlib.sha256("|".join(parts).encode("utf-8") or b"empty").hexdigest()[:16]
+    return f'W/"{digest}"'
+
+
+def _grade_history_cache_headers(resp, etag: str):
+    resp.headers["Cache-Control"] = "public, max-age=300, must-revalidate"
+    resp.headers["ETag"] = etag
+    resp.headers.pop("Pragma", None)
+    return resp
+
+
 @app.get("/api/grade-history")
 def api_grade_history():
     """
     Daily ticket_eval summaries: predicted vs actual payout aggregates and recommendation buckets.
     Populated when ``scripts/build_ticket_eval.py`` runs (appends ``DATA_ROOT/grade_history.json``).
     """
+    etag = _grade_history_etag()
+    inm = request.headers.get("If-None-Match") or ""
+    if any(part.strip() == etag for part in inm.split(",") if part.strip()):
+        resp = app.response_class(status=304)
+        return _grade_history_cache_headers(resp, etag)
     out = _read_grade_history_runs()
     r = jsonify(out)
-    r.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
-    r.headers["Pragma"] = "no-cache"
-    return r
+    return _grade_history_cache_headers(r, etag)
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -6985,6 +7034,51 @@ def page_income():
     )
 
 
+def _sport_breakdown_sports() -> list[str]:
+    """Sports from the small sport_breakdown cache. Does not open graded_props JSON."""
+    sports: set[str] = set()
+    try:
+        cached = read_cached_payload(BASE_DIR, TEMPLATES_DIR)
+    except Exception:
+        cached = None
+    if isinstance(cached, dict):
+        for row in cached.get("rows") or []:
+            if not isinstance(row, dict):
+                continue
+            label = str(row.get("sport") or "").strip().upper()
+            if label:
+                sports.add(label)
+    return sorted(sports)
+
+
+def _graded_props_file_meta() -> dict[str, Any]:
+    """Count and newest mtime of graded_props_*.json. File stats only."""
+    newest_mtime: float | None = None
+    count = 0
+    try:
+        for fp in TEMPLATES_DIR.glob("graded_props_*.json"):
+            count += 1
+            try:
+                mt = fp.stat().st_mtime
+            except OSError:
+                continue
+            if newest_mtime is None or mt > newest_mtime:
+                newest_mtime = mt
+    except OSError:
+        pass
+    newest_iso = None
+    if newest_mtime is not None:
+        newest_iso = (
+            datetime.fromtimestamp(newest_mtime, tz=timezone.utc)
+            .isoformat()
+            .replace("+00:00", "Z")
+        )
+    return {
+        "graded_props_files": count,
+        "graded_props_newest_mtime": newest_iso,
+    }
+
+
 @app.get("/income/health")
 def income_health():
     try:
@@ -7021,26 +7115,8 @@ def income_health():
             }
 
         payload["total_rows"] = int(total_rows)
-        # Read sports from graded_props_*.json (same source as ingest)
-        sports_seen = set()
-        try:
-            import glob
-            gp_files = sorted(glob.glob(
-                str(Path(TEMPLATES_DIR) / "graded_props_*.json")
-            ))
-            for gp_file in gp_files[-7:]:  # last 7 days only
-                try:
-                    gp = json.loads(Path(gp_file).read_text(encoding="utf-8"))
-                    props = gp.get("props", []) if isinstance(gp, dict) else gp
-                    for row in props:
-                        s = str(row.get("sport") or "").strip().upper()
-                        if s:
-                            sports_seen.add(s)
-                except Exception:
-                    pass
-        except Exception:
-            pass
-        payload["sports_covered"] = sorted(sports_seen)
+        payload["sports_covered"] = _sport_breakdown_sports()
+        payload.update(_graded_props_file_meta())
 
         last_ingest_dt: datetime | None = None
         for p in _grade_history_candidate_paths():

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"/>
+  <meta name="proporacle-api-base" content="{{ proporacle_public_base }}"/>
   <title>PropORACLE - Payout Ladder Logger</title>
   <link rel="stylesheet" href="/static/proporacle-page-shell.css?v=20261124navlock"/>
   <link rel="stylesheet" href="/static/site-nav-unified.css?v=20261124navlock"/>
@@ -154,10 +155,18 @@
       window.location.protocol === "file:" ||
       HOSTNAME === "localhost" ||
       HOSTNAME === "127.0.0.1";
-    const DEFAULT_MOBILE_API_BASE = "https://web-production-9e6a5.up.railway.app";
+    function defaultMobileApiBase() {
+      const fromWindow = String(window.PROPORACLE_API_BASE || "").trim();
+      if (/^https?:\/\//i.test(fromWindow)) return fromWindow.replace(/\/+$/, "");
+      const meta = document.querySelector('meta[name="proporacle-api-base"]');
+      const fromMeta = meta ? String(meta.getAttribute("content") || "").trim() : "";
+      if (/^https?:\/\//i.test(fromMeta)) return fromMeta.replace(/\/+$/, "");
+      return "https://web-production-f280f.up.railway.app";
+    }
+    const DEFAULT_MOBILE_API_BASE = defaultMobileApiBase();
     function resolveApiBase() {
       // Optional override for bundled mobile shell:
-      // localStorage.setItem("proporacle_api_base", "https://your-app.up.railway.app")
+      // localStorage.setItem("proporacle_api_base", "https://web-production-f280f.up.railway.app")
       const override = String(localStorage.getItem("proporacle_api_base") || "").trim();
       if (/^https?:\/\//i.test(override)) return override.replace(/\/+$/, "");
       return IS_BUNDLED_MOBILE ? DEFAULT_MOBILE_API_BASE : "";

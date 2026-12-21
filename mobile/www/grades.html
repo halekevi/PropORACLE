@@ -6733,10 +6733,6 @@ window.addEventListener('resize', () => {
       });
     }
     if (path.includes('/api/grades/insights')) {
-      try {
-        const live = await _origFetch(input, init);
-        if (live && live.ok) return live;
-      } catch (_eIns) {}
       return _jsonResp({ calibration: [], clv_by_sport: [], edge_bucket_hit_rate: [], clv_by_prop_type: [], clv_by_tier: [] });
     }
     if (path.includes('/api/grades/archive_dates')) {
