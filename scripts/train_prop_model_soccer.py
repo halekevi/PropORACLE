@@ -54,6 +54,11 @@ from ensure_local_cache import ensure_local_cache
 
 from ml_play_side_edge import play_side_edge
 
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from utils.ml_model_guard import refuse_reason  # noqa: E402
+from utils.pregame_training_join import attach_pregame, read_step8, step8_path  # noqa: E402
+
 ensure_local_cache(str(ROOT))
 SYNTHETIC_DB = ROOT / "data" / "cache" / "synthetic_graded.db"
 MODEL_DIR = ROOT / "models"
@@ -215,9 +220,18 @@ def _load_soccer_frames() -> tuple[pd.DataFrame, list[str]]:
             df["_weight"] = 1.0
             m = DATE_RE.search(p.name)
             df["_source_date"] = m.group(1) if m else ""
-            frames.append(df)
-            sources.append(f"{p.name}::{sheet}")
             picked = True
+            # Graded edge is actual - line; take every feature from that date's pregame step8.
+            date = df["_source_date"].iloc[0] if len(df) else ""
+            s8_path = step8_path(ROOT / "outputs", "soccer", date) if date else None
+            if s8_path is None:
+                print(f"  (skip) {p.name}: no pregame step8 for {date or '?'}")
+                break
+            joined = attach_pregame(df, read_step8(s8_path), sport="Soccer")
+            print(f"  {p.name}: {len(joined)}/{len(df)} graded rows matched pregame step8")
+            if len(joined):
+                frames.append(joined)
+                sources.append(f"{p.name}::{sheet}")
             break
         if not picked:
             print(f"  (skip) No usable sheet in {p.name}")
@@ -522,6 +536,13 @@ def main() -> None:
         )
         top5 = fi.head(5)
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    leak = refuse_reason(auc, len(X_test))
+    if leak:
+        print(f"\nSoccer model REFUSED, nothing saved: {leak}")
+        if top5 is not None:
+            print("  Top features:", ", ".join(f"{k}={v:.3f}" for k, v in top5.items()))
+        return
 
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, MODEL_PATH)

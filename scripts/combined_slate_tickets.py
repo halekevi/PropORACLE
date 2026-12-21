@@ -6375,6 +6375,15 @@ def _resolve_l5_cols(row: pd.Series, direction: str) -> tuple[float, float]:
     return hits, gp
 
 
+def _ml_prob_usable(sport: str) -> bool:
+    """False for sports whose ml_prob is saturated/leaked (same list that turns off ml tiers)."""
+    try:
+        from utils.group_rank_tier import ML_PROB_TIER_DISABLED_SPORTS
+    except Exception:
+        return True
+    return str(sport or "").strip().lower() not in ML_PROB_TIER_DISABLED_SPORTS
+
+
 def _resolve_leg_prob_raw(row: pd.Series) -> tuple[float, str]:
     """
     Selection / est_win_prob leg probability (pre-shrinkage).
@@ -6383,7 +6392,8 @@ def _resolve_leg_prob_raw(row: pd.Series) -> tuple[float, str]:
     often mirror perfect L5 (0.95–1.0) and overstate ticket P(win).
     """
     sport = str(row.get("sport", "") or "").strip().upper()
-    mlp_early = pd.to_numeric(row.get("ml_prob"), errors="coerce")
+    ml_usable = _ml_prob_usable(sport)
+    mlp_early = pd.to_numeric(row.get("ml_prob"), errors="coerce") if ml_usable else np.nan
     tennis_prefer_ml = (
         sport == "TENNIS"
         and pd.notna(mlp_early)
@@ -6447,7 +6457,7 @@ def _resolve_leg_prob_raw(row: pd.Series) -> tuple[float, str]:
 
     if "demon" in pick_type and sport in ("NHL", "SOCCER", "SOC"):
         hr = _to_prob_0_1(hr_raw)
-        ml = _to_prob_0_1(row.get("ml_prob"))
+        ml = _to_prob_0_1(row.get("ml_prob")) if ml_usable else None
         has_sample = l5_gp >= 3.0
         hr_val = float(hr) if hr is not None else 0.0
         ml_val = float(ml) if ml is not None else 0.0
@@ -6456,6 +6466,8 @@ def _resolve_leg_prob_raw(row: pd.Series) -> tuple[float, str]:
         if has_sample and hr_val >= 0.60:
             demon_prob = min(hr_prob, max(ml_prob, 0.50))
             return _clip_prob(demon_prob, "hit_rate_demon"), "hit_rate_demon"
+        if ml is None:
+            return _clip_prob(min(hr_prob, 0.72), "hit_rate_demon"), "hit_rate_demon"
         demon_prob = min(ml_prob, 0.72)
         return _clip_prob(demon_prob, "ml_prob_demon"), "ml_prob_demon"
 
@@ -6479,7 +6491,7 @@ def _resolve_leg_prob_raw(row: pd.Series) -> tuple[float, str]:
             pass
 
     # Priority 1: calibrated ML probability (cap via LEG_PROB_CAPS["ml_prob"]).
-    mlp = pd.to_numeric(row.get("ml_prob"), errors="coerce")
+    mlp = pd.to_numeric(row.get("ml_prob"), errors="coerce") if ml_usable else np.nan
     if pd.notna(mlp) and 0.0 < float(mlp) < 1.0:
         ml_val = float(mlp)
         if sport == "TENNIS":

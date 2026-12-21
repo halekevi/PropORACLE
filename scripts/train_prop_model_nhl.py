@@ -46,6 +46,11 @@ if str(_scripts_dir) not in sys.path:
 from ensure_local_cache import ensure_local_cache
 from ml_play_side_edge import play_side_edge
 
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from utils.ml_model_guard import refuse_reason  # noqa: E402
+from utils.pregame_training_join import attach_pregame, read_step8, step8_path  # noqa: E402
+
 ensure_local_cache(str(ROOT))
 SYNTHETIC_DB = ROOT / "data" / "cache" / "synthetic_graded.db"
 MODEL_DIR = ROOT / "models"
@@ -245,9 +250,21 @@ def _load_one_workbook(path: Path, is_synthetic: bool) -> pd.DataFrame | None:
         df["_weight"] = 0.7 if is_synthetic else 1.0
         m = DATE_RE.search(path.name)
         df["_source_date"] = m.group(1) if m else ""
-        return df
+        return _with_pregame_features(df, path)
     print(f"  (skip) No usable sheet in {path.name}")
     return None
+
+
+def _with_pregame_features(df: pd.DataFrame, path: Path) -> pd.DataFrame | None:
+    """Label from the graded file; features from that date's step8 (graded edge is actual - line)."""
+    date = str(df["_source_date"].iloc[0] or "")
+    s8_path = step8_path(ROOT / "outputs", "nhl", date) if date else None
+    if s8_path is None:
+        print(f"  (skip) {path.name}: no pregame step8 for {date or '?'}")
+        return None
+    out = attach_pregame(df, read_step8(s8_path), sport="NHL")
+    print(f"  {path.name}: {len(out)}/{len(df)} graded rows matched pregame step8")
+    return out if len(out) else None
 
 
 def _map_hit(raw: pd.Series) -> pd.Series:
@@ -709,6 +726,13 @@ def main() -> None:
             pd.Series(getattr(base_est, "feature_importances_"), index=feats)
             .sort_values(ascending=False)
         )
+
+    leak = refuse_reason(auc, len(X_test))
+    if leak:
+        print(f"\nNHL model REFUSED, nothing saved: {leak}")
+        if fi is not None:
+            print("  Top features:", ", ".join(f"{k}={v:.3f}" for k, v in fi.head(5).items()))
+        return
 
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     LATEST_TEST_RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)

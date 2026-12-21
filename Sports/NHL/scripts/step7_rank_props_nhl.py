@@ -744,6 +744,17 @@ def _apply_ml_blend(df: pd.DataFrame) -> tuple[pd.Series, pd.Series, pd.Series]:
     model_path = root / "models" / "prop_model_nhl.pkl"
     feat_path = root / "models" / "prop_model_nhl_features.json"
     existing_score = _to_num(df.get("prop_score", pd.Series(np.nan, index=df.index))).fillna(0.0)
+    try:
+        if str(root) not in sys.path:
+            sys.path.insert(0, str(root))
+        from utils.ml_model_guard import model_leak_reason
+
+        leak = model_leak_reason(root, "nhl")
+    except Exception:
+        leak = ""
+    if leak:
+        print(f"[WARN] NHL ML model refused: {leak} - skipping ML blend")
+        return pd.Series(np.nan, index=df.index), pd.Series(np.nan, index=df.index), existing_score
     if not (model_path.exists() and feat_path.exists()):
         print(f"[WARN] NHL ML model missing at {model_path} - skipping ML blend")
         return pd.Series(np.nan, index=df.index), pd.Series(np.nan, index=df.index), existing_score

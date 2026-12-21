@@ -94,8 +94,9 @@ def default_contracts() -> dict[str, Step8Contract]:
                 "toi_per_game_api": 0.40,
             },
             not_constant=("Line", "line", "Player", "player"),
-            # NHL/soccer ML often dumps 0/1 for unmodeled props; raise before FAIL spam.
-            max_ml_saturated_share=0.85,
+            # 0.85 hid a leaked model (AUC 1.0, ~45% of rows at exactly 0/1). An honest model
+            # rarely puts 1 row in 5 at the extremes.
+            max_ml_saturated_share=0.20,
         ),
         Step8Contract(
             sport="Soccer",
@@ -103,7 +104,7 @@ def default_contracts() -> dict[str, Step8Contract]:
             required_any=_CORE,
             min_fill=_DEFAULT_FILL,
             not_constant=("Line", "line", "Player", "player"),
-            max_ml_saturated_share=0.85,
+            max_ml_saturated_share=0.20,
         ),
         Step8Contract(
             sport="WNBA",

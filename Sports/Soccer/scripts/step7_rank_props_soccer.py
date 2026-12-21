@@ -803,6 +803,17 @@ def _apply_ml_blend(out: pd.DataFrame, existing_score: pd.Series, n_teams: int) 
     root = Path(__file__).resolve().parents[3]
     model_path = root / "models" / "prop_model_soccer.pkl"
     feat_path = root / "models" / "prop_model_soccer_features.json"
+    try:
+        if str(root) not in sys.path:
+            sys.path.insert(0, str(root))
+        from utils.ml_model_guard import model_leak_reason
+
+        leak = model_leak_reason(root, "soccer")
+    except Exception:
+        leak = ""
+    if leak:
+        print(f"⚠️  Soccer ML model refused: {leak} — skipping ML blend")
+        return pd.Series(np.nan, index=out.index), pd.Series(np.nan, index=out.index), existing_score.copy()
     if not (model_path.exists() and feat_path.exists()):
         print(f"⚠️  Soccer ML model missing at {model_path} — skipping ML blend")
         return pd.Series(np.nan, index=out.index), pd.Series(np.nan, index=out.index), existing_score.copy()
