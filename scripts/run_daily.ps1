@@ -1439,6 +1439,10 @@ if (-not $SkipPipeline) {
     }
 
     Write-Log "STEP C - Pipeline ($Today): START"
+    # Whole run: every enabled in-season board, same sequential HTTP commands as the manual pull.
+    # Do not let a soft-pull allowlist or a reused board skip this window.
+    $env:PROPORACLE_PP_FETCH_SPORTS = ""
+    $env:PROPORACLE_PIPELINE_SPORTS = ""
     $script:PpHttpPrefetched = $false
     if (-not $SkipFetch -and -not $script:PpCooldownActive) {
         $ppHttp = Join-Path $Root "scripts\run_scheduled_pp_http.ps1"
@@ -1462,6 +1466,12 @@ if (-not $SkipPipeline) {
         } else {
             Write-Log "STEP C - sequential PP HTTP: SKIP (missing $ppHttp)"
         }
+    }
+    $movePy = Join-Path $Root "scripts\report_line_movement.py"
+    if ($script:PpHttpPrefetched -and (Test-Path -LiteralPath $movePy)) {
+        Write-Host "STEP C - line and Standard/Goblin/Demon movement" -ForegroundColor Cyan
+        & py -3.14 -X utf8 $movePy --date $Today
+        Write-Log "STEP C - line movement report exit $LASTEXITCODE"
     }
     $pipeScript = Join-Path $Root "run_pipeline.ps1"
     $calTodayEt = (Get-Date).ToString("yyyy-MM-dd")

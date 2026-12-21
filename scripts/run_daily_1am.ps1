@@ -135,17 +135,10 @@ $dailyArgs = @(
 )
 Write-Host ("[1AM DAILY] Running run_daily.ps1 {0}" -f ($dailyArgs -join " ")) -ForegroundColor Cyan
 $env:PROPORACLE_BET_WINDOW = "1AM"
-# Soft-pull: overnight window. NBA1H/NBA1Q stay off until 3:45 and 8AM.
-$softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
-if (Test-Path -LiteralPath $softPull) {
-    . $softPull
-    [void](Set-SoftPullFetchPlan -Window "1AM" -Date $Today -RepoRoot $Root)
-}
-$paceReuse = Join-Path $Root "scripts\Apply-PaceDailyReuse.ps1"
-if (Test-Path -LiteralPath $paceReuse) {
-    . $paceReuse
-    [void](Set-PaceDailyReuse -Window "1AM" -Date $Today -RepoRoot $Root)
-}
+# Full board list. NBA period boards stay off this window.
+$env:PROPORACLE_PP_FETCH_SPORTS = ""
+$env:PROPORACLE_PIPELINE_SPORTS = ""
+Write-Host "[1AM DAILY] Full sequential HTTP; NBA1Q/NBA1H/NBA2H/NBA4Q stay off until 5AM" -ForegroundColor Cyan
 $loggedHelper = Join-Path $PSScriptRoot "Invoke-LoggedPwsh.ps1"
 if (-not (Test-Path -LiteralPath $loggedHelper)) { $loggedHelper = Join-Path $Root "scripts\Invoke-LoggedPwsh.ps1" }
 $childLog = Join-Path $LogsDir ("run_daily_child_1am_{0:yyyy-MM-dd_HHmmss}.log" -f (Get-Date))

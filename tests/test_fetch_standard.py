@@ -243,8 +243,16 @@ def test_1am_runs_the_same_daily_path_as_5am():
     assert "run_nba_late_fetch.ps1" not in one
     assert 'PROPORACLE_BET_WINDOW = "1AM"' in one
     assert "-SkipGrader" in one
-    assert "Set-SoftPullFetchPlan -Window \"1AM\"" in one
+    assert "Set-SoftPullFetchPlan" not in one
+    assert "Set-PaceDailyReuse" not in one
+    assert "Set-SoftPullFetchPlan" not in five
     assert "scripts\\run_daily.ps1" in five or "scripts/run_daily.ps1" in five
+    day = _read("scripts/run_daily_day_ahead.ps1")
+    assert "Set-SoftPullFetchPlan" not in day
+    window = _read("scripts/run_daily_window.ps1")
+    assert "run_daily.ps1" in window
+    daily = _read("scripts/run_daily.ps1")
+    assert 'PROPORACLE_PP_FETCH_SPORTS = ""' in daily
 
 
 def test_scheduled_http_uses_manual_commands_sequentially():

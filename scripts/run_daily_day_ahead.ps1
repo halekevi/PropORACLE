@@ -149,18 +149,10 @@ if (Test-Path -LiteralPath $syncActive) {
 }
 
 $env:PROPORACLE_BET_WINDOW = "9PM"
-# Soft-pull: early posters + full-game NBA (NFL/NHL/soccer/tennis/NBA + CFB/CBB). Periods/WCBB wait for 3:45.
-$softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
-if (Test-Path -LiteralPath $softPull) {
-    . $softPull
-    [void](Set-SoftPullFetchPlan -Window "9PM" -Date $SlateDate -RepoRoot $Root)
-}
-# Pace → Daily: reuse fresh Line Tracker boards (2h TTL). No PP calls.
-$paceReuse = Join-Path $Root "scripts\Apply-PaceDailyReuse.ps1"
-if (Test-Path -LiteralPath $paceReuse) {
-    . $paceReuse
-    [void](Set-PaceDailyReuse -Window "9PM" -Date $SlateDate -RepoRoot $Root)
-}
+# Full board list, same sequential HTTP commands as the manual pulls. Period boards included.
+$env:PROPORACLE_PP_FETCH_SPORTS = ""
+$env:PROPORACLE_PIPELINE_SPORTS = ""
+Write-Host "[DAY-AHEAD] Full sequential HTTP for every enabled in-season board" -ForegroundColor Cyan
 # 64 first-leg seeds took 35+ min on the day-ahead combined; 12 keeps the 9PM publish on time.
 # Env (not -TicketGenStarts) so run_pipeline does not treat this as a mid-day rebuild.
 if (-not ($env:PROPORACLE_TICKET_GEN_STARTS -match '^\d+$')) { $env:PROPORACLE_TICKET_GEN_STARTS = "12" }

@@ -1,0 +1,171 @@
+#requires -Version 5.1
+<#
+.SYNOPSIS
+  Full 4-hour PrizePicks window: pull main, sequential HTTP for every enabled board,
+  score, tickets, payout, publish. Same fetch commands as the manual pulls.
+
+.NOTES
+  Windows: 9AM, 1PM, 5PM. Slate date is Eastern today.
+  9PM stays day-ahead (tomorrow). 1AM skips NBA period boards. Grader stays at 3AM.
+#>
+param(
+    [Parameter(Mandatory)]
+    [ValidateSet("9AM", "1PM", "5PM")]
+    [string]$Window
+)
+
+$ErrorActionPreference = "Continue"
+try { $Host.UI.RawUI.WindowTitle = "PropOracle - Daily $Window" } catch { }
+$Root = Split-Path $PSScriptRoot -Parent
+$Daily = Join-Path $Root "scripts\run_daily.ps1"
+$Snapshot = Join-Path $Root "scripts\log_prop_snapshot.ps1"
+$script:WindowStarted = (Get-Date).ToUniversalTime().ToString("o")
+$script:WindowReportWritten = $false
+$tag = "$Window DAILY"
+
+function Write-WindowRunReport {
+    param([string]$Note = "", [int]$ExitCode = 0, [string]$Slate = "")
+    if ($script:WindowReportWritten) { return }
+    $script:WindowReportWritten = $true
+    $rr = Join-Path $Root "scripts\Write-PropOracleRunReport.ps1"
+    if (-not (Test-Path -LiteralPath $rr)) { return }
+    $d = if ("$Slate".Trim()) { "$Slate" } elseif ("$Today".Trim()) { "$Today" } else { "" }
+    try {
+        $path = & $rr -Date $d -Window $Window -RepoRoot $Root `
+            -Started $script:WindowStarted -Note $Note -ExitCode $ExitCode
+        if (-not "$path" -or -not (Test-Path -LiteralPath "$path")) {
+            Write-Host "[$tag] WARN: run report file missing after write" -ForegroundColor Yellow
+        }
+    } catch {
+        Write-Host "[$tag] WARN: run report failed: $($_.Exception.Message)" -ForegroundColor Yellow
+    }
+}
+
+if (-not (Test-Path $Daily)) {
+    Write-Error "Missing daily script: $Daily"
+    exit 1
+}
+
+Set-Location $Root
+$LogsDir = Join-Path $Root "logs"
+if (-not (Test-Path -LiteralPath $LogsDir)) {
+    New-Item -ItemType Directory -Path $LogsDir -Force | Out-Null
+}
+$WrapperLog = Join-Path $LogsDir ("task_window_{0}_{1:yyyy-MM-dd_HHmmss}.log" -f $Window, (Get-Date))
+try { Start-Transcript -Path $WrapperLog -Append | Out-Null } catch { }
+
+$EnsurePull = Join-Path $PSScriptRoot "Ensure-CleanPull.ps1"
+if (-not (Test-Path -LiteralPath $EnsurePull)) {
+    $EnsurePull = Join-Path $Root "scripts\Ensure-CleanPull.ps1"
+}
+if (Test-Path -LiteralPath $EnsurePull) {
+    Write-Host "[$tag] Pulling latest repository (main)..." -ForegroundColor Cyan
+    & pwsh -NoProfile -File $EnsurePull -RepoRoot $Root -Label "[$tag]" -StashMessage ("proporacle-window-pre-pull-{0:yyyyMMdd_HHmmss}" -f (Get-Date))
+    $pullPrepExit = $LASTEXITCODE
+    if ($pullPrepExit -eq 2) {
+        & pwsh -NoProfile -File $EnsurePull -RepoRoot $Root -Label "[$tag]" -SkipPull
+        $pullPrepExit = $LASTEXITCODE
+    }
+    if ($pullPrepExit -eq 2) {
+        Write-Host "[$tag] FAILED: source-code conflicts block pull." -ForegroundColor Red
+        try { Stop-Transcript | Out-Null } catch { }
+        exit 128
+    }
+}
+
+$syncActive = Join-Path $Root "scripts\sync_active_sports.py"
+if (Test-Path -LiteralPath $syncActive) {
+    & py -3.14 -X utf8 $syncActive
+}
+
+$Today = (Get-Date).ToString("yyyy-MM-dd")
+try {
+    $tz = [System.TimeZoneInfo]::FindSystemTimeZoneById("Eastern Standard Time")
+    $Today = [System.TimeZoneInfo]::ConvertTimeFromUtc((Get-Date).ToUniversalTime(), $tz).ToString("yyyy-MM-dd")
+} catch { }
+
+$env:PROPORACLE_BET_WINDOW = $Window
+$env:PROPORACLE_PP_FETCH_SPORTS = ""
+$env:PROPORACLE_PIPELINE_SPORTS = ""
+Write-Host "[$tag] Full sequential HTTP for every enabled in-season board, slate $Today" -ForegroundColor Cyan
+
+$dailyArgs = @(
+    "-Date", $Today,
+    "-SkipGrader",
+    "-SkipHistoricalActuals"
+)
+$loggedHelper = Join-Path $PSScriptRoot "Invoke-LoggedPwsh.ps1"
+if (-not (Test-Path -LiteralPath $loggedHelper)) { $loggedHelper = Join-Path $Root "scripts\Invoke-LoggedPwsh.ps1" }
+$childLog = Join-Path $LogsDir ("run_daily_child_{0}_{1:yyyy-MM-dd_HHmmss}.log" -f $Window, (Get-Date))
+$dailyExit = 1
+$loggedHelperLoaded = $false
+if (Test-Path -LiteralPath $loggedHelper) {
+    . $loggedHelper
+    $loggedHelperLoaded = $true
+    $dailyExit = Invoke-LoggedPwsh -File $Daily -ArgumentList $dailyArgs -LogPath $childLog -WorkingDirectory $Root
+} else {
+    & pwsh -NoProfile -File $Daily @dailyArgs
+    $dailyExit = $LASTEXITCODE
+}
+
+if (Test-Path -LiteralPath $Snapshot) {
+    & pwsh -NoProfile -File $Snapshot -Label "$Window DAILY POST" -CompareToState -WriteState
+}
+
+$stampPy = Join-Path $Root "scripts\stamp_fetch_window.py"
+if (Test-Path -LiteralPath $stampPy) {
+    & py -3.14 -X utf8 $stampPy --date $Today --window $Window --archive-missing | Out-Null
+}
+
+$movePy = Join-Path $Root "scripts\report_line_movement.py"
+if (Test-Path -LiteralPath $movePy) {
+    Write-Host "[$tag] Line and Standard/Goblin/Demon movement..." -ForegroundColor Cyan
+    & py -3.14 -X utf8 $movePy --date $Today
+}
+
+if ($dailyExit -ne 0) {
+    Write-Host "[$tag] run_daily failed (exit $dailyExit)" -ForegroundColor Red
+    Write-WindowRunReport -Note "run_daily_failed" -ExitCode ([int]$dailyExit) -Slate $Today
+    try { Stop-Transcript | Out-Null } catch { }
+    exit $dailyExit
+}
+
+$goblin100 = Join-Path $Root "scripts\build_goblin100_tickets.py"
+if (Test-Path -LiteralPath $goblin100) {
+    Write-Host "[$tag] Goblin-100 + mixer dual card for $Today..." -ForegroundColor Cyan
+    $g100Log = Join-Path $LogsDir ("g100_writeweb_{0}_{1}_{2:yyyyMMdd_HHmmss}.log" -f $Window, $Today, (Get-Date))
+    if ($loggedHelperLoaded -and (Get-Command Invoke-G100WriteWebStandalone -ErrorAction SilentlyContinue)) {
+        [void](Invoke-G100WriteWebStandalone -ScriptPath $goblin100 -Date $Today -LogPath $g100Log -WorkingDirectory $Root)
+    } else {
+        & py -3.14 -u -X utf8 $goblin100 --date $Today --write-web 2>&1 | Tee-Object -FilePath $g100Log
+    }
+}
+
+$publish = Join-Path $Root "scripts\Publish-LiveSite.ps1"
+if (Test-Path -LiteralPath $publish) {
+    Write-Host "[$tag] Publishing live site JSON..." -ForegroundColor Cyan
+    & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today $Window"
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[$tag] LIVE SITE PUBLISH FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
+    }
+}
+
+$livePayScript = Join-Path $Root "scripts\run_live_payout_capture.ps1"
+$dualTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
+if (Test-Path -LiteralPath $livePayScript) {
+    Write-Host "[$tag] Payout CDP update..." -ForegroundColor Cyan
+    try {
+        & pwsh -NoProfile -File $livePayScript -Date $Today -Root $Root -TicketsPath $dualTickets `
+            -RescrapeMode Auto -Window $Window -RebuildRateCard -FillMissingTickets
+        if ((Test-Path -LiteralPath $publish) -and $LASTEXITCODE -eq 0) {
+            & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today $Window payout floors"
+        }
+    } catch {
+        Write-Host "[$tag] WARN: payout scrape failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
+    }
+}
+
+Write-Host "[$tag] Complete" -ForegroundColor Green
+Write-WindowRunReport -Note "complete" -ExitCode 0 -Slate $Today
+try { Stop-Transcript | Out-Null } catch { }
+exit 0

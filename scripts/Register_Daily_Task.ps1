@@ -1,21 +1,22 @@
 ﻿# ============================================================
 #  Register_Daily_Task.ps1
-#  PropOracle automation scheduler (five PrizePicks fetches a day):
-#   - 9:00 PM  day-ahead fetch + live /tickets for Eastern tomorrow (look / build tickets the night before)
-#   - 1:00 AM  overnight update vs 9PM (skip rebuild when unchanged; no grader)
+#  PropOracle automation scheduler. PrizePicks full runs every 4 hours:
+#   - 9:00 PM  day-ahead fetch + live /tickets for Eastern tomorrow
+#   - 1:00 AM  overnight full run (NBA period boards stay off)
+#   - 5:00 AM  full run, including period boards
+#   - 9:00 AM  full run
+#   - 1:00 PM  full run
+#   - 5:00 PM  full run
+#   Each fetch uses the same sequential HTTP commands as the manual pulls,
+#   one board at a time, 60s gap, and archives original lines plus
+#   Standard/Goblin/Demon movement.
 #   - 3:00 AM  grader + A1 historical actuals (yesterday's games are final)
-#   - 5:00 AM  early-morning juice-window refetch + line snapshot + live payout CDP + publish
-#     (task fires 3:45 so soft pulls finish by ~5AM; morning Goblin ladder fill retired)
-#   - 2:00 PM  Goblin ladder fill after Standard/original lines often move (fresh Δ; sole ladder window)
-#   - 10:30 AM fetch before the PrizePicks morning line moves (rebuild + patch tickets)
-#   - 4:30 PM  afternoon line-move pass before the 7pm boards
-#   - 11:00 PM / 9:00 AM / 6:00 PM  injury refresh (night, morning before 10:30 + early games, before evening games; no PP fetch)
-#   - 9:45 AM  late-morning board/line catch-up (after 3:45; catches late NBA/shooting)
-#   Retired: Daily 8AM, Refresh 9AM / 1PM, MLB Fill 11PM/12AM, Injuries T-60 / 6PM,
-#   Tennis Early 3AM, Grader 1AM. Line changes are archived on every fetch.
-#   Each 9PM+ refresh publishes live tickets/slate JSON to origin/main (site + Railway).
+#   - 11:00 PM / 9:00 AM  injury refresh (no PP fetch; waits if a fetch holds the lock)
+#   Retired: 3:45 early 5AM, 8AM refill, 10:30 / 4:30 refresh, Daily 8AM,
+#   Refresh 9AM / 1PM, MLB Fill 11PM/12AM, Injuries T-60 / 6PM,
+#   Tennis Early 3AM, Grader 1AM.
 #
-# CDP payout scrape runs at 9PM, 1AM, 5AM, 10:30 and 4:30.
+# CDP payout scrape runs with each full window: 9PM, 1AM, 5AM, 9AM, 1PM, 5PM.
 # Standalone 11:00 / 15:00 Payout CDP tasks are retired (use refresh path or manual).
 #
 # FD/DK/UD book-line ladder capture (run_book_line_capture.ps1) also runs on those
@@ -53,13 +54,14 @@ $ScriptGrader = Join-Path $PipelineRoot "scripts\run_grader_evening.ps1"
 $Script5 = Join-Path $PipelineRoot "scripts\run_daily_5am.ps1"
 $Script8 = Join-Path $PipelineRoot "scripts\run_daily_8am.ps1"
 $ScriptRefresh = Join-Path $PipelineRoot "scripts\run_refresh_with_log.ps1"
+$ScriptWindow = Join-Path $PipelineRoot "scripts\run_daily_window.ps1"
 $ScriptInjuries = Join-Path $PipelineRoot "scripts\run_injuries.ps1"
 $ScriptInjuryRefresh = Join-Path $PipelineRoot "scripts\run_injury_refresh.ps1"
 $ScriptLadderFill = Join-Path $PipelineRoot "scripts\run_ladder_fill.ps1"
 $ScriptPromoWatch = Join-Path $PipelineRoot "scripts\run_promo_watcher.ps1"
 $ScriptPublishPreflight = Join-Path $PipelineRoot "scripts\check_publish_tree_preflight.ps1"
 
-foreach ($s in @($ScriptDayAhead, $ScriptMlbFill, $Script1, $ScriptGrader, $Script5, $Script8, $ScriptRefresh, $ScriptInjuries, $ScriptInjuryRefresh, $ScriptLadderFill, $ScriptPromoWatch, $ScriptPublishPreflight, (Join-Path $PipelineRoot "scripts\Publish-LiveSite.ps1"))) {
+foreach ($s in @($ScriptDayAhead, $ScriptMlbFill, $Script1, $ScriptGrader, $Script5, $ScriptWindow, $Script8, $ScriptRefresh, $ScriptInjuries, $ScriptInjuryRefresh, $ScriptLadderFill, $ScriptPromoWatch, $ScriptPublishPreflight, (Join-Path $PipelineRoot "scripts\Publish-LiveSite.ps1"))) {
     if (-not (Test-Path $s)) {
         Write-Error "Required script missing: $s"
         exit 1
@@ -202,13 +204,13 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - DayAhead 9PM" `
-    -Description "Soft-pull day-ahead: NFL/NHL/soccer/tennis/NBA + CFB/CBB. Period boards/WCBB wait for 3:45. Payout CDP + live publish. Opens visible PowerShell." `
+    -Description "Day-ahead full sequential HTTP, same commands as the manual pulls, every enabled in-season board. Payout CDP + live publish. Opens visible PowerShell." `
     -ScriptPath $ScriptDayAhead `
     -At "21:00"
 
 Register-PropTask `
     -TaskName "PropOracle - Daily 1AM" `
-    -Description "Overnight full daily, same path as 5AM: run_daily.ps1, tickets, payout, publish. NBA1H/NBA1Q stay off until 3:45. Grader stays at 3AM." `
+    -Description "Overnight full daily, same sequential HTTP as the manual pulls. NBA1Q/NBA1H/NBA2H/NBA4Q stay off. Grader stays at 3AM." `
     -ScriptPath $Script1 `
     -At "01:00"
 
@@ -220,12 +222,12 @@ Register-PropTask `
 
 Register-PropTask `
     -TaskName "PropOracle - Daily 5AM" `
-    -Description "Fires 3:45: soft-pull remaining gaps + period boards last; publish dual card so full morning props are live before ~5AM. Skips grader/A1 when 3AM finished. Opens visible PowerShell." `
+    -Description "5:00 AM full sequential HTTP, including period boards. Same commands as the manual pulls. Skips grader/A1 when 3AM finished. Opens visible PowerShell." `
     -ScriptPath $Script5 `
-    -At "03:45"
+    -At "05:00"
 
-# Ladder / mid-day 1030+430 / promo stay Disabled. Morning cadence is:
-# 9PM seed -> 1AM overnight -> 3:45 full card before 5AM -> 8AM additional lines.
+# Full PrizePicks run every 4 hours: 9PM, 1AM, 5AM, 9AM, 1PM, 5PM.
+# Ladder / old refill windows / promo stay Disabled.
 Register-PropTask `
     -TaskName "PropOracle - Ladder Fill" `
     -Description "Goblin payout ladder fill via Chrome CDP. Optional; Disabled (mid-day PP load)." `
@@ -234,18 +236,39 @@ Register-PropTask `
     -ExecutionTimeLimit (New-TimeSpan -Hours 1)
 Disable-ScheduledTask -TaskName "PropOracle - Ladder Fill" -ErrorAction SilentlyContinue | Out-Null
 
-# Task name kept for continuity; fires 8:00 with RunLabel 8AM (refill = legacy 945).
+Register-PropTask `
+    -TaskName "PropOracle - Daily 9AM" `
+    -Description "9:00 AM full sequential HTTP, same commands as the manual pulls. Score, tickets, payout, publish." `
+    -ScriptPath $ScriptWindow `
+    -At "09:00" `
+    -ExtraArgs "-Window 9AM"
+
+Register-PropTask `
+    -TaskName "PropOracle - Daily 1PM" `
+    -Description "1:00 PM full sequential HTTP, same commands as the manual pulls. Score, tickets, payout, publish." `
+    -ScriptPath $ScriptWindow `
+    -At "13:00" `
+    -ExtraArgs "-Window 1PM"
+
+Register-PropTask `
+    -TaskName "PropOracle - Daily 5PM" `
+    -Description "5:00 PM full sequential HTTP, same commands as the manual pulls. Score, tickets, payout, publish." `
+    -ScriptPath $ScriptWindow `
+    -At "17:00" `
+    -ExtraArgs "-Window 5PM"
+
+# Old refill windows stay registered but Disabled so a re-register cannot revive them.
 Register-PropTask `
     -TaskName "PropOracle - Refresh 945AM" `
-    -Description "Additional prop lines at 8:00 (refill failed/empty/stale only) so the board is ready by 9. Stop on 403." `
+    -Description "Retired 8:00 refill. Full runs are 9AM / 1PM / 5PM." `
     -ScriptPath $ScriptRefresh `
     -At "08:00" `
     -ExtraArgs "-RunLabel 8AM"
+Disable-ScheduledTask -TaskName "PropOracle - Refresh 945AM" -ErrorAction SilentlyContinue | Out-Null
 
-# Keep 10:30 / 4:30 task shells Disabled.
 Register-PropTask `
     -TaskName "PropOracle - Refresh 1030AM" `
-    -Description "PP morning move window (~10:30-11). Optional; left Disabled on soft-pull schedule." `
+    -Description "Retired 10:30 refresh. Full runs are every 4 hours." `
     -ScriptPath $ScriptRefresh `
     -At "10:30" `
     -ExtraArgs "-RunLabel 1030AM"
@@ -253,7 +276,7 @@ Disable-ScheduledTask -TaskName "PropOracle - Refresh 1030AM" -ErrorAction Silen
 
 Register-PropTask `
     -TaskName "PropOracle - Refresh 430PM" `
-    -Description "Evening lock for 7pm boards. Optional; left Disabled on soft-pull schedule." `
+    -Description "Retired 4:30 refresh. Full runs are every 4 hours." `
     -ScriptPath $ScriptRefresh `
     -At "16:30" `
     -ExtraArgs "-RunLabel 430PM"
@@ -336,16 +359,16 @@ try {
 
 Write-Host ""
 Write-Host "Scheduler tasks registered (visible PowerShell windows)." -ForegroundColor Green
-Write-Host "  PP cadence: 9PM seed -> 1AM overnight -> 3:45 full card before 5AM -> 8AM additional lines by 9." -ForegroundColor Cyan
+Write-Host "  PP cadence: full sequential HTTP every 4 hours -- 9PM, 1AM, 5AM, 9AM, 1PM, 5PM." -ForegroundColor Cyan
 Write-Host "  Stop at first 403; cooldown is 4 hours, then the next window may fetch." -ForegroundColor Cyan
 Write-Host "  - PropOracle - Publish Tree Preflight 830PM (dirty publish-path alert before 9PM)"
-Write-Host "  - PropOracle - DayAhead 9PM (day-ahead seed + publish)"
-Write-Host "  - PropOracle - Daily 1AM (overnight gaps/posters + publish)"
-Write-Host "  - PropOracle - Daily 5AM (full card incl periods; fires 3:45; publish before ~5AM)"
-Write-Host "  - PropOracle - Refresh 945AM (fires 8:00; additional lines ready by 9)"
+Write-Host "  - PropOracle - DayAhead 9PM (tomorrow, all enabled boards)"
+Write-Host "  - PropOracle - Daily 1AM (today; NBA period boards off)"
+Write-Host "  - PropOracle - Daily 5AM (today, all enabled boards)"
+Write-Host "  - PropOracle - Daily 9AM / 1PM / 5PM (today, all enabled boards)"
 Write-Host "  - PropOracle - Grader 3AM (A1 + yesterday grades; no PP)"
 Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM (no PP fetch)"
-Write-Host "  Disabled: Ladder Fill, Refresh 1030/430, Promo Watcher"
+Write-Host "  Disabled: Ladder Fill, Refresh 945AM/1030/430, Promo Watcher"
 Write-Host ""
 Write-Host "CDP payout scrape: day-ahead / 1AM / 3:45 path (not mid-day ladder)." -ForegroundColor Yellow
 Write-Host "8:30 PM preflight: ntfy critical when publish-path code is dirty (same guard as Publish-LiveSite tree-check)." -ForegroundColor Yellow

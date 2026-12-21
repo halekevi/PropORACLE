@@ -37,6 +37,13 @@ def test_late_fetch_parent_keeps_lock_for_payout():
     assert "after refresh.lock is released so the next window can still fetch" not in LATE
 
 
-def test_register_9am_waits_for_8am_payout():
-    assert "through payout CDP" in REGISTER
-    assert "Skips stacked fetch if it queued 20+ min" in REGISTER
+def test_register_full_runs_every_four_hours():
+    assert '-At "05:00"' in REGISTER
+    assert '-At "09:00"' in REGISTER
+    assert '-At "13:00"' in REGISTER
+    assert '-At "17:00"' in REGISTER
+    assert "PropOracle - Daily 9AM" in REGISTER
+    assert "PropOracle - Daily 1PM" in REGISTER
+    assert "PropOracle - Daily 5PM" in REGISTER
+    assert "run_daily_window.ps1" in REGISTER
+    assert 'Disable-ScheduledTask -TaskName "PropOracle - Refresh 945AM"' in REGISTER

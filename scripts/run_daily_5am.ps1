@@ -4,7 +4,7 @@
   Unscheduled or scheduled full daily: git pull main, run_daily.ps1 (today's pipeline + publish), prop snapshot.
 
 .NOTES
-  Scheduled juice-window update (task fires 3:45) + line snapshot + live payout CDP + publish.
+  Scheduled 5:00 AM full sequential HTTP, including period boards, then score, tickets, payout, publish.
   Grader/A1 stay at 3AM when overnight stamps exist. Morning Goblin ladder fill is retired
   (standalone Ladder Fill is 2PM only) to cut PrizePicks CDP load after the board fetch.
 #>
@@ -186,18 +186,10 @@ else {
 }
 Write-Host ("[5AM DAILY] Running run_daily.ps1 {0}" -f ($dailyArgs -join " ")) -ForegroundColor Cyan
 $env:PROPORACLE_BET_WINDOW = "5AM"
-# Soft-pull: NBA periods + WCBB; full NBA/CBB/CFB only if day-ahead missing/stale.
-$softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
-if (Test-Path -LiteralPath $softPull) {
-    . $softPull
-    [void](Set-SoftPullFetchPlan -Window "5AM" -Date $Today -RepoRoot $Root)
-}
-# Pace → Daily: reuse fresh Line Tracker boards (2h TTL; 1h NBA/CBB at 5AM). No PP calls.
-$paceReuse = Join-Path $Root "scripts\Apply-PaceDailyReuse.ps1"
-if (Test-Path -LiteralPath $paceReuse) {
-    . $paceReuse
-    [void](Set-PaceDailyReuse -Window "5AM" -Date $Today -RepoRoot $Root)
-}
+# Full board list, including period boards. Same sequential HTTP commands as the manual pulls.
+$env:PROPORACLE_PP_FETCH_SPORTS = ""
+$env:PROPORACLE_PIPELINE_SPORTS = ""
+Write-Host "[5AM DAILY] Full sequential HTTP for every enabled in-season board" -ForegroundColor Cyan
 $loggedHelper = Join-Path $PSScriptRoot "Invoke-LoggedPwsh.ps1"
 if (-not (Test-Path -LiteralPath $loggedHelper)) { $loggedHelper = Join-Path $Root "scripts\Invoke-LoggedPwsh.ps1" }
 $childLog = Join-Path $LogsDir ("run_daily_child_5am_{0:yyyy-MM-dd_HHmmss}.log" -f (Get-Date))

@@ -22,12 +22,9 @@ $names = @(
     "PropOracle - Daily 1AM",
     "PropOracle - Grader 3AM",
     "PropOracle - Daily 5AM",
-    "PropOracle - Daily 8AM",
-    "PropOracle - Refresh 9AM",
-    "PropOracle - Refresh 945AM",
-    "PropOracle - Refresh 1030AM",
-    "PropOracle - Refresh 1PM",
-    "PropOracle - Refresh 430PM"
+    "PropOracle - Daily 9AM",
+    "PropOracle - Daily 1PM",
+    "PropOracle - Daily 5PM"
 )
 
 $bad = @()
