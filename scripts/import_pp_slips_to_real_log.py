@@ -82,6 +82,7 @@ def main() -> int:
             slip_id=sid or None,
             notes=draft.get("notes") or "imported from PrizePicks settled history",
             existing=existing,
+            payout_curve=draft.get("payout_curve"),
         )
         append_slip(slip, repo_root=ROOT)
         existing.append(slip)

@@ -9,6 +9,7 @@ from utils.real_ticket_log import (
     append_slip,
     build_slip,
     face_block,
+    flex_break_even_leg_rate,
     load_slips,
     power_break_even_leg_rate,
     summarize,
@@ -154,6 +155,47 @@ def test_summary_keeps_face_blocks_apart(tmp_path: Path):
     assert summary["blocks"]["Goblin"]["won"] == 1
     assert summary["blocks"]["Standard"]["won"] == 0
     assert summary["checkin_n"] == CHECKIN_N
+
+
+def test_flex_break_even_uses_slip_ladder():
+    # PP 6-pick Flex 25x / 2x / 0.4x breaks even near 0.542 per leg.
+    be = flex_break_even_leg_rate({6: 25, 5: 2, 4: 0.4}, 6)
+    assert be is not None and 0.53 < be < 0.55
+    slip = build_slip(
+        date="2026-12-21",
+        legs=_legs(*["Standard"] * 6),
+        power_or_flex="Flex",
+        stake=20,
+        result="lost",
+        payout_curve={"4": {"multiplier": 0.4}, "5": {"multiplier": 2}, "6": {"multiplier": 25}},
+    )
+    assert slip["exact_quoted_payout"] == 25
+    assert slip["break_even_basis"] == "flex_curve"
+    assert abs(slip["break_even_leg_hit_rate"] - be) < 1e-6
+
+
+def test_refund_returns_stake():
+    slip = build_slip(
+        date="2026-12-21",
+        legs=_legs("Standard", "Standard"),
+        stake=20,
+        exact_quoted_payout=3.0,
+        result="refunded",
+        returned_amount=0.0,
+    )
+    assert slip["returned_amount"] == 20.0
+
+
+def test_summary_leg_rate_and_gap(tmp_path: Path):
+    legs = _legs("Goblin", "Goblin")
+    legs[0]["result"] = "HIT"
+    legs[1]["result"] = "MISS"
+    slip = build_slip(date="2026-12-21", legs=legs, stake=20, exact_quoted_payout=4.0, result="lost", slip_id="g1")
+    append_slip(slip, repo_root=tmp_path)
+    leaf = summarize(tmp_path)["blocks"]["Goblin"]["by_length"]["2"]
+    assert leaf["leg_hit_rate_pct"] == 50.0
+    assert leaf["break_even_pct"] == 50.0
+    assert leaf["gap_pts"] == 0.0
 
 
 def test_real_tickets_excluded_from_card():

@@ -135,6 +135,40 @@ def power_break_even_leg_rate(quoted_payout: float | None, n: int) -> float | No
     return round((1.0 / px) ** (1.0 / n), 6)
 
 
+def normalize_payout_curve(raw: Any) -> dict[int, float]:
+    """{hits: multiplier} from a PP payouts table ({"6": {"multiplier": 25}}) or {6: 25}."""
+    out: dict[int, float] = {}
+    if not isinstance(raw, dict):
+        return out
+    for key, val in raw.items():
+        try:
+            hits = int(key)
+        except (TypeError, ValueError):
+            continue
+        mult = _f(val.get("multiplier")) if isinstance(val, dict) else _f(val)
+        if mult is not None and math.isfinite(mult) and mult >= 0:
+            out[hits] = mult
+    return out
+
+
+def flex_ev_at(curve: dict[int, float], n: int, p: float) -> float:
+    return sum(math.comb(n, k) * p**k * (1.0 - p) ** (n - k) * mult for k, mult in curve.items() if 0 <= k <= n)
+
+
+def flex_break_even_leg_rate(curve: dict[int, float] | None, n: int) -> float | None:
+    """Per-leg hit rate where the slip's own Flex ladder returns exactly 1x (independent legs)."""
+    if not curve or n < 1 or flex_ev_at(curve, n, 1.0) < 1.0:
+        return None
+    lo, hi = 0.0, 1.0
+    for _ in range(60):
+        mid = (lo + hi) / 2.0
+        if flex_ev_at(curve, n, mid) < 1.0:
+            lo = mid
+        else:
+            hi = mid
+    return round(hi, 6)
+
+
 def face_block(legs: list[dict[str, Any]]) -> str:
     """Strict face block. Mixed faces never merge into Standard/Goblin/Demon."""
     faces = {normalize_pick_type(leg.get("pick_type")) for leg in legs if isinstance(leg, dict)}
@@ -297,6 +331,7 @@ def build_slip(
     slip_id: str | None = None,
     notes: str = "",
     existing: list[dict[str, Any]] | None = None,
+    payout_curve: dict[Any, Any] | None = None,
 ) -> dict[str, Any]:
     day = str(date or "")[:10]
     if len(day) != 10:
@@ -308,7 +343,11 @@ def build_slip(
     sport, sports = sport_label(norm_legs)
     face = face_block(norm_legs)
     mixed_face = face == "mixed_faces"
+    n = len(norm_legs)
+    curve = normalize_payout_curve(payout_curve) if product == "Flex" else {}
     quoted = _f(exact_quoted_payout)
+    if quoted is None and curve.get(n):
+        quoted = curve[n]
     # Never invent a mixed-face payout.
     if mixed_face and quoted is None:
         payout_assumed = False
@@ -317,8 +356,10 @@ def build_slip(
         payout_assumed = False
         quoted_ok = quoted is not None and quoted > 0
 
-    n = len(norm_legs)
-    be = power_break_even_leg_rate(quoted, n) if product == "Power" and quoted_ok else None
+    if product == "Power":
+        be = power_break_even_leg_rate(quoted, n) if quoted_ok else None
+    else:
+        be = flex_break_even_leg_rate(curve, n)
 
     players = [str(leg.get("player") or "") for leg in norm_legs]
     dupes = duplicate_players_on_date(date=day, players=players, existing=existing)
@@ -331,6 +372,8 @@ def build_slip(
         flags.append("mixed_face_unquoted")
     if product == "Power" and quoted_ok and be is not None:
         flags.append(f"power_break_even_leg={be:.4f}")
+    if product == "Flex" and be is not None:
+        flags.append(f"flex_break_even_leg={be:.4f}")
 
     slip_result = str(result or "pending").strip().lower()
     if slip_result in {"win", "hit"}:
@@ -343,6 +386,9 @@ def build_slip(
         slip_result = "pending"
 
     returned = _f(returned_amount)
+    # PP settled parses carry won=0 on refunds; a refund returns the stake.
+    if slip_result == "refunded" and not returned:
+        returned = float(stake)
     if returned is None:
         if slip_result == "lost":
             returned = 0.0
@@ -376,6 +422,8 @@ def build_slip(
         "result": slip_result,
         "returned_amount": returned,
         "break_even_leg_hit_rate": be,
+        "break_even_basis": ("flex_curve" if product == "Flex" else "power") if be is not None else None,
+        "payout_curve": {str(k): v for k, v in sorted(curve.items())} or None,
         "flags": flags,
         "duplicate_players": dupes,
         "legs": norm_legs,
@@ -520,11 +568,45 @@ def _empty_bucket() -> dict[str, Any]:
         "returned": 0.0,
         "quoted_n": 0,
         "ev_vs_quote_sum": 0.0,
+        "legs_hit": 0,
+        "legs_miss": 0,
+        "be_n": 0,
+        "be_sum": 0.0,
         "by_length": {},
     }
 
 
+def _add_leg_stats(bucket: dict[str, Any], slip: dict[str, Any]) -> None:
+    for leg in slip.get("legs") or []:
+        mark = str(leg.get("result") or "") if isinstance(leg, dict) else ""
+        if mark == "HIT":
+            bucket["legs_hit"] = int(bucket.get("legs_hit") or 0) + 1
+        elif mark == "MISS":
+            bucket["legs_miss"] = int(bucket.get("legs_miss") or 0) + 1
+    be = _f(slip.get("break_even_leg_hit_rate"))
+    if be is not None:
+        bucket["be_n"] = int(bucket.get("be_n") or 0) + 1
+        bucket["be_sum"] = float(bucket.get("be_sum") or 0.0) + be
+
+
+def _leg_stats(bucket: dict[str, Any]) -> dict[str, Any]:
+    hit = int(bucket.get("legs_hit") or 0)
+    decided = hit + int(bucket.get("legs_miss") or 0)
+    be_n = int(bucket.get("be_n") or 0)
+    hr = round(100.0 * hit / decided, 1) if decided else None
+    be = round(100.0 * float(bucket.get("be_sum") or 0.0) / be_n, 1) if be_n else None
+    return {
+        "legs_decided": decided,
+        "legs_hit": hit,
+        "leg_hit_rate_pct": hr,
+        "break_even_pct": be,
+        "break_even_n": be_n,
+        "gap_pts": round(hr - be, 1) if hr is not None and be is not None else None,
+    }
+
+
 def _add_to_bucket(bucket: dict[str, Any], slip: dict[str, Any]) -> None:
+    _add_leg_stats(bucket, slip)
     bucket["n"] += 1
     stake = float(slip.get("stake") or 0)
     ret = slip.get("returned_amount")
@@ -544,6 +626,7 @@ def _add_to_bucket(bucket: dict[str, Any], slip: dict[str, Any]) -> None:
     # avoid infinite recursion on nested by_length
     if "by_length" in length and not length["by_length"]:
         pass
+    _add_leg_stats(length, slip)
     length["n"] += 1
     length["staked"] += stake
     if ret is not None:
@@ -587,6 +670,7 @@ def _finalize_bucket(bucket: dict[str, Any]) -> dict[str, Any]:
             if bucket["quoted_n"]
             else None
         ),
+        **_leg_stats(bucket),
         "by_length": {},
     }
     for n, sub in sorted((bucket.get("by_length") or {}).items(), key=lambda kv: int(kv[0] or 0)):
@@ -615,9 +699,10 @@ def _finalize_bucket(bucket: dict[str, Any]) -> dict[str, Any]:
                 if int(sub.get("quoted_n") or 0)
                 else None
             ),
+            **_leg_stats(sub),
             "break_even_note": (
-                "Power break-even leg rate = (1 / exact_quoted_payout)^(1/n); "
-                "mixed Standard/Goblin omitted until a real quote is logged"
+                "Power break-even leg rate = (1 / exact_quoted_payout)^(1/n); Flex uses the "
+                "slip's own payout ladder; mixed Standard/Goblin omitted until a real quote is logged"
             ),
         }
         out["by_length"][str(n)] = leaf
@@ -685,6 +770,15 @@ def summarize(repo_root: Path | None = None) -> dict[str, Any]:
     return summary
 
 
+def _leg_stats_md(b: dict[str, Any]) -> str:
+    return (
+        f"legs={b.get('legs_hit')}/{b.get('legs_decided')} "
+        f"leg_hit_rate={b.get('leg_hit_rate_pct')}% "
+        f"break_even={b.get('break_even_pct')}% (n={b.get('break_even_n')}) "
+        f"gap_pts={b.get('gap_pts')}"
+    )
+
+
 def format_summary_md(summary: dict[str, Any]) -> str:
     lines = [
         "# Real-ticket log summary",
@@ -701,7 +795,7 @@ def format_summary_md(summary: dict[str, Any]) -> str:
     lines.append(
         f"- n={all_b.get('n')} won={all_b.get('won')} lost={all_b.get('lost')} "
         f"net={all_b.get('net')} ROI={all_b.get('roi_pct')}% "
-        f"win_rate={all_b.get('win_rate_pct')}%"
+        f"win_rate={all_b.get('win_rate_pct')}% {_leg_stats_md(all_b)}"
     )
     lines.append("")
     lines.append("## Face blocks (strictly separate)")
@@ -711,12 +805,13 @@ def format_summary_md(summary: dict[str, Any]) -> str:
         lines.append(
             f"- n={block.get('n')} won={block.get('won')} lost={block.get('lost')} "
             f"net={block.get('net')} ROI={block.get('roi_pct')}% "
-            f"win_rate={block.get('win_rate_pct')}%"
+            f"win_rate={block.get('win_rate_pct')}% {_leg_stats_md(block)}"
         )
         for n, leaf in (block.get("by_length") or {}).items():
             lines.append(
                 f"  - {n}-leg: n={leaf.get('n')} won={leaf.get('won')} "
                 f"net={leaf.get('net')} ROI={leaf.get('roi_pct')}% "
+                f"{_leg_stats_md(leaf)} "
                 f"quoted_n={leaf.get('quoted_n')} "
                 f"avg_realized_ev_vs_1x={leaf.get('avg_realized_ev_vs_1x')}"
             )
@@ -777,6 +872,7 @@ def slip_from_pp_parsed(raw: dict[str, Any]) -> dict[str, Any]:
         source="pp_import",
         slip_id=str(raw.get("id") or "") or None,
         notes="imported from PrizePicks settled history",
+        payout_curve=payouts,
     )
 
 
