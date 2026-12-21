@@ -23,10 +23,16 @@ import glob
 import json
 import math
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
 import pandas as pd
+
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from utils.grade_cell_exclusions import row_reason  # noqa: E402
 
 BAR_N = 100
 BAR_HR = 0.745
@@ -98,6 +104,8 @@ def load_graded(root: Path) -> pd.DataFrame:
         date = d.get("date") or Path(f).stem[-10:]
         for r in d.get("props", []):
             if str(r.get("sport", "")).upper() == "NHL":
+                if row_reason(r, date=str(date)):
+                    continue
                 r = dict(r)
                 r["_date"] = str(date)
                 rows.append(r)

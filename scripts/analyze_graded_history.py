@@ -31,6 +31,10 @@ except ImportError:
     pearsonr = None  # type: ignore[misc, assignment]
 
 _REPO = Path(__file__).resolve().parent.parent
+if str(_REPO) not in sys.path:
+    sys.path.insert(0, str(_REPO))
+from utils.grade_cell_exclusions import row_reason  # noqa: E402
+
 _GRADED_DIR = _REPO / "mobile" / "www"
 _OUT_JSON = _REPO / "data" / "graded_analysis_latest.json"
 _RETRAIN_CSV = _REPO / "data" / "retrain_dataset.csv"
@@ -197,6 +201,8 @@ def load_graded_json(
                 continue
             hit = _parse_hit(r.get("result"))
             if hit is None:
+                continue
+            if row_reason(r, date=file_date):
                 continue
             edge = pd.to_numeric(r.get("edge"), errors="coerce")
             rows.append(

@@ -4,9 +4,15 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
+
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from utils.grade_cell_exclusions import REASON_FACEOFF, row_reason  # noqa: E402
 
 
 def _repo_root() -> Path:
@@ -53,8 +59,11 @@ def _iter_graded_props(template_dir: Path) -> list[dict[str, Any]]:
             payload = json.loads(p.read_text(encoding="utf-8"))
         except Exception:
             continue
+        day = p.stem.replace("graded_props_", "")
         for r in payload.get("props", []):
-            if isinstance(r, dict):
+            # Faceoff rows only: combined_slate_tickets hard-drops UNRELIABLE buckets, and the
+            # zero-filled tennis Aces/DF buckets are what keep those legs off the live pool.
+            if isinstance(r, dict) and row_reason(r, date=day) != REASON_FACEOFF:
                 rows.append(r)
     return rows
 

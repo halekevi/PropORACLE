@@ -98,7 +98,7 @@ def test_combo_canon_keeps_sd_and_flex_kind():
         "prop": "points_combo",
         "side": "OVER",
         "pick_type": "Standard",
-        "l5_over": 4,
+        "l5_over": 5,
         "l10_over": 8,
         "cover": 3.0,
         "def": "Weak",

@@ -36,6 +36,7 @@ if str(_REPO) not in sys.path:
 
 from utils.defense_tiers import normalize_def_tier_label  # noqa: E402
 from utils.prop_norm import canon_prop  # noqa: E402
+from utils.grade_cell_exclusions import row_reason  # noqa: E402
 
 _WILSON_Z = 1.96
 _DEFAULT_GRADED = _REPO / "ui_runner" / "templates"
@@ -120,6 +121,8 @@ def _load_graded_json(
                 continue
             result = str(p.get("result") or "").strip().upper()
             if result not in {"HIT", "MISS"}:
+                continue
+            if row_reason(p, date=day):
                 continue
             prop_raw = str(p.get("prop") or p.get("prop_type") or "")
             prop_c = canon_prop(sport_u, prop_raw)

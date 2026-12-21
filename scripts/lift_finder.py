@@ -9,12 +9,17 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parent.parent
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+from utils.grade_cell_exclusions import row_reason  # noqa: E402
+
 GRADED_DIR = REPO / "mobile" / "www"
 OUT_DIR = REPO / "outputs" / "winners_by_pick_type"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -71,6 +76,8 @@ def _load() -> pd.DataFrame:
             if isinstance(r, dict):
                 r = dict(r)
                 r["_date"] = f.name.split("graded_props_")[-1].split(".")[0]
+                if row_reason(r, date=r["_date"]):
+                    continue
                 rows.append(r)
     return pd.DataFrame(rows)
 
