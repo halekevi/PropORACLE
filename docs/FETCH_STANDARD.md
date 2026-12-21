@@ -30,7 +30,7 @@ BOARD CONFIG (utils/pp_boards.py is the single source of truth)
 - Every board: sport, board, league_id, enabled, season window, output folder, period flag.
 - Each board writes its own folder/CSV. Period boards never merge into full-game files.
 - Auto-enable only inside its season window AND with a real board (not 1-5 stray props).
-- In-season 2H/4Q/2P/3P boards fetch on their own league ids. Season-long boards stay off pregame.
+- 2H/4Q/2P/3P boards are live-only (they post after tip-off) and are not fetched in pregame windows; 1Q/1H/1P boards fetch on their own league ids. Season-long boards stay off pregame.
 - New sport/board = add it to the config only; it inherits these rules automatically.
 
 DATA INTEGRITY
