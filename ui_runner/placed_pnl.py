@@ -78,6 +78,18 @@ _PROP_ALIASES = {
     "passing touchdowns": "pass tds",
     "interceptions": "int",
     "ints": "int",
+    "2-pt attempted": "two pointers attempted",
+    "2 pt attempted": "two pointers attempted",
+    "2pt attempted": "two pointers attempted",
+    "2-pt made": "two pointers made",
+    "2 pt made": "two pointers made",
+    "2pt made": "two pointers made",
+    "3-pt attempted": "3-pt attempted",
+    "3 pt attempted": "3-pt attempted",
+    "3pt attempted": "3-pt attempted",
+    "3-pt made": "3-pt made",
+    "3 pt made": "3-pt made",
+    "3pt made": "3-pt made",
 }
 
 
@@ -314,16 +326,101 @@ def find_ticket(fingerprint: str, *, root: Path | None = None) -> tuple[dict[str
 def _graded_paths(root: Path, date: str) -> list[Path]:
     ui = root / "ui_runner"
     name = f"graded_props_{date}.json"
-    return [
+    paths = [
         ui / "templates" / name,
         root / "mobile" / "www" / name,
         ui / "runtime" / name,
     ]
+    try:
+        from utils.graded_props_store import path_for_date
+
+        found = path_for_date(date, root, ui / "templates")
+        if found is not None:
+            paths.insert(0, found)
+    except Exception:
+        pass
+    out: list[Path] = []
+    seen: set[str] = set()
+    for path in paths:
+        key = str(path)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(path)
+    return out
+
+
+def _box_actual_paths(root: Path, date: str) -> list[Path]:
+    folders = [
+        root / "data" / "box_actuals" / date,
+        root / "outputs" / date,
+        root / "ui_runner" / "graded_slate" / date,
+    ]
+    found: list[Path] = []
+    for folder in folders:
+        if not folder.is_dir():
+            continue
+        found.extend(sorted(folder.glob(f"actuals_*_{date}.csv")))
+        found.extend(sorted(folder.glob(f"actuals_*_{date}.csv.gz")))
+    return found
+
+
+def _actuals_stem(path: Path) -> str:
+    name = path.name
+    if name.endswith(".csv.gz"):
+        return name[: -len(".csv.gz")]
+    if name.endswith(".csv"):
+        return name[: -len(".csv")]
+    return path.stem
+
+
+def _sport_from_actuals_name(path: Path, date: str) -> str:
+    stem = _actuals_stem(path)
+    prefix = "actuals_"
+    suffix = f"_{date}"
+    if stem.startswith(prefix) and stem.endswith(suffix):
+        return stem[len(prefix) : -len(suffix)].replace("_", "").upper()
+    return ""
+
+
+def _merge_box_actuals(book: GradeBook, root: Path, date: str) -> None:
+    """Off-board manual legs still have a box score even when graded_props skipped them."""
+    import csv
+    import gzip
+
+    paths = _box_actual_paths(root, date)
+    # Full-game files first so a quarter/half actual cannot become the default.
+    paths.sort(key=lambda p: (_is_period_sport(_sport_from_actuals_name(p, date)), str(p)))
+    for path in paths:
+        sport = _norm(_sport_from_actuals_name(path, date))
+        try:
+            opener = gzip.open if path.name.endswith(".gz") else open
+            with opener(path, "rt", encoding="utf-8", newline="") as fh:
+                rows = list(csv.DictReader(fh))
+        except OSError:
+            continue
+        for row in rows:
+            player = _norm(row.get("player"))
+            prop = _norm(row.get("prop_type") or row.get("prop"))
+            if not player or not prop or "+" in player:
+                continue
+            try:
+                actual = float(row.get("actual"))
+            except (TypeError, ValueError):
+                continue
+            if not math.isfinite(actual):
+                continue
+            prop_key = _prop_key(prop)
+            for prop_name in {prop, prop_key}:
+                if sport:
+                    book.actuals[(player, prop_name, sport)] = actual
+                if not _is_period_sport(sport):
+                    book.actuals.setdefault((player, prop_name, ""), actual)
 
 
 def _is_period_sport(sport: str) -> bool:
     s = _norm(sport).replace("-", "").replace(" ", "")
-    return any(s.endswith(suf) for suf in ("1h", "1q", "1p", "2h"))
+    return any(s.endswith(suf) for suf in ("1h", "1q", "1p", "2h", "2q", "3q", "4q"))
 
 
 class GradeBook(dict):
@@ -425,6 +522,7 @@ def load_grades(date: str, *, root: Path | None = None) -> GradeBook:
     if not day:
         return GradeBook()
     base = root or _repo_root()
+    book = GradeBook()
     for path in _graded_paths(base, day):
         if not path.is_file():
             continue
@@ -434,8 +532,10 @@ def load_grades(date: str, *, root: Path | None = None) -> GradeBook:
             continue
         idx = _load_grade_index(str(path.resolve()), mtime)
         if idx:
-            return idx
-    return GradeBook()
+            book = idx
+            break
+    _merge_box_actuals(book, base, day)
+    return book
 
 
 def _grade_from_actual(actual: float, line: Any, direction: str) -> str:
@@ -454,13 +554,83 @@ def _grade_from_actual(actual: float, line: Any, direction: str) -> str:
     return ""
 
 
+def _player_aliases(
+    player: str,
+    grades: dict,
+    prop_names: tuple[str, ...] = (),
+    sport: str = "",
+) -> list[str]:
+    """PrizePicks often stores J. Holiday for Jrue Holiday. Use it only when unique."""
+    names = [player]
+    actuals = getattr(grades, "actuals", None)
+    pool: set[str] = set()
+    sport_n = _norm(sport)
+
+    def _sport_ok(key_sport: str) -> bool:
+        if not sport_n:
+            return True
+        return _norm(key_sport) == sport_n
+
+    if isinstance(grades, dict):
+        for key in grades:
+            if not isinstance(key, tuple) or not key:
+                continue
+            if len(key) >= 5 and not _sport_ok(str(key[4])):
+                continue
+            pool.add(str(key[0]))
+    if isinstance(actuals, dict):
+        for key in actuals:
+            if not isinstance(key, tuple) or not key:
+                continue
+            if len(key) > 2 and not _sport_ok(str(key[2])):
+                continue
+            pool.add(str(key[0]))
+    parts = player.replace(".", " ").split()
+    if len(parts) >= 2 and len(parts[0]) == 1:
+        initial, last = parts[0], parts[-1]
+        hits = [
+            name
+            for name in pool
+            if name.endswith(" " + last) and name[:1] == initial and name != player
+        ]
+        if prop_names and isinstance(actuals, dict):
+            hits = [
+                name
+                for name in hits
+                if any(
+                    (name, prop_name, key_sport) in actuals
+                    for prop_name in prop_names
+                    for key_sport in ((sport_n,) if sport_n else {key[2] for key in actuals if isinstance(key, tuple) and len(key) > 2})
+                )
+            ]
+        hits = sorted(set(hits))
+        if len(hits) == 1:
+            names.append(hits[0])
+    return names
+
+
 def _lookup_leg_grade(leg: dict[str, Any], grades: dict) -> str:
-    player = _norm(leg.get("player"))
     prop = _norm(leg.get("prop_type") or leg.get("prop"))
     prop_key = _prop_key(prop)
     line = _line_key(leg.get("line"))
     direction = _dir(leg.get("direction") or leg.get("dir"))
     sport = _norm(leg.get("sport"))
+    for player in _player_aliases(_norm(leg.get("player")), grades, (prop, prop_key), sport):
+        hit = _lookup_player_grade(player, prop, prop_key, line, direction, sport, grades)
+        if hit:
+            return hit
+    return ""
+
+
+def _lookup_player_grade(
+    player: str,
+    prop: str,
+    prop_key: str,
+    line: str,
+    direction: str,
+    sport: str,
+    grades: dict,
+) -> str:
     for prop_name in (prop, prop_key):
         if sport:
             hit = grades.get((player, prop_name, line, direction, sport))
@@ -478,7 +648,7 @@ def _lookup_leg_grade(leg: dict[str, Any], grades: dict) -> str:
             if act is None:
                 act = actuals.get((player, prop_name, ""))
             if act is not None:
-                return _grade_from_actual(float(act), leg.get("line"), direction)
+                return _grade_from_actual(float(act), line, direction)
     # A DNP / no-game void on another line of the same player+prop still voids
     # an off-board manual line. Blank actuals cannot score that line.
     voids = getattr(grades, "voids", None)

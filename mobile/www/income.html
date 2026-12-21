@@ -554,7 +554,7 @@
       </p>
     </section>
     <script id="income-summary-data" type="application/json">{
-  "built_at": "2026-12-21T18:02:25.410019Z",
+  "built_at": "2026-12-21T19:10:38.440733Z",
   "source": "grade_history",
   "stake_per_ticket": 10.0,
   "g100_start": "2026-08-26",
@@ -7118,7 +7118,7 @@
           if (!d) return;
           let agg = map.get(d);
           if (!agg) {
-            agg = { date: d, tickets: 0, wins: 0, losses: 0, void_loss_ct: 0, guarantees: 0, net_dollars: 0, staked: 0, tracks: 0 };
+            agg = { date: d, tickets: 0, wins: 0, losses: 0, void_loss_ct: 0, guarantees: 0, pending: 0, net_dollars: 0, staked: 0, tracks: 0 };
             map.set(d, agg);
           }
           agg.tickets += Number(r.tickets) || 0;
@@ -7126,6 +7126,7 @@
           agg.losses += Number(r.losses) || 0;
           agg.void_loss_ct += Number(r.void_loss_ct) || 0;
           agg.guarantees += Number(r.guarantees) || 0;
+          agg.pending += Number(r.pending) || 0;
           agg.net_dollars += Number(r.net_dollars) || 0;
           agg.staked += Number(r.staked) || 0;
           agg.tracks += 1;
@@ -7164,11 +7165,14 @@
         const voidHtml = (Number(r.void_loss_ct) || 0) > 0
           ? `<span class="void-pill" title="Voided legs counted as losses">${r.void_loss_ct} void</span>`
           : '';
+        const pendingHtml = (Number(r.pending) || 0) > 0
+          ? `<span class="void-pill" title="Slip still waiting on a grade">${r.pending} pending</span>`
+          : '';
         return `<tr>
           <td>${r.date}${trackHtml}</td>
           <td>${r.tickets}</td>
           <td>${r.wins}</td>
-          <td>${r.losses}${voidHtml}</td>
+          <td>${r.losses}${voidHtml}${pendingHtml}</td>
           <td class="col-g">${r.guarantees || 0}</td>
           <td class="col-stake">${money(r.staked || 0)}</td>
           <td class="${numCls(r.net_dollars)}">${money(r.net_dollars)}</td>

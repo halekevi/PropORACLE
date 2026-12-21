@@ -668,12 +668,14 @@ def _manual_income_daily_rows(settled: list[dict]) -> list[dict]:
                 "staked": 0.0,
                 "roi_pct": 0.0,
                 "win_rate": None,
+                "pending": 0,
             }
             by[d] = agg
         agg["tickets"] += 1
         result = str(t.get("result") or "").upper()
         status = str(t.get("status") or "").lower()
         if status == "pending" or result == "PENDING":
+            agg["pending"] = int(agg.get("pending") or 0) + 1
             continue
         try:
             stake = float(t.get("stake") if t.get("stake") is not None else 10)

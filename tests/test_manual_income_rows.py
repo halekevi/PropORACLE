@@ -23,3 +23,5 @@ def test_manual_income_rows_use_real_stakes():
     assert day["roi_pct"] == 25.0
     pending = by_day["2026-12-19"]
     assert pending["staked"] == 0.0 and pending["net_dollars"] == 0.0
+    assert pending["pending"] == 1
+    assert pending["wins"] == 0 and pending["losses"] == 0

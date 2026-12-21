@@ -405,8 +405,31 @@ $liveRel = @(
     "ui_runner/templates/sport_breakdown.json",
     "ui_runner/runtime/last_fetch_window.json",
     "ui_runner/templates/last_fetch_window.json",
-    "data/reports/bet_windows_latest.json"
+    "data/reports/bet_windows_latest.json",
+    "data/income_summary.json",
+    "ui_runner/templates/income_summary.json",
+    "mobile/www/data/income_summary.json"
 )
+$incomePy = Join-Path $Root "scripts\build_income_summary.py"
+if (Test-Path -LiteralPath $incomePy) {
+    Write-Host '[PUBLISH] rebuild income summary from grade_history' -ForegroundColor DarkGray
+    & py -3.14 $incomePy 2>&1 | ForEach-Object { Write-Host ("  " + $_) }
+}
+$boxPy = Join-Path $Root "scripts\build_box_actuals.py"
+if (Test-Path -LiteralPath $boxPy) {
+    $boxEnd = Get-Date -Format "yyyy-MM-dd"
+    $boxStart = (Get-Date).AddDays(-3).ToString("yyyy-MM-dd")
+    Write-Host "[PUBLISH] box actuals $boxStart .. $boxEnd" -ForegroundColor DarkGray
+    & py -3.14 $boxPy --start $boxStart --end $boxEnd 2>&1 | ForEach-Object { Write-Host ("  " + $_) }
+}
+$actualRoot = Join-Path $Root "data\box_actuals"
+if (Test-Path -LiteralPath $actualRoot) {
+    Get-ChildItem -LiteralPath $actualRoot -Recurse -Filter "*.csv.gz" -ErrorAction SilentlyContinue |
+        ForEach-Object {
+            $rel = $_.FullName.Substring($Root.Length).TrimStart("\", "/") -replace "\\", "/"
+            $liveRel += $rel
+        }
+}
 Get-ChildItem -LiteralPath (Join-Path $Root "ui_runner\runtime") -Filter "slate_sport_*.json" -ErrorAction SilentlyContinue |
     ForEach-Object { $liveRel += ("ui_runner/runtime/" + $_.Name) }
 Get-ChildItem -LiteralPath (Join-Path $Root "ui_runner\templates") -Filter "slate_sport_*.json" -ErrorAction SilentlyContinue |

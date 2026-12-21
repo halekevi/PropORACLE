@@ -2673,6 +2673,22 @@ else {
                     Write-Log "STEP E - graded-data: WARN $($_.Exception.Message)"
                 }
             }
+            $boxActuals = Join-Path $MainRoot "scripts\build_box_actuals.py"
+            if (Test-Path -LiteralPath $boxActuals) {
+                try {
+                    & py -3.14 $boxActuals --start $Yesterday --end $Today 2>&1 | ForEach-Object { Write-Log "STEP E - box actuals: $_" }
+                } catch {
+                    Write-Log "STEP E - box actuals: WARN $($_.Exception.Message)"
+                }
+            }
+            $incomeSum = Join-Path $MainRoot "scripts\build_income_summary.py"
+            if (Test-Path -LiteralPath $incomeSum) {
+                try {
+                    & py -3.14 $incomeSum 2>&1 | ForEach-Object { Write-Log "STEP E - income summary: $_" }
+                } catch {
+                    Write-Log "STEP E - income summary: WARN $($_.Exception.Message)"
+                }
+            }
             foreach ($gd in @($Yesterday, $Today)) {
                 foreach ($pat in @(
                     "ui_runner/templates/slate_eval_$gd.html",

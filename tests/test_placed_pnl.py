@@ -75,6 +75,86 @@ def test_flex_partial_cash():
     assert cash["net"] == -10.0
 
 
+def test_box_actual_grades_abbreviated_off_board_leg(tmp_path):
+    day = "2026-12-19"
+    folder = tmp_path / "data" / "box_actuals" / day
+    folder.mkdir(parents=True)
+    (folder / f"actuals_nba2q_{day}.csv").write_text(
+        "player,prop_type,actual\nJrue Holiday,Two Pointers Attempted,1\n",
+        encoding="utf-8",
+    )
+    (folder / f"actuals_nba_{day}.csv").write_text(
+        "player,prop_type,actual\n"
+        "Jrue Holiday,Two Pointers Attempted,7\n"
+        "Tre Jones,Points,23\n"
+        "Tre Jones,Pts+Asts,28\n"
+        "Tyus Jones,Dunks,0\n",
+        encoding="utf-8",
+    )
+    (folder / f"actuals_cbb_{day}.csv").write_text(
+        "player,prop_type,actual\nTyler Jones,Points,18\n",
+        encoding="utf-8",
+    )
+    grades = load_grades(day, root=tmp_path)
+    snap = {
+        "group_name": "MANUAL Power",
+        "product": "Power",
+        "n_legs": 2,
+        "n_correct": {"2": 3.0},
+        "display_min_x": 3.0,
+        "legs": [
+            {
+                "player": "J. Holiday",
+                "prop_type": "2-PT Attempted",
+                "line": 4,
+                "direction": "OVER",
+                "sport": "NBA",
+                "pick_type": "Standard",
+            },
+            {
+                "player": "T. Jones",
+                "prop_type": "Points",
+                "line": 10.5,
+                "direction": "OVER",
+                "sport": "NBA",
+                "pick_type": "Standard",
+            },
+        ],
+    }
+    row = settle_snapshot(snap, fingerprint="holiday", slate_date=day, stake=20, grades=grades, root=tmp_path)
+    assert row["legs"] == ["HIT", "HIT"]
+    assert row["result"] == "WIN"
+    assert row["net"] == 40.0
+    bare = settle_snapshot(
+        {
+            **snap,
+            "legs": [
+                {
+                    "player": "Jrue Holiday",
+                    "prop_type": "Two Pointers Attempted",
+                    "line": 4,
+                    "direction": "OVER",
+                    "pick_type": "Standard",
+                },
+                {
+                    "player": "Tre Jones",
+                    "prop_type": "Pts+Asts",
+                    "line": 15.5,
+                    "direction": "OVER",
+                    "pick_type": "Standard",
+                },
+            ],
+        },
+        fingerprint="holiday-bare",
+        slate_date=day,
+        stake=20,
+        grades=grades,
+        root=tmp_path,
+    )
+    assert bare["legs"] == ["HIT", "HIT"]
+    assert bare["result"] == "WIN"
+
+
 def test_manual_result_settles_off_board_leg():
     snap = snapshot_from_ticket(_power_ticket(), group_name="Power 3", stake=20)
     snap["legs"][2]["manual_result"] = "HIT"
