@@ -2210,32 +2210,30 @@ body > nav.snav.glass-card {
 
         /* Wide board: pack filters + actions; show all cols */
         @container props-board (min-width:820px){
-          #props-board .pb-tabs{
-            grid-template-columns:repeat(6,minmax(0,1fr))!important;
+          #props-board .pb-bar{
+            display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 8px;
           }
-          #props-board .pb-tab[data-tab="Goblin"]{grid-column:1;grid-row:1;}
-          #props-board .pb-tab[data-tab="Demon"]{grid-column:2;grid-row:1;}
-          #props-board .pb-tab[data-tab="Standard"]{grid-column:3 / span 2;grid-row:1;}
-          #props-board .pb-side[data-side="OVER"]{grid-column:5;grid-row:1;}
-          #props-board .pb-side[data-side="UNDER"]{grid-column:6;grid-row:1;}
-          #props-board .pb-filters{
-            display:grid!important;
-            grid-template-columns:repeat(4,minmax(0,1fr))!important;
-            gap:8px!important;
+          #props-board .pb-bar > .pb-tabs,
+          #props-board .pb-bar > .pb-groups,
+          #props-board .pb-bar > .pb-filters,
+          #props-board .pb-bar > .pb-actions{
+            display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;
+            gap:6px!important;margin:0;width:auto;grid-template-columns:none!important;
           }
-          #props-board .pb-filters-row{display:contents!important;}
-          #props-board .pb-actions{
-            display:grid!important;
-            grid-template-columns:repeat(4,minmax(0,1fr))!important;
-            gap:8px!important;
-            align-items:stretch;
-          }
+          #props-board .pb-bar > .pb-actions{margin-left:auto;}
+          #props-board .pb-filters-row,
           #props-board .pb-actions-row{display:contents!important;}
-          #props-board .pb-actions #pb-sel-count{grid-column:1/-1;}
+          #props-board .pb-tab,
+          #props-board .pb-side,
+          #props-board .pb-group{width:auto;padding:6px 14px;font-size:10.5px;}
+          #props-board .pb-side[data-side="OVER"]{margin-left:8px;}
+          #props-board .pb-filters label{width:auto!important;padding:5px 10px;white-space:nowrap;}
+          #props-board .pb-actions #pb-sel-count{margin:0;}
           #props-board .pb-actions-row .hero-btn,
           #props-board .pb-actions-row button{
-            font-size:11px!important;
-            padding:8px 10px!important;
+            width:auto!important;white-space:nowrap!important;
+            font-size:10.5px!important;
+            padding:6px 12px!important;
           }
           #props-board table.pb-table .pb-col-sd,
           #props-board table.pb-table .pb-col-l20,
@@ -2268,6 +2266,7 @@ body > nav.snav.glass-card {
         <button type="button" class="hero-btn hero-btn-ghost" id="pb-export">Export all props</button>
         <span class="pb-meta" id="pb-count"></span>
       </div>
+      <div class="pb-bar">
       <div class="pb-tabs" role="tablist" aria-label="Pick type and side">
         <button type="button" class="pb-tab slate-filter-btn active on" data-tab="Goblin">Goblin</button>
         <button type="button" class="pb-tab slate-filter-btn" data-tab="Demon">Demon</button>
@@ -2276,6 +2275,8 @@ body > nav.snav.glass-card {
         <button type="button" class="pb-side slate-filter-btn" data-side="UNDER">▼ UNDER</button>
       </div>
       <div class="pb-groups" id="pb-groups"></div>
+      </div>
+      <div class="pb-bar">
       <div class="pb-filters">
         <div class="pb-filters-row">
           <label><input type="checkbox" id="pb-l5-5" checked> L5 = 5/5</label>
@@ -2284,13 +2285,13 @@ body > nav.snav.glass-card {
           <label><input type="checkbox" id="pb-l10-10"> L10 = 10</label>
         </div>
         <div class="pb-filters-row">
-          <label><input type="checkbox" id="pb-flag-thin"> Flag &lt;5 current-season games, and &lt;15</label>
+          <label title="Flag &lt;5 current-season games, and &lt;15"><input type="checkbox" id="pb-flag-thin"> Flag thin sample</label>
           <label><input type="checkbox" id="pb-flag-multi"> Flag multi-line</label>
         </div>
       </div>
       <div class="pb-actions">
         <div class="pb-actions-row">
-          <button type="button" class="hero-btn hero-btn-ghost pb-btn-ghost" id="pb-add-slip" disabled title="Add checked legs to the Manual slip dock, then Log Manual ticket with N-correct">Add selected to Manual slip</button>
+          <button type="button" class="hero-btn hero-btn-ghost pb-btn-ghost" id="pb-add-slip" disabled title="Add checked legs to the Manual slip dock, then Log Manual ticket with N-correct">Add to Manual slip</button>
           <button type="button" class="hero-btn hero-btn-ghost pb-btn-ghost" id="pb-open-pp-board">Empty PP board</button>
         </div>
         <div class="pb-actions-row">
@@ -2298,6 +2299,7 @@ body > nav.snav.glass-card {
           <button type="button" class="hero-btn hero-btn-ghost pb-btn-ghost" id="pb-copy-pp" disabled>Copy legs</button>
         </div>
         <span class="pb-meta" id="pb-sel-count"></span>
+      </div>
       </div>
       <p class="pb-action-msg" id="pb-action-msg" aria-live="polite"></p>
       <div class="pb-table-wrap">
