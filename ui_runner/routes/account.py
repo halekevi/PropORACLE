@@ -642,7 +642,7 @@ def _settle_manual_tickets(user: dict, *, slate: str | None = None) -> list[dict
 
 
 def _manual_income_daily_rows(settled: list[dict]) -> list[dict]:
-    """Roll settled MANUAL slips into Income daily_rows shape ($10-flat net equiv)."""
+    """Roll settled MANUAL slips into Income daily_rows shape in real dollars."""
     by: dict[str, dict] = {}
     for t in settled:
         if not isinstance(t, dict):
@@ -663,6 +663,7 @@ def _manual_income_daily_rows(settled: list[dict]) -> list[dict]:
                 "decided": 0,
                 "paid": 0,
                 "net_dollars": 0.0,
+                "staked": 0.0,
                 "roi_pct": 0.0,
                 "win_rate": None,
             }
@@ -682,9 +683,9 @@ def _manual_income_daily_rows(settled: list[dict]) -> list[dict]:
             net = float(t.get("net") if t.get("net") is not None else 0)
         except (TypeError, ValueError):
             net = 0.0
-        # Normalize to $10 flat so Income ROI matches Card math.
-        net_10 = net * (10.0 / stake)
-        agg["net_dollars"] += net_10
+        agg["net_dollars"] += net
+        if result in ("WIN", "CASH", "LOSS"):
+            agg["staked"] += stake
         if result == "WIN":
             agg["wins"] += 1
             agg["decided"] += 1
@@ -700,12 +701,13 @@ def _manual_income_daily_rows(settled: list[dict]) -> list[dict]:
             agg["void_loss_ct"] += 1
     out: list[dict] = []
     for agg in by.values():
-        tickets = int(agg["tickets"] or 0)
         decided = int(agg["decided"] or 0)
         paid = int(agg["paid"] or 0)
         net = round(float(agg["net_dollars"] or 0), 2)
+        staked = round(float(agg["staked"] or 0), 2)
         agg["net_dollars"] = net
-        agg["roi_pct"] = round((net / (tickets * 10.0)) * 100.0, 2) if tickets else 0.0
+        agg["staked"] = staked
+        agg["roi_pct"] = round((net / staked) * 100.0, 2) if staked else 0.0
         agg["win_rate"] = (paid / decided) if decided else None
         out.append(agg)
     out.sort(key=lambda r: str(r.get("date") or ""))
