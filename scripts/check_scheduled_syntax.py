@@ -29,6 +29,7 @@ SCHEDULED_PS1 = (
     "scripts/run_daily_1am.ps1",
     "scripts/run_daily_5am.ps1",
     "scripts/run_daily_window.ps1",
+    "scripts/Publish-WindowLiveSite.ps1",
     "scripts/run_daily_8am.ps1",
     "scripts/run_refresh_with_log.ps1",
     "scripts/run_nba_late_fetch.ps1",

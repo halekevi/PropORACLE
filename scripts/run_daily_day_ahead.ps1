@@ -278,16 +278,19 @@ if (Test-Path -LiteralPath $Health) {
     & pwsh -NoProfile -File $Health -RepoRoot $Root -Label "9PM" -ExpectDate $SlateDate
 }
 
-$publish = Join-Path $Root "scripts\Publish-LiveSite.ps1"
-if (Test-Path -LiteralPath $publish) {
+$publishWindow = Join-Path $Root "scripts\Publish-WindowLiveSite.ps1"
+$publishExit = 1
+if (Test-Path -LiteralPath $publishWindow) {
     Write-Host "[DAY-AHEAD] Publishing live site JSON to origin/main..." -ForegroundColor Cyan
-    & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $SlateDate 9PM day-ahead"
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "[DAY-AHEAD] LIVE SITE PUBLISH FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
+    & pwsh -NoProfile -File $publishWindow -Date $SlateDate -TennisDate $TodayEt -Window "9PM" -RepoRoot $Root `
+        -CommitMessage "chore: live tickets/slate $SlateDate 9PM day-ahead"
+    $publishExit = $LASTEXITCODE
+    if ($publishExit -ne 0) {
+        Write-Host "[DAY-AHEAD] LIVE SITE PUBLISH FAILED (exit $publishExit)" -ForegroundColor Red
     }
 }
 else {
-    Write-Host "[DAY-AHEAD] WARN: Publish-LiveSite.ps1 missing" -ForegroundColor Yellow
+    Write-Host "[DAY-AHEAD] WARN: Publish-WindowLiveSite.ps1 missing" -ForegroundColor Yellow
 }
 
 $flagDir = Join-Path $Root "data\cache"
@@ -305,6 +308,11 @@ $flag = Join-Path $flagDir "day_ahead_ok_$SlateDate.flag"
 Write-Host "[DAY-AHEAD] Done slate=$SlateDate daily_exit=$dailyExit (live /tickets published)" -ForegroundColor Green
 $daNote = if ($dailyExit -ne 0) { "complete_with_errors" } else { "complete" }
 if ("$($env:PROPORACLE_PP_COOLDOWN_ACTIVE)".Trim() -eq "1") { $daNote = "complete_cooldown_active" }
-Write-DayAheadRunReport -Note $daNote -ExitCode ([int]$dailyExit) -Slate $SlateDate
+$daExit = [int]$dailyExit
+if ($publishExit -ne 0) {
+    $daNote = "publish_failed"
+    if ($daExit -eq 0) { $daExit = [int]$publishExit }
+}
+Write-DayAheadRunReport -Note $daNote -ExitCode $daExit -Slate $SlateDate
 try { Stop-Transcript | Out-Null } catch { }
-exit $dailyExit
+exit $daExit

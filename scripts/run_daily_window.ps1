@@ -123,11 +123,23 @@ if (Test-Path -LiteralPath $movePy) {
     & py -3.14 -X utf8 $movePy --date $Today
 }
 
+$publishWindow = Join-Path $Root "scripts\Publish-WindowLiveSite.ps1"
+$publishExit = 1
+if (Test-Path -LiteralPath $publishWindow) {
+    & pwsh -NoProfile -File $publishWindow -Date $Today -TennisDate $Today -Window $Window -RepoRoot $Root `
+        -CommitMessage "chore: live slate $Today $Window"
+    $publishExit = $LASTEXITCODE
+}
+else {
+    Write-Host "[$tag] FAILED: Publish-WindowLiveSite.ps1 missing" -ForegroundColor Red
+}
+
 if ($dailyExit -ne 0) {
-    Write-Host "[$tag] run_daily failed (exit $dailyExit)" -ForegroundColor Red
-    Write-WindowRunReport -Note "run_daily_failed" -ExitCode ([int]$dailyExit) -Slate $Today
+    Write-Host "[$tag] run_daily failed (exit $dailyExit); live publish exit $publishExit" -ForegroundColor Red
+    $failExit = if ($publishExit -ne 0) { [int]$publishExit } else { [int]$dailyExit }
+    Write-WindowRunReport -Note "run_daily_failed" -ExitCode $failExit -Slate $Today
     try { Stop-Transcript | Out-Null } catch { }
-    exit $dailyExit
+    exit $failExit
 }
 
 $goblin100 = Join-Path $Root "scripts\build_goblin100_tickets.py"
@@ -143,10 +155,11 @@ if (Test-Path -LiteralPath $goblin100) {
 
 $publish = Join-Path $Root "scripts\Publish-LiveSite.ps1"
 if (Test-Path -LiteralPath $publish) {
-    Write-Host "[$tag] Publishing live site JSON..." -ForegroundColor Cyan
+    Write-Host "[$tag] Publishing live tickets..." -ForegroundColor Cyan
     & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today $Window"
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "[$tag] LIVE SITE PUBLISH FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
+    $publishExit = $LASTEXITCODE
+    if ($publishExit -ne 0) {
+        Write-Host "[$tag] LIVE SITE PUBLISH FAILED (exit $publishExit)" -ForegroundColor Red
     }
 }
 
@@ -159,10 +172,17 @@ if (Test-Path -LiteralPath $livePayScript) {
             -RescrapeMode Auto -Window $Window -RebuildRateCard -FillMissingTickets
         if ((Test-Path -LiteralPath $publish) -and $LASTEXITCODE -eq 0) {
             & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today $Window payout floors"
+            if ($LASTEXITCODE -ne 0) { $publishExit = $LASTEXITCODE }
         }
     } catch {
         Write-Host "[$tag] WARN: payout scrape failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
     }
+}
+
+if ($publishExit -ne 0) {
+    Write-WindowRunReport -Note "publish_failed" -ExitCode ([int]$publishExit) -Slate $Today
+    try { Stop-Transcript | Out-Null } catch { }
+    exit $publishExit
 }
 
 Write-Host "[$tag] Complete" -ForegroundColor Green

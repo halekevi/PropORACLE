@@ -227,11 +227,23 @@ else {
     Write-Host "[5AM DAILY] WARN: Write-DailyRunHealth.ps1 missing" -ForegroundColor Yellow
 }
 
+$publishWindow = Join-Path $Root "scripts\Publish-WindowLiveSite.ps1"
+$boardPublishExit = 1
+if (Test-Path -LiteralPath $publishWindow) {
+    & pwsh -NoProfile -File $publishWindow -Date $Today -TennisDate $Today -Window "5AM" -RepoRoot $Root `
+        -CommitMessage "chore: live slate $Today 5AM"
+    $boardPublishExit = $LASTEXITCODE
+}
+else {
+    Write-Host "[5AM DAILY] FAILED: Publish-WindowLiveSite.ps1 missing" -ForegroundColor Red
+}
+
 if ($dailyExit -ne 0) {
-    Write-Host "[5AM DAILY] run_daily failed (exit $dailyExit)" -ForegroundColor Red
-    Write-FiveAmRunReport -Note "run_daily_failed" -ExitCode ([int]$dailyExit) -Slate $Today
+    Write-Host "[5AM DAILY] run_daily failed (exit $dailyExit); live publish exit $boardPublishExit" -ForegroundColor Red
+    $failExit = if ($boardPublishExit -ne 0) { [int]$boardPublishExit } else { [int]$dailyExit }
+    Write-FiveAmRunReport -Note "run_daily_failed" -ExitCode $failExit -Slate $Today
     try { Stop-Transcript | Out-Null } catch { }
-    exit $dailyExit
+    exit $failExit
 }
 if ($healthExit -ne 0) {
     Write-Host "[5AM DAILY] HEALTH CHECK FAILED (exit $healthExit) -- Task Scheduler will show non-zero LastTaskResult" -ForegroundColor Red
@@ -264,8 +276,9 @@ $publish = Join-Path $Root "scripts\Publish-LiveSite.ps1"
 if (Test-Path -LiteralPath $publish) {
     Write-Host "[5AM DAILY] Publishing live site JSON to origin/main (before payout CDP)..." -ForegroundColor Cyan
     & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today 5AM"
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "[5AM DAILY] LIVE SITE PUBLISH FAILED (exit $LASTEXITCODE)" -ForegroundColor Red
+    $boardPublishExit = $LASTEXITCODE
+    if ($boardPublishExit -ne 0) {
+        Write-Host "[5AM DAILY] LIVE SITE PUBLISH FAILED (exit $boardPublishExit)" -ForegroundColor Red
     }
 }
 
@@ -302,10 +315,18 @@ if ($ppCd5 -and $ppCd5.Active) {
         if ((Test-Path -LiteralPath $publish) -and $LASTEXITCODE -eq 0) {
             Write-Host "[5AM DAILY] Republishing after payout floors..." -ForegroundColor Cyan
             & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today 5AM payout floors"
+            if ($LASTEXITCODE -ne 0) { $boardPublishExit = $LASTEXITCODE }
         }
     } catch {
         Write-Host "[5AM DAILY] WARN: payout scrape failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
     }
+}
+
+if ($boardPublishExit -ne 0) {
+    Write-Host "[5AM DAILY] LIVE SITE PUBLISH FAILED (exit $boardPublishExit)" -ForegroundColor Red
+    Write-FiveAmRunReport -Note "publish_failed" -ExitCode ([int]$boardPublishExit) -Slate $Today
+    try { Stop-Transcript | Out-Null } catch { }
+    exit $boardPublishExit
 }
 
 # Morning Goblin ladder fill retired (extra PrizePicks CDP after the board fetch).

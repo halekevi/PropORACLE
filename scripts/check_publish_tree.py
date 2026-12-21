@@ -39,6 +39,7 @@ SCHEDULED_PS1 = (
     "scripts/run_daily_1am.ps1",
     "scripts/run_daily_5am.ps1",
     "scripts/run_daily_window.ps1",
+    "scripts/Publish-WindowLiveSite.ps1",
     "scripts/run_daily_8am.ps1",
     "scripts/run_daily_day_ahead.ps1",
     "scripts/run_g100_keep_scrub.ps1",

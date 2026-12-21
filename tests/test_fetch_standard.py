@@ -253,6 +253,22 @@ def test_1am_runs_the_same_daily_path_as_5am():
     assert "run_daily.ps1" in window
     daily = _read("scripts/run_daily.ps1")
     assert 'PROPORACLE_PP_FETCH_SPORTS = ""' in daily
+    helper = _read("scripts/Publish-WindowLiveSite.ps1")
+    assert "--write-slate-web-only" in helper
+    assert "Publish-LiveSite.ps1" in helper
+    for rel in (
+        "scripts/run_daily_window.ps1",
+        "scripts/run_daily_1am.ps1",
+        "scripts/run_daily_5am.ps1",
+    ):
+        text = _read(rel)
+        assert "Publish-WindowLiveSite.ps1" in text
+        fail_at = text.find("run_daily failed")
+        pub_at = text.find("Publish-WindowLiveSite.ps1")
+        assert pub_at != -1 and fail_at != -1 and pub_at < fail_at
+    day_pub = _read("scripts/run_daily_day_ahead.ps1")
+    assert "Publish-WindowLiveSite.ps1" in day_pub
+    assert "publish_failed" in day_pub
 
 
 def test_scheduled_http_uses_manual_commands_sequentially():
