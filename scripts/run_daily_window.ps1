@@ -5,7 +5,7 @@
   score, tickets, payout, publish. Same fetch commands as the manual pulls.
 
 .NOTES
-  Windows: 9AM, 1PM, 5PM. Slate date is Eastern today.
+  Windows: 9AM and 1PM. 5PM is not scheduled. Slate date is Eastern today.
   9PM stays day-ahead (tomorrow). 1AM skips NBA period boards. Grader stays at 3AM.
 #>
 param(

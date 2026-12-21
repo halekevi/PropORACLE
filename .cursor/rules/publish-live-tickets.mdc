@@ -11,16 +11,16 @@ The Railway site reads `ui_runner/templates/*.json` from **origin/main** (GitHub
 
 **`/tickets` is the combined mixer card.** Goblin-100 is optional and must not block publish. Never publish an empty `tickets_latest.json`. If a rebuild would blank the card, keep the last good tickets.
 
-**Payout rates:** first Force scrape of slate **D** is **D-1 9PM** for sports that are posted (`run_daily_day_ahead.ps1`). **1AM** republishes the overnight update so props are live before 5AM. MLB often posts later — the 5AM window picks it up (there is no separate MLB fill). Later windows (1AM / 5AM / 9AM / 1PM / 5PM) re-scrape missing `live_cdp` / moved lines. Default capture `-Date` follows `tickets_latest.json`.
+**Payout rates:** first Force scrape of slate **D** is **D-1 9PM** for sports that are posted (`run_daily_day_ahead.ps1`). **1AM** republishes the overnight update so props are live before 5AM. MLB often posts later — the 5AM window picks it up (there is no separate MLB fill). Later windows (1AM / 5AM / 9AM / 1PM) re-scrape missing `live_cdp` / moved lines. Default capture `-Date` follows `tickets_latest.json`.
 
-Order on every slate (9PM day-ahead / 1AM / 5AM / 9AM / 1PM / 5PM):
+Order on every slate (9PM day-ahead / 1AM / 5AM / 9AM / 1PM):
 
 1. Write slate JSON from dated step8 and `Publish-LiveSite.ps1`
 2. Combined writes the mixer
 3. CDP / payout engine patches floors (`run_live_payout_capture.ps1`)
 4. `Publish-LiveSite.ps1` again so `/tickets` catches up
 
-A 9AM, 1PM, or 5PM refetch must update live tickets when the board changed. Do not leave the previous window's lines on `/tickets` after those jobs.
+A 9AM or 1PM refetch must update live tickets when the board changed. Do not leave the previous window's lines on `/tickets` after those jobs.
 
 ```powershell
 .\scripts\Publish-LiveSite.ps1 -CommitMessage "chore: live slate/tickets YYYY-MM-DD"

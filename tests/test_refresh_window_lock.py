@@ -41,7 +41,7 @@ def test_register_full_runs_every_four_hours():
     assert '-At "05:00"' in REGISTER
     assert '-At "09:00"' in REGISTER
     assert '-At "13:00"' in REGISTER
-    assert '-At "17:00"' in REGISTER
+    assert '-At "17:00"' not in REGISTER
     assert "PropOracle - Daily 9AM" in REGISTER
     assert "PropOracle - Daily 1PM" in REGISTER
     assert "PropOracle - Daily 5PM" in REGISTER

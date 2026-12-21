@@ -34,7 +34,6 @@ $map = @{
     "PropOracle - Daily 5AM"        = @{ File = "scripts\run_daily_5am.ps1" }
     "PropOracle - Daily 9AM"        = @{ File = "scripts\run_daily_window.ps1"; Extra = "-Window 9AM" }
     "PropOracle - Daily 1PM"        = @{ File = "scripts\run_daily_window.ps1"; Extra = "-Window 1PM" }
-    "PropOracle - Daily 5PM"        = @{ File = "scripts\run_daily_window.ps1"; Extra = "-Window 5PM" }
     "PropOracle - DayAhead 9PM"     = @{ File = "scripts\run_daily_day_ahead.ps1" }
     "PropOracle - Grader 3AM"       = @{ File = "scripts\run_grader_evening.ps1" }
     "PropOracle - Injury Refresh 11PM" = @{ File = "scripts\run_injury_refresh.ps1"; Extra = "-Window 11PM" }
