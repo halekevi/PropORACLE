@@ -11,9 +11,11 @@
 #   one board at a time, 60s gap, and archives original lines plus
 #   Standard/Goblin/Demon movement.
 #   - 3:00 AM  grader + A1 historical actuals (yesterday's games are final)
-#   - 11:00 PM / 9:00 AM  injury refresh (no PP fetch; waits if a fetch holds the lock)
+#   - 9:00 AM  injury refresh (no PP fetch; waits if a fetch holds the lock)
+#   Quiet from 10PM to 1AM: no new job starts in that gap. The 9PM day-ahead may
+#   still be finishing, then the 1AM full run starts.
 #   Retired: 3:45 early 5AM, 8AM refill, 10:30 / 4:30 refresh, Daily 8AM,
-#   Refresh 9AM / 1PM, MLB Fill 11PM/12AM, Injuries T-60 / 6PM,
+#   Refresh 9AM / 1PM, MLB Fill 11PM/12AM, Injuries T-60 / 6PM / 11PM,
 #   Tennis Early 3AM, Grader 1AM.
 #
 # CDP payout scrape runs with each full window: 9PM, 1AM, 5AM, 9AM, 1PM, 5PM.
@@ -283,25 +285,29 @@ Register-PropTask `
 Disable-ScheduledTask -TaskName "PropOracle - Refresh 430PM" -ErrorAction SilentlyContinue | Out-Null
 
 # Light injury refresh: no PrizePicks fetch, no full pipeline. Waits for refresh.lock.
-# 6PM injury retired -- evening injury pass not needed on the soft-pull schedule.
-foreach ($inj in @(@{ Name = "PropOracle - Injury Refresh 11PM"; At = "23:00"; Win = "11PM" },
-                   @{ Name = "PropOracle - Injury Refresh 9AM"; At = "09:00"; Win = "9AM" })) {
-    Register-PropTask `
-        -TaskName $inj.Name `
-        -Description "Injury collect + sidecars + board attach + Goblin-100/mixer rebuild from on-disk step8 + publish when slips change. No PP fetch." `
-        -ScriptPath $ScriptInjuryRefresh `
-        -At $inj.At `
-        -ExtraArgs "-Window $($inj.Win)" `
-        -ExecutionTimeLimit (New-TimeSpan -Hours 1)
-}
+# 11PM and 6PM injury retired -- nothing new starts from 10PM until the 1AM run.
+Register-PropTask `
+    -TaskName "PropOracle - Injury Refresh 9AM" `
+    -Description "Injury collect + sidecars + board attach + Goblin-100/mixer rebuild from on-disk step8 + publish when slips change. No PP fetch." `
+    -ScriptPath $ScriptInjuryRefresh `
+    -At "09:00" `
+    -ExtraArgs "-Window 9AM" `
+    -ExecutionTimeLimit (New-TimeSpan -Hours 1)
 
 foreach ($retired in @("PropOracle - MLB Fill 11PM", "PropOracle - MLB Fill 12AM", "PropOracle - Injuries T-60",
                       "PropOracle - Daily 8AM", "PropOracle - Refresh 9AM",
                       "PropOracle - Refresh 1PM", "PropOracle - Injury Refresh 6PM",
+                      "PropOracle - Injury Refresh 11PM",
                       "PropOracle - Live Freshness")) {
     if (Get-ScheduledTask -TaskName $retired -ErrorAction SilentlyContinue) {
-        Unregister-ScheduledTask -TaskName $retired -Confirm:$false
-        Write-Host "  Removed retired task: $retired" -ForegroundColor Yellow
+        Unregister-ScheduledTask -TaskName $retired -Confirm:$false -ErrorAction SilentlyContinue
+        if (Get-ScheduledTask -TaskName $retired -ErrorAction SilentlyContinue) {
+            Disable-ScheduledTask -TaskName $retired -ErrorAction SilentlyContinue | Out-Null
+            Write-Host "  Disabled retired task: $retired" -ForegroundColor Yellow
+        }
+        else {
+            Write-Host "  Removed retired task: $retired" -ForegroundColor Yellow
+        }
     }
 }
 
@@ -367,7 +373,8 @@ Write-Host "  - PropOracle - Daily 1AM (today; NBA period boards off)"
 Write-Host "  - PropOracle - Daily 5AM (today, all enabled boards)"
 Write-Host "  - PropOracle - Daily 9AM / 1PM / 5PM (today, all enabled boards)"
 Write-Host "  - PropOracle - Grader 3AM (A1 + yesterday grades; no PP)"
-Write-Host "  - PropOracle - Injury Refresh 11PM / 9AM (no PP fetch)"
+Write-Host "  - PropOracle - Injury Refresh 9AM (no PP fetch)"
+Write-Host "  Quiet 10PM-1AM: no 11PM injury refresh"
 Write-Host "  Disabled: Ladder Fill, Refresh 945AM/1030/430, Promo Watcher"
 Write-Host ""
 Write-Host "CDP payout scrape: day-ahead / 1AM / 3:45 path (not mid-day ladder)." -ForegroundColor Yellow

@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 <#
 .SYNOPSIS
-  Light injury refresh (11 PM / 9 AM ET): collect -> board attach -> Goblin-100 + mixer rebuild -> publish.
+  Light injury refresh (9 AM ET): collect -> board attach -> Goblin-100 + mixer rebuild -> publish.
 
 .DESCRIPTION
   No PrizePicks fetch and no full pipeline. Uses the step8 boards already on disk for the live
@@ -38,9 +38,10 @@ Set-Location $Root
 $Py = "py"
 $PyArgs = @("-3.14", "-X", "utf8")
 
-# Soft-pull schedule: 6PM injury pass retired (9AM + 11PM remain).
-if ("$Window".Trim().ToUpper() -eq "6PM") {
-    Write-Host "[injury] 6PM window retired -- skipping (exit 0)"
+# 6PM and 11PM injury passes are retired. Nothing new starts from 10PM until 1AM.
+$injuryWin = "$Window".Trim().ToUpper()
+if ($injuryWin -eq "6PM" -or $injuryWin -eq "11PM") {
+    Write-Host "[injury] $injuryWin window retired -- skipping (exit 0)"
     exit 0
 }
 

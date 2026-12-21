@@ -47,3 +47,7 @@ def test_register_full_runs_every_four_hours():
     assert "PropOracle - Daily 5PM" in REGISTER
     assert "run_daily_window.ps1" in REGISTER
     assert 'Disable-ScheduledTask -TaskName "PropOracle - Refresh 945AM"' in REGISTER
+    assert "PropOracle - Injury Refresh 11PM" in REGISTER
+    assert 'Win = "11PM"' not in REGISTER
+    injury = (ROOT / "scripts" / "run_injury_refresh.ps1").read_text(encoding="utf-8")
+    assert 'injuryWin -eq "11PM"' in injury
