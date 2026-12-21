@@ -1388,6 +1388,14 @@ else {
     Write-Host "Skipping graded props JSON build (backfill_graded_props_json.py not found)." -ForegroundColor Yellow
 }
 
+# Shadow-only feature watchlist: logs to data/reports/feature_shadow; no ticket builder reads it.
+$FeatureWatchScript = Join-Path $Root "scripts\shadow_feature_watchlist.py"
+if (Test-Path $FeatureWatchScript) {
+    Run-Py "Shadow feature watchlist (log only)" $Root $FeatureWatchScript @(
+        "--date", $Date
+    )
+}
+
 # =============================
 # Ingest graded_props JSON -> proporacle_income.db (dashboard / ROI)
 # =============================
