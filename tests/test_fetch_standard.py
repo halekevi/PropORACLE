@@ -86,6 +86,17 @@ def test_december_run_skips_disabled_and_out_of_season_boards():
     boards = {item.board for item in boards_for_run("2026-12-20")}
     assert "NBA" in boards and "NFL" in boards and "NHL" in boards
     for wanted in (
+        "NFL1Q",
+        "NFL1H",
+        "NBA1Q",
+        "NBA1H",
+        "NHL1P",
+        "CFB1H",
+        "CBB1H",
+        "SOCCER1H",
+    ):
+        assert wanted in boards
+    for banned in (
         "NFL2H",
         "NFL4Q",
         "NBA2H",
@@ -94,14 +105,9 @@ def test_december_run_skips_disabled_and_out_of_season_boards():
         "NHL3P",
         "CFB2H",
         "CFB4Q",
-        "CBB1H",
         "CBB2H",
         "WCBB2H",
-        "SOCCER1H",
         "SOCCER2H",
-    ):
-        assert wanted in boards
-    for banned in (
         "MLB",
         "WNBA",
         "WNBA1H",
@@ -117,6 +123,22 @@ def test_december_run_skips_disabled_and_out_of_season_boards():
         "EUROGOLF",
     ):
         assert banned not in boards
+
+
+def test_live_only_boards_never_fetch_pregame():
+    for name, lid in (("NBA4Q", "149"), ("NFL4Q", "152"), ("NHL3P", "226"), ("WNBA2H", "194")):
+        board = board_by_id(name)
+        assert board is not None and board.live_only is True
+        assert "live-only" in (league_fetch_skip_reason(lid, "2026-12-20") or "")
+    for name in ("CBB1H", "SOCCER1H", "NBA1H", "NFL1Q"):
+        board = board_by_id(name)
+        assert board is not None and board.live_only is False
+
+
+def test_wnba_window_covers_finals():
+    finals = {item.board for item in boards_for_run("2026-10-31")}
+    assert {"WNBA", "WNBA1Q", "WNBA1H"} <= finals
+    assert "WNBA" not in {item.board for item in boards_for_run("2026-11-01")}
 
 
 def test_1am_never_fetches_nba_period_boards():
@@ -329,9 +351,10 @@ def test_disabled_and_out_of_season_boards_are_blocked_without_network():
     assert league_fetch_skip_reason("131", "2026-12-20")
     assert league_fetch_skip_reason("241", "2026-12-20")
     assert league_fetch_skip_reason("7", "2026-12-20") is None
-    assert league_fetch_skip_reason("25", "2026-12-20") is None
-    assert league_fetch_skip_reason("80", "2026-12-20") is None
+    assert league_fetch_skip_reason("25", "2026-12-20")
+    assert league_fetch_skip_reason("80", "2026-12-20")
     assert league_fetch_skip_reason("242", "2026-12-20") is None
+    assert league_fetch_skip_reason("290", "2026-12-20") is None
     assert league_fetch_skip_reason("192", "2026-12-20", window="1AM")
     assert league_fetch_skip_reason("80", "2026-12-20", window="1AM")
     assert league_fetch_skip_reason("194", "2026-12-20")
