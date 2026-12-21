@@ -238,6 +238,11 @@ def snapshot_from_custom(
     }
     snap = snapshot_from_ticket(ticket, group_name=f"{group_name} {prod}", stake=stake)
     snap["product"] = prod
+    # Same legs can be both a Power entry and a Flex entry. Keep those fingerprints apart.
+    if prod == "Flex":
+        base_fp = str(snap.get("fingerprint") or "")
+        if base_fp and not base_fp.endswith(";flex"):
+            snap["fingerprint"] = base_fp + ";flex"
     try:
         from utils.n_correct_payout import composition_from_legs, goblin_delta_sig
 
@@ -744,6 +749,66 @@ def _leg_caption(leg: dict[str, Any]) -> str:
     return " ".join(bits)
 
 
+def _realized_settlement(
+    snap: dict[str, Any],
+    stake_f: float,
+    product: str,
+    marks: list[str],
+    base: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Use a stored PrizePicks return when the slip was logged from settled history."""
+    kind = str(snap.get("realized_result") or "").strip().lower()
+    if kind not in {"won", "lost", "refunded", "cashed_out"}:
+        return None
+    try:
+        returned = float(snap.get("realized_returned"))
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(returned) or returned < 0:
+        return None
+    hits = sum(1 for g in marks if g == "HIT")
+    misses = sum(1 for g in marks if g == "MISS")
+    voids = sum(1 for g in marks if g == "VOID")
+    if kind == "refunded":
+        return {
+            **base,
+            "status": "void",
+            "result": "REFUND",
+            "multiplier": 1.0,
+            "returned": round(stake_f, 2),
+            "net": 0.0,
+            "hits": hits,
+            "misses": misses,
+            "voids": voids,
+        }
+    returned = round(returned, 2)
+    net = round(returned - stake_f, 2)
+    mult = round(returned / stake_f, 4) if stake_f else 0.0
+    if kind == "won":
+        result = "CASH" if product == "Flex" and misses else "WIN"
+        status = "win" if net > 0 else ("even" if net == 0 else "loss")
+    elif net < 0:
+        result = "LOSS"
+        status = "loss"
+    elif net > 0:
+        result = "WIN"
+        status = "win"
+    else:
+        result = "LOSS" if kind == "lost" else "WIN"
+        status = "even"
+    return {
+        **base,
+        "status": status,
+        "result": result,
+        "multiplier": mult,
+        "returned": returned,
+        "net": net,
+        "hits": hits,
+        "misses": misses,
+        "voids": voids,
+    }
+
+
 def settle_snapshot(
     snapshot: dict[str, Any] | None,
     *,
@@ -868,6 +933,10 @@ def settle_snapshot(
         return {**base, "status": "pending", "result": "PENDING", "multiplier": None, "returned": None, "net": None}
     if not table and not (fallback is not None and math.isfinite(fallback) and fallback > 0):
         return {**base, "status": "pending", "result": "PENDING", "multiplier": None, "returned": None, "net": None}
+
+    realized = _realized_settlement(snap, stake_f, product, marks, base)
+    if realized is not None:
+        return realized
 
     hits = sum(1 for g in marks if g == "HIT")
     misses = sum(1 for g in marks if g == "MISS")

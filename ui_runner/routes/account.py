@@ -372,6 +372,22 @@ def api_placed():
     return jsonify({"ok": True, "placed": store.list_placed(int(user["id"]), slate)})
 
 
+def _realized_fields(payload: dict) -> tuple[dict | None, str | None]:
+    """Optional settled PrizePicks return. Ignored when the slip is logged by hand."""
+    kind = str(payload.get("realized_result") or "").strip().lower()
+    if not kind and payload.get("realized_returned") in (None, ""):
+        return None, None
+    if kind not in {"won", "lost", "refunded", "cashed_out"}:
+        return None, "realized_result must be won, lost, refunded, or cashed_out."
+    try:
+        returned = float(payload.get("realized_returned"))
+    except (TypeError, ValueError):
+        return None, "realized_returned must be the PrizePicks dollars returned."
+    if returned < 0 or returned > 100000:
+        return None, "realized_returned is out of range."
+    return {"realized_result": kind, "realized_returned": round(returned, 2)}, None
+
+
 def _parse_legs(raw: object) -> list[dict]:
     if not isinstance(raw, list):
         return []
@@ -543,6 +559,11 @@ def api_custom_slip():
     snap = pnl.snapshot_from_custom(
         legs, product=product, n_correct=table, stake=stake, group_name="MANUAL"
     )
+    realized, realized_err = _realized_fields(payload)
+    if realized_err:
+        return jsonify({"error": realized_err}), 400
+    if realized:
+        snap.update(realized)
     fp = str(snap.get("fingerprint") or "")
     if not fp:
         return jsonify({"error": "Could not fingerprint those legs."}), 400
@@ -828,6 +849,14 @@ def api_placed_fix():
         stake=stake,
         group_name="MANUAL",
     )
+    realized, realized_err = _realized_fields(payload)
+    if realized_err:
+        return jsonify({"error": realized_err}), 400
+    if realized:
+        new_snap.update(realized)
+    elif snap.get("realized_result") and snap.get("realized_returned") is not None:
+        new_snap["realized_result"] = snap.get("realized_result")
+        new_snap["realized_returned"] = snap.get("realized_returned")
     new_fp = str(new_snap.get("fingerprint") or "")
     try:
         store.replace_placed(

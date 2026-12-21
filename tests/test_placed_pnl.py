@@ -201,6 +201,41 @@ def test_no_snapshot_stays_pending():
     assert row["net"] is None
 
 
+def test_flex_custom_fingerprint_differs_from_power():
+    legs = _power_ticket()["legs"]
+    power = snapshot_from_custom(legs, product="Power", n_correct={"3": 2.0}, stake=20)
+    flex = snapshot_from_custom(legs, product="Flex", n_correct={"3": 2.0, "2": 1.0}, stake=20)
+    assert power["fingerprint"] == ticket_fingerprint(legs)
+    assert flex["fingerprint"] == power["fingerprint"] + ";flex"
+
+
+def test_realized_cashout_keeps_prizepicks_return():
+    legs = _power_ticket()["legs"]
+    for leg in legs:
+        leg["manual_result"] = "MISS"
+    snap = snapshot_from_custom(legs, product="Power", n_correct={"3": 6.0}, stake=50)
+    snap["realized_result"] = "cashed_out"
+    snap["realized_returned"] = 46.22
+    row = settle_snapshot(snap, fingerprint=snap["fingerprint"], slate_date="2026-11-02", stake=50, grades={})
+    assert row["result"] == "LOSS"
+    assert row["returned"] == 46.22
+    assert row["net"] == -3.78
+    assert row["legs"] == ["MISS", "MISS", "MISS"]
+
+
+def test_realized_refund_returns_stake():
+    legs = _power_ticket()["legs"]
+    for leg in legs:
+        leg["manual_result"] = "HIT"
+    snap = snapshot_from_custom(legs, product="Flex", n_correct={"3": 25.0}, stake=20)
+    snap["realized_result"] = "refunded"
+    snap["realized_returned"] = 20
+    row = settle_snapshot(snap, fingerprint=snap["fingerprint"], slate_date="2026-12-02", stake=20, grades={})
+    assert row["result"] == "REFUND"
+    assert row["net"] == 0.0
+    assert row["returned"] == 20.0
+
+
 def test_custom_snapshot_drops_first_place():
     legs = _power_ticket()["legs"]
     snap = snapshot_from_custom(
