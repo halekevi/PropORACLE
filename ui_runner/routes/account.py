@@ -385,17 +385,19 @@ def _parse_legs(raw: object) -> list[dict]:
         direction = str(item.get("direction") or item.get("dir") or "").strip().upper()
         if direction == "LOWER":
             direction = "UNDER"
-        out.append(
-            {
-                "sport": str(item.get("sport") or ""),
-                "player": player,
-                "prop_type": str(item.get("prop_type") or item.get("prop") or "").strip(),
-                "direction": direction,
-                "line": item.get("line"),
-                "pick_type": str(item.get("pick_type") or item.get("pick") or "Standard").strip(),
-                "standard_line": item.get("standard_line") or item.get("book_line"),
-            }
-        )
+        row = {
+            "sport": str(item.get("sport") or ""),
+            "player": player,
+            "prop_type": str(item.get("prop_type") or item.get("prop") or "").strip(),
+            "direction": direction,
+            "line": item.get("line"),
+            "pick_type": str(item.get("pick_type") or item.get("pick") or "Standard").strip(),
+            "standard_line": item.get("standard_line") or item.get("book_line"),
+        }
+        mark = str(item.get("manual_result") or "").strip().upper()
+        if mark in {"HIT", "MISS", "VOID"}:
+            row["manual_result"] = mark
+        out.append(row)
     return out
 
 
@@ -757,12 +759,15 @@ def api_manual_tickets():
             "rows": [],
         }
     )
+    from utils.income_ticket_views import manual_views_from_settled
+
     return jsonify(
         {
             "ok": True,
             "date": slate or None,
             "tickets": settled,
             "daily_rows": _manual_income_daily_rows(settled),
+            "views": manual_views_from_settled(settled),
             "summary": summary,
         }
     )

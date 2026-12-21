@@ -53,6 +53,20 @@ def _norm(s: Any) -> str:
     return " ".join(str(s or "").strip().lower().split())
 
 
+def manual_leg_mark(leg: dict[str, Any] | None) -> str:
+    """Hand grade for a slip leg that never landed on our board."""
+    if not isinstance(leg, dict):
+        return ""
+    raw = str(leg.get("manual_result") or leg.get("hand_grade") or "").strip().upper()
+    if raw in {"HIT", "WIN", "1", "TRUE"}:
+        return "HIT"
+    if raw in {"MISS", "LOSS", "0", "FALSE"}:
+        return "MISS"
+    if raw in {"VOID", "PUSH", "DNP"}:
+        return "VOID"
+    return ""
+
+
 # NFL grade exports use snake_case (rushing_yards). Account slips use the
 # PrizePicks label (Rushing Yards). CFB slips say Rush Yards. One key covers both.
 _PROP_ALIASES = {
@@ -127,16 +141,18 @@ def snapshot_from_ticket(
     for leg in legs_in:
         if not isinstance(leg, dict):
             continue
-        legs.append(
-            {
-                "sport": str(leg.get("sport") or ""),
-                "player": str(leg.get("player") or ""),
-                "prop_type": str(leg.get("prop_type") or leg.get("prop") or ""),
-                "direction": _dir(leg.get("direction") or leg.get("dir")),
-                "line": leg.get("line"),
-                "pick_type": str(leg.get("pick_type") or ""),
-            }
-        )
+        row = {
+            "sport": str(leg.get("sport") or ""),
+            "player": str(leg.get("player") or ""),
+            "prop_type": str(leg.get("prop_type") or leg.get("prop") or ""),
+            "direction": _dir(leg.get("direction") or leg.get("dir")),
+            "line": leg.get("line"),
+            "pick_type": str(leg.get("pick_type") or ""),
+        }
+        mark = manual_leg_mark(leg)
+        if mark:
+            row["manual_result"] = mark
+        legs.append(row)
     gname = str(group_name or ticket.get("web_group_name") or ticket.get("group_name") or "")
     table = n_correct_table(ticket)
     display = ticket.get("display_min_x")
@@ -601,7 +617,7 @@ def settle_snapshot(
         for leg in legs:
             if not isinstance(leg, dict):
                 continue
-            g = _lookup_leg_grade(leg, gmap)
+            g = manual_leg_mark(leg) or _lookup_leg_grade(leg, gmap)
             if not g:
                 pend = True
                 out.append("PENDING")
@@ -650,16 +666,18 @@ def settle_snapshot(
     for leg in legs:
         if not isinstance(leg, dict) or not str(leg.get("player") or "").strip():
             continue
-        picks.append(
-            {
-                "sport": str(leg.get("sport") or ""),
-                "player": str(leg.get("player") or "").strip(),
-                "prop_type": str(leg.get("prop_type") or leg.get("prop") or "").strip(),
-                "direction": _dir(leg.get("direction") or leg.get("dir")),
-                "line": leg.get("line"),
-                "pick_type": str(leg.get("pick_type") or ""),
-            }
-        )
+        pick = {
+            "sport": str(leg.get("sport") or ""),
+            "player": str(leg.get("player") or "").strip(),
+            "prop_type": str(leg.get("prop_type") or leg.get("prop") or "").strip(),
+            "direction": _dir(leg.get("direction") or leg.get("dir")),
+            "line": leg.get("line"),
+            "pick_type": str(leg.get("pick_type") or ""),
+        }
+        mark = manual_leg_mark(leg)
+        if mark:
+            pick["manual_result"] = mark
+        picks.append(pick)
     base = {
         "slate_date": slate_date,
         "fingerprint": fingerprint,

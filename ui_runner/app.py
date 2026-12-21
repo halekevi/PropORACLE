@@ -74,6 +74,7 @@ from utils.income_sport_breakdown import (
     refresh_cache as refresh_income_sport_breakdown_cache,
 )
 from utils.income_summary import load_income_summary, write_income_summary
+from utils.income_ticket_views import load_income_ticket_views
 from utils.income_tracks import G100_START, is_card_track
 from utils.proporacle_data_root import (
     grade_history_read_paths,
@@ -8320,29 +8321,22 @@ def _income_page_summary_from_file() -> tuple[dict[str, Any], list[dict[str, Any
 @app.get("/income")
 def page_income():
     summary, rows_desc, income_bundle = _income_page_summary_from_file()
-    # Sport bars: cached sport_breakdown.json only — never rebuild from graded_props here.
-    sport_bundle = {"rows": _empty_sport_breakdown_rows(), "monthly_rows": []}
-    try:
-        cached = read_cached_payload(BASE_DIR, TEMPLATES_DIR, expected_signature=None)
-        if cached:
-            sport_bundle = {
-                "rows": cached.get("rows") or sport_bundle["rows"],
-                "monthly_rows": cached.get("monthly_rows") or [],
-            }
-    except Exception:  # noqa: BLE001
-        pass
+    ticket_views = load_income_ticket_views(BASE_DIR, templates_dir=TEMPLATES_DIR) or {}
     return render_template(
         "dashboard_income.html",
         ui_build_id=_UI_BUILD_ID,
         summary=summary,
         daily_rows=rows_desc,
         chart_points=Markup(json.dumps([])),
-        sport_rows=sport_bundle["rows"],
-        sport_monthly_rows=sport_bundle["monthly_rows"],
+        sport_rows=[],
+        sport_monthly_rows=[],
         board_coverage=None,
         income_built_at=summary.get("built_at"),
         income_summary_json=Markup(
             json.dumps(income_bundle or {}, ensure_ascii=False, allow_nan=False)
+        ),
+        ticket_views_json=Markup(
+            json.dumps(ticket_views, ensure_ascii=False, allow_nan=False)
         ),
     )
 

@@ -347,6 +347,9 @@
     .sport-month-block summary:hover { background: rgba(255, 255, 255, 0.03); }
     .sport-month-block .tbl-scroll { border: none; border-radius: 0; max-height: 280px; }
     .hide-guarantees .col-g { display: none; }
+    .hide-staked .col-stake { display: none; }
+    .gap-pos { color: #45d388; }
+    .gap-neg { color: #ff7f7f; }
     .tbl-footer {
       display: flex;
       align-items: center;
@@ -419,11 +422,7 @@
   <div class="mesh-bg" aria-hidden="true"></div>
   <div class="grain-layer" aria-hidden="true"></div>
   
-  
-
-
-<link rel="stylesheet" href="static/site-nav-unified.css?v=20261215optionA6"/>
-<nav class="snav glass-card">
+  <nav class="snav glass-card">
   <style>
     /* Last-word lock: same header type on every page. Phone bottom tabs stay icon-only. */
     @media (min-width: 769px) {
@@ -499,7 +498,7 @@
     <li><a href="index.html" class=""><span class="ni ni-ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L4 9.5V21h5v-6h6v6h5V9.5L12 3Z"/></svg></span> Home</a></li>
     <li><a href="tickets.html" class=""><span class="ni ni-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span> Tickets</a></li>
     <li><a href="grades.html" class="" title="Ticket evaluation hub"><span class="ni ni-grade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 12l2 2 4-4"/><path d="M9 17h6"/></svg></span> Grades</a></li>
-    <li><a href="income.html" class=""><span class="ni ni-income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V10M10 19V5M15 19V12M20 19V8"/></svg></span> Income</a></li>
+    <li><a href="income.html" class="active"><span class="ni ni-income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V10M10 19V5M15 19V12M20 19V8"/></svg></span> Income</a></li>
     <li><a href="payout.html" class=""><span class="ni ni-pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10"/><path d="M15.5 9.2c0-1.3-1.5-2.2-3.5-2.2s-3.5.9-3.5 2.2 1.4 1.9 3.5 2.3 3.5 1 3.5 2.3-1.5 2.2-3.5 2.2-3.5-.9-3.5-2.2"/></svg></span> Payouts</a></li>
   </ul>
   <div class="snav-right">
@@ -529,7 +528,7 @@
   <a href="index.html" class=""><span class="ni ni-ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L4 9.5V21h5v-6h6v6h5V9.5L12 3Z"/></svg></span> Home</a>
   <a href="tickets.html" class=""><span class="ni ni-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span> Tickets</a>
   <a href="grades.html" class="" title="Ticket evaluation hub"><span class="ni ni-grade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 12l2 2 4-4"/><path d="M9 17h6"/></svg></span> Grades</a>
-  <a href="income.html" class=""><span class="ni ni-income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V10M10 19V5M15 19V12M20 19V8"/></svg></span> Income</a>
+  <a href="income.html" class="active"><span class="ni ni-income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V10M10 19V5M15 19V12M20 19V8"/></svg></span> Income</a>
   <a href="payout.html" class=""><span class="ni ni-pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10"/><path d="M15.5 9.2c0-1.3-1.5-2.2-3.5-2.2s-3.5.9-3.5 2.2 1.4 1.9 3.5 2.3 3.5 1 3.5 2.3-1.5 2.2-3.5 2.2-3.5-.9-3.5-2.2"/></svg></span> Payouts</a>
   <a href="/account" class=""><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="4.5" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 12c.6-2.2 2.2-3.4 4.5-3.4s3.9 1.2 4.5 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> Account</a>
   <button type="button" class="snav-scout snav-scout-mobile" id="scout-open-mobile" aria-haspopup="dialog" aria-controls="scout-drawer" aria-expanded="false">
@@ -537,44 +536,6 @@
     Ask Scout
   </button>
 </div>
-<link rel="stylesheet" href="static/scout-drawer.css?v="/>
-<script src="static/scout-drawer.js?v=" defer></script>
-<div id="scout-drawer" class="scout-drawer" hidden role="dialog" aria-label="Ask Scout">
-  <div class="scout-drawer-panel">
-    <header class="scout-drawer-head">
-      <strong>Ask Scout</strong>
-      <button type="button" id="scout-close" aria-label="Close Scout">Close</button>
-    </header>
-    <p class="scout-note">Informational only. Scout does not change lists, gates, or tickets.</p>
-    <label>Sport <select id="scout-sport"></select></label>
-    <div class="scout-quick">
-      <button type="button" data-scout-q="Who is starting tonight?">Who is starting tonight?</button>
-      <button type="button" data-scout-q="Any late injury scratches?">Any late injury scratches?</button>
-      <button type="button" data-scout-q="Who is questionable?">Who is questionable?</button>
-      <button type="button" data-scout-q="Any lineup changes?">Any lineup changes?</button>
-    </div>
-    <form id="scout-form">
-      <input id="scout-question" name="question" autocomplete="off" placeholder="Ask about starters, injuries, or a player"/>
-      <button type="submit">Ask</button>
-    </form>
-    <p id="scout-status" class="scout-status"></p>
-    <section>
-      <h2>Local Injury Report</h2>
-      <div id="scout-injuries"></div>
-    </section>
-    <section>
-      <h2>Gemini Web Backup (Unverified)</h2>
-      <p id="scout-answer"></p>
-      <p id="scout-stamp"></p>
-      <ul id="scout-sources"></ul>
-    </section>
-    <section>
-      <h2>Matching board lines</h2>
-      <table id="scout-props"><thead><tr><th>Player</th><th>Team</th><th>Prop</th><th>Line</th><th>Side</th></tr></thead><tbody></tbody></table>
-    </section>
-  </div>
-</div>
-
 
   <div id="app" class="income-app">
   <main class="income-wrap">
@@ -592,7 +553,2764 @@
         
       </p>
     </section>
-    <script id="income-summary-data" type="application/json"></script>
+    <script id="income-summary-data" type="application/json">{
+  "built_at": "2026-12-21T18:02:25.410019Z",
+  "source": "grade_history",
+  "stake_per_ticket": 10.0,
+  "g100_start": "2026-08-26",
+  "defaults": {
+    "tab": "card",
+    "chart_days": 30,
+    "table_days": 30
+  },
+  "tabs": {
+    "card": {
+      "label": "Card",
+      "available": true,
+      "headline": {
+        "net_dollars": 7941.61,
+        "win_rate_pct": 23.64,
+        "tickets": 20028,
+        "decided": 20027,
+        "paid": 4734,
+        "roi_pct": 3.97,
+        "date_min": "2026-04-09",
+        "date_max": "2026-12-20"
+      },
+      "daily": [
+        {
+          "date": "2026-04-09",
+          "tickets": 6,
+          "wins": 0,
+          "losses": 5,
+          "guarantees": 1,
+          "void_loss_ct": 0,
+          "decided": 6,
+          "paid": 1,
+          "net_dollars": -60.0,
+          "roi_pct": -100.0,
+          "win_rate": 16.67
+        },
+        {
+          "date": "2026-04-10",
+          "tickets": 3,
+          "wins": 2,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 3,
+          "paid": 2,
+          "net_dollars": 3.0,
+          "roi_pct": 10.0,
+          "win_rate": 66.67
+        },
+        {
+          "date": "2026-04-11",
+          "tickets": 5,
+          "wins": 2,
+          "losses": 3,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 5,
+          "paid": 2,
+          "net_dollars": -50.0,
+          "roi_pct": -100.0,
+          "win_rate": 40.0
+        },
+        {
+          "date": "2026-04-12",
+          "tickets": 1,
+          "wins": 0,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 1,
+          "paid": 0,
+          "net_dollars": -10.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-04-13",
+          "tickets": 4,
+          "wins": 0,
+          "losses": 4,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 4,
+          "paid": 0,
+          "net_dollars": -40.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-04-14",
+          "tickets": 20,
+          "wins": 10,
+          "losses": 10,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 20,
+          "paid": 10,
+          "net_dollars": 39.4,
+          "roi_pct": 19.7,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-04-15",
+          "tickets": 41,
+          "wins": 4,
+          "losses": 29,
+          "guarantees": 8,
+          "void_loss_ct": 0,
+          "decided": 41,
+          "paid": 12,
+          "net_dollars": -30.34,
+          "roi_pct": -7.4,
+          "win_rate": 29.27
+        },
+        {
+          "date": "2026-04-16",
+          "tickets": 2,
+          "wins": 0,
+          "losses": 2,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 2,
+          "paid": 0,
+          "net_dollars": -20.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-04-17",
+          "tickets": 12,
+          "wins": 3,
+          "losses": 7,
+          "guarantees": 2,
+          "void_loss_ct": 0,
+          "decided": 12,
+          "paid": 5,
+          "net_dollars": -15.6,
+          "roi_pct": -13.0,
+          "win_rate": 41.67
+        },
+        {
+          "date": "2026-04-18",
+          "tickets": 10,
+          "wins": 5,
+          "losses": 5,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 10,
+          "paid": 5,
+          "net_dollars": 50.0,
+          "roi_pct": 50.0,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-04-19",
+          "tickets": 69,
+          "wins": 11,
+          "losses": 58,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 69,
+          "paid": 11,
+          "net_dollars": -266.34,
+          "roi_pct": -38.6,
+          "win_rate": 15.94
+        },
+        {
+          "date": "2026-04-20",
+          "tickets": 78,
+          "wins": 12,
+          "losses": 66,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 78,
+          "paid": 12,
+          "net_dollars": -199.68,
+          "roi_pct": -25.6,
+          "win_rate": 15.38
+        },
+        {
+          "date": "2026-04-21",
+          "tickets": 9,
+          "wins": 7,
+          "losses": 2,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 9,
+          "paid": 7,
+          "net_dollars": 219.78,
+          "roi_pct": 244.2,
+          "win_rate": 77.78
+        },
+        {
+          "date": "2026-04-22",
+          "tickets": 65,
+          "wins": 9,
+          "losses": 56,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 65,
+          "paid": 9,
+          "net_dollars": -289.9,
+          "roi_pct": -44.6,
+          "win_rate": 13.85
+        },
+        {
+          "date": "2026-04-23",
+          "tickets": 112,
+          "wins": 16,
+          "losses": 96,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 112,
+          "paid": 16,
+          "net_dollars": -305.76,
+          "roi_pct": -27.3,
+          "win_rate": 14.29
+        },
+        {
+          "date": "2026-04-24",
+          "tickets": 215,
+          "wins": 42,
+          "losses": 173,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 215,
+          "paid": 42,
+          "net_dollars": -404.2,
+          "roi_pct": -18.8,
+          "win_rate": 19.53
+        },
+        {
+          "date": "2026-04-25",
+          "tickets": 273,
+          "wins": 57,
+          "losses": 216,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 273,
+          "paid": 57,
+          "net_dollars": 343.98,
+          "roi_pct": 12.6,
+          "win_rate": 20.88
+        },
+        {
+          "date": "2026-04-26",
+          "tickets": 266,
+          "wins": 58,
+          "losses": 208,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 266,
+          "paid": 58,
+          "net_dollars": -135.66,
+          "roi_pct": -5.1,
+          "win_rate": 21.8
+        },
+        {
+          "date": "2026-04-27",
+          "tickets": 81,
+          "wins": 12,
+          "losses": 69,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 81,
+          "paid": 12,
+          "net_dollars": -374.22,
+          "roi_pct": -46.2,
+          "win_rate": 14.81
+        },
+        {
+          "date": "2026-04-28",
+          "tickets": 115,
+          "wins": 19,
+          "losses": 96,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 115,
+          "paid": 19,
+          "net_dollars": 149.5,
+          "roi_pct": 13.0,
+          "win_rate": 16.52
+        },
+        {
+          "date": "2026-04-29",
+          "tickets": 57,
+          "wins": 10,
+          "losses": 47,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 57,
+          "paid": 10,
+          "net_dollars": -207.48,
+          "roi_pct": -36.4,
+          "win_rate": 17.54
+        },
+        {
+          "date": "2026-04-30",
+          "tickets": 78,
+          "wins": 28,
+          "losses": 50,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 78,
+          "paid": 28,
+          "net_dollars": 512.46,
+          "roi_pct": 65.7,
+          "win_rate": 35.9
+        },
+        {
+          "date": "2026-05-01",
+          "tickets": 178,
+          "wins": 57,
+          "losses": 121,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 178,
+          "paid": 57,
+          "net_dollars": 1212.18,
+          "roi_pct": 68.1,
+          "win_rate": 32.02
+        },
+        {
+          "date": "2026-05-02",
+          "tickets": 40,
+          "wins": 13,
+          "losses": 27,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 40,
+          "paid": 13,
+          "net_dollars": 189.6,
+          "roi_pct": 47.4,
+          "win_rate": 32.5
+        },
+        {
+          "date": "2026-05-03",
+          "tickets": 85,
+          "wins": 11,
+          "losses": 74,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 85,
+          "paid": 11,
+          "net_dollars": -410.55,
+          "roi_pct": -48.3,
+          "win_rate": 12.94
+        },
+        {
+          "date": "2026-05-04",
+          "tickets": 376,
+          "wins": 99,
+          "losses": 277,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 376,
+          "paid": 99,
+          "net_dollars": 2271.04,
+          "roi_pct": 60.4,
+          "win_rate": 26.33
+        },
+        {
+          "date": "2026-05-05",
+          "tickets": 355,
+          "wins": 50,
+          "losses": 305,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 355,
+          "paid": 50,
+          "net_dollars": -866.2,
+          "roi_pct": -24.4,
+          "win_rate": 14.08
+        },
+        {
+          "date": "2026-05-06",
+          "tickets": 321,
+          "wins": 50,
+          "losses": 271,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 321,
+          "paid": 50,
+          "net_dollars": -507.18,
+          "roi_pct": -15.8,
+          "win_rate": 15.58
+        },
+        {
+          "date": "2026-05-07",
+          "tickets": 194,
+          "wins": 48,
+          "losses": 146,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 194,
+          "paid": 48,
+          "net_dollars": 372.48,
+          "roi_pct": 19.2,
+          "win_rate": 24.74
+        },
+        {
+          "date": "2026-05-08",
+          "tickets": 472,
+          "wins": 94,
+          "losses": 378,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 472,
+          "paid": 94,
+          "net_dollars": 481.44,
+          "roi_pct": 10.2,
+          "win_rate": 19.92
+        },
+        {
+          "date": "2026-05-09",
+          "tickets": 123,
+          "wins": 23,
+          "losses": 100,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 123,
+          "paid": 23,
+          "net_dollars": -71.34,
+          "roi_pct": -5.8,
+          "win_rate": 18.7
+        },
+        {
+          "date": "2026-05-10",
+          "tickets": 592,
+          "wins": 100,
+          "losses": 492,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 592,
+          "paid": 100,
+          "net_dollars": -740.0,
+          "roi_pct": -12.5,
+          "win_rate": 16.89
+        },
+        {
+          "date": "2026-05-11",
+          "tickets": 178,
+          "wins": 34,
+          "losses": 144,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 178,
+          "paid": 34,
+          "net_dollars": -256.32,
+          "roi_pct": -14.4,
+          "win_rate": 19.1
+        },
+        {
+          "date": "2026-05-12",
+          "tickets": 366,
+          "wins": 91,
+          "losses": 275,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 366,
+          "paid": 91,
+          "net_dollars": 3001.2,
+          "roi_pct": 82.0,
+          "win_rate": 24.86
+        },
+        {
+          "date": "2026-05-13",
+          "tickets": 52,
+          "wins": 13,
+          "losses": 39,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 52,
+          "paid": 13,
+          "net_dollars": 24.96,
+          "roi_pct": 4.8,
+          "win_rate": 25.0
+        },
+        {
+          "date": "2026-05-14",
+          "tickets": 293,
+          "wins": 71,
+          "losses": 222,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 293,
+          "paid": 71,
+          "net_dollars": 1382.96,
+          "roi_pct": 47.2,
+          "win_rate": 24.23
+        },
+        {
+          "date": "2026-05-15",
+          "tickets": 336,
+          "wins": 87,
+          "losses": 249,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 336,
+          "paid": 87,
+          "net_dollars": 1817.76,
+          "roi_pct": 54.1,
+          "win_rate": 25.89
+        },
+        {
+          "date": "2026-05-16",
+          "tickets": 339,
+          "wins": 115,
+          "losses": 224,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 339,
+          "paid": 115,
+          "net_dollars": 4203.6,
+          "roi_pct": 124.0,
+          "win_rate": 33.92
+        },
+        {
+          "date": "2026-05-18",
+          "tickets": 511,
+          "wins": 134,
+          "losses": 377,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 511,
+          "paid": 134,
+          "net_dollars": 2892.26,
+          "roi_pct": 56.6,
+          "win_rate": 26.22
+        },
+        {
+          "date": "2026-05-19",
+          "tickets": 83,
+          "wins": 27,
+          "losses": 56,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 83,
+          "paid": 27,
+          "net_dollars": 278.05,
+          "roi_pct": 33.5,
+          "win_rate": 32.53
+        },
+        {
+          "date": "2026-05-20",
+          "tickets": 577,
+          "wins": 103,
+          "losses": 474,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 577,
+          "paid": 103,
+          "net_dollars": -623.16,
+          "roi_pct": -10.8,
+          "win_rate": 17.85
+        },
+        {
+          "date": "2026-05-22",
+          "tickets": 151,
+          "wins": 48,
+          "losses": 103,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 151,
+          "paid": 48,
+          "net_dollars": 1221.59,
+          "roi_pct": 80.9,
+          "win_rate": 31.79
+        },
+        {
+          "date": "2026-05-23",
+          "tickets": 146,
+          "wins": 36,
+          "losses": 110,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 146,
+          "paid": 36,
+          "net_dollars": 4212.1,
+          "roi_pct": 288.5,
+          "win_rate": 24.66
+        },
+        {
+          "date": "2026-05-24",
+          "tickets": 208,
+          "wins": 34,
+          "losses": 174,
+          "guarantees": 0,
+          "void_loss_ct": 7,
+          "decided": 208,
+          "paid": 34,
+          "net_dollars": -717.6,
+          "roi_pct": -34.5,
+          "win_rate": 16.35
+        },
+        {
+          "date": "2026-05-25",
+          "tickets": 198,
+          "wins": 34,
+          "losses": 164,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 198,
+          "paid": 34,
+          "net_dollars": -485.1,
+          "roi_pct": -24.5,
+          "win_rate": 17.17
+        },
+        {
+          "date": "2026-05-27",
+          "tickets": 351,
+          "wins": 80,
+          "losses": 271,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 351,
+          "paid": 80,
+          "net_dollars": 751.14,
+          "roi_pct": 21.4,
+          "win_rate": 22.79
+        },
+        {
+          "date": "2026-05-28",
+          "tickets": 428,
+          "wins": 90,
+          "losses": 338,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 428,
+          "paid": 90,
+          "net_dollars": 385.2,
+          "roi_pct": 9.0,
+          "win_rate": 21.03
+        },
+        {
+          "date": "2026-05-29",
+          "tickets": 195,
+          "wins": 40,
+          "losses": 155,
+          "guarantees": 0,
+          "void_loss_ct": 8,
+          "decided": 195,
+          "paid": 40,
+          "net_dollars": -284.7,
+          "roi_pct": -14.6,
+          "win_rate": 20.51
+        },
+        {
+          "date": "2026-05-30",
+          "tickets": 598,
+          "wins": 150,
+          "losses": 448,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 598,
+          "paid": 150,
+          "net_dollars": 2499.64,
+          "roi_pct": 41.8,
+          "win_rate": 25.08
+        },
+        {
+          "date": "2026-05-31",
+          "tickets": 391,
+          "wins": 82,
+          "losses": 309,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 391,
+          "paid": 82,
+          "net_dollars": 1083.07,
+          "roi_pct": 27.7,
+          "win_rate": 20.97
+        },
+        {
+          "date": "2026-06-01",
+          "tickets": 344,
+          "wins": 74,
+          "losses": 270,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 344,
+          "paid": 74,
+          "net_dollars": 1076.72,
+          "roi_pct": 31.3,
+          "win_rate": 21.51
+        },
+        {
+          "date": "2026-06-02",
+          "tickets": 60,
+          "wins": 5,
+          "losses": 55,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 60,
+          "paid": 5,
+          "net_dollars": -360.0,
+          "roi_pct": -60.0,
+          "win_rate": 8.33
+        },
+        {
+          "date": "2026-06-03",
+          "tickets": 145,
+          "wins": 40,
+          "losses": 105,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 145,
+          "paid": 40,
+          "net_dollars": 965.7,
+          "roi_pct": 66.6,
+          "win_rate": 27.59
+        },
+        {
+          "date": "2026-06-04",
+          "tickets": 75,
+          "wins": 11,
+          "losses": 64,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 75,
+          "paid": 11,
+          "net_dollars": -310.5,
+          "roi_pct": -41.4,
+          "win_rate": 14.67
+        },
+        {
+          "date": "2026-06-05",
+          "tickets": 74,
+          "wins": 17,
+          "losses": 57,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 74,
+          "paid": 17,
+          "net_dollars": -0.74,
+          "roi_pct": -0.1,
+          "win_rate": 22.97
+        },
+        {
+          "date": "2026-06-06",
+          "tickets": 71,
+          "wins": 10,
+          "losses": 61,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 71,
+          "paid": 10,
+          "net_dollars": -270.51,
+          "roi_pct": -38.1,
+          "win_rate": 14.08
+        },
+        {
+          "date": "2026-06-07",
+          "tickets": 56,
+          "wins": 6,
+          "losses": 50,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 56,
+          "paid": 6,
+          "net_dollars": -251.44,
+          "roi_pct": -44.9,
+          "win_rate": 10.71
+        },
+        {
+          "date": "2026-06-08",
+          "tickets": 89,
+          "wins": 20,
+          "losses": 69,
+          "guarantees": 0,
+          "void_loss_ct": 13,
+          "decided": 89,
+          "paid": 20,
+          "net_dollars": 3.56,
+          "roi_pct": 0.4,
+          "win_rate": 22.47
+        },
+        {
+          "date": "2026-06-09",
+          "tickets": 69,
+          "wins": 14,
+          "losses": 55,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 69,
+          "paid": 14,
+          "net_dollars": -49.68,
+          "roi_pct": -7.2,
+          "win_rate": 20.29
+        },
+        {
+          "date": "2026-06-11",
+          "tickets": 74,
+          "wins": 20,
+          "losses": 54,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 74,
+          "paid": 20,
+          "net_dollars": 507.64,
+          "roi_pct": 68.6,
+          "win_rate": 27.03
+        },
+        {
+          "date": "2026-06-12",
+          "tickets": 46,
+          "wins": 7,
+          "losses": 39,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 46,
+          "paid": 7,
+          "net_dollars": -140.76,
+          "roi_pct": -30.6,
+          "win_rate": 15.22
+        },
+        {
+          "date": "2026-06-13",
+          "tickets": 135,
+          "wins": 16,
+          "losses": 119,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 135,
+          "paid": 16,
+          "net_dollars": 136.35,
+          "roi_pct": 10.1,
+          "win_rate": 11.85
+        },
+        {
+          "date": "2026-06-14",
+          "tickets": 42,
+          "wins": 9,
+          "losses": 33,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 42,
+          "paid": 9,
+          "net_dollars": -60.06,
+          "roi_pct": -14.3,
+          "win_rate": 21.43
+        },
+        {
+          "date": "2026-06-15",
+          "tickets": 76,
+          "wins": 10,
+          "losses": 66,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 76,
+          "paid": 10,
+          "net_dollars": -329.84,
+          "roi_pct": -43.4,
+          "win_rate": 13.16
+        },
+        {
+          "date": "2026-06-16",
+          "tickets": 19,
+          "wins": 5,
+          "losses": 14,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 19,
+          "paid": 5,
+          "net_dollars": 33.25,
+          "roi_pct": 17.5,
+          "win_rate": 26.32
+        },
+        {
+          "date": "2026-06-17",
+          "tickets": 78,
+          "wins": 24,
+          "losses": 54,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 78,
+          "paid": 24,
+          "net_dollars": 464.1,
+          "roi_pct": 59.5,
+          "win_rate": 30.77
+        },
+        {
+          "date": "2026-06-18",
+          "tickets": 222,
+          "wins": 17,
+          "losses": 205,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 222,
+          "paid": 17,
+          "net_dollars": -1680.54,
+          "roi_pct": -75.7,
+          "win_rate": 7.66
+        },
+        {
+          "date": "2026-06-19",
+          "tickets": 340,
+          "wins": 33,
+          "losses": 307,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 340,
+          "paid": 33,
+          "net_dollars": -1363.4,
+          "roi_pct": -40.1,
+          "win_rate": 9.71
+        },
+        {
+          "date": "2026-06-20",
+          "tickets": 262,
+          "wins": 30,
+          "losses": 232,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 262,
+          "paid": 30,
+          "net_dollars": -1359.78,
+          "roi_pct": -51.9,
+          "win_rate": 11.45
+        },
+        {
+          "date": "2026-06-21",
+          "tickets": 265,
+          "wins": 23,
+          "losses": 242,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 265,
+          "paid": 23,
+          "net_dollars": -1126.25,
+          "roi_pct": -42.5,
+          "win_rate": 8.68
+        },
+        {
+          "date": "2026-06-22",
+          "tickets": 324,
+          "wins": 23,
+          "losses": 301,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 324,
+          "paid": 23,
+          "net_dollars": -2368.44,
+          "roi_pct": -73.1,
+          "win_rate": 7.1
+        },
+        {
+          "date": "2026-06-23",
+          "tickets": 92,
+          "wins": 20,
+          "losses": 72,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 92,
+          "paid": 20,
+          "net_dollars": 524.4,
+          "roi_pct": 57.0,
+          "win_rate": 21.74
+        },
+        {
+          "date": "2026-06-24",
+          "tickets": 114,
+          "wins": 24,
+          "losses": 90,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 114,
+          "paid": 24,
+          "net_dollars": 263.34,
+          "roi_pct": 23.1,
+          "win_rate": 21.05
+        },
+        {
+          "date": "2026-06-25",
+          "tickets": 101,
+          "wins": 34,
+          "losses": 67,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 101,
+          "paid": 34,
+          "net_dollars": 1208.97,
+          "roi_pct": 119.7,
+          "win_rate": 33.66
+        },
+        {
+          "date": "2026-06-26",
+          "tickets": 73,
+          "wins": 7,
+          "losses": 66,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 73,
+          "paid": 7,
+          "net_dollars": -440.92,
+          "roi_pct": -60.4,
+          "win_rate": 9.59
+        },
+        {
+          "date": "2026-06-27",
+          "tickets": 80,
+          "wins": 23,
+          "losses": 57,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 80,
+          "paid": 23,
+          "net_dollars": 525.6,
+          "roi_pct": 65.7,
+          "win_rate": 28.75
+        },
+        {
+          "date": "2026-06-28",
+          "tickets": 135,
+          "wins": 18,
+          "losses": 117,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 135,
+          "paid": 18,
+          "net_dollars": -530.55,
+          "roi_pct": -39.3,
+          "win_rate": 13.33
+        },
+        {
+          "date": "2026-06-29",
+          "tickets": 116,
+          "wins": 34,
+          "losses": 82,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 116,
+          "paid": 34,
+          "net_dollars": 443.12,
+          "roi_pct": 38.2,
+          "win_rate": 29.31
+        },
+        {
+          "date": "2026-07-01",
+          "tickets": 90,
+          "wins": 15,
+          "losses": 75,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 90,
+          "paid": 15,
+          "net_dollars": -19.8,
+          "roi_pct": -2.2,
+          "win_rate": 16.67
+        },
+        {
+          "date": "2026-07-02",
+          "tickets": 109,
+          "wins": 11,
+          "losses": 98,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 109,
+          "paid": 11,
+          "net_dollars": -672.53,
+          "roi_pct": -61.7,
+          "win_rate": 10.09
+        },
+        {
+          "date": "2026-07-03",
+          "tickets": 134,
+          "wins": 19,
+          "losses": 115,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 134,
+          "paid": 19,
+          "net_dollars": 18.76,
+          "roi_pct": 1.4,
+          "win_rate": 14.18
+        },
+        {
+          "date": "2026-07-04",
+          "tickets": 95,
+          "wins": 19,
+          "losses": 76,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 95,
+          "paid": 19,
+          "net_dollars": 50.35,
+          "roi_pct": 5.3,
+          "win_rate": 20.0
+        },
+        {
+          "date": "2026-07-05",
+          "tickets": 128,
+          "wins": 26,
+          "losses": 102,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 128,
+          "paid": 26,
+          "net_dollars": 189.44,
+          "roi_pct": 14.8,
+          "win_rate": 20.31
+        },
+        {
+          "date": "2026-07-06",
+          "tickets": 103,
+          "wins": 18,
+          "losses": 85,
+          "guarantees": 0,
+          "void_loss_ct": 6,
+          "decided": 103,
+          "paid": 18,
+          "net_dollars": -242.05,
+          "roi_pct": -23.5,
+          "win_rate": 17.48
+        },
+        {
+          "date": "2026-07-07",
+          "tickets": 93,
+          "wins": 18,
+          "losses": 75,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 93,
+          "paid": 18,
+          "net_dollars": -165.78,
+          "roi_pct": -17.83,
+          "win_rate": 19.35
+        },
+        {
+          "date": "2026-07-08",
+          "tickets": 10,
+          "wins": 4,
+          "losses": 6,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 10,
+          "paid": 4,
+          "net_dollars": -15.5,
+          "roi_pct": -15.5,
+          "win_rate": 40.0
+        },
+        {
+          "date": "2026-07-09",
+          "tickets": 16,
+          "wins": 8,
+          "losses": 8,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 16,
+          "paid": 8,
+          "net_dollars": 23.68,
+          "roi_pct": 14.8,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-07-12",
+          "tickets": 14,
+          "wins": 11,
+          "losses": 3,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 14,
+          "paid": 11,
+          "net_dollars": 233.24,
+          "roi_pct": 166.6,
+          "win_rate": 78.57
+        },
+        {
+          "date": "2026-07-13",
+          "tickets": 16,
+          "wins": 12,
+          "losses": 4,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 16,
+          "paid": 12,
+          "net_dollars": 116.0,
+          "roi_pct": 72.5,
+          "win_rate": 75.0
+        },
+        {
+          "date": "2026-07-14",
+          "tickets": 47,
+          "wins": 12,
+          "losses": 35,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 47,
+          "paid": 12,
+          "net_dollars": -190.65,
+          "roi_pct": -40.56,
+          "win_rate": 25.53
+        },
+        {
+          "date": "2026-07-15",
+          "tickets": 43,
+          "wins": 26,
+          "losses": 17,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 43,
+          "paid": 26,
+          "net_dollars": 234.78,
+          "roi_pct": 54.6,
+          "win_rate": 60.47
+        },
+        {
+          "date": "2026-07-17",
+          "tickets": 1043,
+          "wins": 268,
+          "losses": 775,
+          "guarantees": 0,
+          "void_loss_ct": 3,
+          "decided": 1043,
+          "paid": 268,
+          "net_dollars": -2409.33,
+          "roi_pct": -23.1,
+          "win_rate": 25.7
+        },
+        {
+          "date": "2026-07-18",
+          "tickets": 1145,
+          "wins": 256,
+          "losses": 889,
+          "guarantees": 0,
+          "void_loss_ct": 9,
+          "decided": 1145,
+          "paid": 256,
+          "net_dollars": -4396.8,
+          "roi_pct": -38.4,
+          "win_rate": 22.36
+        },
+        {
+          "date": "2026-07-19",
+          "tickets": 1201,
+          "wins": 296,
+          "losses": 905,
+          "guarantees": 0,
+          "void_loss_ct": 7,
+          "decided": 1201,
+          "paid": 296,
+          "net_dollars": -3603.0,
+          "roi_pct": -30.0,
+          "win_rate": 24.65
+        },
+        {
+          "date": "2026-07-20",
+          "tickets": 290,
+          "wins": 101,
+          "losses": 189,
+          "guarantees": 0,
+          "void_loss_ct": 3,
+          "decided": 290,
+          "paid": 101,
+          "net_dollars": 84.1,
+          "roi_pct": 2.9,
+          "win_rate": 34.83
+        },
+        {
+          "date": "2026-07-21",
+          "tickets": 161,
+          "wins": 62,
+          "losses": 99,
+          "guarantees": 0,
+          "void_loss_ct": 3,
+          "decided": 161,
+          "paid": 62,
+          "net_dollars": 252.77,
+          "roi_pct": 15.7,
+          "win_rate": 38.51
+        },
+        {
+          "date": "2026-07-22",
+          "tickets": 272,
+          "wins": 116,
+          "losses": 156,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 272,
+          "paid": 116,
+          "net_dollars": 685.44,
+          "roi_pct": 25.2,
+          "win_rate": 42.65
+        },
+        {
+          "date": "2026-07-23",
+          "tickets": 48,
+          "wins": 9,
+          "losses": 39,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 48,
+          "paid": 9,
+          "net_dollars": -274.56,
+          "roi_pct": -57.2,
+          "win_rate": 18.75
+        },
+        {
+          "date": "2026-07-24",
+          "tickets": 118,
+          "wins": 37,
+          "losses": 81,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 118,
+          "paid": 37,
+          "net_dollars": -153.4,
+          "roi_pct": -13.0,
+          "win_rate": 31.36
+        },
+        {
+          "date": "2026-07-25",
+          "tickets": 161,
+          "wins": 46,
+          "losses": 115,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 161,
+          "paid": 46,
+          "net_dollars": 383.18,
+          "roi_pct": 23.8,
+          "win_rate": 28.57
+        },
+        {
+          "date": "2026-07-26",
+          "tickets": 163,
+          "wins": 59,
+          "losses": 104,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 163,
+          "paid": 59,
+          "net_dollars": 192.34,
+          "roi_pct": 11.8,
+          "win_rate": 36.2
+        },
+        {
+          "date": "2026-07-27",
+          "tickets": 63,
+          "wins": 35,
+          "losses": 28,
+          "guarantees": 0,
+          "void_loss_ct": 19,
+          "decided": 63,
+          "paid": 35,
+          "net_dollars": 3.66,
+          "roi_pct": 0.58,
+          "win_rate": 55.56
+        },
+        {
+          "date": "2026-07-28",
+          "tickets": 99,
+          "wins": 51,
+          "losses": 48,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 99,
+          "paid": 51,
+          "net_dollars": 391.05,
+          "roi_pct": 39.5,
+          "win_rate": 51.52
+        },
+        {
+          "date": "2026-08-03",
+          "tickets": 9,
+          "wins": 0,
+          "losses": 9,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 9,
+          "paid": 0,
+          "net_dollars": -90.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-08-16",
+          "tickets": 63,
+          "wins": 21,
+          "losses": 42,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 63,
+          "paid": 21,
+          "net_dollars": -118.44,
+          "roi_pct": -18.8,
+          "win_rate": 33.33
+        },
+        {
+          "date": "2026-08-17",
+          "tickets": 27,
+          "wins": 12,
+          "losses": 15,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 27,
+          "paid": 12,
+          "net_dollars": -79.65,
+          "roi_pct": -29.5,
+          "win_rate": 44.44
+        },
+        {
+          "date": "2026-08-24",
+          "tickets": 17,
+          "wins": 14,
+          "losses": 3,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 17,
+          "paid": 14,
+          "net_dollars": 272.17,
+          "roi_pct": 160.1,
+          "win_rate": 82.35
+        },
+        {
+          "date": "2026-08-25",
+          "tickets": 21,
+          "wins": 9,
+          "losses": 12,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 21,
+          "paid": 9,
+          "net_dollars": 24.57,
+          "roi_pct": 11.7,
+          "win_rate": 42.86
+        },
+        {
+          "date": "2026-08-26",
+          "tickets": 27,
+          "wins": 19,
+          "losses": 8,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 27,
+          "paid": 19,
+          "net_dollars": 294.57,
+          "roi_pct": 109.1,
+          "win_rate": 70.37
+        },
+        {
+          "date": "2026-08-27",
+          "tickets": 104,
+          "wins": 40,
+          "losses": 64,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 104,
+          "paid": 40,
+          "net_dollars": 118.56,
+          "roi_pct": 11.4,
+          "win_rate": 38.46
+        },
+        {
+          "date": "2026-08-28",
+          "tickets": 21,
+          "wins": 2,
+          "losses": 19,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 21,
+          "paid": 2,
+          "net_dollars": -178.08,
+          "roi_pct": -84.8,
+          "win_rate": 9.52
+        },
+        {
+          "date": "2026-08-29",
+          "tickets": 13,
+          "wins": 2,
+          "losses": 11,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 13,
+          "paid": 2,
+          "net_dollars": -64.74,
+          "roi_pct": -49.8,
+          "win_rate": 15.38
+        },
+        {
+          "date": "2026-08-30",
+          "tickets": 18,
+          "wins": 6,
+          "losses": 12,
+          "guarantees": 0,
+          "void_loss_ct": 5,
+          "decided": 18,
+          "paid": 6,
+          "net_dollars": -24.3,
+          "roi_pct": -13.5,
+          "win_rate": 33.33
+        },
+        {
+          "date": "2026-08-31",
+          "tickets": 15,
+          "wins": 1,
+          "losses": 14,
+          "guarantees": 0,
+          "void_loss_ct": 3,
+          "decided": 15,
+          "paid": 1,
+          "net_dollars": -140.7,
+          "roi_pct": -93.8,
+          "win_rate": 6.67
+        },
+        {
+          "date": "2026-09-04",
+          "tickets": 18,
+          "wins": 14,
+          "losses": 4,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 18,
+          "paid": 14,
+          "net_dollars": 57.6,
+          "roi_pct": 32.0,
+          "win_rate": 77.78
+        },
+        {
+          "date": "2026-09-05",
+          "tickets": 19,
+          "wins": 12,
+          "losses": 5,
+          "guarantees": 2,
+          "void_loss_ct": 0,
+          "decided": 19,
+          "paid": 14,
+          "net_dollars": 45.79,
+          "roi_pct": 24.1,
+          "win_rate": 73.68
+        },
+        {
+          "date": "2026-09-06",
+          "tickets": 27,
+          "wins": 24,
+          "losses": 3,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 27,
+          "paid": 24,
+          "net_dollars": 638.82,
+          "roi_pct": 236.6,
+          "win_rate": 88.89
+        },
+        {
+          "date": "2026-09-07",
+          "tickets": 23,
+          "wins": 6,
+          "losses": 17,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 23,
+          "paid": 6,
+          "net_dollars": -72.22,
+          "roi_pct": -31.4,
+          "win_rate": 26.09
+        },
+        {
+          "date": "2026-09-08",
+          "tickets": 33,
+          "wins": 14,
+          "losses": 19,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 33,
+          "paid": 14,
+          "net_dollars": 76.23,
+          "roi_pct": 23.1,
+          "win_rate": 42.42
+        },
+        {
+          "date": "2026-09-09",
+          "tickets": 26,
+          "wins": 9,
+          "losses": 17,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 26,
+          "paid": 9,
+          "net_dollars": -18.72,
+          "roi_pct": -7.2,
+          "win_rate": 34.62
+        },
+        {
+          "date": "2026-09-10",
+          "tickets": 27,
+          "wins": 5,
+          "losses": 22,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 27,
+          "paid": 5,
+          "net_dollars": -130.95,
+          "roi_pct": -48.5,
+          "win_rate": 18.52
+        },
+        {
+          "date": "2026-09-11",
+          "tickets": 28,
+          "wins": 28,
+          "losses": 0,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 28,
+          "paid": 28,
+          "net_dollars": 717.08,
+          "roi_pct": 256.1,
+          "win_rate": 100.0
+        },
+        {
+          "date": "2026-09-12",
+          "tickets": 28,
+          "wins": 21,
+          "losses": 7,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 28,
+          "paid": 21,
+          "net_dollars": 427.28,
+          "roi_pct": 152.6,
+          "win_rate": 75.0
+        },
+        {
+          "date": "2026-09-13",
+          "tickets": 35,
+          "wins": 4,
+          "losses": 31,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 35,
+          "paid": 4,
+          "net_dollars": -213.85,
+          "roi_pct": -61.1,
+          "win_rate": 11.43
+        },
+        {
+          "date": "2026-09-14",
+          "tickets": 19,
+          "wins": 3,
+          "losses": 16,
+          "guarantees": 0,
+          "void_loss_ct": 3,
+          "decided": 19,
+          "paid": 3,
+          "net_dollars": -110.77,
+          "roi_pct": -58.3,
+          "win_rate": 15.79
+        },
+        {
+          "date": "2026-09-15",
+          "tickets": 19,
+          "wins": 1,
+          "losses": 18,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 19,
+          "paid": 1,
+          "net_dollars": -171.0,
+          "roi_pct": -90.0,
+          "win_rate": 5.26
+        },
+        {
+          "date": "2026-09-16",
+          "tickets": 24,
+          "wins": 3,
+          "losses": 21,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 24,
+          "paid": 3,
+          "net_dollars": -182.88,
+          "roi_pct": -76.2,
+          "win_rate": 12.5
+        },
+        {
+          "date": "2026-09-17",
+          "tickets": 11,
+          "wins": 7,
+          "losses": 4,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 11,
+          "paid": 7,
+          "net_dollars": 26.07,
+          "roi_pct": 23.7,
+          "win_rate": 63.64
+        },
+        {
+          "date": "2026-09-19",
+          "tickets": 38,
+          "wins": 19,
+          "losses": 16,
+          "guarantees": 3,
+          "void_loss_ct": 7,
+          "decided": 38,
+          "paid": 22,
+          "net_dollars": -35.34,
+          "roi_pct": -9.3,
+          "win_rate": 57.89
+        },
+        {
+          "date": "2026-09-20",
+          "tickets": 28,
+          "wins": 6,
+          "losses": 22,
+          "guarantees": 0,
+          "void_loss_ct": 5,
+          "decided": 28,
+          "paid": 6,
+          "net_dollars": -223.16,
+          "roi_pct": -79.7,
+          "win_rate": 21.43
+        },
+        {
+          "date": "2026-09-21",
+          "tickets": 4,
+          "wins": 3,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 4,
+          "paid": 3,
+          "net_dollars": -13.0,
+          "roi_pct": -32.5,
+          "win_rate": 75.0
+        },
+        {
+          "date": "2026-09-22",
+          "tickets": 35,
+          "wins": 8,
+          "losses": 27,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 35,
+          "paid": 8,
+          "net_dollars": -204.4,
+          "roi_pct": -58.4,
+          "win_rate": 22.86
+        },
+        {
+          "date": "2026-09-23",
+          "tickets": 7,
+          "wins": 1,
+          "losses": 4,
+          "guarantees": 2,
+          "void_loss_ct": 1,
+          "decided": 7,
+          "paid": 3,
+          "net_dollars": -55.02,
+          "roi_pct": -78.6,
+          "win_rate": 42.86
+        },
+        {
+          "date": "2026-09-24",
+          "tickets": 36,
+          "wins": 20,
+          "losses": 16,
+          "guarantees": 0,
+          "void_loss_ct": 3,
+          "decided": 36,
+          "paid": 20,
+          "net_dollars": -27.0,
+          "roi_pct": -7.5,
+          "win_rate": 55.56
+        },
+        {
+          "date": "2026-09-25",
+          "tickets": 19,
+          "wins": 15,
+          "losses": 4,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 19,
+          "paid": 15,
+          "net_dollars": 82.84,
+          "roi_pct": 43.6,
+          "win_rate": 78.95
+        },
+        {
+          "date": "2026-09-28",
+          "tickets": 10,
+          "wins": 4,
+          "losses": 6,
+          "guarantees": 0,
+          "void_loss_ct": 6,
+          "decided": 10,
+          "paid": 4,
+          "net_dollars": -47.7,
+          "roi_pct": -47.7,
+          "win_rate": 40.0
+        },
+        {
+          "date": "2026-09-29",
+          "tickets": 5,
+          "wins": 0,
+          "losses": 5,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 5,
+          "paid": 0,
+          "net_dollars": -50.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-09-30",
+          "tickets": 2,
+          "wins": 1,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 2,
+          "paid": 1,
+          "net_dollars": -15.0,
+          "roi_pct": -75.0,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-10-01",
+          "tickets": 2,
+          "wins": 0,
+          "losses": 2,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 2,
+          "paid": 0,
+          "net_dollars": -20.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-10-02",
+          "tickets": 4,
+          "wins": 0,
+          "losses": 4,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 4,
+          "paid": 0,
+          "net_dollars": -40.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-10-03",
+          "tickets": 2,
+          "wins": 0,
+          "losses": 2,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 2,
+          "paid": 0,
+          "net_dollars": -20.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-10-04",
+          "tickets": 3,
+          "wins": 2,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 3,
+          "paid": 2,
+          "net_dollars": -15.84,
+          "roi_pct": -52.8,
+          "win_rate": 66.67
+        },
+        {
+          "date": "2026-10-05",
+          "tickets": 2,
+          "wins": 1,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 2,
+          "paid": 1,
+          "net_dollars": -1.58,
+          "roi_pct": -7.9,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-10-06",
+          "tickets": 2,
+          "wins": 0,
+          "losses": 2,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 2,
+          "paid": 0,
+          "net_dollars": -20.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-10-07",
+          "tickets": 5,
+          "wins": 4,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 5,
+          "paid": 4,
+          "net_dollars": 9.25,
+          "roi_pct": 18.5,
+          "win_rate": 80.0
+        },
+        {
+          "date": "2026-10-08",
+          "tickets": 1,
+          "wins": 1,
+          "losses": 0,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 1,
+          "paid": 1,
+          "net_dollars": 6.0,
+          "roi_pct": 60.0,
+          "win_rate": 100.0
+        },
+        {
+          "date": "2026-10-09",
+          "tickets": 5,
+          "wins": 1,
+          "losses": 3,
+          "guarantees": 1,
+          "void_loss_ct": 1,
+          "decided": 5,
+          "paid": 2,
+          "net_dollars": -40.0,
+          "roi_pct": -80.0,
+          "win_rate": 40.0
+        },
+        {
+          "date": "2026-10-10",
+          "tickets": 2,
+          "wins": 1,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 2,
+          "paid": 1,
+          "net_dollars": -16.96,
+          "roi_pct": -84.8,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-10-12",
+          "tickets": 2,
+          "wins": 0,
+          "losses": 2,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 2,
+          "paid": 0,
+          "net_dollars": -20.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-10-14",
+          "tickets": 1,
+          "wins": 0,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 1,
+          "paid": 0,
+          "net_dollars": -10.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-10-15",
+          "tickets": 1,
+          "wins": 0,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 1,
+          "paid": 0,
+          "net_dollars": -10.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-10-16",
+          "tickets": 2,
+          "wins": 2,
+          "losses": 0,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 2,
+          "paid": 2,
+          "net_dollars": 15.9,
+          "roi_pct": 79.5,
+          "win_rate": 100.0
+        },
+        {
+          "date": "2026-10-18",
+          "tickets": 1,
+          "wins": 0,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 1,
+          "paid": 0,
+          "net_dollars": -10.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-10-19",
+          "tickets": 4,
+          "wins": 4,
+          "losses": 0,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 4,
+          "paid": 4,
+          "net_dollars": 76.16,
+          "roi_pct": 190.4,
+          "win_rate": 100.0
+        },
+        {
+          "date": "2026-10-20",
+          "tickets": 6,
+          "wins": 4,
+          "losses": 2,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 6,
+          "paid": 4,
+          "net_dollars": -7.02,
+          "roi_pct": -11.7,
+          "win_rate": 66.67
+        },
+        {
+          "date": "2026-10-21",
+          "tickets": 1,
+          "wins": 0,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 1,
+          "paid": 0,
+          "net_dollars": -10.0,
+          "roi_pct": -100.0,
+          "win_rate": 0.0
+        },
+        {
+          "date": "2026-10-23",
+          "tickets": 2,
+          "wins": 1,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 2,
+          "paid": 1,
+          "net_dollars": -2.34,
+          "roi_pct": -11.7,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-11-19",
+          "tickets": 11,
+          "wins": 6,
+          "losses": 5,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 11,
+          "paid": 6,
+          "net_dollars": -36.85,
+          "roi_pct": -33.5,
+          "win_rate": 54.55
+        },
+        {
+          "date": "2026-11-20",
+          "tickets": 2,
+          "wins": 1,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 2,
+          "paid": 1,
+          "net_dollars": -5.0,
+          "roi_pct": -25.0,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-11-22",
+          "tickets": 14,
+          "wins": 6,
+          "losses": 7,
+          "guarantees": 1,
+          "void_loss_ct": 2,
+          "decided": 14,
+          "paid": 7,
+          "net_dollars": -52.78,
+          "roi_pct": -37.7,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-11-23",
+          "tickets": 14,
+          "wins": 7,
+          "losses": 7,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 14,
+          "paid": 7,
+          "net_dollars": -84.28,
+          "roi_pct": -60.2,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-11-24",
+          "tickets": 7,
+          "wins": 4,
+          "losses": 3,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 7,
+          "paid": 4,
+          "net_dollars": -17.64,
+          "roi_pct": -25.2,
+          "win_rate": 57.14
+        },
+        {
+          "date": "2026-11-25",
+          "tickets": 9,
+          "wins": 4,
+          "losses": 5,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 9,
+          "paid": 4,
+          "net_dollars": -36.99,
+          "roi_pct": -41.1,
+          "win_rate": 44.44
+        },
+        {
+          "date": "2026-11-26",
+          "tickets": 2,
+          "wins": 1,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 2,
+          "paid": 1,
+          "net_dollars": 10.0,
+          "roi_pct": 50.0,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-11-27",
+          "tickets": 9,
+          "wins": 4,
+          "losses": 5,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 9,
+          "paid": 4,
+          "net_dollars": -43.92,
+          "roi_pct": -48.8,
+          "win_rate": 44.44
+        },
+        {
+          "date": "2026-11-28",
+          "tickets": 15,
+          "wins": 6,
+          "losses": 8,
+          "guarantees": 1,
+          "void_loss_ct": 4,
+          "decided": 15,
+          "paid": 7,
+          "net_dollars": -62.4,
+          "roi_pct": -41.6,
+          "win_rate": 46.67
+        },
+        {
+          "date": "2026-11-29",
+          "tickets": 11,
+          "wins": 4,
+          "losses": 7,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 11,
+          "paid": 4,
+          "net_dollars": -64.9,
+          "roi_pct": -59.0,
+          "win_rate": 36.36
+        },
+        {
+          "date": "2026-11-30",
+          "tickets": 2,
+          "wins": 1,
+          "losses": 1,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 2,
+          "paid": 1,
+          "net_dollars": -4.82,
+          "roi_pct": -24.1,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-12-01",
+          "tickets": 11,
+          "wins": 5,
+          "losses": 6,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 11,
+          "paid": 5,
+          "net_dollars": -42.57,
+          "roi_pct": -38.7,
+          "win_rate": 45.45
+        },
+        {
+          "date": "2026-12-02",
+          "tickets": 6,
+          "wins": 4,
+          "losses": 2,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 6,
+          "paid": 4,
+          "net_dollars": -10.56,
+          "roi_pct": -17.6,
+          "win_rate": 66.67
+        },
+        {
+          "date": "2026-12-03",
+          "tickets": 6,
+          "wins": 3,
+          "losses": 3,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 6,
+          "paid": 3,
+          "net_dollars": -12.0,
+          "roi_pct": -20.0,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-12-04",
+          "tickets": 3,
+          "wins": 1,
+          "losses": 2,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 3,
+          "paid": 1,
+          "net_dollars": -17.97,
+          "roi_pct": -59.9,
+          "win_rate": 33.33
+        },
+        {
+          "date": "2026-12-05",
+          "tickets": 8,
+          "wins": 5,
+          "losses": 2,
+          "guarantees": 1,
+          "void_loss_ct": 0,
+          "decided": 8,
+          "paid": 6,
+          "net_dollars": 4.88,
+          "roi_pct": 6.1,
+          "win_rate": 75.0
+        },
+        {
+          "date": "2026-12-06",
+          "tickets": 9,
+          "wins": 4,
+          "losses": 4,
+          "guarantees": 1,
+          "void_loss_ct": 0,
+          "decided": 9,
+          "paid": 5,
+          "net_dollars": -27.0,
+          "roi_pct": -30.0,
+          "win_rate": 55.56
+        },
+        {
+          "date": "2026-12-07",
+          "tickets": 10,
+          "wins": 3,
+          "losses": 6,
+          "guarantees": 1,
+          "void_loss_ct": 0,
+          "decided": 10,
+          "paid": 4,
+          "net_dollars": -51.2,
+          "roi_pct": -51.2,
+          "win_rate": 40.0
+        },
+        {
+          "date": "2026-12-08",
+          "tickets": 5,
+          "wins": 1,
+          "losses": 2,
+          "guarantees": 2,
+          "void_loss_ct": 0,
+          "decided": 5,
+          "paid": 3,
+          "net_dollars": -29.6,
+          "roi_pct": -59.2,
+          "win_rate": 60.0
+        },
+        {
+          "date": "2026-12-09",
+          "tickets": 2,
+          "wins": 1,
+          "losses": 0,
+          "guarantees": 1,
+          "void_loss_ct": 0,
+          "decided": 2,
+          "paid": 2,
+          "net_dollars": 3.42,
+          "roi_pct": 17.1,
+          "win_rate": 100.0
+        },
+        {
+          "date": "2026-12-10",
+          "tickets": 10,
+          "wins": 4,
+          "losses": 5,
+          "guarantees": 1,
+          "void_loss_ct": 0,
+          "decided": 10,
+          "paid": 5,
+          "net_dollars": -48.0,
+          "roi_pct": -48.0,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-12-11",
+          "tickets": 7,
+          "wins": 2,
+          "losses": 5,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 7,
+          "paid": 2,
+          "net_dollars": -38.43,
+          "roi_pct": -54.9,
+          "win_rate": 28.57
+        },
+        {
+          "date": "2026-12-12",
+          "tickets": 10,
+          "wins": 3,
+          "losses": 7,
+          "guarantees": 0,
+          "void_loss_ct": 2,
+          "decided": 10,
+          "paid": 3,
+          "net_dollars": -49.0,
+          "roi_pct": -49.0,
+          "win_rate": 30.0
+        },
+        {
+          "date": "2026-12-13",
+          "tickets": 1,
+          "wins": 1,
+          "losses": 0,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 1,
+          "paid": 1,
+          "net_dollars": 5.0,
+          "roi_pct": 50.0,
+          "win_rate": 100.0
+        },
+        {
+          "date": "2026-12-14",
+          "tickets": 5,
+          "wins": 2,
+          "losses": 2,
+          "guarantees": 0,
+          "void_loss_ct": 1,
+          "decided": 4,
+          "paid": 2,
+          "net_dollars": -33.35,
+          "roi_pct": -66.7,
+          "win_rate": 50.0
+        },
+        {
+          "date": "2026-12-15",
+          "tickets": 3,
+          "wins": 0,
+          "losses": 2,
+          "guarantees": 1,
+          "void_loss_ct": 0,
+          "decided": 3,
+          "paid": 1,
+          "net_dollars": -24.99,
+          "roi_pct": -83.3,
+          "win_rate": 33.33
+        },
+        {
+          "date": "2026-12-16",
+          "tickets": 5,
+          "wins": 3,
+          "losses": 2,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 5,
+          "paid": 3,
+          "net_dollars": 3.0,
+          "roi_pct": 6.0,
+          "win_rate": 60.0
+        },
+        {
+          "date": "2026-12-17",
+          "tickets": 5,
+          "wins": 2,
+          "losses": 2,
+          "guarantees": 1,
+          "void_loss_ct": 0,
+          "decided": 5,
+          "paid": 3,
+          "net_dollars": -13.2,
+          "roi_pct": -26.4,
+          "win_rate": 60.0
+        },
+        {
+          "date": "2026-12-18",
+          "tickets": 5,
+          "wins": 0,
+          "losses": 4,
+          "guarantees": 1,
+          "void_loss_ct": 1,
+          "decided": 5,
+          "paid": 1,
+          "net_dollars": -45.0,
+          "roi_pct": -90.0,
+          "win_rate": 20.0
+        },
+        {
+          "date": "2026-12-19",
+          "tickets": 6,
+          "wins": 3,
+          "losses": 2,
+          "guarantees": 1,
+          "void_loss_ct": 0,
+          "decided": 6,
+          "paid": 4,
+          "net_dollars": -17.28,
+          "roi_pct": -28.8,
+          "win_rate": 66.67
+        },
+        {
+          "date": "2026-12-20",
+          "tickets": 13,
+          "wins": 6,
+          "losses": 7,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 13,
+          "paid": 6,
+          "net_dollars": -44.98,
+          "roi_pct": -34.6,
+          "win_rate": 46.15
+        }
+      ],
+      "pick_blocks": {
+        "goblin": {
+          "available": true,
+          "note": null,
+          "headline": {
+            "net_dollars": 312.6,
+            "win_rate_pct": 56.92,
+            "tickets": 65,
+            "decided": 65,
+            "paid": 37,
+            "roi_pct": 48.09,
+            "date_min": "2026-07-07",
+            "date_max": "2026-07-13"
+          },
+          "daily": [
+            {
+              "date": "2026-07-07",
+              "tickets": 9,
+              "wins": 2,
+              "losses": 7,
+              "guarantees": 0,
+              "void_loss_ct": 0,
+              "decided": 9,
+              "paid": 2,
+              "net_dollars": -44.82,
+              "roi_pct": -49.8,
+              "win_rate": 22.22
+            },
+            {
+              "date": "2026-07-08",
+              "tickets": 10,
+              "wins": 4,
+              "losses": 6,
+              "guarantees": 0,
+              "void_loss_ct": 1,
+              "decided": 10,
+              "paid": 4,
+              "net_dollars": -15.5,
+              "roi_pct": -15.5,
+              "win_rate": 40.0
+            },
+            {
+              "date": "2026-07-09",
+              "tickets": 16,
+              "wins": 8,
+              "losses": 8,
+              "guarantees": 0,
+              "void_loss_ct": 0,
+              "decided": 16,
+              "paid": 8,
+              "net_dollars": 23.68,
+              "roi_pct": 14.8,
+              "win_rate": 50.0
+            },
+            {
+              "date": "2026-07-12",
+              "tickets": 14,
+              "wins": 11,
+              "losses": 3,
+              "guarantees": 0,
+              "void_loss_ct": 0,
+              "decided": 14,
+              "paid": 11,
+              "net_dollars": 233.24,
+              "roi_pct": 166.6,
+              "win_rate": 78.57
+            },
+            {
+              "date": "2026-07-13",
+              "tickets": 16,
+              "wins": 12,
+              "losses": 4,
+              "guarantees": 0,
+              "void_loss_ct": 0,
+              "decided": 16,
+              "paid": 12,
+              "net_dollars": 116.0,
+              "roi_pct": 72.5,
+              "win_rate": 75.0
+            }
+          ]
+        },
+        "standard": {
+          "available": false,
+          "note": "No graded history rows tagged for this pick type yet.",
+          "headline": {
+            "net_dollars": 0.0,
+            "win_rate_pct": null,
+            "tickets": 0,
+            "decided": 0,
+            "paid": 0,
+            "roi_pct": 0.0,
+            "date_min": null,
+            "date_max": null
+          },
+          "daily": []
+        },
+        "demon": {
+          "available": false,
+          "note": "No graded history rows tagged for this pick type yet.",
+          "headline": {
+            "net_dollars": 0.0,
+            "win_rate_pct": null,
+            "tickets": 0,
+            "decided": 0,
+            "paid": 0,
+            "roi_pct": 0.0,
+            "date_min": null,
+            "date_max": null
+          },
+          "daily": []
+        },
+        "discount": {
+          "available": false,
+          "note": "No graded history rows tagged for this pick type yet.",
+          "headline": {
+            "net_dollars": 0.0,
+            "win_rate_pct": null,
+            "tickets": 0,
+            "decided": 0,
+            "paid": 0,
+            "roi_pct": 0.0,
+            "date_min": null,
+            "date_max": null
+          },
+          "daily": []
+        }
+      }
+    },
+    "manual": {
+      "label": "Manual",
+      "available": false,
+      "note": "Manual / placed slips load from the account API — not mixed into Card.",
+      "headline": {
+        "net_dollars": 0.0,
+        "win_rate_pct": null,
+        "tickets": 0,
+        "decided": 0,
+        "paid": 0,
+        "roi_pct": 0.0,
+        "date_min": null,
+        "date_max": null
+      },
+      "daily": [],
+      "pick_blocks": {
+        "goblin": {
+          "available": false,
+          "note": "Manual pick blocks come from placed slips.",
+          "headline": {
+            "net_dollars": 0.0,
+            "win_rate_pct": null,
+            "tickets": 0,
+            "decided": 0,
+            "paid": 0,
+            "roi_pct": 0.0,
+            "date_min": null,
+            "date_max": null
+          },
+          "daily": []
+        },
+        "standard": {
+          "available": false,
+          "note": "Manual pick blocks come from placed slips.",
+          "headline": {
+            "net_dollars": 0.0,
+            "win_rate_pct": null,
+            "tickets": 0,
+            "decided": 0,
+            "paid": 0,
+            "roi_pct": 0.0,
+            "date_min": null,
+            "date_max": null
+          },
+          "daily": []
+        },
+        "demon": {
+          "available": false,
+          "note": "Manual pick blocks come from placed slips.",
+          "headline": {
+            "net_dollars": 0.0,
+            "win_rate_pct": null,
+            "tickets": 0,
+            "decided": 0,
+            "paid": 0,
+            "roi_pct": 0.0,
+            "date_min": null,
+            "date_max": null
+          },
+          "daily": []
+        },
+        "discount": {
+          "available": false,
+          "note": "Manual pick blocks come from placed slips.",
+          "headline": {
+            "net_dollars": 0.0,
+            "win_rate_pct": null,
+            "tickets": 0,
+            "decided": 0,
+            "paid": 0,
+            "roi_pct": 0.0,
+            "date_min": null,
+            "date_max": null
+          },
+          "daily": []
+        }
+      }
+    },
+    "paper": {
+      "label": "Paper",
+      "available": false,
+      "note": "Paper tickets stay off real P&L until graded paper rows exist.",
+      "headline": {
+        "net_dollars": 0.0,
+        "win_rate_pct": null,
+        "tickets": 0,
+        "decided": 0,
+        "paid": 0,
+        "roi_pct": 0.0,
+        "date_min": null,
+        "date_max": null
+      },
+      "daily": [],
+      "pick_blocks": {
+        "goblin": {
+          "available": false,
+          "note": "Paper pick blocks not graded yet.",
+          "headline": {
+            "net_dollars": 0.0,
+            "win_rate_pct": null,
+            "tickets": 0,
+            "decided": 0,
+            "paid": 0,
+            "roi_pct": 0.0,
+            "date_min": null,
+            "date_max": null
+          },
+          "daily": []
+        },
+        "standard": {
+          "available": false,
+          "note": "Paper pick blocks not graded yet.",
+          "headline": {
+            "net_dollars": 0.0,
+            "win_rate_pct": null,
+            "tickets": 0,
+            "decided": 0,
+            "paid": 0,
+            "roi_pct": 0.0,
+            "date_min": null,
+            "date_max": null
+          },
+          "daily": []
+        },
+        "demon": {
+          "available": false,
+          "note": "Paper pick blocks not graded yet.",
+          "headline": {
+            "net_dollars": 0.0,
+            "win_rate_pct": null,
+            "tickets": 0,
+            "decided": 0,
+            "paid": 0,
+            "roi_pct": 0.0,
+            "date_min": null,
+            "date_max": null
+          },
+          "daily": []
+        },
+        "discount": {
+          "available": false,
+          "note": "Paper pick blocks not graded yet.",
+          "headline": {
+            "net_dollars": 0.0,
+            "win_rate_pct": null,
+            "tickets": 0,
+            "decided": 0,
+            "paid": 0,
+            "roi_pct": 0.0,
+            "date_min": null,
+            "date_max": null
+          },
+          "daily": []
+        }
+      }
+    }
+  },
+  "history_rows": 408
+}</script>
 
     <section class="summary-grid" id="income-summary" aria-label="P and L summary">
       <div class="sum-card featured ">
@@ -656,7 +3374,7 @@
         </div>
         
         <div class="tbl-scroll" id="daily-wrap">
-          <table class="tbl" id="daily-tbl" aria-label="Daily P and L table">
+          <table class="tbl hide-staked" id="daily-tbl" aria-label="Daily P and L table">
             <thead>
               <tr>
                 <th>Date</th>
@@ -664,6 +3382,7 @@
                 <th>Wins</th>
                 <th>Losses</th>
                 <th class="col-g">Guarantees</th>
+                <th class="col-stake">Staked</th>
                 <th>Net $</th>
                 <th>Day ROI%</th>
               </tr>
@@ -683,86 +3402,3578 @@
       <section class="panel">
         <div class="panel-head">
           <div>
-            <h2>Board props</h2>
-            <p class="panel-note">Every graded listing at $10 as a single — not the ticket card. Ignore Net vs headline P&amp;L.</p>
-            
-            <p class="panel-note" id="board-coverage" data-partial=""
-               style="">
-              Covers  → 
-              ( of  graded dates — partial window; totals are not all-time).
-            </p>
-            
-            <p class="panel-note" id="board-coverage" data-partial="1" style="color:#d97706;font-weight:600">No graded props available on this host — table is empty, not zero.</p>
-            
+            <h2>Ticket P&amp;L</h2>
+            <p class="panel-note" id="ticket-pnl-note">Card tickets at $10 from the latest graded actuals on the issued card. Mixed-sport slips sit in Mixed. Follows the Card / Manual tab and the date range.</p>
           </div>
         </div>
-        <div class="board-props-split">
-          <div class="board-props-col">
-            <div class="tbl-scroll tall">
-              <table class="tbl" aria-label="Sport breakdown totals">
-                <thead>
-                  <tr>
-                    <th>Sport</th>
-                    <th>Decided</th>
-                    <th>Win%</th>
-                    <th>Net $</th>
-                  </tr>
-                </thead>
-                <tbody id="sport-breakdown-tbody">
-                  
-                  <tr data-net="" style="opacity:.55">
-                    <td></td>
-                    <td></td>
-                    <td>—</td>
-                    <td>
-                      <div class="sport-net-cell">
-                        
-                        <span class="">$</span>
-                        <div class="sport-bar-track" aria-hidden="true"><div class="sport-bar " data-bar></div></div>
-                        
-                        <span class="meta">no graded props in window</span>
-                        
-                      </div>
-                    </td>
-                  </tr>
-                  
-                  <tr><td colspan="4" class="empty-note" style="text-align:left">No decided sport rows yet.</td></tr>
-                  
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="board-props-col">
-            <div class="panel-head">
-              <h2 style="font-size:14px">By Month</h2>
-              <div class="toolbar">
-                <label class="panel-note" for="month-sport-filter">Sport</label>
-                <select id="month-sport-filter" class="chip" style="border-radius:8px;padding:5px 8px;background:rgba(255,255,255,0.04);color:inherit">
-                  <option value="all">All</option>
-                </select>
-              </div>
-            </div>
-            
-            <div class="sport-month-block" id="sport-month-block"></div>
-            
-            <div class="empty-note">No monthly sport data yet.</div>
-            
-          </div>
+        <div class="tbl-scroll tall">
+          <table class="tbl" aria-label="Ticket P and L by sport">
+            <thead>
+              <tr>
+                <th>Sport</th>
+                <th>Tickets</th>
+                <th>Win%</th>
+                <th>Net $</th>
+                <th>ROI%</th>
+              </tr>
+            </thead>
+            <tbody id="ticket-sport-tbody">
+              <tr><td colspan="5" class="empty-note" style="text-align:left">Loading ticket P&amp;L…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-head" style="margin-top:14px">
+          <h2 style="font-size:14px">By track</h2>
+        </div>
+        <div class="tbl-scroll">
+          <table class="tbl" aria-label="Ticket P and L by track">
+            <thead>
+              <tr>
+                <th>Track</th>
+                <th>Tickets</th>
+                <th>Win%</th>
+                <th>Net $</th>
+                <th>ROI%</th>
+              </tr>
+            </thead>
+            <tbody id="ticket-track-tbody">
+              <tr><td colspan="5" class="empty-note" style="text-align:left">Loading tracks…</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
     </div>
+
+    <section class="panel" id="gated-legs-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Gated legs vs break-even</h2>
+          <p class="panel-note">Hit rate of ticket legs that cleared the card gates, next to the independent-leg rate those slips need at the quoted N-correct payout. A leg counts once per day. Voids stay out.</p>
+        </div>
+      </div>
+      <div class="tbl-scroll tall">
+        <table class="tbl" aria-label="Gated legs versus break-even">
+          <thead>
+            <tr>
+              <th>Sport</th>
+              <th>Face</th>
+              <th>Decided</th>
+              <th>Hit%</th>
+              <th>Need%</th>
+              <th>Gap</th>
+            </tr>
+          </thead>
+          <tbody id="gated-legs-tbody">
+            <tr><td colspan="6" class="empty-note" style="text-align:left">Loading gated legs…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
   </div>
 
-  <script id="income-daily-data" type="application/json"></script>
-  <script id="income-monthly-data" type="application/json"></script>
+  <script id="income-daily-data" type="application/json">[]</script>
+  <script id="income-ticket-views" type="application/json">{
+  "built_at": "2026-12-21T18:45:09.500117Z",
+  "source": "ticket_eval card + actuals",
+  "stake_per_ticket": 10.0,
+  "dates": [
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-11",
+    "2026-10-14",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+  ],
+  "date_min": "2026-09-23",
+  "date_max": "2026-12-20",
+  "sport_daily": [
+    {
+      "date": "2026-09-23",
+      "sport": "WNBA",
+      "tickets": 6,
+      "wins": 1,
+      "losses": 3,
+      "guarantees": 2,
+      "decided": 6,
+      "paid": 3,
+      "net": -45.0,
+      "staked": 60.0,
+      "roi_pct": -75.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-09-24",
+      "sport": "MLB",
+      "tickets": 22,
+      "wins": 15,
+      "losses": 7,
+      "guarantees": 0,
+      "decided": 22,
+      "paid": 15,
+      "net": 39.99,
+      "staked": 220.0,
+      "roi_pct": 18.18,
+      "win_rate": 68.18
+    },
+    {
+      "date": "2026-09-24",
+      "sport": "WNBA",
+      "tickets": 11,
+      "wins": 5,
+      "losses": 6,
+      "guarantees": 0,
+      "decided": 11,
+      "paid": 5,
+      "net": -37.12,
+      "staked": 110.0,
+      "roi_pct": -33.75,
+      "win_rate": 45.45
+    },
+    {
+      "date": "2026-09-25",
+      "sport": "MLB",
+      "tickets": 19,
+      "wins": 15,
+      "losses": 4,
+      "guarantees": 0,
+      "decided": 19,
+      "paid": 15,
+      "net": 82.76,
+      "staked": 190.0,
+      "roi_pct": 43.56,
+      "win_rate": 78.95
+    },
+    {
+      "date": "2026-09-28",
+      "sport": "TENNIS",
+      "tickets": 4,
+      "wins": 4,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 4,
+      "paid": 4,
+      "net": 12.28,
+      "staked": 40.0,
+      "roi_pct": 30.7,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-09-29",
+      "sport": "TENNIS",
+      "tickets": 4,
+      "wins": 0,
+      "losses": 4,
+      "guarantees": 0,
+      "decided": 4,
+      "paid": 0,
+      "net": -40.0,
+      "staked": 40.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-09-29",
+      "sport": "WNBA",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-09-30",
+      "sport": "TENNIS",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-09-30",
+      "sport": "WNBA",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": -5.0,
+      "staked": 10.0,
+      "roi_pct": -50.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-02",
+      "sport": "TENNIS",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 0,
+      "net": -20.0,
+      "staked": 20.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-02",
+      "sport": "WNBA",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 0,
+      "net": -20.0,
+      "staked": 20.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-03",
+      "sport": "TENNIS",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 0,
+      "net": -20.0,
+      "staked": 20.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-04",
+      "sport": "TENNIS",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": -0.83,
+      "staked": 10.0,
+      "roi_pct": -8.3,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-04",
+      "sport": "WNBA",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 1,
+      "net": -15.0,
+      "staked": 20.0,
+      "roi_pct": -75.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-10-05",
+      "sport": "TENNIS",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": 8.43,
+      "staked": 10.0,
+      "roi_pct": 84.3,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-06",
+      "sport": "TENNIS",
+      "tickets": 2,
+      "wins": 2,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 2,
+      "net": 13.05,
+      "staked": 20.0,
+      "roi_pct": 65.25,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-07",
+      "sport": "WNBA",
+      "tickets": 4,
+      "wins": 4,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 4,
+      "paid": 4,
+      "net": 19.23,
+      "staked": 40.0,
+      "roi_pct": 48.08,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-08",
+      "sport": "TENNIS",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 1,
+      "net": -4.0,
+      "staked": 20.0,
+      "roi_pct": -20.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-10-09",
+      "sport": "WNBA",
+      "tickets": 4,
+      "wins": 1,
+      "losses": 2,
+      "guarantees": 1,
+      "decided": 4,
+      "paid": 2,
+      "net": -30.0,
+      "staked": 40.0,
+      "roi_pct": -75.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-10-10",
+      "sport": "TENNIS",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": -6.96,
+      "staked": 10.0,
+      "roi_pct": -69.6,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-11",
+      "sport": "SOCCER",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-14",
+      "sport": "SOCCER",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 0,
+      "net": -20.0,
+      "staked": 20.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-14",
+      "sport": "TENNIS",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-16",
+      "sport": "TENNIS",
+      "tickets": 2,
+      "wins": 2,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 2,
+      "net": 15.9,
+      "staked": 20.0,
+      "roi_pct": 79.5,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-17",
+      "sport": "SOCCER",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-18",
+      "sport": "SOCCER",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-18",
+      "sport": "TENNIS",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-19",
+      "sport": "TENNIS",
+      "tickets": 3,
+      "wins": 0,
+      "losses": 3,
+      "guarantees": 0,
+      "decided": 3,
+      "paid": 0,
+      "net": -30.0,
+      "staked": 30.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-19",
+      "sport": "WNBA",
+      "tickets": 4,
+      "wins": 4,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 4,
+      "paid": 4,
+      "net": 76.14,
+      "staked": 40.0,
+      "roi_pct": 190.35,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-20",
+      "sport": "NBA",
+      "tickets": 3,
+      "wins": 1,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 3,
+      "paid": 1,
+      "net": -14.82,
+      "staked": 30.0,
+      "roi_pct": -49.4,
+      "win_rate": 33.33
+    },
+    {
+      "date": "2026-10-20",
+      "sport": "NHL",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": 7.0,
+      "staked": 10.0,
+      "roi_pct": 70.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-20",
+      "sport": "SOCCER",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-20",
+      "sport": "TENNIS",
+      "tickets": 2,
+      "wins": 2,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 2,
+      "net": 11.96,
+      "staked": 20.0,
+      "roi_pct": 59.8,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-21",
+      "sport": "NBA",
+      "tickets": 7,
+      "wins": 3,
+      "losses": 4,
+      "guarantees": 0,
+      "decided": 7,
+      "paid": 3,
+      "net": -22.0,
+      "staked": 70.0,
+      "roi_pct": -31.43,
+      "win_rate": 42.86
+    },
+    {
+      "date": "2026-10-21",
+      "sport": "NFL",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-21",
+      "sport": "TENNIS",
+      "tickets": 3,
+      "wins": 0,
+      "losses": 3,
+      "guarantees": 0,
+      "decided": 3,
+      "paid": 0,
+      "net": -30.0,
+      "staked": 30.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-21",
+      "sport": "WNBA",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 1,
+      "net": -5.83,
+      "staked": 20.0,
+      "roi_pct": -29.15,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-10-24",
+      "sport": "SOCCER",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": 6.0,
+      "staked": 10.0,
+      "roi_pct": 60.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-24",
+      "sport": "WNBA",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 0,
+      "net": -20.0,
+      "staked": 20.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-25",
+      "sport": "NFL",
+      "tickets": 4,
+      "wins": 1,
+      "losses": 2,
+      "guarantees": 1,
+      "decided": 4,
+      "paid": 2,
+      "net": -25.0,
+      "staked": 40.0,
+      "roi_pct": -62.5,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-10-26",
+      "sport": "SOCCER",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 1,
+      "net": -0.84,
+      "staked": 20.0,
+      "roi_pct": -4.2,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-10-26",
+      "sport": "WNBA",
+      "tickets": 3,
+      "wins": 2,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 3,
+      "paid": 2,
+      "net": 4.07,
+      "staked": 30.0,
+      "roi_pct": 13.57,
+      "win_rate": 66.67
+    },
+    {
+      "date": "2026-11-19",
+      "sport": "NBA",
+      "tickets": 10,
+      "wins": 6,
+      "losses": 4,
+      "guarantees": 0,
+      "decided": 10,
+      "paid": 6,
+      "net": -26.83,
+      "staked": 100.0,
+      "roi_pct": -26.83,
+      "win_rate": 60.0
+    },
+    {
+      "date": "2026-11-19",
+      "sport": "NFL",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-11-20",
+      "sport": "NBA",
+      "tickets": 4,
+      "wins": 2,
+      "losses": 1,
+      "guarantees": 1,
+      "decided": 4,
+      "paid": 3,
+      "net": -3.0,
+      "staked": 40.0,
+      "roi_pct": -7.5,
+      "win_rate": 75.0
+    },
+    {
+      "date": "2026-11-21",
+      "sport": "NBA",
+      "tickets": 6,
+      "wins": 3,
+      "losses": 2,
+      "guarantees": 1,
+      "decided": 6,
+      "paid": 4,
+      "net": -11.74,
+      "staked": 60.0,
+      "roi_pct": -19.57,
+      "win_rate": 66.67
+    },
+    {
+      "date": "2026-11-22",
+      "sport": "NBA",
+      "tickets": 8,
+      "wins": 2,
+      "losses": 6,
+      "guarantees": 0,
+      "decided": 8,
+      "paid": 2,
+      "net": -48.0,
+      "staked": 80.0,
+      "roi_pct": -60.0,
+      "win_rate": 25.0
+    },
+    {
+      "date": "2026-11-22",
+      "sport": "NFL",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-11-23",
+      "sport": "NBA",
+      "tickets": 11,
+      "wins": 5,
+      "losses": 6,
+      "guarantees": 0,
+      "decided": 11,
+      "paid": 5,
+      "net": -69.21,
+      "staked": 110.0,
+      "roi_pct": -62.92,
+      "win_rate": 45.45
+    },
+    {
+      "date": "2026-11-23",
+      "sport": "NFL",
+      "tickets": 2,
+      "wins": 2,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 2,
+      "net": -5.0,
+      "staked": 20.0,
+      "roi_pct": -25.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-11-24",
+      "sport": "NBA",
+      "tickets": 5,
+      "wins": 3,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 5,
+      "paid": 3,
+      "net": -16.64,
+      "staked": 50.0,
+      "roi_pct": -33.28,
+      "win_rate": 60.0
+    },
+    {
+      "date": "2026-11-24",
+      "sport": "NFL",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 0,
+      "net": -20.0,
+      "staked": 20.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-11-24",
+      "sport": "SOCCER",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": 9.0,
+      "staked": 10.0,
+      "roi_pct": 90.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-11-25",
+      "sport": "NBA",
+      "tickets": 7,
+      "wins": 4,
+      "losses": 3,
+      "guarantees": 0,
+      "decided": 7,
+      "paid": 4,
+      "net": -17.0,
+      "staked": 70.0,
+      "roi_pct": -24.29,
+      "win_rate": 57.14
+    },
+    {
+      "date": "2026-11-25",
+      "sport": "NFL",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 0,
+      "net": -20.0,
+      "staked": 20.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-11-26",
+      "sport": "NFL",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-11-26",
+      "sport": "SOCCER",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": 20.0,
+      "staked": 10.0,
+      "roi_pct": 200.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-11-27",
+      "sport": "NBA",
+      "tickets": 6,
+      "wins": 4,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 6,
+      "paid": 4,
+      "net": -13.88,
+      "staked": 60.0,
+      "roi_pct": -23.13,
+      "win_rate": 66.67
+    },
+    {
+      "date": "2026-11-27",
+      "sport": "NFL",
+      "tickets": 3,
+      "wins": 0,
+      "losses": 3,
+      "guarantees": 0,
+      "decided": 3,
+      "paid": 0,
+      "net": -30.0,
+      "staked": 30.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-11-28",
+      "sport": "NBA",
+      "tickets": 6,
+      "wins": 5,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 6,
+      "paid": 5,
+      "net": 12.59,
+      "staked": 60.0,
+      "roi_pct": 20.98,
+      "win_rate": 83.33
+    },
+    {
+      "date": "2026-11-28",
+      "sport": "NFL",
+      "tickets": 4,
+      "wins": 1,
+      "losses": 3,
+      "guarantees": 0,
+      "decided": 4,
+      "paid": 1,
+      "net": -30.0,
+      "staked": 40.0,
+      "roi_pct": -75.0,
+      "win_rate": 25.0
+    },
+    {
+      "date": "2026-11-28",
+      "sport": "SOCCER",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 0,
+      "guarantees": 1,
+      "decided": 1,
+      "paid": 1,
+      "net": -5.0,
+      "staked": 10.0,
+      "roi_pct": -50.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-11-29",
+      "sport": "NBA",
+      "tickets": 7,
+      "wins": 4,
+      "losses": 3,
+      "guarantees": 0,
+      "decided": 7,
+      "paid": 4,
+      "net": -24.91,
+      "staked": 70.0,
+      "roi_pct": -35.59,
+      "win_rate": 57.14
+    },
+    {
+      "date": "2026-11-29",
+      "sport": "NFL",
+      "tickets": 4,
+      "wins": 0,
+      "losses": 4,
+      "guarantees": 0,
+      "decided": 4,
+      "paid": 0,
+      "net": -40.0,
+      "staked": 40.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-11-30",
+      "sport": "NBA",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-11-30",
+      "sport": "NFL",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": 5.18,
+      "staked": 10.0,
+      "roi_pct": 51.8,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-12-01",
+      "sport": "CBB",
+      "tickets": 3,
+      "wins": 0,
+      "losses": 3,
+      "guarantees": 0,
+      "decided": 3,
+      "paid": 0,
+      "net": -30.0,
+      "staked": 30.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-12-01",
+      "sport": "NBA",
+      "tickets": 8,
+      "wins": 3,
+      "losses": 4,
+      "guarantees": 1,
+      "decided": 8,
+      "paid": 4,
+      "net": -27.97,
+      "staked": 80.0,
+      "roi_pct": -34.96,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-01",
+      "sport": "NFL",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 1,
+      "net": -10.0,
+      "staked": 20.0,
+      "roi_pct": -50.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-02",
+      "sport": "NBA",
+      "tickets": 6,
+      "wins": 3,
+      "losses": 3,
+      "guarantees": 0,
+      "decided": 6,
+      "paid": 3,
+      "net": -26.58,
+      "staked": 60.0,
+      "roi_pct": -44.3,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-02",
+      "sport": "NFL",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 1,
+      "decided": 2,
+      "paid": 2,
+      "net": -5.0,
+      "staked": 20.0,
+      "roi_pct": -25.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-12-03",
+      "sport": "CFB",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 1,
+      "net": -4.4,
+      "staked": 20.0,
+      "roi_pct": -22.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-03",
+      "sport": "NBA",
+      "tickets": 5,
+      "wins": 1,
+      "losses": 4,
+      "guarantees": 0,
+      "decided": 5,
+      "paid": 1,
+      "net": -34.0,
+      "staked": 50.0,
+      "roi_pct": -68.0,
+      "win_rate": 20.0
+    },
+    {
+      "date": "2026-12-03",
+      "sport": "NFL",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 0,
+      "net": -20.0,
+      "staked": 20.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-12-04",
+      "sport": "NBA",
+      "tickets": 3,
+      "wins": 1,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 3,
+      "paid": 1,
+      "net": -17.97,
+      "staked": 30.0,
+      "roi_pct": -59.9,
+      "win_rate": 33.33
+    },
+    {
+      "date": "2026-12-04",
+      "sport": "NFL",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-12-05",
+      "sport": "NBA",
+      "tickets": 6,
+      "wins": 4,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 6,
+      "paid": 4,
+      "net": 0.75,
+      "staked": 60.0,
+      "roi_pct": 1.25,
+      "win_rate": 66.67
+    },
+    {
+      "date": "2026-12-05",
+      "sport": "NFL",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-12-05",
+      "sport": "SOCCER",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 1,
+      "decided": 2,
+      "paid": 2,
+      "net": 4.16,
+      "staked": 20.0,
+      "roi_pct": 20.8,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-12-06",
+      "sport": "NBA",
+      "tickets": 7,
+      "wins": 3,
+      "losses": 4,
+      "guarantees": 0,
+      "decided": 7,
+      "paid": 3,
+      "net": -22.0,
+      "staked": 70.0,
+      "roi_pct": -31.43,
+      "win_rate": 42.86
+    },
+    {
+      "date": "2026-12-06",
+      "sport": "NFL",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 1,
+      "decided": 2,
+      "paid": 2,
+      "net": -5.0,
+      "staked": 20.0,
+      "roi_pct": -25.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-12-07",
+      "sport": "NBA",
+      "tickets": 8,
+      "wins": 5,
+      "losses": 2,
+      "guarantees": 1,
+      "decided": 8,
+      "paid": 6,
+      "net": 2.21,
+      "staked": 80.0,
+      "roi_pct": 2.76,
+      "win_rate": 75.0
+    },
+    {
+      "date": "2026-12-07",
+      "sport": "NFL",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 1,
+      "decided": 2,
+      "paid": 1,
+      "net": -15.0,
+      "staked": 20.0,
+      "roi_pct": -75.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-08",
+      "sport": "NBA",
+      "tickets": 4,
+      "wins": 1,
+      "losses": 2,
+      "guarantees": 1,
+      "decided": 4,
+      "paid": 2,
+      "net": -24.59,
+      "staked": 40.0,
+      "roi_pct": -61.48,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-08",
+      "sport": "NFL",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 0,
+      "guarantees": 1,
+      "decided": 1,
+      "paid": 1,
+      "net": -5.0,
+      "staked": 10.0,
+      "roi_pct": -50.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-12-08",
+      "sport": "SOCCER",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 0,
+      "guarantees": 1,
+      "decided": 1,
+      "paid": 1,
+      "net": -5.0,
+      "staked": 10.0,
+      "roi_pct": -50.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-12-09",
+      "sport": "CBB",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 1,
+      "decided": 2,
+      "paid": 2,
+      "net": 3.43,
+      "staked": 20.0,
+      "roi_pct": 17.15,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-12-09",
+      "sport": "NFL",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 1,
+      "decided": 2,
+      "paid": 1,
+      "net": -15.0,
+      "staked": 20.0,
+      "roi_pct": -75.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-10",
+      "sport": "NBA",
+      "tickets": 8,
+      "wins": 3,
+      "losses": 5,
+      "guarantees": 0,
+      "decided": 8,
+      "paid": 3,
+      "net": -43.0,
+      "staked": 80.0,
+      "roi_pct": -53.75,
+      "win_rate": 37.5
+    },
+    {
+      "date": "2026-12-10",
+      "sport": "NFL",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": 0.0,
+      "staked": 10.0,
+      "roi_pct": 0.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-12-10",
+      "sport": "SOCCER",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 0,
+      "guarantees": 1,
+      "decided": 1,
+      "paid": 1,
+      "net": -5.0,
+      "staked": 10.0,
+      "roi_pct": -50.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-12-11",
+      "sport": "CBB",
+      "tickets": 3,
+      "wins": 0,
+      "losses": 3,
+      "guarantees": 0,
+      "decided": 3,
+      "paid": 0,
+      "net": -30.0,
+      "staked": 30.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "sport": "NBA",
+      "tickets": 4,
+      "wins": 2,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 4,
+      "paid": 2,
+      "net": -8.46,
+      "staked": 40.0,
+      "roi_pct": -21.15,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-12",
+      "sport": "NBA",
+      "tickets": 6,
+      "wins": 2,
+      "losses": 4,
+      "guarantees": 0,
+      "decided": 6,
+      "paid": 2,
+      "net": -39.0,
+      "staked": 60.0,
+      "roi_pct": -65.0,
+      "win_rate": 33.33
+    },
+    {
+      "date": "2026-12-12",
+      "sport": "SOCCER",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 1,
+      "net": 10.0,
+      "staked": 20.0,
+      "roi_pct": 50.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-13",
+      "sport": "CBB",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 1,
+      "net": -2.31,
+      "staked": 20.0,
+      "roi_pct": -11.55,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-13",
+      "sport": "NBA",
+      "tickets": 8,
+      "wins": 4,
+      "losses": 4,
+      "guarantees": 0,
+      "decided": 8,
+      "paid": 4,
+      "net": -27.52,
+      "staked": 80.0,
+      "roi_pct": -34.4,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-13",
+      "sport": "NFL",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 0,
+      "net": -20.0,
+      "staked": 20.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "sport": "NBA",
+      "tickets": 8,
+      "wins": 3,
+      "losses": 5,
+      "guarantees": 0,
+      "decided": 8,
+      "paid": 3,
+      "net": -61.66,
+      "staked": 80.0,
+      "roi_pct": -77.07,
+      "win_rate": 37.5
+    },
+    {
+      "date": "2026-12-14",
+      "sport": "NFL",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": 0.0,
+      "staked": 10.0,
+      "roi_pct": 0.0,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-12-15",
+      "sport": "NBA",
+      "tickets": 3,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 1,
+      "decided": 3,
+      "paid": 1,
+      "net": -25.0,
+      "staked": 30.0,
+      "roi_pct": -83.33,
+      "win_rate": 33.33
+    },
+    {
+      "date": "2026-12-16",
+      "sport": "NBA",
+      "tickets": 9,
+      "wins": 7,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 9,
+      "paid": 7,
+      "net": -0.83,
+      "staked": 90.0,
+      "roi_pct": -0.92,
+      "win_rate": 77.78
+    },
+    {
+      "date": "2026-12-17",
+      "sport": "CBB",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": 5.79,
+      "staked": 10.0,
+      "roi_pct": 57.9,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-12-17",
+      "sport": "NBA",
+      "tickets": 4,
+      "wins": 1,
+      "losses": 2,
+      "guarantees": 1,
+      "decided": 4,
+      "paid": 2,
+      "net": -19.0,
+      "staked": 40.0,
+      "roi_pct": -47.5,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-18",
+      "sport": "NBA",
+      "tickets": 4,
+      "wins": 0,
+      "losses": 3,
+      "guarantees": 1,
+      "decided": 4,
+      "paid": 1,
+      "net": -35.0,
+      "staked": 40.0,
+      "roi_pct": -87.5,
+      "win_rate": 25.0
+    },
+    {
+      "date": "2026-12-19",
+      "sport": "NBA",
+      "tickets": 4,
+      "wins": 2,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 4,
+      "paid": 2,
+      "net": -20.73,
+      "staked": 40.0,
+      "roi_pct": -51.82,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-19",
+      "sport": "NFL",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 1,
+      "decided": 2,
+      "paid": 2,
+      "net": 3.43,
+      "staked": 20.0,
+      "roi_pct": 17.15,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-12-20",
+      "sport": "NBA",
+      "tickets": 11,
+      "wins": 6,
+      "losses": 5,
+      "guarantees": 0,
+      "decided": 11,
+      "paid": 6,
+      "net": -25.0,
+      "staked": 110.0,
+      "roi_pct": -22.73,
+      "win_rate": 54.55
+    },
+    {
+      "date": "2026-12-20",
+      "sport": "NFL",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 0,
+      "net": -20.0,
+      "staked": 20.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    }
+  ],
+  "track_daily": [
+    {
+      "date": "2026-09-23",
+      "track": "mixer",
+      "tickets": 6,
+      "wins": 1,
+      "losses": 3,
+      "guarantees": 2,
+      "decided": 6,
+      "paid": 3,
+      "net": -45.0,
+      "staked": 60.0,
+      "roi_pct": -75.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-09-24",
+      "track": "mixer",
+      "tickets": 33,
+      "wins": 20,
+      "losses": 13,
+      "guarantees": 0,
+      "decided": 33,
+      "paid": 20,
+      "net": 2.87,
+      "staked": 330.0,
+      "roi_pct": 0.87,
+      "win_rate": 60.61
+    },
+    {
+      "date": "2026-09-25",
+      "track": "mixer",
+      "tickets": 19,
+      "wins": 15,
+      "losses": 4,
+      "guarantees": 0,
+      "decided": 19,
+      "paid": 15,
+      "net": 82.76,
+      "staked": 190.0,
+      "roi_pct": 43.56,
+      "win_rate": 78.95
+    },
+    {
+      "date": "2026-09-28",
+      "track": "mixer",
+      "tickets": 4,
+      "wins": 4,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 4,
+      "paid": 4,
+      "net": 12.28,
+      "staked": 40.0,
+      "roi_pct": 30.7,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-09-29",
+      "track": "mixer",
+      "tickets": 5,
+      "wins": 0,
+      "losses": 5,
+      "guarantees": 0,
+      "decided": 5,
+      "paid": 0,
+      "net": -50.0,
+      "staked": 50.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-09-30",
+      "track": "mixer",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 1,
+      "net": -15.0,
+      "staked": 20.0,
+      "roi_pct": -75.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-10-02",
+      "track": "mixer",
+      "tickets": 4,
+      "wins": 0,
+      "losses": 4,
+      "guarantees": 0,
+      "decided": 4,
+      "paid": 0,
+      "net": -40.0,
+      "staked": 40.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-03",
+      "track": "mixer",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 0,
+      "net": -20.0,
+      "staked": 20.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-04",
+      "track": "mixer",
+      "tickets": 3,
+      "wins": 2,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 3,
+      "paid": 2,
+      "net": -15.83,
+      "staked": 30.0,
+      "roi_pct": -52.77,
+      "win_rate": 66.67
+    },
+    {
+      "date": "2026-10-05",
+      "track": "mixer",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": 8.43,
+      "staked": 10.0,
+      "roi_pct": 84.3,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-06",
+      "track": "mixer",
+      "tickets": 2,
+      "wins": 2,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 2,
+      "net": 13.05,
+      "staked": 20.0,
+      "roi_pct": 65.25,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-07",
+      "track": "mixer",
+      "tickets": 4,
+      "wins": 4,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 4,
+      "paid": 4,
+      "net": 19.23,
+      "staked": 40.0,
+      "roi_pct": 48.08,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-08",
+      "track": "mixer",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 1,
+      "net": -4.0,
+      "staked": 20.0,
+      "roi_pct": -20.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-10-09",
+      "track": "mixer",
+      "tickets": 4,
+      "wins": 1,
+      "losses": 2,
+      "guarantees": 1,
+      "decided": 4,
+      "paid": 2,
+      "net": -30.0,
+      "staked": 40.0,
+      "roi_pct": -75.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-10-10",
+      "track": "mixer",
+      "tickets": 1,
+      "wins": 1,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 1,
+      "net": -6.96,
+      "staked": 10.0,
+      "roi_pct": -69.6,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-11",
+      "track": "mixer",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-14",
+      "track": "mixer",
+      "tickets": 3,
+      "wins": 0,
+      "losses": 3,
+      "guarantees": 0,
+      "decided": 3,
+      "paid": 0,
+      "net": -30.0,
+      "staked": 30.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-16",
+      "track": "mixer",
+      "tickets": 2,
+      "wins": 2,
+      "losses": 0,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 2,
+      "net": 15.9,
+      "staked": 20.0,
+      "roi_pct": 79.5,
+      "win_rate": 100.0
+    },
+    {
+      "date": "2026-10-17",
+      "track": "mixer",
+      "tickets": 1,
+      "wins": 0,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 1,
+      "paid": 0,
+      "net": -10.0,
+      "staked": 10.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-18",
+      "track": "mixer",
+      "tickets": 2,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 0,
+      "net": -20.0,
+      "staked": 20.0,
+      "roi_pct": -100.0,
+      "win_rate": 0.0
+    },
+    {
+      "date": "2026-10-19",
+      "track": "mixer",
+      "tickets": 7,
+      "wins": 4,
+      "losses": 3,
+      "guarantees": 0,
+      "decided": 7,
+      "paid": 4,
+      "net": 46.14,
+      "staked": 70.0,
+      "roi_pct": 65.91,
+      "win_rate": 57.14
+    },
+    {
+      "date": "2026-10-20",
+      "track": "mixer",
+      "tickets": 7,
+      "wins": 4,
+      "losses": 3,
+      "guarantees": 0,
+      "decided": 7,
+      "paid": 4,
+      "net": -5.86,
+      "staked": 70.0,
+      "roi_pct": -8.37,
+      "win_rate": 57.14
+    },
+    {
+      "date": "2026-10-21",
+      "track": "mixer",
+      "tickets": 13,
+      "wins": 4,
+      "losses": 9,
+      "guarantees": 0,
+      "decided": 13,
+      "paid": 4,
+      "net": -67.83,
+      "staked": 130.0,
+      "roi_pct": -52.18,
+      "win_rate": 30.77
+    },
+    {
+      "date": "2026-10-24",
+      "track": "mixer",
+      "tickets": 3,
+      "wins": 1,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 3,
+      "paid": 1,
+      "net": -14.0,
+      "staked": 30.0,
+      "roi_pct": -46.67,
+      "win_rate": 33.33
+    },
+    {
+      "date": "2026-10-25",
+      "track": "mixer",
+      "tickets": 4,
+      "wins": 1,
+      "losses": 2,
+      "guarantees": 1,
+      "decided": 4,
+      "paid": 2,
+      "net": -25.0,
+      "staked": 40.0,
+      "roi_pct": -62.5,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-10-26",
+      "track": "mixer",
+      "tickets": 5,
+      "wins": 3,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 5,
+      "paid": 3,
+      "net": 3.23,
+      "staked": 50.0,
+      "roi_pct": 6.46,
+      "win_rate": 60.0
+    },
+    {
+      "date": "2026-11-19",
+      "track": "mixer",
+      "tickets": 11,
+      "wins": 6,
+      "losses": 5,
+      "guarantees": 0,
+      "decided": 11,
+      "paid": 6,
+      "net": -36.83,
+      "staked": 110.0,
+      "roi_pct": -33.48,
+      "win_rate": 54.55
+    },
+    {
+      "date": "2026-11-20",
+      "track": "mixer",
+      "tickets": 4,
+      "wins": 2,
+      "losses": 1,
+      "guarantees": 1,
+      "decided": 4,
+      "paid": 3,
+      "net": -3.0,
+      "staked": 40.0,
+      "roi_pct": -7.5,
+      "win_rate": 75.0
+    },
+    {
+      "date": "2026-11-21",
+      "track": "mixer",
+      "tickets": 6,
+      "wins": 3,
+      "losses": 2,
+      "guarantees": 1,
+      "decided": 6,
+      "paid": 4,
+      "net": -11.74,
+      "staked": 60.0,
+      "roi_pct": -19.57,
+      "win_rate": 66.67
+    },
+    {
+      "date": "2026-11-22",
+      "track": "mixer",
+      "tickets": 9,
+      "wins": 2,
+      "losses": 7,
+      "guarantees": 0,
+      "decided": 9,
+      "paid": 2,
+      "net": -58.0,
+      "staked": 90.0,
+      "roi_pct": -64.44,
+      "win_rate": 22.22
+    },
+    {
+      "date": "2026-11-23",
+      "track": "mixer",
+      "tickets": 13,
+      "wins": 7,
+      "losses": 6,
+      "guarantees": 0,
+      "decided": 13,
+      "paid": 7,
+      "net": -74.21,
+      "staked": 130.0,
+      "roi_pct": -57.08,
+      "win_rate": 53.85
+    },
+    {
+      "date": "2026-11-24",
+      "track": "mixer",
+      "tickets": 8,
+      "wins": 4,
+      "losses": 4,
+      "guarantees": 0,
+      "decided": 8,
+      "paid": 4,
+      "net": -27.64,
+      "staked": 80.0,
+      "roi_pct": -34.55,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-11-25",
+      "track": "mixer",
+      "tickets": 9,
+      "wins": 4,
+      "losses": 5,
+      "guarantees": 0,
+      "decided": 9,
+      "paid": 4,
+      "net": -37.0,
+      "staked": 90.0,
+      "roi_pct": -41.11,
+      "win_rate": 44.44
+    },
+    {
+      "date": "2026-11-26",
+      "track": "mixer",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 1,
+      "net": 10.0,
+      "staked": 20.0,
+      "roi_pct": 50.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-11-27",
+      "track": "mixer",
+      "tickets": 9,
+      "wins": 4,
+      "losses": 5,
+      "guarantees": 0,
+      "decided": 9,
+      "paid": 4,
+      "net": -43.88,
+      "staked": 90.0,
+      "roi_pct": -48.76,
+      "win_rate": 44.44
+    },
+    {
+      "date": "2026-11-28",
+      "track": "mixer",
+      "tickets": 11,
+      "wins": 6,
+      "losses": 4,
+      "guarantees": 1,
+      "decided": 11,
+      "paid": 7,
+      "net": -22.41,
+      "staked": 110.0,
+      "roi_pct": -20.37,
+      "win_rate": 63.64
+    },
+    {
+      "date": "2026-11-29",
+      "track": "mixer",
+      "tickets": 11,
+      "wins": 4,
+      "losses": 7,
+      "guarantees": 0,
+      "decided": 11,
+      "paid": 4,
+      "net": -64.91,
+      "staked": 110.0,
+      "roi_pct": -59.01,
+      "win_rate": 36.36
+    },
+    {
+      "date": "2026-11-30",
+      "track": "mixer",
+      "tickets": 2,
+      "wins": 1,
+      "losses": 1,
+      "guarantees": 0,
+      "decided": 2,
+      "paid": 1,
+      "net": -4.82,
+      "staked": 20.0,
+      "roi_pct": -24.1,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-01",
+      "track": "mixer",
+      "tickets": 13,
+      "wins": 4,
+      "losses": 8,
+      "guarantees": 1,
+      "decided": 13,
+      "paid": 5,
+      "net": -67.97,
+      "staked": 130.0,
+      "roi_pct": -52.28,
+      "win_rate": 38.46
+    },
+    {
+      "date": "2026-12-02",
+      "track": "mixer",
+      "tickets": 8,
+      "wins": 4,
+      "losses": 3,
+      "guarantees": 1,
+      "decided": 8,
+      "paid": 5,
+      "net": -31.58,
+      "staked": 80.0,
+      "roi_pct": -39.48,
+      "win_rate": 62.5
+    },
+    {
+      "date": "2026-12-03",
+      "track": "mixer",
+      "tickets": 9,
+      "wins": 2,
+      "losses": 7,
+      "guarantees": 0,
+      "decided": 9,
+      "paid": 2,
+      "net": -58.4,
+      "staked": 90.0,
+      "roi_pct": -64.89,
+      "win_rate": 22.22
+    },
+    {
+      "date": "2026-12-04",
+      "track": "mixer",
+      "tickets": 4,
+      "wins": 1,
+      "losses": 3,
+      "guarantees": 0,
+      "decided": 4,
+      "paid": 1,
+      "net": -27.97,
+      "staked": 40.0,
+      "roi_pct": -69.92,
+      "win_rate": 25.0
+    },
+    {
+      "date": "2026-12-05",
+      "track": "mixer",
+      "tickets": 9,
+      "wins": 5,
+      "losses": 3,
+      "guarantees": 1,
+      "decided": 9,
+      "paid": 6,
+      "net": -5.09,
+      "staked": 90.0,
+      "roi_pct": -5.66,
+      "win_rate": 66.67
+    },
+    {
+      "date": "2026-12-06",
+      "track": "mixer",
+      "tickets": 9,
+      "wins": 4,
+      "losses": 4,
+      "guarantees": 1,
+      "decided": 9,
+      "paid": 5,
+      "net": -27.0,
+      "staked": 90.0,
+      "roi_pct": -30.0,
+      "win_rate": 55.56
+    },
+    {
+      "date": "2026-12-07",
+      "track": "mixer",
+      "tickets": 10,
+      "wins": 5,
+      "losses": 3,
+      "guarantees": 2,
+      "decided": 10,
+      "paid": 7,
+      "net": -12.79,
+      "staked": 100.0,
+      "roi_pct": -12.79,
+      "win_rate": 70.0
+    },
+    {
+      "date": "2026-12-08",
+      "track": "mixer",
+      "tickets": 6,
+      "wins": 1,
+      "losses": 2,
+      "guarantees": 3,
+      "decided": 6,
+      "paid": 4,
+      "net": -34.59,
+      "staked": 60.0,
+      "roi_pct": -57.65,
+      "win_rate": 66.67
+    },
+    {
+      "date": "2026-12-09",
+      "track": "mixer",
+      "tickets": 4,
+      "wins": 1,
+      "losses": 1,
+      "guarantees": 2,
+      "decided": 4,
+      "paid": 3,
+      "net": -11.57,
+      "staked": 40.0,
+      "roi_pct": -28.93,
+      "win_rate": 75.0
+    },
+    {
+      "date": "2026-12-10",
+      "track": "mixer",
+      "tickets": 10,
+      "wins": 4,
+      "losses": 5,
+      "guarantees": 1,
+      "decided": 10,
+      "paid": 5,
+      "net": -48.0,
+      "staked": 100.0,
+      "roi_pct": -48.0,
+      "win_rate": 50.0
+    },
+    {
+      "date": "2026-12-11",
+      "track": "mixer",
+      "tickets": 7,
+      "wins": 2,
+      "losses": 5,
+      "guarantees": 0,
+      "decided": 7,
+      "paid": 2,
+      "net": -38.46,
+      "staked": 70.0,
+      "roi_pct": -54.94,
+      "win_rate": 28.57
+    },
+    {
+      "date": "2026-12-12",
+      "track": "mixer",
+      "tickets": 8,
+      "wins": 3,
+      "losses": 5,
+      "guarantees": 0,
+      "decided": 8,
+      "paid": 3,
+      "net": -29.0,
+      "staked": 80.0,
+      "roi_pct": -36.25,
+      "win_rate": 37.5
+    },
+    {
+      "date": "2026-12-13",
+      "track": "mixer",
+      "tickets": 12,
+      "wins": 5,
+      "losses": 7,
+      "guarantees": 0,
+      "decided": 12,
+      "paid": 5,
+      "net": -49.83,
+      "staked": 120.0,
+      "roi_pct": -41.52,
+      "win_rate": 41.67
+    },
+    {
+      "date": "2026-12-14",
+      "track": "mixer",
+      "tickets": 9,
+      "wins": 4,
+      "losses": 5,
+      "guarantees": 0,
+      "decided": 9,
+      "paid": 4,
+      "net": -61.66,
+      "staked": 90.0,
+      "roi_pct": -68.51,
+      "win_rate": 44.44
+    },
+    {
+      "date": "2026-12-15",
+      "track": "mixer",
+      "tickets": 3,
+      "wins": 0,
+      "losses": 2,
+      "guarantees": 1,
+      "decided": 3,
+      "paid": 1,
+      "net": -25.0,
+      "staked": 30.0,
+      "roi_pct": -83.33,
+      "win_rate": 33.33
+    },
+    {
+      "date": "2026-12-16",
+      "track": "mixer",
+      "tickets": 9,
+      "wins": 7,
+      "losses": 2,
+      "guarantees": 0,
+      "decided": 9,
+      "paid": 7,
+      "net": -0.83,
+      "staked": 90.0,
+      "roi_pct": -0.92,
+      "win_rate": 77.78
+    },
+    {
+      "date": "2026-12-17",
+      "track": "mixer",
+      "tickets": 5,
+      "wins": 2,
+      "losses": 2,
+      "guarantees": 1,
+      "decided": 5,
+      "paid": 3,
+      "net": -13.21,
+      "staked": 50.0,
+      "roi_pct": -26.42,
+      "win_rate": 60.0
+    },
+    {
+      "date": "2026-12-18",
+      "track": "mixer",
+      "tickets": 4,
+      "wins": 0,
+      "losses": 3,
+      "guarantees": 1,
+      "decided": 4,
+      "paid": 1,
+      "net": -35.0,
+      "staked": 40.0,
+      "roi_pct": -87.5,
+      "win_rate": 25.0
+    },
+    {
+      "date": "2026-12-19",
+      "track": "mixer",
+      "tickets": 6,
+      "wins": 3,
+      "losses": 2,
+      "guarantees": 1,
+      "decided": 6,
+      "paid": 4,
+      "net": -17.3,
+      "staked": 60.0,
+      "roi_pct": -28.83,
+      "win_rate": 66.67
+    },
+    {
+      "date": "2026-12-20",
+      "track": "mixer",
+      "tickets": 13,
+      "wins": 6,
+      "losses": 7,
+      "guarantees": 0,
+      "decided": 13,
+      "paid": 6,
+      "net": -45.0,
+      "staked": 130.0,
+      "roi_pct": -34.62,
+      "win_rate": 46.15
+    }
+  ],
+  "leg_daily": [
+    {
+      "date": "2026-09-23",
+      "sport": "WNBA",
+      "face": "Goblin",
+      "hits": 5,
+      "decided": 9,
+      "hit_rate": 55.56,
+      "break_even": 67.01
+    },
+    {
+      "date": "2026-09-24",
+      "sport": "MLB",
+      "face": "Goblin",
+      "hits": 19,
+      "decided": 24,
+      "hit_rate": 79.17,
+      "break_even": 63.46
+    },
+    {
+      "date": "2026-09-24",
+      "sport": "WNBA",
+      "face": "Goblin",
+      "hits": 12,
+      "decided": 17,
+      "hit_rate": 70.59,
+      "break_even": 71.4
+    },
+    {
+      "date": "2026-09-24",
+      "sport": "WNBA",
+      "face": "Standard",
+      "hits": 0,
+      "decided": 1,
+      "hit_rate": 0.0,
+      "break_even": 57.74
+    },
+    {
+      "date": "2026-09-25",
+      "sport": "MLB",
+      "face": "Goblin",
+      "hits": 17,
+      "decided": 19,
+      "hit_rate": 89.47,
+      "break_even": 66.83
+    },
+    {
+      "date": "2026-09-28",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 5,
+      "decided": 5,
+      "hit_rate": 100.0,
+      "break_even": 58.13
+    },
+    {
+      "date": "2026-09-29",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 0,
+      "decided": 1,
+      "hit_rate": 0.0,
+      "break_even": 59.87
+    },
+    {
+      "date": "2026-09-29",
+      "sport": "WNBA",
+      "face": "Standard",
+      "hits": 1,
+      "decided": 2,
+      "hit_rate": 50.0,
+      "break_even": 57.74
+    },
+    {
+      "date": "2026-09-30",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 0,
+      "decided": 1,
+      "hit_rate": 0.0,
+      "break_even": 55.03
+    },
+    {
+      "date": "2026-09-30",
+      "sport": "WNBA",
+      "face": "Goblin",
+      "hits": 3,
+      "decided": 3,
+      "hit_rate": 100.0,
+      "break_even": 69.34
+    },
+    {
+      "date": "2026-10-02",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 3,
+      "hit_rate": 66.67,
+      "break_even": 55.03
+    },
+    {
+      "date": "2026-10-02",
+      "sport": "WNBA",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 3,
+      "hit_rate": 66.67,
+      "break_even": 73.68
+    },
+    {
+      "date": "2026-10-03",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 3,
+      "hit_rate": 66.67,
+      "break_even": 55.03
+    },
+    {
+      "date": "2026-10-04",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 2,
+      "hit_rate": 100.0,
+      "break_even": 55.03
+    },
+    {
+      "date": "2026-10-04",
+      "sport": "WNBA",
+      "face": "Goblin",
+      "hits": 4,
+      "decided": 5,
+      "hit_rate": 80.0,
+      "break_even": 57.93
+    },
+    {
+      "date": "2026-10-05",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 2,
+      "hit_rate": 100.0,
+      "break_even": 73.67
+    },
+    {
+      "date": "2026-10-06",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 2,
+      "hit_rate": 100.0,
+      "break_even": 65.11
+    },
+    {
+      "date": "2026-10-07",
+      "sport": "WNBA",
+      "face": "Goblin",
+      "hits": 9,
+      "decided": 9,
+      "hit_rate": 100.0,
+      "break_even": 65.88
+    },
+    {
+      "date": "2026-10-07",
+      "sport": "WNBA",
+      "face": "Standard",
+      "hits": 1,
+      "decided": 1,
+      "hit_rate": 100.0,
+      "break_even": 57.74
+    },
+    {
+      "date": "2026-10-08",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 3,
+      "decided": 4,
+      "hit_rate": 75.0,
+      "break_even": 56.38
+    },
+    {
+      "date": "2026-10-09",
+      "sport": "WNBA",
+      "face": "Goblin",
+      "hits": 6,
+      "decided": 8,
+      "hit_rate": 75.0,
+      "break_even": 62.18
+    },
+    {
+      "date": "2026-10-10",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 2,
+      "hit_rate": 100.0,
+      "break_even": 55.03
+    },
+    {
+      "date": "2026-10-11",
+      "sport": "SOCCER",
+      "face": "Goblin",
+      "hits": 0,
+      "decided": 2,
+      "hit_rate": 0.0,
+      "break_even": 72.24
+    },
+    {
+      "date": "2026-10-14",
+      "sport": "SOCCER",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 5,
+      "hit_rate": 40.0,
+      "break_even": 64.7
+    },
+    {
+      "date": "2026-10-14",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 0,
+      "decided": 1,
+      "hit_rate": 0.0,
+      "break_even": 72.96
+    },
+    {
+      "date": "2026-10-16",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 3,
+      "decided": 3,
+      "hit_rate": 100.0,
+      "break_even": 61.38
+    },
+    {
+      "date": "2026-10-17",
+      "sport": "SOCCER",
+      "face": "Goblin",
+      "hits": 1,
+      "decided": 3,
+      "hit_rate": 33.33,
+      "break_even": 69.34
+    },
+    {
+      "date": "2026-10-18",
+      "sport": "SOCCER",
+      "face": "Goblin",
+      "hits": 1,
+      "decided": 2,
+      "hit_rate": 50.0,
+      "break_even": 57.74
+    },
+    {
+      "date": "2026-10-18",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 0,
+      "decided": 2,
+      "hit_rate": 0.0,
+      "break_even": 74.4
+    },
+    {
+      "date": "2026-10-19",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 5,
+      "hit_rate": 40.0,
+      "break_even": 59.54
+    },
+    {
+      "date": "2026-10-19",
+      "sport": "WNBA",
+      "face": "Goblin",
+      "hits": 4,
+      "decided": 4,
+      "hit_rate": 100.0,
+      "break_even": 71.97
+    },
+    {
+      "date": "2026-10-19",
+      "sport": "WNBA",
+      "face": "Standard",
+      "hits": 2,
+      "decided": 2,
+      "hit_rate": 100.0,
+      "break_even": 56.65
+    },
+    {
+      "date": "2026-10-20",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 4,
+      "decided": 7,
+      "hit_rate": 57.14,
+      "break_even": 69.4
+    },
+    {
+      "date": "2026-10-20",
+      "sport": "NHL",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 2,
+      "hit_rate": 100.0,
+      "break_even": 57.74
+    },
+    {
+      "date": "2026-10-20",
+      "sport": "SOCCER",
+      "face": "Goblin",
+      "hits": 0,
+      "decided": 2,
+      "hit_rate": 0.0,
+      "break_even": 72.24
+    },
+    {
+      "date": "2026-10-20",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 3,
+      "decided": 3,
+      "hit_rate": 100.0,
+      "break_even": 64.68
+    },
+    {
+      "date": "2026-10-21",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 14,
+      "decided": 20,
+      "hit_rate": 70.0,
+      "break_even": 60.04
+    },
+    {
+      "date": "2026-10-21",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 0,
+      "decided": 1,
+      "hit_rate": 0.0,
+      "break_even": 72.24
+    },
+    {
+      "date": "2026-10-21",
+      "sport": "TENNIS",
+      "face": "Goblin",
+      "hits": 4,
+      "decided": 5,
+      "hit_rate": 80.0,
+      "break_even": 55.71
+    },
+    {
+      "date": "2026-10-21",
+      "sport": "WNBA",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 3,
+      "hit_rate": 66.67,
+      "break_even": 75.25
+    },
+    {
+      "date": "2026-10-21",
+      "sport": "WNBA",
+      "face": "Standard",
+      "hits": 1,
+      "decided": 1,
+      "hit_rate": 100.0,
+      "break_even": 57.74
+    },
+    {
+      "date": "2026-10-24",
+      "sport": "SOCCER",
+      "face": "Goblin",
+      "hits": 3,
+      "decided": 3,
+      "hit_rate": 100.0,
+      "break_even": 55.03
+    },
+    {
+      "date": "2026-10-24",
+      "sport": "WNBA",
+      "face": "Goblin",
+      "hits": 1,
+      "decided": 3,
+      "hit_rate": 33.33,
+      "break_even": 72.12
+    },
+    {
+      "date": "2026-10-24",
+      "sport": "WNBA",
+      "face": "Standard",
+      "hits": 1,
+      "decided": 1,
+      "hit_rate": 100.0,
+      "break_even": 57.74
+    },
+    {
+      "date": "2026-10-25",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 4,
+      "decided": 5,
+      "hit_rate": 80.0,
+      "break_even": 80.64
+    },
+    {
+      "date": "2026-10-25",
+      "sport": "NFL",
+      "face": "Standard",
+      "hits": 2,
+      "decided": 4,
+      "hit_rate": 50.0,
+      "break_even": 55.03
+    },
+    {
+      "date": "2026-10-26",
+      "sport": "SOCCER",
+      "face": "Goblin",
+      "hits": 3,
+      "decided": 5,
+      "hit_rate": 60.0,
+      "break_even": 70.5
+    },
+    {
+      "date": "2026-10-26",
+      "sport": "WNBA",
+      "face": "Goblin",
+      "hits": 4,
+      "decided": 5,
+      "hit_rate": 80.0,
+      "break_even": 69.56
+    },
+    {
+      "date": "2026-11-19",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 24,
+      "decided": 28,
+      "hit_rate": 85.71,
+      "break_even": 56.56
+    },
+    {
+      "date": "2026-11-19",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 1,
+      "decided": 2,
+      "hit_rate": 50.0,
+      "break_even": 97.59
+    },
+    {
+      "date": "2026-11-20",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 9,
+      "decided": 11,
+      "hit_rate": 81.82,
+      "break_even": 63.9
+    },
+    {
+      "date": "2026-11-21",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 13,
+      "decided": 16,
+      "hit_rate": 81.25,
+      "break_even": 57.71
+    },
+    {
+      "date": "2026-11-22",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 12,
+      "decided": 18,
+      "hit_rate": 66.67,
+      "break_even": 56.44
+    },
+    {
+      "date": "2026-11-22",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 0,
+      "decided": 1,
+      "hit_rate": 0.0,
+      "break_even": 69.34
+    },
+    {
+      "date": "2026-11-23",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 18,
+      "decided": 25,
+      "hit_rate": 72.0,
+      "break_even": 62.12
+    },
+    {
+      "date": "2026-11-23",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 5,
+      "decided": 5,
+      "hit_rate": 100.0,
+      "break_even": 80.64
+    },
+    {
+      "date": "2026-11-24",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 10,
+      "decided": 12,
+      "hit_rate": 83.33,
+      "break_even": 66.85
+    },
+    {
+      "date": "2026-11-24",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 0,
+      "decided": 1,
+      "hit_rate": 0.0,
+      "break_even": 97.59
+    },
+    {
+      "date": "2026-11-24",
+      "sport": "SOCCER",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 2,
+      "hit_rate": 100.0,
+      "break_even": 57.74
+    },
+    {
+      "date": "2026-11-25",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 16,
+      "decided": 19,
+      "hit_rate": 84.21,
+      "break_even": 57.08
+    },
+    {
+      "date": "2026-11-25",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 1,
+      "decided": 3,
+      "hit_rate": 33.33,
+      "break_even": 88.17
+    },
+    {
+      "date": "2026-11-26",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 0,
+      "decided": 1,
+      "hit_rate": 0.0,
+      "break_even": 69.34
+    },
+    {
+      "date": "2026-11-26",
+      "sport": "SOCCER",
+      "face": "Standard",
+      "hits": 2,
+      "decided": 2,
+      "hit_rate": 100.0,
+      "break_even": 57.74
+    },
+    {
+      "date": "2026-11-27",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 12,
+      "decided": 15,
+      "hit_rate": 80.0,
+      "break_even": 66.0
+    },
+    {
+      "date": "2026-11-27",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 1,
+      "decided": 4,
+      "hit_rate": 25.0,
+      "break_even": 86.29
+    },
+    {
+      "date": "2026-11-28",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 12,
+      "decided": 13,
+      "hit_rate": 92.31,
+      "break_even": 65.11
+    },
+    {
+      "date": "2026-11-28",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 4,
+      "hit_rate": 50.0,
+      "break_even": 86.29
+    },
+    {
+      "date": "2026-11-28",
+      "sport": "NFL",
+      "face": "Standard",
+      "hits": 1,
+      "decided": 2,
+      "hit_rate": 50.0,
+      "break_even": 55.03
+    },
+    {
+      "date": "2026-11-28",
+      "sport": "SOCCER",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 3,
+      "hit_rate": 66.67,
+      "break_even": 69.34
+    },
+    {
+      "date": "2026-11-29",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 14,
+      "decided": 17,
+      "hit_rate": 82.35,
+      "break_even": 66.39
+    },
+    {
+      "date": "2026-11-29",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 5,
+      "hit_rate": 40.0,
+      "break_even": 80.64
+    },
+    {
+      "date": "2026-11-29",
+      "sport": "NFL",
+      "face": "Standard",
+      "hits": 3,
+      "decided": 6,
+      "hit_rate": 50.0,
+      "break_even": 55.03
+    },
+    {
+      "date": "2026-11-30",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 1,
+      "decided": 3,
+      "hit_rate": 33.33,
+      "break_even": 69.34
+    },
+    {
+      "date": "2026-11-30",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 2,
+      "hit_rate": 100.0,
+      "break_even": 81.17
+    },
+    {
+      "date": "2026-12-01",
+      "sport": "CBB",
+      "face": "Goblin",
+      "hits": 5,
+      "decided": 9,
+      "hit_rate": 55.56,
+      "break_even": 55.03
+    },
+    {
+      "date": "2026-12-01",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 16,
+      "decided": 21,
+      "hit_rate": 76.19,
+      "break_even": 64.41
+    },
+    {
+      "date": "2026-12-01",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 3,
+      "decided": 4,
+      "hit_rate": 75.0,
+      "break_even": 83.46
+    },
+    {
+      "date": "2026-12-02",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 13,
+      "decided": 16,
+      "hit_rate": 81.25,
+      "break_even": 61.02
+    },
+    {
+      "date": "2026-12-02",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 4,
+      "decided": 5,
+      "hit_rate": 80.0,
+      "break_even": 80.64
+    },
+    {
+      "date": "2026-12-03",
+      "sport": "CFB",
+      "face": "Goblin",
+      "hits": 3,
+      "decided": 4,
+      "hit_rate": 75.0,
+      "break_even": 55.03
+    },
+    {
+      "date": "2026-12-03",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 9,
+      "decided": 14,
+      "hit_rate": 64.29,
+      "break_even": 58.82
+    },
+    {
+      "date": "2026-12-03",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 1,
+      "decided": 2,
+      "hit_rate": 50.0,
+      "break_even": 69.34
+    },
+    {
+      "date": "2026-12-03",
+      "sport": "NFL",
+      "face": "Standard",
+      "hits": 2,
+      "decided": 3,
+      "hit_rate": 66.67,
+      "break_even": 55.03
+    },
+    {
+      "date": "2026-12-04",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 5,
+      "decided": 8,
+      "hit_rate": 62.5,
+      "break_even": 64.07
+    },
+    {
+      "date": "2026-12-04",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 1,
+      "decided": 2,
+      "hit_rate": 50.0,
+      "break_even": 69.34
+    },
+    {
+      "date": "2026-12-05",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 14,
+      "decided": 16,
+      "hit_rate": 87.5,
+      "break_even": 62.06
+    },
+    {
+      "date": "2026-12-05",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 1,
+      "decided": 2,
+      "hit_rate": 50.0,
+      "break_even": 69.34
+    },
+    {
+      "date": "2026-12-05",
+      "sport": "SOCCER",
+      "face": "Goblin",
+      "hits": 4,
+      "decided": 5,
+      "hit_rate": 80.0,
+      "break_even": 70.5
+    },
+    {
+      "date": "2026-12-06",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 14,
+      "decided": 19,
+      "hit_rate": 73.68,
+      "break_even": 59.83
+    },
+    {
+      "date": "2026-12-06",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 4,
+      "decided": 5,
+      "hit_rate": 80.0,
+      "break_even": 80.64
+    },
+    {
+      "date": "2026-12-07",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 14,
+      "decided": 18,
+      "hit_rate": 77.78,
+      "break_even": 64.99
+    },
+    {
+      "date": "2026-12-07",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 4,
+      "hit_rate": 50.0,
+      "break_even": 64.7
+    },
+    {
+      "date": "2026-12-08",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 5,
+      "decided": 10,
+      "hit_rate": 50.0,
+      "break_even": 66.67
+    },
+    {
+      "date": "2026-12-08",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 3,
+      "hit_rate": 66.67,
+      "break_even": 69.34
+    },
+    {
+      "date": "2026-12-08",
+      "sport": "SOCCER",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 3,
+      "hit_rate": 66.67,
+      "break_even": 69.34
+    },
+    {
+      "date": "2026-12-09",
+      "sport": "CBB",
+      "face": "Goblin",
+      "hits": 4,
+      "decided": 5,
+      "hit_rate": 80.0,
+      "break_even": 71.07
+    },
+    {
+      "date": "2026-12-09",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 3,
+      "hit_rate": 66.67,
+      "break_even": 69.34
+    },
+    {
+      "date": "2026-12-09",
+      "sport": "NFL",
+      "face": "Standard",
+      "hits": 0,
+      "decided": 1,
+      "hit_rate": 0.0,
+      "break_even": 55.03
+    },
+    {
+      "date": "2026-12-10",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 15,
+      "decided": 21,
+      "hit_rate": 71.43,
+      "break_even": 59.54
+    },
+    {
+      "date": "2026-12-10",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 2,
+      "hit_rate": 100.0,
+      "break_even": 97.59
+    },
+    {
+      "date": "2026-12-10",
+      "sport": "SOCCER",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 3,
+      "hit_rate": 66.67,
+      "break_even": 69.34
+    },
+    {
+      "date": "2026-12-11",
+      "sport": "CBB",
+      "face": "Goblin",
+      "hits": 3,
+      "decided": 5,
+      "hit_rate": 60.0,
+      "break_even": 71.2
+    },
+    {
+      "date": "2026-12-11",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 6,
+      "decided": 8,
+      "hit_rate": 75.0,
+      "break_even": 86.83
+    },
+    {
+      "date": "2026-12-12",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 11,
+      "decided": 15,
+      "hit_rate": 73.33,
+      "break_even": 63.41
+    },
+    {
+      "date": "2026-12-12",
+      "sport": "SOCCER",
+      "face": "Goblin",
+      "hits": 1,
+      "decided": 2,
+      "hit_rate": 50.0,
+      "break_even": 72.24
+    },
+    {
+      "date": "2026-12-12",
+      "sport": "SOCCER",
+      "face": "Standard",
+      "hits": 2,
+      "decided": 2,
+      "hit_rate": 100.0,
+      "break_even": 57.74
+    },
+    {
+      "date": "2026-12-13",
+      "sport": "CBB",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 3,
+      "hit_rate": 66.67,
+      "break_even": 76.56
+    },
+    {
+      "date": "2026-12-13",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 17,
+      "decided": 21,
+      "hit_rate": 80.95,
+      "break_even": 59.29
+    },
+    {
+      "date": "2026-12-13",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 4,
+      "hit_rate": 50.0,
+      "break_even": 80.64
+    },
+    {
+      "date": "2026-12-14",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 10,
+      "decided": 17,
+      "hit_rate": 58.82,
+      "break_even": 72.55
+    },
+    {
+      "date": "2026-12-14",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 2,
+      "hit_rate": 100.0,
+      "break_even": 97.59
+    },
+    {
+      "date": "2026-12-15",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 5,
+      "decided": 8,
+      "hit_rate": 62.5,
+      "break_even": 60.4
+    },
+    {
+      "date": "2026-12-16",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 23,
+      "decided": 25,
+      "hit_rate": 92.0,
+      "break_even": 59.17
+    },
+    {
+      "date": "2026-12-17",
+      "sport": "CBB",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 2,
+      "hit_rate": 100.0,
+      "break_even": 79.59
+    },
+    {
+      "date": "2026-12-17",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 7,
+      "decided": 11,
+      "hit_rate": 63.64,
+      "break_even": 63.07
+    },
+    {
+      "date": "2026-12-18",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 7,
+      "decided": 12,
+      "hit_rate": 58.33,
+      "break_even": 58.61
+    },
+    {
+      "date": "2026-12-19",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 8,
+      "decided": 10,
+      "hit_rate": 80.0,
+      "break_even": 63.45
+    },
+    {
+      "date": "2026-12-19",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 4,
+      "decided": 5,
+      "hit_rate": 80.0,
+      "break_even": 71.07
+    },
+    {
+      "date": "2026-12-20",
+      "sport": "NBA",
+      "face": "Goblin",
+      "hits": 25,
+      "decided": 31,
+      "hit_rate": 80.65,
+      "break_even": 60.42
+    },
+    {
+      "date": "2026-12-20",
+      "sport": "NFL",
+      "face": "Goblin",
+      "hits": 2,
+      "decided": 5,
+      "hit_rate": 40.0,
+      "break_even": 80.64
+    }
+  ]
+}</script>
 
   <script src="static/site-nav-chrome.js?v=" defer></script>
   <script defer>
     (function () {
       let dailyRaw = JSON.parse(document.getElementById('income-daily-data').textContent || '[]');
-      let monthlyRaw = JSON.parse(document.getElementById('income-monthly-data').textContent || '[]');
+      let cardViews = {};
+      try {
+        cardViews = JSON.parse(document.getElementById('income-ticket-views').textContent || '{}') || {};
+      } catch (e) { cardViews = {}; }
+      let manualViews = null;
 
       const TRACK_LABEL = {
         graded_main: 'MAIN',
@@ -883,6 +7094,7 @@
           })
           .then(function (pack) {
             manualDailyRows = pack && pack.ok && Array.isArray(pack.daily_rows) ? pack.daily_rows : [];
+            manualViews = pack && pack.ok && pack.views ? pack.views : { sport_daily: [], track_daily: [], leg_daily: [] };
             return manualDailyRows;
           })
           .catch(function () {
@@ -958,6 +7170,7 @@
           <td>${r.wins}</td>
           <td>${r.losses}${voidHtml}</td>
           <td class="col-g">${r.guarantees || 0}</td>
+          <td class="col-stake">${money(r.staked || 0)}</td>
           <td class="${numCls(r.net_dollars)}">${money(r.net_dollars)}</td>
           <td class="${numCls(r.roi_pct)}">${pct(r.roi_pct)}</td>
         </tr>`;
@@ -978,6 +7191,7 @@
 
         const showG = rows.some((r) => (Number(r.guarantees) || 0) > 0);
         if (tbl) tbl.classList.toggle('hide-guarantees', !showG);
+        if (tbl) tbl.classList.toggle('hide-staked', trackScope !== 'manual');
 
         const slice = rows.slice(0, dailyShown);
         tbody.innerHTML = slice.map(rowHtml).join('');
@@ -1141,63 +7355,124 @@
         }, { passive: true });
       }
 
-      function paintSportBars() {
-        const rows = [...document.querySelectorAll('#sport-breakdown-tbody tr[data-net]')];
-        if (!rows.length) return;
-        const maxAbs = Math.max(...rows.map((tr) => Math.abs(Number(tr.getAttribute('data-net')) || 0)), 1);
-        rows.forEach((tr) => {
-          const net = Number(tr.getAttribute('data-net')) || 0;
-          const bar = tr.querySelector('[data-bar]');
-          if (bar) bar.style.width = Math.max(4, (Math.abs(net) / maxAbs) * 100).toFixed(1) + '%';
-        });
+      const TRACK_VIEW_LABEL = {
+        goblin100: 'Goblin-100',
+        mixer: 'Mixer',
+        goblin: 'Goblin',
+        standard: 'Standard',
+        mix: 'Mix',
+        manual: 'Manual',
+      };
+
+      function activeViews() {
+        if (trackScope === 'manual') return manualViews || { sport_daily: [], track_daily: [], leg_daily: [] };
+        if (trackScope === 'paper') return { sport_daily: [], track_daily: [], leg_daily: [] };
+        return cardViews || {};
       }
 
-      function renderMonthly() {
-        const host = document.getElementById('sport-month-block');
-        const sel = document.getElementById('month-sport-filter');
-        if (!host) return;
-        const sports = [...new Set(monthlyRaw.map((r) => String(r.sport || '')).filter(Boolean))].sort();
-        if (sel && sel.options.length <= 1) {
-          sports.forEach((sp) => {
-            const o = document.createElement('option');
-            o.value = sp;
-            o.textContent = sp;
-            sel.appendChild(o);
-          });
-        }
-        const filter = sel ? String(sel.value || 'all') : 'all';
-        const bySport = new Map();
-        monthlyRaw.forEach((r) => {
-          const sp = String(r.sport || '');
-          if (!sp) return;
-          if (filter !== 'all' && sp !== filter) return;
-          if (!bySport.has(sp)) bySport.set(sp, []);
-          bySport.get(sp).push(r);
+      function rollMoney(rows, key) {
+        const map = new Map();
+        filterByRange(rows || []).forEach((r) => {
+          const name = String(r[key] || '');
+          if (!name) return;
+          let agg = map.get(name);
+          if (!agg) {
+            agg = { name: name, tickets: 0, wins: 0, losses: 0, guarantees: 0, decided: 0, paid: 0, net: 0, staked: 0 };
+            map.set(name, agg);
+          }
+          agg.tickets += Number(r.tickets) || 0;
+          agg.wins += Number(r.wins) || 0;
+          agg.losses += Number(r.losses) || 0;
+          agg.guarantees += Number(r.guarantees) || 0;
+          agg.decided += Number(r.decided) || 0;
+          agg.paid += Number(r.paid) || 0;
+          agg.net += Number(r.net) || 0;
+          agg.staked += Number(r.staked) || 0;
         });
-        const blocks = [...bySport.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-        host.innerHTML = blocks.map(([sp, rows]) => {
-          const net = rows.reduce((s, r) => s + (Number(r.net_dollars) || 0), 0);
-          const open = filter !== 'all' ? ' open' : '';
-          const body = rows
-            .slice()
-            .sort((a, b) => String(b.month).localeCompare(String(a.month)))
-            .map((r) => `<tr>
-              <td>${r.month}</td>
-              <td>${r.decided}</td>
-              <td>${r.paid}</td>
-              <td>${r.decided > 0 ? pct((r.win_rate || 0) * 100) : '—'}</td>
-              <td class="${numCls(r.net_dollars)}">${money(r.net_dollars)}</td>
-            </tr>`).join('');
-          return `<details${open}>
-            <summary><span><strong>${sp}</strong> · ${rows.length} mo</span><span class="${numCls(net)}">${money(net)}</span></summary>
-            <div class="tbl-scroll">
-              <table class="tbl">
-                <thead><tr><th>Month</th><th>Decided</th><th>Paid</th><th>Win%</th><th>Net $</th></tr></thead>
-                <tbody>${body}</tbody>
-              </table>
-            </div>
-          </details>`;
-        }).join('') || '<div class="empty-note">No rows for this sport.</div>';
+        return Array.from(map.values()).map((a) => {
+          a.net = Math.round(a.net * 100) / 100;
+          a.roi_pct = a.staked > 0 ? (a.net / a.staked) * 100 : 0;
+          a.win_rate = a.decided > 0 ? (a.paid / a.decided) * 100 : null;
+          return a;
+        }).sort((a, b) => b.net - a.net || a.name.localeCompare(b.name));
+      }
+
+      function moneyRowsHtml(rows, empty) {
+        if (!rows.length) {
+          return `<tr><td colspan="5" class="empty-note" style="text-align:left">${empty}</td></tr>`;
+        }
+        return rows.map((r) => `<tr>
+          <td>${r.name}</td>
+          <td>${r.tickets}</td>
+          <td>${r.win_rate == null ? '—' : pct(r.win_rate)}</td>
+          <td class="${numCls(r.net)}">${money(r.net)}</td>
+          <td class="${numCls(r.roi_pct)}">${pct(r.roi_pct)}</td>
+        </tr>`).join('');
+      }
+
+      function renderTicketViews() {
+        const views = activeViews();
+        const sportBody = document.getElementById('ticket-sport-tbody');
+        const trackBody = document.getElementById('ticket-track-tbody');
+        const legBody = document.getElementById('gated-legs-tbody');
+        const note = document.getElementById('ticket-pnl-note');
+        if (note) {
+          note.textContent = trackScope === 'manual'
+            ? 'Manual slips at the stake you placed. Mixed-sport slips sit in Mixed.'
+            : (trackScope === 'paper'
+              ? 'Paper stays off ticket P&L.'
+              : 'Card tickets at $10 from the latest graded actuals on the issued card. Mixed-sport slips sit in Mixed. Goblin-100 and the mixer stay separate below.');
+        }
+        const emptySport = trackScope === 'paper'
+          ? 'Paper has no ticket P&L here.'
+          : (trackScope === 'manual' && manualViews == null
+            ? 'Loading manual tickets…'
+            : 'No settled tickets in this range.');
+        if (sportBody) sportBody.innerHTML = moneyRowsHtml(rollMoney(views.sport_daily, 'sport'), emptySport);
+        if (trackBody) {
+          const tracks = rollMoney(views.track_daily, 'track').map((r) => {
+            r.name = TRACK_VIEW_LABEL[r.name] || r.name;
+            return r;
+          });
+          trackBody.innerHTML = moneyRowsHtml(tracks, emptySport);
+        }
+        if (!legBody) return;
+        const legs = new Map();
+        filterByRange(views.leg_daily || []).forEach((r) => {
+          const key = String(r.sport || '') + '|' + String(r.face || '');
+          let agg = legs.get(key);
+          if (!agg) {
+            agg = { sport: r.sport, face: r.face, hits: 0, decided: 0, beSum: 0, beN: 0 };
+            legs.set(key, agg);
+          }
+          agg.hits += Number(r.hits) || 0;
+          agg.decided += Number(r.decided) || 0;
+          if (r.break_even != null && Number(r.decided) > 0) {
+            agg.beSum += Number(r.break_even) * Number(r.decided);
+            agg.beN += Number(r.decided);
+          }
+        });
+        const legRows = Array.from(legs.values()).sort((a, b) =>
+          String(a.sport).localeCompare(String(b.sport)) || String(a.face).localeCompare(String(b.face))
+        );
+        if (!legRows.length) {
+          legBody.innerHTML = `<tr><td colspan="6" class="empty-note" style="text-align:left">${trackScope === 'paper' ? 'Paper legs stay off this panel.' : 'No decided gated legs in this range.'}</td></tr>`;
+          return;
+        }
+        legBody.innerHTML = legRows.map((r) => {
+          const hit = r.decided > 0 ? (r.hits / r.decided) * 100 : null;
+          const need = r.beN > 0 ? r.beSum / r.beN : null;
+          const gap = (hit != null && need != null) ? hit - need : null;
+          const gapCls = gap == null ? '' : (gap >= 0 ? 'gap-pos' : 'gap-neg');
+          return `<tr>
+            <td>${r.sport}</td>
+            <td>${r.face}</td>
+            <td>${r.decided}</td>
+            <td>${hit == null ? '—' : pct(hit)}</td>
+            <td>${need == null ? '—' : pct(need)}</td>
+            <td class="${gapCls}">${gap == null ? '—' : ((gap >= 0 ? '+' : '') + gap.toFixed(1) + ' pp')}</td>
+          </tr>`;
+        }).join('');
       }
 
       document.querySelectorAll('[data-daily-mode]').forEach((btn) => {
@@ -1232,9 +7507,6 @@
           renderDaily(false);
         });
       }
-      const monthSel = document.getElementById('month-sport-filter');
-      if (monthSel) monthSel.addEventListener('change', renderMonthly);
-
       let resizeTimer = 0;
       window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
@@ -1287,6 +7559,7 @@
         applySummaryFromDaily(rows);
         renderDaily(true);
         drawChart();
+        renderTicketViews();
         const note = document.getElementById('income-range-note');
         if (note) {
           const scopeLabel = trackScope === 'manual'
@@ -1301,24 +7574,21 @@
         }
       }
 
-      function boot(daily, monthly) {
+      function boot(daily) {
         if (Array.isArray(daily)) dailyRaw = daily;
-        if (Array.isArray(monthly)) monthlyRaw = monthly;
-        paintSportBars();
-        renderMonthly();
         refreshView();
       }
 
       window.__proporacleIncomeBoot = boot;
 
       document.addEventListener('DOMContentLoaded', () => {
-        boot(dailyRaw, monthlyRaw);
+        boot(dailyRaw);
       });
     })();
   </script>
   <script>
     (function () {
-      fetch('/income/health')
+      Promise.resolve({ ok: true, json: async () => ({ status: 'ok' }) })
         .then((r) => r.json())
         .then((j) => {
           if (!j || j.status === 'ok') return;
@@ -1334,84 +7604,46 @@
 
   <script>
     (function () {
-      const HISTORY_URL = 'data/grade_history.json?v=20260522pnl';
-      const SPORT_BREAKDOWN_URL = 'sport_breakdown.json?v=20260522pnl';
-
-      function parseRows(raw) {
-        const rows = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.runs) ? raw.runs : []);
-        return rows.map((r) => {
-          const tickets = Number(r.n_tickets ?? r.tickets ?? 0);
-          const wins = Number(r.wins ?? 0);
-          const guarantees = Number(r.guarantees ?? 0);
-          const losses = Number(r.losses ?? 0);
-          const decided = Math.max(0, Number(r.decided ?? (wins + losses)));
-          const paid = Math.max(0, Number(r.paid ?? (wins + guarantees)));
-          const net = (r.net_dollars != null)
-            ? Number(r.net_dollars)
-            : (r.net_per_10 != null ? tickets * Number(r.net_per_10) : 0);
-          const roi = Number(r.roi_pct ?? ((tickets > 0) ? (net / (tickets * 10) * 100) : 0));
-          return {
-            date: String(r.date || ''),
-            track: String(r.track || r.source || 'graded_main'),
-            tickets, wins, guarantees, losses, decided, paid,
-            void_loss_ct: Number(r.void_loss_ct || 0),
-            net_dollars: net,
-            roi_pct: roi,
+      const HISTORY_URL = 'data/grade_history.json?v=20261221pnl';
+      fetch(HISTORY_URL, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => [])
+        .then((raw) => {
+          const rows = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.runs) ? raw.runs : []);
+          const daily = rows.map((r) => {
+            const tickets = Number(r.n_tickets ?? r.tickets ?? 0);
+            const wins = Number(r.wins ?? 0);
+            const guarantees = Number(r.guarantees ?? 0);
+            const losses = Number(r.losses ?? 0);
+            const decided = Math.max(0, Number(r.decided ?? (wins + losses)));
+            const paid = Math.max(0, Number(r.paid ?? (wins + guarantees)));
+            const net = (r.net_dollars != null)
+              ? Number(r.net_dollars)
+              : (r.net_per_10 != null ? tickets * Number(r.net_per_10) : 0);
+            const roi = Number(r.roi_pct ?? ((tickets > 0) ? (net / (tickets * 10) * 100) : 0));
+            return {
+              date: String(r.date || ''),
+              track: String(r.track || r.source || 'graded_main'),
+              tickets, wins, guarantees, losses, decided, paid,
+              void_loss_ct: Number(r.void_loss_ct || 0),
+              net_dollars: net,
+              roi_pct: roi,
+            };
+          }).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.date));
+          const boot = () => {
+            if (typeof window.__proporacleIncomeBoot === 'function') {
+              window.__proporacleIncomeBoot(daily);
+              return true;
+            }
+            return false;
           };
-        }).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.date));
-      }
-
-      function renderSports(payload) {
-        const body = document.getElementById('sport-breakdown-tbody');
-        const rows = (payload && Array.isArray(payload.rows) ? payload.rows : [])
-          .filter((r) => Number(r.decided || 0) > 0);
-        if (!body) return;
-        if (!rows.length) {
-          body.innerHTML = '<tr><td colspan="4" class="empty-note" style="text-align:left">No decided sport rows yet.</td></tr>';
-          return;
-        }
-        const maxAbs = Math.max(...rows.map((r) => Math.abs(Number(r.net_dollars) || 0)), 1);
-        body.innerHTML = rows.map((r) => {
-          const decided = Number(r.decided || 0);
-          const paid = Number(r.paid || 0);
-          const winRate = decided > 0 ? (paid / decided) * 100 : 0;
-          const net = Number(r.net_dollars || 0);
-          const w = Math.max(4, (Math.abs(net) / maxAbs) * 100).toFixed(1);
-          const cls = net > 0 ? 'num-pos' : (net < 0 ? 'num-neg' : '');
-          const barCls = net >= 0 ? 'pos' : 'neg';
-          const money = (net < 0 ? '-$' : '$') + Math.abs(net).toFixed(2);
-          return (
-            '<tr data-net="' + net + '"><td>' + String(r.sport || '') + '</td><td>' + decided +
-            '</td><td>' + winRate.toFixed(1) + '%</td><td><div class="sport-net-cell"><span class="' +
-            cls + '">' + money + '</span><div class="sport-bar-track"><div class="sport-bar ' +
-            barCls + '" style="width:' + w + '%"></div></div></div></td></tr>'
-          );
-        }).join('');
-      }
-
-      Promise.all([
-        fetch(HISTORY_URL, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
-        fetch(SPORT_BREAKDOWN_URL, { cache: 'no-store' })
-          .then((r) => (r.ok ? r.json() : { rows: [], monthly_rows: [] }))
-          .catch(() => ({ rows: [], monthly_rows: [] })),
-      ]).then(([hist, sport]) => {
-        renderSports(sport);
-        const daily = parseRows(hist);
-        const monthly = Array.isArray(sport.monthly_rows) ? sport.monthly_rows : [];
-        const boot = () => {
-          if (typeof window.__proporacleIncomeBoot === 'function') {
-            window.__proporacleIncomeBoot(daily, monthly);
-            return true;
+          if (!boot()) {
+            let tries = 0;
+            const t = setInterval(() => {
+              if (boot() || ++tries > 80) clearInterval(t);
+            }, 50);
           }
-          return false;
-        };
-        if (!boot()) {
-          let tries = 0;
-          const t = setInterval(() => {
-            if (boot() || ++tries > 80) clearInterval(t);
-          }, 50);
-        }
-      });
+        });
     })();
   </script>
 

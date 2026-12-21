@@ -75,6 +75,19 @@ def test_flex_partial_cash():
     assert cash["net"] == -10.0
 
 
+def test_manual_result_settles_off_board_leg():
+    snap = snapshot_from_ticket(_power_ticket(), group_name="Power 3", stake=20)
+    snap["legs"][2]["manual_result"] = "HIT"
+    grades = {
+        ("a", "points", "10.50", "OVER"): "HIT",
+        ("b", "points", "8.50", "OVER"): "HIT",
+    }
+    win = settle_snapshot(snap, fingerprint="x", slate_date="2026-12-19", stake=20, grades=grades)
+    assert win["result"] == "WIN"
+    assert win["legs"][2] == "HIT"
+    assert win["picks"][2]["manual_result"] == "HIT"
+
+
 def test_pending_and_summary():
     snap = snapshot_from_ticket(_power_ticket(), group_name="Power 3", stake=20)
     pending = settle_snapshot(snap, fingerprint="x", slate_date="2026-08-28", stake=20, grades={})

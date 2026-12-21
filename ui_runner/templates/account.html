@@ -58,6 +58,13 @@
   }
   .acct-dir.is-under { border-color: rgba(255,192,107,.4); }
   .acct-dir.is-over { border-color: rgba(57,255,110,.35); }
+  .acct-leg-fix { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .acct-mark {
+    font: inherit; font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+    padding: 4px 7px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.14); background: transparent; color: inherit;
+  }
+  .acct-mark.is-on { border-color: rgba(212,175,55,.55); color: #d4af37; }
   .acct-mini { font: inherit; font-size: 10px; letter-spacing: .06em; text-transform: uppercase;
     padding: 5px 9px; border-radius: 999px; cursor: pointer;
     border: 1px solid rgba(200,255,0,.3); background: rgba(200,255,0,.1); color: var(--accent, #c8ff00); }
@@ -106,7 +113,7 @@
   </div>
   <div class="acct-card">
     <h2>Your tickets</h2>
-    <p class="acct-note">P&amp;L for slips you mark <strong>Placed</strong> on /tickets, or build with <strong>+</strong> on Home cards / slate. Pending: type PrizePicks <strong>N-correct / To Win</strong> (ignore 1st place) and tap a name to flip Over/Under. Net fills after grades.</p>
+    <p class="acct-note">P&amp;L for slips you mark <strong>Placed</strong> on /tickets, or build with <strong>+</strong> on Home cards / slate. Pending: type PrizePicks <strong>N-correct / To Win</strong> (ignore 1st place), tap a name to flip Over/Under, and mark Hit or Miss when a leg was never on our board. Net fills after grades.</p>
     {% set pnl = pnl or {} %}
     <div class="acct-pnl-grid">
       <div class="acct-stat {% if (pnl.net or 0) > 0 %}pos{% elif (pnl.net or 0) < 0 %}neg{% endif %}">
@@ -142,7 +149,12 @@
             <div class="acct-fix">
               <div class="acct-fix-legs">
                 {% for p in r.picks or [] %}
-                <button type="button" class="acct-dir {% if p.direction == 'UNDER' %}is-under{% else %}is-over{% endif %}" data-i="{{ loop.index0 }}">{{ p.player }} {{ p.direction }}</button>
+                <div class="acct-leg-fix">
+                  <button type="button" class="acct-dir {% if p.direction == 'UNDER' %}is-under{% else %}is-over{% endif %}" data-i="{{ loop.index0 }}">{{ p.player }} {{ p.direction }}</button>
+                  <button type="button" class="acct-mark {% if p.manual_result == 'HIT' %}is-on{% endif %}" data-i="{{ loop.index0 }}" data-mark="HIT">Hit</button>
+                  <button type="button" class="acct-mark {% if p.manual_result == 'MISS' %}is-on{% endif %}" data-i="{{ loop.index0 }}" data-mark="MISS">Miss</button>
+                  <button type="button" class="acct-mark {% if p.manual_result == 'VOID' %}is-on{% endif %}" data-i="{{ loop.index0 }}" data-mark="VOID">Void</button>
+                </div>
                 {% endfor %}
               </div>
               <script type="application/json" class="acct-picks-json">{{ r.picks|tojson }}</script>
@@ -297,6 +309,20 @@
         dirBtn.textContent = picks[i].player + " " + picks[i].direction;
         dirBtn.classList.toggle("is-under", picks[i].direction === "UNDER");
         dirBtn.classList.toggle("is-over", picks[i].direction === "OVER");
+        return;
+      }
+      var markBtn = ev.target.closest(".acct-mark");
+      if (markBtn) {
+        var markPicks = picksFrom(row);
+        var mi = Number(markBtn.getAttribute("data-i"));
+        var mark = String(markBtn.getAttribute("data-mark") || "").toUpperCase();
+        if (!markPicks[mi] || !mark) return;
+        markPicks[mi].manual_result = markPicks[mi].manual_result === mark ? "" : mark;
+        var markJson = row.querySelector(".acct-picks-json");
+        if (markJson) markJson.textContent = JSON.stringify(markPicks);
+        row.querySelectorAll('.acct-mark[data-i="' + mi + '"]').forEach(function (btn) {
+          btn.classList.toggle("is-on", btn.getAttribute("data-mark") === markPicks[mi].manual_result);
+        });
         return;
       }
       var save = ev.target.closest(".acct-save-fix");

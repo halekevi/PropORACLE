@@ -43,14 +43,26 @@ content = re.sub(
     r"\1[]\2",
     content,
 )
+views_path = ROOT / "data" / "income_ticket_views.json"
+if not views_path.is_file():
+    views_path = ROOT / "ui_runner" / "templates" / "income_ticket_views.json"
+views_text = "{}"
+if views_path.is_file():
+    views_text = views_path.read_text(encoding="utf-8").strip() or "{}"
 content = re.sub(
-    r'(<script id="income-monthly-data" type="application/json">)[\s\S]*?(</script>)',
-    r"\1[]\2",
+    r'(<script id="income-ticket-views" type="application/json">)[\s\S]*?(</script>)',
+    lambda m: m.group(1) + views_text + m.group(2),
     content,
 )
+summary_path = ROOT / "data" / "income_summary.json"
+if not summary_path.is_file():
+    summary_path = ROOT / "ui_runner" / "templates" / "income_summary.json"
+summary_text = "null"
+if summary_path.is_file():
+    summary_text = summary_path.read_text(encoding="utf-8").strip() or "null"
 content = re.sub(
-    r'(<tbody id="sport-breakdown-tbody">)[\s\S]*?(</tbody>)',
-    r'\1<tr><td colspan="4" class="empty-note" style="text-align:left">Loading…</td></tr>\2',
+    r'(<script id="income-summary-data" type="application/json">)[\s\S]*?(</script>)',
+    lambda m: m.group(1) + summary_text + m.group(2),
     content,
 )
 if bnav and "mobile-bottom-nav" not in content:
@@ -59,84 +71,46 @@ if bnav and "mobile-bottom-nav" not in content:
 bootstrap = r"""
   <script>
     (function () {
-      const HISTORY_URL = 'data/grade_history.json?v=20260522pnl';
-      const SPORT_BREAKDOWN_URL = 'sport_breakdown.json?v=20260522pnl';
-
-      function parseRows(raw) {
-        const rows = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.runs) ? raw.runs : []);
-        return rows.map((r) => {
-          const tickets = Number(r.n_tickets ?? r.tickets ?? 0);
-          const wins = Number(r.wins ?? 0);
-          const guarantees = Number(r.guarantees ?? 0);
-          const losses = Number(r.losses ?? 0);
-          const decided = Math.max(0, Number(r.decided ?? (wins + losses)));
-          const paid = Math.max(0, Number(r.paid ?? (wins + guarantees)));
-          const net = (r.net_dollars != null)
-            ? Number(r.net_dollars)
-            : (r.net_per_10 != null ? tickets * Number(r.net_per_10) : 0);
-          const roi = Number(r.roi_pct ?? ((tickets > 0) ? (net / (tickets * 10) * 100) : 0));
-          return {
-            date: String(r.date || ''),
-            track: String(r.track || r.source || 'graded_main'),
-            tickets, wins, guarantees, losses, decided, paid,
-            void_loss_ct: Number(r.void_loss_ct || 0),
-            net_dollars: net,
-            roi_pct: roi,
+      const HISTORY_URL = 'data/grade_history.json?v=20261221pnl';
+      fetch(HISTORY_URL, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => [])
+        .then((raw) => {
+          const rows = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.runs) ? raw.runs : []);
+          const daily = rows.map((r) => {
+            const tickets = Number(r.n_tickets ?? r.tickets ?? 0);
+            const wins = Number(r.wins ?? 0);
+            const guarantees = Number(r.guarantees ?? 0);
+            const losses = Number(r.losses ?? 0);
+            const decided = Math.max(0, Number(r.decided ?? (wins + losses)));
+            const paid = Math.max(0, Number(r.paid ?? (wins + guarantees)));
+            const net = (r.net_dollars != null)
+              ? Number(r.net_dollars)
+              : (r.net_per_10 != null ? tickets * Number(r.net_per_10) : 0);
+            const roi = Number(r.roi_pct ?? ((tickets > 0) ? (net / (tickets * 10) * 100) : 0));
+            return {
+              date: String(r.date || ''),
+              track: String(r.track || r.source || 'graded_main'),
+              tickets, wins, guarantees, losses, decided, paid,
+              void_loss_ct: Number(r.void_loss_ct || 0),
+              net_dollars: net,
+              roi_pct: roi,
+            };
+          }).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.date));
+          const boot = () => {
+            if (typeof window.__proporacleIncomeBoot === 'function') {
+              window.__proporacleIncomeBoot(daily);
+              return true;
+            }
+            return false;
           };
-        }).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.date));
-      }
-
-      function renderSports(payload) {
-        const body = document.getElementById('sport-breakdown-tbody');
-        const rows = (payload && Array.isArray(payload.rows) ? payload.rows : [])
-          .filter((r) => Number(r.decided || 0) > 0);
-        if (!body) return;
-        if (!rows.length) {
-          body.innerHTML = '<tr><td colspan="4" class="empty-note" style="text-align:left">No decided sport rows yet.</td></tr>';
-          return;
-        }
-        const maxAbs = Math.max(...rows.map((r) => Math.abs(Number(r.net_dollars) || 0)), 1);
-        body.innerHTML = rows.map((r) => {
-          const decided = Number(r.decided || 0);
-          const paid = Number(r.paid || 0);
-          const winRate = decided > 0 ? (paid / decided) * 100 : 0;
-          const net = Number(r.net_dollars || 0);
-          const w = Math.max(4, (Math.abs(net) / maxAbs) * 100).toFixed(1);
-          const cls = net > 0 ? 'num-pos' : (net < 0 ? 'num-neg' : '');
-          const barCls = net >= 0 ? 'pos' : 'neg';
-          const money = (net < 0 ? '-$' : '$') + Math.abs(net).toFixed(2);
-          return (
-            '<tr data-net="' + net + '"><td>' + String(r.sport || '') + '</td><td>' + decided +
-            '</td><td>' + winRate.toFixed(1) + '%</td><td><div class="sport-net-cell"><span class="' +
-            cls + '">' + money + '</span><div class="sport-bar-track"><div class="sport-bar ' +
-            barCls + '" style="width:' + w + '%"></div></div></div></td></tr>'
-          );
-        }).join('');
-      }
-
-      Promise.all([
-        fetch(HISTORY_URL, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
-        fetch(SPORT_BREAKDOWN_URL, { cache: 'no-store' })
-          .then((r) => (r.ok ? r.json() : { rows: [], monthly_rows: [] }))
-          .catch(() => ({ rows: [], monthly_rows: [] })),
-      ]).then(([hist, sport]) => {
-        renderSports(sport);
-        const daily = parseRows(hist);
-        const monthly = Array.isArray(sport.monthly_rows) ? sport.monthly_rows : [];
-        const boot = () => {
-          if (typeof window.__proporacleIncomeBoot === 'function') {
-            window.__proporacleIncomeBoot(daily, monthly);
-            return true;
+          if (!boot()) {
+            let tries = 0;
+            const t = setInterval(() => {
+              if (boot() || ++tries > 80) clearInterval(t);
+            }, 50);
           }
-          return false;
-        };
-        if (!boot()) {
-          let tries = 0;
-          const t = setInterval(() => {
-            if (boot() || ++tries > 80) clearInterval(t);
-          }, 50);
-        }
-      });
+        });
     })();
   </script>
 """

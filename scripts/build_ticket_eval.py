@@ -1513,6 +1513,18 @@ def _append_grade_history(record: dict[str, Any]) -> None:
         write_income_summary(REPO_ROOT, templates_dir=TEMPLATES_DIR)
     except Exception as exc:  # noqa: BLE001
         print(f"  WARN: income_summary rebuild skipped: {exc}")
+    try:
+        from utils.income_ticket_views import write_income_ticket_views
+
+        view_day = str(record.get("date") or "")[:10]
+        if len(view_day) == 10:
+            write_income_ticket_views(
+                REPO_ROOT,
+                templates_dir=TEMPLATES_DIR,
+                dates=[view_day],
+            )
+    except Exception as exc:  # noqa: BLE001
+        print(f"  WARN: income ticket views rebuild skipped: {exc}")
 
 
 EVAL_TRACK_LABELS: dict[str, str] = {

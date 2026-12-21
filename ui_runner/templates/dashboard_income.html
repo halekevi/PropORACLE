@@ -347,6 +347,9 @@
     .sport-month-block summary:hover { background: rgba(255, 255, 255, 0.03); }
     .sport-month-block .tbl-scroll { border: none; border-radius: 0; max-height: 280px; }
     .hide-guarantees .col-g { display: none; }
+    .hide-staked .col-stake { display: none; }
+    .gap-pos { color: #45d388; }
+    .gap-neg { color: #ff7f7f; }
     .tbl-footer {
       display: flex;
       align-items: center;
@@ -501,7 +504,7 @@
         </div>
         {% if daily_rows and daily_rows|length > 0 %}
         <div class="tbl-scroll" id="daily-wrap">
-          <table class="tbl" id="daily-tbl" aria-label="Daily P and L table">
+          <table class="tbl hide-staked" id="daily-tbl" aria-label="Daily P and L table">
             <thead>
               <tr>
                 <th>Date</th>
@@ -509,6 +512,7 @@
                 <th>Wins</th>
                 <th>Losses</th>
                 <th class="col-g">Guarantees</th>
+                <th class="col-stake">Staked</th>
                 <th>Net $</th>
                 <th>Day ROI%</th>
               </tr>
@@ -528,86 +532,88 @@
       <section class="panel">
         <div class="panel-head">
           <div>
-            <h2>Board props</h2>
-            <p class="panel-note">Every graded listing at $10 as a single — not the ticket card. Ignore Net vs headline P&amp;L.</p>
-            {% if board_coverage and board_coverage.n_local %}
-            <p class="panel-note" id="board-coverage" data-partial="{{ 1 if board_coverage.partial else 0 }}"
-               style="{{ 'color:#d97706;font-weight:600' if board_coverage.partial else '' }}">
-              Covers {{ board_coverage.min_date }} → {{ board_coverage.max_date }}
-              ({{ board_coverage.n_local }}{% if board_coverage.n_available %} of {{ board_coverage.n_available }}{% endif %} graded dates{% if board_coverage.partial %} — partial window; totals are not all-time{% endif %}).
-            </p>
-            {% elif board_coverage %}
-            <p class="panel-note" id="board-coverage" data-partial="1" style="color:#d97706;font-weight:600">No graded props available on this host — table is empty, not zero.</p>
-            {% endif %}
+            <h2>Ticket P&amp;L</h2>
+            <p class="panel-note" id="ticket-pnl-note">Card tickets at $10 from the latest graded actuals on the issued card. Mixed-sport slips sit in Mixed. Follows the Card / Manual tab and the date range.</p>
           </div>
         </div>
-        <div class="board-props-split">
-          <div class="board-props-col">
-            <div class="tbl-scroll tall">
-              <table class="tbl" aria-label="Sport breakdown totals">
-                <thead>
-                  <tr>
-                    <th>Sport</th>
-                    <th>Decided</th>
-                    <th>Win%</th>
-                    <th>Net $</th>
-                  </tr>
-                </thead>
-                <tbody id="sport-breakdown-tbody">
-                  {% for r in sport_rows %}
-                  <tr data-net="{{ r.net_dollars }}" {% if r.decided <= 0 %}style="opacity:.55"{% endif %}>
-                    <td>{{ r.sport }}</td>
-                    <td>{{ r.decided }}</td>
-                    <td>{% if r.decided > 0 %}{{ '%.1f%%'|format((r.win_rate or 0) * 100) }}{% else %}—{% endif %}</td>
-                    <td>
-                      <div class="sport-net-cell">
-                        {% if r.decided > 0 %}
-                        <span class="{{ 'num-pos' if r.net_dollars >= 0 else 'num-neg' }}">${{ '%.2f'|format(r.net_dollars) }}</span>
-                        <div class="sport-bar-track" aria-hidden="true"><div class="sport-bar {{ 'pos' if r.net_dollars >= 0 else 'neg' }}" data-bar></div></div>
-                        {% else %}
-                        <span class="meta">no graded props in window</span>
-                        {% endif %}
-                      </div>
-                    </td>
-                  </tr>
-                  {% else %}
-                  <tr><td colspan="4" class="empty-note" style="text-align:left">No decided sport rows yet.</td></tr>
-                  {% endfor %}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="board-props-col">
-            <div class="panel-head">
-              <h2 style="font-size:14px">By Month</h2>
-              <div class="toolbar">
-                <label class="panel-note" for="month-sport-filter">Sport</label>
-                <select id="month-sport-filter" class="chip" style="border-radius:8px;padding:5px 8px;background:rgba(255,255,255,0.04);color:inherit">
-                  <option value="all">All</option>
-                </select>
-              </div>
-            </div>
-            {% if sport_monthly_rows and sport_monthly_rows|length > 0 %}
-            <div class="sport-month-block" id="sport-month-block"></div>
-            {% else %}
-            <div class="empty-note">No monthly sport data yet.</div>
-            {% endif %}
-          </div>
+        <div class="tbl-scroll tall">
+          <table class="tbl" aria-label="Ticket P and L by sport">
+            <thead>
+              <tr>
+                <th>Sport</th>
+                <th>Tickets</th>
+                <th>Win%</th>
+                <th>Net $</th>
+                <th>ROI%</th>
+              </tr>
+            </thead>
+            <tbody id="ticket-sport-tbody">
+              <tr><td colspan="5" class="empty-note" style="text-align:left">Loading ticket P&amp;L…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-head" style="margin-top:14px">
+          <h2 style="font-size:14px">By track</h2>
+        </div>
+        <div class="tbl-scroll">
+          <table class="tbl" aria-label="Ticket P and L by track">
+            <thead>
+              <tr>
+                <th>Track</th>
+                <th>Tickets</th>
+                <th>Win%</th>
+                <th>Net $</th>
+                <th>ROI%</th>
+              </tr>
+            </thead>
+            <tbody id="ticket-track-tbody">
+              <tr><td colspan="5" class="empty-note" style="text-align:left">Loading tracks…</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
     </div>
+
+    <section class="panel" id="gated-legs-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Gated legs vs break-even</h2>
+          <p class="panel-note">Hit rate of ticket legs that cleared the card gates, next to the independent-leg rate those slips need at the quoted N-correct payout. A leg counts once per day. Voids stay out.</p>
+        </div>
+      </div>
+      <div class="tbl-scroll tall">
+        <table class="tbl" aria-label="Gated legs versus break-even">
+          <thead>
+            <tr>
+              <th>Sport</th>
+              <th>Face</th>
+              <th>Decided</th>
+              <th>Hit%</th>
+              <th>Need%</th>
+              <th>Gap</th>
+            </tr>
+          </thead>
+          <tbody id="gated-legs-tbody">
+            <tr><td colspan="6" class="empty-note" style="text-align:left">Loading gated legs…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
   </div>
 
   <script id="income-daily-data" type="application/json">{{ daily_rows | tojson }}</script>
-  <script id="income-monthly-data" type="application/json">{{ sport_monthly_rows | tojson }}</script>
+  <script id="income-ticket-views" type="application/json">{{ ticket_views_json|default('{}') }}</script>
 
   <script src="/static/site-nav-chrome.js?v={{ static_ver('site-nav-chrome.js') }}" defer></script>
   <script defer>
     (function () {
       let dailyRaw = JSON.parse(document.getElementById('income-daily-data').textContent || '[]');
-      let monthlyRaw = JSON.parse(document.getElementById('income-monthly-data').textContent || '[]');
+      let cardViews = {};
+      try {
+        cardViews = JSON.parse(document.getElementById('income-ticket-views').textContent || '{}') || {};
+      } catch (e) { cardViews = {}; }
+      let manualViews = null;
 
       const TRACK_LABEL = {
         graded_main: 'MAIN',
@@ -728,6 +734,7 @@
           })
           .then(function (pack) {
             manualDailyRows = pack && pack.ok && Array.isArray(pack.daily_rows) ? pack.daily_rows : [];
+            manualViews = pack && pack.ok && pack.views ? pack.views : { sport_daily: [], track_daily: [], leg_daily: [] };
             return manualDailyRows;
           })
           .catch(function () {
@@ -803,6 +810,7 @@
           <td>${r.wins}</td>
           <td>${r.losses}${voidHtml}</td>
           <td class="col-g">${r.guarantees || 0}</td>
+          <td class="col-stake">${money(r.staked || 0)}</td>
           <td class="${numCls(r.net_dollars)}">${money(r.net_dollars)}</td>
           <td class="${numCls(r.roi_pct)}">${pct(r.roi_pct)}</td>
         </tr>`;
@@ -823,6 +831,7 @@
 
         const showG = rows.some((r) => (Number(r.guarantees) || 0) > 0);
         if (tbl) tbl.classList.toggle('hide-guarantees', !showG);
+        if (tbl) tbl.classList.toggle('hide-staked', trackScope !== 'manual');
 
         const slice = rows.slice(0, dailyShown);
         tbody.innerHTML = slice.map(rowHtml).join('');
@@ -986,63 +995,124 @@
         }, { passive: true });
       }
 
-      function paintSportBars() {
-        const rows = [...document.querySelectorAll('#sport-breakdown-tbody tr[data-net]')];
-        if (!rows.length) return;
-        const maxAbs = Math.max(...rows.map((tr) => Math.abs(Number(tr.getAttribute('data-net')) || 0)), 1);
-        rows.forEach((tr) => {
-          const net = Number(tr.getAttribute('data-net')) || 0;
-          const bar = tr.querySelector('[data-bar]');
-          if (bar) bar.style.width = Math.max(4, (Math.abs(net) / maxAbs) * 100).toFixed(1) + '%';
-        });
+      const TRACK_VIEW_LABEL = {
+        goblin100: 'Goblin-100',
+        mixer: 'Mixer',
+        goblin: 'Goblin',
+        standard: 'Standard',
+        mix: 'Mix',
+        manual: 'Manual',
+      };
+
+      function activeViews() {
+        if (trackScope === 'manual') return manualViews || { sport_daily: [], track_daily: [], leg_daily: [] };
+        if (trackScope === 'paper') return { sport_daily: [], track_daily: [], leg_daily: [] };
+        return cardViews || {};
       }
 
-      function renderMonthly() {
-        const host = document.getElementById('sport-month-block');
-        const sel = document.getElementById('month-sport-filter');
-        if (!host) return;
-        const sports = [...new Set(monthlyRaw.map((r) => String(r.sport || '')).filter(Boolean))].sort();
-        if (sel && sel.options.length <= 1) {
-          sports.forEach((sp) => {
-            const o = document.createElement('option');
-            o.value = sp;
-            o.textContent = sp;
-            sel.appendChild(o);
-          });
-        }
-        const filter = sel ? String(sel.value || 'all') : 'all';
-        const bySport = new Map();
-        monthlyRaw.forEach((r) => {
-          const sp = String(r.sport || '');
-          if (!sp) return;
-          if (filter !== 'all' && sp !== filter) return;
-          if (!bySport.has(sp)) bySport.set(sp, []);
-          bySport.get(sp).push(r);
+      function rollMoney(rows, key) {
+        const map = new Map();
+        filterByRange(rows || []).forEach((r) => {
+          const name = String(r[key] || '');
+          if (!name) return;
+          let agg = map.get(name);
+          if (!agg) {
+            agg = { name: name, tickets: 0, wins: 0, losses: 0, guarantees: 0, decided: 0, paid: 0, net: 0, staked: 0 };
+            map.set(name, agg);
+          }
+          agg.tickets += Number(r.tickets) || 0;
+          agg.wins += Number(r.wins) || 0;
+          agg.losses += Number(r.losses) || 0;
+          agg.guarantees += Number(r.guarantees) || 0;
+          agg.decided += Number(r.decided) || 0;
+          agg.paid += Number(r.paid) || 0;
+          agg.net += Number(r.net) || 0;
+          agg.staked += Number(r.staked) || 0;
         });
-        const blocks = [...bySport.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-        host.innerHTML = blocks.map(([sp, rows]) => {
-          const net = rows.reduce((s, r) => s + (Number(r.net_dollars) || 0), 0);
-          const open = filter !== 'all' ? ' open' : '';
-          const body = rows
-            .slice()
-            .sort((a, b) => String(b.month).localeCompare(String(a.month)))
-            .map((r) => `<tr>
-              <td>${r.month}</td>
-              <td>${r.decided}</td>
-              <td>${r.paid}</td>
-              <td>${r.decided > 0 ? pct((r.win_rate || 0) * 100) : '—'}</td>
-              <td class="${numCls(r.net_dollars)}">${money(r.net_dollars)}</td>
-            </tr>`).join('');
-          return `<details${open}>
-            <summary><span><strong>${sp}</strong> · ${rows.length} mo</span><span class="${numCls(net)}">${money(net)}</span></summary>
-            <div class="tbl-scroll">
-              <table class="tbl">
-                <thead><tr><th>Month</th><th>Decided</th><th>Paid</th><th>Win%</th><th>Net $</th></tr></thead>
-                <tbody>${body}</tbody>
-              </table>
-            </div>
-          </details>`;
-        }).join('') || '<div class="empty-note">No rows for this sport.</div>';
+        return Array.from(map.values()).map((a) => {
+          a.net = Math.round(a.net * 100) / 100;
+          a.roi_pct = a.staked > 0 ? (a.net / a.staked) * 100 : 0;
+          a.win_rate = a.decided > 0 ? (a.paid / a.decided) * 100 : null;
+          return a;
+        }).sort((a, b) => b.net - a.net || a.name.localeCompare(b.name));
+      }
+
+      function moneyRowsHtml(rows, empty) {
+        if (!rows.length) {
+          return `<tr><td colspan="5" class="empty-note" style="text-align:left">${empty}</td></tr>`;
+        }
+        return rows.map((r) => `<tr>
+          <td>${r.name}</td>
+          <td>${r.tickets}</td>
+          <td>${r.win_rate == null ? '—' : pct(r.win_rate)}</td>
+          <td class="${numCls(r.net)}">${money(r.net)}</td>
+          <td class="${numCls(r.roi_pct)}">${pct(r.roi_pct)}</td>
+        </tr>`).join('');
+      }
+
+      function renderTicketViews() {
+        const views = activeViews();
+        const sportBody = document.getElementById('ticket-sport-tbody');
+        const trackBody = document.getElementById('ticket-track-tbody');
+        const legBody = document.getElementById('gated-legs-tbody');
+        const note = document.getElementById('ticket-pnl-note');
+        if (note) {
+          note.textContent = trackScope === 'manual'
+            ? 'Manual slips at the stake you placed. Mixed-sport slips sit in Mixed.'
+            : (trackScope === 'paper'
+              ? 'Paper stays off ticket P&L.'
+              : 'Card tickets at $10 from the latest graded actuals on the issued card. Mixed-sport slips sit in Mixed. Goblin-100 and the mixer stay separate below.');
+        }
+        const emptySport = trackScope === 'paper'
+          ? 'Paper has no ticket P&L here.'
+          : (trackScope === 'manual' && manualViews == null
+            ? 'Loading manual tickets…'
+            : 'No settled tickets in this range.');
+        if (sportBody) sportBody.innerHTML = moneyRowsHtml(rollMoney(views.sport_daily, 'sport'), emptySport);
+        if (trackBody) {
+          const tracks = rollMoney(views.track_daily, 'track').map((r) => {
+            r.name = TRACK_VIEW_LABEL[r.name] || r.name;
+            return r;
+          });
+          trackBody.innerHTML = moneyRowsHtml(tracks, emptySport);
+        }
+        if (!legBody) return;
+        const legs = new Map();
+        filterByRange(views.leg_daily || []).forEach((r) => {
+          const key = String(r.sport || '') + '|' + String(r.face || '');
+          let agg = legs.get(key);
+          if (!agg) {
+            agg = { sport: r.sport, face: r.face, hits: 0, decided: 0, beSum: 0, beN: 0 };
+            legs.set(key, agg);
+          }
+          agg.hits += Number(r.hits) || 0;
+          agg.decided += Number(r.decided) || 0;
+          if (r.break_even != null && Number(r.decided) > 0) {
+            agg.beSum += Number(r.break_even) * Number(r.decided);
+            agg.beN += Number(r.decided);
+          }
+        });
+        const legRows = Array.from(legs.values()).sort((a, b) =>
+          String(a.sport).localeCompare(String(b.sport)) || String(a.face).localeCompare(String(b.face))
+        );
+        if (!legRows.length) {
+          legBody.innerHTML = `<tr><td colspan="6" class="empty-note" style="text-align:left">${trackScope === 'paper' ? 'Paper legs stay off this panel.' : 'No decided gated legs in this range.'}</td></tr>`;
+          return;
+        }
+        legBody.innerHTML = legRows.map((r) => {
+          const hit = r.decided > 0 ? (r.hits / r.decided) * 100 : null;
+          const need = r.beN > 0 ? r.beSum / r.beN : null;
+          const gap = (hit != null && need != null) ? hit - need : null;
+          const gapCls = gap == null ? '' : (gap >= 0 ? 'gap-pos' : 'gap-neg');
+          return `<tr>
+            <td>${r.sport}</td>
+            <td>${r.face}</td>
+            <td>${r.decided}</td>
+            <td>${hit == null ? '—' : pct(hit)}</td>
+            <td>${need == null ? '—' : pct(need)}</td>
+            <td class="${gapCls}">${gap == null ? '—' : ((gap >= 0 ? '+' : '') + gap.toFixed(1) + ' pp')}</td>
+          </tr>`;
+        }).join('');
       }
 
       document.querySelectorAll('[data-daily-mode]').forEach((btn) => {
@@ -1077,9 +1147,6 @@
           renderDaily(false);
         });
       }
-      const monthSel = document.getElementById('month-sport-filter');
-      if (monthSel) monthSel.addEventListener('change', renderMonthly);
-
       let resizeTimer = 0;
       window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
@@ -1132,6 +1199,7 @@
         applySummaryFromDaily(rows);
         renderDaily(true);
         drawChart();
+        renderTicketViews();
         const note = document.getElementById('income-range-note');
         if (note) {
           const scopeLabel = trackScope === 'manual'
@@ -1146,18 +1214,15 @@
         }
       }
 
-      function boot(daily, monthly) {
+      function boot(daily) {
         if (Array.isArray(daily)) dailyRaw = daily;
-        if (Array.isArray(monthly)) monthlyRaw = monthly;
-        paintSportBars();
-        renderMonthly();
         refreshView();
       }
 
       window.__proporacleIncomeBoot = boot;
 
       document.addEventListener('DOMContentLoaded', () => {
-        boot(dailyRaw, monthlyRaw);
+        boot(dailyRaw);
       });
     })();
   </script>
