@@ -1,19 +1,19 @@
 {
   "date": "2026-12-21",
-  "window": "9PM",
-  "generated_at": "2026-12-20T22:21:18-05:00",
-  "n_pulls_this_window": 11,
-  "n_moved_this_window": 114,
-  "n_moved_from_initial": 0,
-  "is_initial_stamp": true,
-  "force_payout": true,
-  "rebuild_tickets": true,
+  "window": "other",
+  "generated_at": "2026-12-21T02:51:02-05:00",
+  "n_pulls_this_window": 1,
+  "n_moved_this_window": 0,
+  "n_moved_from_initial": 649,
+  "is_initial_stamp": false,
+  "force_payout": false,
+  "rebuild_tickets": false,
   "new_by_sport": {},
   "sport_rebuild_triggered": [],
   "sport_rebuild_enabled": [
     "TENNIS"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-12-20T21:39:27-05:00",
+  "latest_fetched_at": "2026-12-21T02:36:45-05:00",
   "initial_fetched_at": "2026-12-14T21:10:51-05:00"
 }
