@@ -376,3 +376,29 @@ def test_nfl_403_is_not_swallowed_by_generic_retry():
     fallback = partner.split("falling back to api.prizepicks.com", 1)[0]
     assert "raise" in fallback
     assert "403" in fallback
+
+
+def test_partner_429_does_not_fall_back_to_api_host():
+    for rel in (
+        "utils/prizepicks_http.py",
+        "Sports/NBA/scripts/step1_fetch_prizepicks_api.py",
+        "Sports/NFL/scripts/step1_fetch_prizepicks_nfl.py",
+    ):
+        src = _read(rel)
+        before = src.split("falling back to api.prizepicks.com", 1)[0]
+        guard = before[before.rfind("BOARD_FETCH"):]
+        assert '"429" in msg' in guard and "raise" in guard, rel
+
+
+def test_nfl_429_fails_fast_without_sleeping():
+    nfl = _read("Sports/NFL/scripts/step1_fetch_prizepicks_nfl.py")
+    block = nfl.split("if r.status_code == 429:", 1)[1].split("if r.status_code == 403:", 1)[0]
+    assert "HTTP_429_FAIL_FAST" in block
+    assert "time.sleep" not in block
+
+
+def test_shared_http_keeps_board_when_live_supplement_fails():
+    src = _read("utils/prizepicks_http.py")
+    live = src.split("Supplementing in_game=true", 1)[1].split("Trying partner-api", 1)[0]
+    assert "supplement skipped" in live
+    assert "return data, included" in live

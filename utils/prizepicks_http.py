@@ -216,14 +216,23 @@ def fetch_pp_board_pages(
             print("  Supplementing in_game=true (live markets)...")
             live_params = dict(params)
             live_params["in_game"] = "true"
-            live_payload = nba._api_get(
-                session,
-                api_url,
-                live_params,
-                retries=tries,
-                fail_fast=True,
-                forbid_max_cooldown_windows=0,
-            )
+            try:
+                live_payload = nba._api_get(
+                    session,
+                    api_url,
+                    live_params,
+                    retries=tries,
+                    fail_fast=True,
+                    forbid_max_cooldown_windows=0,
+                )
+            except Exception as live_exc:
+                live_msg = str(live_exc).upper()
+                if "403" in live_msg or "COOLDOWN" in live_msg or "DATADOME" in live_msg:
+                    raise
+                # Keep the pregame board already pulled; a 429 here must not
+                # throw it away and send the next request to the other host.
+                print(f"  [WARN] in_game=true supplement skipped: {live_exc}")
+                return data, included
             added = 0
             for obj in live_payload.get("data") or []:
                 oid = str(obj.get("id", ""))
@@ -247,6 +256,10 @@ def fetch_pp_board_pages(
     except Exception as exc:
         msg = str(exc).upper()
         if "403" in msg or "COOLDOWN" in msg or "DATADOME" in msg or "BOARD_FETCH" in msg:
+            raise
+        if "429" in msg:
+            # Every 429 -> api.prizepicks.com fallback this month ended in a 403 + 4h cooldown.
+            print(f"  [429] partner-api rate limited ({exc}); skipping this board, no host fallback")
             raise
         print(f"  [WARN] partner-api failed ({exc}); falling back to api.prizepicks.com")
         return _pull(nba.BASE_URL)

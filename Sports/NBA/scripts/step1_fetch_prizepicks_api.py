@@ -549,6 +549,10 @@ def fetch_projections(
             msg = str(e).upper()
             if "403" in msg or "COOLDOWN" in msg or "DATADOME" in msg or "BOARD_FETCH" in msg:
                 raise
+            if "429" in msg:
+                # Every 429 -> api.prizepicks.com fallback this month ended in a 403 + 4h cooldown.
+                print(f"  [429] partner-api rate limited ({e}); skipping this board, no host fallback")
+                raise
             print(f"  [WARN] partner-api failed ({e}); falling back to api.prizepicks.com")
 
     all_data: List[dict] = []

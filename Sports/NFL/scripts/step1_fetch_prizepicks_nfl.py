@@ -285,10 +285,9 @@ def _api_get(
                 time.sleep(random.uniform(2.5, 6.5) + min(5.0, attempt * 0.45))
             r = session.get(full_url, timeout=timeout)
             if r.status_code == 429:
-                wait = random.uniform(60.0, 120.0)
-                print(f"  [429] Rate limited — waiting {wait:.0f}s ({attempt}/{retries})")
-                time.sleep(wait)
-                continue
+                # Sleeping 60-120s per retry ran past the 360s hard kill (1PM NFL/NFL1Q/NFL1H).
+                print(f"  [429] Rate limited — fail-fast, not waiting ({attempt}/{retries})")
+                raise RuntimeError(f"HTTP_429_FAIL_FAST: {url}")
             if r.status_code == 403:
                 consecutive_403 += 1
                 try:
@@ -342,6 +341,9 @@ def fetch_projections(
     except Exception as e:
         msg = str(e).upper()
         if "403" in msg or "COOLDOWN" in msg or "DATADOME" in msg or "BOARD_FETCH" in msg:
+            raise
+        if "429" in msg:
+            print(f"  [429] partner-api rate limited ({e}); skipping this board, no host fallback")
             raise
         print(f"  [WARN] partner-api failed ({e}); falling back to api.prizepicks.com")
     return _fetch_projections_from(
