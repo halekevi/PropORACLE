@@ -101,6 +101,38 @@ def test_grade_history_is_cached_and_tickets_stay_fresh(monkeypatch):
     assert "max-age=0" in tickets.headers["Cache-Control"]
 
 
+def test_security_headers_favicon_and_versioned_static(monkeypatch):
+    import ui_runner.app as m
+
+    monkeypatch.delenv("RAILWAY_ENVIRONMENT", raising=False)
+    client = m.app.test_client()
+    ping = client.get("/ping")
+    assert ping.headers["X-Content-Type-Options"] == "nosniff"
+    assert ping.headers["X-Frame-Options"] == "SAMEORIGIN"
+    assert ping.headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
+    assert "script-src" in ping.headers["Content-Security-Policy-Report-Only"]
+    assert "Content-Security-Policy" not in ping.headers
+    assert "Strict-Transport-Security" not in ping.headers
+
+    secure = client.get("/ping", headers={"X-Forwarded-Proto": "https"})
+    assert secure.headers["Strict-Transport-Security"] == "max-age=31536000; includeSubDomains"
+
+    icon = client.get("/favicon.ico")
+    assert icon.status_code == 200
+    assert b"<svg" in icon.data
+
+    versioned = client.get("/static/favicon.svg?v=20261221")
+    assert versioned.status_code == 200
+    assert versioned.headers["Cache-Control"] == "public, max-age=31536000, immutable"
+
+    home = client.get("/")
+    assert home.status_code == 200
+    html = home.get_data(as_text=True)
+    assert 'rel="icon"' in html
+    assert 'name="description"' in html
+    assert 'src="/static/my-slip.js?v=20260828myslip1" defer' in html
+
+
 def test_railway_toml_keeps_ping_and_sets_restart_always():
     text = (ROOT / "railway.toml").read_text(encoding="utf-8")
     assert 'healthcheckPath = "/ping"' in text

@@ -412,17 +412,55 @@ def _mobile_www_bundle_fingerprint() -> tuple[str, bool]:
 # ── Response compression + static caching ─────────────────────────────────────
 _COMPRESSIBLE = ("text/", "application/json", "application/javascript")
 _STATIC_EXTS  = (".css", ".js", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".woff", ".woff2")
+# Report-only: inline scripts and the Capacitor WebView keep working while the browser records violations.
+_CSP_REPORT_ONLY = (
+    "default-src 'self'; "
+    "base-uri 'self'; "
+    "object-src 'none'; "
+    "frame-ancestors 'self'; "
+    "frame-src 'self'; "
+    "img-src 'self' data: blob: https:; "
+    "font-src 'self' data: https://fonts.gstatic.com; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+    "script-src 'self' 'unsafe-inline'; "
+    "connect-src 'self' https:"
+)
+
+
+def _request_is_https() -> bool:
+    if request.is_secure:
+        return True
+    proto = (request.headers.get("X-Forwarded-Proto") or "").split(",")[0].strip().lower()
+    return proto == "https" or _on_railway()
+
+
+def _apply_security_headers(response):
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Content-Security-Policy-Report-Only", _CSP_REPORT_ONLY)
+    if _request_is_https():
+        response.headers.setdefault(
+            "Strict-Transport-Security",
+            "max-age=31536000; includeSubDomains",
+        )
+    return response
 
 @app.after_request
 def post_process_response(response):
+    _apply_security_headers(response)
     response.headers.setdefault("X-PropOracle-Build", _UI_BUILD_ID)
     if request.path.startswith("/api/mobile/bundle"):
         response.headers.setdefault("Access-Control-Allow-Origin", "*")
         response.headers.setdefault("Access-Control-Allow-Methods", "GET, OPTIONS")
         response.headers.setdefault("Access-Control-Allow-Headers", "*")
-    # Cache static CSS/JS for 1 hour (images/fonts keep same policy)
-    if request.path.startswith("/static/") and any(request.path.endswith(e) for e in _STATIC_EXTS):
-        if "Cache-Control" not in response.headers:
+    # Versioned static assets are content-addressed by ?v=. Unversioned CSS/JS stay at 1 hour.
+    if request.path.startswith("/static/"):
+        if (request.args.get("v") or "").strip():
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        elif "Cache-Control" not in response.headers and any(
+            request.path.endswith(e) for e in _STATIC_EXTS
+        ):
             if request.path.endswith((".css", ".js")):
                 response.headers["Cache-Control"] = "public, max-age=3600"
             else:
@@ -1718,6 +1756,14 @@ def home():
     resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
     resp.headers["Pragma"] = "no-cache"
     return resp
+
+
+@app.get("/favicon.ico")
+def favicon():
+    """Browsers request /favicon.ico before reading <link rel=icon>."""
+    response = send_from_directory(str(STATIC_DIR), "favicon.svg", mimetype="image/svg+xml")
+    response.headers["Cache-Control"] = "public, max-age=86400"
+    return response
 
 
 @app.get("/ping")
