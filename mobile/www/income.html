@@ -7024,6 +7024,7 @@
       let chartSeries = [];
       let manualDailyRows = null; // loaded on demand from /api/account/manual-tickets?all=1
       let manualLoadPromise = null;
+      let manualLoadFailed = false;
       let paperDailyRows = null;
 
       function money(n) {
@@ -7090,16 +7091,23 @@
               window.location.href = '/account?next=' + encodeURIComponent('/income');
               return [];
             }
-            return res.ok ? res.json() : null;
+            if (!res.ok) throw new Error('manual-tickets HTTP ' + res.status);
+            return res.json();
           })
           .then(function (pack) {
-            manualDailyRows = pack && pack.ok && Array.isArray(pack.daily_rows) ? pack.daily_rows : [];
-            manualViews = pack && pack.ok && pack.views ? pack.views : { sport_daily: [], track_daily: [], leg_daily: [] };
+            if (Array.isArray(manualDailyRows)) return manualDailyRows;
+            if (!pack || !pack.ok) throw new Error('manual-tickets not ok');
+            manualLoadFailed = false;
+            manualDailyRows = Array.isArray(pack.daily_rows) ? pack.daily_rows : [];
+            manualViews = pack.views ? pack.views : { sport_daily: [], track_daily: [], leg_daily: [] };
             return manualDailyRows;
           })
           .catch(function () {
-            manualDailyRows = [];
-            return manualDailyRows;
+            // Leave rows unset so the next Manual tap retries instead of showing an empty track.
+            manualDailyRows = null;
+            manualViews = null;
+            manualLoadFailed = true;
+            return [];
           })
           .finally(function () {
             manualLoadPromise = null;
@@ -7430,7 +7438,7 @@
         const emptySport = trackScope === 'paper'
           ? 'Paper has no ticket P&L here.'
           : (trackScope === 'manual' && manualViews == null
-            ? 'Loading manual tickets…'
+            ? (manualLoadFailed ? 'Manual tickets did not load. Tap Manual to retry.' : 'Loading manual tickets…')
             : 'No settled tickets in this range.');
         if (sportBody) sportBody.innerHTML = moneyRowsHtml(rollMoney(views.sport_daily, 'sport'), emptySport);
         if (trackBody) {
@@ -7491,7 +7499,10 @@
           trackScope = btn.getAttribute('data-scope') || 'card';
           document.querySelectorAll('[data-scope]').forEach((b) => b.classList.toggle('active', b === btn));
           if (trackScope === 'manual') {
-            ensureManualRows().then(function () { refreshView(); });
+            refreshView();
+            ensureManualRows().then(function () {
+              if (trackScope === 'manual') refreshView();
+            });
           } else {
             refreshView();
           }
@@ -7569,7 +7580,11 @@
           const scopeLabel = trackScope === 'manual'
             ? 'Manual'
             : (trackScope === 'paper' ? 'Paper' : 'Card');
-          if (!rows.length) {
+          if (trackScope === 'manual' && !Array.isArray(manualDailyRows)) {
+            note.textContent = manualLoadFailed
+              ? 'Manual · did not load, tap Manual to retry'
+              : 'Manual · loading…';
+          } else if (!rows.length) {
             note.textContent = scopeLabel + ' · no rows in this range';
           } else {
             const dates = rows.map((r) => String(r.date || '')).filter(Boolean).sort();
