@@ -6,8 +6,9 @@ Each cell is a (sport, prop) pair whose stored actuals are not real stat values:
   (missing serve stats were coerced to 0), so every Over graded MISS and every Under HIT.
 * CFB / NFL Pass Attempts: ``fetch_football_actuals`` never emitted the stat and the
   football zero-fill invented 0 for it.
-* NHL Faceoffs Won: the stored actual is a percentage but the PrizePicks line is a count,
-  so the comparison is meaningless until the units are reconciled.
+* NHL Faceoffs Won: through 2026-12-20 the ESPN alias "FO" matched the FO% column, so the
+  stored actual is a win percentage graded against a count line. Later dates read FW (count);
+  a later actual above 20 still looks like a percentage and stays excluded.
 
 ``exclusion_reason`` is used at grade time (slate_grader) and at read time
 (``build_retrain_dataset``, ``train_prop_model_nhl``, ``regrade_report``), so the history can be
@@ -28,6 +29,9 @@ TENNIS_SERVE_ZERO_THROUGH = "2026-09-30"
 TENNIS_SERVE_PROPS = frozenset({"aces", "double faults", "1st set aces"})
 FOOTBALL_PASS_ATT_PROPS = frozenset({"pass attempts", "passing attempts", "pass att"})
 NHL_FACEOFF_PROPS = frozenset({"faceoffs won", "faceoff wins", "faceoffs"})
+# Last slate date graded with the FO% alias. 20+ faceoff wins in one game is not a real count.
+NHL_FACEOFF_PCT_THROUGH = "2026-12-20"
+NHL_FACEOFF_PCT_FLOOR = 20.0
 
 REASON_TENNIS_SERVE = "EXCLUDED_ZERO_FILLED_TENNIS_SERVE_STAT"
 REASON_PASS_ATT = "EXCLUDED_ZERO_FILLED_PASS_ATTEMPTS"
@@ -90,7 +94,12 @@ def exclusion_reason(
             return REASON_PASS_ATT
         return ""
     if _is_sport(sport, "NHL") and p in NHL_FACEOFF_PROPS:
-        return REASON_FACEOFF
+        d = _date10(date)
+        if d and d <= NHL_FACEOFF_PCT_THROUGH:
+            return REASON_FACEOFF
+        if not d and np.isnan(a):
+            return REASON_FACEOFF
+        return REASON_FACEOFF if (not np.isnan(a) and a > NHL_FACEOFF_PCT_FLOOR) else ""
     return ""
 
 
@@ -108,7 +117,7 @@ def exclusion_reasons(df: pd.DataFrame) -> pd.Series:
     sport = _col(df, "sport", "Sport").astype(str).str.strip().str.upper()
     prop = _col(df, "prop", "prop_type", "Prop").map(norm_prop)
     actual = pd.to_numeric(_col(df, "actual_value", "actual", "Actual"), errors="coerce")
-    date = _col(df, "_date", "file_date", "game_date", "date", "Game Date").map(_date10)
+    date = _col(df, "_date", "file_date", "game_date", "slate_date", "date", "Game Date").map(_date10)
 
     out = pd.Series("", index=df.index, dtype=object)
 
@@ -120,6 +129,11 @@ def exclusion_reasons(df: pd.DataFrame) -> pd.Series:
     out[fb] = REASON_PASS_ATT
 
     nhl = sport.eq("NHL") & prop.isin(NHL_FACEOFF_PROPS)
+    nhl &= (
+        (date.ne("") & date.le(NHL_FACEOFF_PCT_THROUGH))
+        | (date.eq("") & actual.isna())
+        | actual.gt(NHL_FACEOFF_PCT_FLOOR)
+    )
     out[nhl] = REASON_FACEOFF
     return out
 

@@ -75,6 +75,8 @@ if str(_SCRIPTS_DIR) not in sys.path:
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 from player_name_norm import fold_player_name  # noqa: E402
+from utils.dnp_zero_void import void_if_nhl_faceoff_pct_vs_count  # noqa: E402
+from utils.grade_cell_exclusions import exclusion_reason  # noqa: E402
 from utils.slate_fields import (  # noqa: E402
     first_numeric_in_slate_row,
     first_over_under_in_slate_row,
@@ -238,7 +240,13 @@ def run_nhl_grading_core(
 
         result, edge, pct_of_line = grader.grade_prop(actual, line, direction, player_type)
         void_reason = "NO_DATA" if result == "VOID" else ""
-        margin = nhl_signed_margin(actual, line, direction)
+        if result != "VOID":
+            excl = exclusion_reason("NHL", prop_type, actual, date_str)
+            pct_void = void_if_nhl_faceoff_pct_vs_count(actual, {"prop_type": prop_type, "line": line})
+            if excl or pct_void:
+                result, edge, pct_of_line = "VOID", np.nan, np.nan
+                void_reason = excl or pct_void[1]
+        margin = nhl_signed_margin(actual, line, direction) if result != "VOID" else np.nan
 
         opp_analysis = grader.get_opponent_analysis(player, opp_team, prop_type)
 

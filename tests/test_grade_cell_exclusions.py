@@ -51,10 +51,78 @@ def test_football_pass_attempts_only_when_zero():
     assert exclusion_reason("NFL", "Rush Attempts", 0.0, "2026-10-04") == ""
 
 
-def test_nhl_faceoffs_excluded_regardless_of_actual():
+def test_nhl_faceoffs_excluded_through_alias_fix():
+    # Every graded faceoff row through 2026-12-20 carries FO% as the actual.
     assert exclusion_reason("NHL", "Faceoffs Won", 55.0, "2026-10-10") == REASON_FACEOFF
-    assert exclusion_reason("NHL", "faceoffs_won", 8.0, "2026-10-10") == REASON_FACEOFF
+    assert exclusion_reason("NHL", "faceoffs_won", 8.0, "2026-12-20") == REASON_FACEOFF
     assert exclusion_reason("NHL", "Shots On Goal", 3.0, "2026-10-10") == ""
+
+
+def test_nhl_faceoffs_grade_after_alias_fix_unless_pct_shaped():
+    assert exclusion_reason("NHL", "faceoffs_won", 9.0, "2026-12-21") == ""
+    assert exclusion_reason("NHL", "Faceoffs Won", 0.0, "2026-12-22") == ""
+    assert exclusion_reason("NHL", "Faceoffs Won", 52.9, "2026-12-22") == REASON_FACEOFF
+    assert exclusion_reason("NHL", "Faceoffs Won", None, None) == REASON_FACEOFF
+    assert exclusion_reason("NHL", "Faceoffs Won", 7.0, None) == ""
+
+
+def test_nhl_espn_label_map_never_reads_percent_column():
+    from fetch_actuals import parse_nhl_boxscore
+
+    box = {
+        "boxscore": {
+            "players": [
+                {
+                    "team": {"abbreviation": "SJ"},
+                    "statistics": [
+                        {
+                            "labels": ["G", "A", "S", "BS", "HT", "FW", "FL", "FO%", "TOI"],
+                            "athletes": [
+                                {
+                                    "athlete": {"displayName": "Macklin Celebrini"},
+                                    "stats": ["1", "0", "4", "1", "2", "9", "9", "50.0", "19:40"],
+                                }
+                            ],
+                        },
+                        {
+                            "labels": ["GA", "SA", "SV", "SV%", "TOI"],
+                            "athletes": [
+                                {
+                                    "athlete": {"displayName": "Yaroslav Askarov"},
+                                    "stats": ["2", "30", "28", ".933", "60:00"],
+                                }
+                            ],
+                        },
+                    ],
+                }
+            ]
+        }
+    }
+    rows = parse_nhl_boxscore(box)
+    by = {(r["player"], r["prop_type"].lower()): r["actual"] for r in rows}
+    fow = [v for (p, k), v in by.items() if p == "Macklin Celebrini" and "faceoff" in k]
+    assert fow == [9.0]
+    saves = [v for (p, k), v in by.items() if p == "Yaroslav Askarov" and k == "goalie saves"]
+    assert saves == [28.0]
+
+
+def test_nhl_grader_voids_pct_faceoff_and_grades_counts():
+    import nhl_grader_advanced as nga
+
+    slate = pd.DataFrame(
+        [
+            {"player": "Macklin Celebrini", "team": "SJ", "opponent": "VGK", "prop_type": "faceoffs_won",
+             "line": 8.5, "direction": "OVER", "pick_type": "Standard"},
+        ]
+    )
+    pct = pd.DataFrame([{"player": "Macklin Celebrini", "team": "SJ", "prop_type": "Faceoffs Won", "actual": 50.0}])
+    cnt = pd.DataFrame([{"player": "Macklin Celebrini", "team": "SJ", "prop_type": "Faceoffs Won", "actual": 9.0}])
+    g_old = nga.run_nhl_grading_core(slate, pct, None, "2026-12-04")
+    assert g_old.iloc[0]["result"] == "VOID" and g_old.iloc[0]["reason"] == REASON_FACEOFF
+    g_pct_new = nga.run_nhl_grading_core(slate, pct, None, "2026-12-22")
+    assert g_pct_new.iloc[0]["result"] == "VOID"
+    g_cnt_new = nga.run_nhl_grading_core(slate, cnt, None, "2026-12-22")
+    assert g_cnt_new.iloc[0]["result"] == "HIT"
 
 
 def test_vectorised_matches_scalar_and_drop_excluded():

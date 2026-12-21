@@ -986,6 +986,16 @@ def analysis_legs(
     if stale.any():
         print(f"[analysis_legs] dropped {int(stale.sum()):,} stale_board legs")
         df = df[~stale]
+    from utils.grade_cell_exclusions import exclusion_reasons
+
+    excl = exclusion_reasons(df)
+    if excl.ne("").any():
+        by = excl[excl.ne("")].value_counts()
+        print(
+            f"[analysis_legs] dropped {int(excl.ne('').sum()):,} legs in excluded grade cells: "
+            + ", ".join(f"{r} {n:,}" for r, n in by.items())
+        )
+        df = df[excl.eq("")]
     return df
 
 

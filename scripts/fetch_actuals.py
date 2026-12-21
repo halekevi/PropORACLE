@@ -961,7 +961,8 @@ NHL_STAT_MAP = {
     "pim":           ["PIM", "PENALTYMINUTES"],
     "plus_minus":    ["PLUSMINUS", "+/-", "PM"],
     "power_play_points": ["PPP", "PPPTS", "PP", "POWERPLAYPOINTS", "PPA", "PPG"],
-    "faceoffs_won":  ["FOW", "FO", "FACEOFFS", "FW", "FOFACEOFFSWON"],
+    # ESPN's FO% normalizes to "FO"; never alias a bare FO / FACEOFFS to a count.
+    "faceoffs_won":  ["FW", "FOW", "FACEOFFSWON", "FOFACEOFFSWON"],
     "time_on_ice":   ["TOI", "MIN", "TIMEONICE", "ICETIME"],
     "saves":         ["SV", "SAVES"],
     "goals_allowed": ["GA", "GOALSAGAINST", "GOALSALLOWED"],
@@ -1021,6 +1022,16 @@ def _parse_nhl_stat(label_map, key):
     return None
 
 
+def _nhl_norm_label(label) -> str:
+    """Normalize an ESPN NHL column label. Percent columns (FO%, SV%) get a PCT
+    suffix so they can never collide with the count column of the same stem."""
+    raw = str(label or "").upper()
+    norm = re.sub(r"[^A-Z0-9]", "", raw)
+    if "%" in raw and not norm.endswith("PCT"):
+        norm += "PCT"
+    return norm
+
+
 def _has_nhl_stat_label(norm_labels: list[str], key: str) -> bool:
     aliases = NHL_STAT_MAP.get(key, [key.upper()])
     alias_set = {re.sub(r"[^A-Z0-9]", "", str(a).upper()) for a in aliases}
@@ -1041,7 +1052,7 @@ def parse_nhl_boxscore(box):
 
         for stat_group in team_block.get("statistics", []):
             labels = stat_group.get("labels") or stat_group.get("keys") or []
-            norm_labels = [re.sub(r"[^A-Z0-9]", "", str(l).upper()) for l in labels]
+            norm_labels = [_nhl_norm_label(l) for l in labels]
             athletes = stat_group.get("athletes") or []
 
             for a in athletes:
