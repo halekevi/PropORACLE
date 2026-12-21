@@ -23,6 +23,7 @@ LADDER_COLUMNS = [
     "payout_multiplier",
     "kind",
     "source_event_id",
+    "event_start",
 ]
 
 PP_SAME_LINE_COLUMNS = [
@@ -61,6 +62,9 @@ FAIR_TWO_SIDED_COLUMNS = [
     "overround",
     "fair_over_p",
     "fair_under_p",
+    "fair_over_p_power",
+    "fair_under_p_power",
+    "event_start",
 ]
 
 PP_NEED = {
@@ -98,6 +102,28 @@ def no_vig_over_prob(over_odds, under_odds) -> float:
     return po / (po + pu)
 
 
+def power_devig(p_over: float, p_under: float) -> float:
+    """Fair Over prob from the Power method: find k with p_over**k + p_under**k = 1."""
+    try:
+        po, pu = float(p_over), float(p_under)
+    except (TypeError, ValueError):
+        return float("nan")
+    if not (0 < po < 1 and 0 < pu < 1):
+        return float("nan")
+    total = po + pu
+    if abs(total - 1.0) < 1e-12:
+        return po
+    lo, hi = (1.0, 50.0) if total > 1 else (1e-6, 1.0)
+    for _ in range(100):
+        k = (lo + hi) / 2.0
+        s = po**k + pu**k
+        if s > 1.0:
+            lo = k
+        else:
+            hi = k
+    return po ** ((lo + hi) / 2.0)
+
+
 def two_sided_pairs(ladder: pd.DataFrame) -> pd.DataFrame:
     """Pair OVER/UNDER rungs at the same book/player/prop/line/kind into no-vig rows."""
     if ladder is None or ladder.empty or "side" not in ladder.columns:
@@ -106,7 +132,7 @@ def two_sided_pairs(ladder: pd.DataFrame) -> pd.DataFrame:
     df["side"] = df["side"].astype(str).str.upper()
     df["line"] = pd.to_numeric(df["line"], errors="coerce")
     keys = ["book", "sport", "player", "prop", "line", "kind"]
-    for c in keys + ["fetched_at", "slate_date", "american_odds"]:
+    for c in keys + ["fetched_at", "slate_date", "american_odds", "event_start"]:
         if c not in df.columns:
             df[c] = ""
     ov = df[df["side"].eq("OVER")].drop_duplicates(keys, keep="last")
@@ -128,6 +154,8 @@ def two_sided_pairs(ladder: pd.DataFrame) -> pd.DataFrame:
     m["overround"] = tot.loc[m.index] - 1.0
     m["fair_over_p"] = m["over_implied_p"] / tot.loc[m.index]
     m["fair_under_p"] = 1.0 - m["fair_over_p"]
+    m["fair_over_p_power"] = [power_devig(o, u) for o, u in zip(m["over_implied_p"], m["under_implied_p"])]
+    m["fair_under_p_power"] = 1.0 - m["fair_over_p_power"]
     return m[FAIR_TWO_SIDED_COLUMNS].reset_index(drop=True)
 
 
@@ -162,6 +190,7 @@ def normalize_ladder(df: pd.DataFrame, *, book: str, slate_date: str, fetched_at
         "dk_event_id": "source_event_id",
         "pp_game_id": "source_event_id",
         "mult": "payout_multiplier",
+        "start_time": "event_start",
     }
     raw = raw.rename(columns={k: v for k, v in rename.items() if k in raw.columns and v not in raw.columns})
     if "side" not in raw.columns:
@@ -190,6 +219,7 @@ def normalize_ladder(df: pd.DataFrame, *, book: str, slate_date: str, fetched_at
     for c in LADDER_COLUMNS:
         if c not in raw.columns:
             raw[c] = pd.NA
+    raw["event_start"] = raw["event_start"].map(lambda x: "" if x is None or pd.isna(x) else str(x).strip())
     out = raw[LADDER_COLUMNS].dropna(subset=["line", "player", "prop"])
     return out.reset_index(drop=True)
 
@@ -226,8 +256,9 @@ def append_history(repo_root: Path, prefix: str, slate_date: str, df: pd.DataFra
     if key_cols:
         merged = merged.drop_duplicates(subset=key_cols, keep="last")
     merged = merged.drop(columns=["_hour"], errors="ignore")
-    if "american_odds" in merged.columns:
-        merged["american_odds"] = merged["american_odds"].astype(str).replace({"nan": "", "None": ""})
+    for c in ("american_odds", "event_start", "over_american_odds", "under_american_odds"):
+        if c in merged.columns:
+            merged[c] = merged[c].astype(str).replace({"nan": "", "None": "", "<NA>": ""})
     if "payout_multiplier" in merged.columns:
         merged["payout_multiplier"] = pd.to_numeric(merged["payout_multiplier"], errors="coerce")
     if "book_implied_p" in merged.columns:
@@ -275,6 +306,7 @@ def dk_frame_to_ladder(dk: pd.DataFrame) -> pd.DataFrame:
     prop = raw["prop_type"] if "prop_type" in raw.columns else raw.get("prop", "")
     odds = raw["dk_american_odds"] if "dk_american_odds" in raw.columns else raw.get("american_odds", pd.NA)
     eid = raw["dk_event_id"] if "dk_event_id" in raw.columns else ""
+    start = raw["start_time"] if "start_time" in raw.columns else ""
     return pd.DataFrame(
         {
             "sport": sport,
@@ -286,5 +318,6 @@ def dk_frame_to_ladder(dk: pd.DataFrame) -> pd.DataFrame:
             "source_event_id": eid,
             "side": raw["side"],
             "payout_multiplier": pd.NA,
+            "event_start": start,
         }
     )

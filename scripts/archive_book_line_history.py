@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -159,10 +160,22 @@ def _join_same_line(pp: pd.DataFrame, book: pd.DataFrame, *, pick: str, exact_on
     return out[PP_SAME_LINE_COLUMNS]
 
 
-def _ingest_ladder_csv(path: Path, book: str, slate_date: str, fetched_at: str) -> pd.DataFrame:
+def _file_fetched_at(raw: pd.DataFrame, path: Path) -> str:
+    """When the book was actually pulled: the CSV's own stamp, else file mtime (never 'now')."""
+    if "fetched_at" in raw.columns:
+        vals = raw["fetched_at"].dropna().astype(str).str.strip()
+        vals = vals[vals.ne("")]
+        if not vals.empty:
+            return vals.iloc[0]
+    mtime = datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc)
+    return mtime.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _ingest_ladder_csv(path: Path, book: str, slate_date: str) -> pd.DataFrame:
     if not path.is_file():
         return pd.DataFrame()
     raw = pd.read_csv(path)
+    fetched_at = _file_fetched_at(raw, path)
     if book == "draftkings" and "dk_american_odds" in raw.columns:
         raw = dk_frame_to_ladder(raw)
     # legacy short schema sport,player,prop,line,odds,kind
@@ -188,7 +201,6 @@ def main() -> None:
 
     root = Path(args.repo_root)
     slate = args.date
-    fetched_at = utc_now_iso()
     books_dir = root / "outputs" / slate / "books"
     books_dir.mkdir(parents=True, exist_ok=True)
 
@@ -217,7 +229,7 @@ def main() -> None:
 
     ladders = []
     for book, path in (("fanduel", fd_path), ("draftkings", dk_path), ("underdog", ud_path)):
-        part = _ingest_ladder_csv(path, book, slate, fetched_at)
+        part = _ingest_ladder_csv(path, book, slate)
         if part.empty:
             print(f"[archive] {book}: missing/empty ({path})")
             continue

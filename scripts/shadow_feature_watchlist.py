@@ -381,6 +381,8 @@ def summarize(out_dir: Path) -> dict:
             "mean_power3_payout": None if pay is None or math.isnan(pay) else round(pay, 3),
             "power3_ev_per_dollar_iid": None if ev3 is None else round(ev3, 3),
             "clears_break_even_at_lb": (lb is not None and be is not None and not math.isnan(be) and lb > be),
+            "ev_edge_pp": ev_edge(p, be),
+            "ev_edge_at_lb_pp": ev_edge(lb, be),
             "weekly": weekly,
             "backtest": spec["backtest"],
         }
@@ -395,8 +397,43 @@ def summarize(out_dir: Path) -> dict:
         "dates": sorted({r.get("date") for r in rows if r.get("date")}),
         "baselines": {k: {**v, "hr": round(100.0 * v["hits"] / v["n"], 1) if v["n"] else None} for k, v in base.items()},
         "cells": cells,
+        "ev_rank": ev_rank(cells),
     }
     return summary
+
+
+def ev_edge(hit_rate: float | None, break_even: float | None) -> float | None:
+    """Hit rate minus the leg break-even, in percentage points."""
+    if hit_rate is None or break_even is None or math.isnan(break_even):
+        return None
+    return round(100.0 * (hit_rate - break_even), 1)
+
+
+def ev_rank(cells: dict) -> list[dict]:
+    """Cells ordered by edge over break-even at the Wilson lower bound (then raw edge).
+
+    A steep Goblin haircut (break-even near 100%) ranks last even when its raw hit rate is high.
+    """
+    rows = [
+        {
+            "cell": name,
+            "graded_n": c.get("graded_n"),
+            "hr": c.get("hr"),
+            "break_even": c.get("mean_leg_break_even"),
+            "ev_edge_pp": c.get("ev_edge_pp"),
+            "ev_edge_at_lb_pp": c.get("ev_edge_at_lb_pp"),
+        }
+        for name, c in cells.items()
+    ]
+
+    def key(r: dict) -> tuple:
+        lb, raw = r["ev_edge_at_lb_pp"], r["ev_edge_pp"]
+        return (lb is None, -(lb if lb is not None else 0.0), -(raw if raw is not None else 0.0))
+
+    ranked = sorted(rows, key=key)
+    for i, r in enumerate(ranked, 1):
+        r["rank"] = i
+    return ranked
 
 
 def main() -> int:
@@ -435,6 +472,9 @@ def main() -> int:
             f"  {cell:28s} n={c['graded_n']:5d} hr={c['hr']} lb={c['wilson_lb']} "
             f"base={c['baseline_hr']} be={c['mean_leg_break_even']} ev3={c['power3_ev_per_dollar_iid']}"
         )
+    print("[feature-watch] EV rank (hit rate - break-even, at Wilson LB):")
+    for r in summary["ev_rank"]:
+        print(f"  {r['rank']:>2}. {r['cell']:28s} edge@lb={r['ev_edge_at_lb_pp']} edge={r['ev_edge_pp']} be={r['break_even']}")
     print(f"[feature-watch] summary -> {summary_path}")
     return 0
 

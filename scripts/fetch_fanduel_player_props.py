@@ -98,7 +98,12 @@ def _fd_odds(runner: dict) -> Any:
     return o.get("americanOdds")
 
 
-def list_events(session, sport: str) -> List[Tuple[str, str]]:
+def _started(start: str) -> bool:
+    ts = pd.to_datetime(start, utc=True, errors="coerce")
+    return bool(pd.notna(ts) and ts <= pd.Timestamp.now(tz="UTC"))
+
+
+def list_events(session, sport: str) -> List[Tuple[str, str, str]]:
     r = session.get(
         f"{SBAPI}/content-managed-page",
         params={**FD_P, "page": "CUSTOM", "customPageId": sport},
@@ -113,9 +118,14 @@ def list_events(session, sport: str) -> List[Tuple[str, str]]:
     ev = (r.json().get("attachments") or {}).get("events") or {}
     out = []
     for k, v in ev.items():
-        name = str((v or {}).get("name") or "")
-        if "@" in name and "(" not in name:
-            out.append((str(k), name))
+        v = v or {}
+        name = str(v.get("name") or "")
+        if "@" not in name or "(" in name:
+            continue
+        start = str(v.get("openDate") or v.get("startTime") or "").strip()
+        if v.get("inPlay") or _started(start):
+            continue
+        out.append((str(k), name, start))
     return out
 
 
@@ -222,7 +232,7 @@ def fetch_sport(session, sport: str, *, sleep_s: float = 0.1) -> List[dict]:
     rows: List[dict] = []
     events = list_events(session, sport)
     print(f"[fanduel] {sport} games={len(events)}")
-    for eid, name in events:
+    for eid, name, start in events:
         for tab in tabs:
             try:
                 r = session.get(
@@ -244,6 +254,7 @@ def fetch_sport(session, sport: str, *, sleep_s: float = 0.1) -> List[dict]:
             part = parse_markets(sport, mk)
             for row in part:
                 row["source_event_id"] = eid
+                row["event_start"] = start
             rows.extend(part)
             time.sleep(sleep_s)
         print(f"  [fanduel] {name[:48]!r} cumulative_rungs={len(rows)}")

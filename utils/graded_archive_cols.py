@@ -8,6 +8,8 @@ Sources, in order:
   2. G1..G10 game tape on the row (l10_std / l10_median when no column exists).
   3. ``data/cache/game_lines.db`` for game total / spread / implied team total / home-away.
   4. ``data/line_history.db`` for the first and last PrizePicks line before start.
+  5. ``data/cache/proporacle_ref.db`` box scores for minutes (NHL: TOI) over the last
+     3 / 10 games before the slate date -> min_l3, min_l10, min_trend (L3 - L10), min_cv.
 
 Lookups are read-only and soft: a missing DB or schema leaves the column blank.
 """
@@ -43,6 +45,8 @@ ARCHIVE_COLS: tuple[str, ...] = (
     "proj_minutes",
     "min_l3",
     "min_l10",
+    "min_trend",
+    "min_cv",
     "star_out",
     "facilitator_out",
     "h2h_n",
@@ -70,7 +74,9 @@ ALIASES: dict[str, tuple[str, ...]] = {
     "home_away": ("Home/Away",),
     "proj_minutes": ("Expected Snaps",),
     "min_l3": ("min_last3_avg",),
-    "min_l10": ("min_last10_avg", "toi_avg_L10"),
+    "min_l10": ("min_last10_avg", "minutes_mean_L10", "toi_avg_L10"),
+    "min_trend": (),
+    "min_cv": (),
     "star_out": ("team_star_out",),
     "facilitator_out": ("key_facilitator_out",),
     "h2h_n": ("H2H Games", "h2h_games"),
@@ -306,6 +312,80 @@ def _fill_line_history(out: pd.DataFrame, sport: str, date_str: str, repo_root: 
         out["standard_line"] = out["standard_line"].where(out["standard_line"].notna(), pp_fill)
 
 
+_MINUTES_TABLE = {
+    "NBA": ("nba", "minutes"),
+    "NBA1Q": ("nba", "minutes"),
+    "NBA1H": ("nba", "minutes"),
+    "WNBA": ("wnba", "minutes"),
+    "WNBA1Q": ("wnba", "minutes"),
+    "WNBA1H": ("wnba", "minutes"),
+    "CBB": ("cbb", "minutes"),
+    "CBB1H": ("cbb", "minutes"),
+    "NHL": ("nhl", "toi"),
+}
+
+
+def minutes_window_stats(vals: list[float]) -> tuple[float, float, float]:
+    """(L3 mean, L10 mean, L10 CV) from most-recent-first minutes. NaN when the window is short."""
+    v = [float(x) for x in vals[:10] if x is not None and np.isfinite(x) and x > 0]
+    l3 = float(np.mean(v[:3])) if len(v) >= 3 else np.nan
+    l10 = float(np.mean(v)) if len(v) >= 5 else np.nan
+    cv = float(np.std(v, ddof=1) / l10) if len(v) >= 5 and l10 > 0 else np.nan
+    return l3, l10, cv
+
+
+def _fill_minutes_from_ref(out: pd.DataFrame, sport: str, date_str: str, repo_root: Path) -> None:
+    spec = _MINUTES_TABLE.get(sport)
+    if not spec or not date_str:
+        return
+    table, col = spec
+    db = repo_root / "data" / "cache" / "proporacle_ref.db"
+    player_c = _first_col(out, ("player", "Player"))
+    if not db.exists() or player_c is None:
+        return
+    has_id = table != "nhl"
+    id_sel = "espn_athlete_id" if has_id else "NULL"
+    floor = (pd.Timestamp(date_str) - pd.Timedelta(days=150)).strftime("%Y-%m-%d")
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        box = pd.read_sql_query(
+            f"SELECT game_date, player, {id_sel} AS pid, {col} AS mins FROM {table} "
+            f"WHERE game_date >= ? AND game_date < ? AND {col} > 0",
+            con,
+            params=(floor, date_str),
+        )
+    finally:
+        con.close()
+    if box.empty:
+        return
+    box = box.sort_values("game_date", ascending=False, kind="stable")
+    by_name = box.groupby(box["player"].map(_norm_player), sort=False)["mins"].apply(list).to_dict()
+    by_id: dict = {}
+    if has_id:
+        ids = box["pid"].astype(str).str.replace(r"\.0$", "", regex=True)
+        by_id = box.groupby(ids, sort=False)["mins"].apply(list).to_dict()
+    id_c = _first_col(out, ("ESPN_ATHLETE_ID", "espn_athlete_id", "espn_id")) if has_id else None
+    row_ids = (
+        out[id_c].astype(str).str.replace(r"\.0$", "", regex=True) if id_c else pd.Series("", index=out.index)
+    )
+    names = out[player_c].map(_norm_player)
+    stats = [
+        minutes_window_stats(by_id.get(i) or by_name.get(n) or [])
+        for i, n in zip(row_ids, names)
+    ]
+    l3 = pd.Series([s[0] for s in stats], index=out.index, dtype=float)
+    l10 = pd.Series([s[1] for s in stats], index=out.index, dtype=float)
+    cv = pd.Series([s[2] for s in stats], index=out.index, dtype=float)
+    out["min_l3"] = out["min_l3"].where(out["min_l3"].notna(), l3)
+    out["min_l10"] = out["min_l10"].where(out["min_l10"].notna(), l10)
+    out["min_cv"] = out["min_cv"].where(out["min_cv"].notna(), cv)
+
+
+def _fill_min_trend(out: pd.DataFrame) -> None:
+    trend = out["min_l3"] - out["min_l10"]
+    out["min_trend"] = out["min_trend"].where(out["min_trend"].notna(), trend)
+
+
 def _fill_standard_from_board(out: pd.DataFrame, sport: str) -> None:
     """Standard rows carry their own line; Goblin/Demon rows take the board's Standard line."""
     player_c = _first_col(out, ("player", "Player"))
@@ -366,6 +446,11 @@ def add_archive_columns(
             _fill_line_history(out, sport_u, str(date_str or "")[:10], root)
         except Exception as exc:
             print(f"  [archive-cols] line history skipped: {exc}")
+        try:
+            _fill_minutes_from_ref(out, sport_u, str(date_str or "")[:10], root)
+        except Exception as exc:
+            print(f"  [archive-cols] minutes skipped: {exc}")
+    _fill_min_trend(out)
     try:
         _fill_standard_from_board(out, sport_u)
     except Exception as exc:

@@ -15,6 +15,7 @@ param(
     [string]$Root = "",
     [string]$Window = "",
     [switch]$SeedOnly,
+    [switch]$SkipUnderdog,
     [string]$Sports = "nba,nfl",
     [string]$DkLeagues = "nba,nfl"
 )
@@ -99,16 +100,18 @@ if (-not $SeedOnly) {
     )
     $fdOk = (($c -eq 0) -and (Test-Path -LiteralPath $fdOut))
 
-    $udProps = Join-Path $Root "outputs\$Date\underdog_props.csv"
-    $udLadder = Join-Path $booksDir "underdog_props_ladder.csv"
-    $c = Invoke-SoftPy "Underdog fetch" @(
-        (Join-Path $Root "scripts\fetch_underdog_pickem.py"),
-        "--sport", "ALL",
-        "--output", $udProps,
-        "--ladder-output", $udLadder,
-        "--slate-date", $Date
-    )
-    $udOk = (($c -eq 0) -and (Test-Path -LiteralPath $udLadder))
+    if (-not $SkipUnderdog) {
+        $udProps = Join-Path $Root "outputs\$Date\underdog_props.csv"
+        $udLadder = Join-Path $booksDir "underdog_props_ladder.csv"
+        $c = Invoke-SoftPy "Underdog fetch" @(
+            (Join-Path $Root "scripts\fetch_underdog_pickem.py"),
+            "--sport", "ALL",
+            "--output", $udProps,
+            "--ladder-output", $udLadder,
+            "--slate-date", $Date
+        )
+        $udOk = (($c -eq 0) -and (Test-Path -LiteralPath $udLadder))
+    }
 
     $dkParts = New-Object System.Collections.Generic.List[string]
     foreach ($lg in ($DkLeagues -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {

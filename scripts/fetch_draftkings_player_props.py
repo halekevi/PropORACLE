@@ -287,6 +287,11 @@ def _event_lookup(root: dict) -> Dict[str, dict]:
     return {str(e.get("eventId")): e for e in events if isinstance(e, dict) and e.get("eventId") is not None}
 
 
+def _event_started(start: str) -> bool:
+    ts = pd.to_datetime(start, utc=True, errors="coerce") if start else pd.NaT
+    return bool(pd.notna(ts) and ts <= pd.Timestamp.now(tz="UTC"))
+
+
 def _parse_teams_from_event_name(name: str) -> Tuple[str, str]:
     """Best-effort away/home abbrevs from event name like 'MEM @ MIL' or 'Team A vs Team B'."""
     if not name:
@@ -411,6 +416,8 @@ def _flatten_offers_for_subcategory(
                             start_time = str(ev.get("startEventDate") or "").strip()
                         if not away_abbr:
                             away_abbr, home_abbr = _parse_teams_from_event_name(str(ev.get("name") or ""))
+                    if _event_started(start_time):
+                        continue
 
                     for out in market.get("outcomes") or []:
                         if not isinstance(out, dict):
