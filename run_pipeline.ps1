@@ -4065,7 +4065,7 @@ $SoccerJob = Start-Job -ScriptBlock {
     if ($ok) { $ok = Invoke-Step7b-Job "Soccer" $RepoRoot "$SoccerRunOutDir\step7_soccer_ranked.xlsx" }
     if ($ok) { $ok = Run-Step-Job "Soccer Step 8 - Direction Context"  $SoccerDir (Join-Path $RepoRoot "Sports\Soccer\scripts\step8_add_direction_context_soccer.py")  "--input `"$SoccerRunOutDir\step7_soccer_ranked.xlsx`" --sheet ALL --output `"$SoccerRunOutDir\step8_soccer_direction.csv`" --xlsx `"$SoccerRunOutDir\step8_soccer_direction_clean.xlsx`" --date $Date" }
     return $ok
-} -ArgumentList $SoccerDir, $Date, $soccerJobSkipFetch, $Root, [bool]$SkipDefenseRefresh, $SoccerRunOutDir
+} -ArgumentList $SoccerDir, $Date, $soccerJobSkipFetch, $Root, ([bool]$SkipDefenseRefresh), $SoccerRunOutDir
 }
 
 # -- Tennis Job ---------------------------------------------------------------
@@ -4599,7 +4599,7 @@ if ($wnbaParallel -and (Test-SoftPullAllowJob "WNBA")) {
         } finally {
             Pop-Location
         }
-    } -ArgumentList $Root, $Date, [bool]$wnbaJobSkipFetch, $WNBACdp
+    } -ArgumentList $Root, $Date, ([bool]$wnbaJobSkipFetch), $WNBACdp
 } elseif ($wnbaParallel) {
     Write-Host "  [WNBA] soft-pull skip -- not in this window's pipeline list" -ForegroundColor DarkGray
     Complete-SoftPullFetchTurn -Sport "WNBA"
@@ -4653,7 +4653,7 @@ $NFLJob = Start-Job -ScriptBlock {
     } finally {
         Pop-Location
     }
-} -ArgumentList $Root, $Date, [bool]$nflJobSkipFetch
+} -ArgumentList $Root, $Date, ([bool]$nflJobSkipFetch)
 } elseif ($NFL_PARALLEL_ACTIVE) {
     Write-Host "  [NFL] soft-pull skip -- not in this window's pipeline list" -ForegroundColor DarkGray
     Complete-SoftPullFetchTurn -Sport "NFL"
