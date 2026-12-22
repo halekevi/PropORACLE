@@ -2441,56 +2441,6 @@ body > nav.snav.glass-card {
     </div>
   </details>
 
-  <!-- L5 STREAKS -->
-  <details class="home-cat" id="l5-streaks-cat">
-    <summary><span class="home-cat-title">L5 <span>Streaks</span></span></summary>
-    <div class="home-cat-body">
-  <div class="home-cat-flat" style="margin-bottom:40px;">
-    <div class="sec-header">
-      <span style="font-size:9px;color:var(--muted);letter-spacing:2px;">PERFECT LAST 5</span>
-      <div class="sec-line"></div>
-    </div>
-
-    <div class="sub-header" style="color:var(--green);">
-      TOP OVERS — LAST 5
-      <span class="sh-line" style="background:rgba(125,255,203,.2);"></span>
-    </div>
-    <div id="l5-over-grid" class="streak-grid"></div>
-
-    <div class="sub-header" style="color:var(--amber);">
-      TOP UNDERS — LAST 5
-      <span class="sh-line" style="background:rgba(255,192,107,.2);"></span>
-    </div>
-    <div id="l5-under-grid" class="streak-grid" style="margin-bottom:0;"></div>
-  </div>
-    </div>
-  </details>
-
-  <!-- L10 STREAKS -->
-  <details class="home-cat" id="l10-streaks-cat">
-    <summary><span class="home-cat-title">L10 <span>Streaks</span></span></summary>
-    <div class="home-cat-body">
-  <div class="home-cat-flat" style="margin-bottom:40px;">
-    <div class="sec-header">
-      <span style="font-size:9px;color:var(--muted);letter-spacing:2px;">LAST 10 GAMES</span>
-      <div class="sec-line"></div>
-    </div>
-
-    <div class="sub-header" style="color:var(--green);">
-      OVER STREAKS — LAST 10
-      <span class="sh-line" style="background:rgba(125,255,203,.2);"></span>
-    </div>
-    <div id="l10-over-grid" class="streak-grid"></div>
-
-    <div class="sub-header" style="color:var(--amber);">
-      UNDER STREAKS — LAST 10
-      <span class="sh-line" style="background:rgba(255,192,107,.2);"></span>
-    </div>
-    <div id="l10-under-grid" class="streak-grid" style="margin-bottom:0;"></div>
-  </div>
-    </div>
-  </details>
-
 </div>
 
 <div id="prop-detail-overlay" class="prop-detail-overlay hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)closePropDetailPanel()">
@@ -5539,6 +5489,8 @@ function streakCard(p, n) {
 }
 
 function renderStreaks() {
+  // L5 / L10 streak panels were removed — Props Board rows carry that tape now.
+  if (!document.getElementById("l5-over-grid")) return;
   const STREAK_CARD_LIMIT = 10;
   // Use REAL pipeline hit counts from /api/slate
   function realHits(p, n) {
