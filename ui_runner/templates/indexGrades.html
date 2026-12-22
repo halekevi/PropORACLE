@@ -3486,6 +3486,59 @@ function ensureFrameCollapseCss(doc) {
     html[data-slate-single="1"] .main > details[open] > summary::-webkit-details-marker{display:none;}
     .player-record-table th:nth-child(3),
     .player-record-table td:nth-child(3){display:none;}
+    .is-neutral{color:rgba(255,255,255,0.92);}
+    .is-dim{color:rgba(255,255,255,0.38) !important;}
+    .slate-rate-bar > i.is-dim{background:rgba(255,255,255,0.16);}
+    .slate-rate-bar > i.is-neutral{background:rgba(255,255,255,0.35);}
+    .slate-rate-bar > b.is-be{width:2px;background:#d4af37;}
+    .gf-facebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 12px;}
+    .gf-facebar .gf-label{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-right:4px;}
+    .gf-facebar .gf-face{
+      appearance:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;
+      padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.6);
+    }
+    .gf-facebar .gf-face:hover{color:#fff;border-color:rgba(255,255,255,0.22);}
+    .gf-facebar .gf-face.active{color:#d4af37;border-color:rgba(212,175,55,0.4);background:rgba(212,175,55,0.1);}
+    .slate-sport-jump .slate-sport-jump-btn.is-takeaways{border-style:dashed !important;justify-content:center !important;}
+    .slate-sport-jump-btn.is-takeaways .sj-title,.slate-sport-jump-btn.is-takeaways .sj-rate{color:#d4af37;}
+    .gf-panel{font-family:'Inter',sans-serif;}
+    .gf-note{font-size:11px;line-height:1.5;color:rgba(255,255,255,0.5);margin:2px 0 10px;}
+    .gf-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .gf-box{border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:4px 8px 8px;background:rgba(255,255,255,0.015);margin-bottom:12px;}
+    .gf-scroll{overflow-x:auto;}
+    .gf-box-title{font-size:10px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;padding:8px 6px 4px;}
+    .gf-sub{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1.4px;color:#d4af37;margin:16px 0 6px;}
+    .gf-sub small{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.3px;color:rgba(255,255,255,0.45);margin-left:6px;}
+    .gf-table{width:100%;border-collapse:collapse;}
+    .gf-table th{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.4);font-weight:600;text-align:left;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,0.08);background:transparent !important;}
+    .gf-table td{font-size:12px;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,0.04);background:transparent !important;color:rgba(255,255,255,0.88);}
+    .gf-table th.r,.gf-table td.r{text-align:right;font-variant-numeric:tabular-nums;}
+    .gf-table .gf-muted{color:rgba(255,255,255,0.4);}
+    .gf-table .is-hot{color:#9fd8a7;}
+    .gf-table .is-cold{color:#d07a78;}
+    .gf-table .is-mid{color:#c4a574;}
+    .gf-table .gf-row-small td,.gf-table .gf-row-small td.is-hot,.gf-table .gf-row-small td.is-cold,.gf-table .gf-row-small td.is-mid{color:rgba(255,255,255,0.4);}
+    .gf-barcell{width:150px;}
+    .gf-barcell-wide{width:220px;}
+    .gf-barcell .slate-rate-bar{margin-top:0;}
+    .gf-row-empty td{color:rgba(255,255,255,0.3);}
+    .gf-row-small td{color:rgba(255,255,255,0.4);}
+    .gf-row-sel td{background:rgba(212,175,55,0.05) !important;}
+    .gf-tier{display:inline-block;min-width:22px;text-align:center;font-weight:700;font-size:11px;padding:2px 0;border-radius:5px;background:rgba(255,255,255,0.07);}
+    .gf-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);}
+    .gf-badge-gob{color:#d4af37;border-color:rgba(212,175,55,0.4);}
+    .gf-badge-std{color:#9eb8c4;border-color:rgba(158,184,196,0.4);}
+    .gf-badge-dem{color:#b8a99a;border-color:rgba(184,169,154,0.4);}
+    .gf-grid th,.gf-grid td{text-align:center;}
+    .gf-grid th:first-child,.gf-grid td:first-child{text-align:left;}
+    .gf-grid .gf-grp{border-left:1px solid rgba(255,255,255,0.08);}
+    .gf-grid .gf-total td{border-top:1px solid rgba(255,255,255,0.12);}
+    .gf-cell-rate{font-weight:700;display:block;}
+    .gf-cell-n{display:block;font-size:10px;color:rgba(255,255,255,0.38);}
+    .gf-heatmap td{text-align:center;padding:5px 4px;}
+    .gf-heatmap td:first-child{text-align:left;padding-left:8px;}
+    .gf-heat{border-radius:6px;padding:5px 2px;font-size:11px;font-weight:600;}
+    .gf-heat span{display:block;font-size:9px;font-weight:500;opacity:0.75;}
     .sport-view-tabs{
       display:flex;flex-wrap:nowrap;gap:0;margin:0 0 10px;padding:3px;
       width:100%;max-width:100%;box-sizing:border-box;
@@ -3541,6 +3594,11 @@ function ensureFrameCollapseCss(doc) {
       .slate-kpi-value{font-size:26px;}
       .slate-sport-jump{gap:6px;padding:4px 0 8px;margin:0 0 8px;}
       .slate-sport-jump .slate-sport-jump-btn{min-width:108px;padding:7px 10px 8px !important;}
+      .gf-two{grid-template-columns:1fr;}
+      .gf-barcell{width:90px;}
+      .gf-barcell-wide{width:110px;}
+      .gf-facebar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+      .gf-facebar .gf-face{flex:0 0 auto;}
       .sport-view-tabs{
         top:0;width:100%;max-width:100%;
         display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:0;
@@ -4050,6 +4108,310 @@ function organizeSlateEvalEfficiency(doc) {
   bindSlateExclusiveSportAccordion(doc);
   autoOpenPreferredSlateSport(doc);
   _slateNotifyFrameHeight();
+  enhanceSlateFaces(doc).catch(() => {});
+}
+
+const SLATE_FACE_KEY = 'grades-slate-face';
+const SLATE_FACE_DEFAULT = 'Goblin OVER';
+const SLATE_SMALL_N = 15;
+const SLATE_BW_SPLIT_MIN = 10;
+const SLATE_PROP_MIN_DECIDED = 5;
+const _slateFacesCache = {};
+
+function _sfEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function _sfPct(c) { return c && c[1] ? (100 * c[0]) / c[1] : null; }
+function _sfFmt(v) { return v == null ? '—' : v.toFixed(1) + '%'; }
+function _sfFaceLabel(f) { return f === 'All' ? 'All faces' : f; }
+function _sfRef(data, face) { return face === 'All' ? 50 : data.break_even[face]; }
+
+function _sfTone(rate, n, ref) {
+  if (rate == null || (n != null && n < SLATE_SMALL_N)) return 'is-dim';
+  if (ref == null) return rate >= 50 ? 'is-mid' : 'is-cold';
+  if (rate >= ref) return 'is-hot';
+  if (rate >= ref - 8) return 'is-mid';
+  return 'is-cold';
+}
+
+function _sfBar(rate, tone, ref, refIsBe) {
+  const w = Math.max(0, Math.min(100, rate || 0));
+  const tick = ref == null ? '' : `<b class="${refIsBe ? 'is-be' : ''}" style="left:${ref}%"></b>`;
+  return `<span class="slate-rate-bar"><i class="${tone}" style="width:${w}%"></i>${tick}</span>`;
+}
+
+function _sfSportKey(det, idx) {
+  const st = _slateSportStats(det, idx);
+  if (/all\s*sports/i.test(st.title)) return 'ALL';
+  if (/takeaways/i.test(st.title)) return null;
+  return st.name.toUpperCase().replace(/\s+/g, '');
+}
+
+function _sfGetFace(data) {
+  let f = '';
+  try { f = localStorage.getItem(SLATE_FACE_KEY) || ''; } catch (_e) {}
+  return f === 'All' || data.faces.includes(f) ? f : SLATE_FACE_DEFAULT;
+}
+
+async function _sfLoad(dateStr) {
+  if (_slateFacesCache[dateStr]) return _slateFacesCache[dateStr];
+  const res = await fetch('/api/grades/slate-faces?date=' + encodeURIComponent(dateStr), { cache: 'no-store' });
+  if (!res.ok) return null;
+  const data = await res.json();
+  if (!data || !data.sports) return null;
+  _slateFacesCache[dateStr] = data;
+  return data;
+}
+
+function _sfRenderKpis(doc, data, face) {
+  const row = doc.querySelector('.main > .slate-kpis');
+  if (!row) return;
+  const ref = _sfRef(data, face);
+  const all = (data.sports.ALL && data.sports.ALL.totals[face]) || [0, 0];
+  const rate = _sfPct(all);
+  const pooled = face === 'All';
+  const ranked = Object.entries(data.sports)
+    .filter(([k, v]) => k !== 'ALL' && v.totals[face] && v.totals[face][1] >= SLATE_THIN_SPORT_PROPS)
+    .map(([k, v]) => ({ k, n: v.totals[face][1], r: _sfPct(v.totals[face]) }))
+    .sort((a, b) => b.r - a.r);
+  const thin = Object.entries(data.sports)
+    .filter(([k, v]) => k !== 'ALL' && v.totals[face] && v.totals[face][1] > 0 && v.totals[face][1] < SLATE_THIN_SPORT_PROPS)
+    .map(([k, v]) => `${k} ${v.totals[face][1]}`);
+  const tone = pooled ? 'is-neutral' : _sfTone(rate, all[1], ref);
+  let html = `<div class="slate-kpi"><div class="slate-kpi-label">${pooled ? 'Whole board · all faces' : _sfEsc(face) + ' · all sports'}</div>
+    <div class="slate-kpi-value ${tone}">${_sfFmt(rate)}</div>
+    <div class="slate-kpi-sub">${all[1].toLocaleString('en-US')} decided${pooled ? ' · mixes Goblin, Standard and Demon' : ''}</div>
+    ${_sfBar(rate, tone, ref, !pooled)}</div>`;
+  const gap = ref != null && rate != null ? rate - ref : null;
+  html += `<div class="slate-kpi"><div class="slate-kpi-label">vs break-even</div>
+    <div class="slate-kpi-value ${gap == null ? 'is-neutral' : gap >= 0 ? 'is-hot' : 'is-cold'}">${gap == null ? '—' : (gap >= 0 ? '+' : '') + gap.toFixed(1) + ' pts'}</div>
+    <div class="slate-kpi-sub">${ref == null ? 'no payout quote for this face' : pooled ? '50% reference (pick a face for break-even)' : 'break-even ' + ref + '% (2-pick)'}</div></div>`;
+  if (ranked.length >= 2) {
+    const best = ranked[0];
+    const worst = ranked[ranked.length - 1];
+    html += `<div class="slate-kpi"><div class="slate-kpi-label">Best sport</div><div class="slate-kpi-value ${_sfTone(best.r, best.n, ref)}">${_sfEsc(best.k)} ${_sfFmt(best.r)}</div><div class="slate-kpi-sub">${best.n.toLocaleString('en-US')} decided</div></div>`;
+    html += `<div class="slate-kpi"><div class="slate-kpi-label">Worst sport</div><div class="slate-kpi-value ${_sfTone(worst.r, worst.n, ref)}">${_sfEsc(worst.k)} ${_sfFmt(worst.r)}</div><div class="slate-kpi-sub">${worst.n.toLocaleString('en-US')} decided${thin.length ? ' · thin (&lt;' + SLATE_THIN_SPORT_PROPS + '): ' + _sfEsc(thin.join(', ')) : ''}</div></div>`;
+  }
+  row.innerHTML = html;
+}
+
+function _sfRenderFacebar(doc, data, face, onPick) {
+  const main = doc.querySelector('.main');
+  if (!main) return;
+  let bar = main.querySelector(':scope > .gf-facebar');
+  if (!bar) {
+    bar = doc.createElement('div');
+    bar.className = 'gf-facebar';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Pick type and direction');
+    main.insertBefore(bar, main.firstChild);
+    bar.addEventListener('click', (ev) => {
+      const b = ev.target && ev.target.closest ? ev.target.closest('[data-face]') : null;
+      if (b) onPick(b.dataset.face);
+    });
+  }
+  bar.innerHTML = '<span class="gf-label">Face</span>' + [...data.faces, 'All'].map((f) =>
+    `<button type="button" class="gf-face${f === face ? ' active' : ''}" data-face="${_sfEsc(f)}" aria-pressed="${f === face}">${_sfEsc(_sfFaceLabel(f))}</button>`
+  ).join('');
+}
+
+function _sfRenderStrip(doc, data, face) {
+  const ref = _sfRef(data, face);
+  const sports = _slateSportsInMain(doc.querySelector('.main'));
+  doc.querySelectorAll('.slate-sport-jump-btn').forEach((btn) => {
+    const det = sports.find((d) => d.id === btn.dataset.target);
+    if (!det) return;
+    const key = _sfSportKey(det, sports.indexOf(det));
+    if (key === null) {
+      btn.classList.add('is-takeaways');
+      btn.innerHTML = '<span class="sj-top"><span class="sj-title">Takeaways</span><span class="sj-rate">→</span></span><span class="sj-meta">notes for the day</span>';
+      return;
+    }
+    const sd = data.sports[key];
+    const c = (sd && sd.totals[face]) || [0, 0];
+    const r = _sfPct(c);
+    const thin = key !== 'ALL' && c[1] > 0 && c[1] < SLATE_THIN_SPORT_PROPS;
+    const tone = !c[1] || thin ? 'is-dim' : face === 'All' ? (key === 'ALL' ? 'is-neutral' : _slateRateTone(r)) : _sfTone(r, c[1], ref);
+    const name = key === 'ALL' ? 'All sports' : _slateSportStats(det, 0).name;
+    btn.innerHTML = `<span class="sj-top"><span class="sj-title">${_sfEsc(name)}</span><span class="sj-rate ${tone}">${c[1] ? _sfFmt(r) : '—'}</span></span>
+      <span class="sj-meta">${c[1] ? c[1].toLocaleString('en-US') + ' decided' + (thin ? ' · thin' : '') : 'no ' + _sfEsc(_sfFaceLabel(face)) + ' legs'}</span>
+      ${_sfBar(r, tone, ref, face !== 'All')}`;
+    const metaEl = det.querySelector(':scope > summary .sport-meta-count');
+    if (metaEl) {
+      if (!det.dataset.origMeta) det.dataset.origMeta = metaEl.innerHTML;
+      metaEl.innerHTML = face === 'All'
+        ? det.dataset.origMeta
+        : `${c[1].toLocaleString('en-US')} ${_sfEsc(face)} decided<span class="sport-meta-rate ${tone}">${_sfFmt(r)}</span>`;
+    }
+  });
+}
+
+function _sfPlayersHtml(data, sd, face) {
+  const ref = _sfRef(data, face);
+  const list = ((sd.players && sd.players[face]) || []).map(([p, t, h, n]) => ({ p, t, h, n, r: (100 * h) / n }));
+  if (!list.length) return `<p class="gf-note">No player has ${data.player_min_decided}+ decided ${_sfEsc(_sfFaceLabel(face))} legs.</p>`;
+  const top = [...list].sort((a, b) => b.r - a.r || b.n - a.n).slice(0, 8);
+  const cold = [...list].sort((a, b) => a.r - b.r || b.n - a.n).slice(0, 8);
+  const table = (rows, title, cls) => `<div class="gf-box"><div class="gf-box-title ${cls}">${title}</div><table class="gf-table">
+    <thead><tr><th>Player</th><th>Team</th><th class="r">H–M</th><th class="r">Rate</th><th></th></tr></thead><tbody>${rows.map((x) => {
+      const tone = face === 'All' ? _slateRateTone(x.r) : _sfTone(x.r, null, ref);
+      return `<tr><td>${_sfEsc(x.p)}</td><td class="gf-muted">${_sfEsc(x.t)}</td><td class="r">${x.h}–${x.n - x.h}</td><td class="r ${tone}">${_sfFmt(x.r)}</td><td class="gf-barcell">${_sfBar(x.r, tone, ref, face !== 'All')}</td></tr>`;
+    }).join('')}</tbody></table></div>`;
+  const note = face === 'All' ? '<p class="gf-note">All faces pooled: Goblin-heavy players look hot and Demon-heavy players look cold. Pick a face above for a fair comparison.</p>' : '';
+  return note + `<p class="gf-note">${_sfEsc(_sfFaceLabel(face))} only · min ${data.player_min_decided} decided · bar tick = ${face === 'All' ? '50%' : ref == null ? 'none (no quote)' : 'break-even ' + ref + '%'}</p>
+    <div class="gf-two">${table(top, 'Top players', 'is-hot')}${table(cold, 'Cold players', 'is-cold')}</div>`;
+}
+
+function _sfFaceBadge(f) {
+  const cls = f.startsWith('Goblin') ? 'gob' : f.startsWith('Demon') ? 'dem' : 'std';
+  return `<span class="gf-badge gf-badge-${cls}">${_sfEsc(f.split(' ')[0])}</span>`;
+}
+
+function _sfMatrixHtml(data, sd, face) {
+  let rows = '';
+  data.faces.forEach((f) => {
+    const be = data.break_even[f];
+    const dir = f.endsWith('UNDER') ? '▼ UNDER' : '▲ OVER';
+    const mf = (sd.matrix && sd.matrix[f]) || {};
+    const anyLegs = data.tiers.some((t) => mf[t] && mf[t][1]);
+    if (!anyLegs) return;
+    data.tiers.forEach((t) => {
+      const c = mf[t] || [0, 0];
+      const sel = face === f ? ' gf-row-sel' : '';
+      if (!c[1]) {
+        rows += `<tr class="gf-row-empty${sel}"><td>${_sfFaceBadge(f)}</td><td><span class="gf-tier">${t}</span></td><td>${dir}</td><td colspan="6">no legs in this tier</td></tr>`;
+        return;
+      }
+      const r = _sfPct(c);
+      const small = c[1] < SLATE_SMALL_N;
+      const tone = _sfTone(r, c[1], be);
+      const gap = be != null ? r - be : null;
+      rows += `<tr class="${small ? 'gf-row-small' : ''}${sel}"><td>${_sfFaceBadge(f)}</td><td><span class="gf-tier">${t}</span></td><td>${dir}</td>
+        <td class="r">${c[1].toLocaleString('en-US')}</td><td class="r ${small ? '' : 'is-hot'}">${c[0]}</td><td class="r ${small ? '' : 'is-cold'}">${c[1] - c[0]}</td>
+        <td class="r ${tone}">${_sfFmt(r)}</td><td class="r ${gap == null || small ? 'is-dim' : gap >= 0 ? 'is-hot' : 'is-cold'}">${gap == null ? '—' : (gap >= 0 ? '+' : '') + gap.toFixed(1)}</td>
+        <td class="gf-barcell gf-barcell-wide">${_sfBar(r, tone, be, true)}</td></tr>`;
+    });
+  });
+  if (!rows) return '<p class="gf-note">No decided legs with a rank tier.</p>';
+  return `<p class="gf-note">Grouped by face, tiers in order. Gold tick = 2-pick break-even (Goblin ${data.break_even['Goblin OVER']}%, Standard ${data.break_even['Standard OVER']}%; Demon has no quote). Greyed rows have fewer than ${SLATE_SMALL_N} decided.</p>
+    <div class="gf-box"><table class="gf-table"><thead><tr><th>Face</th><th>Tier</th><th>Dir</th><th class="r">Decided</th><th class="r">Hits</th><th class="r">Misses</th><th class="r">Hit rate</th><th class="r">vs BE</th><th>Bar</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function _sfDefTierHtml(data, sd) {
+  const faces = data.faces.filter((f) => sd.matrix && sd.matrix[f] && data.tiers.some((t) => sd.matrix[f][t] && sd.matrix[f][t][1]));
+  if (!faces.length) return '<p class="gf-note">No decided legs with a defense tier.</p>';
+  let head = '<tr><th rowspan="2">Def tier</th>' + faces.map((f) => `<th colspan="4" class="gf-grp">${_sfEsc(f)}</th>`).join('') + '</tr><tr>' +
+    faces.map(() => data.tiers.map((t, i) => `<th class="${i === 0 ? 'gf-grp' : ''}">${t}</th>`).join('')).join('') + '</tr>';
+  let body = '';
+  [...data.def_tiers, 'Total'].forEach((dt) => {
+    body += `<tr class="${dt === 'Total' ? 'gf-total' : ''}"><td>${dt}</td>`;
+    faces.forEach((f) => data.tiers.forEach((t, i) => {
+      const c = dt === 'Total' ? (sd.matrix[f][t] || [0, 0]) : (((sd.def_tier[f] || {})[dt] || {})[t] || [0, 0]);
+      const cls = i === 0 ? 'gf-grp' : '';
+      if (!c[1]) { body += `<td class="${cls} is-dim">—</td>`; return; }
+      const r = _sfPct(c);
+      body += `<td class="${cls}"><span class="gf-cell-rate ${_sfTone(r, c[1], data.break_even[f])}">${Math.round(r)}%</span><span class="gf-cell-n">n=${c[1]}</span></td>`;
+    }));
+    body += '</tr>';
+  });
+  return `<p class="gf-note">Rows = opponent defense tier. Colour is against each face's break-even; cells with fewer than ${SLATE_SMALL_N} decided are grey.</p>
+    <div class="gf-box gf-scroll"><table class="gf-table gf-grid"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+}
+
+function _sfHeatStyle(r, n, ref) {
+  if (n < SLATE_SMALL_N) return 'background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.06)';
+  const d = Math.max(-25, Math.min(25, r - (ref == null ? 50 : ref))) / 25;
+  if (Math.abs(d) < 0.12) return 'background:rgba(255,255,255,0.09);color:rgba(255,255,255,0.88)';
+  const a = (0.25 + 0.6 * Math.abs(d)).toFixed(2);
+  return d > 0 ? `background:rgba(63,143,92,${a});color:#eef8f0` : `background:rgba(143,63,60,${a});color:#fbeeee`;
+}
+
+function _sfPropTypesHtml(data, sd, face) {
+  const f = face === 'All' ? SLATE_FACE_DEFAULT : face;
+  const be = data.break_even[f];
+  const rows = (sd.prop_tier && sd.prop_tier[f]) || [];
+  if (!rows.length) return `<p class="gf-note">No decided ${_sfEsc(f)} legs with a rank tier.</p>`;
+  let html = face === 'All' ? `<p class="gf-note">Prop types are shown one face at a time. Showing ${_sfEsc(f)}; pick another face above.</p>` : '';
+  html += `<p class="gf-note">${_sfEsc(f)} · min ${SLATE_PROP_MIN_DECIDED} decided · tier from the same field as Matrix and Def tier. A tier with fewer than ${SLATE_BW_SPLIT_MIN} props shows one sorted list.</p>`;
+  const line = (x) => {
+    const tone = _sfTone(x.r, x.n, be);
+    return `<tr class="${x.n < SLATE_SMALL_N ? 'gf-row-small' : ''}"><td>${_sfEsc(x.p)}</td><td class="r">${x.n}</td><td class="r ${tone}">${_sfFmt(x.r)}</td><td class="gf-barcell">${_sfBar(x.r, tone, be, true)}</td></tr>`;
+  };
+  const thead = '<thead><tr><th>Prop</th><th class="r">Dec</th><th class="r">Hit%</th><th></th></tr></thead>';
+  data.tiers.forEach((t) => {
+    const list = rows.filter((x) => x[1] === t && x[3] >= SLATE_PROP_MIN_DECIDED)
+      .map(([p, , h, n]) => ({ p, h, n, r: (100 * h) / n }))
+      .sort((a, b) => b.r - a.r || b.n - a.n);
+    if (!list.length) return;
+    html += `<div class="gf-sub">Tier ${t} <small>${list.length} props</small></div>`;
+    if (list.length < SLATE_BW_SPLIT_MIN) {
+      html += `<div class="gf-box"><table class="gf-table">${thead}<tbody>${list.map(line).join('')}</tbody></table></div>`;
+    } else {
+      html += `<div class="gf-two"><div class="gf-box"><div class="gf-box-title is-hot">Best</div><table class="gf-table">${thead}<tbody>${list.slice(0, 5).map(line).join('')}</tbody></table></div>
+        <div class="gf-box"><div class="gf-box-title is-cold">Worst</div><table class="gf-table">${thead}<tbody>${list.slice(-5).reverse().map(line).join('')}</tbody></table></div></div>`;
+    }
+  });
+  const byProp = {};
+  rows.forEach(([p, t, h, n]) => { (byProp[p] = byProp[p] || {})[t] = [h, n]; });
+  const props = Object.keys(byProp).map((p) => {
+    let H = 0, N = 0;
+    Object.values(byProp[p]).forEach(([h, n]) => { H += h; N += n; });
+    return { p, H, N };
+  }).filter((x) => x.N >= SLATE_PROP_MIN_DECIDED).sort((a, b) => b.H / b.N - a.H / a.N);
+  if (props.length) {
+    const cell = (c) => {
+      if (!c || !c[1]) return '<td class="is-dim">—</td>';
+      const r = (100 * c[0]) / c[1];
+      return `<td><div class="gf-heat" style="${_sfHeatStyle(r, c[1], be)}">${_sfFmt(r)}<span>n=${c[1]}</span></div></td>`;
+    };
+    html += `<div class="gf-sub">Heatmap <small>coloured against ${be == null ? '50% (no quote)' : 'break-even ' + be + '%'} · grey = fewer than ${SLATE_SMALL_N} decided</small></div>
+      <div class="gf-box gf-scroll"><table class="gf-table gf-heatmap"><thead><tr><th>Prop</th>${data.tiers.map((t) => `<th>Tier ${t}</th>`).join('')}<th>Overall</th></tr></thead><tbody>${
+        props.map((x) => `<tr><td>${_sfEsc(x.p)}</td>${data.tiers.map((t) => cell(byProp[x.p][t])).join('')}${cell([x.H, x.N])}</tr>`).join('')
+      }</tbody></table></div>`;
+  }
+  return html;
+}
+
+function _sfRenderPanels(doc, data, face) {
+  const sports = _slateSportsInMain(doc.querySelector('.main'));
+  sports.forEach((det, idx) => {
+    const key = _sfSportKey(det, idx);
+    if (key === null) return;
+    const sd = data.sports[key];
+    if (!sd) return;
+    const panel = (view) => det.querySelector(`.sport-view-panel[data-view="${view}"]`);
+    const set = (view, html) => {
+      const p = panel(view);
+      if (p) p.innerHTML = `<div class="gf-panel">${html}</div>`;
+    };
+    set('overview', _sfPlayersHtml(data, sd, face));
+    set('matrix', _sfMatrixHtml(data, sd, face));
+    set('def', _sfDefTierHtml(data, sd));
+    set('props', _sfPropTypesHtml(data, sd, face));
+  });
+}
+
+/** Replace pooled slate panels with per-face views from /api/grades/slate-faces; leaves the report as-is on failure. */
+async function enhanceSlateFaces(doc) {
+  if (!doc || !doc.querySelector('.main > .slate-sport-jump')) return;
+  const dateStr = currentDateStr;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ''))) return;
+  const data = await _sfLoad(dateStr);
+  if (!data || !doc.defaultView || currentDateStr !== dateStr) return;
+  let face = _sfGetFace(data);
+  const render = () => {
+    _sfRenderFacebar(doc, data, face, (f) => {
+      face = f;
+      try { localStorage.setItem(SLATE_FACE_KEY, f); } catch (_e) {}
+      render();
+    });
+    _sfRenderKpis(doc, data, face);
+    _sfRenderStrip(doc, data, face);
+    _sfRenderPanels(doc, data, face);
+    doc.documentElement.dataset.slateFaces = '1';
+    _slateNotifyFrameHeight();
+  };
+  render();
 }
 
 /** Undo hub double-wrap when native <details.sport-collapsible> was nested inside grades-sport-bucket. */

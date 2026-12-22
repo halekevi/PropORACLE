@@ -66,6 +66,7 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))  # monorepo bootstrap until `pip install -e .`
 
 from utils.prop_reconcile import reconcile_props_history_dict
+from utils.grades_slate_faces import build_slate_faces
 from utils.income_sport_breakdown import (
     SPORT_BREAKDOWN_ORDER,
     graded_props_signature,
@@ -4388,6 +4389,29 @@ def api_graded_props():
         _build,
         ttl=3600.0,
     )
+
+
+@app.get("/api/grades/slate-faces")
+def api_grades_slate_faces():
+    """Per-face (pick type + direction) aggregates for the Grades Slate view."""
+    date_q = (request.args.get("date") or "").strip()
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_q):
+        return jsonify({"error": "missing_or_invalid_date", "detail": "Use ?date=YYYY-MM-DD"}), 400
+    path = _graded_props_json_path_for_date(date_q)
+    if path is None:
+        return jsonify({"date": date_q, "missing": True}), 404
+    try:
+        mtime = path.stat().st_mtime
+    except OSError:
+        mtime = 0.0
+
+    def _build():
+        payload = _graded_props_payload_cached(path, date_q)
+        out = build_slate_faces(payload.get("props") or [])
+        out["date"] = date_q
+        return out
+
+    return _gz_json_response(f"slate-faces:{date_q}:{mtime}", _build, ttl=3600.0)
 
 def _iter_props_history_db_paths():
     cache = BASE_DIR / "data" / "cache"
