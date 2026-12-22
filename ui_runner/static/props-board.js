@@ -21,6 +21,7 @@
     pages: 1,
     facets: null,
     periodPending: false,
+    loadError: null,
   };
 
   const SORT_LABELS = {
@@ -452,7 +453,11 @@
       "/api/slate-sport/" + encodeURIComponent(sport) + "?" + boardQuery(extra),
       { cache: "no-store" }
     );
-    if (!res.ok) return { rows: [] };
+    if (!res.ok) {
+      const err = new Error("Board load failed (" + res.status + ")");
+      err.status = res.status;
+      throw err;
+    }
     const payload = await res.json();
     const sports = payload.sports || payload;
     let rows = sports[sport] || payload.rows || [];
@@ -486,15 +491,28 @@
     const sport = state.sport;
     let rows = [];
     let pageInfo = {};
+    let loadError = null;
     // Board view is already filtered and paged. Do not copy it onto SLATE_DATA:
     // charts still need the full slim row, including game series.
     try {
       pageInfo = await fetchSportRows(sport);
       rows = pageInfo.rows || [];
-    } catch (_e) {
+    } catch (e) {
+      loadError = e;
       rows = [];
+      // One retry — Railway blips / mid-deploy 502s were showing as a blank board.
+      if (force) {
+        try {
+          await new Promise((r) => setTimeout(r, 600));
+          pageInfo = await fetchSportRows(sport);
+          rows = pageInfo.rows || [];
+          loadError = null;
+        } catch (e2) {
+          loadError = e2;
+        }
+      }
     }
-    if (!rows.length && force) {
+    if (!rows.length && force && !loadError) {
       try {
         if (typeof ensureSlateSportLoaded === "function") {
           await ensureSlateSportLoaded(sport);
@@ -509,6 +527,7 @@
     state.pages = Number.isFinite(pageInfo.pages) && pageInfo.pages > 0 ? pageInfo.pages : 1;
     state.facets = pageInfo.facets || state.facets;
     state.periodPending = !!pageInfo.periodPending;
+    state.loadError = loadError ? String(loadError.message || loadError) : null;
   }
 
   function filtered() {
@@ -793,10 +812,14 @@
     const sideLbl = state.side ? ` · ${state.side}` : "";
     const periodPending = !!state.periodPending;
     if (countEl) {
-      countEl.textContent =
-        `${state.total || rows.length} rows · page ${state.page}/${state.pages} · ${state.tab}${sideLbl} · ${state.sport.toUpperCase()}` +
-        ` · sort ${SORT_LABELS[state.sortKey] || state.sortKey} ${state.sortDir === "asc" ? "↑" : "↓"}` +
-        (periodPending ? " · L5/Sea n/a until period history (was full-game proxy)" : "");
+      if (state.loadError && !rows.length) {
+        countEl.textContent = state.loadError + " — tap a sport chip to retry";
+      } else {
+        countEl.textContent =
+          `${state.total || rows.length} rows · page ${state.page}/${state.pages} · ${state.tab}${sideLbl} · ${state.sport.toUpperCase()}` +
+          ` · sort ${SORT_LABELS[state.sortKey] || state.sortKey} ${state.sortDir === "asc" ? "↑" : "↓"}` +
+          (periodPending ? " · L5/Sea n/a until period history (was full-game proxy)" : "");
+      }
     }
     try {
       renderPager();
@@ -805,7 +828,8 @@
     }
     syncSideButtons();
     updateSortHeaders();
-    const maxGap = Math.max(0, ...rows.map((r) => gapOf(r) || 0));
+    const maxGap = rows.length ? Math.max(0, ...rows.map((r) => gapOf(r) || 0)) : 0;
+    try {
     tbody.innerHTML = rows
       .map((r) => {
         const key = rowKey(r);
@@ -873,6 +897,12 @@
       </tr>`;
       })
       .join("");
+    } catch (err) {
+      console.warn("Props Board render failed", err);
+      tbody.innerHTML = "";
+      if (countEl) countEl.textContent = "Props Board render failed — hard-refresh the page";
+      return;
+    }
 
     tbody.querySelectorAll(".pb-row-check").forEach((box) => {
       box.addEventListener("change", () => {
@@ -1127,9 +1157,10 @@
     const next = String(sport || "").trim().toLowerCase();
     if (!next) return;
     const silent = !!(opts && opts.silent);
-    if (next === state.sport && state.rows.length) {
+    if (next === state.sport && state.rows.length && !state.loadError) {
       const sel = document.getElementById("pb-sport");
       if (sel) sel.value = next;
+      render();
       return;
     }
     state.sport = next;
