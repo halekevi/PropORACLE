@@ -2171,6 +2171,17 @@ def home():
     return resp
 
 
+@app.get("/favicon.ico")
+def favicon():
+    return send_from_directory(STATIC_DIR, "favicon.ico", mimetype="image/vnd.microsoft.icon", max_age=86400)
+
+
+@app.get("/apple-touch-icon.png")
+@app.get("/apple-touch-icon-precomposed.png")
+def apple_touch_icon():
+    return send_from_directory(STATIC_DIR, "apple-touch-icon.png", mimetype="image/png", max_age=86400)
+
+
 @app.get("/ping")
 def ping():
     """Lightweight health check. Use /ping?json=1 for deploy metadata (same as /api/build)."""
