@@ -4816,8 +4816,18 @@ async function loadGradesProps(dateStr) {
   PROPS_EVAL_LOAD_DATE = dateStr;
   PROPS_EVAL_LOAD_PROMISE = (async function () {
   try {
-    const jres = await fetch('/api/graded-props?date=' + encodeURIComponent(dateStr), fetchOpts);
-    const jd = await jres.json();
+    let jres = await fetch('/api/graded-props?date=' + encodeURIComponent(dateStr), fetchOpts);
+    let jd = await jres.json();
+    // A fresh Railway container downloads graded_props on first request; a slow download reports missing.
+    // Failed downloads are negative-cached server-side for 45s, so the backoff must outlast that.
+    const missingRetryMs = [8000, 15000, 25000];
+    for (let attempt = 0; attempt < missingRetryMs.length && jres.ok && jd && jd.missing; attempt++) {
+      grid.innerHTML = '<p class="insights-card-sub" style="padding:14px">Fetching graded props for ' + escProps(dateStr) + '…</p>';
+      await new Promise(function (r) { setTimeout(r, missingRetryMs[attempt]); });
+      if (signal && signal.aborted) return;
+      jres = await fetch('/api/graded-props?date=' + encodeURIComponent(dateStr), fetchOpts);
+      jd = await jres.json();
+    }
     if (jres.ok && Array.isArray(jd.props) && jd.props.length) {
       const mapped = jd.props.map(mapGradedJsonToEvalRow);
       PROPS_EVAL_DATE_CACHE[dateStr] = mapped;
