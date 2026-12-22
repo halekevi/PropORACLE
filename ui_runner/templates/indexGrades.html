@@ -1744,6 +1744,18 @@ select option,
   body::after{display:none!important;content:none!important;}
   .nav-accent{height:1px!important;opacity:.55!important;background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),transparent)!important;animation:none!important;filter:none!important;}
   body.page-grades .grades-hero .hero-title{font-family:Georgia,"Times New Roman",serif!important;text-transform:none!important;font-weight:400!important;}
+  body.page-grades .grades-hero{padding:16px clamp(14px,2.5vw,26px) 12px!important;margin:0 0 14px!important;}
+  body.page-grades .grades-hero .hero-eyebrow{display:none!important;}
+  body.page-grades .grades-hero .hero-title{font-size:clamp(26px,1.6vw + 16px,36px)!important;letter-spacing:1px!important;margin:0 0 8px!important;}
+  body.page-grades .grades-scroll-hide-inner{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 18px;}
+  body.page-grades .grades-scroll-hide-inner > .date-bar,
+  body.page-grades .grades-scroll-hide-inner > .tabs-bar{border-bottom:none!important;padding-top:4px!important;padding-bottom:4px!important;margin:0!important;}
+  body.page-grades .grades-scroll-hide-inner > .tabs-bar{margin-left:auto!important;}
+  body.page-grades .grades-scroll-hide-inner > .ticket-track-bar{flex:1 0 100%;}
+  body.page-grades .date-bar-label,
+  body.page-grades .date-sep,
+  body.page-grades .date-input-label{display:none!important;}
+  body.page-grades .date-pills .dpill:not(.active){display:none!important;}
 </style>
 </head>
 <body class="page-grades" data-latest-with-tickets="{{ latest_with_tickets|default('', true) }}">
@@ -3414,62 +3426,66 @@ function ensureFrameCollapseCss(doc) {
     .def-subgrid-empty,.def-tier-subgrid-table td[style*="color:var(--color-text-tertiary"]{color:rgba(255,255,255,0.38)!important}
     .def-subgrid-total-row td,.def-tier-subgrid-table tbody tr:nth-child(odd) td{background:transparent!important}
     /* v20260713ux — friendlier sport jump, segment tabs, clearer sport rows. */
-    .grades-kf-ledger{
-      margin:0 0 14px;padding:12px 14px;border-radius:14px;
-      border:1px solid rgba(240,165,0,0.28);background:rgba(240,165,0,0.06);
+    .slate-kpis{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:4px 0 16px;
     }
-    .grades-kf-title{
-      font-family:'Bebas Neue',sans-serif;letter-spacing:1.6px;font-size:15px;color:#f0a500;margin:0 0 8px;
-    }
-    .grades-kf-note{font-family:'Inter',sans-serif;font-size:11px;color:rgba(255,255,255,0.45);margin-left:8px;letter-spacing:0.04em;}
-    .grades-kf-line{font-family:'Inter',sans-serif;font-size:12px;line-height:1.45;color:rgba(255,255,255,0.78);margin:4px 0;}
-    .grades-kf-k{display:inline-block;min-width:3.6em;font-weight:700;letter-spacing:0.06em;font-size:11px;}
-    .grades-kf-line.kf-keep .grades-kf-k{color:#5ef598;}
-    .grades-kf-line.kf-fade .grades-kf-k{color:#ff7070;}
-    .grades-kf-line.kf-watch .grades-kf-k{color:#f5c842;}
-    .grades-kf-empty{opacity:0.55;font-style:italic;}
-    .slate-day-glance{
-      display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
-      margin:0 0 12px;padding:12px 14px;border-radius:14px;
+    .slate-kpi{
+      padding:14px 16px;border-radius:14px;
       border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);
     }
-    .slate-day-glance-kicker{
-      font-family:'Bebas Neue',sans-serif;letter-spacing:1.8px;font-size:12px;color:rgba(255,255,255,0.45);
+    .slate-kpi-label{
+      font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:1.4px;
+      text-transform:uppercase;color:rgba(255,255,255,0.5);
     }
-    .slate-day-glance-stat{
-      display:inline-flex;align-items:baseline;gap:6px;
-      font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.78);
+    .slate-kpi-value{
+      font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;line-height:1.1;
+      margin-top:4px;color:rgba(255,255,255,0.92);font-weight:400;
     }
-    .slate-day-glance-stat strong{
-      font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:#f0a500;font-weight:400;
+    .slate-kpi-sub{font-family:'Inter',sans-serif;font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;}
+    .is-hot{color:#9fd8a7;}
+    .is-cold{color:#d07a78;}
+    .is-mid,.is-thin{color:#c4a574;}
+    .slate-rate-bar{
+      position:relative;display:block;width:100%;height:5px;margin-top:9px;border-radius:3px;
+      background:rgba(255,255,255,0.07);
     }
-    .slate-day-glance-hint{
-      margin-left:auto;font-size:12px;color:rgba(255,255,255,0.45);
-    }
+    .slate-rate-bar > i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:rgba(255,255,255,0.35);}
+    .slate-rate-bar > i.is-hot{background:#9fd8a7;}
+    .slate-rate-bar > i.is-cold{background:#d07a78;}
+    .slate-rate-bar > i.is-mid,.slate-rate-bar > i.is-thin{background:#c4a574;}
+    .slate-rate-bar > b{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,0.6);}
     .slate-sport-jump{
-      position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
-      padding:8px 0 12px;margin:0 0 12px;background:rgba(10,10,20,0.94);
-      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;gap:8px;align-items:stretch;
+      overflow-x:auto;-webkit-overflow-scrolling:touch;
+      padding:8px 0 12px;margin:0 0 14px;background:rgba(5,5,5,0.94);
       border-bottom:1px solid rgba(255,255,255,0.06);
     }
-    .slate-sport-jump-label{
-      font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:1.6px;color:rgba(255,255,255,0.45);
-      margin-right:2px;
+    .slate-sport-jump .slate-sport-jump-btn{
+      appearance:none;flex:0 0 auto;min-width:124px;
+      display:flex !important;flex-direction:column !important;align-items:stretch !important;
+      justify-content:flex-start !important;gap:2px !important;
+      border:1px solid rgba(255,255,255,0.08) !important;background:rgba(255,255,255,0.03) !important;
+      color:rgba(255,255,255,0.9) !important;border-radius:12px !important;padding:9px 12px 10px !important;
+      min-height:0 !important;line-height:1.2 !important;
+      cursor:pointer;text-align:left;
+      font-family:'Inter',sans-serif;
+      transition:border-color .15s,background .15s;
     }
-    .slate-sport-jump-btn{
-      appearance:none;border:1px solid rgba(255,255,255,0.10);background:rgba(255,255,255,0.04);
-      color:rgba(255,255,255,0.78);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer;
-      font-family:'Inter',sans-serif;font-size:12px;line-height:1.2;display:inline-flex;align-items:center;gap:8px;
-      transition:border-color .15s,background .15s,color .15s,box-shadow .15s;
-    }
-    .slate-sport-jump-btn:hover{border-color:rgba(255,255,255,0.22);color:#fff;background:rgba(255,255,255,0.07);}
-    .slate-sport-jump-btn:focus-visible{outline:2px solid rgba(240,165,0,0.55);outline-offset:2px;}
-    .slate-sport-jump-btn.active{
-      color:#f0a500;border-color:rgba(240,165,0,0.55);background:rgba(240,165,0,0.12);
-      box-shadow:0 0 14px rgba(240,165,0,0.12);
-    }
+    .slate-sport-jump .slate-sport-jump-btn:hover{border-color:rgba(255,255,255,0.2) !important;background:rgba(255,255,255,0.05) !important;}
+    .slate-sport-jump-btn:focus-visible{outline:2px solid rgba(212,175,55,0.55);outline-offset:2px;}
+    .slate-sport-jump .slate-sport-jump-btn.active{border-color:#d4af37 !important;background:rgba(212,175,55,0.08) !important;}
+    .slate-sport-jump-btn .sj-top{display:flex;justify-content:space-between;gap:10px;font-size:12px;}
     .slate-sport-jump-btn .sj-title{font-weight:600;}
-    .slate-sport-jump-btn .sj-meta{opacity:0.72;font-size:11px;font-variant-numeric:tabular-nums;}
+    .slate-sport-jump-btn .sj-rate{font-variant-numeric:tabular-nums;}
+    .slate-sport-jump-btn .sj-meta{
+      font-size:10px;letter-spacing:0.3px;text-transform:none;color:rgba(255,255,255,0.4);font-variant-numeric:tabular-nums;
+    }
+    html[data-slate-single="1"] .main > details.sport-collapsible:not([open]),
+    html[data-slate-single="1"] .main > details.grades-sport-bucket:not([open]){display:none !important;}
+    html[data-slate-single="1"] .main > details[open] > summary{cursor:default;}
+    html[data-slate-single="1"] .main > details[open] > summary::-webkit-details-marker{display:none;}
+    .player-record-table th:nth-child(3),
+    .player-record-table td:nth-child(3){display:none;}
     .sport-view-tabs{
       display:flex;flex-wrap:nowrap;gap:0;margin:0 0 10px;padding:3px;
       width:100%;max-width:100%;box-sizing:border-box;
@@ -3520,11 +3536,11 @@ function ensureFrameCollapseCss(doc) {
     details.grades-sport-bucket > summary .sport-expand-hint{margin-left:auto;font-size:11px;color:rgba(255,255,255,0.38);}
     details.grades-sport-bucket[open] > summary .sport-expand-hint{display:none;}
     @media(max-width:768px){
-      .slate-day-glance{padding:10px 12px;gap:8px 10px;}
-      .slate-day-glance-hint{width:100%;margin-left:0;}
-      .slate-sport-jump{gap:4px;padding:4px 0 6px;margin:0 0 4px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;}
-      .slate-sport-jump-btn{flex:0 0 auto;white-space:nowrap;min-height:36px;padding:5px 9px;}
-      .slate-sport-jump-label{display:none;}
+      .slate-kpis{grid-template-columns:1fr 1fr;gap:8px;}
+      .slate-kpi{padding:11px 12px;}
+      .slate-kpi-value{font-size:26px;}
+      .slate-sport-jump{gap:6px;padding:4px 0 8px;margin:0 0 8px;}
+      .slate-sport-jump .slate-sport-jump-btn{min-width:108px;padding:7px 10px 8px !important;}
       .sport-view-tabs{
         top:0;width:100%;max-width:100%;
         display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:0;
@@ -3753,74 +3769,118 @@ function _slateSportIsCombined(title) {
   return /all\s*sports|takeaways/i.test(String(title || ''));
 }
 
+const SLATE_THIN_SPORT_PROPS = 50;
+
+function _slateSportStats(det, idx) {
+  const titleEl =
+    det.querySelector(':scope > summary .sport-label') ||
+    det.querySelector(':scope > summary > span:first-child') ||
+    det.querySelector(':scope > summary');
+  const metaEl =
+    det.querySelector(':scope > summary .sport-meta-count') ||
+    det.querySelector(':scope > summary .grades-sport-meta');
+  const rateEl = det.querySelector(':scope > summary .sport-meta-rate');
+  const title = _slateCleanSportTitle(titleEl?.textContent || `Sport ${idx + 1}`);
+  const name = title.replace(/^[^A-Za-z0-9]+/, '').trim() || title;
+  let props = null;
+  if (metaEl) {
+    const clone = metaEl.cloneNode(true);
+    clone.querySelectorAll('.sport-meta-rate').forEach((n) => n.remove());
+    const m = String(clone.textContent || '').match(/([\d,]+)\s*(?:TOTAL\s+)?PROPS/i);
+    if (m) props = Number(m[1].replace(/,/g, ''));
+  }
+  const rateTxt = rateEl ? rateEl.textContent.trim() : '';
+  const rate = parseFloat(rateTxt);
+  return {
+    det,
+    title,
+    name,
+    props: Number.isFinite(props) ? props : null,
+    rate: Number.isFinite(rate) ? rate : null,
+    combined: _slateSportIsCombined(title),
+  };
+}
+
+function _slateRateTone(rate) {
+  if (rate == null) return 'is-mid';
+  if (rate >= 52) return 'is-hot';
+  if (rate < 48) return 'is-cold';
+  return 'is-mid';
+}
+
+function _slateRateBar(doc, rate, tone) {
+  const bar = doc.createElement('span');
+  bar.className = 'slate-rate-bar';
+  const fill = doc.createElement('i');
+  fill.className = tone;
+  fill.style.width = `${Math.max(0, Math.min(100, rate || 0))}%`;
+  bar.appendChild(fill);
+  const tick = doc.createElement('b');
+  tick.title = '50% reference';
+  bar.appendChild(tick);
+  return bar;
+}
+
+function _slateSportsInMain(main) {
+  return Array.from(
+    main.querySelectorAll(':scope > details.sport-collapsible, :scope > details.grades-sport-bucket')
+  );
+}
+
 function injectSlateDayGlance(doc) {
   if (!doc) return;
   const main = doc.querySelector('.main');
-  if (!main || main.querySelector(':scope > .slate-day-glance')) return;
-  const all = Array.from(
-    main.querySelectorAll(':scope > details.sport-collapsible, :scope > details.grades-sport-bucket')
-  ).find((d) => {
-    const t =
-      d.querySelector(':scope > summary .sport-label')?.textContent ||
-      d.querySelector(':scope > summary > span:first-child')?.textContent ||
-      d.querySelector(':scope > summary')?.textContent ||
-      '';
-    return /all\s*sports/i.test(t);
-  });
-  if (!all) return;
-  const meta =
-    all.querySelector(':scope > summary .sport-meta-count')?.textContent ||
-    all.querySelector(':scope > summary .grades-sport-meta')?.textContent ||
-    '';
-  const rateEl = all.querySelector(':scope > summary .sport-meta-rate');
-  const propsMatch = String(meta).match(/([\d,]+)\s*(?:TOTAL\s+)?PROPS/i);
-  const props = propsMatch ? propsMatch[1] : _slateCleanSportMeta(meta);
-  const rate = rateEl ? rateEl.textContent.trim() : '';
+  if (!main || main.querySelector(':scope > .slate-kpis')) return;
+  const stats = _slateSportsInMain(main).map(_slateSportStats);
+  const all = stats.find((s) => /all\s*sports/i.test(s.title));
+  const sports = stats.filter((s) => !s.combined && s.rate != null && s.props != null);
+  if (!all && !sports.length) return;
 
-  const glance = doc.createElement('div');
-  glance.className = 'slate-day-glance';
-  const kicker = doc.createElement('span');
-  kicker.className = 'slate-day-glance-kicker';
-  kicker.textContent = 'DAY SNAPSHOT';
-  glance.appendChild(kicker);
-  if (props) {
-    const st = doc.createElement('span');
-    st.className = 'slate-day-glance-stat';
-    const strong = doc.createElement('strong');
-    strong.textContent = props;
-    st.appendChild(strong);
-    st.appendChild(doc.createTextNode(' props graded'));
-    glance.appendChild(st);
-  }
-  if (rate) {
-    const st = doc.createElement('span');
-    st.className = 'slate-day-glance-stat';
-    const strong = doc.createElement('strong');
-    strong.textContent = rate;
-    st.appendChild(strong);
-    st.appendChild(doc.createTextNode(' hit rate'));
-    glance.appendChild(st);
-  }
-  const hint = doc.createElement('span');
-  hint.className = 'slate-day-glance-hint';
-  hint.textContent = 'Pick a sport below — one open at a time';
-  glance.appendChild(hint);
-  main.insertBefore(glance, main.firstChild);
-}
+  const row = doc.createElement('div');
+  row.className = 'slate-kpis';
+  const addCard = (label, value, sub, tone, rate) => {
+    const card = doc.createElement('div');
+    card.className = 'slate-kpi';
+    const l = doc.createElement('div');
+    l.className = 'slate-kpi-label';
+    l.textContent = label;
+    const v = doc.createElement('div');
+    v.className = 'slate-kpi-value' + (tone ? ' ' + tone : '');
+    v.textContent = value;
+    card.appendChild(l);
+    card.appendChild(v);
+    if (sub) {
+      const s = doc.createElement('div');
+      s.className = 'slate-kpi-sub';
+      s.textContent = sub;
+      card.appendChild(s);
+    }
+    if (rate != null) card.appendChild(_slateRateBar(doc, rate, tone || 'is-neutral'));
+    row.appendChild(card);
+  };
 
-function polishSlateSportSummaries(doc) {
-  if (!doc) return;
-  doc
-    .querySelectorAll(
-      '.main > details.sport-collapsible > summary, .main > details.grades-sport-bucket > summary'
-    )
-    .forEach((summary) => {
-      if (summary.querySelector('.sport-expand-hint')) return;
-      const hint = doc.createElement('span');
-      hint.className = 'sport-expand-hint';
-      hint.textContent = 'Tap to open';
-      summary.appendChild(hint);
-    });
+  if (all && all.rate != null) {
+    const n = all.props != null ? all.props.toLocaleString('en-US') + ' props · all faces' : 'all faces';
+    addCard('Whole board', `${all.rate.toFixed(1)}%`, n, '', all.rate);
+  }
+  const ranked = sports
+    .filter((s) => s.props >= SLATE_THIN_SPORT_PROPS)
+    .sort((a, b) => b.rate - a.rate);
+  if (ranked.length >= 2) {
+    const best = ranked[0];
+    const worst = ranked[ranked.length - 1];
+    addCard('Best sport', `${best.name} ${best.rate.toFixed(1)}%`, `${best.props.toLocaleString('en-US')} props`, _slateRateTone(best.rate));
+    addCard('Worst sport', `${worst.name} ${worst.rate.toFixed(1)}%`, `${worst.props.toLocaleString('en-US')} props`, _slateRateTone(worst.rate));
+  }
+  if (sports.length) {
+    const thin = sports.filter((s) => s.props < SLATE_THIN_SPORT_PROPS);
+    const sub = thin.length
+      ? 'thin: ' + thin.map((s) => `${s.name} ${s.props}`).join(', ')
+      : `${SLATE_THIN_SPORT_PROPS}+ props each`;
+    addCard('Sports graded', String(sports.length), sub, '');
+  }
+  if (!row.children.length) return;
+  main.insertBefore(row, main.firstChild);
 }
 
 function autoOpenPreferredSlateSport(doc) {
@@ -3844,7 +3904,7 @@ function autoOpenPreferredSlateSport(doc) {
   } catch (_e) {}
   let target = remembered ? all.find((d) => d.id === remembered) : null;
   // Fresh load: prefer All Sports (no neon sport chip), matching Prop/Ticket quiet chrome.
-  if (!target) target = combined[0] || null;
+  if (!target) target = combined[0] || all[0];
   all.forEach((d) => {
     d.open = Boolean(target) && d === target;
   });
@@ -3870,51 +3930,37 @@ function injectSlateSportJumpNav(doc) {
   const nav = doc.createElement('nav');
   nav.className = 'slate-sport-jump';
   nav.setAttribute('aria-label', 'Jump to sport');
-  const label = doc.createElement('span');
-  label.className = 'slate-sport-jump-label';
-  label.textContent = 'SPORTS';
-  nav.appendChild(label);
-
   sports.forEach((det, idx) => {
-    const titleEl =
-      det.querySelector(':scope > summary .sport-label') ||
-      det.querySelector(':scope > summary > span:first-child') ||
-      det.querySelector(':scope > summary');
-    const metaEl =
-      det.querySelector(':scope > summary .sport-meta-count') ||
-      det.querySelector(':scope > summary .grades-sport-meta');
-    const rateEl = det.querySelector(':scope > summary .sport-meta-rate');
-    const title = _slateCleanSportTitle(titleEl?.textContent || `Sport ${idx + 1}`);
-    let meta = '';
-    if (metaEl) {
-      // Drop nested rate chip so we don't print "31.9% · 31.9%".
-      const clone = metaEl.cloneNode(true);
-      clone.querySelectorAll('.sport-meta-rate').forEach((n) => n.remove());
-      meta = _slateCleanSportMeta(clone.textContent || '');
-    }
-    if (rateEl && rateEl.textContent) {
-      const rt = rateEl.textContent.trim();
-      if (rt && !meta.includes(rt)) {
-        meta = meta ? `${meta} · ${rt}` : rt;
-      }
-    }
-    const id = _slateSportAnchorId(title, idx);
+    const st = _slateSportStats(det, idx);
+    const id = _slateSportAnchorId(st.title, idx);
     det.id = id;
+    const thin = !st.combined && st.props != null && st.props < SLATE_THIN_SPORT_PROPS;
+    const tone = st.combined ? 'is-neutral' : thin ? 'is-thin' : _slateRateTone(st.rate);
 
     const btn = doc.createElement('button');
     btn.type = 'button';
     btn.className = 'slate-sport-jump-btn';
     btn.dataset.target = id;
+    const top = doc.createElement('span');
+    top.className = 'sj-top';
     const titleSpan = doc.createElement('span');
     titleSpan.className = 'sj-title';
-    titleSpan.textContent = title;
-    btn.appendChild(titleSpan);
-    if (meta) {
+    titleSpan.textContent = st.name;
+    top.appendChild(titleSpan);
+    if (st.rate != null) {
+      const rateSpan = doc.createElement('span');
+      rateSpan.className = 'sj-rate ' + tone;
+      rateSpan.textContent = `${st.rate.toFixed(1)}%`;
+      top.appendChild(rateSpan);
+    }
+    btn.appendChild(top);
+    if (st.props != null) {
       const metaSpan = doc.createElement('span');
       metaSpan.className = 'sj-meta';
-      metaSpan.textContent = meta;
+      metaSpan.textContent = `${st.props.toLocaleString('en-US')} props${thin ? ' · thin' : ''}`;
       btn.appendChild(metaSpan);
     }
+    if (st.rate != null) btn.appendChild(_slateRateBar(doc, st.rate, tone));
     btn.addEventListener('click', () => {
       sports.forEach((d) => {
         d.open = d === det;
@@ -3925,27 +3971,36 @@ function injectSlateSportJumpNav(doc) {
       try {
         sessionStorage.setItem('grades-open-sport', id);
       } catch (_e) {}
-      try {
-        det.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } catch (_e) {
-        try { det.scrollIntoView(true); } catch (_e2) {}
-      }
       _slateNotifyFrameHeight();
     });
     nav.appendChild(btn);
   });
 
-  const glance = main.querySelector(':scope > .slate-day-glance');
-  if (glance && glance.nextSibling) {
-    main.insertBefore(nav, glance.nextSibling);
+  const kpis = main.querySelector(':scope > .slate-kpis');
+  if (kpis && kpis.nextSibling) {
+    main.insertBefore(nav, kpis.nextSibling);
   } else {
     main.insertBefore(nav, main.firstChild);
   }
+  doc.documentElement.dataset.slateSingle = '1';
 }
 
 function bindSlateExclusiveSportAccordion(doc) {
   if (!doc || doc.documentElement.dataset.slateExclusive === '1') return;
   doc.documentElement.dataset.slateExclusive = '1';
+  // Single-sport view hides closed sports, so closing the open one would blank the panel.
+  doc.addEventListener(
+    'click',
+    (ev) => {
+      if (doc.documentElement.dataset.slateSingle !== '1') return;
+      const summary = ev.target && ev.target.closest ? ev.target.closest('summary') : null;
+      const det = summary ? summary.parentElement : null;
+      if (!det || !det.open) return;
+      if (!det.matches('.main > details.sport-collapsible, .main > details.grades-sport-bucket')) return;
+      ev.preventDefault();
+    },
+    true
+  );
   doc.addEventListener(
     'toggle',
     (ev) => {
@@ -3983,143 +4038,17 @@ function bindSlateExclusiveSportAccordion(doc) {
   );
 }
 
-let _gradesKeepFadeCache = null;
-let _gradesKeepFadePromise = null;
-
-async function loadGradesKeepFadeLedger() {
-  if (_gradesKeepFadeCache) return _gradesKeepFadeCache;
-  if (_gradesKeepFadePromise) return _gradesKeepFadePromise;
-  _gradesKeepFadePromise = (async () => {
-    const urls = ['/api/grades/keep-fade', '/grades_keep_fade_latest.json', 'grades_keep_fade_latest.json'];
-    for (const url of urls) {
-      try {
-        const res = await fetch(url, { cache: 'no-store' });
-        if (!res.ok) continue;
-        const payload = await res.json();
-        if (payload && payload.summary) {
-          _gradesKeepFadeCache = payload;
-          return payload;
-        }
-      } catch (_e) {}
-    }
-    return null;
-  })();
-  try {
-    return await _gradesKeepFadePromise;
-  } finally {
-    _gradesKeepFadePromise = null;
-  }
-}
-
-function _filterKfLines(items, sportKey) {
-  const list = Array.isArray(items) ? items : [];
-  if (!sportKey || sportKey === 'ALL') return list.slice(0, 4);
-  const re = new RegExp('\\b' + sportKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
-  const hit = list.filter((t) => re.test(String(t || '')));
-  return (hit.length ? hit : list).slice(0, 4);
-}
-
-function _sportKeyFromSlateDetails(det) {
-  const t =
-    det.querySelector(':scope > summary .sport-label')?.textContent ||
-    det.querySelector(':scope > summary > span:first-child')?.textContent ||
-    det.querySelector(':scope > summary')?.textContent ||
-    '';
-  const raw = String(t || '').replace(/[^\w\s+/]/g, ' ').trim().toUpperCase();
-  if (/ALL\s*SPORTS|TAKEAWAYS/.test(raw)) return 'ALL';
-  const m = raw.match(/\b(NBA1Q|NBA1H|WNBA1Q|WNBA1H|WNBA|NBA|CBB|WCBB|NFL|NFLP|CFB|NHL|MLB|SOCCER|TENNIS|GOLF)\b/);
-  return m ? m[1] : 'ALL';
-}
-
-function buildGradesKeepFadeCard(doc, ledger, sportKey) {
-  const card = doc.createElement('div');
-  card.className = 'grades-kf-ledger';
-  card.setAttribute('data-kf-sport', sportKey || 'ALL');
-  const title = doc.createElement('div');
-  title.className = 'grades-kf-title';
-  title.textContent = 'KEEP / FADE / WATCH';
-  const note = doc.createElement('span');
-  note.className = 'grades-kf-note';
-  const dr = (ledger && ledger.date_range) || {};
-  note.textContent = dr.max ? `through ${dr.max} · Matrix n≥20` : 'Matrix n≥20 · observe-only';
-  title.appendChild(note);
-  card.appendChild(title);
-
-  const sum = (ledger && ledger.summary) || {};
-  const rows = [
-    ['Keep', 'kf-keep', _filterKfLines(sum.keep, sportKey)],
-    ['Fade', 'kf-fade', _filterKfLines(sum.fade, sportKey)],
-    ['Watch', 'kf-watch', _filterKfLines(sum.watch, sportKey)],
-  ];
-  // Prop-level Best/Worst when sport filter emptied slice lines.
-  if (sportKey && sportKey !== 'ALL') {
-    const kp = _filterKfLines(sum.keep_props, 'ALL');
-    const fp = _filterKfLines(sum.fade_props, 'ALL');
-    if (!rows[0][2].length && kp.length) rows[0][2] = kp;
-    if (!rows[1][2].length && fp.length) rows[1][2] = fp;
-  }
-  rows.forEach(([label, cls, items]) => {
-    const line = doc.createElement('div');
-    line.className = `grades-kf-line ${cls}`;
-    const k = doc.createElement('span');
-    k.className = 'grades-kf-k';
-    k.textContent = label;
-    line.appendChild(k);
-    if (items.length) {
-      line.appendChild(doc.createTextNode(' ' + items.join(' · ')));
-    } else {
-      const empty = doc.createElement('span');
-      empty.className = 'grades-kf-empty';
-      empty.textContent = ' none clear';
-      line.appendChild(empty);
-    }
-    card.appendChild(line);
-  });
-  return card;
-}
-
-function injectGradesKeepFadeIntoDoc(doc, ledger) {
-  if (!doc || !ledger) return;
-  // Strip any per-sport copies; keep a single global card under the jump nav.
-  doc
-    .querySelectorAll(
-      '.sport-view-panel[data-view="overview"] > .grades-kf-ledger, .grades-sport-bucket-body > .grades-kf-ledger, .sport-section-body > .grades-kf-ledger'
-    )
-    .forEach((n) => n.remove());
-  const main = doc.querySelector('.main');
-  if (main) {
-    main.querySelectorAll(':scope > .grades-kf-ledger').forEach((n) => n.remove());
-    const globalCard = buildGradesKeepFadeCard(doc, ledger, 'ALL');
-    globalCard.classList.add('grades-kf-ledger-global');
-    const jump = main.querySelector(':scope > .slate-sport-jump');
-    const glance = main.querySelector(':scope > .slate-day-glance');
-    if (jump && jump.nextSibling) main.insertBefore(globalCard, jump.nextSibling);
-    else if (glance && glance.nextSibling) main.insertBefore(globalCard, glance.nextSibling);
-    else main.insertBefore(globalCard, main.firstChild);
-  }
-  _slateNotifyFrameHeight();
-}
-
-async function injectGradesKeepFadeLedger(doc) {
-  if (!doc) return;
-  const ledger = await loadGradesKeepFadeLedger();
-  if (!ledger) return;
-  injectGradesKeepFadeIntoDoc(doc, ledger);
-}
-
-/** Hub-side slate organization: jump nav, in-sport tabs, one-open accordion. */
+/** Hub-side slate organization: summary cards, sport tabs, one sport shown at a time. */
 function organizeSlateEvalEfficiency(doc) {
   if (!doc || doc.documentElement.dataset.slateOrg === '1') return;
   doc.documentElement.dataset.slateOrg = '1';
   if (doc.documentElement.dataset.slateLayout !== 'v2') {
     tabifySlateSportBodies(doc);
   }
-  polishSlateSportSummaries(doc);
   injectSlateDayGlance(doc);
   injectSlateSportJumpNav(doc);
   bindSlateExclusiveSportAccordion(doc);
   autoOpenPreferredSlateSport(doc);
-  injectGradesKeepFadeLedger(doc).catch(() => {});
   _slateNotifyFrameHeight();
 }
 
