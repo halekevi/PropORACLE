@@ -502,6 +502,13 @@ def _static_cache_control(path: str, args) -> str:
     return f"public, max-age={_STATIC_ASSET_MAX_AGE}"
 
 
+# Chrome caches "this site has no icon" and will not re-request /favicon.ico; bump ?v= when the icon changes.
+_FAVICON_LINKS = (
+    '<link rel="icon" href="/favicon.ico?v=2" sizes="any">'
+    '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">'
+)
+
+
 @app.after_request
 def post_process_response(response):
     response.headers.setdefault("X-PropOracle-Build", _UI_BUILD_ID)
@@ -513,6 +520,16 @@ def post_process_response(response):
     # Must overwrite Flask/Werkzeug's default Cache-Control: no-cache.
     if response.status_code == 200 and _is_static_asset_path(request.path):
         response.headers["Cache-Control"] = _static_cache_control(request.path, request.args)
+
+    if (
+        response.status_code == 200
+        and not response.direct_passthrough
+        and response.mimetype == "text/html"
+        and "Content-Encoding" not in response.headers
+    ):
+        html = response.get_data(as_text=True)
+        if 'rel="icon"' not in html and "</head>" in html:
+            response.set_data(html.replace("</head>", _FAVICON_LINKS + "</head>", 1))
 
     # Gzip compress eligible text responses (skip if flask-compress handles it)
     if (
