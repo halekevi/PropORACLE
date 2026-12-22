@@ -2,7 +2,7 @@
   "sport": "nfl",
   "display_name": "NFL",
   "matchup_mode": "team",
-  "generated_at": "2026-12-22T06:56:37.068602+00:00",
+  "generated_at": "2026-12-22T19:08:34.992351+00:00",
   "slate_note": "",
   "n_teams": 32,
   "elite_rank_cut": 4,
@@ -117,45 +117,6 @@
           "league_rank": 3,
           "league_n": 3,
           "league_rank_label": "L#3"
-        }
-      ]
-    },
-    "DAL|rush_yds": {
-      "team_slate": "DAL",
-      "category": "rush_yds",
-      "category_label": "Rush yards",
-      "threshold": 60.0,
-      "opponent": {
-        "slate_abbr": "SEA",
-        "name": "SEA",
-        "def_rank": 10,
-        "def_tier": "Elite",
-        "overall_def_rank": 1,
-        "overall_def_tier": "",
-        "stat_def_category": "rush",
-        "stat_def_rank": 10,
-        "stat_def_tier": "HARD"
-      },
-      "players": [
-        {
-          "player": "Jashaun Corbin",
-          "player_norm": "jashaun corbin",
-          "pos": "",
-          "rank_on_team": 1,
-          "leader_slice": "top",
-          "season_avg": 26.5,
-          "game_score": 26.5,
-          "edge": "TOP_EDGE",
-          "notes": "PP edge +15.0 on board tonight vs #10 defense.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "pp_line": 11.5,
-          "pp_edge": 15.0,
-          "opp_def_rank": 10,
-          "category_rank_label": "L#2 \u00b7 T1 \u00b7 vs #10 rush D",
-          "league_rank": 2,
-          "league_n": 3,
-          "league_rank_label": "L#2"
         }
       ]
     },
@@ -277,6 +238,45 @@
           "league_rank": 5,
           "league_n": 8,
           "league_rank_label": "L#5"
+        }
+      ]
+    },
+    "DAL|rush_yds": {
+      "team_slate": "DAL",
+      "category": "rush_yds",
+      "category_label": "Rush yards",
+      "threshold": 60.0,
+      "opponent": {
+        "slate_abbr": "SEA",
+        "name": "SEA",
+        "def_rank": 10,
+        "def_tier": "Elite",
+        "overall_def_rank": 1,
+        "overall_def_tier": "",
+        "stat_def_category": "rush",
+        "stat_def_rank": 10,
+        "stat_def_tier": "HARD"
+      },
+      "players": [
+        {
+          "player": "Jashaun Corbin",
+          "player_norm": "jashaun corbin",
+          "pos": "",
+          "rank_on_team": 1,
+          "leader_slice": "top",
+          "season_avg": 26.5,
+          "game_score": 26.5,
+          "edge": "TOP_EDGE",
+          "notes": "PP edge +15.0 on board tonight vs #10 defense.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "pp_line": 11.5,
+          "pp_edge": 15.0,
+          "opp_def_rank": 10,
+          "category_rank_label": "L#2 \u00b7 T1 \u00b7 vs #10 rush D",
+          "league_rank": 2,
+          "league_n": 3,
+          "league_rank_label": "L#2"
         }
       ]
     },
