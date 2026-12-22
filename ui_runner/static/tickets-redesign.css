@@ -241,3 +241,43 @@
 [data-theme="light"] .rd-hero-rank,
 [data-theme="light"] .rd-hero-meta { color: #556; }
 [data-theme="light"] .rd-hero-name { color: #1a2a3a; }
+
+/* Action row stays on screen. Sport chips can scroll; these buttons do not. */
+.tickets-built .ticket-filter-bar {
+  flex-direction: column;
+  align-items: stretch;
+}
+.tickets-built .ticket-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tickets-built .ticket-filter-row-actions {
+  padding-top: 2px;
+}
+.tickets-built.tickets-hide-books .leg-book-col,
+.tickets-built.tickets-hide-books .leg-col-ml,
+.tickets-built.tickets-hide-books .leg-col-edge,
+.tickets-built.tickets-hide-books .leg-col-book,
+.tickets-built.tickets-hide-books .leg-col-bl,
+.tickets-built.tickets-hide-books .leg-col-ce {
+  display: none;
+}
+@media (max-width: 480px) {
+  .tickets-built .ticket-filter-bar {
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
+  }
+  .tickets-built .ticket-filter-row-pills {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tickets-built .ticket-filter-row-actions {
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+  }
+}
