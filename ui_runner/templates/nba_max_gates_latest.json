@@ -1,6 +1,6 @@
 {
  "slate": "2026-12-22",
- "generated_at": "2026-12-22 06:57:30 UTC",
+ "generated_at": "2026-12-22 08:07:46 UTC",
  "legs": [
   {
    "player": "Caleb Martin",
@@ -223,11 +223,31 @@
    "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
   },
   {
+   "player": "Ronald Holland II",
+   "prop": "Pts+Rebs",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 4.5,
+   "hold_hit": 75.7,
+   "hold_n": 103,
+   "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
    "player": "Cooper Flagg",
    "prop": "Pts+Rebs",
    "pick_type": "Goblin",
    "side": "OVER",
    "line": 29.5,
+   "hold_hit": 75.7,
+   "hold_n": 103,
+   "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Stephen Curry",
+   "prop": "Pts+Rebs",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 19.5,
    "hold_hit": 75.7,
    "hold_n": 103,
    "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
@@ -287,7 +307,7 @@
    "prop": "Pts+Rebs+Asts",
    "pick_type": "Standard",
    "side": "UNDER",
-   "line": 12.5,
+   "line": 11.5,
    "hold_hit": 62.1,
    "hold_n": 29,
    "gate": "L10 8+ \u00b7 team not weak at stat"
