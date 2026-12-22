@@ -2189,6 +2189,44 @@ body > nav.snav.glass-card {
           white-space:normal;line-height:1.25;display:inline;
         }
         #props-board .pb-player-link:hover{color:#f0d078;text-decoration-color:rgba(240,208,120,.7);}
+        #props-board table.pb-rich .pb-dense-col,
+        #props-board table.pb-rich .pb-dense-only,
+        #props-board table.pb-dense .pb-rich-col,
+        #props-board table.pb-dense .pb-rich-only{display:none!important;}
+        #props-board table.pb-rich th:nth-child(3),
+        #props-board table.pb-rich td.pb-player{left:1.6rem;}
+        #props-board table.pb-rich td{padding-top:5px;padding-bottom:5px;}
+        #props-board .pb-who{display:flex;align-items:center;gap:8px;}
+        #props-board .pb-av{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none;
+          background:#1c222b;border:1px solid rgba(255,255,255,.08);}
+        #props-board .pb-sub{display:block;font-size:.88em;color:var(--muted);margin-top:1px;white-space:nowrap;}
+        #props-board .pb-pl-line{display:inline-flex;align-items:center;gap:5px;margin-top:2px;font-size:.9em;}
+        #props-board .pb-pl-line b{font-variant-numeric:tabular-nums;}
+        #props-board .pb-arrow.up{color:var(--green,#4fd18b);}
+        #props-board .pb-arrow.down{color:#f06a6a;}
+        #props-board .pb-ptype{font-size:8.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+          border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:0 4px;color:var(--muted);}
+        #props-board .pb-ptype.goblin{color:#b9a2ff;border-color:rgba(185,162,255,.35);}
+        #props-board .pb-ptype.demon{color:#f06a6a;border-color:rgba(240,106,106,.35);}
+        #props-board .pb-stack{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px;}
+        #props-board .pb-gap-pos{color:var(--green,#4fd18b);font-weight:700;}
+        #props-board .pb-gap-neg{color:#f06a6a;font-weight:700;}
+        #props-board .pb-mbar{display:block;height:4px;width:64px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;}
+        #props-board .pb-mbar i{display:block;height:100%;background:var(--green,#4fd18b);}
+        #props-board .pb-mbar i.lo{background:#f0a500;}
+        #props-board .pb-spark{position:relative;display:flex;align-items:flex-end;gap:2px;height:20px;}
+        #props-board .pb-spark i{display:block;width:6px;border-radius:2px 2px 0 0;background:#f06a6a;}
+        #props-board .pb-spark i.h{background:var(--green,#4fd18b);}
+        #props-board .pb-spark i.p{background:#8b919c;}
+        #props-board .pb-spark i.old{opacity:.38;}
+        #props-board .pb-spark .pb-spark-line{position:absolute;left:-2px;right:-2px;border-top:1px dashed rgba(255,255,255,.45);}
+        #props-board .pb-spark-meta{display:block;font-size:.88em;color:var(--muted);margin-top:2px;white-space:nowrap;}
+        #props-board .pb-spark-meta b{color:var(--text);}
+        #props-board .pb-dtier{font-size:.85em;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.15);color:var(--muted);}
+        #props-board .pb-dtier.weak{color:#4fd18b;border-color:rgba(79,209,139,.4);background:rgba(79,209,139,.08);}
+        #props-board .pb-dtier.below{color:#a6dfb9;border-color:rgba(166,223,185,.3);}
+        #props-board .pb-dtier.above{color:#f3b38a;border-color:rgba(243,179,138,.3);}
+        #props-board .pb-dtier.elite{color:#f06a6a;border-color:rgba(240,106,106,.4);background:rgba(240,106,106,.08);}
         /* Narrow: drop low-value cols so Season/L10 stay readable without crushing */
         #props-board table.pb-table .pb-col-proj,
         #props-board table.pb-table .pb-col-sd,
@@ -2286,6 +2324,7 @@ body > nav.snav.glass-card {
         <div class="pb-filters-row">
           <label title="Flag &lt;5 current-season games, and &lt;15"><input type="checkbox" id="pb-flag-thin"> Flag thin sample</label>
           <label><input type="checkbox" id="pb-flag-multi"> Flag multi-line</label>
+          <label title="One-line rows without photos or last-10 bars"><input type="checkbox" id="pb-dense"> Dense rows</label>
         </div>
       </div>
       <div class="pb-actions">
@@ -2302,20 +2341,23 @@ body > nav.snav.glass-card {
       </div>
       <p class="pb-action-msg" id="pb-action-msg" aria-live="polite"></p>
       <div class="pb-table-wrap">
-        <table class="pb-table" id="pb-table">
+        <table class="pb-table pb-rich" id="pb-table">
           <thead>
             <tr>
               <th class="pb-check-col"><input type="checkbox" id="pb-check-all" title="Select all visible" aria-label="Select all visible"></th>
-              <th data-sort="side">Side</th>
+              <th class="pb-dense-col" data-sort="side">Side</th>
               <th data-sort="player">Player</th>
-              <th data-sort="team">Team</th>
-              <th data-sort="prop">Prop</th>
-              <th data-sort="line">Line</th>
-              <th class="pb-col-proj" data-sort="proj" title="Model projected stat for this prop">Proj</th>
-              <th data-sort="l5_avg" title="Last-5 average">L5</th>
+              <th class="pb-dense-col" data-sort="team">Team</th>
+              <th class="pb-dense-col" data-sort="prop">Prop</th>
+              <th class="pb-rich-col" data-sort="prop" data-label="Prop · line">Prop · line</th>
+              <th class="pb-dense-col" data-sort="line">Line</th>
+              <th class="pb-dense-col pb-col-proj" data-sort="proj" title="Model projected stat for this prop">Proj</th>
+              <th class="pb-dense-col" data-sort="l5_avg" title="Last-5 average">L5</th>
               <th data-sort="gap" title="Cover vs line">Gap</th>
+              <th class="pb-rich-col" data-sort="l10" data-label="Last 10 vs line">Last 10 vs line</th>
               <th data-sort="season" title="All games vs this line (not L5/L10)">Sea</th>
-              <th data-sort="l10" title="Last 10 hits">L10</th>
+              <th class="pb-dense-col" data-sort="l10" title="Last 10 hits">L10</th>
+              <th class="pb-rich-col" title="Opponent defense tier for this stat">Opp D</th>
               <th class="pb-col-gp" data-sort="games_played" title="Games played">GP</th>
             </tr>
           </thead>

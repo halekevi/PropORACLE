@@ -64,6 +64,10 @@ BOARD_KEYS = (
     "pick_platform",
     "game_date",
     "game_time",
+    "actual_series",
+    "image_url",
+    "def_tier",
+    "stat_def_tier",
 )
 
 
@@ -99,6 +103,8 @@ def trim_board_row(r: dict) -> dict:
         val = r[key]
         if val is None or val == "":
             continue
+        if key == "actual_series" and isinstance(val, list):
+            val = val[:10]
         out[key] = val
     return out
 

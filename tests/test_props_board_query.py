@@ -23,11 +23,11 @@ def _row(**kwargs):
     return base
 
 
-def test_trim_drops_series_and_image():
-    slim = trim_board_row(_row())
+def test_trim_drops_game_cols_and_caps_series():
+    slim = trim_board_row(_row(actual_series=list(range(20))))
     assert "stat_g1" not in slim
-    assert "actual_series" not in slim
-    assert "image_url" not in slim
+    assert slim["actual_series"] == list(range(10))
+    assert slim["image_url"] == "https://example.test/x.png"
     assert slim["player"] == "A"
     assert slim["l5_over"] == 5
 
@@ -51,4 +51,4 @@ def test_query_filters_pages_and_marks_multi():
     assert len(out["rows"]) == 1
     assert out["rows"][0]["pb_multi"] is True
     assert out["facets"]["tabs"]["standard"] == 1
-    assert "actual_series" not in out["rows"][0]
+    assert "stat_g1" not in out["rows"][0]

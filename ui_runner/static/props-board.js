@@ -58,6 +58,73 @@
     return n == null ? NA : n.toFixed(2);
   }
 
+  function fmt1(v) {
+    const n = num(v);
+    return n == null ? NA : n.toFixed(1);
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  }
+
+  const DENSE_KEY = "pb_dense_rows";
+
+  function isDense() {
+    try {
+      return localStorage.getItem(DENSE_KEY) === "1";
+    } catch (_e) {
+      return false;
+    }
+  }
+
+  function applyDensity() {
+    const dense = isDense();
+    const table = document.getElementById("pb-table");
+    if (table) {
+      table.classList.toggle("pb-dense", dense);
+      table.classList.toggle("pb-rich", !dense);
+    }
+    const box = document.getElementById("pb-dense");
+    if (box) box.checked = dense;
+  }
+
+  /** Last 10 actuals (oldest → newest) as bars vs tonight's line; newest 5 bright. */
+  function lastTenHtml(r) {
+    const line = num(r.line);
+    const series = Array.isArray(r.actual_series)
+      ? r.actual_series.slice(0, 10).map(num).filter((v) => v != null).reverse()
+      : [];
+    if (!series.length || line == null) return `<span class="pb-na">${NA}</span>`;
+    const side = sideOf(r);
+    const top = Math.max(...series, line * 1.4, 1);
+    const bars = series
+      .map((v, i) => {
+        const hit = side === "UNDER" ? v < line : v > line;
+        const cls = (v === line ? "p" : hit ? "h" : "") + (i < series.length - 5 ? " old" : "");
+        const h = Math.max(2, Math.round((18 * v) / top));
+        return `<i class="${cls.trim()}" style="height:${h}px" title="${v}"></i>`;
+      })
+      .join("");
+    const lineTop = 20 - Math.round((18 * line) / top);
+    const l5 = l5Hits(r);
+    const l10 = hitsFrac(r, "l10");
+    const meta = [
+      l5 != null ? `L5 <b>${Math.round(l5)}/5</b>` : "",
+      l10 ? `L10 <b>${l10.text}</b>` : "",
+      num(r.l5_avg) != null ? `avg ${fmt1(r.l5_avg)}` : "",
+    ].filter(Boolean).join(" · ");
+    return `<span class="pb-spark">${bars}<span class="pb-spark-line" style="top:${lineTop}px"></span></span>` +
+      (meta ? `<span class="pb-spark-meta">${meta}</span>` : "");
+  }
+
+  function defTierHtml(r) {
+    const t = String(r.stat_def_tier || r.def_tier || "").trim();
+    if (!t) return `<span class="pb-na">${NA}</span>`;
+    const lc = t.toLowerCase();
+    const cls = lc.startsWith("weak") ? "weak" : lc.startsWith("below") ? "below" : lc.startsWith("above") ? "above" : lc.startsWith("elite") ? "elite" : "";
+    return `<span class="pb-dtier ${cls}">${esc(t)}</span>`;
+  }
+
   function sideOf(r) {
     return String(r.dir || r.direction || r.side || "").trim().toUpperCase() || NA;
   }
@@ -348,7 +415,7 @@
   function updateSortHeaders() {
     document.querySelectorAll("#props-board th[data-sort]").forEach((th) => {
       const key = th.getAttribute("data-sort");
-      const label = SORT_LABELS[key] || key;
+      const label = th.getAttribute("data-label") || SORT_LABELS[key] || key;
       const active = key === state.sortKey;
       const arrow = active ? (state.sortDir === "asc" ? " ▲" : " ▼") : "";
       th.textContent = label + arrow;
@@ -738,6 +805,7 @@
     }
     syncSideButtons();
     updateSortHeaders();
+    const maxGap = Math.max(0, ...rows.map((r) => gapOf(r) || 0));
     tbody.innerHTML = rows
       .map((r) => {
         const key = rowKey(r);
@@ -758,22 +826,50 @@
         const playerBtn = r.player
           ? `<button type="button" class="pb-player-link" data-pb-key="${key.replace(/"/g, "&quot;")}" data-pb-team="${teamAttr}" data-pb-prop="${propAttr}" data-pb-player="${playerName}" data-pb-sport="${String(state.sport || "").replace(/"/g, "&quot;")}" title="Load Matchup Edge for this player">${playerName}</button>`
           : NA;
+        const seasonTitle = season ? esc(season.title || "") : "";
+        const seasonPct = season ? (season.pct != null ? `${Math.round(season.pct)}%` : season.text) : "";
         const seasonCell = season
-          ? `<span title="${String(season.title || "").replace(/"/g, "&quot;")}">${season.pct != null ? `${Math.round(season.pct)}%` : season.text}<small style="opacity:.65"> ${season.text}</small></span>`
+          ? `<span class="pb-dense-only" title="${seasonTitle}">${seasonPct}<small style="opacity:.65"> ${season.text}</small></span>` +
+            `<span class="pb-rich-only pb-stack" title="${seasonTitle}"><b>${seasonPct}</b>` +
+            (season.pct != null ? `<span class="pb-mbar" style="width:52px"><i class="${season.pct < 65 ? "lo" : ""}" style="width:${Math.round(Math.min(100, season.pct))}%"></i></span>` : "") +
+            `<span class="pb-sub">${season.text}</span></span>`
           : cell(NA, true);
+        const gap = gapOf(r);
+        const gapW = gap != null && gap > 0 && maxGap > 0 ? Math.round((100 * Math.min(gap, maxGap)) / maxGap) : 0;
+        const gapCell = gap == null
+          ? cell(NA, true)
+          : `<span class="pb-dense-only">${fmt2(gap)}</span>` +
+            `<span class="pb-rich-only pb-stack"><span class="${gap >= 0 ? "pb-gap-pos" : "pb-gap-neg"}">${gap >= 0 ? "+" : ""}${fmt1(gap)}</span>` +
+            (gapW ? `<span class="pb-mbar"><i style="width:${gapW}%"></i></span>` : "") +
+            (proj != null ? `<span class="pb-sub">proj ${fmt1(proj)}</span>` : "") + `</span>`;
+        const side = sideOf(r);
+        const ptype = pickTypeOf(r);
+        const ptypeLbl = ptype === "goblin" ? "Goblin" : ptype === "demon" ? "Demon" : ptype ? "Std" : "";
+        const matchup = [r.team ? esc(r.team) + (r.opp ? " vs " + esc(r.opp) : "") : "", r.game_time ? esc(r.game_time) : ""]
+          .filter(Boolean)
+          .join(" · ");
+        const avatar = r.image_url
+          ? `<img class="pb-av pb-rich-only" src="${esc(r.image_url)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`
+          : `<span class="pb-av pb-rich-only"></span>`;
+        const chip = typeof window.maxGateChipHtml === "function" ? window.maxGateChipHtml(r) : "";
         return `<tr class="${cls}" data-pb-key="${key.replace(/"/g, "&quot;")}" data-pb-team="${teamAttr}" data-pb-prop="${propAttr}" data-pb-player="${playerName}">
         <td class="pb-check-cell"><input type="checkbox" class="pb-row-check" data-key="${key.replace(/"/g, "&quot;")}"${checked} aria-label="Select ${String(r.player || "prop").replace(/"/g, "&quot;")}"></td>
-        <td class="pb-side-cell">${sideOf(r)}</td>
-        <td class="pb-player">${playerBtn}${typeof window.maxGateChipHtml === "function" ? window.maxGateChipHtml(r) : ""}</td>
-        <td class="pb-team">${r.team || NA}</td>
-        <td class="pb-prop">${r.prop || r.prop_type || NA}</td>
-        <td class="pb-num">${fmt2(r.line)}</td>
-        <td class="pb-num pb-col-proj">${cell(fmt2(proj), proj == null)}</td>
-        <td class="pb-num">${cell(fmt2(r.l5_avg), num(r.l5_avg) == null)}</td>
-        <td class="pb-num">${cell(fmt2(gapOf(r)), gapOf(r) == null)}</td>
+        <td class="pb-side-cell pb-dense-col">${side}</td>
+        <td class="pb-player"><span class="pb-who">${avatar}<span>${playerBtn}${chip}${matchup ? `<span class="pb-sub pb-rich-only">${matchup}</span>` : ""}</span></span></td>
+        <td class="pb-team pb-dense-col">${r.team || NA}</td>
+        <td class="pb-prop pb-dense-col">${r.prop || r.prop_type || NA}</td>
+        <td class="pb-prop pb-rich-col"><b>${esc(r.prop || r.prop_type || NA)}</b><span class="pb-pl-line" style="display:flex">` +
+          `<span class="pb-arrow ${side === "UNDER" ? "down" : "up"}">${side === "UNDER" ? "▼" : "▲"}</span><b>${num(r.line) == null ? NA : num(r.line)}</b>` +
+          (ptypeLbl ? `<span class="pb-ptype ${ptype}">${ptypeLbl}</span>` : "") + `</span></td>
+        <td class="pb-num pb-dense-col">${fmt2(r.line)}</td>
+        <td class="pb-num pb-dense-col pb-col-proj">${cell(fmt2(proj), proj == null)}</td>
+        <td class="pb-num pb-dense-col">${cell(fmt2(r.l5_avg), num(r.l5_avg) == null)}</td>
+        <td class="pb-num">${gapCell}</td>
+        <td class="pb-rich-col">${lastTenHtml(r)}</td>
         <td class="pb-num">${seasonCell}</td>
-        <td class="pb-num">${l10 ? l10.text : cell(NA, true)}</td>
-        <td class="pb-num pb-col-gp">${gp != null ? fmt2(gp) : cell(NA, true)}</td>
+        <td class="pb-num pb-dense-col">${l10 ? l10.text : cell(NA, true)}</td>
+        <td class="pb-rich-col">${defTierHtml(r)}</td>
+        <td class="pb-num pb-col-gp">${gp != null ? Math.round(gp) : cell(NA, true)}</td>
       </tr>`;
       })
       .join("");
@@ -1121,6 +1217,13 @@
         state.page = 1;
         reloadBoard();
       });
+    });
+    applyDensity();
+    document.getElementById("pb-dense")?.addEventListener("change", (ev) => {
+      try {
+        localStorage.setItem(DENSE_KEY, ev.target.checked ? "1" : "0");
+      } catch (_e) {}
+      applyDensity();
     });
     document.getElementById("pb-export")?.addEventListener("click", exportCsv);
     document.getElementById("pb-add-slip")?.addEventListener("click", addSelectedToSlip);
