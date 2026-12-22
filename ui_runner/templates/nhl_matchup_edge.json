@@ -2,7 +2,7 @@
   "sport": "nhl",
   "display_name": "NHL",
   "matchup_mode": "team",
-  "generated_at": "2026-12-22T14:35:10.692155+00:00",
+  "generated_at": "2026-12-22T18:40:40.897848+00:00",
   "season": 2026,
   "n_teams": 32,
   "elite_rank_cut": 6,
@@ -49483,10 +49483,35 @@
           "category_rank_label": "L#265 \u00b7 T6 \u00b7 vs #6 shot D"
         },
         {
+          "player": "A.J. Greer",
+          "player_norm": "a.j. greer",
+          "pos": "F",
+          "rank_on_team": 7,
+          "bottom_rank_on_team": null,
+          "leader_slice": "mid",
+          "team_rank_label": "",
+          "bottom3_on_team": false,
+          "season_avg": 1.55,
+          "game_score": 0.43,
+          "pp_line": 1.5,
+          "pp_edge": -0.3,
+          "edge": "OK_UNDER",
+          "notes": "Negative PP edge vs elite defense (#6) \u2014 lean UNDER.",
+          "overperform_vs_weak": false,
+          "fades_vs_elite": false,
+          "def_boost": null,
+          "avg_delta_vs_elite": null,
+          "league_rank": 282,
+          "league_n": 787,
+          "league_rank_label": "L#282",
+          "opp_def_rank": 6,
+          "category_rank_label": "L#282 \u00b7 T7 \u00b7 vs #6 shot D"
+        },
+        {
           "player": "Ryan Poehling",
           "player_norm": "ryan poehling",
           "pos": "F",
-          "rank_on_team": 7,
+          "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -49501,36 +49526,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 287,
+          "league_rank": 289,
           "league_n": 787,
-          "league_rank_label": "L#287",
+          "league_rank_label": "L#289",
           "opp_def_rank": 6,
-          "category_rank_label": "L#287 \u00b7 T7 \u00b7 vs #6 shot D"
-        },
-        {
-          "player": "A.J. Greer",
-          "player_norm": "a.j. greer",
-          "pos": "F",
-          "rank_on_team": 8,
-          "bottom_rank_on_team": null,
-          "leader_slice": "mid",
-          "team_rank_label": "",
-          "bottom3_on_team": false,
-          "season_avg": 1.52,
-          "game_score": 0.43,
-          "pp_line": 1.5,
-          "pp_edge": -0.5,
-          "edge": "OK_UNDER",
-          "notes": "Negative PP edge vs elite defense (#6) \u2014 lean UNDER.",
-          "overperform_vs_weak": false,
-          "fades_vs_elite": false,
-          "def_boost": null,
-          "avg_delta_vs_elite": null,
-          "league_rank": 292,
-          "league_n": 787,
-          "league_rank_label": "L#292",
-          "opp_def_rank": 6,
-          "category_rank_label": "L#292 \u00b7 T8 \u00b7 vs #6 shot D"
+          "category_rank_label": "L#289 \u00b7 T8 \u00b7 vs #6 shot D"
         },
         {
           "player": "Tristan Luneau",
@@ -50638,11 +50638,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 284,
+          "league_rank": 285,
           "league_n": 787,
-          "league_rank_label": "L#284",
+          "league_rank_label": "L#285",
           "opp_def_rank": 19,
-          "category_rank_label": "L#284 \u00b7 T7 \u00b7 vs #19 shot D"
+          "category_rank_label": "L#285 \u00b7 T7 \u00b7 vs #19 shot D"
         },
         {
           "player": "Gavin McKenna",
@@ -53458,11 +53458,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 196,
+          "league_rank": 197,
           "league_n": 787,
-          "league_rank_label": "L#196",
+          "league_rank_label": "L#197",
           "opp_def_rank": 28,
-          "category_rank_label": "L#196 \u00b7 T6 \u00b7 vs #28 shot D"
+          "category_rank_label": "L#197 \u00b7 T6 \u00b7 vs #28 shot D"
         },
         {
           "player": "Luca Cagnoni",
@@ -54596,11 +54596,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 285,
+          "league_rank": 286,
           "league_n": 787,
-          "league_rank_label": "L#285",
+          "league_rank_label": "L#286",
           "opp_def_rank": 2,
-          "category_rank_label": "L#285 \u00b7 T6 \u00b7 vs #2 shot D"
+          "category_rank_label": "L#286 \u00b7 T6 \u00b7 vs #2 shot D"
         },
         {
           "player": "Robert Thomas",
@@ -54621,11 +54621,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 290,
+          "league_rank": 291,
           "league_n": 787,
-          "league_rank_label": "L#290",
+          "league_rank_label": "L#291",
           "opp_def_rank": 2,
-          "category_rank_label": "L#290 \u00b7 T7 \u00b7 vs #2 shot D"
+          "category_rank_label": "L#291 \u00b7 T7 \u00b7 vs #2 shot D"
         },
         {
           "player": "Connor McMichael",
@@ -55016,11 +55016,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 260,
+          "league_rank": 259,
           "league_n": 787,
-          "league_rank_label": "L#260",
+          "league_rank_label": "L#259",
           "opp_def_rank": 3,
-          "category_rank_label": "L#260 \u00b7 T5 \u00b7 vs #3 shot D"
+          "category_rank_label": "L#259 \u00b7 T5 \u00b7 vs #3 shot D"
         },
         {
           "player": "Aydar Suniev",
@@ -55041,11 +55041,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 261,
+          "league_rank": 260,
           "league_n": 787,
-          "league_rank_label": "L#261",
+          "league_rank_label": "L#260",
           "opp_def_rank": 3,
-          "category_rank_label": "L#261 \u00b7 T6 \u00b7 vs #3 shot D"
+          "category_rank_label": "L#260 \u00b7 T6 \u00b7 vs #3 shot D"
         },
         {
           "player": "Yegor Sharangovich",
@@ -55066,11 +55066,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 286,
+          "league_rank": 287,
           "league_n": 787,
-          "league_rank_label": "L#286",
+          "league_rank_label": "L#287",
           "opp_def_rank": 3,
-          "category_rank_label": "L#286 \u00b7 T7 \u00b7 vs #3 shot D"
+          "category_rank_label": "L#287 \u00b7 T7 \u00b7 vs #3 shot D"
         },
         {
           "player": "Simon Nemec",
@@ -55091,11 +55091,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 291,
+          "league_rank": 292,
           "league_n": 787,
-          "league_rank_label": "L#291",
+          "league_rank_label": "L#292",
           "opp_def_rank": 3,
-          "category_rank_label": "L#291 \u00b7 T8 \u00b7 vs #3 shot D"
+          "category_rank_label": "L#292 \u00b7 T8 \u00b7 vs #3 shot D"
         },
         {
           "player": "Ryan Strome",
@@ -56811,21 +56811,21 @@
           "leader_slice": "mid",
           "team_rank_label": "",
           "bottom3_on_team": false,
-          "season_avg": 1.78,
+          "season_avg": 1.8,
           "game_score": 0.52,
           "pp_line": 0.5,
-          "pp_edge": 2.1,
+          "pp_edge": 2.3,
           "edge": "TOP_EDGE",
-          "notes": "PP edge +2.1 on board tonight vs #9 defense.",
+          "notes": "PP edge +2.3 on board tonight vs #9 defense.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 198,
+          "league_rank": 195,
           "league_n": 787,
-          "league_rank_label": "L#198",
+          "league_rank_label": "L#195",
           "opp_def_rank": 9,
-          "category_rank_label": "L#198 \u00b7 T7 \u00b7 vs #9 shot D"
+          "category_rank_label": "L#195 \u00b7 T7 \u00b7 vs #9 shot D"
         },
         {
           "player": "Mats Zuccarello",
@@ -56853,35 +56853,10 @@
           "category_rank_label": "L#212 \u00b7 T8 \u00b7 vs #9 shot D"
         },
         {
-          "player": "Erik Haula",
-          "player_norm": "erik haula",
-          "pos": "F",
-          "rank_on_team": 9,
-          "bottom_rank_on_team": null,
-          "leader_slice": "mid",
-          "team_rank_label": "",
-          "bottom3_on_team": false,
-          "season_avg": 1.64,
-          "game_score": 0.4,
-          "pp_line": 1.5,
-          "pp_edge": 0.9,
-          "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
-          "overperform_vs_weak": false,
-          "fades_vs_elite": false,
-          "def_boost": null,
-          "avg_delta_vs_elite": null,
-          "league_rank": 255,
-          "league_n": 787,
-          "league_rank_label": "L#255",
-          "opp_def_rank": 9,
-          "category_rank_label": "L#255 \u00b7 T9 \u00b7 vs #9 shot D"
-        },
-        {
           "player": "Scott Laughton",
           "player_norm": "scott laughton",
           "pos": "F",
-          "rank_on_team": 10,
+          "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -56896,11 +56871,36 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 259,
+          "league_rank": 258,
           "league_n": 787,
-          "league_rank_label": "L#259",
+          "league_rank_label": "L#258",
           "opp_def_rank": 9,
-          "category_rank_label": "L#259 \u00b7 T10 \u00b7 vs #9 shot D"
+          "category_rank_label": "L#258 \u00b7 T9 \u00b7 vs #9 shot D"
+        },
+        {
+          "player": "Erik Haula",
+          "player_norm": "erik haula",
+          "pos": "F",
+          "rank_on_team": 10,
+          "bottom_rank_on_team": null,
+          "leader_slice": "mid",
+          "team_rank_label": "",
+          "bottom3_on_team": false,
+          "season_avg": 1.62,
+          "game_score": 0.4,
+          "pp_line": 1.5,
+          "pp_edge": 0.7,
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
+          "overperform_vs_weak": false,
+          "fades_vs_elite": false,
+          "def_boost": null,
+          "avg_delta_vs_elite": null,
+          "league_rank": 261,
+          "league_n": 787,
+          "league_rank_label": "L#261",
+          "opp_def_rank": 9,
+          "category_rank_label": "L#261 \u00b7 T10 \u00b7 vs #9 shot D"
         },
         {
           "player": "Joel Armia",
@@ -57829,10 +57829,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 257,
+          "league_rank": 256,
           "league_n": 787,
-          "league_rank_label": "L#257",
-          "category_rank_label": "L#257 \u00b7 T8"
+          "league_rank_label": "L#256",
+          "category_rank_label": "L#256 \u00b7 T8"
         },
         {
           "player": "Michael Bunting",
@@ -58449,10 +58449,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 195,
+          "league_rank": 196,
           "league_n": 787,
-          "league_rank_label": "L#195",
-          "category_rank_label": "L#195 \u00b7 T9"
+          "league_rank_label": "L#196",
+          "category_rank_label": "L#196 \u00b7 T9"
         },
         {
           "player": "Dylan Strome",
@@ -59021,10 +59021,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 256,
+          "league_rank": 255,
           "league_n": 787,
-          "league_rank_label": "L#256",
-          "category_rank_label": "L#256 \u00b7 T8"
+          "league_rank_label": "L#255",
+          "category_rank_label": "L#255 \u00b7 T8"
         },
         {
           "player": "Oliver Moore",
@@ -59737,10 +59737,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 258,
+          "league_rank": 257,
           "league_n": 787,
-          "league_rank_label": "L#258",
-          "category_rank_label": "L#258 \u00b7 T12"
+          "league_rank_label": "L#257",
+          "category_rank_label": "L#257 \u00b7 T12"
         },
         {
           "player": "Jordan Staal",
@@ -60247,11 +60247,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 282,
+          "league_rank": 283,
           "league_n": 787,
-          "league_rank_label": "L#282",
+          "league_rank_label": "L#283",
           "opp_def_rank": 14,
-          "category_rank_label": "L#282 \u00b7 T11 \u00b7 vs #14 shot D"
+          "category_rank_label": "L#283 \u00b7 T11 \u00b7 vs #14 shot D"
         },
         {
           "player": "Anton Silaev",
@@ -62230,11 +62230,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 283,
+          "league_rank": 284,
           "league_n": 787,
-          "league_rank_label": "L#283",
+          "league_rank_label": "L#284",
           "opp_def_rank": 20,
-          "category_rank_label": "L#283 \u00b7 T6 \u00b7 vs #20 shot D"
+          "category_rank_label": "L#284 \u00b7 T6 \u00b7 vs #20 shot D"
         },
         {
           "player": "Anthony Cirelli",
@@ -64386,11 +64386,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 289,
+          "league_rank": 290,
           "league_n": 787,
-          "league_rank_label": "L#289",
+          "league_rank_label": "L#290",
           "opp_def_rank": 12,
-          "category_rank_label": "L#289 \u00b7 T8 \u00b7 vs #12 shot D"
+          "category_rank_label": "L#290 \u00b7 T8 \u00b7 vs #12 shot D"
         },
         {
           "player": "Maxim Shabanov",
@@ -65201,11 +65201,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 197,
+          "league_rank": 198,
           "league_n": 787,
-          "league_rank_label": "L#197",
+          "league_rank_label": "L#198",
           "opp_def_rank": 5,
-          "category_rank_label": "L#197 \u00b7 T4 \u00b7 vs #5 shot D"
+          "category_rank_label": "L#198 \u00b7 T4 \u00b7 vs #5 shot D"
         },
         {
           "player": "Charlie McAvoy",
