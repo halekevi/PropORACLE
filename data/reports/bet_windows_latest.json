@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "generated_at": "2026-12-23T01:17:28-05:00",
+  "generated_at": "2026-12-23T04:01:07-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-12-22T21:08:36-05:00",
@@ -67,6 +67,84 @@
       "window": "1AM",
       "n_props": 61,
       "n_moved": 6
+    },
+    {
+      "fetched_at": "2026-12-23T03:03:35-05:00",
+      "window": "03:03",
+      "n_props": 13046,
+      "n_moved": 245
+    },
+    {
+      "fetched_at": "2026-12-23T03:04:57-05:00",
+      "window": "03:04",
+      "n_props": 8754,
+      "n_moved": 269
+    },
+    {
+      "fetched_at": "2026-12-23T03:06:05-05:00",
+      "window": "03:06",
+      "n_props": 1073,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-23T03:08:14-05:00",
+      "window": "03:08",
+      "n_props": 3473,
+      "n_moved": 10
+    },
+    {
+      "fetched_at": "2026-12-23T03:10:24-05:00",
+      "window": "03:10",
+      "n_props": 39,
+      "n_moved": 1
+    },
+    {
+      "fetched_at": "2026-12-23T03:14:04-05:00",
+      "window": "03:14",
+      "n_props": 1401,
+      "n_moved": 1
+    },
+    {
+      "fetched_at": "2026-12-23T03:15:18-05:00",
+      "window": "03:15",
+      "n_props": 1508,
+      "n_moved": 2
+    },
+    {
+      "fetched_at": "2026-12-23T03:17:27-05:00",
+      "window": "03:17",
+      "n_props": 61,
+      "n_moved": 2
+    },
+    {
+      "fetched_at": "2026-12-23T03:54:13-05:00",
+      "window": "03:54",
+      "n_props": 13016,
+      "n_moved": 28
+    },
+    {
+      "fetched_at": "2026-12-23T03:55:33-05:00",
+      "window": "03:55",
+      "n_props": 9030,
+      "n_moved": 127
+    },
+    {
+      "fetched_at": "2026-12-23T03:56:40-05:00",
+      "window": "03:56",
+      "n_props": 1073,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-23T03:58:48-05:00",
+      "window": "03:58",
+      "n_props": 3478,
+      "n_moved": 4
+    },
+    {
+      "fetched_at": "2026-12-23T04:00:58-05:00",
+      "window": "04:00",
+      "n_props": 39,
+      "n_moved": 0
     }
   ],
   "payout_scrapes": [],
