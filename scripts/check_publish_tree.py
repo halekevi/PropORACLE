@@ -48,6 +48,7 @@ SCHEDULED_PS1 = (
     "scripts/run_refresh_with_log.ps1",
     "scripts/check_publish_tree_preflight.ps1",
     "scripts/Register_Daily_Task.ps1",
+    "scripts/run_free_window.ps1",
     "scripts/Publish-LiveSite.ps1",
 )
 _PS1_REF = re.compile(r"[A-Za-z0-9_\-]+\.ps1", re.IGNORECASE)

@@ -50,6 +50,7 @@ SCHEDULED_PS1 = (
     "scripts/Invoke-LoggedPwsh.ps1",
     "scripts/run_injuries.ps1",
     "scripts/run_injury_refresh.ps1",
+    "scripts/run_free_window.ps1",
     "scripts/run_ladder_fill.ps1",
     "scripts/run_promo_watcher.ps1",
 )

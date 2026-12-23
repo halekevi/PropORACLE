@@ -163,21 +163,7 @@ if (Test-Path -LiteralPath $publish) {
     }
 }
 
-$livePayScript = Join-Path $Root "scripts\run_live_payout_capture.ps1"
-$dualTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
-if (Test-Path -LiteralPath $livePayScript) {
-    Write-Host "[$tag] Payout CDP update..." -ForegroundColor Cyan
-    try {
-        & pwsh -NoProfile -File $livePayScript -Date $Today -Root $Root -TicketsPath $dualTickets `
-            -RescrapeMode Auto -Window $Window -RebuildRateCard -FillMissingTickets
-        if ((Test-Path -LiteralPath $publish) -and $LASTEXITCODE -eq 0) {
-            & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today $Window payout floors"
-            if ($LASTEXITCODE -ne 0) { $publishExit = $LASTEXITCODE }
-        }
-    } catch {
-        Write-Host "[$tag] WARN: payout scrape failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
-    }
-}
+Write-Host "[$tag] Book lines and Chrome payout stay in the free-window job after this publish." -ForegroundColor DarkGray
 
 if ($publishExit -ne 0) {
     Write-WindowRunReport -Note "publish_failed" -ExitCode ([int]$publishExit) -Slate $Today

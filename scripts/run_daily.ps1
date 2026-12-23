@@ -72,6 +72,11 @@ $env:PROPORACLE_REPO = $Root
 . (Join-Path $Root "scripts\Test-PrizePicksCooldown.ps1")
 $ppCooldown = Get-PrizePicksCooldown -Root $Root
 $script:PpCooldownActive = [bool]$ppCooldown.Active
+# Core path: tickets use boards already on disk. Alt-books, Chrome payout,
+# matchup-edge, and the mobile bundle run in the free-window job after publish.
+$env:PROPORACLE_CORE_PATH = "1"
+$env:PROPORACLE_SKIP_ALT_BOOKS = "1"
+$SkipLivePayout = $true
 if ($script:PpCooldownActive) {
     Write-Host $ppCooldown.Message -ForegroundColor Yellow
     $SkipLivePayout = $true
@@ -1211,6 +1216,32 @@ function Release-DailyRefreshLock {
     $script:DailyRefreshLockHeld = $false
 }
 
+function Get-ScoreTimeoutSec {
+    if (-not $script:ScoreStarted) { $script:ScoreStarted = Get-Date }
+    $left = 1800 - [int]((Get-Date) - $script:ScoreStarted).TotalSeconds
+    if ($left -lt 30) { return 30 }
+    return $left
+}
+
+function Invoke-DailyPwshTimed {
+    param(
+        [Parameter(Mandatory)][string[]]$ArgumentList,
+        [Parameter(Mandatory)][int]$TimeoutSec,
+        [string]$Label = "step"
+    )
+    $argLine = @($ArgumentList)
+    $proc = Start-Process -FilePath "pwsh" -ArgumentList $argLine -WorkingDirectory $Root -NoNewWindow -PassThru
+    $finished = $proc.WaitForExit([Math]::Max(5, $TimeoutSec) * 1000)
+    if (-not $finished) {
+        try { & taskkill.exe /PID $proc.Id /T /F | Out-Null } catch { }
+        try { $proc.Kill() } catch { }
+        Write-Host ("  TIMEOUT {0} after {1}s -- keeping the last good card" -f $Label, $TimeoutSec) -ForegroundColor Yellow
+        Write-Log ("TIMEOUT {0} after {1}s -- last good card kept" -f $Label, $TimeoutSec)
+        return 124
+    }
+    return [int]$proc.ExitCode
+}
+
 if (-not $SkipPipeline) {
     try {
     $dailyLockLabel = if ("$($env:PROPORACLE_BET_WINDOW)".Trim()) { "Daily $($env:PROPORACLE_BET_WINDOW)" } else { "Daily" }
@@ -1510,9 +1541,9 @@ if (-not $SkipPipeline) {
         # Parallel NBA Start-Job has been skipping steps 2-4 (step4d on a missing
         # step4_with_stats.csv). Sequential NBAOnly first, then skip the parallel job.
         Write-Host "STEP C-NBA sequential rebuild (parallel NBA job skipped until comparison is done)" -ForegroundColor Cyan
+        $script:ScoreStarted = Get-Date
         Write-Log "STEP C-NBA sequential: START"
-        & pwsh @nbaPipeArgs
-        $nbaSeq = $LASTEXITCODE
+        $nbaSeq = Invoke-DailyPwshTimed -ArgumentList $nbaPipeArgs -TimeoutSec (Get-ScoreTimeoutSec) -Label "NBA score"
         if ($nbaSeq -ne 0) {
             Write-Host "NBA sequential failed (exit $nbaSeq) -- other sports still run" -ForegroundColor Yellow
             Write-Log "STEP C-NBA sequential: FAILED (exit $nbaSeq)"
@@ -1566,8 +1597,8 @@ if (-not $SkipPipeline) {
     }
     Push-Location $Root
     try {
-        & pwsh -NoProfile @pipeArgs
-        $pe = $LASTEXITCODE
+        if (-not $script:ScoreStarted) { $script:ScoreStarted = Get-Date }
+        $pe = Invoke-DailyPwshTimed -ArgumentList (@("-NoProfile") + $pipeArgs) -TimeoutSec (Get-ScoreTimeoutSec) -Label "score"
         $combinedToday = Join-Path $Root "outputs\$Today\combined_slate_tickets_$Today.xlsx"
         if ($pe -ne 0) {
             $script:PipelineFailed = $true
@@ -1605,11 +1636,11 @@ if (-not $SkipPipeline) {
     if ($dayAheadNbaLast) {
         Write-Host "STEP C-NBA sequential rebuild (day-ahead, after early posters)" -ForegroundColor Cyan
         Write-Log "STEP C-NBA sequential last: START"
-        & pwsh @nbaPipeArgs
-        $nbaSeq = $LASTEXITCODE
+        $nbaSeq = Invoke-DailyPwshTimed -ArgumentList $nbaPipeArgs -TimeoutSec (Get-ScoreTimeoutSec) -Label "NBA score"
         if ($nbaSeq -ne 0) {
             Write-Host "NBA sequential failed (exit $nbaSeq)" -ForegroundColor Yellow
             Write-Log "STEP C-NBA sequential last: FAILED (exit $nbaSeq)"
+            $script:PipelineFailed = $true
         } else {
             Write-Log "STEP C-NBA sequential last: OK"
             $nbaSlatePub = Join-Path $Root "scripts\_publish_nba_slate_only.py"
@@ -1633,8 +1664,8 @@ if (-not $SkipPipeline) {
             Write-Log "STEP C day-ahead $tailSport last: START"
             $tailArgs = @("-NoProfile", "-File", $pipeScript, "-Date", $Today, "-TennisDate", $TennisDate, $tailSwitch, "-SkipCombined", "-SkipPush", "-SkipDailyGrader", "-SkipLivePayoutCapture")
             if ($script:PpHttpPrefetched -or $script:PpCooldownActive) { $tailArgs += "-SkipFetch" }
-            & pwsh @tailArgs
-            if ($LASTEXITCODE -ne 0) {
+            $tailExit = Invoke-DailyPwshTimed -ArgumentList $tailArgs -TimeoutSec (Get-ScoreTimeoutSec) -Label "$tailSport score"
+            if ($tailExit -ne 0) {
                 Write-Host "$tailSport day-ahead failed (exit $LASTEXITCODE)" -ForegroundColor Yellow
                 Write-Log "STEP C day-ahead $tailSport last: FAILED (exit $LASTEXITCODE)"
             } else {
@@ -1663,7 +1694,7 @@ if (-not $SkipPipeline) {
     }
     } # end try (Daily refresh.lock scope)
     finally {
-        Release-DailyRefreshLock
+        # Lock stays held through tickets and publish, then releases below.
     }
 }
 else {
@@ -1736,8 +1767,10 @@ if ($script:PipelineFailed) {
         # SkipDailyGrader: yesterday already graded in STEP A; avoid a second full run_grader pass.
         # SkipLivePayoutCapture: live CDP is PropOracle - Payout CDP @ 11:00 (not Combined).
         # grading handled by STEP A (run_grader.ps1) -- not the post-pipeline grader here
-        & pwsh -NoProfile -File $pipeScript -Date $Today -TennisDate $TennisDate -CombinedOnly -DQWarnOnly -SkipDailyGrader -SkipLivePayoutCapture
-        $ce = $LASTEXITCODE
+        $ce = Invoke-DailyPwshTimed -ArgumentList @(
+            "-NoProfile", "-File", $pipeScript, "-Date", $Today, "-TennisDate", $TennisDate,
+            "-CombinedOnly", "-DQWarnOnly", "-SkipDailyGrader", "-SkipLivePayoutCapture", "-SkipAltBooks"
+        ) -TimeoutSec 1800 -Label "tickets"
         # Success = combined Excel exists; exit code may be non-zero if only ticket_eval HTML failed (non-fatal)
         if (Test-Path $combinedOut) {
             if ($ce -ne 0) {
@@ -1761,9 +1794,15 @@ if ($script:PipelineFailed) {
                 }
             }
         } elseif ($ce -ne 0) {
+            $lastTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
             Write-Log "STEP D - Combined slate: FAILED (pwsh exit $ce, output missing)"
             Write-Warning "Combined slate failed (exit $ce)"
-            $script:PipelineFailed = $true
+            if (Test-Path -LiteralPath $lastTickets) {
+                Write-Host "Keeping last good tickets_latest.json" -ForegroundColor Yellow
+                Write-Log "STEP D - Combined slate: kept last good card"
+            } else {
+                $script:PipelineFailed = $true
+            }
         } else {
             Write-Log "STEP D - Combined slate: FAILED (output missing)"
             Write-Warning "Combined output missing -- expected $combinedOut"
@@ -2347,7 +2386,10 @@ Write-Log "STEP D2b - Dated step8 snapshot backfill: OK"
 # Soft-timeout per sport so a hang cannot block STEP E publish.
 # =============================================================================
 $meScript = Join-Path $Root "scripts\build_matchup_edge_json.py"
-if (Test-Path $meScript) {
+if ("$($env:PROPORACLE_CORE_PATH)".Trim() -eq "1") {
+    Write-Log "STEP D-ME - Matchup edge rebuild: SKIP (core path; free window rebuilds)"
+}
+elseif (Test-Path $meScript) {
     Write-Log "STEP D-ME - Matchup edge rebuild: START (timeout ${MatchupEdgeTimeoutSec}s/sport)"
     Push-Location $Root
     try {
@@ -2400,7 +2442,10 @@ else {
 # template writes / grader-only paths can leave mobile/www behind. Always rebuild so
 # STEP E commits a fresh tickets/slate/grades bundle.
 $mobileBundleScript = Join-Path $Root "scripts\generate_mobile_bundle.py"
-if (Test-Path -LiteralPath $mobileBundleScript) {
+if ("$($env:PROPORACLE_CORE_PATH)".Trim() -eq "1") {
+    Write-Log "STEP D-MOBILE - Generate mobile bundle: SKIP (core path; free window rebuilds)"
+}
+elseif (Test-Path -LiteralPath $mobileBundleScript) {
     Write-Log "STEP D-MOBILE - Generate mobile bundle: START"
     Push-Location $Root
     try {
@@ -2870,6 +2915,7 @@ else {
         }
     }
 }
+Release-DailyRefreshLock
 
 # STEP E1 -- Merge payout hand log from Railway (persistent /app/data volume)
 # =============================================================================
@@ -3416,25 +3462,8 @@ if ($NowHour -ge 22) {
     }
 }
 else {
-    if ($NowHour -lt 10 -and $todaySlateNeedsCatchup -and -not $refreshRunning -and -not $refreshLockBlocks) {
-        Write-Host "[LATE_FETCH] StartHour=$NowHour < 10 but in-season sports still incomplete -- catchup (do not wait for 10:30)" -ForegroundColor Yellow
-        Write-Log "[NBA_LATE_FETCH] CATCHUP startHour=${NowHour}: in-season slate incomplete; running scripts\run_nba_late_fetch.ps1"
-        $lateScript = Join-Path $Root "scripts\run_nba_late_fetch.ps1"
-        if (Test-Path -LiteralPath $lateScript) {
-            & pwsh -NoProfile -File $lateScript -RunLabel "DAILY_PRE10_CATCHUP"
-            if ($LASTEXITCODE -ne 0) {
-                Write-Warning "[NBA_LATE_FETCH] pre-10 catchup exited $LASTEXITCODE"
-                Write-Log "[NBA_LATE_FETCH] WARN: DAILY_PRE10_CATCHUP exit $LASTEXITCODE"
-            }
-        }
-        else {
-            Write-Warning "[NBA_LATE_FETCH] missing $lateScript -- cannot catch up before 10"
-        }
-    }
-    else {
-        Write-Host "[NBA_LATE_FETCH] StartHour=$NowHour is before 10 PM, skipping the second pipeline (10:30 / 1PM / 4:30 refresh late props)" -ForegroundColor DarkGray
-        Write-Log "[NBA_LATE_FETCH] StartHour=$NowHour < 22: skipped second pipeline (9PM day-ahead is one pass; 10:30 / 1PM / 4:30 refresh late props)"
-    }
+    Write-Host "[NBA_LATE_FETCH] Pre-10 catch-up re-fetch is removed. Failed boards wait for the next window." -ForegroundColor DarkGray
+    Write-Log "[NBA_LATE_FETCH] SKIP: pre-10 catch-up removed; next window retries failed boards"
 }
 
 # =============================================================================

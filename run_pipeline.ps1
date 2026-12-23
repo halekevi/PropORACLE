@@ -2776,6 +2776,11 @@ if ($TennisOnly) {
     } else {
         Write-Host "  [Tennis] Skipping step1 fetch -- using existing $TennisRunOutDir\step1_tennis_props.csv" -ForegroundColor DarkGray
     }
+    $tennisStep1 = Join-Path $TennisRunOutDir "step1_tennis_props.csv"
+    if ($ok -and ((-not (Test-Path -LiteralPath $tennisStep1)) -or (Test-Step1NoSlate -CsvPath $tennisStep1 -SkipDateMatch))) {
+        Write-Host "  [Tennis] no slate -- skipping steps 2-8." -ForegroundColor DarkGray
+        exit 0
+    }
     $tennisStep2Args = "--input `"$TennisRunOutDir\step1_tennis_props.csv`" --output `"$TennisRunOutDir\step2_tennis_picktypes.csv`" --writeback-step1"
     if ($SkipFetch) {
         $tennisStep2Args += " --skip-pp-backfill"
@@ -4131,6 +4136,10 @@ $TennisJob = Start-Job -ScriptBlock {
     }
     $script:LastTennisStepOk = $true
     $t1 = Join-Path $TennisRunOutDir "step1_tennis_props.csv"
+    if ($ok -and ((-not (Test-Path -LiteralPath $t1)) -or (Test-Step1NoSlate -CsvPath $t1 -SkipDateMatch))) {
+        Write-Output "[Tennis] no slate -- skipping steps 2-8"
+        return $true
+    }
     $t2 = Join-Path $TennisRunOutDir "step2_tennis_picktypes.csv"
     $t3 = Join-Path $TennisRunOutDir "step3_tennis_with_defense.csv"
     $t4 = Join-Path $TennisRunOutDir "step4_tennis_with_stats.csv"
@@ -4713,6 +4722,11 @@ foreach ($job in $failedJobs) {
 
 # -- Results ------------------------------------------------------------------
 $NBASuccess    = if ($NBAOffSeason) { $true } else { Test-Path (Join-Path $NBARunOutDir "step8_all_direction_clean.xlsx") }
+$nbaDeferredLast = ("$($env:PROPORACLE_NBA_FETCH_LAST)".Trim() -eq "1") -and ("$($env:PROPORACLE_SKIP_NBA_JOB)".Trim().ToLower() -in @("1", "true", "yes", "on"))
+if ($nbaDeferredLast -and -not $NBAOffSeason -and -not $NBASuccess) {
+    Write-Host "  [NBA] deferred until after other sports -- missing step8 is not a failure on this pass." -ForegroundColor DarkGray
+    $NBASuccess = $true
+}
 $CBBSuccess    = if (-not $CBB_PARALLEL_ACTIVE) { $true } else { Test-Path (Join-Path $CBBRunOutDir "step6_ranked_cbb.xlsx") }
 $cbbNoSlate = $false
 $cbbStep1Csv = Join-Path $CBBRunOutDir "step1_cbb.csv"
@@ -4825,6 +4839,11 @@ if (-not $MLBSuccess -and (Test-Step1NoSlate -CsvPath $mlbStep1Path -TargetDate 
 }
 }
 $TennisSuccess = Test-Path (Join-Path $TennisRunOutDir "step8_tennis_direction_clean.xlsx")
+$tennisStep1ForStatus = Join-Path $TennisRunOutDir "step1_tennis_props.csv"
+if (-not $TennisSuccess -and ((-not (Test-Path -LiteralPath $tennisStep1ForStatus)) -or (Test-Step1NoSlate -CsvPath $tennisStep1ForStatus -SkipDateMatch))) {
+    Write-Host "  [Tennis] no slate for $TennisDate -- not a failure." -ForegroundColor DarkGray
+    $TennisSuccess = $true
+}
 $NFLSuccess    = if (-not $NFL_PARALLEL_ACTIVE) { $true } else { Test-Path (Join-Path $NFLRunOutDir "step8_nfl_direction_clean.xlsx") }
 $nflNoSlate = $false
 $nflStep1Path = Join-Path $NFLRunOutDir "step1_pp_props_today.csv"

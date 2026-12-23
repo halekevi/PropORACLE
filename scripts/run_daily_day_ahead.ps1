@@ -200,40 +200,7 @@ if (Test-Path -LiteralPath $goblin100) {
     }
 }
 
-$bookLines = Join-Path $Root "scripts\run_book_line_capture.ps1"
-if (Test-Path -LiteralPath $bookLines) {
-    Write-Host "[DAY-AHEAD] Book line capture (FD/DK/UD, non-blocking)..." -ForegroundColor Cyan
-    try {
-        & pwsh -NoProfile -File $bookLines -Date $SlateDate -Root $Root -Window "9PM"
-        Write-Host "[DAY-AHEAD] Book line capture exit $LASTEXITCODE" -ForegroundColor DarkGray
-    } catch {
-        Write-Host "[DAY-AHEAD] WARN: book line capture failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
-    }
-}
-
-# Initial payout scrape on the dual card -- first scrape of slate D is always Force
-# (runs the evening of D-1). Later 1AM/5AM/8AM+ use Auto (missing + changed only).
-$livePayScript = Join-Path $Root "scripts\run_live_payout_capture.ps1"
-$dualTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
-if (-not (Test-Path -LiteralPath $dualTickets)) {
-    $dualTickets = Join-Path $Root "ui_runner\data\tickets_latest.json"
-}
-if ($ppCooldown.Active) {
-    Write-Host ("[DAY-AHEAD] payout {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
-} elseif ((Test-Path -LiteralPath $livePayScript) -and (Test-Path -LiteralPath $dualTickets)) {
-    Write-Host "[DAY-AHEAD] Live payout CDP Force scrape for slate $SlateDate (night-before initial)..." -ForegroundColor Cyan
-    try {
-        & pwsh -NoProfile -File $livePayScript -Date $SlateDate -Root $Root -TicketsPath $dualTickets `
-            -RescrapeMode Force -Window "9PM" -RebuildRateCard -FillMissingTickets
-        Write-Host "[DAY-AHEAD] Payout scrape exit $LASTEXITCODE" -ForegroundColor DarkGray
-    } catch {
-        Write-Host "[DAY-AHEAD] WARN: payout scrape failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
-    }
-} elseif (-not (Test-Path -LiteralPath $livePayScript)) {
-    Write-Host "[DAY-AHEAD] WARN: run_live_payout_capture.ps1 missing -- tickets stay pending_live" -ForegroundColor Yellow
-} else {
-    Write-Host "[DAY-AHEAD] WARN: no tickets_latest.json for payout scrape -- skip CDP" -ForegroundColor Yellow
-}
+Write-Host "[DAY-AHEAD] Book lines and Chrome payout stay in the free-window job after this publish." -ForegroundColor DarkGray
 
 $newTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
 $aheadDir = Join-Path $Root "outputs\$SlateDate"

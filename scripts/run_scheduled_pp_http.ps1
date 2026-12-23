@@ -167,6 +167,7 @@ foreach ($board in $boards) {
     $proc = Start-Process -FilePath "py" -ArgumentList $argList -WorkingDirectory $spec.WorkDir `
         -RedirectStandardOutput $log -RedirectStandardError $err -WindowStyle Hidden -PassThru
     $timeoutSec = [int]$spec.TimeoutSec
+    if ($timeoutSec -gt 240) { $timeoutSec = 240 }
     $finished = $proc.WaitForExit([Math]::Max(5, $timeoutSec) * 1000)
     $exit = 124
     if (-not $finished) {

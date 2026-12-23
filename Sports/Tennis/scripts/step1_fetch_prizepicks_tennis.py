@@ -669,8 +669,15 @@ def main() -> None:
         if _fallback_to_existing_csv("no projections returned"):
             print("[Tennis step1] BOARD_OK_FALLBACK")
             return
-        print("[Tennis step1] No projections returned.")
-        sys.exit(1)
+        out_path = Path(args.output)
+        if not out_path.is_absolute():
+            out_path = REPO_ROOT / out_path
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame(columns=["player", "line", "stat_type", "pick_type"]).to_csv(
+            out_path, index=False, encoding="utf-8-sig"
+        )
+        print("[Tennis step1] No projections returned -- no slate.")
+        return
 
     rows = build_tennis_rows(data, included, nba)
     df = pd.DataFrame(rows).fillna("")

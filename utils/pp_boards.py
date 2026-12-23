@@ -239,8 +239,15 @@ def is_fetch_allowed(board: Board, slate: str | date | datetime, *, window: str 
     return True
 
 
+# Soccer and tennis fetch after every period board so a soccer 403 cannot
+# hide tonight's 1Q/1H boards. Golf stays with the other full-game boards.
+TAIL_BOARDS = frozenset({"SOCCER", "TENNIS"})
+
+
 def fetch_order() -> tuple[str, ...]:
-    return FULL_GAME_ORDER + PERIOD_ORDER
+    early = tuple(name for name in FULL_GAME_ORDER if name not in TAIL_BOARDS)
+    tail = tuple(name for name in ("SOCCER", "TENNIS") if name in FULL_GAME_ORDER)
+    return early + PERIOD_ORDER + tail
 
 
 def boards_for_run(
@@ -255,7 +262,14 @@ def boards_for_run(
         if not is_fetch_allowed(item, slate, window=window):
             continue
         rows.append(item)
-    rows.sort(key=lambda item: (1 if item.period else 0, wanted.get(item.board, 100), item.board))
+    def _fetch_group(item: Board) -> int:
+        if item.board in TAIL_BOARDS:
+            return 2
+        if item.period:
+            return 1
+        return 0
+
+    rows.sort(key=lambda item: (_fetch_group(item), wanted.get(item.board, 100), item.board))
     return rows
 
 

@@ -282,45 +282,7 @@ if (Test-Path -LiteralPath $publish) {
     }
 }
 
-$bookLines = Join-Path $Root "scripts\run_book_line_capture.ps1"
-if (Test-Path -LiteralPath $bookLines) {
-    Write-Host "[5AM DAILY] Book line capture (FD/DK/UD, non-blocking)..." -ForegroundColor Cyan
-    try {
-        & pwsh -NoProfile -File $bookLines -Date $Today -Root $Root -Window "5AM"
-        Write-Host "[5AM DAILY] Book line capture exit $LASTEXITCODE" -ForegroundColor DarkGray
-    } catch {
-        Write-Host "[5AM DAILY] WARN: book line capture failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
-    }
-}
-
-$livePayScript = Join-Path $Root "scripts\run_live_payout_capture.ps1"
-$dualTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
-$ppCd5 = $null
-if (Get-Command Get-PrizePicksCooldown -ErrorAction SilentlyContinue) {
-    $ppCd5 = Get-PrizePicksCooldown -Root $Root
-} elseif (Test-Path -LiteralPath (Join-Path $Root "scripts\Test-PrizePicksCooldown.ps1")) {
-    . (Join-Path $Root "scripts\Test-PrizePicksCooldown.ps1")
-    if (Get-Command Get-PrizePicksCooldown -ErrorAction SilentlyContinue) {
-        $ppCd5 = Get-PrizePicksCooldown -Root $Root
-    }
-}
-if ($ppCd5 -and $ppCd5.Active) {
-    Write-Host ("[5AM DAILY] payout {0}" -f $ppCd5.Message) -ForegroundColor Yellow
-} elseif (Test-Path -LiteralPath $livePayScript) {
-    Write-Host "[5AM DAILY] Payout CDP update (missing live + changed props)..." -ForegroundColor Cyan
-    try {
-        & pwsh -NoProfile -File $livePayScript -Date $Today -Root $Root -TicketsPath $dualTickets `
-            -RescrapeMode Auto -Window "5AM" -RebuildRateCard -FillMissingTickets
-        Write-Host "[5AM DAILY] Payout scrape exit $LASTEXITCODE" -ForegroundColor DarkGray
-        if ((Test-Path -LiteralPath $publish) -and $LASTEXITCODE -eq 0) {
-            Write-Host "[5AM DAILY] Republishing after payout floors..." -ForegroundColor Cyan
-            & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: live tickets/slate $Today 5AM payout floors"
-            if ($LASTEXITCODE -ne 0) { $boardPublishExit = $LASTEXITCODE }
-        }
-    } catch {
-        Write-Host "[5AM DAILY] WARN: payout scrape failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
-    }
-}
+Write-Host "[5AM DAILY] Book lines and Chrome payout stay in the free-window job after this publish." -ForegroundColor DarkGray
 
 if ($boardPublishExit -ne 0) {
     Write-Host "[5AM DAILY] LIVE SITE PUBLISH FAILED (exit $boardPublishExit)" -ForegroundColor Red

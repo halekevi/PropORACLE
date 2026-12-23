@@ -82,6 +82,16 @@ def test_board_config_fields_and_period_folders():
     assert HTTP_REQUEST_TIMEOUT_SEC <= HTTP_REQUEST_TIMEOUT_MAX_SEC
 
 
+def test_soccer_and_tennis_fetch_after_period_boards():
+    boards = [item.board for item in boards_for_run("2026-12-20")]
+    assert boards[-2:] == ["SOCCER", "TENNIS"]
+    assert boards.index("GOLF") < boards.index("NFL1Q")
+    assert boards.index("SOCCER1H") < boards.index("SOCCER")
+    one_am = [item.board for item in boards_for_run("2026-12-20", window="1AM")]
+    assert one_am[-2:] == ["SOCCER", "TENNIS"]
+    assert "NBA1Q" not in one_am and "NBA1H" not in one_am
+
+
 def test_december_run_skips_disabled_and_out_of_season_boards():
     boards = {item.board for item in boards_for_run("2026-12-20")}
     assert "NBA" in boards and "NFL" in boards and "NHL" in boards

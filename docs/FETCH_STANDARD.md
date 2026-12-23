@@ -23,8 +23,8 @@ FETCH RULES
 - No manual fetch while a scheduled run is active.
 
 ORDER
-Full-game first (NFL, NBA, CBB, NHL, CFB, WCBB, Soccer, Tennis, Golf), period boards last
-(NFL1Q, NFL1H, NFL2H, NFL4Q, NHL1P, NHL2P, NHL3P, CFB1H, CFB2H, CFB4Q, CBB1H, CBB2H, WCBB2H, NBA1Q, NBA1H, NBA2H, NBA4Q, SOCCER1H, SOCCER2H). NBA1Q/NBA1H/NBA2H/NBA4Q never in the 1 AM run.
+Full-game first (NFL, NBA, CBB, NHL, CFB, WCBB, Golf), then period boards
+(NFL1Q, NFL1H, NFL2H, NFL4Q, NHL1P, NHL2P, NHL3P, CFB1H, CFB2H, CFB4Q, CBB1H, CBB2H, WCBB2H, NBA1Q, NBA1H, NBA2H, NBA4Q, SOCCER1H, SOCCER2H), then Soccer and Tennis last. NBA1Q/NBA1H/NBA2H/NBA4Q never in the 1 AM run.
 
 BOARD CONFIG (utils/pp_boards.py is the single source of truth)
 - Every board: sport, board, league_id, enabled, season window, output folder, period flag.
