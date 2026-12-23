@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23 16:29:20 UTC",
+  "generated_at": "2026-12-23 16:32:31 UTC",
   "date": "2026-12-23",
   "tennis_date": "2026-12-23",
   "filters": {
@@ -6121,11 +6121,6 @@
       "props": [
         "tari eason::points::OVER"
       ]
-    },
-    "terrence shannon": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
     },
     "tre jones": {
       "anchor_tickets": 0,
