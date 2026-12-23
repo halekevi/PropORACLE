@@ -1,0 +1,454 @@
+{
+  "generated_at": "2026-12-23T18:02:26.973196+00:00",
+  "source": "graded_analysis_latest.json",
+  "date_range": {
+    "min": "2026-12-22",
+    "max": "2026-12-22"
+  },
+  "min_n": 20,
+  "rules": {
+    "keep_hr": 0.6,
+    "fade_hr": 0.5,
+    "note": "KEEP = Matrix/Best cells ≥60% with n≥min_n (Demons excluded). FADE = avoid cells <50% or Demon. WATCH = in-between. Board grades_edge = cell_hr × (L5/5); observe-only."
+  },
+  "summary": {
+    "keep": [
+      "NBA Goblin OVER Tier A · 84% (n=183)",
+      "NBA Goblin OVER Tier B · 76% (n=146)",
+      "NBA Goblin OVER Tier C · 70% (n=240)",
+      "CFB Goblin OVER Tier A · 68% (n=87)",
+      "CBB Goblin OVER Tier A · 67% (n=180)",
+      "CBB Goblin OVER Tier B · 63% (n=225)",
+      "NBA Goblin OVER Tier D · 61% (n=127)"
+    ],
+    "fade": [
+      "NBA Standard UNDER Tier D · 49% (n=53)",
+      "NBA Demon OVER Tier D · 44% (n=108)",
+      "NHL Standard OVER Tier D · 44% (n=142)",
+      "CBB Standard UNDER Tier D · 44% (n=61)",
+      "NBA Standard UNDER Tier C · 40% (n=63)",
+      "NHL Demon OVER Tier A · 18% (n=93)",
+      "NHL Demon OVER Tier C · 16% (n=1842)",
+      "NHL Demon OVER Tier B · 4% (n=101)"
+    ],
+    "watch": [
+      "CBB Standard UNDER Tier A · 57% (n=56)",
+      "CBB Goblin OVER Tier C · 57% (n=232)",
+      "NBA Standard OVER Tier D · 55% (n=249)",
+      "NHL Standard UNDER Tier D · 52% (n=107)",
+      "NHL Goblin OVER Tier C · 52% (n=258)",
+      "CBB Standard OVER Tier D · 51% (n=216)"
+    ],
+    "keep_props": [
+      "Strikeouts OVER · 72% (n=64)",
+      "Blocks OVER · 64% (n=64)",
+      "Rebs+Asts OVER · 63% (n=126)",
+      "Pts+Asts OVER · 63% (n=185)",
+      "Rebounds OVER · 63% (n=265)",
+      "Pts+Rebs OVER · 63% (n=182)",
+      "Pts+Rebs+Asts OVER · 61% (n=251)",
+      "3-PT Made OVER · 61% (n=114)"
+    ],
+    "fade_props": [
+      "Points UNDER · 48% (n=121)",
+      "Hits OVER · 40% (n=50)",
+      "Points OVER · 34% (n=1049)",
+      "Assists OVER · 31% (n=547)",
+      "plus/minus OVER · 28% (n=83)",
+      "Goals OVER · 23% (n=1203)"
+    ]
+  },
+  "lookups": {
+    "slices": {
+      "NBA|goblin|OVER|A": {
+        "tag": "KEEP",
+        "hit_rate": 0.8361,
+        "n": 183
+      },
+      "NBA|goblin|OVER|B": {
+        "tag": "KEEP",
+        "hit_rate": 0.7603,
+        "n": 146
+      },
+      "NBA|goblin|OVER|C": {
+        "tag": "KEEP",
+        "hit_rate": 0.7,
+        "n": 240
+      },
+      "CFB|goblin|OVER|A": {
+        "tag": "KEEP",
+        "hit_rate": 0.6782,
+        "n": 87
+      },
+      "CBB|goblin|OVER|A": {
+        "tag": "KEEP",
+        "hit_rate": 0.6667,
+        "n": 180
+      },
+      "CBB|goblin|OVER|B": {
+        "tag": "KEEP",
+        "hit_rate": 0.6267,
+        "n": 225
+      },
+      "NBA|goblin|OVER|D": {
+        "tag": "KEEP",
+        "hit_rate": 0.6142,
+        "n": 127
+      },
+      "NBA|standard|UNDER|D": {
+        "tag": "FADE",
+        "hit_rate": 0.4906,
+        "n": 53
+      },
+      "NBA|demon|OVER|D": {
+        "tag": "FADE",
+        "hit_rate": 0.4444,
+        "n": 108
+      },
+      "NHL|standard|OVER|D": {
+        "tag": "FADE",
+        "hit_rate": 0.4437,
+        "n": 142
+      },
+      "CBB|standard|UNDER|D": {
+        "tag": "FADE",
+        "hit_rate": 0.4426,
+        "n": 61
+      },
+      "NBA|standard|UNDER|C": {
+        "tag": "FADE",
+        "hit_rate": 0.3968,
+        "n": 63
+      },
+      "NHL|demon|OVER|A": {
+        "tag": "FADE",
+        "hit_rate": 0.1828,
+        "n": 93
+      },
+      "NHL|demon|OVER|C": {
+        "tag": "FADE",
+        "hit_rate": 0.1623,
+        "n": 1842
+      },
+      "NHL|demon|OVER|B": {
+        "tag": "FADE",
+        "hit_rate": 0.0396,
+        "n": 101
+      },
+      "CBB|standard|UNDER|A": {
+        "tag": "WATCH",
+        "hit_rate": 0.5714,
+        "n": 56
+      },
+      "CBB|goblin|OVER|C": {
+        "tag": "WATCH",
+        "hit_rate": 0.569,
+        "n": 232
+      },
+      "NBA|standard|OVER|D": {
+        "tag": "WATCH",
+        "hit_rate": 0.5542,
+        "n": 249
+      },
+      "NHL|standard|UNDER|D": {
+        "tag": "WATCH",
+        "hit_rate": 0.5234,
+        "n": 107
+      },
+      "NHL|goblin|OVER|C": {
+        "tag": "WATCH",
+        "hit_rate": 0.5194,
+        "n": 258
+      },
+      "CBB|standard|OVER|D": {
+        "tag": "WATCH",
+        "hit_rate": 0.5139,
+        "n": 216
+      },
+      "CBB|goblin|OVER|D": {
+        "tag": "WATCH",
+        "hit_rate": 0.5079,
+        "n": 63
+      },
+      "NBA|standard|UNDER|B": {
+        "tag": "WATCH",
+        "hit_rate": 0.5064,
+        "n": 156
+      },
+      "CBB|standard|UNDER|B": {
+        "tag": "WATCH",
+        "hit_rate": 0.5,
+        "n": 64
+      }
+    },
+    "props": {
+      "strikeouts|OVER": {
+        "hit_rate": 0.7188,
+        "n": 64
+      },
+      "blocks|OVER": {
+        "hit_rate": 0.6406,
+        "n": 64
+      },
+      "rebs+asts|OVER": {
+        "hit_rate": 0.6349,
+        "n": 126
+      },
+      "pts+asts|OVER": {
+        "hit_rate": 0.6324,
+        "n": 185
+      },
+      "rebounds|OVER": {
+        "hit_rate": 0.6302,
+        "n": 265
+      },
+      "pts+rebs|OVER": {
+        "hit_rate": 0.6264,
+        "n": 182
+      },
+      "pts+rebs+asts|OVER": {
+        "hit_rate": 0.6096,
+        "n": 251
+      },
+      "3-pt made|OVER": {
+        "hit_rate": 0.6053,
+        "n": 114
+      },
+      "points|UNDER": {
+        "hit_rate": 0.4793,
+        "n": 121
+      },
+      "hits|OVER": {
+        "hit_rate": 0.4,
+        "n": 50
+      },
+      "points|OVER": {
+        "hit_rate": 0.3356,
+        "n": 1049
+      },
+      "assists|OVER": {
+        "hit_rate": 0.3126,
+        "n": 547
+      },
+      "plus/minus|OVER": {
+        "hit_rate": 0.2771,
+        "n": 83
+      },
+      "goals|OVER": {
+        "hit_rate": 0.2278,
+        "n": 1203
+      }
+    },
+    "players": {
+      "jaden toombs|CBB": {
+        "tag": "HOT",
+        "hit_rate": 0.9524,
+        "n": 21
+      },
+      "daniel gafford|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.8936,
+        "n": 47
+      },
+      "aday mara|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.8571,
+        "n": 42
+      },
+      "malachi moreno|CBB": {
+        "tag": "HOT",
+        "hit_rate": 0.85,
+        "n": 20
+      },
+      "brandin podziemski|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.8372,
+        "n": 43
+      },
+      "daniss jenkins|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.8182,
+        "n": 33
+      },
+      "paul reed|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.8,
+        "n": 25
+      },
+      "alex sarr|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.7949,
+        "n": 39
+      },
+      "jamison battle|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.7778,
+        "n": 27
+      },
+      "duncan robinson|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.7667,
+        "n": 30
+      },
+      "aj dybantsa|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.7073,
+        "n": 41
+      },
+      "isaiah hartenstein|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.7027,
+        "n": 37
+      },
+      "jaden henley|CBB": {
+        "tag": "HOT",
+        "hit_rate": 0.7,
+        "n": 20
+      },
+      "kyshawn george|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.7,
+        "n": 40
+      },
+      "zaccharie risacher|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.6667,
+        "n": 30
+      },
+      "rj barrett|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.6571,
+        "n": 35
+      },
+      "ausar thompson|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.6512,
+        "n": 43
+      },
+      "david terrell jr.|CBB": {
+        "tag": "HOT",
+        "hit_rate": 0.65,
+        "n": 20
+      },
+      "gui santos|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.64,
+        "n": 25
+      },
+      "john collins|NBA": {
+        "tag": "HOT",
+        "hit_rate": 0.6341,
+        "n": 41
+      },
+      "jared mccain|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.6316,
+        "n": 38
+      },
+      "isaiah joe|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.6129,
+        "n": 31
+      },
+      "caleb martin|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.6129,
+        "n": 31
+      },
+      "collin murray-boyles|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.6053,
+        "n": 38
+      },
+      "julius price|CBB": {
+        "tag": "COLD",
+        "hit_rate": 0.6,
+        "n": 20
+      },
+      "cooper flagg|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.5968,
+        "n": 62
+      },
+      "yaxel lendeborg|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.5556,
+        "n": 45
+      },
+      "santi aldama|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.5517,
+        "n": 29
+      },
+      "shai gilgeous-alexander|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.5476,
+        "n": 42
+      },
+      "kenrich williams|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.5278,
+        "n": 36
+      },
+      "john mobley jr.|CBB": {
+        "tag": "COLD",
+        "hit_rate": 0.1304,
+        "n": 23
+      },
+      "luigi suigo|CBB": {
+        "tag": "COLD",
+        "hit_rate": 0.2,
+        "n": 20
+      },
+      "bennett stirtz|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.3125,
+        "n": 32
+      },
+      "naji marshall|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.3235,
+        "n": 34
+      },
+      "ja'kobe walter|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.3478,
+        "n": 23
+      },
+      "kevin huerter|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.381,
+        "n": 42
+      },
+      "anthony davis|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.46,
+        "n": 50
+      },
+      "morez johnson jr.|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.4828,
+        "n": 29
+      },
+      "trae young|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.5116,
+        "n": 43
+      },
+      "immanuel quickley|NBA": {
+        "tag": "COLD",
+        "hit_rate": 0.525,
+        "n": 40
+      }
+    }
+  },
+  "counts": {
+    "keep_slices": 7,
+    "fade_slices": 8,
+    "watch_slices": 9,
+    "keep_props": 8,
+    "fade_props": 6,
+    "hot_players": 30,
+    "cold_players": 20
+  }
+}
