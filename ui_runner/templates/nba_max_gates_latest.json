@@ -1,6 +1,6 @@
 {
  "slate": "2026-12-23",
- "generated_at": "2026-12-23 09:03:01 UTC",
+ "generated_at": "2026-12-23 09:34:58 UTC",
  "legs": [
   {
    "player": "Ausar Thompson",
@@ -64,6 +64,16 @@
   },
   {
    "player": "Giannis Antetokounmpo",
+   "prop": "Steals",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 81.6,
+   "hold_n": 38,
+   "gate": "L5 4+ \u00b7 L10 8+ \u00b7 team not weak at stat \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Brandin Podziemski",
    "prop": "Steals",
    "pick_type": "Goblin",
    "side": "OVER",
@@ -624,6 +634,16 @@
   },
   {
    "player": "Jonathan Kuminga",
+   "prop": "Rebounds",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 3.5,
+   "hold_hit": 78.9,
+   "hold_n": 337,
+   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
+  },
+  {
+   "player": "Jaden McDaniels",
    "prop": "Rebounds",
    "pick_type": "Goblin",
    "side": "OVER",
@@ -1517,7 +1537,7 @@
    "prop": "Pts+Rebs+Asts",
    "pick_type": "Standard",
    "side": "UNDER",
-   "line": 26.5,
+   "line": 25.5,
    "hold_hit": 62.1,
    "hold_n": 29,
    "gate": "L10 8+ \u00b7 team not weak at stat"
@@ -1658,16 +1678,6 @@
    "pick_type": "Standard",
    "side": "OVER",
    "line": 1.5,
-   "hold_hit": 60.7,
-   "hold_n": 28,
-   "gate": "L5 4+ \u00b7 team strong at stat"
-  },
-  {
-   "player": "Tyler Herro",
-   "prop": "3-PT Made",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 2.5,
    "hold_hit": 60.7,
    "hold_n": 28,
    "gate": "L5 4+ \u00b7 team strong at stat"
