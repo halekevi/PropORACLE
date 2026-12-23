@@ -134,12 +134,26 @@ else {
     Write-Host "[$tag] FAILED: Publish-WindowLiveSite.ps1 missing" -ForegroundColor Red
 }
 
+$staleBoards = @()
+$stalePath = Join-Path $Root "data\cache\score_stale_boards.json"
+if (Test-Path -LiteralPath $stalePath) {
+    try {
+        $stale = Get-Content -LiteralPath $stalePath -Raw | ConvertFrom-Json
+        if ("$($stale.slate)" -eq "$Today") { $staleBoards = @($stale.boards | Where-Object { "$_".Trim() }) }
+    } catch { }
+}
+
 if ($dailyExit -ne 0) {
-    Write-Host "[$tag] run_daily failed (exit $dailyExit); live publish exit $publishExit" -ForegroundColor Red
-    $failExit = if ($publishExit -ne 0) { [int]$publishExit } else { [int]$dailyExit }
-    Write-WindowRunReport -Note "run_daily_failed" -ExitCode $failExit -Slate $Today
-    try { Stop-Transcript | Out-Null } catch { }
-    exit $failExit
+    if ($publishExit -eq 0 -and $staleBoards.Count -gt 0) {
+        Write-Host "[$tag] score left stale boards ($($staleBoards -join ', ')); card already published, continuing" -ForegroundColor Yellow
+        $dailyExit = 0
+    } else {
+        Write-Host "[$tag] run_daily failed (exit $dailyExit); live publish exit $publishExit" -ForegroundColor Red
+        $failExit = if ($publishExit -ne 0) { [int]$publishExit } else { [int]$dailyExit }
+        Write-WindowRunReport -Note "run_daily_failed" -ExitCode $failExit -Slate $Today
+        try { Stop-Transcript | Out-Null } catch { }
+        exit $failExit
+    }
 }
 
 $goblin100 = Join-Path $Root "scripts\build_goblin100_tickets.py"
@@ -171,7 +185,9 @@ if ($publishExit -ne 0) {
     exit $publishExit
 }
 
-Write-Host "[$tag] Complete" -ForegroundColor Green
-Write-WindowRunReport -Note "complete" -ExitCode 0 -Slate $Today
+$doneNote = "complete"
+if ($staleBoards.Count -gt 0) { $doneNote = "published_with_stale_boards" }
+Write-Host "[$tag] $doneNote" -ForegroundColor Green
+Write-WindowRunReport -Note $doneNote -ExitCode 0 -Slate $Today
 try { Stop-Transcript | Out-Null } catch { }
 exit 0

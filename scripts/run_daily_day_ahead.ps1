@@ -273,9 +273,21 @@ $flag = Join-Path $flagDir "day_ahead_ok_$SlateDate.flag"
 ) | Set-Content -LiteralPath $flag -Encoding utf8
 
 Write-Host "[DAY-AHEAD] Done slate=$SlateDate daily_exit=$dailyExit (live /tickets published)" -ForegroundColor Green
+$staleBoards = @()
+$stalePath = Join-Path $Root "data\cache\score_stale_boards.json"
+if (Test-Path -LiteralPath $stalePath) {
+    try {
+        $stale = Get-Content -LiteralPath $stalePath -Raw | ConvertFrom-Json
+        if ("$($stale.slate)" -eq "$SlateDate") { $staleBoards = @($stale.boards | Where-Object { "$_".Trim() }) }
+    } catch { }
+}
 $daNote = if ($dailyExit -ne 0) { "complete_with_errors" } else { "complete" }
 if ("$($env:PROPORACLE_PP_COOLDOWN_ACTIVE)".Trim() -eq "1") { $daNote = "complete_cooldown_active" }
 $daExit = [int]$dailyExit
+if ($publishExit -eq 0 -and $staleBoards.Count -gt 0) {
+    $daNote = "published_with_stale_boards"
+    $daExit = 0
+}
 if ($publishExit -ne 0) {
     $daNote = "publish_failed"
     if ($daExit -eq 0) { $daExit = [int]$publishExit }

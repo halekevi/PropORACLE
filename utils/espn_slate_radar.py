@@ -250,7 +250,15 @@ def find_step1_paths_for_slate(root: Path, slate: str, sport: str) -> list[Path]
     seen: set[str] = set()
     paths: list[Path] = []
     # CFB/CFB-like boards often live under D-1 while holding D tips.
-    back = 2 if str(sport).upper() in {"CFB", "CFB1H"} else 1
+    # Soccer is a same-day board. Scanning D-1 pulled yesterday's rows into
+    # today's radar (2026-12-23 showed 24 rows from the Dec 22 file).
+    sport_u = str(sport).upper()
+    if sport_u in {"CFB", "CFB1H"}:
+        back = 2
+    elif sport_u == "SOCCER":
+        back = 0
+    else:
+        back = 1
     for day in _slate_neighbor_dates(slate, back=back, forward=0):
         p = find_step1_path(root, day, sport)
         if p is None:

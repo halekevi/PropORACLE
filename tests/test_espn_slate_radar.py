@@ -252,6 +252,30 @@ def test_soccer_probes_multiple_leagues_under_one_row(tmp_path: Path):
     assert soccer["status"] == "failed"  # ESPN games, no local board
 
 
+def test_soccer_radar_ignores_yesterday_board_file(tmp_path: Path):
+    """Soccer is same-day. Yesterday's step1 must not supply today's row count."""
+    prior = tmp_path / "outputs" / "2026-12-22" / "soccer"
+    prior.mkdir(parents=True)
+    (prior / "step1_soccer_props.csv").write_text(
+        "pp_game_id,team,opp_team,start_time\n"
+        "9,AAA,BBB,2026-12-22T20:00:00Z\n"
+        "9,AAA,BBB,2026-12-22T20:00:00Z\n",
+        encoding="utf-8",
+    )
+    today = tmp_path / "outputs" / "2026-12-23" / "soccer"
+    today.mkdir(parents=True)
+    (today / "step1_soccer_props.csv").write_text(
+        "pp_game_id,team,opp_team,start_time\n",
+        encoding="utf-8",
+    )
+    summary = load_pp_board_summary(tmp_path, "2026-12-23", "SOCCER")
+    assert summary["pp_board_rows"] == 0
+    assert summary["pp_board_games_found"] == 0
+    assert "2026-12-22" not in summary["pp_other_dates"]
+    scanned = " ".join(summary["pp_board_paths_scanned"])
+    assert "2026-12-22" not in scanned
+
+
 def test_duplicate_sport_in_list_deduped_to_one_call(tmp_path: Path):
     """Duplicate sport keys are collapsed — still ≤1 ESPN call per sport."""
     calls: list[str] = []

@@ -187,12 +187,26 @@ else {
     Write-Host "[1AM DAILY] FAILED: Publish-WindowLiveSite.ps1 missing" -ForegroundColor Red
 }
 
+$staleBoards = @()
+$stalePath = Join-Path $Root "data\cache\score_stale_boards.json"
+if (Test-Path -LiteralPath $stalePath) {
+    try {
+        $stale = Get-Content -LiteralPath $stalePath -Raw | ConvertFrom-Json
+        if ("$($stale.slate)" -eq "$Today") { $staleBoards = @($stale.boards | Where-Object { "$_".Trim() }) }
+    } catch { }
+}
+
 if ($dailyExit -ne 0) {
-    Write-Host "[1AM DAILY] run_daily failed (exit $dailyExit); live publish exit $boardPublishExit" -ForegroundColor Red
-    $failExit = if ($boardPublishExit -ne 0) { [int]$boardPublishExit } else { [int]$dailyExit }
-    Write-OneAmRunReport -Note "run_daily_failed" -ExitCode $failExit -Slate $Today
-    try { Stop-Transcript | Out-Null } catch { }
-    exit $failExit
+    if ($boardPublishExit -eq 0 -and $staleBoards.Count -gt 0) {
+        Write-Host "[1AM DAILY] score left stale boards ($($staleBoards -join ', ')); card already published, continuing" -ForegroundColor Yellow
+        $dailyExit = 0
+    } else {
+        Write-Host "[1AM DAILY] run_daily failed (exit $dailyExit); live publish exit $boardPublishExit" -ForegroundColor Red
+        $failExit = if ($boardPublishExit -ne 0) { [int]$boardPublishExit } else { [int]$dailyExit }
+        Write-OneAmRunReport -Note "run_daily_failed" -ExitCode $failExit -Slate $Today
+        try { Stop-Transcript | Out-Null } catch { }
+        exit $failExit
+    }
 }
 if ($healthExit -ne 0) {
     Write-Host "[1AM DAILY] HEALTH CHECK FAILED (exit $healthExit) -- Task Scheduler will show non-zero LastTaskResult" -ForegroundColor Red
@@ -251,7 +265,9 @@ if (Test-Path -LiteralPath $AssertFresh) {
     }
 }
 
-Write-Host "[1AM DAILY] Complete" -ForegroundColor Green
-Write-OneAmRunReport -Note "complete" -ExitCode 0 -Slate $Today
+$doneNote = "complete"
+if ($staleBoards.Count -gt 0) { $doneNote = "published_with_stale_boards" }
+Write-Host "[1AM DAILY] $doneNote" -ForegroundColor Green
+Write-OneAmRunReport -Note $doneNote -ExitCode 0 -Slate $Today
 try { Stop-Transcript | Out-Null } catch { }
 exit 0

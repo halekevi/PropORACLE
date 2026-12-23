@@ -1218,10 +1218,79 @@ function Release-DailyRefreshLock {
 }
 
 function Get-ScoreTimeoutSec {
-    # Each score pass gets 30 minutes. NBA scoring is about 19 minutes and the
-    # other sports about 11, so one shared 30-minute budget would cut off a
-    # healthy window. A hung pass still stops at 30 minutes.
+    # Each board gets its own 30 minutes. Full-game NBA is about 24 minutes,
+    # NBA1H about 6-9, and NBA1Q about 11. One shared clock cut NBA1H and NBA1Q
+    # off after the full-game board had already finished (2026-12-23 1PM).
     return 1800
+}
+
+$script:StaleScoreBoards = New-Object System.Collections.Generic.List[string]
+
+function Add-StaleScoreBoard {
+    param([string]$Name)
+    if (-not "$Name".Trim()) { return }
+    if (-not $script:StaleScoreBoards.Contains($Name)) {
+        [void]$script:StaleScoreBoards.Add($Name)
+    }
+}
+
+function Clear-StaleScoreBoardStamp {
+    $path = Join-Path $Root "data\cache\score_stale_boards.json"
+    if (Test-Path -LiteralPath $path) {
+        Remove-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
+    }
+}
+
+function Write-StaleScoreBoardStamp {
+    $path = Join-Path $Root "data\cache\score_stale_boards.json"
+    $dir = Split-Path $path -Parent
+    if (-not (Test-Path -LiteralPath $dir)) {
+        New-Item -ItemType Directory -Path $dir -Force | Out-Null
+    }
+    $win = "$($env:PROPORACLE_BET_WINDOW)".Trim()
+    if (-not $win) { $win = "daily" }
+    $body = [ordered]@{
+        slate  = "$Today"
+        window = $win
+        boards = @($script:StaleScoreBoards)
+        at     = (Get-Date).ToString("o")
+    }
+    ($body | ConvertTo-Json -Compress) | Set-Content -LiteralPath $path -Encoding utf8
+}
+
+function Invoke-NbaBoardScore {
+    param(
+        [Parameter(Mandatory)][ValidateSet("NBA", "NBA1H", "NBA1Q")][string]$Board
+    )
+    $boardArgs = @(
+        "-NoProfile", "-File", $pipeScript, "-Date", $Today,
+        "-SkipCombined", "-SkipPush", "-SkipDailyGrader", "-SkipLivePayoutCapture"
+    )
+    if ($Board -eq "NBA") {
+        $boardArgs += @("-NBAOnly", "-SkipNbaPeriod")
+    } elseif ($Board -eq "NBA1H") {
+        $boardArgs += "-NBA1HOnly"
+    } else {
+        $boardArgs += "-NBA1QOnly"
+    }
+    if ($script:PpCooldownActive -or $script:PpHttpPrefetched) {
+        $boardArgs += "-SkipFetch"
+    }
+    Write-Host "STEP C-$Board score: own 30-minute limit" -ForegroundColor Cyan
+    Write-Log "STEP C-$Board score: START"
+    $code = Invoke-DailyPwshTimed -ArgumentList $boardArgs -TimeoutSec (Get-ScoreTimeoutSec) -Label "$Board score"
+    if ($code -eq 124) {
+        Add-StaleScoreBoard $Board
+        Write-Host "$Board score timed out -- keeping the last good $Board card" -ForegroundColor Yellow
+        Write-Log "STEP C-$Board score: TIMEOUT -- last good card kept"
+    } elseif ($code -ne 0) {
+        Add-StaleScoreBoard $Board
+        Write-Host "$Board score failed (exit $code) -- keeping the last good $Board card" -ForegroundColor Yellow
+        Write-Log "STEP C-$Board score: FAILED (exit $code) -- last good card kept"
+    } else {
+        Write-Log "STEP C-$Board score: OK"
+    }
+    return $code
 }
 
 function Invoke-DailyPwshTimed {
@@ -1528,26 +1597,26 @@ if (-not $SkipPipeline) {
             Write-Log ("STEP C day-ahead: soccer/tennis deferred until after NBA ({0})" -f ($script:DayAheadTailSports -join ","))
         }
     }
-    $nbaPipeArgs = @("-NoProfile", "-File", $pipeScript, "-Date", $Today, "-NBAOnly", "-SkipCombined", "-SkipPush", "-SkipDailyGrader", "-SkipLivePayoutCapture")
-    if ($script:PpCooldownActive -or $script:PpHttpPrefetched) {
-        $nbaPipeArgs += "-SkipFetch"
-        if ($script:PpCooldownActive) {
-            Write-Log ("STEP C-NBA sequential: {0}" -f $ppCooldown.Message)
-        } else {
-            Write-Log "STEP C-NBA sequential: SkipFetch (HTTP already pulled)"
-        }
+    if ($script:PpCooldownActive) {
+        Write-Log ("STEP C-NBA sequential: {0}" -f $ppCooldown.Message)
+    } elseif ($script:PpHttpPrefetched) {
+        Write-Log "STEP C-NBA sequential: SkipFetch (HTTP already pulled)"
     }
+    Clear-StaleScoreBoardStamp
     $nbaSeq = 0
     if (-not $dayAheadNbaLast) {
         # Parallel NBA Start-Job has been skipping steps 2-4 (step4d on a missing
-        # step4_with_stats.csv). Sequential NBAOnly first, then skip the parallel job.
+        # step4_with_stats.csv). Sequential full-game NBA first, then 1H and 1Q
+        # on their own clocks so a slow period board cannot cut off the others.
         Write-Host "STEP C-NBA sequential rebuild (parallel NBA job skipped until comparison is done)" -ForegroundColor Cyan
         $script:ScoreStarted = Get-Date
         Write-Log "STEP C-NBA sequential: START"
-        $nbaSeq = Invoke-DailyPwshTimed -ArgumentList $nbaPipeArgs -TimeoutSec (Get-ScoreTimeoutSec) -Label "NBA score"
+        $nbaSeq = Invoke-NbaBoardScore -Board "NBA"
+        $null = Invoke-NbaBoardScore -Board "NBA1H"
+        $null = Invoke-NbaBoardScore -Board "NBA1Q"
         if ($nbaSeq -ne 0) {
-            Write-Host "NBA sequential failed (exit $nbaSeq) -- other sports still run" -ForegroundColor Yellow
-            Write-Log "STEP C-NBA sequential: FAILED (exit $nbaSeq)"
+            Write-Host "NBA full-game score did not finish (exit $nbaSeq) -- other sports still run" -ForegroundColor Yellow
+            Write-Log "STEP C-NBA sequential: STALE (exit $nbaSeq)"
         } else {
             Write-Log "STEP C-NBA sequential: OK"
             # Day-ahead / early combined can leave a thin NBA board (first tips only).
@@ -1591,17 +1660,21 @@ if (-not $SkipPipeline) {
             Write-Log "STEP C - Pipeline: SkipFetch (HTTP already pulled)"
         }
     }
-    if (-not $dayAheadNbaLast -and $nbaSeq -eq 0) {
-        $env:PROPORACLE_SKIP_NBA_PERIOD = "1"
-        $pipeArgs += "-SkipNbaPeriod"
-        Write-Log "STEP C - Pipeline: SkipNbaPeriod=1 (sequential NBAOnly already built 1H/1Q)"
-    }
+    # Period boards already had their own score passes, or day-ahead scores them
+    # after this pipeline. Do not rebuild 1H/1Q inside the other-sports clock.
+    $env:PROPORACLE_SKIP_NBA_PERIOD = "1"
+    $pipeArgs += "-SkipNbaPeriod"
+    Write-Log "STEP C - Pipeline: SkipNbaPeriod=1 (NBA boards use their own score passes)"
     Push-Location $Root
     try {
         if (-not $script:ScoreStarted) { $script:ScoreStarted = Get-Date }
         $pe = Invoke-DailyPwshTimed -ArgumentList (@("-NoProfile") + $pipeArgs) -TimeoutSec (Get-ScoreTimeoutSec) -Label "score"
         $combinedToday = Join-Path $Root "outputs\$Today\combined_slate_tickets_$Today.xlsx"
-        if ($pe -ne 0) {
+        if ($pe -eq 124) {
+            Add-StaleScoreBoard "score"
+            Write-Log "STEP C - Pipeline ($Today): TIMEOUT -- last good boards kept, publish continues"
+            Write-Host "Other-sport score timed out -- keeping the last good cards and continuing to publish." -ForegroundColor Yellow
+        } elseif ($pe -ne 0) {
             $script:PipelineFailed = $true
             Write-Log "STEP C - Pipeline ($Today): FAILED (pwsh exit $pe)"
             Write-Host "Pipeline reported failure (exit $pe)." -ForegroundColor Red
@@ -1637,11 +1710,12 @@ if (-not $SkipPipeline) {
     if ($dayAheadNbaLast) {
         Write-Host "STEP C-NBA sequential rebuild (day-ahead, after early posters)" -ForegroundColor Cyan
         Write-Log "STEP C-NBA sequential last: START"
-        $nbaSeq = Invoke-DailyPwshTimed -ArgumentList $nbaPipeArgs -TimeoutSec (Get-ScoreTimeoutSec) -Label "NBA score"
+        $nbaSeq = Invoke-NbaBoardScore -Board "NBA"
+        $null = Invoke-NbaBoardScore -Board "NBA1H"
+        $null = Invoke-NbaBoardScore -Board "NBA1Q"
         if ($nbaSeq -ne 0) {
-            Write-Host "NBA sequential failed (exit $nbaSeq)" -ForegroundColor Yellow
-            Write-Log "STEP C-NBA sequential last: FAILED (exit $nbaSeq)"
-            $script:PipelineFailed = $true
+            Write-Host "NBA full-game score did not finish (exit $nbaSeq) -- last good card kept" -ForegroundColor Yellow
+            Write-Log "STEP C-NBA sequential last: STALE (exit $nbaSeq)"
         } else {
             Write-Log "STEP C-NBA sequential last: OK"
             $nbaSlatePub = Join-Path $Root "scripts\_publish_nba_slate_only.py"
@@ -3531,6 +3605,7 @@ if ($WeeklyAnalysis -and $script:WeeklyAnalysisReport) {
     Write-Host "Weekly grader analysis report: $($script:WeeklyAnalysisReport)" -ForegroundColor Cyan
 }
 Write-Log "======== Daily run end ========"
+Write-StaleScoreBoardStamp
 
 if ($script:ActiveSportsFreshFailed) {
     Write-Host "ACTIVE SPORTS FRESHNESS GATE FAILED -- see logs\LAST_ACTIVE_SPORTS_FRESH.json" -ForegroundColor Red

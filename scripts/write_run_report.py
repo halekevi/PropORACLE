@@ -36,6 +36,7 @@ _SPORT_DIRS: list[tuple[str, str]] = [
     ("NHL", "nhl"),
     ("NHL1P", "nhl1p"),
     ("Soccer", "soccer"),
+    ("Soccer1H", "soccer1h"),
     ("Tennis", "tennis"),
     ("Golf", "golf"),
     ("EuroGolf", "eurogolf"),
@@ -43,6 +44,7 @@ _SPORT_DIRS: list[tuple[str, str]] = [
     ("NFL1Q", "nfl1q"),
     ("NFL1H", "nfl1h"),
     ("CBB", "cbb"),
+    ("CBB1H", "cbb1h"),
     ("WCBB", "wcbb"),
     ("CFB", "cfb"),
     ("CFB1H", "cfb1h"),
@@ -51,9 +53,9 @@ _SPORT_DIRS: list[tuple[str, str]] = [
 ]
 
 _STEP1_TIMING_RE = re.compile(
-    r"(?i)\b(NBA|NBA1H|NBA1Q|NHL|NHL1P|Soccer|Tennis|Golf|EuroGolf|NFL|NFL1Q|NFL1H|"
-    r"CBB|WCBB|CFB|CFB1H|WNBA|MLB)\b.*\bstep1\b|\bstep1\b.*\b(NBA|NBA1H|NBA1Q|NHL|"
-    r"NHL1P|Soccer|Tennis|Golf|EuroGolf|NFL|NFL1Q|NFL1H|CBB|WCBB|CFB|CFB1H|WNBA|MLB)\b"
+    r"(?i)\b(NBA|NBA1H|NBA1Q|NHL|NHL1P|Soccer|Soccer1H|Tennis|Golf|EuroGolf|NFL|NFL1Q|NFL1H|"
+    r"CBB|CBB1H|WCBB|CFB|CFB1H|WNBA|MLB)\b.*\bstep1\b|\bstep1\b.*\b(NBA|NBA1H|NBA1Q|NHL|"
+    r"NHL1P|Soccer|Soccer1H|Tennis|Golf|EuroGolf|NFL|NFL1Q|NFL1H|CBB|CBB1H|WCBB|CFB|CFB1H|WNBA|MLB)\b"
 )
 
 
@@ -417,6 +419,11 @@ def build_report(
         lines.append(f"run_started: {started}")
     if note:
         lines.append(f"note: {note}")
+    stale = _read_json(root / "data" / "cache" / "score_stale_boards.json")
+    if isinstance(stale, dict) and str(stale.get("slate") or "")[:10] == str(slate)[:10]:
+        boards = [str(b) for b in (stale.get("boards") or []) if str(b).strip()]
+        if boards:
+            lines.append(f"stale_boards: {', '.join(boards)}")
     if exit_code is not None:
         lines.append(f"script_exit: {exit_code}")
     lines.append(f"cooldown: {cd_msg}")

@@ -64,6 +64,9 @@ param(
     # Prefer env ODDS_API_KEY; pass -OddsApiKey only for one-off overrides (never commit keys).
     [string]$OddsApiKey = "",
     [switch]$NBAOnly,
+    # Daily score passes use these so NBA1H and NBA1Q each get their own clock.
+    [switch]$NBA1HOnly,
+    [switch]$NBA1QOnly,
     [switch]$CBBOnly,
     [switch]$CFBOnly,
     [switch]$NHLOnly,
@@ -2973,6 +2976,25 @@ if ($CBBOnly) {
     Print-Done
     if (-not ($ok -and $wcbbOk)) { exit 1 }
     exit
+}
+
+# =============================================================================
+#  NBA PERIOD ONLY  (one board, own time limit in run_daily)
+# =============================================================================
+if ($NBA1HOnly -or $NBA1QOnly) {
+    $periodTag = if ($NBA1QOnly) { "nba1q" } else { "nba1h" }
+    $periodLeague = if ($NBA1QOnly) { "192" } else { "84" }
+    $periodSport = $periodTag.ToUpperInvariant()
+    Write-Host "[ NBA PERIOD ONLY: $periodTag ]" -ForegroundColor Magenta
+    if ($NBAOffSeason) {
+        Write-Host "  [$periodSport] Off-season -- paused until 2026-10-01" -ForegroundColor DarkGray
+        Print-Done
+        exit 0
+    }
+    $periodSkipFetch = $SkipFetch -or (Get-SoftPullSkipFetch $periodSport)
+    $periodOk = Run-NBAPeriodPipeline -Tag $periodTag -LeagueId $periodLeague -SkipFetchStep:$periodSkipFetch
+    Print-Done
+    if ($periodOk) { exit 0 } else { exit 1 }
 }
 
 # =============================================================================

@@ -184,3 +184,64 @@ def test_soft_pull_5am_consumes_radar_failed_only(tmp_path: Path):
     assert plan["radar_refill"] == ["NHL", "NFL", "SOCCER"]
     assert "NHL" not in plan["skip_window"]
     assert any("radar_refill" in n for n in plan["notes"])
+
+
+def test_run_report_lists_period_boards_and_stale_note(tmp_path: Path, monkeypatch):
+    slate = "2026-12-23"
+    for folder, sport, status, reason in (
+        ("soccer1h", "SOCCER1H", "no_slate", "empty_file"),
+        ("cbb1h", "CBB1H", "no_slate", "empty_file"),
+    ):
+        d = tmp_path / "outputs" / slate / folder
+        d.mkdir(parents=True)
+        (d / "step1_fetch_status.json").write_text(
+            json.dumps({"status": status, "sport": sport, "reason": reason, "blocked": False}),
+            encoding="utf-8",
+        )
+        (d / "step1_props.csv").write_text("player,line\n", encoding="utf-8")
+    cache = tmp_path / "data" / "cache"
+    cache.mkdir(parents=True)
+    (cache / "score_stale_boards.json").write_text(
+        json.dumps({"slate": slate, "window": "1PM", "boards": ["NBA1Q"]}),
+        encoding="utf-8",
+    )
+
+    def fake_radar(*, root, slate, window, skip_radar=False):
+        return {
+            "ok": True,
+            "error": "",
+            "rows": [],
+            "failed": [],
+            "partial": [],
+            "refill": [],
+            "espn_http_calls": 0,
+            "prizepicks_calls": 0,
+            "payload": None,
+        }
+
+    monkeypatch.setattr(_wrr, "_run_espn_radar", fake_radar)
+    text = build_report(
+        root=tmp_path,
+        slate=slate,
+        window="1PM",
+        note="published_with_stale_boards",
+        exit_code=0,
+        skip_radar=True,
+    )
+    assert "note: published_with_stale_boards" in text
+    assert "stale_boards: NBA1Q" in text
+    assert "Soccer1H" in text
+    assert "CBB1H" in text
+    assert "script_exit: 0" in text
+
+
+def test_daily_scores_nba_boards_on_separate_clocks():
+    daily = (_ROOT / "scripts" / "run_daily.ps1").read_text(encoding="utf-8")
+    assert 'Invoke-NbaBoardScore -Board "NBA"' in daily
+    assert 'Invoke-NbaBoardScore -Board "NBA1H"' in daily
+    assert 'Invoke-NbaBoardScore -Board "NBA1Q"' in daily
+    assert "-NBA1HOnly" in daily
+    assert "-NBA1QOnly" in daily
+    pipe = (_ROOT / "run_pipeline.ps1").read_text(encoding="utf-8")
+    assert "[switch]$NBA1HOnly" in pipe
+    assert "[switch]$NBA1QOnly" in pipe
