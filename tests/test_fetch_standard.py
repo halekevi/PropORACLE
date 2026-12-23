@@ -427,3 +427,11 @@ def test_board_fetch_does_not_send_live_in_game_follow_up():
         assert '["false", "true"]' not in src
     soccer = _read("Sports/Soccer/scripts/step1_fetch_prizepicks_soccer.py")
     assert "api.prizepicks.com/projections" not in soccer.split("def fetch_board", 1)[1].split("def fetch_boards_via_cdp", 1)[0]
+
+
+def test_soccer_empty_board_exits_as_no_slate():
+    soccer = _read("Sports/Soccer/scripts/step1_fetch_prizepicks_soccer.py")
+    empty = soccer.split("if not all_rows:", 1)[1].split("df = pd.DataFrame(all_rows)", 1)[0]
+    assert "no slate" in empty
+    assert "sys.exit(0)" in empty
+    assert "sys.exit(1)" not in empty

@@ -538,12 +538,15 @@ def main():
                 print(f"    ⚠️ No data for {lname} — may not be on the board today")
 
     if not all_rows:
-        print("\n❌ No soccer props fetched — nothing on the board right now.")
+        print("\n[Soccer step1] No projections returned -- no slate.")
         if args.append and out_path.is_file():
             print("   (--append: left existing output file unchanged)")
             sys.exit(0)
-        pd.DataFrame().to_csv(args.output, index=False, encoding="utf-8-sig")
-        sys.exit(1)
+        # Empty league response (Soccer 1H league 242 often returns 0) is no slate, not a fetch failure.
+        pd.DataFrame(
+            columns=["player", "prop_type", "line", "start_time", "team", "opp_team", "pick_type", "league"]
+        ).to_csv(args.output, index=False, encoding="utf-8-sig")
+        sys.exit(0)
 
     df = pd.DataFrame(all_rows)
     df["line"] = pd.to_numeric(df["line"], errors="coerce")
