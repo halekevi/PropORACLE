@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23 07:22:18 UTC",
+  "generated_at": "2026-12-23 09:38:39 UTC",
   "date": "2026-12-23",
   "tennis_date": "2026-12-23",
   "filters": {
@@ -5782,7 +5782,7 @@
             "p_all_win": 0.8415,
             "p_miss_1": 0.157,
             "ev": 0.5815,
-            "recommendation": "OK",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 18.79,
             "entry_20_to_win_guarantee": 37.59,
             "sweep_payout": 1.8794,
@@ -5798,7 +5798,7 @@
           "expected_wins_per_100": 51.8,
           "win_rate_score": 0.276463,
           "floor_ev": -0.723537,
-          "empirical_recommendation": "OK",
+          "empirical_recommendation": "SKIP",
           "run_id": "20261223_071354_585405",
           "first_seen_run_id": "20261223_071354_585405",
           "run_archived_at": "2026-12-23T07:13:54.591120+00:00",
@@ -5814,20 +5814,20 @@
   "hot_legs": 7,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 0.6855199999999997,
-    "ok": 0.4898,
-    "marginal": 0.4296
+    "strong": 1.4,
+    "ok": 1.15,
+    "marginal": 1.0
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 0.6855199999999997,
-      "ok": 0.4898,
-      "marginal": 0.4296
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     },
     "3": {
-      "strong": 0.82705,
-      "ok": 0.4898,
-      "marginal": 0.4296
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     }
   },
   "tier_ev_percentiles": {
@@ -5850,9 +5850,9 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 35,
+    "legs_checked": 0,
     "failed_goblin": 0,
-    "failed_tier": 1,
+    "failed_tier": 0,
     "failed_streak": 0
   },
   "max_legs": 3,
@@ -5884,27 +5884,11 @@
   "allow_standard": true,
   "strong_builder_count": 23,
   "core_build_count": 6,
-  "slate_exposure_dropped": 17,
+  "slate_exposure_dropped": 1,
   "slate_exposure_reasons": [
-    "2026-12-23|STRONG 2-Leg|1:anchor_cap:cooper flagg:1>=1",
-    "2026-12-23|STRONG 2-Leg|2:anchor_cap:anthony davis:1>=1",
-    "2026-12-23|STRONG 2-Leg|3:anchor_cap:daniss jenkins:1>=1",
-    "2026-12-23|STRONG 2-Leg|4:nonanchor_cap:stephon castle:1>=1",
-    "2026-12-23|STRONG 2-Leg|5:nonanchor_cap:ausar thompson:1>=1",
-    "2026-12-23|STRONG 2-Leg|6:nonanchor_cap:walker kessler:1>=1",
-    "2026-12-23|STRONG 2-Leg|8:nonanchor_cap:matas buzelis:1>=1",
-    "2026-12-23|STRONG 2-Leg|9:anchor_cap:bam adebayo:1>=1",
-    "2026-12-23|STRONG 2-Leg|10:nonanchor_cap:jayson tatum:1>=1",
-    "2026-12-23|STRONG 2-Leg|11:nonanchor_cap:day'ron sharpe:1>=1",
-    "2026-12-23|STRONG 2-Leg|12:nonanchor_cap:jusuf nurkic:1>=1",
-    "2026-12-23|STRONG 2-Leg|13:anchor_cap:trey murphy:1>=1",
-    "2026-12-23|STRONG 2-Leg|14:nonanchor_cap:jalen suggs:1>=1",
-    "2026-12-23|NBA Core Power 2 #1|1:anchor_cap:davion mitchell:1>=1",
-    "2026-12-23|NBA Core Flex 3 #2|1:nonanchor_cap:aaron nesmith:1>=1",
-    "2026-12-23|CBB Core Flex 3 #2|1:anchor_cap:keyshawn hall:1>=1",
-    "2026-12-23|NBA1Q 3-Leg Goblin OVER|1:anchor_cap:rui hachimura:1>=1"
+    "2026-12-23|STRONG 3-Leg|10:nonanchor_cap:tre jones:1>=1"
   ],
-  "player_slip_cap_dropped": 17,
+  "player_slip_cap_dropped": 1,
   "slate_exposure_snapshot": {
     "aaron nesmith": {
       "anchor_tickets": 0,
@@ -6137,6 +6121,11 @@
         "tari eason::points::OVER"
       ]
     },
+    "terrence shannon": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
+    },
     "tre jones": {
       "anchor_tickets": 0,
       "nonanchor_tickets": 1,
@@ -6172,9 +6161,10 @@
   "run_archived_at": "2026-12-23T07:13:54.591120+00:00",
   "grade_pool": true,
   "run_ids": [
-    "20261223_071354_585405"
+    "20261223_071354_585405",
+    "20261223_093057_223959"
   ],
-  "latest_run_id": "20261223_071354_585405",
+  "latest_run_id": "20261223_093057_223959",
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "step8_root": "H:\\PropORACLE_main_cp",
   "pool": {
