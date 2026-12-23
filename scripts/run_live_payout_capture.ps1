@@ -66,6 +66,12 @@ if (-not $Root) {
         $Root = (Get-Location).Path
     }
 }
+. (Join-Path $Root "scripts\Test-PrizePicksCooldown.ps1")
+$ppCooldown = Get-PrizePicksCooldown -Root $Root
+if ($ppCooldown.Active) {
+    Write-Host ("[PAYOUT] skipped -- {0}" -f $ppCooldown.Message) -ForegroundColor Yellow
+    exit 0
+}
 
 function Get-LiveTicketsSlateDate {
     param([string]$RepoRoot)

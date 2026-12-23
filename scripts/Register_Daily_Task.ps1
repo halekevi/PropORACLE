@@ -294,7 +294,7 @@ Register-PropTask `
 
 foreach ($retired in @("PropOracle - MLB Fill 11PM", "PropOracle - MLB Fill 12AM", "PropOracle - Injuries T-60",
                       "PropOracle - Daily 8AM", "PropOracle - Refresh 9AM",
-                      "PropOracle - Refresh 1PM", "PropOracle - Injury Refresh 6PM",
+                      "PropOracle - Refresh 1PM",
                       "PropOracle - Injury Refresh 11PM",
                       "PropOracle - Daily 5PM",
                       "PropOracle - Live Freshness")) {

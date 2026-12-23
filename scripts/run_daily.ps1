@@ -155,6 +155,7 @@ if (!(Test-Path $CacheDir)) {
 
 $script:DailyStart = Get-Date
 $script:PipelineFailed = $false
+$script:KeepLastTickets = $false
 $script:ActiveSportsFreshFailed = $false
 $script:ActiveSportsFreshChecked = $false
 $script:WeeklyAnalysisReport = ""
@@ -1217,10 +1218,10 @@ function Release-DailyRefreshLock {
 }
 
 function Get-ScoreTimeoutSec {
-    if (-not $script:ScoreStarted) { $script:ScoreStarted = Get-Date }
-    $left = 1800 - [int]((Get-Date) - $script:ScoreStarted).TotalSeconds
-    if ($left -lt 30) { return 30 }
-    return $left
+    # Each score pass gets 30 minutes. NBA scoring is about 19 minutes and the
+    # other sports about 11, so one shared 30-minute budget would cut off a
+    # healthy window. A hung pass still stops at 30 minutes.
+    return 1800
 }
 
 function Invoke-DailyPwshTimed {
@@ -1666,8 +1667,8 @@ if (-not $SkipPipeline) {
             if ($script:PpHttpPrefetched -or $script:PpCooldownActive) { $tailArgs += "-SkipFetch" }
             $tailExit = Invoke-DailyPwshTimed -ArgumentList $tailArgs -TimeoutSec (Get-ScoreTimeoutSec) -Label "$tailSport score"
             if ($tailExit -ne 0) {
-                Write-Host "$tailSport day-ahead failed (exit $LASTEXITCODE)" -ForegroundColor Yellow
-                Write-Log "STEP C day-ahead $tailSport last: FAILED (exit $LASTEXITCODE)"
+                Write-Host "$tailSport day-ahead failed (exit $tailExit)" -ForegroundColor Yellow
+                Write-Log "STEP C day-ahead $tailSport last: FAILED (exit $tailExit)"
             } else {
                 Write-Log "STEP C day-ahead $tailSport last: OK"
             }
@@ -1767,12 +1768,18 @@ if ($script:PipelineFailed) {
         # SkipDailyGrader: yesterday already graded in STEP A; avoid a second full run_grader pass.
         # SkipLivePayoutCapture: live CDP is PropOracle - Payout CDP @ 11:00 (not Combined).
         # grading handled by STEP A (run_grader.ps1) -- not the post-pipeline grader here
+        $ticketStarted = Get-Date
         $ce = Invoke-DailyPwshTimed -ArgumentList @(
             "-NoProfile", "-File", $pipeScript, "-Date", $Today, "-TennisDate", $TennisDate,
             "-CombinedOnly", "-DQWarnOnly", "-SkipDailyGrader", "-SkipLivePayoutCapture", "-SkipAltBooks"
         ) -TimeoutSec 1800 -Label "tickets"
-        # Success = combined Excel exists; exit code may be non-zero if only ticket_eval HTML failed (non-fatal)
-        if (Test-Path $combinedOut) {
+        # A leftover workbook from an earlier window is not success. Timeout keeps the last good card.
+        $combinedFresh = $false
+        if (Test-Path -LiteralPath $combinedOut) {
+            $combinedFresh = (Get-Item -LiteralPath $combinedOut).LastWriteTime -ge $ticketStarted.AddSeconds(-5)
+        }
+        # Success = this run wrote the combined Excel; exit code may be non-zero if only ticket_eval HTML failed (non-fatal)
+        if ($combinedFresh) {
             if ($ce -ne 0) {
                 Write-Log "STEP D - Combined slate: OK (workbook written, ticket_eval exit $ce -- check graded HTML)"
                 Write-Warning "Combined slate saved OK but ticket_eval returned exit $ce"
@@ -1793,19 +1800,17 @@ if ($script:PipelineFailed) {
                     Write-Log "STEP D-NBA slate coverage: OK"
                 }
             }
-        } elseif ($ce -ne 0) {
+        } else {
             $lastTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
-            Write-Log "STEP D - Combined slate: FAILED (pwsh exit $ce, output missing)"
+            Write-Log "STEP D - Combined slate: FAILED (pwsh exit $ce, fresh output missing)"
             Write-Warning "Combined slate failed (exit $ce)"
             if (Test-Path -LiteralPath $lastTickets) {
                 Write-Host "Keeping last good tickets_latest.json" -ForegroundColor Yellow
                 Write-Log "STEP D - Combined slate: kept last good card"
+                $script:KeepLastTickets = $true
             } else {
                 $script:PipelineFailed = $true
             }
-        } else {
-            Write-Log "STEP D - Combined slate: FAILED (output missing)"
-            Write-Warning "Combined output missing -- expected $combinedOut"
         }
     }
     catch {
@@ -1839,8 +1844,8 @@ if (Test-Path $d2xScript) {
 # Payout CDP (after STEP E) scrapes this dual card; later windows re-scrape
 # missing live_cdp and slips whose lines/types moved.
 # =============================================================================
-if ($script:PipelineFailed) {
-    Write-Log "STEP D-G100 - Goblin-100 dual card: SKIPPED (pipeline failed)"
+if ($script:PipelineFailed -or $script:KeepLastTickets) {
+    Write-Log "STEP D-G100 - Goblin-100 dual card: SKIPPED (pipeline failed or last good card kept)"
 }
 else {
     $goblin100Script = Join-Path $Root "scripts\build_goblin100_tickets.py"
