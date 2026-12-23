@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22 19:18:25 UTC",
+  "generated_at": "2026-12-22 19:49:39 UTC",
   "date": "2026-12-22",
   "tennis_date": "2026-12-22",
   "filters": {
@@ -4086,13 +4086,6 @@
   ],
   "player_slip_cap_dropped": 1,
   "slate_exposure_snapshot": {
-    "aday mara": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "aday mara::assists::OVER"
-      ]
-    },
     "aj dybantsa": {
       "anchor_tickets": 0,
       "nonanchor_tickets": 1,
@@ -4114,25 +4107,11 @@
         "anthony davis::rebounds::OVER"
       ]
     },
-    "ausar thompson": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "ausar thompson::points::OVER"
-      ]
-    },
     "bennett stirtz": {
       "anchor_tickets": 0,
       "nonanchor_tickets": 1,
       "props": [
         "bennett stirtz::points::OVER"
-      ]
-    },
-    "brandin podziemski": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "brandin podziemski::pts+rebs::OVER"
       ]
     },
     "caleb martin": {
@@ -4213,13 +4192,6 @@
         "jamison battle::rebounds::OVER"
       ]
     },
-    "jared mccain": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "jared mccain::points::OVER"
-      ]
-    },
     "john collins": {
       "anchor_tickets": 0,
       "nonanchor_tickets": 1,
@@ -4255,13 +4227,6 @@
         "naji marshall::points::OVER"
       ]
     },
-    "paul reed": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "paul reed::assists::OVER"
-      ]
-    },
     "rj barrett": {
       "anchor_tickets": 1,
       "nonanchor_tickets": 0,
@@ -4274,13 +4239,6 @@
       "nonanchor_tickets": 1,
       "props": [
         "stephen curry::pts+rebs+asts::OVER"
-      ]
-    },
-    "trae young": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "trae young::points::OVER"
       ]
     },
     "yaxel lendeborg": {
