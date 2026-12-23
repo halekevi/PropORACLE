@@ -1,7 +1,7 @@
 """Basketball PrizePicks markets that live on the pregame (in_game=false) board.
 
 FG/FT/2PT made and attempted are not on the live Popular feed. Every WNBA / NBA /
-CBB / WCBB step1 must fetch in_game=false (then merge in_game=true).
+CBB / WCBB step1 must fetch in_game=false. Live in_game=true follow-ups are off.
 """
 from __future__ import annotations
 
@@ -54,7 +54,7 @@ SHOOTING_FAMILIES: dict[str, tuple[str, ...]] = {
 }
 
 # Pregame first. Live board second. Never fetch live-only for full-game hoops.
-BASKETBALL_IN_GAME_FLAGS: tuple[str, ...] = ("false", "true")
+BASKETBALL_IN_GAME_FLAGS: tuple[str, ...] = ("false",)
 
 FULL_GAME_HOOPS: frozenset[str] = frozenset({"WNBA", "NBA", "CBB", "WCBB"})
 # PrizePicks league_id → hoops tag. Period boards are NOT full-game (no FGA tab).

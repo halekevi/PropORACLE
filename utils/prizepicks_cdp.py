@@ -511,9 +511,8 @@ def fetch_projections_inpage(
 ) -> tuple[list[dict], list[dict], int, str]:
     """In-page fetch for one league_id. Returns (data, included, status, url).
 
-    Merges pregame (in_game=false) and live (in_game=true) boards and paginates
-    each. Returning the first non-empty URL used to drop FG/FT/2PT markets that
-    only exist on the pregame board after Popular/core stats.
+    Fetches the pregame (in_game=false) board and paginates it. Live
+    in_game=true follow-ups are off. FG/FT/2PT markets live on the pregame board.
     """
     try:
         assert_prizepicks_fetch_allowed()
@@ -580,7 +579,7 @@ def fetch_projections_inpage(
                 let lastUrl = '';
                 let requestCount = 0;
                 // Pregame first: FG Made/Attempted, FT, 2PT live on in_game=false.
-                const flags = ["false", "true"];
+                const flags = ["false"];
                 for (const inGame of flags) {
                     for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
                         if (requestCount > 0) {

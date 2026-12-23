@@ -397,8 +397,23 @@ def test_nfl_429_fails_fast_without_sleeping():
     assert "time.sleep" not in block
 
 
-def test_shared_http_keeps_board_when_live_supplement_fails():
-    src = _read("utils/prizepicks_http.py")
-    live = src.split("Supplementing in_game=true", 1)[1].split("Trying partner-api", 1)[0]
-    assert "supplement skipped" in live
-    assert "return data, included" in live
+def test_board_fetch_does_not_send_live_in_game_follow_up():
+    from utils.pp_boards import skip_in_game_supplement
+
+    assert skip_in_game_supplement(window="5AM") is True
+    assert skip_in_game_supplement(window="9AM") is True
+    assert skip_in_game_supplement(window="1PM") is True
+    for rel in (
+        "utils/prizepicks_http.py",
+        "Sports/NBA/scripts/step1_fetch_prizepicks_api.py",
+        "Sports/Soccer/scripts/step1_fetch_prizepicks_soccer.py",
+        "utils/prizepicks_cdp.py",
+        "Sports/WNBA/step1_fetch_prizepicks.py",
+    ):
+        src = _read(rel)
+        assert 'in_game"] = "true"' not in src
+        assert "&in_game=true" not in src
+        assert 'flags = ["false", "true"]' not in src
+        assert '["false", "true"]' not in src
+    soccer = _read("Sports/Soccer/scripts/step1_fetch_prizepicks_soccer.py")
+    assert "api.prizepicks.com/projections" not in soccer.split("def fetch_board", 1)[1].split("def fetch_boards_via_cdp", 1)[0]

@@ -150,7 +150,7 @@ def fetch_pp_board_pages(
     import random
     import time
 
-    from utils.pp_boards import require_league_fetch_allowed, skip_in_game_supplement
+    from utils.pp_boards import require_league_fetch_allowed
 
     require_league_fetch_allowed(league_id)
     ensure_chrome131()
@@ -210,39 +210,7 @@ def fetch_pp_board_pages(
                     break
                 page += 1
 
-            if skip_in_game_supplement():
-                print("  Skipping in_game=true -- future slate / overnight window")
-                return data, included
-            print("  Supplementing in_game=true (live markets)...")
-            live_params = dict(params)
-            live_params["in_game"] = "true"
-            try:
-                live_payload = nba._api_get(
-                    session,
-                    api_url,
-                    live_params,
-                    retries=tries,
-                    fail_fast=True,
-                    forbid_max_cooldown_windows=0,
-                )
-            except Exception as live_exc:
-                live_msg = str(live_exc).upper()
-                if "403" in live_msg or "COOLDOWN" in live_msg or "DATADOME" in live_msg:
-                    raise
-                # Keep the pregame board already pulled; a 429 here must not
-                # throw it away and send the next request to the other host.
-                print(f"  [WARN] in_game=true supplement skipped: {live_exc}")
-                return data, included
-            added = 0
-            for obj in live_payload.get("data") or []:
-                oid = str(obj.get("id", ""))
-                if oid and oid not in seen:
-                    data.append(obj)
-                    seen.add(oid)
-                    added += 1
-            included.extend(live_payload.get("included") or [])
-            if added:
-                print(f"    in_game=true → {added} new projections")
+            print("  Skipping in_game=true -- board fetch is pregame only")
             return data, included
         finally:
             try:

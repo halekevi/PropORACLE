@@ -398,17 +398,8 @@ def _in_game_flags() -> List[str]:
     """Which PrizePicks in_game boards to fetch.
 
     FG Made/Attempted, Two Pointers, and Free Throws live on the pregame
-    board (in_game=false). Evening live props need in_game=true. Always
-    fetch pregame first. PROPORACLE_WNBA_IN_GAME=true still includes false.
+    board (in_game=false). Board fetch does not send a live in_game=true follow-up.
     """
-    raw = os.environ.get("PROPORACLE_WNBA_IN_GAME", "both").strip().lower()
-    if raw in ("0", "false"):
-        return ["false"]
-    if raw in ("1", "true"):
-        print(
-            "  [WARN] PROPORACLE_WNBA_IN_GAME=true would drop FG/FT/2PT; "
-            "fetching in_game=false then true"
-        )
     from utils.pp_basketball_markets import BASKETBALL_IN_GAME_FLAGS
 
     return list(BASKETBALL_IN_GAME_FLAGS)
@@ -835,7 +826,7 @@ def fetch_via_playwright_session(league_id: str, timeout_s: int, cdp_url: str = 
                 const allIncluded = [];
                 let lastStatus = 0;
                 let lastUrl = '';
-                for (const inGame of ["false", "true"]) {
+                for (const inGame of ["false"]) {
                     for (let pageNum = 1; pageNum <= 20; pageNum++) {
                         const url = `https://api.prizepicks.com/projections?league_id=${leagueId}`
                             + `&per_page=250&single_stat=true&in_game=${inGame}`

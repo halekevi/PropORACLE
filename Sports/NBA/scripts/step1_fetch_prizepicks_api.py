@@ -518,7 +518,7 @@ def fetch_projections(
         wait, open a fresh session, and retry (helps PrizePicks MLB fetches).
     wave_gap_seconds: Random pause between session waves (min, max); wider = less aggressive.
     """
-    from utils.pp_boards import require_league_fetch_allowed, skip_in_game_supplement
+    from utils.pp_boards import require_league_fetch_allowed
 
     require_league_fetch_allowed(league_id)
     fail_fast_http = _http_fail_fast(
@@ -565,7 +565,7 @@ def fetch_projections(
         "single_stat": "true",
         "in_game":     "false",
     }
-    print("  Fetching in_game=false (pregame FG/FT/2PT/3PA) then in_game=true")
+    print("  Fetching in_game=false (pregame FG/FT/2PT/3PA)")
 
     waves = max(1, int(first_page_waves))
     session: Any | None = None
@@ -709,78 +709,8 @@ def fetch_projections(
             break
         page += 1
 
-    # Pregame (in_game=false) holds FG/FT/2PT. Skip live markets on future slates.
-    if skip_in_game_supplement():
-        print("  Skipping in_game=true -- future slate / overnight window")
-        session.close()
-        return all_data, all_included
-    print("  Supplementing in_game=true (live markets)...")
-    try:
-        live_params = dict(params)
-        live_params["in_game"] = "true"
-        live_payload = _api_get(
-            session,
-            api_url,
-            live_params,
-            retries=max(2, retries - 1),
-            fail_fast=fail_fast_http,
-            forbid_cooldown_threshold=forbid_cooldown_threshold,
-            forbid_cooldown_seconds=min(forbid_cooldown_seconds, 45.0),
-            forbid_cooldown_jitter=forbid_cooldown_jitter,
-            forbid_max_cooldown_windows=(
-                0 if fail_fast_http else max(1, forbid_max_cooldown_windows - 1)
-            ),
-        )
-        live_data = live_payload.get("data") or []
-        live_inc = live_payload.get("included") or []
-        added = 0
-        for obj in live_data:
-            oid = str(obj.get("id", ""))
-            if oid and oid not in seen_ids:
-                all_data.append(obj)
-                seen_ids.add(oid)
-                added += 1
-        all_included.extend(live_inc)
-        print(f"    in_game=true page 1 → {len(live_data)} projections ({added} new)")
-        live_links = live_payload.get("links") or {}
-        live_page = 2
-        while live_links.get("next") and live_page <= max_pages:
-            next_url = live_links["next"]
-            time.sleep(random.uniform(ip_lo, ip_hi))
-            live_payload = _api_get(
-                session,
-                next_url,
-                {},
-                retries=max(2, retries - 1),
-                fail_fast=fail_fast_http,
-                forbid_cooldown_threshold=forbid_cooldown_threshold,
-                forbid_cooldown_seconds=min(forbid_cooldown_seconds, 45.0),
-                forbid_cooldown_jitter=forbid_cooldown_jitter,
-                forbid_max_cooldown_windows=(
-                    0 if fail_fast_http else max(1, forbid_max_cooldown_windows - 1)
-                ),
-            )
-            live_data = live_payload.get("data") or []
-            live_inc = live_payload.get("included") or []
-            added = 0
-            for obj in live_data:
-                oid = str(obj.get("id", ""))
-                if oid and oid not in seen_ids:
-                    all_data.append(obj)
-                    seen_ids.add(oid)
-                    added += 1
-            all_included.extend(live_inc)
-            print(f"    in_game=true page {live_page} → {len(live_data)} projections ({added} new)")
-            live_links = live_payload.get("links") or {}
-            if not live_data:
-                break
-            live_page += 1
-    except Exception as e:
-        msg = str(e).upper()
-        if "403" in msg or "COOLDOWN" in msg or "DATADOME" in msg:
-            raise
-        print(f"  [WARN] in_game=true supplement skipped: {e}")
-
+    # Pregame in_game=false holds FG/FT/2PT. Do not send a live follow-up.
+    print("  Skipping in_game=true -- board fetch is pregame only")
     session.close()
     return all_data, all_included
 

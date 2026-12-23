@@ -92,9 +92,7 @@ def _fetch_board_urllib(
     all_data = []
     all_included = []
     max_attempts = 1 if fail_fast else 3
-    from utils.pp_boards import skip_in_game_supplement
-
-    in_game_flags = ("false",) if skip_in_game_supplement() else ("false", "true")
+    in_game_flags = ("false",)
     for in_game in in_game_flags:
         url = (
             f"https://api.prizepicks.com/projections"
@@ -202,41 +200,7 @@ def fetch_board(
         print(f"    HTTP miss for {league_name}; urllib fallback stays off")
         return all_data, all_included
 
-    # Live in-game board supplement (not covered by fetch_pp_projections defaults)
-    from utils.pp_boards import skip_in_game_supplement
-
-    if skip_in_game_supplement():
-        print("    Skipping in_game=true -- future slate / overnight window")
-        return all_data, all_included
-    try:
-        session = make_pp_session(HEADERS)
-        url = (
-            f"https://api.prizepicks.com/projections"
-            f"?league_id={league_id}"
-            f"&per_page={per_page}"
-            f"&single_stat=true"
-            f"&in_game=true"
-            f"&game_mode=pickem"
-        )
-        r = session.get(url, timeout=12)
-        if r.status_code == 200:
-            j = r.json()
-            n = _extend(j.get("data") or [], j.get("included") or [])
-            if n:
-                print(f"    HTTP in_game=true supplement: +{n} props")
-        elif r.status_code == 403:
-            print("    [403] Forbidden -- stop immediately (no retries)")
-            try:
-                from utils.prizepicks_cdp import mark_datadome_cooldown
-
-                mark_datadome_cooldown(minutes=240)
-            except Exception:
-                pass
-        else:
-            print(f"    HTTP in_game=true: status {r.status_code}")
-    except Exception as e:
-        print(f"    in_game=true supplement skipped: {e}")
-
+    print("    Skipping in_game=true -- board fetch is pregame only")
     return all_data, all_included
 
 

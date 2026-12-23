@@ -12,10 +12,10 @@ STEP1 = (ROOT / "Sports" / "NBA" / "scripts" / "step1_fetch_prizepicks_api.py").
 )
 
 
-def test_step1_still_merges_live_markets():
-    # Safety: production fetch must keep in_game=true supplement until check says otherwise.
-    assert 'live_params["in_game"] = "true"' in STEP1
-    assert "Supplementing in_game=true" in STEP1
+def test_step1_does_not_send_live_in_game_follow_up():
+    assert 'live_params["in_game"] = "true"' not in STEP1
+    assert "Supplementing in_game=true" not in STEP1
+    assert "Skipping in_game=true -- board fetch is pregame only" in STEP1
 
 
 def test_mixed_capture_requires_leaving_in_game_intact():

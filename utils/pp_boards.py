@@ -344,10 +344,6 @@ def skip_in_game_supplement(
     *,
     window: str = "",
 ) -> bool:
-    """Skip live in_game=true pulls on future slates and overnight windows."""
-    day = _as_date(slate if slate is not None else default_slate())
-    today = datetime.now(ET).date()
-    win = default_window(window)
-    if day > today:
-        return True
-    return win in {"9PM", "DAY_AHEAD", "1AM"}
+    """Board fetch stays on the pregame pull. Live in_game=true follow-ups are off."""
+    del slate, window
+    return True
