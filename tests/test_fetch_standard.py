@@ -435,3 +435,69 @@ def test_soccer_empty_board_exits_as_no_slate():
     assert "no slate" in empty
     assert "sys.exit(0)" in empty
     assert "sys.exit(1)" not in empty
+    fetch = soccer.split("def fetch_board", 1)[1].split("def fetch_boards_via_cdp", 1)[0]
+    assert "raise" in fetch
+    assert "HTTP fetch failed" in fetch
+
+
+def test_empty_successful_board_exits_as_no_slate_on_every_fetcher():
+    """A successful 0-projection response is no slate. Fetch failures still exit nonzero."""
+    nba = _read("Sports/NBA/scripts/step1_fetch_prizepicks_api.py")
+    nba_empty = nba.split("if not all_rows:", 1)[1].split("# Optional raw JSON", 1)[0]
+    assert "no slate" in nba_empty
+    assert "_write_empty_and_exit(0)" in nba_empty
+    assert "_write_empty_and_exit(1)" in nba_empty
+    assert "Fetch failed" in nba_empty
+
+    mlb = _read("Sports/MLB/scripts/step1_fetch_prizepicks_mlb.py")
+    mlb_empty = mlb.split("# ── Empty guard", 1)[1].split("# ── Parse", 1)[0]
+    assert "no slate" in mlb_empty
+    assert "sys.exit(0)" in mlb_empty
+    assert "FETCH_FAILED" in mlb_empty
+    assert "sys.exit(0 if should_preserve_append_output" in mlb_empty
+
+    cfb = _read("Sports/CFB/scripts/pipeline/step1_pp_cfb_scraper.py")
+    assert "return None" in cfb.split("def fetch_cfb_projections", 1)[1].split("def main", 1)[0]
+    cfb_empty = cfb.split("if df is None:", 1)[1].split("# ── Bouncer", 1)[0]
+    assert "no slate" in cfb_empty
+    assert "return 0" in cfb_empty
+    assert "return 1" in cfb_empty
+
+    cbb = _read("Sports/CBB/scripts/pipeline/step1_pp_cbb_scraper.py")
+    assert "return None" in cbb.split("def fetch_cbb_projections", 1)[1].split("def main", 1)[0]
+    cbb_empty = cbb.split("if df is None:", 1)[1].split("# ── Bouncer", 1)[0]
+    assert "no slate" in cbb_empty
+    assert "return 0" in cbb_empty
+    assert "return 1" in cbb_empty
+    assert "raise SystemExit(main() or 0)" in cbb
+
+    tennis = _read("Sports/Tennis/scripts/step1_fetch_prizepicks_tennis.py")
+    tennis_empty = tennis.split("if not data:", 1)[1].split("rows = build_tennis_rows", 1)[0]
+    assert "no slate" in tennis_empty
+    assert "sys.exit(1)" not in tennis_empty
+
+    nfl = _read("Sports/NFL/scripts/step1_fetch_prizepicks_nfl.py")
+    nfl_empty = nfl.split("if not all_rows:", 1)[1].split("if args.raw_json:", 1)[0]
+    assert "empty board" in nfl_empty or "no slate" in nfl_empty
+    assert "return 0" in nfl_empty
+    assert "sys.exit(1)" in nfl_empty
+
+    nhl = _read("Sports/NHL/scripts/step1_fetch_prizepicks_nhl.py")
+    nhl_fetch = nhl.split("def fetch_via_direct_api", 1)[1].split("def fetch_via_requests", 1)[0]
+    assert "raise" in nhl_fetch
+    nhl_empty = nhl.split("if not rows:", 1)[1].split("fetch_date =", 1)[0]
+    assert "no slate" in nhl_empty
+    assert "sys.exit(0)" in nhl_empty
+    assert "sys.exit(1)" in nhl_empty
+
+    golf = _read("Sports/Golf/scripts/step1_fetch_prizepicks_golf.py")
+    golf_empty = golf.split("if not data:", 1)[1].split("rows = build_golf_rows", 1)[0]
+    assert "no board" in golf_empty or "no slate" in golf_empty
+    assert "sys.exit(1)" not in golf_empty
+
+    wnba = _read("Sports/WNBA/step1_fetch_prizepicks.py")
+    wnba_empty = wnba.split("http_empty_ok", 1)[1].split("inc = _included_index", 1)[0]
+    assert "no slate" in wnba_empty
+    assert "sys.exit(0)" in wnba_empty
+    assert "FETCH_FAILED" in wnba_empty
+    assert "sys.exit(1)" in wnba_empty

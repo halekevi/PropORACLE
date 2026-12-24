@@ -305,7 +305,7 @@ def fetch_via_direct_api(
         data, included = fetch_pp_projections(str(lid), **kw)
     except Exception as e:
         print(f"  ✗ HTTP fetch failed: {type(e).__name__}: {e}")
-        return []
+        raise
     rows = parse_rows(data, included)
     if rows and not is_nhl_data(rows):
         print("  ✗ HTTP returned non-NHL data — discarding")
@@ -663,19 +663,23 @@ def main():
         rows = parse_rows(data, included) if data else []
     else:
         waves = 1 if args.fail_fast else int(args.api_session_waves)
-        rows = fetch_via_direct_api(
-            league_id=str(league_id),
-            per_page=int(args.per_page),
-            max_pages=int(args.max_pages),
-            retries=min(2, int(args.api_retries)),
-            first_page_waves=1 if args.fail_fast else waves,
-            fail_fast=True,
-        )
+        try:
+            rows = fetch_via_direct_api(
+                league_id=str(league_id),
+                per_page=int(args.per_page),
+                max_pages=int(args.max_pages),
+                retries=min(2, int(args.api_retries)),
+                first_page_waves=1 if args.fail_fast else waves,
+                fail_fast=True,
+            )
+        except Exception as e:
+            print(f"[NHL step1] Fetch failed: {type(e).__name__}: {e}")
+            sys.exit(1)
         if not rows:
             print("  [NHL] HTTP returned no props; plain requests and Playwright stay off")
 
     if not rows:
-        print("⚠️  No NHL props found. NHL may not be active on PrizePicks today.")
+        print("[NHL step1] No projections returned -- no slate.")
         if should_preserve_append_output(out_path, args.append):
             print("   (--append: left existing output file unchanged)")
             sys.exit(0)

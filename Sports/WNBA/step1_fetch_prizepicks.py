@@ -1150,10 +1150,11 @@ def main():
             )
             sys.exit(1)
 
-    if not data and _PW_PROJECTIONS_STATUS == 200:
-        # The browser reached PrizePicks and the board is simply empty (off-season or
-        # not posted yet). Exiting 1 here made runners fall back to HTTP and trip DataDome.
-        print(f"  [no board] league_id={lid_s} projections_status=200 rows=0 — writing empty step1 (not a 403)")
+    http_empty_ok = (not use_playwright) and data is not None
+    if not data and (http_empty_ok or _PW_PROJECTIONS_STATUS == 200):
+        # HTTP returned successfully, or the browser reached PrizePicks and the
+        # board is simply empty (off-season or not posted yet).
+        print(f"  [no board] league_id={lid_s} projections_status={_PW_PROJECTIONS_STATUS or 200} rows=0 — no slate (not a 403)")
         pd.DataFrame(columns=[
             "projection_id", "pp_projection_id", "player_id", "pp_game_id", "start_time",
             "player", "pos", "team", "opp_team", "prop_type", "line", "pick_type", "game_date",

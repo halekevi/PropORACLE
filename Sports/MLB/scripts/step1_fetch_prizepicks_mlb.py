@@ -1020,6 +1020,7 @@ def main():
     included: list = []
     max_attempts   = 1
     fetch_method   = "direct_api"
+    fetch_failed   = False
 
     use_playwright = bool((args.cdp or "").strip()) or bool(args.playwright)
 
@@ -1055,6 +1056,7 @@ def main():
             )
         except Exception as e:
             data, included = [], []
+            fetch_failed = True
             print(f"  ❌ Direct API fetch failed: {type(e).__name__}: {e}")
             print(
                 "  [HINT] Persistent 403: use Chrome remote debugging (real session) — "
@@ -1083,9 +1085,23 @@ def main():
                 print(f"  ✅ Captured on attempt {attempt}")
                 break
             print(f"  ⚠️  Attempt {attempt} missed intercept.")
+            fetch_failed = True
 
     # ── Empty guard ──────────────────────────────────────────────────────────
     if not data:
+        if fetch_method == "direct_api" and not fetch_failed and not args.from_file:
+            print("[MLB step1] No projections returned -- no slate.")
+            if args.append and out_path.is_file():
+                print("   (--append: left existing output file unchanged)")
+            else:
+                pd.DataFrame(columns=EMPTY_COLS).to_csv(out_path, index=False, encoding="utf-8-sig")
+            log_pipeline_health(
+                "mlb.step1_fetch_prizepicks",
+                "no_projections",
+                extra={"league_id": MLB_LEAGUE_ID, "method": fetch_method, "attempts": max_attempts},
+                start=Path(__file__),
+            )
+            sys.exit(0)
         print(
             "❌ FETCH_FAILED: No projections returned after all attempts (403 / intercept miss / API error). "
             "Use CDP with a DataDome-cleared Chrome session (see script header). "

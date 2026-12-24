@@ -14,7 +14,8 @@ Strategy:
   - Paginates through all projections (per_page=250)
   - Retries with exponential backoff on 429/5xx
   - Validates output row/team counts before writing
-  - Exits non-zero if data is missing so the pipeline halts cleanly
+  - A successful empty board writes an empty CSV and exits 0 (no slate).
+  - A real fetch failure (HTTP, timeout, 403) still exits non-zero.
 
 Outputs: step1_pp_props_today.csv  (same schema as before).
 
@@ -986,12 +987,12 @@ def main() -> None:
     else:
         print(f"📡 PrizePicks fetch | boards={boards} | direct API (no browser)")
 
-    def _write_empty_and_exit() -> None:
+    def _write_empty_and_exit(code: int) -> None:
         if not (args.append and out_path.is_file()):
             pd.DataFrame(columns=EMPTY_COLS).to_csv(args.output, index=False, encoding="utf-8-sig")
         else:
             print("   (--append: left existing output file unchanged)")
-        sys.exit(1)
+        sys.exit(code)
 
     all_rows: List[dict] = []
     raw_dump: Dict[str, Any] = {}
@@ -1044,9 +1045,10 @@ def main() -> None:
     if not all_rows:
         if last_err is not None and not any_fetch_ok:
             print(f"❌ Fetch failed: {last_err}")
-        else:
-            print("❌ No projections returned from API.")
-        _write_empty_and_exit()
+            _write_empty_and_exit(1)
+        # Successful empty response (NBA1H league 84 often returns 0) is no slate, not a fetch failure.
+        print("[NBA step1] No projections returned -- no slate.")
+        _write_empty_and_exit(0)
 
     # Optional raw JSON dump
     if args.raw_json:

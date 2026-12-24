@@ -154,7 +154,7 @@ def fetch_board(
         assert_prizepicks_fetch_allowed()
     except Exception as _gate_exc:
         print(f"    PrizePicks fetch gate blocked — skipping {league_name} ({_gate_exc})")
-        return [], []
+        raise
     all_data: list = []
     all_included: list = []
     seen: set[str] = set()
@@ -189,16 +189,16 @@ def fetch_board(
             wave_gap_seconds=(0.5, 1.0),
         )
         data, included = fetch_pp_projections(str(league_id), **kw)
-        if data:
-            n = _extend(data, included)
-            http_ok = True
-            print(f"    HTTP (curl_cffi) in_game=false: {n} props")
+        n = _extend(data, included)
+        http_ok = True
+        print(f"    HTTP (curl_cffi) in_game=false: {n} props")
     except Exception as e:
         print(f"    HTTP fetch failed ({type(e).__name__}: {e})")
+        raise
 
     if not http_ok:
         print(f"    HTTP miss for {league_name}; urllib fallback stays off")
-        return all_data, all_included
+        raise RuntimeError(f"HTTP miss for {league_name}")
 
     print("    Skipping in_game=true -- board fetch is pregame only")
     return all_data, all_included
@@ -524,12 +524,16 @@ def main():
     if not cdp_url and not use_playwright:
         for lid, lname in boards_to_fetch:
             print(f"\n  → {lname} (league_id={lid})")
-            data, included = fetch_board(
-                lid,
-                lname,
-                retries=int(args.max_retries),
-                fail_fast=fail_fast,
-            )
+            try:
+                data, included = fetch_board(
+                    lid,
+                    lname,
+                    retries=int(args.max_retries),
+                    fail_fast=fail_fast,
+                )
+            except Exception as e:
+                print(f"❌ Soccer HTTP fetch failed ({type(e).__name__}: {e})")
+                sys.exit(1)
             if data:
                 rows = build_rows(data, included, lname)
                 all_rows.extend(rows)

@@ -256,8 +256,12 @@ def fetch_cfb_projections(
     max_pages: Optional[int] = None,
     fail_fast: bool = False,
     retries: int = 2,
-) -> pd.DataFrame:
-    """HTTP fetch on the same curl_cffi client as NBA/NFL. Combo props stay included."""
+) -> pd.DataFrame | None:
+    """HTTP fetch on the same curl_cffi client as NBA/NFL. Combo props stay included.
+
+    Returns None on a real HTTP/403/timeout failure. An empty DataFrame is a
+    successful response with 0 projections (no slate).
+    """
     from utils.prizepicks_http import fetch_pp_board_pages
 
     _ = (game_mode, sleep_s, fail_fast)  # Client already stops on 403 and caps retries at 2.
@@ -273,7 +277,7 @@ def fetch_cfb_projections(
         msg = str(exc).upper()
         if "403" in msg or "COOLDOWN" in msg or "DATADOME" in msg:
             print("  [403] Forbidden -- stop immediately (no retries)")
-            return pd.DataFrame()
+            return None
         print(f"  ❌ CFB HTTP fetch failed: {type(exc).__name__}: {exc}")
         log_pipeline_health(
             "cfb.step1_pp_cfb_scraper",
@@ -281,7 +285,7 @@ def fetch_cfb_projections(
             extra={"page": 1, "error": f"{type(exc).__name__}: {exc}"},
             start=Path(__file__),
         )
-        return pd.DataFrame()
+        return None
     rows = rows_from_api_payload(data, included, int(league_id))
     print(f"  CFB HTTP rows={len(rows)} league_id={league_id}")
     return pd.DataFrame(rows)
@@ -353,14 +357,13 @@ def main():
             retries=args.retries,
         )
 
+    if df is None:
+        print("❌ CFB fetch failed.")
+        return 1
+
     if df.empty:
-        if args.fail_fast:
-            print(
-                "[CFB] no board this attempt (fail-fast). "
-                "Leaving any existing file in place. Next window will retry."
-            )
-        else:
-            print("❌ No projections fetched.")
+        print("[CFB step1] No projections returned -- no slate.")
+        pd.DataFrame().to_csv(args.out, index=False)
         log_pipeline_health(
             "cfb.step1_pp_cfb_scraper",
             "no_projections",
@@ -371,7 +374,7 @@ def main():
             },
             start=Path(__file__),
         )
-        return 2 if args.fail_fast else 1
+        return 0
 
     # ── Bouncer: reject junk rows ─────────────────────────────────────────────
     required = ["proj_id", "player", "pp_team", "stat_type", "line"]

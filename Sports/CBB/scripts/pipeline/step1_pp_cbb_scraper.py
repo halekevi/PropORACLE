@@ -257,8 +257,12 @@ def fetch_cbb_projections(
     sleep_s: float,
     max_pages: Optional[int] = None,
     retries: int = 2,
-) -> pd.DataFrame:
-    """HTTP fetch on the same curl_cffi client as NBA/NFL. Combo props stay included."""
+) -> pd.DataFrame | None:
+    """HTTP fetch on the same curl_cffi client as NBA/NFL. Combo props stay included.
+
+    Returns None on a real HTTP/403/timeout failure. An empty DataFrame is a
+    successful response with 0 projections (no slate).
+    """
     from utils.prizepicks_http import fetch_pp_board_pages
 
     _ = (game_mode, sleep_s)  # NBA/NFL requests omit game_mode; kept for CLI compatibility.
@@ -274,7 +278,7 @@ def fetch_cbb_projections(
         msg = str(exc).upper()
         if "403" in msg or "COOLDOWN" in msg or "DATADOME" in msg:
             print("  [403] Forbidden -- stop immediately (no retries)")
-            return pd.DataFrame()
+            return None
         print(f"  ❌ CBB HTTP fetch failed: {type(exc).__name__}: {exc}")
         log_pipeline_health(
             "cbb.step1_pp_cbb_scraper",
@@ -282,7 +286,7 @@ def fetch_cbb_projections(
             extra={"page": 1, "error": f"{type(exc).__name__}: {exc}"},
             start=Path(__file__),
         )
-        return pd.DataFrame()
+        return None
     rows = rows_from_api_payload(data, included, int(league_id))
     print(f"  CBB HTTP rows={len(rows)} league_id={league_id}")
     return pd.DataFrame(rows)
@@ -352,15 +356,20 @@ def main():
             retries=args.retries,
         )
 
+    if df is None:
+        print("❌ CBB fetch failed.")
+        return 1
+
     if df.empty:
-        print("❌ No projections fetched.")
+        print("[CBB step1] No projections returned -- no slate.")
+        pd.DataFrame().to_csv(args.out, index=False)
         log_pipeline_health(
             "cbb.step1_pp_cbb_scraper",
             "no_projections",
             extra={"league_id": args.league_id, "game_mode": args.game_mode},
             start=Path(__file__),
         )
-        return
+        return 0
 
     # ── Bouncer: reject junk rows ─────────────────────────────────────────────
     required = ["proj_id", "player", "pp_team", "stat_type", "line"]
@@ -429,7 +438,9 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        raise SystemExit(main() or 0)
+    except SystemExit:
+        raise
     except Exception as e:
         log_pipeline_health(
             "cbb.step1_pp_cbb_scraper",
@@ -438,3 +449,4 @@ if __name__ == "__main__":
             start=Path(__file__),
         )
         print(f"❌ CBB step1 failed (logged). {type(e).__name__}: {e}")
+        raise SystemExit(1)
