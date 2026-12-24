@@ -113,6 +113,7 @@ def _ensure_nba1q_schema(conn: sqlite3.Connection) -> None:
         """
     )
     conn.commit()
+    _ensure_nba1q_lookup_index(conn)
 
     # Detect legacy schema that enforced uniqueness without segment.
     idx_info = conn.execute("PRAGMA index_list('nba1q')").fetchall()
@@ -155,6 +156,18 @@ def _ensure_nba1q_schema(conn: sqlite3.Connection) -> None:
     )
     conn.execute("DROP TABLE nba1q")
     conn.execute("ALTER TABLE nba1q_new RENAME TO nba1q")
+    conn.commit()
+    _ensure_nba1q_lookup_index(conn)
+
+
+def _ensure_nba1q_lookup_index(conn: sqlite3.Connection) -> None:
+    """Step4 looks up one player, segment, and prop. The unique key starts at game_date."""
+    conn.execute(
+        """
+        CREATE INDEX IF NOT EXISTS idx_nba1q_id_seg_prop_date
+        ON nba1q (espn_player_id, segment, prop_type, game_date)
+        """
+    )
     conn.commit()
 
 

@@ -539,6 +539,26 @@ def _norm_nba1q_prop(prop_norm: str) -> str:
 
 
 _NBA1Q_TABLE_CACHE: dict[int, str] = {}
+# Period history does not depend on the posted line. Goblin / Standard / Demon
+# rows for the same player and prop reuse one lookup for the step4 process.
+_PERIOD_VALS_CACHE: dict[tuple, List[float]] = {}
+
+
+def _period_cache_get(key: tuple) -> Optional[List[float]]:
+    hit = _PERIOD_VALS_CACHE.get(key)
+    if hit is None:
+        return None
+    return list(hit)
+
+
+def _period_cache_put(key: tuple, vals: List[float]) -> List[float]:
+    _PERIOD_VALS_CACHE[key] = list(vals)
+    return list(vals)
+
+
+def _espn_id_is_numeric(espn_id: str) -> bool:
+    text = str(espn_id or "").strip()
+    return bool(text) and text.isdigit()
 
 
 def _nba1q_table(con: sqlite3.Connection) -> str:
@@ -627,50 +647,36 @@ def get_vals_nba_period(
     prop_key = _norm_nba1q_prop(prop_norm)
     if not prop_key:
         return []
+    table = _nba1q_table(con)
+    seg = str(segment).strip().upper()
+    name_key = _period_player_key(player_name) if player_name else ""
+    id_key = str(espn_id or "").strip()
+    # The period table stores a lowercase player name in espn_player_id.
+    # A numeric ESPN id never matches, and the old query scanned the table to learn that.
+    lookup_key = name_key or ("" if _espn_id_is_numeric(id_key) else id_key.lower())
+    cache_key = (table, lookup_key, prop_key, seg, int(n), str(max_game_date or ""))
+    cached = _period_cache_get(cache_key)
+    if cached is not None:
+        return cached
+    if not lookup_key:
+        return _period_cache_put(cache_key, [])
     try:
-        vals = []
-        if str(espn_id or "").strip():
-            rows = con.execute(
-                f"""
-                SELECT actual
-                FROM {_nba1q_table(con)}
-                WHERE espn_player_id = ?
-                  AND lower(prop_type) = ?
-                  AND segment = ?
-                  AND actual IS NOT NULL
-                  {ceil_sql}
-                ORDER BY game_date DESC
-                LIMIT ?
-                """,
-                (str(espn_id).strip(), prop_key, str(segment).strip().upper()) + ceil_params + (int(n),),
-            ).fetchall()
-            vals = [float(r[0]) for r in rows if r[0] is not None]
-        if not vals and player_name:
-            name_key = _period_player_key(player_name)
-            # Period DB stores ASCII names (Alperen Sengun); also try espn_player_id
-            # which is often the same folded lowercase name.
-            if name_key:
-                rows = con.execute(
-                    f"""
-                    SELECT actual
-                    FROM {_nba1q_table(con)}
-                    WHERE (
-                            lower(player) = ?
-                         OR lower(espn_player_id) = ?
-                          )
-                      AND lower(prop_type) = ?
-                      AND segment = ?
-                      AND actual IS NOT NULL
-                      {ceil_sql}
-                    ORDER BY game_date DESC
-                    LIMIT ?
-                    """,
-                    (name_key, name_key, prop_key, str(segment).strip().upper())
-                    + ceil_params
-                    + (int(n),),
-                ).fetchall()
-                vals = [float(r[0]) for r in rows if r[0] is not None]
-        return vals
+        rows = con.execute(
+            f"""
+            SELECT actual
+            FROM {table}
+            WHERE espn_player_id = ?
+              AND prop_type = ?
+              AND segment = ?
+              AND actual IS NOT NULL
+              {ceil_sql}
+            ORDER BY game_date DESC
+            LIMIT ?
+            """,
+            (lookup_key, prop_key, seg) + ceil_params + (int(n),),
+        ).fetchall()
+        vals = [float(r[0]) for r in rows if r[0] is not None]
+        return _period_cache_put(cache_key, vals)
     except Exception:
         return []
 
@@ -741,54 +747,51 @@ def get_vals_nba1h(
             )
 
         # 3) Final fallback: sum 1Q + 2Q, but only when both are present.
-        if not vals and str(espn_id or "").strip():
-            rows = con.execute(
-                f"""
-                SELECT game_date, SUM(actual) AS first_half_actual
-                FROM {_nba1q_table(con)}
-                WHERE espn_player_id = ?
-                  AND lower(prop_type) = ?
-                  AND segment IN ('1Q', '2Q')
-                  AND actual IS NOT NULL
-                  AND (? = '' OR game_date < ?)
-                GROUP BY game_date
-                HAVING COUNT(DISTINCT segment) >= 2
-                ORDER BY game_date DESC
-                LIMIT ?
-                """,
-                (str(espn_id).strip(), prop_key, str(max_game_date or ""), str(max_game_date or ""), int(n)),
-            ).fetchall()
-            vals = [float(r[1]) for r in rows if r[1] is not None]
-
-        if not vals and player_name:
-            name_key = _period_player_key(player_name)
-            rows = con.execute(
-                f"""
-                SELECT game_date, SUM(actual) AS first_half_actual
-                FROM {_nba1q_table(con)}
-                WHERE (
-                        lower(player) = ?
-                     OR lower(espn_player_id) = ?
-                      )
-                  AND lower(prop_type) = ?
-                  AND segment IN ('1Q', '2Q')
-                  AND actual IS NOT NULL
-                  AND (? = '' OR game_date < ?)
-                GROUP BY game_date
-                HAVING COUNT(DISTINCT segment) >= 2
-                ORDER BY game_date DESC
-                LIMIT ?
-                """,
-                (
-                    name_key,
-                    name_key,
+        # Same name key as the segment lookup. A numeric ESPN id is not stored.
+        if not vals:
+            name_key = _period_player_key(player_name) if player_name else ""
+            id_key = str(espn_id or "").strip()
+            lookup_key = name_key or ("" if _espn_id_is_numeric(id_key) else id_key.lower())
+            if lookup_key:
+                table = _nba1q_table(con)
+                cache_key = (
+                    table,
+                    lookup_key,
                     prop_key,
-                    str(max_game_date or ""),
-                    str(max_game_date or ""),
+                    "1H_SUM",
                     int(n),
-                ),
-            ).fetchall()
-            vals = [float(r[1]) for r in rows if r[1] is not None]
+                    str(max_game_date or ""),
+                )
+                cached = _period_cache_get(cache_key)
+                if cached is not None:
+                    vals = cached
+                else:
+                    rows = con.execute(
+                        f"""
+                        SELECT game_date, SUM(actual) AS first_half_actual
+                        FROM {table}
+                        WHERE espn_player_id = ?
+                          AND prop_type = ?
+                          AND segment IN ('1Q', '2Q')
+                          AND actual IS NOT NULL
+                          AND (? = '' OR game_date < ?)
+                        GROUP BY game_date
+                        HAVING COUNT(DISTINCT segment) >= 2
+                        ORDER BY game_date DESC
+                        LIMIT ?
+                        """,
+                        (
+                            lookup_key,
+                            prop_key,
+                            str(max_game_date or ""),
+                            str(max_game_date or ""),
+                            int(n),
+                        ),
+                    ).fetchall()
+                    vals = _period_cache_put(
+                        cache_key,
+                        [float(r[1]) for r in rows if r[1] is not None],
+                    )
 
         return vals
     except Exception:

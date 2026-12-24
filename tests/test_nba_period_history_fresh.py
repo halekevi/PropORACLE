@@ -50,6 +50,24 @@ def test_off_day_lag_within_limit_passes(tmp_path):
     assert r.assert_period_history_fresh(con, "nba1h") == "ref0.nba1q"
 
 
+def test_numeric_espn_id_uses_stored_name_key(tmp_path):
+    con = _con(tmp_path, "2026-10-24", "2026-11-24", "2026-11-25")
+    r._PERIOD_VALS_CACHE.clear()
+    assert r.get_vals_nba1q(con, "4433287", "reb", 5, player_name="John Collins") == [1.0]
+
+
+def test_period_lookup_reuses_player_prop_cache(tmp_path):
+    con = _con(tmp_path, "2026-10-24", "2026-11-24", "2026-11-25")
+    r._PERIOD_VALS_CACHE.clear()
+    first = r.get_vals_nba1q(con, "4433287", "rebounds", 5, player_name="John Collins")
+    assert first == [1.0]
+    con.execute("DELETE FROM ref0.nba1q")
+    con.commit()
+    second = r.get_vals_nba1q(con, "999", "rebounds", 5, player_name="John Collins")
+    assert second == [1.0]
+    assert second is not first
+
+
 def test_period_overrides_expire(tmp_path, monkeypatch):
     fresh = (datetime.now() - timedelta(days=2)).strftime("%Y-%m-%d")
     p = tmp_path / "ov.csv"
