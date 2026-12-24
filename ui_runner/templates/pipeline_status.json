@@ -30,7 +30,7 @@
   "cfb": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-24 09:30:06",
+      "modified": "2026-12-24 09:34:27",
       "no_slate": false
     }
   },
@@ -58,7 +58,7 @@
   "nfl": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-24 09:30:06",
+      "modified": "2026-12-24 09:34:27",
       "no_slate": false
     }
   },
@@ -100,7 +100,7 @@
   "combined": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-24 09:30:06",
+      "modified": "2026-12-24 09:34:27",
       "no_slate": false
     }
   }
