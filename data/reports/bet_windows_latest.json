@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "generated_at": "2026-12-24T02:48:18-05:00",
+  "generated_at": "2026-12-24T04:06:38-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-12-20T21:14:12-05:00",
@@ -271,6 +271,36 @@
       "window": "1AM",
       "n_props": 18,
       "n_moved": 3
+    },
+    {
+      "fetched_at": "2026-12-24T03:54:22-05:00",
+      "window": "03:54",
+      "n_props": 7341,
+      "n_moved": 116
+    },
+    {
+      "fetched_at": "2026-12-24T03:59:03-05:00",
+      "window": "03:59",
+      "n_props": 2841,
+      "n_moved": 46
+    },
+    {
+      "fetched_at": "2026-12-24T04:02:48-05:00",
+      "window": "04:02",
+      "n_props": 1596,
+      "n_moved": 16
+    },
+    {
+      "fetched_at": "2026-12-24T04:04:15-05:00",
+      "window": "04:04",
+      "n_props": 1726,
+      "n_moved": 35
+    },
+    {
+      "fetched_at": "2026-12-24T04:06:38-05:00",
+      "window": "04:06",
+      "n_props": 17,
+      "n_moved": 1
     }
   ],
   "payout_scrapes": [],
