@@ -235,6 +235,14 @@ def test_run_report_lists_period_boards_and_stale_note(tmp_path: Path, monkeypat
     assert "script_exit: 0" in text
 
 
+def test_9am_report_keeps_the_9am_label():
+    assert _wrr._normalize_window("9AM") == "9AM"
+    assert _wrr._normalize_window("9am") == "9AM"
+    assert _wrr._normalize_window("9") == "9"
+    assert _wrr._normalize_window("9PM") == "9PM"
+    assert _wrr._normalize_window("945AM") == "945AM"
+
+
 def test_daily_scores_nba_boards_on_separate_clocks():
     daily = (_ROOT / "scripts" / "run_daily.ps1").read_text(encoding="utf-8")
     assert 'Invoke-NbaBoardScore -Board "NBA"' in daily

@@ -91,9 +91,11 @@ def _find_step1_csv(sport_dir: Path) -> Path | None:
 
 def _normalize_window(raw: str) -> str:
     w = (raw or "").strip().upper().replace(" ", "")
-    if w in {"9", "9AM"}:
-        # Launch ExtraArgs once mangled 945AM → 9; keep literal for the file name
-        # only when the parent already normalized. Prefer 945AM if soft-pull says so.
+    if w == "9AM":
+        return "9AM"
+    if w == "9":
+        # Launch ExtraArgs once mangled 945AM → 9. Keep that mangled label
+        # distinct from the real 9 AM window.
         return "9"
     if "945" in w:
         return "945AM"
