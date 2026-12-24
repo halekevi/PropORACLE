@@ -156,7 +156,7 @@
             "p_all_win": 0.444,
             "p_miss_1": 0.0,
             "ev": 0.022,
-            "recommendation": "HOLD",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 23.0,
             "entry_20_to_win_guarantee": 46.0,
             "audit_all_hit_x": 2.3,
@@ -167,7 +167,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "SKIP"
         }
       ],
       "board_date": "2026-12-24",
@@ -1110,30 +1111,20 @@
   "hot_legs": 10,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 0.3167,
-    "ok": -0.16217999999999996,
-    "marginal": -0.39499
+    "strong": 1.4,
+    "ok": 1.15,
+    "marginal": 1.0
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 0.3167,
-      "ok": -0.16217999999999996,
-      "marginal": -0.39499
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     },
     "3": {
-      "strong": 0.3167,
-      "ok": -0.16217999999999996,
-      "marginal": -0.39499
-    },
-    "4": {
-      "strong": 0.3167,
-      "ok": -0.16217999999999996,
-      "marginal": -0.39499
-    },
-    "5": {
-      "strong": 0.3167,
-      "ok": -0.16217999999999996,
-      "marginal": -0.39499
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     }
   },
   "tier_ev_percentiles": {
