@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 14:55:01 UTC",
+  "generated_at": "2026-12-24 19:01:15 UTC",
   "date": "2026-12-24",
   "tennis_date": "2026-12-24",
   "filters": {
@@ -156,7 +156,7 @@
             "p_all_win": 0.444,
             "p_miss_1": 0.0,
             "ev": 0.022,
-            "recommendation": "SKIP",
+            "recommendation": "HOLD",
             "entry_10_to_win_guarantee": 23.0,
             "entry_20_to_win_guarantee": 46.0,
             "audit_all_hit_x": 2.3,
@@ -167,8 +167,7 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          },
-          "empirical_recommendation": "SKIP"
+          }
         }
       ],
       "board_date": "2026-12-24",
@@ -550,9 +549,9 @@
               "prop_type": "Pass Yards",
               "pick_type": "Goblin",
               "direction": "OVER",
-              "line": 159.5,
-              "edge": 38.0,
-              "abs_edge": 38.0,
+              "line": 149.5,
+              "edge": 48.0,
+              "abs_edge": 48.0,
               "standard_line": 203.5,
               "standard_edge": -6.71,
               "standard_projection": 196.79,
@@ -645,7 +644,7 @@
               "image_url": null,
               "initials": "JA",
               "recommended_stake_usd": null,
-              "cover": 38.0,
+              "cover": 48.0,
               "matchup": "UNLV vs SDSU"
             },
             {
@@ -659,8 +658,8 @@
               "pick_type": "Goblin",
               "direction": "OVER",
               "line": 29.5,
-              "edge": 18.02,
-              "abs_edge": 18.02,
+              "edge": 28.59,
+              "abs_edge": 28.59,
               "standard_line": 31.0,
               "standard_edge": null,
               "standard_projection": null,
@@ -752,9 +751,7 @@
               "leg_prob_source": "hit_prob_actionable",
               "image_url": null,
               "initials": "JD",
-              "recommended_stake_usd": null,
-              "cover": 18.02,
-              "matchup": "TULN vs WYO"
+              "recommended_stake_usd": null
             }
           ],
           "hot_legs": 2,
@@ -957,8 +954,8 @@
               "pick_type": "Goblin",
               "direction": "OVER",
               "line": 59.5,
-              "edge": 23.35,
-              "abs_edge": 23.35,
+              "edge": 1.11,
+              "abs_edge": 1.11,
               "standard_line": 91.5,
               "standard_edge": -8.65,
               "standard_projection": 82.85,
@@ -1050,7 +1047,9 @@
               "leg_prob_source": "hit_prob_actionable",
               "image_url": null,
               "initials": "JK",
-              "recommended_stake_usd": null
+              "recommended_stake_usd": null,
+              "cover": 1.11,
+              "matchup": "SDSU vs UNLV"
             },
             {
               "ticket_id": "2026-12-24|Probability Ladder · CFB · Stack70|2",
@@ -1265,9 +1264,9 @@
               "prop_type": "Rush Yards",
               "pick_type": "Goblin",
               "direction": "OVER",
-              "line": 9.5,
-              "edge": 19.24,
-              "abs_edge": 19.24,
+              "line": 14.5,
+              "edge": 14.24,
+              "abs_edge": 14.24,
               "standard_line": 25.5,
               "standard_edge": 4.57,
               "standard_projection": 30.07,
@@ -1307,7 +1306,7 @@
               "intel_cv_pct": null,
               "intel_opp_vs_league_pct": null,
               "intel_l5_vs_season": null,
-              "l5_over": 5.0,
+              "l5_over": 4.0,
               "l5_under": null,
               "l5_games_played": null,
               "l10_games_played": null,
@@ -1327,7 +1326,7 @@
               "hit_prob_actionable": 1.0,
               "prob_over_source": "l5_over_at_line",
               "prob_under_source": "l5_under",
-              "l5_side_hit_rate": 1.0,
+              "l5_side_hit_rate": 0.8,
               "l10_side_hit_rate": 0.9,
               "consistency_score": 0.96,
               "def_matchup_signal": 1.0,
@@ -1360,7 +1359,7 @@
               "image_url": null,
               "initials": "JG",
               "recommended_stake_usd": null,
-              "cover": 19.24,
+              "cover": 14.24,
               "matchup": "UNLV vs SDSU"
             },
             {
@@ -1828,20 +1827,30 @@
   "hot_legs": 10,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 1.4,
-    "ok": 1.15,
-    "marginal": 1.0
+    "strong": 0.3167,
+    "ok": -0.16217999999999996,
+    "marginal": -0.39499
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.3167,
+      "ok": -0.16217999999999996,
+      "marginal": -0.39499
     },
     "3": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
+      "strong": 0.3167,
+      "ok": -0.16217999999999996,
+      "marginal": -0.39499
+    },
+    "4": {
+      "strong": 0.3167,
+      "ok": -0.16217999999999996,
+      "marginal": -0.39499
+    },
+    "5": {
+      "strong": 0.3167,
+      "ok": -0.16217999999999996,
+      "marginal": -0.39499
     }
   },
   "tier_ev_percentiles": {
@@ -1874,12 +1883,14 @@
   "main_exclude_sports": [],
   "main_rank_mode": "floor_ev",
   "core_build_count": 2,
-  "slate_exposure_dropped": 2,
+  "slate_exposure_dropped": 4,
   "slate_exposure_reasons": [
-    "2026-12-24|CFB Goblin 3-Leg #1|1:total_cap:jackson arnold:2>=2",
+    "2026-12-24|CFB Goblin 3-Leg #1|1:nonanchor_cap:jackson arnold:1>=1",
+    "2026-12-24|Probability Ladder · CFB · Stack70|1:nonanchor_cap:kyle frendt:1>=1",
+    "2026-12-24|Probability Ladder · CFB · Stack70|5:total_cap:jackson arnold:2>=2",
     "2026-12-24|X-Sport Goblin 3-Leg #1|1:total_cap:jackson arnold:2>=2"
   ],
-  "player_slip_cap_dropped": 2,
+  "player_slip_cap_dropped": 4,
   "slate_exposure_snapshot": {
     "c j stroud": {
       "anchor_tickets": 1,
@@ -1932,6 +1943,11 @@
         "kayden mcgee::receiving yards::OVER"
       ]
     },
+    "keyan burnett": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 0,
+      "props": []
+    },
     "kyle frendt": {
       "anchor_tickets": 0,
       "nonanchor_tickets": 1,
@@ -1972,15 +1988,16 @@
     "20261224_024755_062750",
     "20261224_063726_156067",
     "20261224_092959_080718",
-    "20261224_144810_179570"
+    "20261224_144810_179570",
+    "20261224_185915_859709"
   ],
-  "latest_run_id": "20261224_144810_179570",
+  "latest_run_id": "20261224_185915_859709",
   "allow_standard": true,
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "step8_root": "H:\\PropORACLE_main_cp",
   "pool": {
-    "goblin_100": 4,
-    "goblin_100_raw": 4,
+    "goblin_100": 3,
+    "goblin_100_raw": 3,
     "standard_allowlist": 0,
     "standard_allowlist_raw": 0,
     "standard_yolo": 0,
