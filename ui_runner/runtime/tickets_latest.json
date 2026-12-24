@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 14:49:39 UTC",
+  "generated_at": "2026-12-24 14:50:57 UTC",
   "date": "2026-12-24",
   "tennis_date": "2026-12-24",
   "filters": {
@@ -1883,14 +1883,12 @@
   "main_exclude_sports": [],
   "main_rank_mode": "floor_ev",
   "core_build_count": 2,
-  "slate_exposure_dropped": 4,
+  "slate_exposure_dropped": 2,
   "slate_exposure_reasons": [
-    "2026-12-24|CFB Goblin 3-Leg #1|1:nonanchor_cap:jackson arnold:1>=1",
-    "2026-12-24|Probability Ladder · CFB · Stack70|1:nonanchor_cap:kyle frendt:1>=1",
-    "2026-12-24|Probability Ladder · CFB · Stack70|5:total_cap:jackson arnold:2>=2",
+    "2026-12-24|CFB Goblin 3-Leg #1|1:total_cap:jackson arnold:2>=2",
     "2026-12-24|X-Sport Goblin 3-Leg #1|1:total_cap:jackson arnold:2>=2"
   ],
-  "player_slip_cap_dropped": 4,
+  "player_slip_cap_dropped": 2,
   "slate_exposure_snapshot": {
     "c j stroud": {
       "anchor_tickets": 1,
@@ -1942,11 +1940,6 @@
         "kayden mcgee::longest reception::OVER",
         "kayden mcgee::receiving yards::OVER"
       ]
-    },
-    "keyan burnett": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
     },
     "kyle frendt": {
       "anchor_tickets": 0,
