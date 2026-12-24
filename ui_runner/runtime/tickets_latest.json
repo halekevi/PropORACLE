@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 06:38:49 UTC",
+  "generated_at": "2026-12-24 06:39:58 UTC",
   "date": "2026-12-24",
   "tennis_date": "2026-12-24",
   "filters": {
@@ -1887,7 +1887,7 @@
   "core_build_count": 2,
   "slate_exposure_dropped": 1,
   "slate_exposure_reasons": [
-    "2026-12-24|CFB Goblin 3-Leg #1|1:nonanchor_cap:jackson arnold:1>=1"
+    "2026-12-24|CFB Goblin 3-Leg #1|1:total_cap:jackson arnold:2>=2"
   ],
   "player_slip_cap_dropped": 1,
   "slate_exposure_snapshot": {
