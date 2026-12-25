@@ -1,6 +1,6 @@
 {
  "slate": "2026-12-25",
- "generated_at": "2026-12-25 10:57:38 UTC",
+ "generated_at": "2026-12-25 15:16:09 UTC",
  "legs": [
   {
    "player": "Kentavious Caldwell-Pope",
@@ -267,16 +267,6 @@
    "prop": "Pts+Asts",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 15.5,
-   "hold_hit": 76.5,
-   "hold_n": 85,
-   "gate": "L5 5/5 \u00b7 L10 8+ \u00b7 opp not strong vs stat"
-  },
-  {
-   "player": "Derrick White",
-   "prop": "Pts+Asts",
-   "pick_type": "Goblin",
-   "side": "OVER",
    "line": 14.5,
    "hold_hit": 76.5,
    "hold_n": 85,
@@ -497,10 +487,30 @@
    "prop": "Pts+Rebs",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 7.5,
+   "line": 6.5,
    "hold_hit": 75.7,
    "hold_n": 103,
    "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Victor Wembanyama",
+   "prop": "Personal Fouls",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 2.5,
+   "hold_hit": 76.5,
+   "hold_n": 17,
+   "gate": "season avg on side \u00b7 opp weak vs stat"
+  },
+  {
+   "player": "Dylan Harper",
+   "prop": "Personal Fouls",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 2.5,
+   "hold_hit": 76.5,
+   "hold_n": 17,
+   "gate": "season avg on side \u00b7 opp weak vs stat"
   },
   {
    "player": "Jake LaRavia",
@@ -513,11 +523,41 @@
    "gate": "season avg on side \u00b7 opp weak vs stat \u00b7 minutes steady"
   },
   {
+   "player": "Ziaire Williams",
+   "prop": "Free Throws Attempted",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 1.5,
+   "hold_hit": 74.2,
+   "hold_n": 31,
+   "gate": "season avg on side \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Jaden McDaniels",
+   "prop": "Free Throws Attempted",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 2.5,
+   "hold_hit": 74.2,
+   "hold_n": 31,
+   "gate": "season avg on side \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Jayson Tatum",
+   "prop": "Two Pointers Made",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 6.5,
+   "hold_hit": 67.6,
+   "hold_n": 37,
+   "gate": "season avg 10%+ past line \u00b7 team not weak at stat \u00b7 minutes steady"
+  },
+  {
    "player": "Quentin Grimes",
    "prop": "Two Pointers Made",
    "pick_type": "Standard",
    "side": "UNDER",
-   "line": 3.5,
+   "line": 4.0,
    "hold_hit": 67.6,
    "hold_n": 37,
    "gate": "season avg 10%+ past line \u00b7 team not weak at stat \u00b7 minutes steady"
@@ -543,6 +583,26 @@
    "gate": "L10 7+ \u00b7 team not weak at stat"
   },
   {
+   "player": "Rudy Gobert",
+   "prop": "Turnovers",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 1.5,
+   "hold_hit": 66.7,
+   "hold_n": 15,
+   "gate": "L10 7+ \u00b7 team not weak at stat"
+  },
+  {
+   "player": "Bennett Stirtz",
+   "prop": "3-PT Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 4.0,
+   "hold_hit": 62.5,
+   "hold_n": 24,
+   "gate": "L10 7+ \u00b7 season avg 10%+ past line \u00b7 minutes steady"
+  },
+  {
    "player": "Walker Kessler",
    "prop": "Pts+Rebs+Asts",
    "pick_type": "Standard",
@@ -557,7 +617,7 @@
    "prop": "Pts+Rebs+Asts",
    "pick_type": "Standard",
    "side": "UNDER",
-   "line": 19.5,
+   "line": 19.0,
    "hold_hit": 62.1,
    "hold_n": 29,
    "gate": "L10 8+ \u00b7 team not weak at stat"
@@ -583,6 +643,16 @@
    "gate": "season avg 5%+ past line \u00b7 opp not strong vs stat \u00b7 minutes steady"
   },
   {
+   "player": "Collin Sexton",
+   "prop": "3-PT Attempted",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 3.5,
+   "hold_hit": 58.8,
+   "hold_n": 17,
+   "gate": "L5 4+ \u00b7 L10 7+"
+  },
+  {
    "player": "Christian Braun",
    "prop": "3-PT Attempted",
    "pick_type": "Standard",
@@ -591,6 +661,86 @@
    "hold_hit": 58.8,
    "hold_n": 17,
    "gate": "L5 4+ \u00b7 L10 7+"
+  },
+  {
+   "player": "Mikal Bridges",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 11.5,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Tobias Harris",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 7.5,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Julian Champagnie",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 8.0,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Jayson Tatum",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 21.5,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Payton Pritchard",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 12.0,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Derrick White",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 12.0,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Neemias Queta",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 7.0,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
+  },
+  {
+   "player": "Jordan Walsh",
+   "prop": "FG Attempted",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 3.5,
+   "hold_hit": 58.5,
+   "hold_n": 65,
+   "gate": "L5 4+ \u00b7 minutes steady"
   },
   {
    "player": "Giannis Antetokounmpo",
