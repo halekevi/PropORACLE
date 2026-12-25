@@ -348,11 +348,6 @@
       "strong": 1.4,
       "ok": 1.15,
       "marginal": 1.0
-    },
-    "3": {
-      "strong": 1.4,
-      "ok": 1.15,
-      "marginal": 1.0
     }
   },
   "tier_ev_percentiles": {
