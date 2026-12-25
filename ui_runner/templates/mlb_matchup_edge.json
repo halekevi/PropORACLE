@@ -3,7 +3,7 @@
   "display_name": "MLB",
   "matchup_mode": "team",
   "prop_scope": "hitter",
-  "generated_at": "2026-12-25T03:55:21.009656+00:00",
+  "generated_at": "2026-12-25T07:32:51.564485+00:00",
   "error": "No tonight MLB slate matchups (empty or missing board): H:\\PropORACLE_main_cp\\ui_runner\\templates\\slate_sport_mlb.json. Publish slate_sport_mlb.json via MLB pipeline / --write-web.",
   "teams": [],
   "categories": [
