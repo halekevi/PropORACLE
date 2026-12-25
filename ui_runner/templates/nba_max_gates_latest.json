@@ -1,6 +1,6 @@
 {
  "slate": "2026-12-25",
- "generated_at": "2026-12-25 16:30:54 UTC",
+ "generated_at": "2026-12-25 19:04:17 UTC",
  "legs": [
   {
    "player": "Kentavious Caldwell-Pope",
@@ -57,7 +57,7 @@
    "prop": "Pts+Rebs+Asts",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 26.5,
+   "line": 25.5,
    "hold_hit": 79.0,
    "hold_n": 124,
    "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
@@ -77,7 +77,7 @@
    "prop": "Pts+Rebs+Asts",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 18.5,
+   "line": 17.5,
    "hold_hit": 79.0,
    "hold_n": 124,
    "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
@@ -88,6 +88,16 @@
    "pick_type": "Goblin",
    "side": "OVER",
    "line": 11.5,
+   "hold_hit": 79.0,
+   "hold_n": 124,
+   "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Derrick Jones Jr.",
+   "prop": "Pts+Rebs+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 9.5,
    "hold_hit": 79.0,
    "hold_n": 124,
    "gate": "L5 5/5 \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
@@ -118,16 +128,6 @@
    "pick_type": "Goblin",
    "side": "OVER",
    "line": 4.5,
-   "hold_hit": 78.9,
-   "hold_n": 337,
-   "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
-  },
-  {
-   "player": "Baylor Scheierman",
-   "prop": "Rebounds",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 3.5,
    "hold_hit": 78.9,
    "hold_n": 337,
    "gate": "L10 8+ \u00b7 season avg on side \u00b7 opp weak vs stat"
@@ -267,6 +267,16 @@
    "prop": "Pts+Asts",
    "pick_type": "Goblin",
    "side": "OVER",
+   "line": 15.5,
+   "hold_hit": 76.5,
+   "hold_n": 85,
+   "gate": "L5 5/5 \u00b7 L10 8+ \u00b7 opp not strong vs stat"
+  },
+  {
+   "player": "Derrick White",
+   "prop": "Pts+Asts",
+   "pick_type": "Goblin",
+   "side": "OVER",
    "line": 14.5,
    "hold_hit": 76.5,
    "hold_n": 85,
@@ -367,7 +377,7 @@
    "prop": "Pts+Rebs",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 8.5,
+   "line": 7.5,
    "hold_hit": 75.7,
    "hold_n": 103,
    "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
@@ -407,7 +417,7 @@
    "prop": "Pts+Rebs",
    "pick_type": "Goblin",
    "side": "OVER",
-   "line": 22.5,
+   "line": 21.5,
    "hold_hit": 75.7,
    "hold_n": 103,
    "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
@@ -493,24 +503,14 @@
    "gate": "L10 9+ \u00b7 season avg 10%+ past line \u00b7 opp not strong vs stat"
   },
   {
-   "player": "Victor Wembanyama",
-   "prop": "Personal Fouls",
+   "player": "Austin Reaves",
+   "prop": "Free Throws Attempted",
    "pick_type": "Standard",
    "side": "UNDER",
-   "line": 2.5,
-   "hold_hit": 76.5,
-   "hold_n": 17,
-   "gate": "season avg on side \u00b7 opp weak vs stat"
-  },
-  {
-   "player": "Dylan Harper",
-   "prop": "Personal Fouls",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 2.5,
-   "hold_hit": 76.5,
-   "hold_n": 17,
-   "gate": "season avg on side \u00b7 opp weak vs stat"
+   "line": 9.0,
+   "hold_hit": 74.2,
+   "hold_n": 31,
+   "gate": "season avg on side \u00b7 opp weak vs stat \u00b7 minutes steady"
   },
   {
    "player": "Jake LaRavia",
@@ -533,6 +533,16 @@
    "gate": "season avg on side \u00b7 opp weak vs stat \u00b7 minutes steady"
   },
   {
+   "player": "Jonathan Kuminga",
+   "prop": "Free Throws Attempted",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 4.0,
+   "hold_hit": 74.2,
+   "hold_n": 31,
+   "gate": "season avg on side \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
    "player": "Jaden McDaniels",
    "prop": "Free Throws Attempted",
    "pick_type": "Standard",
@@ -541,6 +551,16 @@
    "hold_hit": 74.2,
    "hold_n": 31,
    "gate": "season avg on side \u00b7 opp weak vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Baylor Scheierman",
+   "prop": "Rebs+Asts",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 5.5,
+   "hold_hit": 67.9,
+   "hold_n": 28,
+   "gate": "L5 4+ \u00b7 L10 7+ \u00b7 season avg 10%+ past line \u00b7 minutes steady"
   },
   {
    "player": "Jayson Tatum",
@@ -573,16 +593,6 @@
    "gate": "season avg 10%+ past line \u00b7 team not weak at stat \u00b7 minutes steady"
   },
   {
-   "player": "Victor Wembanyama",
-   "prop": "Turnovers",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 2.5,
-   "hold_hit": 66.7,
-   "hold_n": 15,
-   "gate": "L10 7+ \u00b7 team not weak at stat"
-  },
-  {
    "player": "Rudy Gobert",
    "prop": "Turnovers",
    "pick_type": "Standard",
@@ -591,16 +601,6 @@
    "hold_hit": 66.7,
    "hold_n": 15,
    "gate": "L10 7+ \u00b7 team not weak at stat"
-  },
-  {
-   "player": "Bennett Stirtz",
-   "prop": "3-PT Attempted",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 4.0,
-   "hold_hit": 62.5,
-   "hold_n": 24,
-   "gate": "L10 7+ \u00b7 season avg 10%+ past line \u00b7 minutes steady"
   },
   {
    "player": "Walker Kessler",
@@ -663,36 +663,6 @@
    "gate": "L5 4+ \u00b7 L10 7+"
   },
   {
-   "player": "Mikal Bridges",
-   "prop": "FG Attempted",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 11.5,
-   "hold_hit": 58.5,
-   "hold_n": 65,
-   "gate": "L5 4+ \u00b7 minutes steady"
-  },
-  {
-   "player": "Tobias Harris",
-   "prop": "FG Attempted",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 7.5,
-   "hold_hit": 58.5,
-   "hold_n": 65,
-   "gate": "L5 4+ \u00b7 minutes steady"
-  },
-  {
-   "player": "Julian Champagnie",
-   "prop": "FG Attempted",
-   "pick_type": "Standard",
-   "side": "OVER",
-   "line": 8.0,
-   "hold_hit": 58.5,
-   "hold_n": 65,
-   "gate": "L5 4+ \u00b7 minutes steady"
-  },
-  {
    "player": "Jayson Tatum",
    "prop": "FG Attempted",
    "pick_type": "Standard",
@@ -753,6 +723,26 @@
    "gate": "opp not strong vs stat \u00b7 minutes steady"
   },
   {
+   "player": "Neemias Queta",
+   "prop": "Offensive Rebounds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 2.5,
+   "hold_hit": 58.3,
+   "hold_n": 60,
+   "gate": "opp not strong vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Mitchell Robinson",
+   "prop": "Offensive Rebounds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 2.5,
+   "hold_hit": 58.3,
+   "hold_n": 60,
+   "gate": "opp not strong vs stat \u00b7 minutes steady"
+  },
+  {
    "player": "Bam Adebayo",
    "prop": "Offensive Rebounds",
    "pick_type": "Standard",
@@ -783,6 +773,26 @@
    "gate": "opp not strong vs stat \u00b7 minutes steady"
   },
   {
+   "player": "Walker Kessler",
+   "prop": "Offensive Rebounds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 3.5,
+   "hold_hit": 58.3,
+   "hold_n": 60,
+   "gate": "opp not strong vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "VJ Edgecombe",
+   "prop": "Offensive Rebounds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 1.5,
+   "hold_hit": 58.3,
+   "hold_n": 60,
+   "gate": "opp not strong vs stat \u00b7 minutes steady"
+  },
+  {
    "player": "Rudy Gobert",
    "prop": "Offensive Rebounds",
    "pick_type": "Standard",
@@ -808,6 +818,16 @@
    "pick_type": "Standard",
    "side": "OVER",
    "line": 3.0,
+   "hold_hit": 58.3,
+   "hold_n": 60,
+   "gate": "opp not strong vs stat \u00b7 minutes steady"
+  },
+  {
+   "player": "Jaden McDaniels",
+   "prop": "Offensive Rebounds",
+   "pick_type": "Standard",
+   "side": "OVER",
+   "line": 1.5,
    "hold_hit": 58.3,
    "hold_n": 60,
    "gate": "opp not strong vs stat \u00b7 minutes steady"
