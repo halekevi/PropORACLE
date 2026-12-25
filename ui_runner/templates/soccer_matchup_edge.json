@@ -2,7 +2,7 @@
   "sport": "soccer",
   "display_name": "Soccer",
   "matchup_mode": "team",
-  "generated_at": "2026-12-25T10:33:38.519807+00:00",
+  "generated_at": "2026-12-25T15:39:23.396102+00:00",
   "slate_note": "",
   "n_teams": 466,
   "elite_rank_cut": 5,
@@ -70,34 +70,26 @@
     }
   ],
   "matchups": {
-    "IND. DEL VALLE": {
-      "opponent_slate": "UCV",
-      "opponent_name": "UCV",
+    "UCV": {
+      "opponent_slate": "IND. DEL VALLE",
+      "opponent_name": "IND. DEL VALLE",
       "opponent_def_rank": "",
       "opponent_def_tier": "",
       "team_def_rank": null,
       "team_def_tier": ""
+    },
+    "PALMEIRAS": {
+      "opponent_slate": "CRISTAL",
+      "opponent_name": "CRISTAL",
+      "opponent_def_rank": "",
+      "opponent_def_tier": "",
+      "team_def_rank": 1,
+      "team_def_tier": "Elite"
     },
     "LIBERTAD": {
       "opponent_slate": "ROSARIO",
       "opponent_name": "Rosario Central",
       "opponent_def_rank": 1,
-      "opponent_def_tier": "Elite",
-      "team_def_rank": null,
-      "team_def_tier": ""
-    },
-    "BARCELONA": {
-      "opponent_slate": "BOCA",
-      "opponent_name": "BOCA",
-      "opponent_def_rank": "",
-      "opponent_def_tier": "",
-      "team_def_rank": 8,
-      "team_def_tier": "Elite"
-    },
-    "BOCA": {
-      "opponent_slate": "BARCELONA",
-      "opponent_name": "Barcelona",
-      "opponent_def_rank": 8,
       "opponent_def_tier": "Elite",
       "team_def_rank": null,
       "team_def_tier": ""
@@ -110,21 +102,37 @@
       "team_def_rank": 1,
       "team_def_tier": "Elite"
     },
-    "PALMEIRAS": {
-      "opponent_slate": "CRISTAL",
-      "opponent_name": "CRISTAL",
-      "opponent_def_rank": "",
-      "opponent_def_tier": "",
-      "team_def_rank": 1,
-      "team_def_tier": "Elite"
-    },
-    "ALWAYS READY": {
-      "opponent_slate": "LAN\u00daS",
-      "opponent_name": "Lan\u00fas",
+    "CRISTAL": {
+      "opponent_slate": "PALMEIRAS",
+      "opponent_name": "Palmeiras",
       "opponent_def_rank": 1,
       "opponent_def_tier": "Elite",
       "team_def_rank": null,
       "team_def_tier": ""
+    },
+    "BOCA": {
+      "opponent_slate": "BARCELONA",
+      "opponent_name": "Barcelona",
+      "opponent_def_rank": 8,
+      "opponent_def_tier": "Elite",
+      "team_def_rank": null,
+      "team_def_tier": ""
+    },
+    "IND. DEL VALLE": {
+      "opponent_slate": "UCV",
+      "opponent_name": "UCV",
+      "opponent_def_rank": "",
+      "opponent_def_tier": "",
+      "team_def_rank": null,
+      "team_def_tier": ""
+    },
+    "BARCELONA": {
+      "opponent_slate": "BOCA",
+      "opponent_name": "BOCA",
+      "opponent_def_rank": "",
+      "opponent_def_tier": "",
+      "team_def_rank": 8,
+      "team_def_tier": "Elite"
     },
     "LAN\u00daS": {
       "opponent_slate": "ALWAYS READY",
@@ -134,17 +142,9 @@
       "team_def_rank": 1,
       "team_def_tier": "Elite"
     },
-    "UCV": {
-      "opponent_slate": "IND. DEL VALLE",
-      "opponent_name": "IND. DEL VALLE",
-      "opponent_def_rank": "",
-      "opponent_def_tier": "",
-      "team_def_rank": null,
-      "team_def_tier": ""
-    },
-    "CRISTAL": {
-      "opponent_slate": "PALMEIRAS",
-      "opponent_name": "Palmeiras",
+    "ALWAYS READY": {
+      "opponent_slate": "LAN\u00daS",
+      "opponent_name": "Lan\u00fas",
       "opponent_def_rank": 1,
       "opponent_def_tier": "Elite",
       "team_def_rank": null,
@@ -187,121 +187,6 @@
           "league_rank": 9,
           "league_n": 10,
           "league_rank_label": "L#9"
-        }
-      ]
-    },
-    "LIBERTAD|goals": {
-      "team_slate": "LIBERTAD",
-      "category": "goals",
-      "category_label": "Goals",
-      "threshold": 0.4,
-      "opponent": {
-        "slate_abbr": "ROSARIO",
-        "name": "Rosario Central",
-        "def_rank": 1,
-        "def_tier": "Elite",
-        "overall_def_rank": 1,
-        "overall_def_tier": "Elite",
-        "stat_def_category": "",
-        "stat_def_rank": null,
-        "stat_def_tier": ""
-      },
-      "players": [
-        {
-          "player": "Rodrigo Mor\u00ednigo",
-          "player_norm": "rodrigo morinigo",
-          "pos": "GOA",
-          "season_avg": 4.0,
-          "game_score": 4.0,
-          "pp_line": 4.0,
-          "pp_edge": 0.0,
-          "rank_on_team": 1,
-          "leader_slice": "top",
-          "edge": "NEUTRAL",
-          "notes": "Elite opponent defense \u2014 no clear OVER edge on volume.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "opp_def_rank": 1,
-          "category_rank_label": "L#1 \u00b7 T1 \u00b7 vs #1 goal D",
-          "league_rank": 1,
-          "league_n": 10,
-          "league_rank_label": "L#1"
-        }
-      ]
-    },
-    "BARCELONA|goals": {
-      "team_slate": "BARCELONA",
-      "category": "goals",
-      "category_label": "Goals",
-      "threshold": 0.4,
-      "opponent": {
-        "slate_abbr": "BOCA",
-        "name": "BOCA",
-        "def_rank": null,
-        "def_tier": "",
-        "overall_def_rank": null,
-        "overall_def_tier": "",
-        "stat_def_category": "",
-        "stat_def_rank": null,
-        "stat_def_tier": ""
-      },
-      "players": [
-        {
-          "player": "Jos\u00e9 Contreras",
-          "player_norm": "jose contreras",
-          "pos": "GOA",
-          "season_avg": 4.0,
-          "game_score": 4.0,
-          "pp_line": 4.0,
-          "pp_edge": 0.0,
-          "rank_on_team": 1,
-          "leader_slice": "top",
-          "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "category_rank_label": "L#2 \u00b7 T1",
-          "league_rank": 2,
-          "league_n": 10,
-          "league_rank_label": "L#2"
-        }
-      ]
-    },
-    "IND. DEL VALLE|goals": {
-      "team_slate": "IND. DEL VALLE",
-      "category": "goals",
-      "category_label": "Goals",
-      "threshold": 0.4,
-      "opponent": {
-        "slate_abbr": "UCV",
-        "name": "UCV",
-        "def_rank": null,
-        "def_tier": "",
-        "overall_def_rank": null,
-        "overall_def_tier": "",
-        "stat_def_category": "",
-        "stat_def_rank": null,
-        "stat_def_tier": ""
-      },
-      "players": [
-        {
-          "player": "Aldair Quintana",
-          "player_norm": "aldair quintana",
-          "pos": "GOA",
-          "season_avg": 3.0,
-          "game_score": 3.0,
-          "pp_line": 3.0,
-          "pp_edge": 0.0,
-          "rank_on_team": 1,
-          "leader_slice": "top",
-          "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "category_rank_label": "L#5 \u00b7 T1",
-          "league_rank": 5,
-          "league_n": 10,
-          "league_rank_label": "L#5"
         }
       ]
     },
@@ -382,41 +267,81 @@
         }
       ]
     },
-    "LAN\u00daS|goals": {
-      "team_slate": "LAN\u00daS",
+    "LIBERTAD|goals": {
+      "team_slate": "LIBERTAD",
       "category": "goals",
       "category_label": "Goals",
       "threshold": 0.4,
       "opponent": {
-        "slate_abbr": "ALWAYS READY",
-        "name": "ALWAYS READY",
-        "def_rank": null,
-        "def_tier": "",
-        "overall_def_rank": null,
-        "overall_def_tier": "",
+        "slate_abbr": "ROSARIO",
+        "name": "Rosario Central",
+        "def_rank": 1,
+        "def_tier": "Elite",
+        "overall_def_rank": 1,
+        "overall_def_tier": "Elite",
         "stat_def_category": "",
         "stat_def_rank": null,
         "stat_def_tier": ""
       },
       "players": [
         {
-          "player": "Nahuel Losada",
-          "player_norm": "nahuel losada",
+          "player": "Rodrigo Mor\u00ednigo",
+          "player_norm": "rodrigo morinigo",
           "pos": "GOA",
-          "season_avg": 2.57,
-          "game_score": 2.6,
-          "pp_line": 3.0,
-          "pp_edge": 0.2,
+          "season_avg": 4.0,
+          "game_score": 4.0,
+          "pp_line": 4.0,
+          "pp_edge": 0.0,
           "rank_on_team": 1,
           "leader_slice": "top",
           "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
+          "notes": "Elite opponent defense \u2014 no clear OVER edge on volume.",
           "overperform_vs_weak": false,
           "def_boost": null,
-          "category_rank_label": "L#7 \u00b7 T1",
-          "league_rank": 7,
+          "opp_def_rank": 1,
+          "category_rank_label": "L#1 \u00b7 T1 \u00b7 vs #1 goal D",
+          "league_rank": 1,
           "league_n": 10,
-          "league_rank_label": "L#7"
+          "league_rank_label": "L#1"
+        }
+      ]
+    },
+    "BOCA|goals": {
+      "team_slate": "BOCA",
+      "category": "goals",
+      "category_label": "Goals",
+      "threshold": 0.4,
+      "opponent": {
+        "slate_abbr": "BARCELONA",
+        "name": "Barcelona",
+        "def_rank": 8,
+        "def_tier": "Elite",
+        "overall_def_rank": 8,
+        "overall_def_tier": "Elite",
+        "stat_def_category": "",
+        "stat_def_rank": null,
+        "stat_def_tier": ""
+      },
+      "players": [
+        {
+          "player": "Leandro Brey",
+          "player_norm": "leandro brey",
+          "pos": "GOA",
+          "season_avg": 0.67,
+          "game_score": 0.7,
+          "pp_line": 2.5,
+          "pp_edge": 1.7,
+          "rank_on_team": 1,
+          "leader_slice": "top",
+          "edge": "TOP_EDGE",
+          "notes": "PP edge +1.7 on board tonight.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "opp_def_rank": 8,
+          "category_rank_label": "L#10 \u00b7 T1 \u00b7 vs #8 goal D",
+          "league_rank": 10,
+          "league_n": 10,
+          "league_rank_label": "L#10"
         }
       ]
     },
@@ -459,6 +384,44 @@
         }
       ]
     },
+    "IND. DEL VALLE|goals": {
+      "team_slate": "IND. DEL VALLE",
+      "category": "goals",
+      "category_label": "Goals",
+      "threshold": 0.4,
+      "opponent": {
+        "slate_abbr": "UCV",
+        "name": "UCV",
+        "def_rank": null,
+        "def_tier": "",
+        "overall_def_rank": null,
+        "overall_def_tier": "",
+        "stat_def_category": "",
+        "stat_def_rank": null,
+        "stat_def_tier": ""
+      },
+      "players": [
+        {
+          "player": "Aldair Quintana",
+          "player_norm": "aldair quintana",
+          "pos": "GOA",
+          "season_avg": 3.0,
+          "game_score": 3.0,
+          "pp_line": 3.0,
+          "pp_edge": 0.0,
+          "rank_on_team": 1,
+          "leader_slice": "top",
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "category_rank_label": "L#5 \u00b7 T1",
+          "league_rank": 5,
+          "league_n": 10,
+          "league_rank_label": "L#5"
+        }
+      ]
+    },
     "PALMEIRAS|goals": {
       "team_slate": "PALMEIRAS",
       "category": "goals",
@@ -497,42 +460,79 @@
         }
       ]
     },
-    "BOCA|goals": {
-      "team_slate": "BOCA",
+    "BARCELONA|goals": {
+      "team_slate": "BARCELONA",
       "category": "goals",
       "category_label": "Goals",
       "threshold": 0.4,
       "opponent": {
-        "slate_abbr": "BARCELONA",
-        "name": "Barcelona",
-        "def_rank": 8,
-        "def_tier": "Elite",
-        "overall_def_rank": 8,
-        "overall_def_tier": "Elite",
+        "slate_abbr": "BOCA",
+        "name": "BOCA",
+        "def_rank": null,
+        "def_tier": "",
+        "overall_def_rank": null,
+        "overall_def_tier": "",
         "stat_def_category": "",
         "stat_def_rank": null,
         "stat_def_tier": ""
       },
       "players": [
         {
-          "player": "Leandro Brey",
-          "player_norm": "leandro brey",
+          "player": "Jos\u00e9 Contreras",
+          "player_norm": "jose contreras",
           "pos": "GOA",
-          "season_avg": 0.67,
-          "game_score": 0.7,
-          "pp_line": 2.5,
-          "pp_edge": 1.7,
+          "season_avg": 4.0,
+          "game_score": 4.0,
+          "pp_line": 4.0,
+          "pp_edge": 0.0,
           "rank_on_team": 1,
           "leader_slice": "top",
-          "edge": "TOP_EDGE",
-          "notes": "PP edge +1.7 on board tonight.",
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
           "overperform_vs_weak": false,
           "def_boost": null,
-          "opp_def_rank": 8,
-          "category_rank_label": "L#10 \u00b7 T1 \u00b7 vs #8 goal D",
-          "league_rank": 10,
+          "category_rank_label": "L#2 \u00b7 T1",
+          "league_rank": 2,
           "league_n": 10,
-          "league_rank_label": "L#10"
+          "league_rank_label": "L#2"
+        }
+      ]
+    },
+    "LAN\u00daS|goals": {
+      "team_slate": "LAN\u00daS",
+      "category": "goals",
+      "category_label": "Goals",
+      "threshold": 0.4,
+      "opponent": {
+        "slate_abbr": "ALWAYS READY",
+        "name": "ALWAYS READY",
+        "def_rank": null,
+        "def_tier": "",
+        "overall_def_rank": null,
+        "overall_def_tier": "",
+        "stat_def_category": "",
+        "stat_def_rank": null,
+        "stat_def_tier": ""
+      },
+      "players": [
+        {
+          "player": "Nahuel Losada",
+          "player_norm": "nahuel losada",
+          "pos": "GOA",
+          "season_avg": 2.57,
+          "game_score": 2.6,
+          "pp_line": 3.0,
+          "pp_edge": 0.2,
+          "rank_on_team": 1,
+          "leader_slice": "top",
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "category_rank_label": "L#7 \u00b7 T1",
+          "league_rank": 7,
+          "league_n": 10,
+          "league_rank_label": "L#7"
         }
       ]
     }
