@@ -2,7 +2,7 @@
   "sport": "soccer",
   "display_name": "Soccer",
   "matchup_mode": "team",
-  "generated_at": "2026-12-25T15:39:23.396102+00:00",
+  "generated_at": "2026-12-25T16:05:02.014704+00:00",
   "slate_note": "",
   "n_teams": 466,
   "elite_rank_cut": 5,
@@ -70,30 +70,6 @@
     }
   ],
   "matchups": {
-    "UCV": {
-      "opponent_slate": "IND. DEL VALLE",
-      "opponent_name": "IND. DEL VALLE",
-      "opponent_def_rank": "",
-      "opponent_def_tier": "",
-      "team_def_rank": null,
-      "team_def_tier": ""
-    },
-    "PALMEIRAS": {
-      "opponent_slate": "CRISTAL",
-      "opponent_name": "CRISTAL",
-      "opponent_def_rank": "",
-      "opponent_def_tier": "",
-      "team_def_rank": 1,
-      "team_def_tier": "Elite"
-    },
-    "LIBERTAD": {
-      "opponent_slate": "ROSARIO",
-      "opponent_name": "Rosario Central",
-      "opponent_def_rank": 1,
-      "opponent_def_tier": "Elite",
-      "team_def_rank": null,
-      "team_def_tier": ""
-    },
     "ROSARIO": {
       "opponent_slate": "LIBERTAD",
       "opponent_name": "LIBERTAD",
@@ -102,25 +78,25 @@
       "team_def_rank": 1,
       "team_def_tier": "Elite"
     },
-    "CRISTAL": {
-      "opponent_slate": "PALMEIRAS",
-      "opponent_name": "Palmeiras",
+    "ALWAYS READY": {
+      "opponent_slate": "LAN\u00daS",
+      "opponent_name": "Lan\u00fas",
       "opponent_def_rank": 1,
       "opponent_def_tier": "Elite",
       "team_def_rank": null,
       "team_def_tier": ""
     },
-    "BOCA": {
-      "opponent_slate": "BARCELONA",
-      "opponent_name": "Barcelona",
-      "opponent_def_rank": 8,
-      "opponent_def_tier": "Elite",
-      "team_def_rank": null,
-      "team_def_tier": ""
+    "LAN\u00daS": {
+      "opponent_slate": "ALWAYS READY",
+      "opponent_name": "ALWAYS READY",
+      "opponent_def_rank": "",
+      "opponent_def_tier": "",
+      "team_def_rank": 1,
+      "team_def_tier": "Elite"
     },
-    "IND. DEL VALLE": {
-      "opponent_slate": "UCV",
-      "opponent_name": "UCV",
+    "UCV": {
+      "opponent_slate": "IND. DEL VALLE",
+      "opponent_name": "IND. DEL VALLE",
       "opponent_def_rank": "",
       "opponent_def_tier": "",
       "team_def_rank": null,
@@ -134,139 +110,48 @@
       "team_def_rank": 8,
       "team_def_tier": "Elite"
     },
-    "LAN\u00daS": {
-      "opponent_slate": "ALWAYS READY",
-      "opponent_name": "ALWAYS READY",
+    "CRISTAL": {
+      "opponent_slate": "PALMEIRAS",
+      "opponent_name": "Palmeiras",
+      "opponent_def_rank": 1,
+      "opponent_def_tier": "Elite",
+      "team_def_rank": null,
+      "team_def_tier": ""
+    },
+    "LIBERTAD": {
+      "opponent_slate": "ROSARIO",
+      "opponent_name": "Rosario Central",
+      "opponent_def_rank": 1,
+      "opponent_def_tier": "Elite",
+      "team_def_rank": null,
+      "team_def_tier": ""
+    },
+    "PALMEIRAS": {
+      "opponent_slate": "CRISTAL",
+      "opponent_name": "CRISTAL",
       "opponent_def_rank": "",
       "opponent_def_tier": "",
       "team_def_rank": 1,
       "team_def_tier": "Elite"
     },
-    "ALWAYS READY": {
-      "opponent_slate": "LAN\u00daS",
-      "opponent_name": "Lan\u00fas",
-      "opponent_def_rank": 1,
+    "IND. DEL VALLE": {
+      "opponent_slate": "UCV",
+      "opponent_name": "UCV",
+      "opponent_def_rank": "",
+      "opponent_def_tier": "",
+      "team_def_rank": null,
+      "team_def_tier": ""
+    },
+    "BOCA": {
+      "opponent_slate": "BARCELONA",
+      "opponent_name": "Barcelona",
+      "opponent_def_rank": 8,
       "opponent_def_tier": "Elite",
       "team_def_rank": null,
       "team_def_tier": ""
     }
   },
   "players_by_team_cat": {
-    "ROSARIO|goals": {
-      "team_slate": "ROSARIO",
-      "category": "goals",
-      "category_label": "Goals",
-      "threshold": 0.4,
-      "opponent": {
-        "slate_abbr": "LIBERTAD",
-        "name": "LIBERTAD",
-        "def_rank": null,
-        "def_tier": "",
-        "overall_def_rank": null,
-        "overall_def_tier": "",
-        "stat_def_category": "",
-        "stat_def_rank": null,
-        "stat_def_tier": ""
-      },
-      "players": [
-        {
-          "player": "Jerem\u00edas Ledesma",
-          "player_norm": "jeremias ledesma",
-          "pos": "GOA",
-          "season_avg": 1.43,
-          "game_score": 1.4,
-          "pp_line": 2.0,
-          "pp_edge": 1.2,
-          "rank_on_team": 1,
-          "leader_slice": "top",
-          "edge": "OK_EDGE",
-          "notes": "PP edge +1.2 on board tonight.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "category_rank_label": "L#9 \u00b7 T1",
-          "league_rank": 9,
-          "league_n": 10,
-          "league_rank_label": "L#9"
-        }
-      ]
-    },
-    "CRISTAL|goals": {
-      "team_slate": "CRISTAL",
-      "category": "goals",
-      "category_label": "Goals",
-      "threshold": 0.4,
-      "opponent": {
-        "slate_abbr": "PALMEIRAS",
-        "name": "Palmeiras",
-        "def_rank": 1,
-        "def_tier": "Elite",
-        "overall_def_rank": 1,
-        "overall_def_tier": "Elite",
-        "stat_def_category": "",
-        "stat_def_rank": null,
-        "stat_def_tier": ""
-      },
-      "players": [
-        {
-          "player": "Diego Enr\u00edquez",
-          "player_norm": "diego enriquez",
-          "pos": "GOA",
-          "season_avg": 3.5,
-          "game_score": 3.5,
-          "pp_line": 3.5,
-          "pp_edge": 0.0,
-          "rank_on_team": 1,
-          "leader_slice": "top",
-          "edge": "NEUTRAL",
-          "notes": "Elite opponent defense \u2014 no clear OVER edge on volume.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "opp_def_rank": 1,
-          "category_rank_label": "L#3 \u00b7 T1 \u00b7 vs #1 goal D",
-          "league_rank": 3,
-          "league_n": 10,
-          "league_rank_label": "L#3"
-        }
-      ]
-    },
-    "UCV|goals": {
-      "team_slate": "UCV",
-      "category": "goals",
-      "category_label": "Goals",
-      "threshold": 0.4,
-      "opponent": {
-        "slate_abbr": "IND. DEL VALLE",
-        "name": "IND. DEL VALLE",
-        "def_rank": null,
-        "def_tier": "",
-        "overall_def_rank": null,
-        "overall_def_tier": "",
-        "stat_def_category": "",
-        "stat_def_rank": null,
-        "stat_def_tier": ""
-      },
-      "players": [
-        {
-          "player": "Giancarlo Schiavone",
-          "player_norm": "giancarlo schiavone",
-          "pos": "GOA",
-          "season_avg": 3.5,
-          "game_score": 3.5,
-          "pp_line": 3.5,
-          "pp_edge": 0.0,
-          "rank_on_team": 1,
-          "leader_slice": "top",
-          "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "category_rank_label": "L#4 \u00b7 T1",
-          "league_rank": 4,
-          "league_n": 10,
-          "league_rank_label": "L#4"
-        }
-      ]
-    },
     "LIBERTAD|goals": {
       "team_slate": "LIBERTAD",
       "category": "goals",
@@ -345,45 +230,6 @@
         }
       ]
     },
-    "ALWAYS READY|goals": {
-      "team_slate": "ALWAYS READY",
-      "category": "goals",
-      "category_label": "Goals",
-      "threshold": 0.4,
-      "opponent": {
-        "slate_abbr": "LAN\u00daS",
-        "name": "Lan\u00fas",
-        "def_rank": 24,
-        "def_tier": "Weak",
-        "overall_def_rank": 1,
-        "overall_def_tier": "Elite",
-        "stat_def_category": "overall",
-        "stat_def_rank": 24,
-        "stat_def_tier": "EASY"
-      },
-      "players": [
-        {
-          "player": "Alain Baroja",
-          "player_norm": "alain baroja",
-          "pos": "GOA",
-          "season_avg": 2.5,
-          "game_score": 2.5,
-          "pp_line": 2.5,
-          "pp_edge": 0.0,
-          "rank_on_team": 1,
-          "leader_slice": "top",
-          "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "opp_def_rank": 24,
-          "category_rank_label": "L#8 \u00b7 T1 \u00b7 vs #24 goal D",
-          "league_rank": 8,
-          "league_n": 10,
-          "league_rank_label": "L#8"
-        }
-      ]
-    },
     "IND. DEL VALLE|goals": {
       "team_slate": "IND. DEL VALLE",
       "category": "goals",
@@ -419,6 +265,121 @@
           "league_rank": 5,
           "league_n": 10,
           "league_rank_label": "L#5"
+        }
+      ]
+    },
+    "UCV|goals": {
+      "team_slate": "UCV",
+      "category": "goals",
+      "category_label": "Goals",
+      "threshold": 0.4,
+      "opponent": {
+        "slate_abbr": "IND. DEL VALLE",
+        "name": "IND. DEL VALLE",
+        "def_rank": null,
+        "def_tier": "",
+        "overall_def_rank": null,
+        "overall_def_tier": "",
+        "stat_def_category": "",
+        "stat_def_rank": null,
+        "stat_def_tier": ""
+      },
+      "players": [
+        {
+          "player": "Giancarlo Schiavone",
+          "player_norm": "giancarlo schiavone",
+          "pos": "GOA",
+          "season_avg": 3.5,
+          "game_score": 3.5,
+          "pp_line": 3.5,
+          "pp_edge": 0.0,
+          "rank_on_team": 1,
+          "leader_slice": "top",
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "category_rank_label": "L#3 \u00b7 T1",
+          "league_rank": 3,
+          "league_n": 10,
+          "league_rank_label": "L#3"
+        }
+      ]
+    },
+    "CRISTAL|goals": {
+      "team_slate": "CRISTAL",
+      "category": "goals",
+      "category_label": "Goals",
+      "threshold": 0.4,
+      "opponent": {
+        "slate_abbr": "PALMEIRAS",
+        "name": "Palmeiras",
+        "def_rank": 1,
+        "def_tier": "Elite",
+        "overall_def_rank": 1,
+        "overall_def_tier": "Elite",
+        "stat_def_category": "",
+        "stat_def_rank": null,
+        "stat_def_tier": ""
+      },
+      "players": [
+        {
+          "player": "Diego Enr\u00edquez",
+          "player_norm": "diego enriquez",
+          "pos": "GOA",
+          "season_avg": 3.5,
+          "game_score": 3.5,
+          "pp_line": 3.5,
+          "pp_edge": 0.0,
+          "rank_on_team": 1,
+          "leader_slice": "top",
+          "edge": "NEUTRAL",
+          "notes": "Elite opponent defense \u2014 no clear OVER edge on volume.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "opp_def_rank": 1,
+          "category_rank_label": "L#4 \u00b7 T1 \u00b7 vs #1 goal D",
+          "league_rank": 4,
+          "league_n": 10,
+          "league_rank_label": "L#4"
+        }
+      ]
+    },
+    "LAN\u00daS|goals": {
+      "team_slate": "LAN\u00daS",
+      "category": "goals",
+      "category_label": "Goals",
+      "threshold": 0.4,
+      "opponent": {
+        "slate_abbr": "ALWAYS READY",
+        "name": "ALWAYS READY",
+        "def_rank": null,
+        "def_tier": "",
+        "overall_def_rank": null,
+        "overall_def_tier": "",
+        "stat_def_category": "",
+        "stat_def_rank": null,
+        "stat_def_tier": ""
+      },
+      "players": [
+        {
+          "player": "Nahuel Losada",
+          "player_norm": "nahuel losada",
+          "pos": "GOA",
+          "season_avg": 2.57,
+          "game_score": 2.6,
+          "pp_line": 3.0,
+          "pp_edge": 0.2,
+          "rank_on_team": 1,
+          "leader_slice": "top",
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "category_rank_label": "L#7 \u00b7 T1",
+          "league_rank": 7,
+          "league_n": 10,
+          "league_rank_label": "L#7"
         }
       ]
     },
@@ -498,14 +459,53 @@
         }
       ]
     },
-    "LAN\u00daS|goals": {
-      "team_slate": "LAN\u00daS",
+    "ALWAYS READY|goals": {
+      "team_slate": "ALWAYS READY",
       "category": "goals",
       "category_label": "Goals",
       "threshold": 0.4,
       "opponent": {
-        "slate_abbr": "ALWAYS READY",
-        "name": "ALWAYS READY",
+        "slate_abbr": "LAN\u00daS",
+        "name": "Lan\u00fas",
+        "def_rank": 24,
+        "def_tier": "Weak",
+        "overall_def_rank": 1,
+        "overall_def_tier": "Elite",
+        "stat_def_category": "overall",
+        "stat_def_rank": 24,
+        "stat_def_tier": "EASY"
+      },
+      "players": [
+        {
+          "player": "Alain Baroja",
+          "player_norm": "alain baroja",
+          "pos": "GOA",
+          "season_avg": 2.5,
+          "game_score": 2.5,
+          "pp_line": 2.5,
+          "pp_edge": 0.0,
+          "rank_on_team": 1,
+          "leader_slice": "top",
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "opp_def_rank": 24,
+          "category_rank_label": "L#8 \u00b7 T1 \u00b7 vs #24 goal D",
+          "league_rank": 8,
+          "league_n": 10,
+          "league_rank_label": "L#8"
+        }
+      ]
+    },
+    "ROSARIO|goals": {
+      "team_slate": "ROSARIO",
+      "category": "goals",
+      "category_label": "Goals",
+      "threshold": 0.4,
+      "opponent": {
+        "slate_abbr": "LIBERTAD",
+        "name": "LIBERTAD",
         "def_rank": null,
         "def_tier": "",
         "overall_def_rank": null,
@@ -516,23 +516,23 @@
       },
       "players": [
         {
-          "player": "Nahuel Losada",
-          "player_norm": "nahuel losada",
+          "player": "Jerem\u00edas Ledesma",
+          "player_norm": "jeremias ledesma",
           "pos": "GOA",
-          "season_avg": 2.57,
-          "game_score": 2.6,
-          "pp_line": 3.0,
-          "pp_edge": 0.2,
+          "season_avg": 1.43,
+          "game_score": 1.4,
+          "pp_line": 2.0,
+          "pp_edge": 1.2,
           "rank_on_team": 1,
           "leader_slice": "top",
-          "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
+          "edge": "OK_EDGE",
+          "notes": "PP edge +1.2 on board tonight.",
           "overperform_vs_weak": false,
           "def_boost": null,
-          "category_rank_label": "L#7 \u00b7 T1",
-          "league_rank": 7,
+          "category_rank_label": "L#9 \u00b7 T1",
+          "league_rank": 9,
           "league_n": 10,
-          "league_rank_label": "L#7"
+          "league_rank_label": "L#9"
         }
       ]
     }
