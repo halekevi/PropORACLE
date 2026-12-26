@@ -99,10 +99,19 @@ def fetch_pp_projections(
     session_jitter: Tuple[float, float] | None = (5.0, 12.0),
     wave_gap_seconds: Tuple[float, float] | None = (22.0, 48.0),
     fail_fast: bool = False,
+    include_in_game: bool = True,
 ) -> Tuple[List[dict], List[dict]]:
-    """Fetch projections via Sports/NBA/scripts/step1_fetch_prizepicks_api.py."""
+    """Fetch projections via the shared Step 1 HTTP client."""
     ensure_chrome131()
     log_http_backend_once()
+    from utils.pp_fetch import fetch_projections as _shared_fetch_projections
+
+    return _shared_fetch_projections(
+        str(league_id),
+        per_page=per_page,
+        max_pages=max_pages,
+        include_in_game=include_in_game,
+    )
     mod = load_pp_api_module()
     return mod.fetch_projections(
         league_id=str(league_id),

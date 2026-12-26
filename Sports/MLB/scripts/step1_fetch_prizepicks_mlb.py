@@ -354,6 +354,7 @@ def fetch_via_direct_api(
     forbid_cooldown_seconds: float,
     forbid_cooldown_jitter_min: float,
     forbid_cooldown_jitter_max: float,
+    include_in_game: bool = True,
 ) -> Tuple[List[dict], List[dict]]:
     mod = _load_prizepicks_api_module()
     return mod.fetch_projections(
@@ -361,6 +362,7 @@ def fetch_via_direct_api(
         per_page=per_page,
         max_pages=max_pages,
         retries=retries,
+        include_in_game=include_in_game,
         inter_page_delay=(inter_min, inter_max),
         session_jitter=(session_min, session_max),
         first_page_waves=first_page_waves,
@@ -665,7 +667,7 @@ def fetch_via_playwright(timeout_s: int = 90, cdp_url: str | None = None) -> Tup
 
             print("  🛡️  playwright-stealth loaded (Stealth v2 API)")
         except ImportError:
-            print("  ⚠️  playwright-stealth not installed — run: py -3.14 -m pip install playwright-stealth")
+            print("    playwright-stealth not installed — run: py -3.14 -m pip install playwright-stealth")
 
     def handle_response(response):
         nonlocal have_projections, projections_time
@@ -730,7 +732,7 @@ def fetch_via_playwright(timeout_s: int = 90, cdp_url: str | None = None) -> Tup
     use_profile = PROFILE_DIR.exists()
     cold_context = False  # True when not using persistent profile (no cookies / cold DataDome score)
     if not use_cdp and not use_profile:
-        print(f"  ⚠️  No saved profile found at {PROFILE_DIR}")
+        print(f"    No saved profile found at {PROFILE_DIR}")
         print(f"       Run: py -3.14 setup_prizepicks_profile.py")
         print(f"       Falling back to fresh browser (may hit DataDome challenge)...")
 
@@ -761,7 +763,7 @@ def fetch_via_playwright(timeout_s: int = 90, cdp_url: str | None = None) -> Tup
                     page, MLB_LEAGUE_ID, reuse_warmed_tab=not cdp_opened_new_page
                 )
                 if data:
-                    print(f"  ✅ CDP in-page capture: {len(data)} projections")
+                    print(f"   CDP in-page capture: {len(data)} projections")
                     if cdp_opened_new_page:
                         try:
                             page.close()
@@ -772,7 +774,7 @@ def fetch_via_playwright(timeout_s: int = 90, cdp_url: str | None = None) -> Tup
                     except Exception:
                         pass
                     return data, included
-                print("  ⚠️  CDP in-page fetch returned 0 rows — not navigating (avoids DataDome league hop)")
+                print("    CDP in-page fetch returned 0 rows — not navigating (avoids DataDome league hop)")
                 if cdp_opened_new_page:
                     try:
                         page.close()
@@ -784,7 +786,7 @@ def fetch_via_playwright(timeout_s: int = 90, cdp_url: str | None = None) -> Tup
                     pass
                 return data, included
             except Exception as exc:
-                print(f"  ⚠️  CDP in-page fetch failed ({exc}) — falling back to network intercept...")
+                print(f"    CDP in-page fetch failed ({exc}) — falling back to network intercept...")
         elif use_profile:
             print(f"🌐 Launching Chromium with saved profile: {PROFILE_DIR}")
             try:
@@ -796,7 +798,7 @@ def fetch_via_playwright(timeout_s: int = 90, cdp_url: str | None = None) -> Tup
                 )
                 browser = None
             except Exception as e:
-                print(f"  ⚠️  Profile launch failed ({type(e).__name__}). Falling back to fresh browser context.")
+                print(f"    Profile launch failed ({type(e).__name__}). Falling back to fresh browser context.")
                 cold_context = True
                 browser  = p.chromium.launch(headless=False, args=LAUNCH_ARGS)
                 context  = browser.new_context(viewport={"width": 1920, "height": 1080}, **CTX_KWARGS)
@@ -821,7 +823,7 @@ def fetch_via_playwright(timeout_s: int = 90, cdp_url: str | None = None) -> Tup
                 page.goto("https://app.prizepicks.com/", timeout=30_000, wait_until="domcontentloaded")
                 time.sleep(5)
             except Exception as e:
-                print(f"  ⚠️  Warm navigation warning (continuing): {e}")
+                print(f"    Warm navigation warning (continuing): {e}")
 
         print(f"  Loading {BOARD_URL}")
         try:
@@ -830,7 +832,7 @@ def fetch_via_playwright(timeout_s: int = 90, cdp_url: str | None = None) -> Tup
             # Let DataDome / board JS settle before scroll nudges (cold sessions need longer).
             time.sleep(12 if cold_context else 6)
         except Exception as e:
-            print(f"  ⚠️  Page load warning (continuing): {e}")
+            print(f"    Page load warning (continuing): {e}")
 
         if os.environ.get("PROPORACLE_LOG_PLAYWRIGHT_UA", "").strip().lower() in ("1", "true", "yes"):
             try:
@@ -866,16 +868,16 @@ def fetch_via_playwright(timeout_s: int = 90, cdp_url: str | None = None) -> Tup
                 time.sleep(2.0)
 
         if _capture_complete():
-            print("  ✅ Capture complete.")
+            print("   Capture complete.")
         elif have_projections:
-            print("  ✅ Have projections (no game objects within grace window — continuing).")
+            print("   Have projections (no game objects within grace window — continuing).")
         else:
             if seen_urls:
                 print("\n  📋 All PrizePicks API calls seen (none had projection data):")
                 for u in seen_urls:
                     print(u)
             else:
-                print("\n  ⚠️  No api.prizepicks.com calls detected at all.")
+                print("\n    No api.prizepicks.com calls detected at all.")
                 print("       Profile may need refreshing: py -3.14 setup_prizepicks_profile.py")
 
         if use_cdp:
@@ -990,8 +992,16 @@ def main():
         default=40.0,
         help="Direct API: extra random cooldown seconds (max) after repeated 403s.",
     )
+    from utils.pp_step1_console import add_shared_args, handle_early_exit
+
+    add_shared_args(ap)
     args     = ap.parse_args()
     _ensure_utf8_stdio()
+    from utils.pp_fetch import preflight_imports
+
+    preflight_imports()
+    if handle_early_exit(args, board="MLB", output=str(args.output)):
+        return
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -1043,10 +1053,18 @@ def main():
                 forbid_cooldown_seconds=float(args.api_403_cooldown_seconds),
                 forbid_cooldown_jitter_min=float(args.api_403_cooldown_jitter_min),
                 forbid_cooldown_jitter_max=float(args.api_403_cooldown_jitter_max),
+                include_in_game=__import__("utils.pp_fetch", fromlist=["include_in_game_for_slate"]).include_in_game_for_slate(
+                    str(args.date or ""), force=bool(getattr(args, "force_in_game", False))
+                ),
             )
         except Exception as e:
+            from utils.pp_fetch import Fetch403, FetchTimeout
+
+            if isinstance(e, (Fetch403, FetchTimeout)):
+                print(f"  Direct API fetch failed: {type(e).__name__}: {e}")
+                sys.exit(1)
             data, included = [], []
-            print(f"  ❌ Direct API fetch failed: {type(e).__name__}: {e}")
+            print(f"  Direct API fetch failed: {type(e).__name__}: {e}")
             print(
                 "  [HINT] Persistent 403: use Chrome remote debugging (real session) — "
                 "pwsh -NoProfile -File scripts\\run_mlb_step1_chrome_debug.ps1 "
@@ -1069,16 +1087,16 @@ def main():
                 # Do not preserve stale boards when browser launch/intercept crashes.
                 # Treat this attempt as a miss so the empty-file guard can run if all retries fail.
                 data, included = [], []
-                print(f"  ⚠️  Attempt {attempt} crashed: {type(e).__name__}: {e}")
+                print(f"    Attempt {attempt} crashed: {type(e).__name__}: {e}")
             if data:
-                print(f"  ✅ Captured on attempt {attempt}")
+                print(f"   Captured on attempt {attempt}")
                 break
-            print(f"  ⚠️  Attempt {attempt} missed intercept.")
+            print(f"    Attempt {attempt} missed intercept.")
 
     # ── Empty guard ──────────────────────────────────────────────────────────
     if not data:
         print(
-            "❌ FETCH_FAILED: No projections returned after all attempts (403 / intercept miss / API error). "
+            " FETCH_FAILED: No projections returned after all attempts (403 / intercept miss / API error). "
             "Use CDP with a DataDome-cleared Chrome session (see script header). "
             "Stale snapshot fallback is disabled — do not ship picks from old step1."
         )
@@ -1110,8 +1128,8 @@ def main():
     required = ["projection_id", "player", "team", "prop_type"]
     for c in required:
         if c not in df.columns:
-            print(f"⚠️  Missing required column: {c}")
-            print("❌ FETCH_FAILED: invalid projection payload — stale snapshot fallback disabled.")
+            print(f"  Missing required column: {c}")
+            print(" FETCH_FAILED: invalid projection payload — stale snapshot fallback disabled.")
             if not (args.append and out_path.is_file()):
                 df.to_csv(out_path, index=False, encoding="utf-8-sig")
             sys.exit(1)
@@ -1149,10 +1167,10 @@ def main():
     if args.append and out_path.is_file():
         if small_board:
             print(
-                f"\n⛔ BOARD_TOO_SMALL on new fetch — got {rows_n_new} rows / {teams_n_new} teams "
+                f"\n BOARD_TOO_SMALL on new fetch — got {rows_n_new} rows / {teams_n_new} teams "
                 f"(need min_rows={args.min_rows}, min_teams={args.min_teams})"
             )
-            print("❌ FETCH_FAILED: stale snapshot fallback disabled.")
+            print(" FETCH_FAILED: stale snapshot fallback disabled.")
             print("   (--append: left existing output file unchanged)")
             log_pipeline_health(
                 "mlb.step1_fetch_prizepicks",
@@ -1269,14 +1287,14 @@ def main():
 
     rows_n  = len(df)
     teams_n = df["team"].astype(str).nunique()
-    print(f"\n✅ Saved → {args.output}  rows={rows_n}  teams={teams_n}")
+    print(f"\n Saved → {args.output}  rows={rows_n}  teams={teams_n}")
 
     if rows_n > 0:
         print("\nProp type breakdown:")
         print(df["prop_type"].value_counts().to_string())
 
     if rows_n < args.min_rows or teams_n < args.min_teams:
-        print(f"\n⛔ BOARD_TOO_SMALL (need min_rows={args.min_rows}, min_teams={args.min_teams})")
+        print(f"\n BOARD_TOO_SMALL (need min_rows={args.min_rows}, min_teams={args.min_teams})")
         log_pipeline_health(
             "mlb.step1_fetch_prizepicks",
             "board_too_small",
@@ -1285,7 +1303,20 @@ def main():
         )
         sys.exit(1)
     else:
-        print("\n✅ BOARD_OK")
+        print("\nBOARD_OK")
+        from utils.pp_step1_console import emit_board_success
+
+        emit_board_success(
+            df,
+            sport="MLB",
+            board="MLB",
+            league_id="2",
+            output=str(args.output),
+            slate=str(args.date or "")[:10],
+            raw_rows=len(df),
+            seconds=0.0,
+        )
+        print(f"[BOARD_OK] ROWS={len(df)} EXIT=0")
 
 
 if __name__ == "__main__":

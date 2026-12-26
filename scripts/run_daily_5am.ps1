@@ -186,7 +186,7 @@ else {
 }
 Write-Host ("[5AM DAILY] Running run_daily.ps1 {0}" -f ($dailyArgs -join " ")) -ForegroundColor Cyan
 $env:PROPORACLE_BET_WINDOW = "5AM"
-# Soft-pull: NBA periods + WCBB; full NBA/CBB/CFB only if day-ahead missing/stale.
+# Soft-pull: NBA periods + WCBB, and re-fetch full NBA/CBB/CFB even if a board is already on disk.
 $softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
 if (Test-Path -LiteralPath $softPull) {
     . $softPull

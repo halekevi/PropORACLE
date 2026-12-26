@@ -211,6 +211,25 @@ def main():
     if "stat_type" in df.columns and "prop_type" not in df.columns:
         df["prop_type"] = df["stat_type"]
 
+    from utils.pick_line_standard import (
+        attach_standard_line_and_deviation,
+        log_goblin_standard_line_fill,
+    )
+
+    df = attach_standard_line_and_deviation(
+        df,
+        sport="cbb",
+        player_col="player",
+        prop_norm_col="prop_norm",
+        line_col="line",
+        pick_type_col="pick_type",
+        backfill_goblin=False,
+        preserve_existing_standard_line=True,
+        normalize_pick_type=False,
+        reclassify_discounts=False,
+    )
+    log_goblin_standard_line_fill(df, tag="[CBB-S2]")
+
     # Guarantee column order: identity first, then prop details, then rest
     identity = ["proj_id", "player_id", "cbb_player_key", "player", "player_norm",
                 "team_abbr", "opp_team_abbr", "pp_team", "pp_opp_team", "pos",

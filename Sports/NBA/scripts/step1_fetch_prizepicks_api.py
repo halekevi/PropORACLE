@@ -124,6 +124,76 @@ def _ensure_utf8_stdio() -> None:
                 pass
 
 
+def _preflight_nba_imports() -> None:
+    """Fail before the HTTP pull when a required utils module cannot import."""
+    required = (
+        "utils.allstar_filter",
+        "utils.pp_fetch_stamp",
+        "utils.step1_slate_date_filter",
+        "utils.pick_type_persist",
+        "utils.pp_basketball_markets",
+    )
+    missing: list[str] = []
+    for name in required:
+        try:
+            __import__(name)
+        except Exception as exc:
+            missing.append(f"{name}: {exc}")
+    if missing:
+        print("[FAIL] preflight import check failed:")
+        for item in missing:
+            print(f"  {item}")
+        raise SystemExit(2)
+    try:
+        __import__("utils.step1_board_reconcile")
+    except Exception as exc:
+        print(f"  [WARN] preflight: utils.step1_board_reconcile unavailable ({exc})")
+
+
+def _write_fetch_summary(
+    *,
+    slate: str,
+    sport: str,
+    rows: int,
+    std: int,
+    gob: int,
+    dem: int,
+    blank: int,
+    seconds: float,
+    status: str,
+    output: str,
+) -> None:
+    day = (slate or datetime.now(ZoneInfo(DEFAULT_TZ)).strftime("%Y-%m-%d"))[:10]
+    path = _PROPORACLE_ROOT / "logs" / f"fetch_summary_{day}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload: dict[str, Any] = {"date": day, "boards": []}
+    if path.is_file():
+        try:
+            loaded = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                payload = loaded
+                payload.setdefault("boards", [])
+        except Exception:
+            payload = {"date": day, "boards": []}
+    boards = [b for b in payload.get("boards") or [] if str(b.get("sport") or "") != sport]
+    boards.append(
+        {
+            "sport": sport,
+            "rows": int(rows),
+            "std": int(std),
+            "gob": int(gob),
+            "dem": int(dem),
+            "blank": int(blank),
+            "seconds": round(float(seconds), 2),
+            "status": status,
+            "output": output,
+        }
+    )
+    payload["date"] = day
+    payload["boards"] = boards
+    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+
 # ── constants ─────────────────────────────────────────────────────────────────
 
 BASE_URL = "https://api.prizepicks.com/projections"
@@ -424,12 +494,12 @@ def _api_get(
                 consecutive_403 = 0
                 if short_http:
                     print(
-                        f"  [429] Rate limited — fail-fast, not waiting "
+                        f"  [429] Rate limited - fail-fast, not waiting "
                         f"(attempt {attempt}/{retries})"
                     )
                     raise RuntimeError(f"HTTP_429_FAIL_FAST: {url}")
                 wait = random.uniform(60.0, 120.0)
-                print(f"  [429] Rate limited — waiting {wait:.0f}s (attempt {attempt}/{retries})")
+                print(f"  [429] Rate limited - waiting {wait:.0f}s (attempt {attempt}/{retries})")
                 time.sleep(wait)
                 continue
 
@@ -444,7 +514,7 @@ def _api_get(
                 except Exception as _cd_exc:
                     print(f"  [DataDome] could not write cooldown stamp: {_cd_exc}")
                 print(
-                    f"  [403] Forbidden — stop immediately "
+                    f"  [403] Forbidden - stop immediately "
                     f"(attempt {attempt}/{retries}; 4h shared cooldown; no retries)"
                 )
                 raise RuntimeError(f"HTTP_403_FAIL_FAST: {url}")
@@ -453,12 +523,12 @@ def _api_get(
                 consecutive_403 = 0
                 if short_http:
                     print(
-                        f"  [{r.status_code}] Server error — fail-fast, not waiting "
+                        f"  [{r.status_code}] Server error - fail-fast, not waiting "
                         f"(attempt {attempt}/{retries})"
                     )
                     raise RuntimeError(f"HTTP_{r.status_code}_FAIL_FAST: {url}")
                 wait = min(60.0, (2 ** (attempt - 1)) * 3.0) + random.uniform(1.0, 4.0)
-                print(f"  [{r.status_code}] Server error — waiting {wait:.1f}s (attempt {attempt}/{retries})")
+                print(f"  [{r.status_code}] Server error - waiting {wait:.1f}s (attempt {attempt}/{retries})")
                 time.sleep(wait)
                 continue
 
@@ -470,12 +540,12 @@ def _api_get(
             raise
         except requests.exceptions.ConnectionError as e:
             wait = min(30.0, (2 ** (attempt - 1)) * 2.0) + random.uniform(1.0, 3.0)
-            print(f"  [CONN] Connection error attempt {attempt}/{retries}: {e} — waiting {wait:.1f}s")
+            print(f"  [CONN] Connection error attempt {attempt}/{retries}: {e} - waiting {wait:.1f}s")
             last_exc = e
             time.sleep(wait)
         except requests.exceptions.Timeout as e:
             wait = min(30.0, (2 ** (attempt - 1)) * 2.0) + random.uniform(1.0, 3.0)
-            print(f"  [TIMEOUT] Timeout attempt {attempt}/{retries} — waiting {wait:.1f}s")
+            print(f"  [TIMEOUT] Timeout attempt {attempt}/{retries} - waiting {wait:.1f}s")
             last_exc = e
             time.sleep(wait)
         except Exception as e:
@@ -506,7 +576,18 @@ def fetch_projections(
     fail_fast: bool = False,
     prefer_partner: bool = True,
     base_url: str | None = None,
+    include_in_game: bool = True,
 ) -> Tuple[List[dict], List[dict]]:
+    """Fetch one league through the shared Step 1 HTTP client."""
+    from utils.pp_fetch import fetch_projections as _shared_fetch_projections
+
+    return _shared_fetch_projections(
+        str(league_id),
+        per_page=per_page,
+        max_pages=max_pages,
+        include_in_game=include_in_game,
+    )
+
     """
     Fetch all projections + included sideloads from PrizePicks API.
     Paginates until no more data or max_pages reached.
@@ -541,6 +622,7 @@ def fetch_projections(
                 fail_fast=fail_fast_http,
                 prefer_partner=False,
                 base_url=PARTNER_URL,
+                include_in_game=include_in_game,
             )
         except Exception as e:
             print(f"  [WARN] partner-api failed ({e}); falling back to api.prizepicks.com")
@@ -555,7 +637,10 @@ def fetch_projections(
         "single_stat": "true",
         "in_game":     "false",
     }
-    print("  Fetching in_game=false (pregame FG/FT/2PT/3PA) then in_game=true")
+    if include_in_game:
+        print("  Fetching in_game=false (pregame FG/FT/2PT/3PA) then in_game=true")
+    else:
+        print("  Fetching in_game=false (pregame). Skipping in_game=true for a future slate.")
 
     waves = max(1, int(first_page_waves))
     session: Any | None = None
@@ -613,7 +698,7 @@ def fetch_projections(
             all_data.append(obj)
             seen_ids.add(oid)
     all_included.extend(included)
-    print(f"    page 1 → {len(data)} projections")
+    print(f"    page 1 -> {len(data)} projections")
 
     # Check for pagination — some API responses include links.next
     links = payload.get("links") or {}
@@ -646,7 +731,7 @@ def fetch_projections(
                     seen_ids.add(oid)
                     added += 1
             all_included.extend(new_inc)
-            print(f"    page {page} → {len(new_data)} projections ({added} new)")
+            print(f"    page {page} -> {len(new_data)} projections ({added} new)")
             links = payload.get("links") or {}
             if not new_data:
                 break
@@ -683,23 +768,29 @@ def fetch_projections(
                             seen_ids.add(oid)
                             added += 1
                     all_included.extend(new_inc)
-                    print(f"    page {page} retry → {len(new_data)} projections ({added} new)")
+                    print(f"    page {page} retry -> {len(new_data)} projections ({added} new)")
                     links = payload.get("links") or {}
                     if not new_data:
                         break
                     page += 1
                     continue
                 except Exception as retry_e:
-                    print(f"  [WARN] Page {page} retry failed: {retry_e} — stopping pagination")
+                    print(f"  [WARN] Page {page} retry failed: {retry_e} - stopping pagination")
                     break
-            print(f"  [WARN] Page {page} failed: {e} — stopping pagination")
+            print(f"  [WARN] Page {page} failed: {e} - stopping pagination")
             break
         except Exception as e:
-            print(f"  [WARN] Page {page} failed: {e} — stopping pagination")
+            print(f"  [WARN] Page {page} failed: {e} - stopping pagination")
             break
         page += 1
 
-    # Pregame (in_game=false) holds FG/FT/2PT. Always merge live markets after.
+    # Pregame (in_game=false) holds FG/FT/2PT. Live markets are a second request.
+    # A future slate has not started, so that pass adds no rows.
+    if not include_in_game:
+        print("  in_game=true -> SKIPPED (future slate)")
+        if session is not None:
+            session.close()
+        return all_data, all_included
     print("  Supplementing in_game=true (live markets)...")
     try:
         live_params = dict(params)
@@ -727,7 +818,7 @@ def fetch_projections(
                 seen_ids.add(oid)
                 added += 1
         all_included.extend(live_inc)
-        print(f"    in_game=true page 1 → {len(live_data)} projections ({added} new)")
+        print(f"    in_game=true page 1 -> {len(live_data)} projections ({added} new)")
         live_links = live_payload.get("links") or {}
         live_page = 2
         while live_links.get("next") and live_page <= max_pages:
@@ -756,7 +847,7 @@ def fetch_projections(
                     seen_ids.add(oid)
                     added += 1
             all_included.extend(live_inc)
-            print(f"    in_game=true page {live_page} → {len(live_data)} projections ({added} new)")
+            print(f"    in_game=true page {live_page} -> {len(live_data)} projections ({added} new)")
             live_links = live_payload.get("links") or {}
             if not live_data:
                 break
@@ -1010,8 +1101,18 @@ def main() -> None:
                     help="Short HTTP path for pipeline cascade (1 wave, no long 403 stacks).")
     ap.add_argument("--cdp", default="", help="Attach to Chrome DevTools and fetch in-page.")
     ap.add_argument("--playwright", action="store_true", help="Launch Chromium and fetch in-page.")
+    from utils.pp_step1_console import add_shared_args
+
+    add_shared_args(ap)
     args = ap.parse_args()
     _ensure_utf8_stdio()
+    os.environ["PYTHONIOENCODING"] = "utf-8"
+    from utils.pp_fetch import preflight_imports
+    from utils.pp_step1_console import handle_early_exit
+
+    preflight_imports(("utils.allstar_filter", "utils.pp_basketball_markets"))
+    if handle_early_exit(args, board="NBA", output=str(args.output)):
+        return
     if args.append and args.replace:
         ap.error("Use either --append or --replace, not both.")
 
@@ -1024,11 +1125,21 @@ def main() -> None:
         include_preseason=not bool(args.no_preseason),
         league_id=str(args.league_id or "").strip(),
     )
+    slate = str(args.date or "").strip()[:10]
+    today_et = eastern_today_ymd()
+    include_in_game = bool(args.force_in_game) or not (slate and today_et and slate > today_et)
+    fetch_started = time.perf_counter()
+    if len(boards) == 1:
+        _lid, _name = next(iter(boards.items()))
+        board_label = f"{_name} (league_id={_lid})"
+    else:
+        board_label = ",".join(f"{name}({lid})" for lid, name in boards.items()) or "NBA"
     if use_browser:
         via = f"CDP {cdp_url}" if cdp_url else "playwright"
-        print(f"📡 PrizePicks fetch | boards={boards} | in-page ({via})")
+        print(f"[STEP 1] {board_label} | Slate: {slate} | Mode: {via}")
     else:
-        print(f"📡 PrizePicks fetch | boards={boards} | direct API (no browser)")
+        print(f"[STEP 1] {board_label} | Slate: {slate} | Mode: HTTP ({_CURL_IMPERSONATE})")
+    _preflight_nba_imports()
 
     def _write_empty_and_exit() -> None:
         if not (args.append and out_path.is_file()):
@@ -1041,12 +1152,17 @@ def main() -> None:
     raw_dump: Dict[str, Any] = {}
     any_fetch_ok = False
     last_err: Exception | None = None
-    for i, (lid, league_name) in enumerate(boards.items()):
-        if i > 0:
-            time.sleep(max(1.0, float(args.sleep or 2.0)))
-        print(f"  --- board {league_name} league_id={lid} ---")
-        try:
-            if use_browser:
+    from utils.pp_fetch import Fetch403, FetchTimeout, fetch_boards_http_then_cdp
+
+    if use_browser:
+        board_items = list(boards.items())
+        for i, (lid, league_name) in enumerate(board_items):
+            if i > 0:
+                from utils.pp_fetch import board_gap
+
+                board_gap()
+            print(f"  --- board {league_name} league_id={lid} ---")
+            try:
                 from utils.prizepicks_cdp import session_fetch_projections
 
                 data, included, _st = session_fetch_projections(
@@ -1055,38 +1171,56 @@ def main() -> None:
                     playwright=bool(args.playwright) and not cdp_url,
                     per_page=int(args.per_page),
                     max_pages=int(args.max_pages),
+                    include_in_game=include_in_game,
                 )
-            else:
-                ff = bool(args.fail_fast)
-                data, included = fetch_projections(
-                    league_id=str(lid),
-                    per_page=args.per_page,
-                    max_pages=min(args.max_pages, 4) if ff else args.max_pages,
-                    retries=min(2, args.retries) if ff else args.retries,
-                    forbid_cooldown_threshold=99 if ff else max(1, int(args.max_cooldowns)),
-                    forbid_cooldown_seconds=12.0 if ff else max(15.0, float(args.cooldown_seconds)),
-                    forbid_cooldown_jitter=(2.0, 6.0) if ff else (max(1.0, float(args.jitter_seconds) * 0.8), max(2.0, float(args.jitter_seconds) * 2.2)),
-                    forbid_max_cooldown_windows=0 if ff else max(1, int(args.max_cooldowns)),
-                    first_page_waves=1 if ff else 3,
-                    fail_fast=ff,
-                )
-            any_fetch_ok = True
-        except Exception as e:
-            last_err = e
-            print(f"  [WARN] {league_name} fetch failed ({e})")
-            continue
-        print(f"  {league_name}: {len(data)} projections")
-        if args.raw_json:
-            raw_dump[str(lid)] = {"league": league_name, "data": data, "included": included}
-        all_rows.extend(
-            build_rows(data, included, league=league_name, league_id=str(lid))
-        )
+                any_fetch_ok = True
+            except Exception as e:
+                last_err = e
+                print(f"  [WARN] {league_name} fetch failed ({e})")
+                continue
+            print(f"  {league_name}: {len(data)} projections")
+            if args.raw_json:
+                raw_dump[str(lid)] = {"league": league_name, "data": data, "included": included}
+            all_rows.extend(
+                build_rows(data, included, league=league_name, league_id=str(lid))
+            )
+    else:
+        ff = bool(args.fail_fast)
+        try:
+            pulls = fetch_boards_http_then_cdp(
+                [(str(lid), str(name)) for lid, name in boards.items()],
+                include_in_game=include_in_game,
+                per_page=int(args.per_page),
+                max_pages=min(args.max_pages, 4) if ff else int(args.max_pages),
+                cdp_url=cdp_url,
+            )
+        except Fetch403 as e:
+            print(f"[FAIL] Fetch failed: {e}")
+            _write_empty_and_exit()
+        except FetchTimeout as e:
+            print(f"[FAIL] Fetch failed: {e}")
+            sys.exit(1)
+        for pull in pulls:
+            data = list(pull.get("data") or [])
+            included = list(pull.get("included") or [])
+            league_name = str(pull.get("name") or "")
+            lid = str(pull.get("league_id") or "")
+            if pull.get("status") == "OFF":
+                continue
+            if data or pull.get("status") in {"OK", "EMPTY", "CDP"}:
+                any_fetch_ok = True
+            print(f"  {league_name}: {len(data)} projections")
+            if args.raw_json:
+                raw_dump[lid] = {"league": league_name, "data": data, "included": included}
+            all_rows.extend(
+                build_rows(data, included, league=league_name, league_id=lid)
+            )
 
     if not all_rows:
         if last_err is not None and not any_fetch_ok:
-            print(f"❌ Fetch failed: {last_err}")
+            print(f"[FAIL] Fetch failed: {last_err}")
         else:
-            print("❌ No projections returned from API.")
+            print("[FAIL] No projections returned from API.")
         _write_empty_and_exit()
 
     # Optional raw JSON dump
@@ -1094,7 +1228,7 @@ def main() -> None:
         try:
             with open(args.raw_json, "w", encoding="utf-8") as f:
                 json.dump(raw_dump, f, ensure_ascii=False)
-            print(f"🧾 Raw JSON saved → {args.raw_json}")
+            print(f"  Raw JSON saved -> {args.raw_json}")
         except Exception as e:
             print(f"  [WARN] raw_json write failed: {e}")
 
@@ -1109,7 +1243,7 @@ def main() -> None:
     before = len(df)
     df = df.drop_duplicates(subset=["projection_id"], keep="first").reset_index(drop=True)
     if before != len(df):
-        print(f"  Deduped: {before} → {len(df)} rows")
+        print(f"  Deduped: {before} -> {len(df)} rows")
 
     pull_ts = now_et_iso()
     df = stamp_fetched_at(df, when=pull_ts, overwrite=True)
@@ -1122,14 +1256,8 @@ def main() -> None:
     n_rows  = len(df)
     n_teams = df["team"].astype(str).replace("", pd.NA).dropna().nunique()
 
-    print(f"\n✅ Fetched {n_rows} props across {n_teams} teams")
-    print(f"   Pick types : {df['pick_type'].value_counts().to_dict()}")
-    print(f"   Prop types : {df['prop_type'].nunique()} unique")
-    if "league" in df.columns:
-        print(f"   Leagues    : {df['league'].astype(str).str.upper().value_counts().to_dict()}")
-
     if not _board_size_ok(df, args.min_rows, args.min_teams):
-        print(f"\n⛔ BOARD_TOO_SMALL — got {n_rows} rows / {n_teams} teams")
+        print(f"\n[BOARD_TOO_SMALL] got {n_rows} rows / {n_teams} teams")
         print(f"   Required: min_rows={args.min_rows}, min_teams={args.min_teams}")
         if args.append and out_path.is_file():
             print("   (--append: left existing output file unchanged; pipeline should halt.)")
@@ -1170,7 +1298,7 @@ def main() -> None:
             combined = collapse_append_projection_ids(combined)
             df = combined
             print(
-                f"\n[step1 append] {len(existing)} existing + {n_fetched} new → {len(df)} "
+                f"\n[step1 append] {len(existing)} existing + {n_fetched} new -> {len(df)} "
                 f"after dedup (subset={dedup_cols}, projection_id keep=last)"
             )
         except Exception as e:
@@ -1196,13 +1324,13 @@ def main() -> None:
             n_kept = len(kept)
             df = pd.concat([df, kept], ignore_index=True)
             print(
-                f"\n📎 Merged with existing file: +{n_kept} prior-only projection_id rows "
-                f"(not in this fetch) → {len(df)} total rows. Use --replace for fetch-only."
+                f"\n[merge] +{n_kept} prior-only projection_id rows "
+                f"(not in this fetch) -> {len(df)} total rows. Use --replace for fetch-only."
             )
         except Exception as e:
             print(f"\n  [WARN] merge with existing file skipped: {e}")
     elif out_path.is_file() and args.replace:
-        print("\n📄 --replace: writing this fetch only (no merge with prior file).")
+        print("\n[replace] writing this fetch only (no merge with prior file).")
 
     # ── Date alignment (folder date vs game date) ───────────────────────────
     fetched_rows = len(df)
@@ -1226,16 +1354,10 @@ def main() -> None:
     board_dates = sorted(
         {d for d in filtered_df.get("game_date", pd.Series([], dtype=object)).astype(str).tolist() if d and d != "nan"}
     )
-    print(
-        f"[INFO] NBA step1 fetched={fetched_rows} rows; date_filter={args.date} ({args.tz}); "
-        f"survived={len(filtered_df)}"
-    )
     if board_dates_all and not board_dates:
-        print(f"[INFO] NBA step1 board game_dates (unfiltered)={board_dates_all}")
-    if board_dates:
-        print(f"[INFO] NBA step1 filtered_game_dates={board_dates}")
+        print(f"  [WARN] date filter dropped every row; board dates={board_dates_all}")
     if fallback_date:
-        print(f"[WARNING] NBA step1 allow-nearest-future: skipping date filter")
+        print("[WARN] NBA step1 allow-nearest-future: skipping date filter")
 
     df = filtered_df
     df, n_allstar = drop_allstar_props(df, sport="NBA")
@@ -1268,7 +1390,7 @@ def main() -> None:
 
             report_unmapped_props(df["prop_type"], sport=sport_tag, fail_gated=True)
     except RuntimeError as _cov_exc:
-        print(f"❌ {_cov_exc}")
+        print(f"[FAIL] {_cov_exc}")
         raise SystemExit(2) from _cov_exc
     except Exception as _sc_exc:
         print(f"  [WARN] category reconcile / shooting coverage skipped: {_sc_exc}")
@@ -1288,21 +1410,24 @@ def main() -> None:
     # Do not treat that early Standard-only face as the Week-1 odds_type hole.
     _assert_sport = _hoops_sport_for_assert(args.league_id, fallback="NBA")
     _period_std_ok = _assert_sport.upper() in {"NBA1H", "NBA1Q", "WNBA1H", "WNBA1Q"}
-    assert_pick_type_persisted(
+    disk_check = assert_pick_type_persisted(
         args.output,
         sport=_assert_sport,
         allow_standard_only=_period_std_ok,
+        quiet=True,
     )
+    archive_counts: dict = {}
     try:
         _root = Path(__file__).resolve().parents[3]
         if str(_root) not in sys.path:
             sys.path.insert(0, str(_root))
         from scripts.line_history_archive import try_archive_lines
 
-        try_archive_lines(df, sport=_assert_sport, only_fetched_at=pull_ts)
+        archive_counts = try_archive_lines(
+            df, sport=_assert_sport, only_fetched_at=pull_ts, quiet=True
+        ) or {}
     except Exception as _arch_exc:
         print(f"  [WARN] line_history archive skipped: {_arch_exc}")
-    print(f"\n✅ Saved → {args.output}")
 
     # Optional history snapshot
     if args.history:
@@ -1310,11 +1435,72 @@ def main() -> None:
             ts        = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S_utc")
             hist_path = args.history.replace("{ts}", ts)
             df.to_csv(hist_path, index=False, encoding="utf-8-sig")
-            print(f"   History → {hist_path}")
+            print(f"   History -> {hist_path}")
         except Exception as e:
             print(f"  [WARN] History write failed: {e}")
 
-    print("\n✅ BOARD_OK")
+    disk_counts = (disk_check or {}).get("counts") or {}
+    disk_n = int((disk_check or {}).get("n") or len(df))
+    std_n = int(disk_counts.get("Standard") or 0)
+    gob_n = int(disk_counts.get("Goblin") or 0)
+    dem_n = int(disk_counts.get("Demon") or 0)
+    blank_n = int(disk_counts.get("blank") or 0)
+    def _pct(part: int) -> str:
+        return f"{(100.0 * part / disk_n):.1f}%" if disk_n else "0.0%"
+    elapsed = time.perf_counter() - fetch_started
+    teams_n = df["team"].astype(str).replace("", pd.NA).dropna().nunique()
+    prop_n = df["prop_type"].nunique() if "prop_type" in df.columns else 0
+    date_ok = 0
+    if "game_date" in df.columns:
+        date_ok = int(df["game_date"].astype(str).str[:10].eq(slate).sum())
+    appeared = int(archive_counts.get("appeared") or 0)
+    disappeared = int(archive_counts.get("disappeared") or 0)
+    sport_name = _assert_sport
+    print("-" * 72)
+    if include_in_game:
+        print(f"  Fetch      in_game=false then in_game=true  ({fetched_rows} raw)")
+    else:
+        print(f"  Fetch      in_game=false  ({fetched_rows} raw)")
+        print(f"             in_game=true -> SKIPPED (future slate {slate})")
+    print(f"  Filter     {len(df)} kept / {fetched_rows} raw  ({teams_n} teams, {prop_n} prop types)")
+    print(
+        f"  Mix        Std {std_n} ({_pct(std_n)}) | Gob {gob_n} ({_pct(gob_n)}) | "
+        f"Dem {dem_n} ({_pct(dem_n)}) | Blank {blank_n}   [on-disk re-read]"
+    )
+    if archive_counts:
+        print(f"  Delta      +{appeared} appeared | -{disappeared} disappeared")
+    else:
+        print("  Delta      archive skipped")
+    print(f"  Date chk   {date_ok}/{len(df)} on {slate}")
+    print(f"  Output     {args.output} ({elapsed:.2f}s total)")
+    print("-" * 72)
+    print(f"  {sport_name:<8} rows={len(df)}  Std={std_n}  Gob={gob_n}  Dem={dem_n}  {elapsed:.2f}s  OK")
+    from utils.pp_step1_console import emit_board_success
+
+    emit_board_success(
+        df,
+        sport=sport_name,
+        board=sport_name,
+        league_id=str(args.league_id or ""),
+        output=str(args.output),
+        slate=slate,
+        raw_rows=int(fetched_rows),
+        seconds=elapsed,
+        line_counts=archive_counts,
+    )
+    print(f"[BOARD_OK] ROWS={len(df)} EXIT=0")
+    _write_fetch_summary(
+        slate=slate,
+        sport=sport_name,
+        rows=len(df),
+        std=std_n,
+        gob=gob_n,
+        dem=dem_n,
+        blank=blank_n,
+        seconds=elapsed,
+        status="ok",
+        output=str(args.output),
+    )
 
 
 if __name__ == "__main__":

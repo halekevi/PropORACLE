@@ -76,6 +76,7 @@ def assert_pick_type_persisted(
     allow_standard_only: bool = False,
     min_goblin_share: float = 0.05,
     quiet_when_empty: bool = True,
+    quiet: bool = False,
 ) -> dict[str, Any]:
     """Re-read the step1 CSV and refuse to continue when the face was not stored."""
     tag = f"[{str(sport or '').upper()} step1]"
@@ -107,11 +108,12 @@ def assert_pick_type_persisted(
         )
         return {"ok": False, "n": n, "reason": "all_blank", "counts": counts}
     shares = {k: (100.0 * v / n) for k, v in counts.items()}
-    print(
-        f"{tag} pick_type ON DISK (re-read): {counts} "
-        f"({shares['Standard']:.1f}%S / {shares['Goblin']:.1f}%G / {shares['Demon']:.1f}%D"
-        f"{f' / {shares['blank']:.1f}% blank' if counts['blank'] else ''}) -> {path}"
-    )
+    if not quiet:
+        print(
+            f"{tag} pick_type ON DISK (re-read): {counts} "
+            f"({shares['Standard']:.1f}%S / {shares['Goblin']:.1f}%G / {shares['Demon']:.1f}%D"
+            f"{f' / {shares['blank']:.1f}% blank' if counts['blank'] else ''}) -> {path}"
+        )
     std_only_ok = allow_standard_only or str(sport or "").upper() in STANDARD_ONLY_OK
     mixed_expected = n >= int(min_rows_for_mixed) and not std_only_ok
     if mixed_expected and counts["Goblin"] == 0 and counts["Demon"] == 0:

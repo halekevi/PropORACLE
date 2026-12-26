@@ -508,6 +508,7 @@ def fetch_projections_inpage(
     per_page: int = 250,
     request_timeout_ms: int = 25_000,
     max_pages: int = 20,
+    include_in_game: bool = True,
 ) -> tuple[list[dict], list[dict], int, str]:
     """In-page fetch for one league_id. Returns (data, included, status, url).
 
@@ -538,7 +539,7 @@ def fetch_projections_inpage(
         pass
     try:
         payload = page.evaluate(
-            """async ({ leagueId, perPage, timeoutMs, maxPages, pageGapMinMs, pageGapMaxMs }) => {
+            """async ({ leagueId, perPage, timeoutMs, maxPages, pageGapMinMs, pageGapMaxMs, includeInGame }) => {
                 const hdrs = () => ({
                     "accept": "application/json, text/plain, */*",
                     "accept-language": (navigator.languages && navigator.languages.length)
@@ -580,7 +581,7 @@ def fetch_projections_inpage(
                 let lastUrl = '';
                 let requestCount = 0;
                 // Pregame first: FG Made/Attempted, FT, 2PT live on in_game=false.
-                const flags = ["false", "true"];
+                const flags = includeInGame ? ["false", "true"] : ["false"];
                 for (const inGame of flags) {
                     for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
                         if (requestCount > 0) {
@@ -623,6 +624,7 @@ def fetch_projections_inpage(
                 "maxPages": int(max_pages),
                 "pageGapMinMs": int(page_gap_min_ms),
                 "pageGapMaxMs": int(page_gap_max_ms),
+                "includeInGame": bool(include_in_game),
             },
         )
     except Exception as exc:
@@ -874,6 +876,7 @@ def session_fetch_projections(
     attach_timeout_ms: int = 30_000,
     request_timeout_ms: int = 25_000,
     max_pages: int = 20,
+    include_in_game: bool = True,
 ) -> tuple[list[dict], list[dict], int]:
     """Fetch one league via warmed CDP Chrome, or a launched Playwright Chromium.
 
@@ -967,6 +970,7 @@ def session_fetch_projections(
             per_page=per_page,
             request_timeout_ms=request_timeout_ms,
             max_pages=max_pages,
+            include_in_game=include_in_game,
         )
         if status in (403, 401, 429):
             mark_datadome_cooldown(minutes=240)

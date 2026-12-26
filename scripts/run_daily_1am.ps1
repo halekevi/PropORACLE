@@ -114,7 +114,7 @@ $env:PROPORACLE_BET_WINDOW = "1AM"
 if (-not "$($env:PROPORACLE_LATE_SPORT_REBUILD)".Trim()) {
     $env:PROPORACLE_LATE_SPORT_REBUILD = "TENNIS,NBA,NHL,SOCCER,CBB,WCBB,CFB,NFL,MLB"
 }
-# Soft-pull overnight gaps only (skip fresh 9PM boards; stop on first 403).
+# Soft-pull overnight windows still fetch boards already on disk; stop on first 403.
 $softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
 if (Test-Path -LiteralPath $softPull) {
     . $softPull

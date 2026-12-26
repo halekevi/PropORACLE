@@ -251,6 +251,7 @@ def attach_standard_line_and_deviation(
     backfill_goblin: bool = True,
     preserve_existing_standard_line: bool = True,
     normalize_pick_type: bool = True,
+    reclassify_discounts: bool = True,
 ) -> pd.DataFrame:
     """
     Sibling Standard lookup, deviation_level rank, and Goblin offset backfill.
@@ -287,26 +288,37 @@ def attach_standard_line_and_deviation(
     out["_line_num"] = line_num
 
     # Reclassify discount Standards before sibling max lookup.
-    out, n_fix = reclassify_mislabeled_discount_standards(
-        out,
-        player_col=player_col,
-        prop_norm_col=prop_norm_col,
-        line_col=line_col,
-        pick_type_col=pick_type_col,
-    )
-    if n_fix:
-        print(f"  Reclassified {n_fix} mislabeled Standard discount line(s) → Goblin")
+    if reclassify_discounts:
+        out, n_fix = reclassify_mislabeled_discount_standards(
+            out,
+            player_col=player_col,
+            prop_norm_col=prop_norm_col,
+            line_col=line_col,
+            pick_type_col=pick_type_col,
+        )
+        if n_fix:
+            print(f"  Reclassified {n_fix} mislabeled Standard discount line(s) -> Goblin")
     line_num = pd.to_numeric(out[line_col], errors="coerce")
     out["_line_num"] = line_num
 
+    # Key the Standard sibling by player + prop + game. A family key would let
+    # NFL1Q / NBA1H lines answer a full-game Goblin, and a player-only key can
+    # attach the wrong game when the same player is on two boards.
+    game_col = next((c for c in ("game_id", "pp_game_id") if c in out.columns), "")
+    key_cols = [player_col, prop_norm_col]
+    if game_col:
+        out["_game_key"] = out[game_col].astype(str).str.strip()
+        key_cols.append("_game_key")
     std_df = out[(out[pick_type_col] == "Standard") & line_num.notna()]
     # Max Standard sibling = true PP baseline (not arbitrary .first()).
-    std_lookup = std_df.groupby([player_col, prop_norm_col], dropna=False)["_line_num"].max().to_dict()
-
-    sibling_std = out.apply(
-        lambda r: std_lookup.get((r[player_col], r[prop_norm_col])), axis=1
+    std_lookup = std_df.groupby(key_cols, dropna=False)["_line_num"].max()
+    sibling_std = pd.Series(
+        [std_lookup.get(tuple(out.at[i, c] for c in key_cols), pd.NA) for i in out.index],
+        index=out.index,
     )
     sibling_std = pd.to_numeric(sibling_std, errors="coerce")
+    if game_col:
+        out.drop(columns=["_game_key"], inplace=True, errors="ignore")
 
     if "standard_line" in out.columns and preserve_existing_standard_line:
         existing = pd.to_numeric(out["standard_line"], errors="coerce")

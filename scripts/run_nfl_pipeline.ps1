@@ -65,13 +65,29 @@ function Run-Step {
     Push-Location $Dir
     try {
         $argArray = @($ArgList | Where-Object { $_ -ne $null -and "$_" -ne "" })
-        if ($argArray.Count -gt 0) {
-            $output = & py -3.14 $Script @argArray 2>&1
-        } else {
-            $output = & py -3.14 $Script 2>&1
+        $timeoutSec = 5400
+        $rawTimeout = "$($env:PROPORACLE_SPORT_STEP_TIMEOUT_SEC)".Trim()
+        if ($rawTimeout -match '^\d+$') { $timeoutSec = [int]$rawTimeout }
+        $psi = New-Object System.Diagnostics.ProcessStartInfo
+        $psi.FileName = "py"
+        $psi.Arguments = (@("-3.14", $Script) + $argArray | ForEach-Object {
+            $tok = "$_"
+            if ($tok -match '[\s"]') { '"' + ($tok -replace '"', '\"') + '"' } else { $tok }
+        }) -join " "
+        $psi.WorkingDirectory = $Dir
+        $psi.UseShellExecute = $false
+        $psi.RedirectStandardOutput = $false
+        $psi.RedirectStandardError = $false
+        $psi.CreateNoWindow = $true
+        $proc = New-Object System.Diagnostics.Process
+        $proc.StartInfo = $psi
+        [void]$proc.Start()
+        if (-not $proc.WaitForExit($timeoutSec * 1000)) {
+            try { $proc.Kill() } catch { }
+            Write-Host "      TIMEOUT after ${timeoutSec}s -- killed stalled step" -ForegroundColor Red
+            return $false
         }
-        $exit = $LASTEXITCODE
-        $output | ForEach-Object { Write-Host "      | $_" -ForegroundColor DarkGray }
+        $exit = [int]$proc.ExitCode
         if ($exit -ne 0) {
             Write-Host "      FAILED (exit $exit)" -ForegroundColor Red
             return $false
@@ -164,7 +180,7 @@ if ($ok -and (Test-Path -LiteralPath $s1)) {
 }
 
 if ($ok) {
-    $ok = Run-Step "NFL Step 2 - Clean Props" $NFLDir ".\scripts\step2_clean_props.py" --input $s1 --output $s2
+    $ok = Run-Step "NFL Step 2 - Clean Props" $NFLDir ".\scripts\step2_clean_props.py" --input $s1 --output $s2 --date $Date --horizon-days 7
 }
 if ($ok) {
     $ok = Run-Step "NFL Refresh Rankings" $Root ".\scripts\refresh_rankings.py" --sport nfl

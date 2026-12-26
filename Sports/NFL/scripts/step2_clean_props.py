@@ -98,6 +98,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", default="data/outputs/step1_pp_props_today.csv")
     ap.add_argument("--output", default="data/outputs/step2_clean_props.csv")
+    ap.add_argument("--date", default="", help="Slate date YYYY-MM-DD. Drops tips before this date.")
+    ap.add_argument("--horizon-days", type=int, default=7, help="Keep slate date through this many days ahead.")
     args = ap.parse_args()
 
     in_path = Path(args.input)
@@ -144,6 +146,58 @@ def main() -> None:
     ]
     df = fill_opp_team_from_game(df)
     df = mark_football_unsupported_props(df, prop_col="prop_type_normalized")
+
+    # Light junk + slate filter. The Step 5 Bouncer stays put: it runs after
+    # ESPN team ids exist. This pass only drops rows that cannot be scored.
+    name_col = "player_name" if "player_name" in df.columns else ("player" if "player" in df.columns else "")
+    before = len(df)
+    junk = pd.Series(False, index=df.index)
+    if name_col:
+        junk = junk | df[name_col].fillna("").astype(str).str.strip().isin(["", "nan", "None"])
+    if "team" in df.columns:
+        junk = junk | df["team"].fillna("").astype(str).str.strip().isin(["", "nan", "None"])
+    line_num = pd.to_numeric(df["line"] if "line" in df.columns else df.get("line_score"), errors="coerce")
+    junk = junk | line_num.isna() | (line_num < 0)
+    n_junk = int(junk.sum())
+    if n_junk:
+        df = df.loc[~junk].reset_index(drop=True)
+    n_off = 0
+    slate = str(args.date or "").strip()[:10]
+    if slate and "game_date" in df.columns:
+        gd = df["game_date"].astype(str).str[:10]
+        try:
+            end = (pd.Timestamp(slate) + pd.Timedelta(days=max(0, int(args.horizon_days)))).strftime("%Y-%m-%d")
+        except Exception:
+            end = slate
+        off = gd.ne("") & gd.ne("nan") & ((gd < slate) | (gd > end))
+        n_off = int(off.sum())
+        if n_off:
+            df = df.loc[~off].reset_index(drop=True)
+    print(
+        f"[NFL step2] drops junk={n_junk} off_slate={n_off} "
+        f"kept={len(df)}/{before} window={slate or '-'}..+{int(args.horizon_days)}d"
+    )
+
+    from utils.pick_line_standard import (
+        attach_standard_line_and_deviation,
+        log_goblin_standard_line_fill,
+    )
+
+    # PrizePicks leaves standard_line blank on Goblin/Demon rows. Copy the
+    # same-game Standard sibling. Do not invent a yardage offset.
+    df = attach_standard_line_and_deviation(
+        df,
+        sport="nfl",
+        player_col=name_col or "player_name",
+        prop_norm_col="prop_type_normalized",
+        line_col="line" if "line" in df.columns else "line_score",
+        pick_type_col="pick_type",
+        backfill_goblin=False,
+        preserve_existing_standard_line=True,
+        normalize_pick_type=True,
+        reclassify_discounts=False,
+    )
+    log_goblin_standard_line_fill(df, tag="[NFL step2]")
     n_unsup = int(pd.to_numeric(df["unsupported_prop"], errors="coerce").fillna(0).sum())
     if n_unsup:
         print(f"[NFL step2] unsupported_prop={n_unsup} (period/first-N; no box L5)")

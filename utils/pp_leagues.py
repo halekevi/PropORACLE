@@ -58,3 +58,68 @@ def sport_for_league_id(league_id: object) -> str:
 
 def league_id_for_sport(sport: object) -> str:
     return SPORT_TO_LEAGUE.get(str(sport or "").strip().upper(), "")
+
+
+# Restored from the fuller board list so graded-sport imports keep working.
+# WATCH_LEAGUES above stays the fetch/watch map used by board-drop checks.
+import re as _re
+from dataclasses import dataclass as _dataclass
+
+_PERIOD_PREFIX = _re.compile(
+    r"^(?:1H|2H|1Q|2Q|3Q|4Q|1P|2P|3P)\s+",
+    _re.IGNORECASE,
+)
+_PERIOD_SUFFIX = _re.compile(
+    r"^(?P<family>.+?)(?P<period>1H|2H|1Q|2Q|3Q|4Q|1P|2P|3P)$",
+    _re.IGNORECASE,
+)
+_SOCCER_NAMED = frozenset({
+    "EPL", "MLS", "UCL", "LALIGA", "BUNDESLIGA", "SERIEA", "LIGUE1", "LIGAMX",
+    "WORLDCUP", "WORLDCUPTRNY", "EUROCUP",
+})
+
+
+@_dataclass(frozen=True)
+class League:
+    league_id: str
+    sport: str
+    cleanup: str = "card"
+
+
+def league_for(league_id: str) -> League | None:
+    lid = str(league_id or "").strip()
+    sport = WATCH_LEAGUES.get(lid, "")
+    if not sport:
+        return None
+    cleanup = "period" if sport in PERIOD_BOARDS or _PERIOD_SUFFIX.match(sport) else "card"
+    return League(lid, sport, cleanup)
+
+
+def sport_for(league_id: str) -> str:
+    row = league_for(league_id)
+    return row.sport if row else ""
+
+
+def board_for_name(name: object) -> League | None:
+    key = str(name or "").strip().upper().replace(" ", "").replace("_", "")
+    if not key:
+        return None
+    folded = _re.sub(r"[^A-Z0-9]", "", str(name or "").upper())
+    for lid, sport in WATCH_LEAGUES.items():
+        if sport == key or sport == folded:
+            return league_for(lid)
+    return None
+
+
+def period_and_family(board: object) -> tuple[str, str]:
+    raw = str(board or "").strip()
+    if not raw:
+        return "Full", ""
+    if raw.isdigit():
+        row = league_for(raw)
+        raw = row.sport if row else raw
+    tag = _re.sub(r"[^A-Za-z0-9]", "", raw).upper()
+    match = _PERIOD_SUFFIX.match(tag)
+    if match:
+        return match.group("period").upper(), match.group("family").upper()
+    return "Full", tag

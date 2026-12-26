@@ -267,7 +267,17 @@ def fetch_cbb_projections(
     game_mode: str,
     sleep_s: float,
     max_pages: Optional[int] = None,
+    include_in_game: bool = True,
 ) -> pd.DataFrame:
+    from utils.pp_fetch import fetch_projections as _shared_fetch_projections
+
+    data, included = _shared_fetch_projections(
+        str(league_id),
+        per_page=per_page,
+        max_pages=int(max_pages or 20),
+        include_in_game=include_in_game,
+    )
+    return pd.DataFrame(rows_from_api_payload(data or [], included or [], int(league_id)))
     session = requests.Session()
     session.headers.update(PP_HEADERS)
 
@@ -509,7 +519,16 @@ def main():
     ap.add_argument("--fail-fast", "--fail-fast-403", action="store_true", dest="fail_fast")
     ap.add_argument("--cdp", default="", help="Chrome DevTools URL for in-page fetch.")
     ap.add_argument("--playwright", action="store_true", help="Launch Chromium and fetch in-page.")
+    ap.add_argument("--date", default="", help="Slate date YYYY-MM-DD. Future slates skip in_game=true.")
+    from utils.pp_step1_console import add_shared_args, handle_early_exit
+
+    add_shared_args(ap)
     args = ap.parse_args()
+    from utils.pp_fetch import preflight_imports
+
+    preflight_imports()
+    if handle_early_exit(args, board="CBB", output=str(args.out)):
+        return 0
 
     single_stat = args.single_stat and not args.include_combos
     cdp_url = str(args.cdp or "").strip()
@@ -523,7 +542,7 @@ def main():
     if use_browser:
         via = f"CDP {cdp_url}" if cdp_url else "playwright"
         print(
-            f"📡 Fetching PrizePicks | league_id={args.league_id} | per_page={args.per_page} "
+            f"Fetching PrizePicks | league_id={args.league_id} | per_page={args.per_page} "
             f"| in-page ({via})"
         )
         from utils.prizepicks_cdp import session_fetch_projections
@@ -538,20 +557,31 @@ def main():
         df = pd.DataFrame(rows_from_api_payload(data or [], included or [], int(args.league_id)))
     else:
         print(
-            f"📡 Fetching PrizePicks | league_id={args.league_id} | per_page={args.per_page} "
+            f"Fetching PrizePicks | league_id={args.league_id} | per_page={args.per_page} "
             f"| single_stat={single_stat}"
         )
-        df = fetch_cbb_projections(
-            league_id=args.league_id,
-            per_page=args.per_page,
-            single_stat=single_stat,
-            game_mode=args.game_mode,
-            sleep_s=args.sleep,
-            max_pages=max_pages,
+        from utils.pp_fetch import Fetch403, FetchTimeout, fetch_boards_http_then_cdp, include_in_game_for_slate
+
+        include_in_game = include_in_game_for_slate(
+            str(args.date or ""), force=bool(getattr(args, "force_in_game", False))
+        )
+        try:
+            pulls = fetch_boards_http_then_cdp(
+                [(str(args.league_id), "WCBB" if int(args.league_id) == 176 else "CBB")],
+                include_in_game=include_in_game,
+                per_page=int(args.per_page),
+                max_pages=int(max_pages or 20),
+            )
+        except (Fetch403, FetchTimeout) as exc:
+            print(f"[CBB] fetch failed ({exc})")
+            return 1
+        pull = pulls[0] if pulls else {}
+        df = pd.DataFrame(
+            rows_from_api_payload(pull.get("data") or [], pull.get("included") or [], int(args.league_id))
         )
 
     if df.empty:
-        print("❌ No projections fetched.")
+        print("No projections fetched.")
         log_pipeline_health(
             "cbb.step1_pp_cbb_scraper",
             "no_projections",
@@ -570,7 +600,7 @@ def main():
             extra={"missing": missing, "cols": list(df.columns)},
             start=Path(__file__),
         )
-        print(f"❌ Missing required columns: {missing}")
+        print(f"Missing required columns: {missing}")
         return
 
     before = len(df)
@@ -583,7 +613,7 @@ def main():
     # Opp team can be blank early in day; allow, but log proportion
     bounced = before - len(df)
     if bounced:
-        print(f"  🧹 Bouncer: removed {bounced} junk rows")
+        print(f"  Bouncer: removed {bounced} junk rows")
         log_pipeline_health(
             "cbb.step1_pp_cbb_scraper",
             "bouncer_removed_rows",
@@ -599,11 +629,24 @@ def main():
     sport_tag = "WCBB" if int(args.league_id) == 176 else "CBB"
     assert_pick_type_persisted(args.out, sport=sport_tag)
     try_archive_lines(df, sport=sport_tag, only_fetched_at=pull_ts)
-    print(f"✅ Saved CSV → {args.out} | rows={len(df)} | unique proj_id={df['proj_id'].nunique()}")
+    print(f"Saved CSV -> {args.out} | rows={len(df)} | unique proj_id={df['proj_id'].nunique()}")
+    from utils.pp_step1_console import emit_board_success
+
+    emit_board_success(
+        df,
+        sport=sport_tag,
+        board=sport_tag,
+        league_id=str(args.league_id),
+        output=str(args.out),
+        slate=str(args.date or "")[:10],
+        raw_rows=len(df),
+        seconds=0.0,
+    )
+    print(f"[BOARD_OK] ROWS={len(df)} EXIT=0")
 
     if "pp_opp_team" in df.columns:
         filled = int((df["pp_opp_team"].astype(str).str.strip() != "").sum())
-        print(f"🆚 pp_opp_team filled: {filled}/{len(df)}")
+        print(f"pp_opp_team filled: {filled}/{len(df)}")
         if len(df):
             blank = len(df) - filled
             if blank:
@@ -616,7 +659,7 @@ def main():
 
     if args.out_json:
         df.to_json(args.out_json, orient="records", indent=2)
-        print(f"✅ Saved JSON → {args.out_json}")
+        print(f"Saved JSON -> {args.out_json}")
 
 
 if __name__ == "__main__":
@@ -629,4 +672,4 @@ if __name__ == "__main__":
             extra={"error": f"{type(e).__name__}: {e}"},
             start=Path(__file__),
         )
-        print(f"❌ CBB step1 failed (logged). {type(e).__name__}: {e}")
+        print(f"CBB step1 failed (logged). {type(e).__name__}: {e}")

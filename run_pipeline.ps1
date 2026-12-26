@@ -119,11 +119,18 @@ param(
     # run_daily sets this after sequential -NBAOnly already built nba1h/nba1q (avoids ~9 min duplicate step4).
     # Prefer the switch over env alone -- child pwsh always sees -File args; env can be missed if the
     # skip gate was only local WIP (Dec 9 9PM still double-ran period boards).
-    [switch]$SkipNbaPeriod
+    [switch]$SkipNbaPeriod,
+    # Print the fetch/score/publish plan and exit. No PrizePicks calls.
+    [switch]$DryRun,
+    [switch]$WhatIf
 )
 
 $ErrorActionPreference = "Continue"
 $script:CombinedRanThisSession = $false
+$bootRoot = $PSScriptRoot
+if ((Split-Path -Leaf $bootRoot) -eq "scripts") { $bootRoot = Split-Path -Parent $bootRoot }
+Set-Location -LiteralPath $bootRoot
+Write-Host ("  [boot] cwd={0}" -f (Get-Location).Path)
 
 # Parallel step1 stagger: avoid all sports hitting PrizePicks at once.
 # Default 3-5 minutes (was 20s -- too bursty for DataDome when many sports launch).
@@ -278,6 +285,7 @@ if (-not $Date) {
         Write-Host "  [Date] Using specified date: $Date" -ForegroundColor Cyan
     } else {
         Write-Host "  [Date] ERROR: Invalid date format '$Date'. Use: 2026-03-12" -ForegroundColor Red
+        $script:PipelineFailed = $true
         exit 1
     }
 }
@@ -392,6 +400,32 @@ $env:PROPORACLE_REPO = $Root
 if (-not "$($env:PROPORACLE_RUN_ID)".Trim()) {
     $env:PROPORACLE_RUN_ID = (Get-Date).ToString("yyyyMMdd-HHmmss")
 }
+Set-Location -LiteralPath $Root
+$pyBoot = & py -3.14 -c "import sys; print(sys.executable); print(sys.version.split()[0])"
+if ($LASTEXITCODE -ne 0 -or -not $pyBoot) {
+    Write-Host "  [boot] Python 3.14 not available" -ForegroundColor Red
+    exit 2
+}
+Write-Host ("  [boot] python={0} version={1}" -f $pyBoot[0], $pyBoot[1]) -ForegroundColor DarkGray
+& py -3.14 -c "from utils.pp_fetch import preflight_imports; preflight_imports()"
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "  [boot] preflight import failed -- missing utils module" -ForegroundColor Red
+    exit 2
+}
+$lockPath = Join-Path $Root "data\cache\refresh.lock"
+if (Test-Path -LiteralPath $lockPath) {
+    $lockLine = (Get-Content -LiteralPath $lockPath -ErrorAction SilentlyContinue | Select-Object -First 1)
+    $lockPid = $null
+    if ("$lockLine" -match 'PID\s+(\d+)') { $lockPid = [int]$Matches[1] }
+    $lockAlive = $false
+    if ($lockPid) { $lockAlive = $null -ne (Get-Process -Id $lockPid -ErrorAction SilentlyContinue) }
+    if (-not $lockAlive) {
+        Write-Host ("  [boot] clearing stale refresh.lock ({0})" -f $lockLine) -ForegroundColor Yellow
+        Remove-Item -LiteralPath $lockPath -Force -ErrorAction SilentlyContinue
+    } elseif ($lockPid -ne $PID) {
+        Write-Host ("  [boot] refresh.lock held by live PID {0} -- this run will not overlap the fetch" -f $lockPid) -ForegroundColor Yellow
+    }
+}
 # All sport trees live under <repo>\Sports\ (not repo root).
 . (Join-Path $Root "scripts\prizepicks_step1_cascade.ps1")
 if (-not "$OddsApiKey".Trim()) {
@@ -495,6 +529,28 @@ if (Test-ActiveSportsConfigLoaded) {
     $NFLOffSeason = (-not ($ForceNFL.IsPresent -or $ForceAll.IsPresent)) -and (-not (Test-SportOn "NFL"))
     $CFBOffSeason = (-not ($ForceCFB.IsPresent -or $ForceAll.IsPresent)) -and (-not (Test-SportOn "CFB"))
     $CBBOffSeason = (-not ($ForceCBB.IsPresent -or $ForceAll.IsPresent)) -and (-not (Test-SportOn "CBB"))
+}
+if ($DryRun -or $WhatIf) {
+    Write-Host "[DRY-RUN] run_pipeline plan -- no PrizePicks HTTP or CDP" -ForegroundColor Cyan
+    Write-Host "  Phase 1 Fetch: HTTP boards, 20-45s gaps, 12s timeout, stop on 403, one CDP batch after HTTP"
+    Write-Host "  Phase 2 Score: steps 2-8 with -SkipFetch for sports that have a slate Step 1 CSV"
+    Write-Host "  Phase 3 Publish: combined card from Phase 2 outputs"
+    Write-Host "  Order: tennis and soccer stay last on the 9 PM run. NBA1H/NBA1Q stay off 1 AM."
+    & py -3.14 -c "from utils.pp_fetch import dry_run_plan; dry_run_plan(slate_date='$Date')"
+    exit 0
+}
+$script:PipelineOwnsDeferCdp = $false
+$script:PipelineFailed = $false
+if (-not $SkipFetch -and -not $CombinedOnly) {
+    $deferNow = ("$($env:PROPORACLE_PP_DEFER_CDP)".Trim().ToLowerInvariant() -in @("1", "true", "yes", "on"))
+    if (-not $deferNow) {
+        $env:PROPORACLE_PP_DEFER_CDP = "1"
+        $script:PipelineOwnsDeferCdp = $true
+        if (Get-Command Clear-PrizePicksDeferredCdpQueue -ErrorAction SilentlyContinue) {
+            Clear-PrizePicksDeferredCdpQueue
+        }
+        Write-Host "  [Phase 1] HTTP first -- Chrome stays closed until every league finishes HTTP" -ForegroundColor Cyan
+    }
 }
 $OutDir    = Join-Path $Root "outputs\$Date"
 $NBARunOutDir = Join-Path $OutDir "nba"
@@ -2090,8 +2146,29 @@ function Invoke-AltBookFetches {
 }
 
 # -- Helper: run combined, auto-detect all sports on disk ---------------------
+function Complete-PipelineDeferredCdp {
+    if (-not $script:PipelineOwnsDeferCdp) { return }
+    $script:PipelineOwnsDeferCdp = $false
+    if (Get-Command Invoke-PrizePicksDeferredCdpBatch -ErrorAction SilentlyContinue) {
+        Write-Host "  [Phase 1] HTTP pass complete -- one CDP batch for queued boards" -ForegroundColor Cyan
+        $filled = @(Invoke-PrizePicksDeferredCdpBatch)
+        $env:PROPORACLE_PP_DEFER_CDP = ""
+        foreach ($sport in $filled) {
+            $key = "$sport".Trim().ToUpperInvariant()
+            Write-Host ("  [Phase 2] rescoring {0} from the CDP board (-SkipFetch)" -f $key) -ForegroundColor Cyan
+            switch ($key) {
+                "NFL" { & (Join-Path $Root "scripts\run_nfl_pipeline.ps1") -Date $Date -SkipFetch }
+                "NFL1H" { & (Join-Path $Root "scripts\run_nfl_pipeline.ps1") -Date $Date -SkipFetch -PeriodTag nfl1h -LeagueId 35 }
+                "NFL1Q" { & (Join-Path $Root "scripts\run_nfl_pipeline.ps1") -Date $Date -SkipFetch -PeriodTag nfl1q -LeagueId 245 }
+                default { Write-Host ("  [Phase 2] {0} CDP board saved; parent score pass uses -SkipFetch" -f $key) -ForegroundColor DarkGray }
+            }
+        }
+    }
+}
+
 function Run-Combined {
     param([string]$Reason = "")
+    Complete-PipelineDeferredCdp
     if ($SkipCombined) {
         Write-Host "  [pipeline] Skipping combined (-SkipCombined)" -ForegroundColor DarkGray
         return $true
@@ -2366,6 +2443,15 @@ function Print-Done {
     Write-Host ("  DONE  -- Elapsed: {0}" -f $elapsedText) -ForegroundColor Cyan
     Write-Host "======================================================" -ForegroundColor Cyan
     Write-Host ""
+    $summaryPy = Join-Path $Root "scripts\write_run_summary.py"
+    if (Test-Path -LiteralPath $summaryPy) {
+        & py -3.14 $summaryPy --date $Date --elapsed-sec ([int]$Elapsed.TotalSeconds)
+    }
+    if (-not $script:PipelineFailed) {
+        Write-Host ("[PIPELINE_OK] EXIT=0 total={0}" -f $elapsedText)
+    } else {
+        Write-Host ("[PIPELINE_FAIL] total={0}" -f $elapsedText)
+    }
 }
 
 # =============================================================================
@@ -5203,6 +5289,7 @@ if ($wnbaParallel -and -not $WNBASuccess -and -not $wnbaNoSlate) {
 }
 if ($sportsFailed.Count -gt 0) {
     Write-Host "  [$($sportsFailed.Count) sport(s) failed -- see above]" -ForegroundColor Red
+    $script:PipelineFailed = $true
     exit 1
 }
 exit 0

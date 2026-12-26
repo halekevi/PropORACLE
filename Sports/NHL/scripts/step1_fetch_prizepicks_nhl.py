@@ -1,5 +1,5 @@
 """
-Step 1 — Fetch PrizePicks NHL Board
+Step 1 - Fetch PrizePicks NHL Board
 HTTP first (curl_cffi chrome131 via shared NBA API module), then plain requests,
 then Playwright interception if blocked.
 
@@ -149,7 +149,7 @@ def enrich_standard_lines(rows: list) -> tuple[list, int]:
             if std_val is None:
                 missing_std += 1
         else:
-            # Unknown odds label — treat like Standard for baseline purposes
+            # Unknown odds label - treat like Standard for baseline purposes
             if std_val is None and line_val is not None:
                 std_val = line_val
 
@@ -167,7 +167,7 @@ def enrich_standard_lines(rows: list) -> tuple[list, int]:
 
 
 def is_nhl_data(rows: list) -> bool:
-    """Sanity check — make sure we got hockey props not NBA."""
+    """Sanity check - make sure we got hockey props not NBA."""
     if not rows:
         return False
     stats = {r.get("stat_type", "").lower() for r in rows[:20]}
@@ -263,7 +263,7 @@ def _merge_projection_boards(primary: list, secondary: list) -> list:
         if secondary:
             parts.append(f"pickem={len(secondary)}")
         extra = f" (pickem-only ids: {n_add})" if primary and secondary and n_add else ""
-        print(f"  [merge] {' + '.join(parts)} → unique projections={len(out)}{extra}")
+        print(f"  [merge] {' + '.join(parts)} -> unique projections={len(out)}{extra}")
     return out
 
 
@@ -275,8 +275,9 @@ def fetch_via_direct_api(
     retries: int = 5,
     first_page_waves: int = 3,
     fail_fast: bool = False,
+    include_in_game: bool = True,
 ) -> list:
-    """curl_cffi HTTP fetch (NHL=8, NHL1P=227) — same stack as WNBA/MLB."""
+    """curl_cffi HTTP fetch (NHL=8, NHL1P=227) - same stack as WNBA/MLB."""
     lid = str(league_id or NHL_LEAGUE_ID).strip() or str(NHL_LEAGUE_ID)
     print(
         f"  [NHL] HTTP fetch | league_id={lid} | "
@@ -297,27 +298,32 @@ def fetch_via_direct_api(
                 inter_page_delay=(0.4, 1.0),
                 wave_gap_seconds=(0.5, 1.0),
             )
+        kw["include_in_game"] = bool(include_in_game)
         data, included = fetch_pp_projections(str(lid), **kw)
     except Exception as e:
-        print(f"  ✗ HTTP fetch failed: {type(e).__name__}: {e}")
+        from utils.pp_fetch import Fetch403, FetchTimeout
+
+        if isinstance(e, (Fetch403, FetchTimeout)):
+            raise
+        print(f"  HTTP fetch failed: {type(e).__name__}: {e}")
         return []
     rows = parse_rows(data, included)
     if rows and not is_nhl_data(rows):
-        print("  ✗ HTTP returned non-NHL data — discarding")
+        print("   HTTP returned non-NHL data - discarding")
         return []
     if rows:
-        print(f"  ✓ HTTP: {len(rows)} NHL props (league_id={lid})")
+        print(f"   HTTP: {len(rows)} NHL props (league_id={lid})")
     return rows
 
 
 def fetch_via_requests(game_mode: str, league_id: str = NHL_LEAGUE_ID) -> list:
-    """Try plain requests — works if the endpoint isn't bot-protected."""
+    """Try plain requests - works if the endpoint isn't bot-protected."""
     try:
         from utils.prizepicks_cdp import assert_prizepicks_fetch_allowed
 
         assert_prizepicks_fetch_allowed()
     except Exception as _gate_exc:
-        print(f"  ✗ PrizePicks fetch gate blocked — skipping HTTP ({_gate_exc})")
+        print(f"   PrizePicks fetch gate blocked - skipping HTTP ({_gate_exc})")
         return []
     lid = str(league_id or NHL_LEAGUE_ID).strip() or str(NHL_LEAGUE_ID)
     print(f"  Trying requests ({game_mode} mode, league_id={lid})...")
@@ -338,10 +344,10 @@ def fetch_via_requests(game_mode: str, league_id: str = NHL_LEAGUE_ID) -> list:
         try:
             r = session.get("https://api.prizepicks.com/projections", params=params, timeout=20)
             if r.status_code == 403:
-                print(f"  ✗ 403 on {game_mode}")
+                print(f"   403 on {game_mode}")
                 return []
             if r.status_code != 200:
-                print(f"  ✗ HTTP {r.status_code}")
+                print(f"   HTTP {r.status_code}")
                 return []
             j = r.json()
             data = j.get("data") or []
@@ -355,21 +361,21 @@ def fetch_via_requests(game_mode: str, league_id: str = NHL_LEAGUE_ID) -> list:
             all_data.extend(new)
             all_included.extend(j.get("included") or [])
             page_bar.set_postfix(total=len(all_data))
-            print(f"  ✓ Page {page}: +{len(new)} props (total {len(all_data)})")
+            print(f"   Page {page}: +{len(new)} props (total {len(all_data)})")
             time.sleep(random.uniform(0.5, 1.2))
         except Exception as e:
-            print(f"  ✗ Error: {e}")
+            print(f"   Error: {e}")
             return []
 
     rows = parse_rows(all_data, all_included)
     if rows and not is_nhl_data(rows):
-        print(f"  ✗ Got non-NHL data on {game_mode} — skipping")
+        print(f"   Got non-NHL data on {game_mode} - skipping")
         return []
     return rows
 
 
 def fetch_via_playwright() -> list:
-    """Playwright interception — filters strictly by league_id=8 in the API response URL."""
+    """Playwright interception - filters strictly by league_id=8 in the API response URL."""
     from playwright.sync_api import sync_playwright
 
     print("  Trying Playwright (browser interception)...")
@@ -410,7 +416,7 @@ def fetch_via_playwright() -> list:
                     if data:
                         captured_data.extend(data)
                         captured_included.extend(j.get("included") or [])
-                        print(f"  ✓ Intercepted {len(data)} projections (league_id=8)")
+                        print(f"   Intercepted {len(data)} projections (league_id=8)")
                         intercept_done = True
                 except Exception:
                     pass
@@ -422,7 +428,7 @@ def fetch_via_playwright() -> list:
         try:
             page.goto("https://app.prizepicks.com/board", wait_until="domcontentloaded", timeout=45000)
         except Exception as e:
-            print(f"  ⚠️ {e}")
+            print(f"  {e}")
 
         time.sleep(4)
 
@@ -433,14 +439,14 @@ def fetch_via_playwright() -> list:
                 text = (tab.inner_text() or "").strip().lower()
                 if "nhl" in text or "hockey" in text:
                     tab.click()
-                    print(f"  → Clicked: '{tab.inner_text().strip()}'")
+                    print(f"  -> Clicked: '{tab.inner_text().strip()}'")
                     clicked = True
                     break
         except Exception:
             pass
 
         if not clicked:
-            print("  ⚠️ NHL tab not found — trying URL navigation")
+            print("  NHL tab not found - trying URL navigation")
             try:
                 page.goto(f"https://app.prizepicks.com/board?league_id={NHL_LEAGUE_ID}",
                           wait_until="domcontentloaded", timeout=30000)
@@ -467,7 +473,7 @@ def fetch_via_playwright() -> list:
         return []
     rows = parse_rows(captured_data, captured_included)
     if rows and not is_nhl_data(rows):
-        print("  ✗ Playwright also captured NBA data — NHL may not be on the board today")
+        print("   Playwright also captured NBA data - NHL may not be on the board today")
         return []
     return rows
 
@@ -479,7 +485,7 @@ def write_csv(rows, path, *, fieldnames: list[str] | None = None):
         writer.writeheader()
         if rows:
             writer.writerows(rows)
-    print(f"✅ Saved {len(rows)} rows -> {path}")
+    print(f" Saved {len(rows)} rows -> {path}")
 
 
 def _write_empty_nhl(path: Path) -> None:
@@ -487,7 +493,7 @@ def _write_empty_nhl(path: Path) -> None:
     write_csv([], str(path), fieldnames=NHL_CSV_FIELDNAMES)
 
 
-def _archive_nhl_lines(df: pd.DataFrame) -> None:
+def _archive_nhl_lines(df: pd.DataFrame, board: str = "NHL") -> None:
     from utils.pp_fetch_stamp import stamp_fetched_at
 
     pull_ts = None
@@ -497,10 +503,10 @@ def _archive_nhl_lines(df: pd.DataFrame) -> None:
             pull_ts = str(stamped["fetched_at"].iloc[0])
     except Exception:
         pull_ts = None
-    archive_fresh_board(df, "NHL", pull_ts=pull_ts)
+    archive_fresh_board(df, board, pull_ts=pull_ts)
 
 
-def _write_nhl_output(rows: list, out_path: Path, append: bool) -> None:
+def _write_nhl_output(rows: list, out_path: Path, append: bool, board: str = "NHL") -> None:
     """Write NHL props; with --append, merge with existing CSV and semantic-dedupe (keep='last')."""
     if not rows:
         return
@@ -550,18 +556,18 @@ def _write_nhl_output(rows: list, out_path: Path, append: bool) -> None:
                 )
             combined.to_csv(out_path, index=False, encoding="utf-8-sig")
             print(
-                f"[step1 NHL append] {n_existing} existing + {n_new} new → "
+                f"[step1 NHL append] {n_existing} existing + {n_new} new -> "
                 f"{len(combined)} after dedup (subset={dedup_cols})"
             )
-            print(f"✅ Saved {len(combined)} rows -> {out_path}")
-            _archive_nhl_lines(new_df)
+            print(f" Saved {len(combined)} rows -> {out_path}")
+            _archive_nhl_lines(new_df, board=board)
         except Exception as e:
             print(f"  [WARN] --append merge failed ({e}); writing this fetch only")
             write_csv(rows, str(out_path))
-            _archive_nhl_lines(new_df)
+            _archive_nhl_lines(new_df, board=board)
     else:
         write_csv(rows, str(out_path))
-        _archive_nhl_lines(new_df)
+        _archive_nhl_lines(new_df, board=board)
         from utils.pick_type_persist import assert_pick_type_persisted
 
         assert_pick_type_persisted(out_path, sport="NHL")
@@ -603,18 +609,26 @@ def main():
     parser.add_argument("--fail-fast", action="store_true", help="Short HTTP path; skip internal Playwright.")
     parser.add_argument("--cdp", default="", help="Chrome DevTools URL for in-page fetch.")
     parser.add_argument("--playwright", action="store_true", help="Launch Chromium for in-page fetch.")
+    from utils.pp_step1_console import add_shared_args, handle_early_exit
+
+    add_shared_args(parser)
     args = parser.parse_args()
+    from utils.pp_fetch import preflight_imports
+
+    preflight_imports()
+    if handle_early_exit(args, board="NHL", output=str(args.output)):
+        return
     out_path = Path(args.output)
     league_id = str(args.league_id or "").strip() or str(NHL_LEAGUE_ID)
     sport_tag = "NHL1P" if league_id == str(NHL1P_LEAGUE_ID) else "NHL"
 
     cdp_url = str(args.cdp or "").strip()
     if cdp_url:
-        print(f"📡 Fetching PrizePicks {sport_tag} | league_id={league_id} (CDP {cdp_url})")
+        print(f" Fetching PrizePicks {sport_tag} | league_id={league_id} (CDP {cdp_url})")
     elif args.playwright:
-        print(f"📡 Fetching PrizePicks {sport_tag} | league_id={league_id} (playwright)")
+        print(f" Fetching PrizePicks {sport_tag} | league_id={league_id} (playwright)")
     else:
-        print(f"📡 Fetching PrizePicks {sport_tag} | league_id={league_id} (HTTP first)")
+        print(f" Fetching PrizePicks {sport_tag} | league_id={league_id} (HTTP first)")
 
     rows: list = []
     if cdp_url or args.playwright:
@@ -630,17 +644,26 @@ def main():
         rows = parse_rows(data, included) if data else []
     else:
         waves = 1 if args.fail_fast else int(args.api_session_waves)
-        rows = fetch_via_direct_api(
-            league_id=str(league_id),
-            per_page=int(args.per_page),
-            max_pages=min(4, int(args.max_pages)) if args.fail_fast else int(args.max_pages),
-            retries=min(2, int(args.api_retries)) if args.fail_fast else int(args.api_retries),
-            first_page_waves=waves,
-            fail_fast=bool(args.fail_fast),
-        )
+        from utils.pp_fetch import Fetch403, FetchTimeout, include_in_game_for_slate
+
+        try:
+            rows = fetch_via_direct_api(
+                league_id=str(league_id),
+                per_page=int(args.per_page),
+                max_pages=min(4, int(args.max_pages)) if args.fail_fast else int(args.max_pages),
+                retries=min(2, int(args.api_retries)) if args.fail_fast else int(args.api_retries),
+                first_page_waves=waves,
+                fail_fast=bool(args.fail_fast),
+                include_in_game=include_in_game_for_slate(
+                    str(args.date or ""), force=bool(getattr(args, "force_in_game", False))
+                ),
+            )
+        except (Fetch403, FetchTimeout) as e:
+            print(f"[NHL] fetch failed ({e})")
+            sys.exit(1)
 
         if not rows and not args.fail_fast:
-            print("  [NHL] HTTP empty — trying plain requests (prizepools + pickem)...")
+            print("  [NHL] HTTP empty - trying plain requests (prizepools + pickem)...")
             rows_pp = fetch_via_requests("prizepools", league_id=str(league_id))
             rows_pk = fetch_via_requests("pickem", league_id=str(league_id))
             rows = _merge_projection_boards(rows_pp or [], rows_pk or [])
@@ -649,13 +672,13 @@ def main():
             try:
                 rows = fetch_via_playwright()
             except ImportError:
-                print("\n❌ Playwright not installed:")
+                print("\n Playwright not installed:")
                 print("   pip install playwright --break-system-packages")
                 print("   playwright install chromium")
                 sys.exit(1)
 
     if not rows:
-        print("⚠️  No NHL props found. NHL may not be active on PrizePicks today.")
+        print(" No NHL props found. NHL may not be active on PrizePicks today.")
         if should_preserve_append_output(out_path, args.append):
             print("   (--append: left existing output file unchanged)")
             sys.exit(0)
@@ -695,8 +718,8 @@ def main():
     rows, n_missing_std = enrich_standard_lines(rows)
     if n_missing_std:
         print(
-            f"\n⚠️  Goblin/Demon rows with no standard_line (no API field + no matching Standard prop): "
-            f"{n_missing_std} — delta_pct blank; payout curve uses factor 1.0 for those legs."
+            f"\n Goblin/Demon rows with no standard_line (no API field + no matching Standard prop): "
+            f"{n_missing_std} - delta_pct blank; payout curve uses factor 1.0 for those legs."
         )
 
     stat_counts = {}
@@ -706,7 +729,20 @@ def main():
     for st, cnt in sorted(stat_counts.items(), key=lambda x: -x[1]):
         print(f"  {st}: {cnt}")
 
-    _write_nhl_output(rows, out_path, args.append)
+    _write_nhl_output(rows, out_path, args.append, board=sport_tag)
+    from utils.pp_step1_console import emit_board_success
+
+    emit_board_success(
+        pd.DataFrame(rows),
+        sport="NHL",
+        board=sport_tag,
+        league_id=str(league_id),
+        output=str(out_path),
+        slate=fetch_date,
+        raw_rows=n_before_date,
+        seconds=0.0,
+    )
+    print(f"[BOARD_OK] ROWS={len(rows)} EXIT=0")
 
 
 if __name__ == "__main__":

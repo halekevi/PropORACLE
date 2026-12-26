@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -187,6 +188,11 @@ def main() -> None:
     out_path = Path(args.output)
     if not out_path.is_absolute():
         out_path = Path(__file__).resolve().parents[1] / out_path
+    if out_path.is_file():
+        age_h = (time.time() - out_path.stat().st_mtime) / 3600.0
+        if age_h < 6.0:
+            print(f"[NFL step4b] reuse {out_path} (age {age_h:.1f}h < 6h) -- skip 18-week ESPN pull")
+            return
 
     print(
         f"[NFL step4b] Fetching {args.max_week} regular-season weeks for season={season} "

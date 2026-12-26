@@ -9,6 +9,7 @@ snapshot and writes line_events: appeared, moved, cut, disappeared.
 from __future__ import annotations
 
 import argparse
+import json
 import sqlite3
 import time
 import sys
@@ -472,7 +473,11 @@ def archive_lines(
                 conn.execute(ddl)
             except sqlite3.OperationalError:
                 pass
-        if partial:
+        _write_board_parquet(out, sport_u)
+        if _board_needs_seed(sport_u):
+            _mark_board_seeded(sport_u)
+            print(f"  [line_events] {sport_u} seeded fresh; diff skipped on first board-key run")
+        elif partial:
             # Stored for early-vs-late history; no line_events, and later pulls diff past it.
             conn.execute(
                 "INSERT OR REPLACE INTO line_partial_snapshots (sport, fetched_at, rows, prev_rows) "
@@ -537,19 +542,108 @@ def snapshot_archived(sport: str, fetched_at: str) -> bool:
         return False
 
 
+def _board_key(df: pd.DataFrame, sport: str) -> str:
+    """Prefer an exact board tag. Period boards must not share the full-game key."""
+    for col in ("league", "board", "sport"):
+        if df is None or col not in df.columns:
+            continue
+        vals = {
+            str(v).strip().upper()
+            for v in df[col].tolist()
+            if str(v).strip() and str(v).strip().lower() not in {"nan", "none"}
+        }
+        if len(vals) == 1:
+            return next(iter(vals))
+    return str(sport or "").strip().upper()
+
+
+def _seed_marker() -> Path:
+    return _REPO_ROOT / "data" / "line_events" / "_seeded_boards.json"
+
+
+def _board_needs_seed(board: str) -> bool:
+    path = _seed_marker()
+    if not path.is_file():
+        return True
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return True
+    seeded = payload.get("boards") if isinstance(payload, dict) else None
+    return str(board).upper() not in {str(x).upper() for x in (seeded or [])}
+
+
+def _mark_board_seeded(board: str) -> None:
+    path = _seed_marker()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"boards": []}
+    if path.is_file():
+        try:
+            loaded = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                payload = loaded
+                payload.setdefault("boards", [])
+        except Exception:
+            payload = {"boards": []}
+    boards = [str(x).upper() for x in payload.get("boards") or []]
+    key = str(board).upper()
+    if key not in boards:
+        boards.append(key)
+    payload["boards"] = boards
+    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+
+def _write_board_parquet(df: pd.DataFrame, board: str) -> None:
+    day = ""
+    if df is not None and "game_date" in df.columns and len(df):
+        day = str(df["game_date"].iloc[0])[:10]
+    if not day:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+
+        day = datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
+    path = _REPO_ROOT / "data" / "line_events" / day / f"{str(board).upper()}.parquet"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        df.to_parquet(path, index=False)
+    except Exception as exc:
+        print(f"  [line_events] parquet skipped for {board}: {exc}")
+
+
 def try_archive_lines(
     df: pd.DataFrame,
     sport: str,
     *,
     fetched_at: str | None = None,
     only_fetched_at: str | None = None,
-) -> None:
+    quiet: bool = False,
+    split_boards: bool = False,
+) -> dict[str, int]:
     counts: dict[str, int] = {}
+    if split_boards and df is not None and not df.empty and "league_id" in df.columns:
+        merged: dict[str, int] = {}
+        for lid, part in df.groupby(df["league_id"].astype(str)):
+            from utils.pp_boards import board_for_league_id
+
+            row = board_for_league_id(lid)
+            board = row.board if row else str(sport)
+            part_counts = try_archive_lines(
+                part,
+                sport=board,
+                fetched_at=fetched_at,
+                only_fetched_at=only_fetched_at,
+                quiet=quiet,
+                split_boards=False,
+            )
+            for key, value in (part_counts or {}).items():
+                merged[key] = int(merged.get(key) or 0) + int(value or 0)
+        return merged
+    board = _board_key(df, sport)
     for attempt in range(1, 4):
         try:
             counts = archive_lines(
                 df,
-                sport=sport,
+                sport=board,
                 fetched_at=fetched_at,
                 only_fetched_at=only_fetched_at,
             )
@@ -560,11 +654,11 @@ def try_archive_lines(
                 time.sleep(30)
                 continue
             _alert_archive_skip(sport, exc)
-            return
+            return {}
         except Exception as exc:
             _alert_archive_skip(sport, exc)
-            return
-    if counts:
+            return {}
+    if counts and not quiet:
         bits = " ".join(f"{k}={v}" for k, v in sorted(counts.items()))
         print(f"  [line_events] {str(sport).upper()} {bits}")
     try:
@@ -573,6 +667,7 @@ def try_archive_lines(
         rebuild_bet_windows()
     except Exception as exc:
         print(f"  [WARN] bet-windows rebuild skipped: {exc}")
+    return counts
 
 
 def backfill_events(*, since: str = "", sports: list[str] | None = None) -> None:

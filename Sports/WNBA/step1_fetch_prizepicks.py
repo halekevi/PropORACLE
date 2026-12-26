@@ -319,7 +319,7 @@ def _warm_session(session: Any) -> None:
         print(f"  🌐 Session warmed ({r.status_code})")
         time.sleep(random.uniform(1.5, 3.0))
     except Exception as e:
-        print(f"  ⚠️ Warmup failed: {e} — continuing")
+        print(f"   Warmup failed: {e} — continuing")
 
 
 def _align_cdp_context_for_datadome(context: Any) -> None:
@@ -468,7 +468,7 @@ def _fetch_one_page(
         if r.status_code == 429:
             cooldowns_used += 1
             if cooldowns_used > max_cooldowns:
-                print(f"🛑 429 persists after {max_cooldowns} cooldowns. Stopping early.")
+                print(f" 429 persists after {max_cooldowns} cooldowns. Stopping early.")
                 return False, True, cooldowns_used, forbidden_retries, [], []
             sleep_s = cooldown_seconds + random.uniform(0, jitter_seconds)
             print(f"⏸️ 429 cooldown {cooldowns_used}/{max_cooldowns}: sleeping {sleep_s:.1f}s...")
@@ -488,7 +488,7 @@ def _fetch_one_page(
                     print(f"  [DataDome] could not write cooldown stamp: {_cd_exc}")
             if not _QUIET_403:
                 print(
-                    f"🛑 403 on page {page} — stopping immediately "
+                    f" 403 on page {page} — stopping immediately "
                     f"(no retries; 4h shared cooldown)."
                 )
             return False, True, cooldowns_used, forbidden_retries, [], []
@@ -647,7 +647,16 @@ def fetch_pages(
     forbidden_backoff_base: float = 15.0,
     first_page_waves: int = 1,
     fail_fast_403: bool = False,
+    include_in_game: bool = True,
 ) -> Tuple[List[dict], List[dict]]:
+    from utils.pp_fetch import fetch_projections as _shared_fetch_projections
+
+    return _shared_fetch_projections(
+        str(league_id),
+        per_page=per_page,
+        max_pages=max_pages,
+        include_in_game=include_in_game,
+    )
     all_data: List[dict] = []
     all_included: List[dict] = []
     seen_ids: Set[str] = set()
@@ -713,7 +722,7 @@ def fetch_via_playwright_session(league_id: str, timeout_s: int, cdp_url: str = 
 
             print("  🛡️  playwright-stealth loaded (Stealth v2 API)")
         except ImportError:
-            print("  ⚠️  playwright-stealth not installed — run: py -3.14 -m pip install playwright-stealth")
+            print("    playwright-stealth not installed — run: py -3.14 -m pip install playwright-stealth")
 
     if not BROWSER_PROFILE_DIR.exists():
         raise RuntimeError(
@@ -1031,7 +1040,15 @@ def main():
     ap.add_argument("--cdp",              default="", help="Attach to existing Chrome via CDP URL")
     ap.add_argument("--timeout",          type=int,   default=90)
     ap.add_argument("--print-leagues",    action="store_true")
+    from utils.pp_step1_console import add_shared_args, handle_early_exit
+
+    add_shared_args(ap)
     args = ap.parse_args()
+    from utils.pp_fetch import preflight_imports
+
+    preflight_imports()
+    if handle_early_exit(args, board="WNBA", output=str(args.output)):
+        return
     global _QUIET_403
     _QUIET_403 = bool(args.quiet_403)
     out_path = Path(args.output)
@@ -1078,11 +1095,11 @@ def main():
         except Exception:
             pass
         print(
-            f"🛑 PrizePicks fetch gate blocked — skipping {sport_tag} "
+            f" PrizePicks fetch gate blocked — skipping {sport_tag} "
             f"({_gate_exc}; gate={st.get('reason') or 'blocked'})."
         )
         sys.exit(2)
-    print(f"📡 Fetching PrizePicks {sport_tag} | league_id={lid_s}")
+    print(f" Fetching PrizePicks {sport_tag} | league_id={lid_s}")
 
     data: List[dict] = []
     included: List[dict] = []
@@ -1109,39 +1126,42 @@ def main():
                 for lid, name in items:
                     print(f"  - {lid}: {name}")
                 if not any("wnba" in n.lower() for _, n in items):
-                    print("⚠️ WNBA not present in active leagues payload.")
+                    print(" WNBA not present in active leagues payload.")
                 # Highlight period boards used by _run_wnba_period_refresh.ps1
                 for want in ("WNBA1H", "WNBA1Q", "WNBA4Q", "WNBA2H"):
                     hits = [(i, n) for i, n in items if n.upper() == want]
                     if hits:
                         print(f"  [period] {want} -> league_id={hits[0][0]}")
         except Exception as e:
-            print(f"❌ FETCH_FAILED: Playwright fetch failed: {e}")
+            print(f" FETCH_FAILED: Playwright fetch failed: {e}")
             print(
-                "❌ No projections returned (403 or error). Solve the DataDome challenge in CDP Chrome "
+                " No projections returned (403 or error). Solve the DataDome challenge in CDP Chrome "
                 "and retry with --cdp http://127.0.0.1:9222, or fix HTTP/Playwright. "
                 "Do not use stale on-disk step1 in production."
             )
             sys.exit(1)
     else:
         try:
-            data, included = fetch_pages(
-                league_id=lid_s,
-                game_mode=args.game_mode,
-                per_page=args.per_page,
-                max_pages=args.max_pages,
-                sleep=args.sleep,
-                cooldown_seconds=args.cooldown_seconds,
-                max_cooldowns=args.max_cooldowns,
-                jitter_seconds=args.jitter_seconds,
-                max_403_retries=args.max_403_retries,
-                first_page_waves=args.first_page_waves,
-                fail_fast_403=bool(args.fail_fast_403),
-            )
+            from utils.pp_fetch import Fetch403, FetchTimeout, fetch_boards_http_then_cdp, include_in_game_for_slate
+
+            try:
+                pulls = fetch_boards_http_then_cdp(
+                    [(lid_s, sport_tag or "WNBA")],
+                    include_in_game=include_in_game_for_slate(
+                        str(args.date or ""), force=bool(getattr(args, "force_in_game", False))
+                    ),
+                    per_page=int(args.per_page),
+                    max_pages=int(args.max_pages),
+                )
+            except (Fetch403, FetchTimeout) as e:
+                print(f"FETCH_FAILED: HTTP fetch failed: {e}")
+                sys.exit(1)
+            pull = pulls[0] if pulls else {}
+            data, included = list(pull.get("data") or []), list(pull.get("included") or [])
         except Exception as e:
-            print(f"❌ FETCH_FAILED: HTTP fetch failed: {e}")
+            print(f" FETCH_FAILED: HTTP fetch failed: {e}")
             print(
-                "❌ Solve DataDome / auth (e.g. CDP with --cdp). "
+                " Solve DataDome / auth (e.g. CDP with --cdp). "
                 "Do not use stale on-disk step1 in production."
             )
             sys.exit(1)
@@ -1159,7 +1179,7 @@ def main():
 
     if not data:
         print(
-            "❌ FETCH_FAILED: No projections returned (403 or empty API payload). "
+            " FETCH_FAILED: No projections returned (403 or empty API payload). "
             "Solve the DataDome challenge in CDP Chrome and retry with --cdp, or fix HTTP. "
             "Do not use stale on-disk step1 in production."
         )
@@ -1300,7 +1320,7 @@ def main():
         except Exception as _rec_exc:
             print(f"  [WARN] category reconcile skipped: {_rec_exc}")
         print(
-            f"❌ FETCH_FAILED: BOARD_TOO_SMALL after slate filter "
+            f" FETCH_FAILED: BOARD_TOO_SMALL after slate filter "
             f"(rows={rows_n}, teams={teams_n}; need min_rows={args.min_rows}, min_teams={args.min_teams}). "
             "Stale snapshot fallback is disabled — fix fetch or --date / --no-slate-filter."
         )
@@ -1318,7 +1338,7 @@ def main():
             fetched_n=int(rows_n),
         )
     except RuntimeError as _cov_exc:
-        print(f"❌ {_cov_exc}")
+        print(f" {_cov_exc}")
         raise SystemExit(2) from _cov_exc
     except Exception as _rec_exc:
         print(f"  [WARN] category reconcile skipped: {_rec_exc}")
@@ -1339,7 +1359,7 @@ def main():
 
             report_unmapped_props(df["prop_type"], sport=sport_tag, fail_gated=True)
         except RuntimeError as _cov_exc:
-            print(f"❌ {_cov_exc}")
+            print(f" {_cov_exc}")
             raise SystemExit(2) from _cov_exc
         except Exception as _sc_exc:
             print(f"  [WARN] shooting coverage log skipped: {_sc_exc}")
@@ -1359,12 +1379,25 @@ def main():
     # Snapshots are full-game WNBA only (period boards skip dated snapshot clutter).
     if sport_tag == "WNBA":
         _write_snapshots(df, str(args.date).strip())
-    print(f"✅ Saved → {out_path}  rows={rows_n}  teams={teams_n}  sport={sport_tag}")
+    print(f" Saved → {out_path}  rows={rows_n}  teams={teams_n}  sport={sport_tag}")
 
     if rows_n < args.min_rows or teams_n < args.min_teams:
-        print(f"⛔ BOARD_TOO_SMALL (need min_rows={args.min_rows}, min_teams={args.min_teams})")
+        print(f" BOARD_TOO_SMALL (need min_rows={args.min_rows}, min_teams={args.min_teams})")
     else:
-        print("✅ BOARD_OK")
+        print("BOARD_OK")
+        from utils.pp_step1_console import emit_board_success
+
+        emit_board_success(
+            df,
+            sport="WNBA",
+            board=sport_tag,
+            league_id=lid_s,
+            output=str(out_path),
+            slate=str(args.date or "")[:10],
+            raw_rows=rows_n,
+            seconds=0.0,
+        )
+        print(f"[BOARD_OK] ROWS={rows_n} EXIT=0")
 
 
 if __name__ == "__main__":

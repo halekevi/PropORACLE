@@ -5,11 +5,11 @@ Product cadence (stop at first 403; cooldown is 4 hours, then the next window ma
   9PM  -- Day-ahead seed. Early posters first: NFL, CFB, CBB, NHL, then NBA.
          Soccer and tennis last. Tomorrow's NBA board is often still unposted at 9PM.
   1AM  -- Overnight posters / gaps vs 9PM (NHL, soccer, NBA). NBA1H/NBA1Q wait for 3:45.
-         Skip a fresh day-ahead board. Goal: most of the slate on disk before 3:45.
-  5AM  -- Fires 3:45. Finish full-game gaps, then period boards last so the site
-         has the full morning card before ~5AM. Skip fresh day-ahead boards.
+         A board already on disk is still fetched. A thin evening board can fill in overnight.
+  5AM  -- Fires 3:45. Re-fetch the morning sports, then period boards last so the site
+         has the full morning card before ~5AM. A fresh board is still fetched.
   8AM  -- Additional / moved lines (same refill plan as legacy 945AM). Starts at
-         8:00 so the catch-up is ready by 9. Failed/empty/stale only.
+         8:00 so the catch-up is ready by 9. Fetch even when the board looks fresh.
 
 Mid-day 1030 / 430 / promo / ladder stay Disabled (lean PP).
 
@@ -62,9 +62,6 @@ _WINDOW_BASE: dict[str, list[str]] = {
     ],
 }
 _WINDOW_BASE["8AM"] = list(_WINDOW_BASE["945AM"])
-
-# At 5AM, these are day-ahead sports — skip PP when step1 already looks fresh.
-_EARLY_FRESH_OK = frozenset({"NBA", "CFB", "NFL", "NHL", "SOCCER", "TENNIS", "CBB"})
 
 # ESPN day-empty → skip PP (CFB excluded: multi-day bowl boards).
 _ESPN_EMPTY_SKIP = frozenset({"NBA", "NHL", "NFL", "CBB", "WCBB", "SOCCER", "GOLF"})
@@ -133,33 +130,6 @@ def _read_status(root: Path, slate: str, sport: str) -> dict[str, Any] | None:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return None
-
-
-def _fresh_from_day_ahead(root: Path, slate: str, sport: str) -> bool:
-    """True when day-ahead already left a usable board (skip morning re-pull)."""
-    path, n = _best_step1(root, slate, sport)
-    if path is None or n <= 0:
-        return False
-    st = _read_status(root, slate, sport)
-    # Prefer explicit ok; also accept a non-empty board whose mtime is from the
-    # prior evening / early night (day-ahead), even if a later cooldown retry
-    # stamped status=failed without wiping rows.
-    try:
-        mtime = datetime.fromtimestamp(path.stat().st_mtime, tz=_ET)
-    except OSError:
-        mtime = None
-    status = str((st or {}).get("status") or "").strip().lower()
-    if status == "ok" and n > 0:
-        return True
-    if mtime is None:
-        return n >= 50
-    # Day-ahead typically lands 21:00–23:30 ET on slate-1; morning is after 03:00.
-    hour = mtime.hour
-    if n >= 50 and (hour >= 20 or hour <= 2):
-        return True
-    if n >= 50 and status in {"", "ok", "no_slate"} and hour < 4:
-        return True
-    return False
 
 
 def _espn_game_count(sport: str, slate: str) -> tuple[int | None, str]:
@@ -236,32 +206,8 @@ def build_plan(
     for sport in base:
         sp = sport.upper()
         force = sp in radar_force
-        # 1AM / 5AM: do not re-pull early posters / CFB when day-ahead left rows.
-        if (
-            win in {"1AM", "5AM"}
-            and sp in _EARLY_FRESH_OK
-            and not force
-            and _fresh_from_day_ahead(root, slate, sp)
-        ):
-            skip_fresh.append(sp)
-            notes.append(f"{sp}: skip_fresh (day-ahead board present)")
-            continue
-        if win == "945AM" and not force:
-            # Refill only empties / failed — mirror late_fetch RefillOnly.
-            path, n = _best_step1(root, slate, sp)
-            st = _read_status(root, slate, sp)
-            status = str((st or {}).get("status") or "").strip().lower()
-            blocked = bool((st or {}).get("blocked"))
-            if n > 0 and status == "ok" and not blocked:
-                skip_fresh.append(sp)
-                notes.append(f"{sp}: skip_fresh (945 ok n={n})")
-                continue
-            if n > 0 and status not in {"failed", "blocked", "no_slate", ""} and not blocked:
-                # Non-empty with ambiguous status — still skip if healthy size.
-                if n >= 50 and sp in _EARLY_FRESH_OK:
-                    skip_fresh.append(sp)
-                    notes.append(f"{sp}: skip_fresh (945 non-empty n={n})")
-                    continue
+        # A board on disk is not a reason to skip. Evening boards are often thin,
+        # and later windows have to pull the players that post after 9PM.
 
         if not skip_espn and sp in _ESPN_EMPTY_SKIP and not force:
             count, err = _espn_game_count(sp, slate)
@@ -287,8 +233,7 @@ def build_plan(
             skip_fresh[:] = [x for x in skip_fresh if x != sp]
             skip_no_game[:] = [x for x in skip_no_game if x != sp]
 
-    # Pipeline = sports that may run step1-8 this window. Fresh day-ahead boards
-    # stay off (no PP and no rebuild) until the 8AM additional-lines refill.
+    # Pipeline = sports that may run step1-8 this window.
     pipeline = list(dict.fromkeys(fetch))
     if win == "9PM":
         # Period boards + WCBB usually post after the full-game NBA card.
@@ -309,8 +254,7 @@ def build_plan(
         if radar_force:
             skip_window = [s for s in skip_window if s not in radar_force]
     elif win == "945AM":
-        # Rebuild path for fresh boards when step8 is missing (SkipFetch).
-        pipeline = list(dict.fromkeys(fetch + skip_fresh))
+        pipeline = list(dict.fromkeys(fetch))
 
     return {
         "window": win,

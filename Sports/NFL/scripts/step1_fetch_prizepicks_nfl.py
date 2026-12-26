@@ -321,7 +321,16 @@ def fetch_projections(
     retries: int = 5,
     *,
     first_page_waves: int = 3,
+    include_in_game: bool = True,
 ) -> Tuple[List[dict], List[dict]]:
+    from utils.pp_fetch import fetch_projections as _shared_fetch_projections
+
+    return _shared_fetch_projections(
+        str(league_id),
+        per_page=per_page,
+        max_pages=max_pages,
+        include_in_game=include_in_game,
+    )
     try:
         print("  Trying partner-api.prizepicks.com ...")
         data, included = _fetch_projections_from(
@@ -689,8 +698,17 @@ def main() -> int:
     ap.add_argument("--no-preseason", action="store_true", help="Skip NFLP preseason board 44.")
     ap.add_argument("--include-halves", action="store_true", help="Also fetch NFL1H/2H/1Q/4Q boards.")
     ap.add_argument("--league_id", default="", help="Fetch a single league_id only.")
+    from utils.pp_step1_console import add_shared_args, handle_early_exit
+
+    add_shared_args(ap)
     args = ap.parse_args()
     _ensure_utf8_stdio()
+    from utils.pp_fetch import preflight_imports
+
+    preflight_imports()
+    _early_out = str(args.output).strip() or "step1_pp_props_today.csv"
+    if handle_early_exit(args, board="NFL", output=_early_out):
+        return 0
 
     fetch_date = _resolve_date_arg(args.date)
     out_path = Path(args.output) if str(args.output).strip() else _default_output_path(fetch_date)
@@ -698,12 +716,15 @@ def main() -> int:
         out_path = (_REPO_ROOT / out_path).resolve() if str(out_path).startswith("Sports") else (_NFL_ROOT / out_path).resolve()
 
     boards = dict(DEFAULT_NFL_BOARDS)
+    # NFLSZN stays in the id map but is off unless --league_id 163 asks for it.
+    boards = {k: v for k, v in boards.items() if k not in SEASON_BOARD_IDS}
     if args.no_season:
         boards = {k: v for k, v in boards.items() if k not in SEASON_BOARD_IDS}
     if args.no_preseason:
         boards = {k: v for k, v in boards.items() if v != "NFLP"}
     if args.include_halves:
-        boards.update(PERIOD_BOARDS)
+        print("[NFL step1] --include-halves does not merge period boards into the full-game CSV")
+        print("[NFL step1] fetch NFL1Q/NFL1H with --league_id 245 or 35 and a period output path")
     single = str(args.league_id or "").strip()
     if single:
         name = (
@@ -715,6 +736,14 @@ def main() -> int:
         boards = {single: name}
 
     cdp_url = str(args.cdp or "").strip()
+    from utils.pp_fetch import defer_cdp, include_in_game_for_slate
+
+    if defer_cdp():
+        cdp_url = ""
+        args.playwright = False
+    include_in_game = include_in_game_for_slate(
+        fetch_date, force=bool(getattr(args, "force_in_game", False))
+    )
     if cdp_url and not single:
         from utils.prizepicks_cdp import shared_league_counts
 
@@ -731,17 +760,25 @@ def main() -> int:
                 boards = kept_boards
 
     print(f"[NFL step1] PrizePicks fetch | boards={boards} | date={fetch_date}")
-    print(f"[NFL step1] Output → {out_path}")
+    print(f"[NFL step1] Output -> {out_path}")
+    from utils.pp_fetch import Fetch403, FetchTimeout, fetch_boards_http_then_cdp, include_in_game_for_slate
+
+    include_in_game = include_in_game_for_slate(
+        fetch_date, force=bool(getattr(args, "force_in_game", False))
+    )
+    fetch_started = time.perf_counter()
 
     all_rows: List[dict] = []
     raw_dump: dict[str, Any] = {}
     any_fetch_ok = False
-    for board_i, (lid, league_name) in enumerate(boards.items()):
-        if board_i:
-            time.sleep(random.uniform(1.0, 3.0))
-        print(f"[NFL step1] --- board {league_name} league_id={lid} ---")
-        try:
-            if cdp_url or args.playwright:
+    if cdp_url or args.playwright:
+        for board_i, (lid, league_name) in enumerate(boards.items()):
+            if board_i:
+                from utils.pp_fetch import board_gap
+
+                board_gap()
+            print(f"[NFL step1] --- board {league_name} league_id={lid} ---")
+            try:
                 from utils.prizepicks_cdp import session_fetch_projections
 
                 data, included, _st = session_fetch_projections(
@@ -750,33 +787,57 @@ def main() -> int:
                     playwright=bool(args.playwright) and not cdp_url,
                     per_page=int(args.per_page),
                     max_pages=int(args.max_pages),
+                    include_in_game=include_in_game,
                 )
-            else:
-                pages = int(args.max_pages)
-                if args.fail_fast and lid not in SEASON_BOARD_IDS:
-                    pages = min(4, pages)
-                data, included = fetch_projections(
-                    league_id=lid,
-                    per_page=args.per_page,
-                    max_pages=pages,
-                    retries=min(2, args.retries) if args.fail_fast else args.retries,
-                    first_page_waves=1 if args.fail_fast else 3,
+                any_fetch_ok = True
+            except Exception as e:
+                print(f"[NFL step1] WARN: {league_name} fetch failed ({e})")
+                if args.fail_fast and not any_fetch_ok:
+                    print(f"[NFL step1] fetch failed ({e})")
+                    sys.exit(1)
+                continue
+            print(f"[NFL step1] {league_name}: {len(data)} projections")
+            if args.raw_json:
+                raw_dump[lid] = {"league": league_name, "data": data, "included": included}
+            all_rows.extend(
+                build_nfl_rows(
+                    data, included, fetch_date=fetch_date, league_id=lid, league=league_name
                 )
-            any_fetch_ok = True
-        except Exception as e:
-            print(f"[NFL step1] WARN: {league_name} fetch failed ({e})")
-            if args.fail_fast and not any_fetch_ok:
-                print(f"[NFL step1] fetch failed ({e})")
-                sys.exit(1)
-            continue
-        print(f"[NFL step1] {league_name}: {len(data)} projections")
-        if args.raw_json:
-            raw_dump[lid] = {"league": league_name, "data": data, "included": included}
-        all_rows.extend(
-            build_nfl_rows(
-                data, included, fetch_date=fetch_date, league_id=lid, league=league_name
             )
-        )
+    else:
+        pages = int(args.max_pages)
+        if args.fail_fast:
+            pages = min(4, pages)
+        try:
+            pulls = fetch_boards_http_then_cdp(
+                [(str(lid), str(name)) for lid, name in boards.items()],
+                include_in_game=include_in_game,
+                per_page=int(args.per_page),
+                max_pages=pages,
+                cdp_url=cdp_url,
+            )
+        except Fetch403 as e:
+            print(f"[NFL step1] fetch failed ({e})")
+            sys.exit(1)
+        except FetchTimeout as e:
+            print(f"[NFL step1] fetch failed ({e})")
+            sys.exit(1)
+        for pull in pulls:
+            lid = str(pull.get("league_id") or "")
+            league_name = str(pull.get("name") or "")
+            data = list(pull.get("data") or [])
+            included = list(pull.get("included") or [])
+            if pull.get("status") == "OFF":
+                continue
+            any_fetch_ok = True
+            print(f"[NFL step1] {league_name}: {len(data)} projections")
+            if args.raw_json:
+                raw_dump[lid] = {"league": league_name, "data": data, "included": included}
+            all_rows.extend(
+                build_nfl_rows(
+                    data, included, fetch_date=fetch_date, league_id=lid, league=league_name
+                )
+            )
 
     if not all_rows:
         if (args.fail_fast or cdp_url or args.playwright) and not any_fetch_ok:
@@ -869,11 +930,25 @@ def main() -> int:
             out_df[c] = ""
     out_df = out_df[OUTPUT_COLS]
     out_df = stamp_fetched_at(out_df, when=pull_ts, overwrite=True)
-    try_archive_lines(out_df, sport="NFL", only_fetched_at=pull_ts)
+    try_archive_lines(out_df, sport="NFL", only_fetched_at=pull_ts, split_boards=True)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_df.to_csv(out_path, index=False, encoding="utf-8-sig")
     _log_health(out_df)
-    print(f"\n[NFL step1] Saved → {out_path} ({len(out_df)} rows)")
+    print(f"\n[NFL step1] Saved -> {out_path} ({len(out_df)} rows)")
+    from utils.pp_step1_console import emit_board_success
+
+    board_name = next(iter(boards.values()), "NFL")
+    emit_board_success(
+        out_df,
+        sport="NFL",
+        board=str(board_name),
+        league_id=str(next(iter(boards.keys()), "9")),
+        output=str(out_path),
+        slate=fetch_date,
+        raw_rows=int(fetched_rows),
+        seconds=time.perf_counter() - fetch_started,
+    )
+    print(f"[BOARD_OK] ROWS={len(out_df)} EXIT=0")
     assert_pick_type_persisted(
         out_path,
         allow_standard_only=bool(args.allow_standard_only),

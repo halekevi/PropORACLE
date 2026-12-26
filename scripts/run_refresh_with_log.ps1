@@ -3,7 +3,7 @@
   Line-move refresh (8AM additional-lines pass; optional 10:30 / 4:30 Disabled).
   Initial scrape + live publish is 9PM day-ahead; 1AM overnight; 3:45 full card
   before ~5AM; 8:00 additional / moved lines so the board is ready by 9.
-  8AM / 945AM is refill-only: failed/stale/empty boards (skip a fresh morning ok).
+  8AM / 945AM re-fetches the window list, including boards that already look fresh.
   Every window: fetch + line timestamps + live publish.
   Payout Force timestamps only when lines moved vs the previous/initial stamp.
   Wait for refresh.lock instead of skipping.
@@ -211,7 +211,7 @@ if (-not "$($env:PROPORACLE_BET_WINDOW)".Trim()) {
     $env:PROPORACLE_BET_WINDOW = $RunLabel
 }
 Write-Host "[REFRESH $RunLabel] Bet window $($env:PROPORACLE_BET_WINDOW) (line stamps + live publish; Force payout if lines moved)" -ForegroundColor DarkGray
-# Soft-pull allowlist for 8AM / 945 refill (failed/empty only; skip ESPN-empty golf etc.).
+# Soft-pull allowlist for 8AM / 945. Fetch even when a board is already on disk.
 if ("$RunLabel".Trim().ToUpperInvariant() -match '^(8AM|945)') {
     $softPull = Join-Path $Root "scripts\Apply-SoftPullFetchPlan.ps1"
     if (Test-Path -LiteralPath $softPull) {

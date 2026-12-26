@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -280,6 +281,15 @@ def main() -> None:
     args = ap.parse_args()
     season = int(args.season) if int(args.season) else last_completed_nfl_season()
 
+    out = Path(args.output)
+    if not out.is_absolute():
+        out = _NFL_ROOT / out
+    if out.is_file():
+        age_h = (time.time() - out.stat().st_mtime) / 3600.0
+        if age_h < 6.0:
+            print(f"[NFL step4] reuse {out} (age {age_h:.1f}h < 6h) -- skip ESPN pull")
+            return
+
     df = fetch_defense_table(season)
     used = season
     if not defense_table_is_complete(df):
@@ -293,9 +303,6 @@ def main() -> None:
         df = df.copy()
         df["season"] = used
 
-    out = Path(args.output)
-    if not out.is_absolute():
-        out = _NFL_ROOT / out
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False, encoding="utf-8-sig")
     print(f"[NFL step4] Wrote {out} rows={len(df)} (season={used})")

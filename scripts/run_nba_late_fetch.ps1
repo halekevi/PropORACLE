@@ -19,7 +19,7 @@ param(
     [string]$RunLabel = "",
     [switch]$SkipPayout,
     [string]$Date = "",
-    # 945AM default: only re-pull failed/stale/empty boards (skip a fresh morning NBA ok).
+    # 945AM / 8AM still fetch boards that already look fresh.
     [switch]$RefillFailed
 )
 
@@ -117,7 +117,7 @@ Write-Host "[LATE_FETCH] Pipeline slate date: $PipeDate" -ForegroundColor Cyan
 $script:CbbBoardStale = $false
 $script:Nba1hBoardStale = $false
 
-# 8AM / 945AM = refill failed/stale boards only (do not re-hammer a fresh morning ok).
+# 8AM / 945AM re-fetch the window list, including boards that already look fresh.
 # Also treat PROPORACLE_SOFT_PULL_WINDOW=945AM / REFILL_FAILED env (Launch once
 # mangled -RunLabel 945AM -> RunLabel=9 via scalar string splat).
 $runLabU = "$RunLabel".Trim().ToUpperInvariant()
@@ -139,7 +139,7 @@ if (Get-Command Get-PrizePicksCooldown -ErrorAction SilentlyContinue) {
     }
 }
 if ($script:RefillOnly) {
-    Write-Host "[LATE_FETCH] Refill mode ($RunLabel): skip sports with fresh ok boards; pull failed/stale/empty only." -ForegroundColor Cyan
+    Write-Host "[LATE_FETCH] Refill mode ($RunLabel): fetch the window list, including boards already on disk." -ForegroundColor Cyan
 }
 
 function Test-LateFetchShouldPullSport {
@@ -208,13 +208,8 @@ function Test-LateFetchShouldPullSport {
         Write-Host "[LATE_FETCH] $SportTag refill -- status=$status blocked=$([bool]$st.blocked)" -ForegroundColor DarkCyan
         return $true
     }
-    # Fresh morning ok (today after 04:00 ET stamp) → skip re-fetch.
+    # A fresh ok board is still fetched. Later posts and line moves land after the first pull.
     $at = "$($st.at)".Trim()
-    $freshOk = ($status -eq "ok" -and $n -gt 0 -and $at -match '^\d{4}-\d{2}-\d{2}T(0[4-9]|1[0-9]|2[0-3]):')
-    if ($freshOk -and $at.StartsWith($PipeDate)) {
-        Write-Host "[LATE_FETCH] $SportTag SKIP refill -- fresh ok n=$n at=$at" -ForegroundColor DarkGray
-        return $false
-    }
     # no_slate after a morning 403 window is untrusted -- refill once.
     if ($status -eq "no_slate") {
         Write-Host "[LATE_FETCH] $SportTag refill -- recheck no_slate at=$at" -ForegroundColor DarkCyan

@@ -188,8 +188,8 @@ function Get-PrizePicksStep1TimeoutSec {
     $nba = "$SportLabel".Trim().ToUpperInvariant() -in @("NBA", "NBA1H", "NBA1Q")
     $raw = "$($env:PROPORACLE_NBA_STEP1_TIMEOUT_SEC)".Trim()
     if ($nba -and $raw -match '^\d+$') { return [Math]::Max(60, [int]$raw) }
-    if ($nba) { return 600 }
-    if ("$Mode" -eq "http") { return 240 }
+    if ($nba) { return 240 }
+    if ("$Mode" -eq "http") { return 180 }
     return 180
 }
 
@@ -906,6 +906,15 @@ function Invoke-PrizePicksStep1Cascade {
                 return $false
             }
             if ($exit -eq 124) {
+                if ($deferCdp -and -not $cdpOnly) {
+                    Add-PrizePicksDeferredCdp -Kind "cascade" -SportLabel $SportLabel -WorkDir $WorkDir `
+                        -ScriptRel $ScriptRel -OutputPath $OutputPath -PipelineDate $PipelineDate `
+                        -HttpArgs $HttpArgs -CdpExtraArgs $CdpExtraArgs -PlaywrightExtraArgs $PlaywrightExtraArgs `
+                        -SkipDateHealth:$SkipDateHealth -FailFastFlag $FailFastFlag
+                    Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_timeout_defer_cdp" -PipelineDate $PipelineDate
+                    Write-PP "      [$SportLabel] HTTP timed out -- queued for CDP after every league HTTP" "Yellow"
+                    return $false
+                }
                 Write-Step1FetchStatus -OutputPath $OutputPath -Status failed -SportLabel $SportLabel -Reason "http_timeout" -PipelineDate $PipelineDate
                 Write-PP "      [$SportLabel] HTTP timed out -- not falling back to CDP" "Yellow"
                 return $false

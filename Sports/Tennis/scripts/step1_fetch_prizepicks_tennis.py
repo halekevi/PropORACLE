@@ -480,7 +480,16 @@ def main() -> None:
         help="CDP connect_over_cdp timeout in ms (default 30000).",
     )
     ap.add_argument("--playwright", action="store_true")
+    ap.add_argument("--date", default="", help="Slate date YYYY-MM-DD. Future slates skip in_game=true.")
+    from utils.pp_step1_console import add_shared_args, handle_early_exit
+
+    add_shared_args(ap)
     args = ap.parse_args()
+    from utils.pp_fetch import preflight_imports
+
+    preflight_imports()
+    if handle_early_exit(args, board="TENNIS", output=str(args.output)):
+        return
     fail_fast = bool(args.fail_fast) or bool(str(args.cdp).strip())
 
     if not args.list_leagues:
@@ -641,8 +650,19 @@ def main() -> None:
                     session_jitter=(0.2, 0.8),
                     wave_gap_seconds=(0.5, 1.0),
                 )
+            from utils.pp_fetch import include_in_game_for_slate
+
+            fetch_kw["include_in_game"] = include_in_game_for_slate(
+                str(getattr(args, "date", "") or ""),
+                force=bool(getattr(args, "force_in_game", False)),
+            )
             data, included = nba.fetch_projections(**fetch_kw)
         except Exception as e:
+            from utils.pp_fetch import Fetch403, FetchTimeout
+
+            if isinstance(e, (Fetch403, FetchTimeout)):
+                print(f"[Tennis step1] Fetch failed: {e}")
+                sys.exit(1)
             if _fallback_to_existing_csv(f"fetch failed ({e})"):
                 print("[Tennis step1] BOARD_OK_FALLBACK")
                 return
@@ -767,6 +787,19 @@ def main() -> None:
     assert_pick_type_persisted(out_path, sport="Tennis")
     print(f"[Tennis step1] Saved → {out_path}")
     print("[Tennis step1] BOARD_OK")
+    from utils.pp_step1_console import emit_board_success
+
+    emit_board_success(
+        df,
+        sport="TENNIS",
+        board="TENNIS",
+        league_id=str(use_id),
+        output=str(out_path),
+        slate=str(getattr(args, "date", "") or "")[:10],
+        raw_rows=len(df),
+        seconds=0.0,
+    )
+    print(f"[BOARD_OK] ROWS={len(df)} EXIT=0")
 
 
 if __name__ == "__main__":

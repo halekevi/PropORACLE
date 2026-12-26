@@ -513,6 +513,33 @@ def main():
             print(f"[NHL step2] Checkpoint: {processed_count} players processed")
 
     write_csv(results, args.output)
+    try:
+        import pandas as pd
+        from utils.pick_line_standard import (
+            attach_standard_line_and_deviation,
+            log_goblin_standard_line_fill,
+        )
+
+        filled = pd.read_csv(args.output)
+        name_col = "player_name" if "player_name" in filled.columns else "player"
+        prop_col = "stat_norm" if "stat_norm" in filled.columns else "stat_type"
+        line_col = "line_score" if "line_score" in filled.columns else "line"
+        filled = attach_standard_line_and_deviation(
+            filled,
+            sport="nhl",
+            player_col=name_col,
+            prop_norm_col=prop_col,
+            line_col=line_col,
+            pick_type_col="pick_type",
+            backfill_goblin=False,
+            preserve_existing_standard_line=True,
+            normalize_pick_type=True,
+            reclassify_discounts=False,
+        )
+        filled.to_csv(args.output, index=False, encoding="utf-8-sig")
+        log_goblin_standard_line_fill(filled, tag="[NHL step2]")
+    except Exception as exc:
+        print(f"[NHL step2] standard_line sibling fill skipped: {exc}")
     partial = args.output + ".partial"
     if os.path.exists(partial):
         os.remove(partial)

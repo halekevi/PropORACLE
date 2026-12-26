@@ -137,10 +137,9 @@ def test_soft_pull_5am_defers_period_boards_to_945():
         root=_ROOT,
         skip_espn=True,
     )
-    # Periods are on the 945 candidate list (may still skip_fresh individually).
-    assert "NBA1H" in (
-        plan945["fetch"] + plan945.get("skip_fresh", []) + plan945.get("pipeline", [])
-    ) or "NBA1H" in _spf._WINDOW_BASE["945AM"]
+    # Periods are on the 945 fetch list. A board already on disk does not drop them.
+    assert "NBA1H" in plan945["fetch"]
+    assert "NBA1H" in plan945["pipeline"]
 
 
 def test_soft_pull_5am_consumes_radar_failed_only(tmp_path: Path):
@@ -158,7 +157,7 @@ def test_soft_pull_5am_consumes_radar_failed_only(tmp_path: Path):
         ),
         encoding="utf-8",
     )
-    # Fresh NBA board so 5AM would normally skip_fresh NBA — not in radar refill.
+    # Fresh NBA board stays on the 5AM fetch list. Radar refill is only the failed sports.
     nba = tmp_path / "outputs" / "2026-12-18" / "nba"
     nba.mkdir(parents=True)
     (nba / "step1_pp_props_today.csv").write_text(
@@ -184,3 +183,28 @@ def test_soft_pull_5am_consumes_radar_failed_only(tmp_path: Path):
     assert plan["radar_refill"] == ["NHL", "NFL", "SOCCER"]
     assert "NHL" not in plan["skip_window"]
     assert any("radar_refill" in n for n in plan["notes"])
+    assert "NBA" in plan["fetch"]
+    assert "NBA" not in plan["skip_fresh"]
+
+
+def test_soft_pull_does_not_skip_a_fresh_board(tmp_path: Path):
+    nba = tmp_path / "outputs" / "2026-12-20" / "nba"
+    nba.mkdir(parents=True)
+    (nba / "step1_pp_props_today.csv").write_text(
+        "pp_game_id,team\n" + "\n".join(f"{i},OKC" for i in range(60)),
+        encoding="utf-8",
+    )
+    (nba / "step1_fetch_status.json").write_text(
+        json.dumps({"status": "ok", "blocked": False, "at": "2026-12-19T21:50:16"}),
+        encoding="utf-8",
+    )
+    for window in ("1AM", "5AM", "945AM"):
+        plan = build_plan(
+            window=window,
+            slate="2026-12-20",
+            root=tmp_path,
+            skip_espn=True,
+        )
+        assert "NBA" in plan["fetch"], window
+        assert "NBA" not in plan["skip_fresh"], window
+        assert plan["skip_fresh"] == []

@@ -450,17 +450,25 @@ def main() -> None:
     df["line_num"] = pd.to_numeric(df["line"], errors="coerce")
 
     std_df = df[(df["pick_type"] == "Standard") & df["line_num"].notna()]
+    game_col = "pp_game_id" if "pp_game_id" in df.columns else ("game_id" if "game_id" in df.columns else "")
+    group_cols = ["player", "prop_norm"] + ([game_col] if game_col else [])
     std_lookup: dict = (
-        std_df.groupby(["player", "prop_norm"])["line_num"]
-        .first()
+        std_df.groupby(group_cols, dropna=False)["line_num"]
+        .max()
         .to_dict()
     )
 
     # Vectorized standard_line via tuple key map
-    df["standard_line"] = [
-        std_lookup.get((p, pn), None)
-        for p, pn in zip(df["player"], df["prop_norm"])
-    ]
+    if game_col:
+        df["standard_line"] = [
+            std_lookup.get((p, pn, gid), None)
+            for p, pn, gid in zip(df["player"], df["prop_norm"], df[game_col])
+        ]
+    else:
+        df["standard_line"] = [
+            std_lookup.get((p, pn), None)
+            for p, pn in zip(df["player"], df["prop_norm"])
+        ]
 
     rank_lookup: dict = {}
     for (player, prop_norm, pick_type), grp in df[

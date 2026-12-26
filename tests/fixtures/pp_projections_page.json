@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "type": "projection",
+      "id": "1001",
+      "attributes": {
+        "line_score": 20.5,
+        "stat_type": "Points",
+        "odds_type": "standard",
+        "start_time": "2026-12-19T19:00:00-05:00"
+      },
+      "relationships": {
+        "new_player": {"data": {"type": "new_player", "id": "p1"}}
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "new_player",
+      "id": "p1",
+      "attributes": {"name": "Fixture Player", "team": "BOS"}
+    }
+  ],
+  "links": {}
+}

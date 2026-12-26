@@ -301,7 +301,16 @@ def main() -> None:
     ap.add_argument("--fail-fast", action="store_true")
     ap.add_argument("--cdp", default="")
     ap.add_argument("--playwright", action="store_true")
+    ap.add_argument("--date", default="", help="Slate date YYYY-MM-DD. Future slates skip in_game=true.")
+    from utils.pp_step1_console import add_shared_args, handle_early_exit
+
+    add_shared_args(ap)
     args = ap.parse_args()
+    from utils.pp_fetch import preflight_imports
+
+    preflight_imports()
+    if handle_early_exit(args, board="GOLF", output=str(args.output)):
+        return
 
     if args.list_leagues:
         list_leagues_and_print(retries=args.retries)
@@ -381,14 +390,25 @@ def main() -> None:
                 max_pages=int(args.max_pages),
             )
         else:
+            from utils.pp_fetch import include_in_game_for_slate
+
             data, included = nba.fetch_projections(
                 league_id=use_id,
                 per_page=args.per_page,
                 max_pages=min(4, args.max_pages) if args.fail_fast else args.max_pages,
                 retries=min(2, args.retries) if args.fail_fast else args.retries,
                 first_page_waves=1 if args.fail_fast else 3,
+                include_in_game=include_in_game_for_slate(
+                    str(getattr(args, "date", "") or ""),
+                    force=bool(getattr(args, "force_in_game", False)),
+                ),
             )
     except Exception as e:
+        from utils.pp_fetch import Fetch403, FetchTimeout
+
+        if isinstance(e, (Fetch403, FetchTimeout)):
+            print(f"[Golf step1] Fetch failed: {e}")
+            sys.exit(1)
         if _fallback_to_existing_csv(f"fetch failed ({e})"):
             print("[Golf step1] BOARD_OK_FALLBACK")
             return
@@ -459,6 +479,19 @@ def main() -> None:
     try_archive_lines(df, sport=archive_sport, only_fetched_at=pull_ts)
     print(f"[Golf step1] Saved → {out_path}")
     print("[Golf step1] BOARD_OK")
+    from utils.pp_step1_console import emit_board_success
+
+    emit_board_success(
+        df,
+        sport="GOLF",
+        board=archive_sport,
+        league_id=str(use_id),
+        output=str(out_path),
+        slate=str(getattr(args, "date", "") or "")[:10],
+        raw_rows=len(df),
+        seconds=0.0,
+    )
+    print(f"[BOARD_OK] ROWS={len(df)} EXIT=0")
 
 
 if __name__ == "__main__":

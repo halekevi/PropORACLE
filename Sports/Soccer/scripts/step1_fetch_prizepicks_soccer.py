@@ -135,91 +135,18 @@ def fetch_board(
     retries: int = 5,
     *,
     fail_fast: bool = False,
+    include_in_game: bool = True,
 ) -> tuple[list, list]:
-    """Fetch props for a board — HTTP (curl_cffi) first, urllib fallback."""
-    try:
-        from utils.prizepicks_cdp import assert_prizepicks_fetch_allowed
+    """Fetch one soccer board through the shared HTTP client."""
+    del fail_fast, retries
+    from utils.pp_fetch import fetch_projections as _shared_fetch_projections
 
-        assert_prizepicks_fetch_allowed()
-    except Exception as _gate_exc:
-        print(f"    PrizePicks fetch gate blocked — skipping {league_name} ({_gate_exc})")
-        return [], []
-    all_data: list = []
-    all_included: list = []
-    seen: set[str] = set()
-
-    def _extend(data: list, included: list) -> int:
-        added = 0
-        for obj in data or []:
-            oid = str(obj.get("id", "")).strip()
-            if oid and oid not in seen:
-                seen.add(oid)
-                all_data.append(obj)
-                added += 1
-        all_included.extend(included or [])
-        return added
-
-    http_ok = False
-    try:
-        ensure_chrome131()
-        # Fail-fast: one session wave, short gaps, no 90s DataDome cooldown windows.
-        kw: dict = {
-            "per_page": per_page,
-            "max_pages": 4 if fail_fast else 10,
-            "retries": max(1, min(retries, 2 if fail_fast else retries)),
-        }
-        if fail_fast:
-            kw.update(
-                fail_fast=True,
-                first_page_waves=1,
-                forbid_cooldown_threshold=99,
-                forbid_max_cooldown_windows=0,
-                inter_page_delay=(0.4, 1.0),
-                session_jitter=(0.2, 0.8),
-                wave_gap_seconds=(0.5, 1.0),
-            )
-        data, included = fetch_pp_projections(str(league_id), **kw)
-        if data:
-            n = _extend(data, included)
-            http_ok = True
-            print(f"    HTTP (curl_cffi) in_game=false: {n} props")
-    except Exception as e:
-        print(f"    HTTP fetch failed ({type(e).__name__}: {e})")
-
-    if not http_ok:
-        if fail_fast:
-            print(f"    Fail-fast: skipping urllib long-retry fallback for {league_name}")
-            return all_data, all_included
-        print(f"    Falling back to urllib for {league_name}...")
-        return _fetch_board_urllib(
-            league_id, league_name, per_page=per_page, fail_fast=fail_fast
-        )
-
-    # Live in-game board supplement (not covered by fetch_pp_projections defaults)
-    try:
-        session = make_pp_session(HEADERS)
-        url = (
-            f"https://api.prizepicks.com/projections"
-            f"?league_id={league_id}"
-            f"&per_page={per_page}"
-            f"&single_stat=true"
-            f"&in_game=true"
-            f"&game_mode=pickem"
-        )
-        r = session.get(url, timeout=15 if fail_fast else 30)
-        if r.status_code == 200:
-            j = r.json()
-            n = _extend(j.get("data") or [], j.get("included") or [])
-            if n:
-                print(f"    HTTP in_game=true supplement: +{n} props")
-        elif r.status_code == 403:
-            print("    HTTP in_game=true: 403 (skipped)")
-        else:
-            print(f"    HTTP in_game=true: status {r.status_code}")
-    except Exception as e:
-        print(f"    in_game=true supplement skipped: {e}")
-
-    return all_data, all_included
+    return _shared_fetch_projections(
+        str(league_id),
+        per_page=per_page,
+        max_pages=10,
+        include_in_game=include_in_game,
+    )
 
 
 def fetch_boards_via_cdp(
@@ -453,13 +380,21 @@ def main():
         help="CDP connect_over_cdp timeout in ms (default 30000; avoids Playwright 180s hang).",
     )
     ap.add_argument("--playwright", action="store_true", help="Launch Chromium if CDP is not used.")
+    from utils.pp_step1_console import add_shared_args, handle_early_exit
+
+    add_shared_args(ap)
     args = ap.parse_args()
+    from utils.pp_fetch import preflight_imports
+
+    preflight_imports()
+    if handle_early_exit(args, board="SOCCER", output=str(args.output)):
+        return
     out_path = Path(args.output)
     fail_fast = bool(args.fail_fast) or bool(str(args.cdp).strip())
 
     primary_id = str(args.league_id).strip() if args.league_id is not None else "82"
     if not primary_id.isdigit():
-        print(f"❌ --league_id must be numeric, got {args.league_id!r}")
+        print(f" --league_id must be numeric, got {args.league_id!r}")
         sys.exit(2)
 
     # World Cup boards first — they succeed quickly; club SOCCER (82) often hits
@@ -482,7 +417,7 @@ def main():
     if args.include_season:
         _add_board("262", "SOCCERSZN")
 
-    print(f"📡 Fetching PrizePicks Soccer | boards: {[n for _, n in boards_to_fetch]}")
+    print(f" Fetching PrizePicks Soccer | boards: {[n for _, n in boards_to_fetch]}")
     if fail_fast:
         print("  [mode] fail-fast HTTP (or CDP) — no long 403 cooldown stacks")
 
@@ -512,35 +447,54 @@ def main():
                 if data:
                     rows = build_rows(data, included, lname)
                     all_rows.extend(rows)
-                    print(f"    ✓ {len(rows)} rows parsed")
+                    print(f"     {len(rows)} rows parsed")
                 else:
-                    print(f"    ⚠️ No data for {lname} — may not be on the board today")
+                    print(f"     No data for {lname} — may not be on the board today")
         except Exception as e:
             if use_playwright:
-                print(f"❌ Playwright soccer fetch failed ({type(e).__name__}: {e})")
+                print(f" Playwright soccer fetch failed ({type(e).__name__}: {e})")
                 sys.exit(1)
-            print(f"❌ CDP soccer fetch failed ({type(e).__name__}: {e})")
+            print(f" CDP soccer fetch failed ({type(e).__name__}: {e})")
             print("   Falling back to fail-fast HTTP...")
             cdp_url = ""
 
     if not cdp_url and not use_playwright:
-        for lid, lname in boards_to_fetch:
-            print(f"\n  → {lname} (league_id={lid})")
-            data, included = fetch_board(
-                lid,
-                lname,
-                retries=int(args.max_retries),
-                fail_fast=fail_fast,
+        from utils.pp_fetch import (
+            Fetch403,
+            FetchTimeout,
+            fetch_boards_http_then_cdp,
+            include_in_game_for_slate,
+        )
+
+        include_in_game = include_in_game_for_slate(
+            str(args.date or ""), force=bool(getattr(args, "force_in_game", False))
+        )
+        try:
+            pulls = fetch_boards_http_then_cdp(
+                boards_to_fetch,
+                include_in_game=include_in_game,
+                per_page=250,
+                max_pages=4 if fail_fast else 10,
             )
+        except Fetch403 as e:
+            print(f"[FAIL] Soccer HTTP 403: {e}")
+            sys.exit(1)
+        except FetchTimeout as e:
+            print(f"[FAIL] Soccer HTTP timeout: {e}")
+            sys.exit(1)
+        for pull in pulls:
+            lname = str(pull.get("name") or "")
+            data = list(pull.get("data") or [])
+            included = list(pull.get("included") or [])
             if data:
                 rows = build_rows(data, included, lname)
                 all_rows.extend(rows)
-                print(f"    ✓ {len(rows)} rows parsed")
+                print(f"    {len(rows)} rows parsed")
             else:
-                print(f"    ⚠️ No data for {lname} — may not be on the board today")
+                print(f"    No data for {lname}")
 
     if not all_rows:
-        print("\n❌ No soccer props fetched — nothing on the board right now.")
+        print("\n No soccer props fetched — nothing on the board right now.")
         if args.append and out_path.is_file():
             print("   (--append: left existing output file unchanged)")
             sys.exit(0)
@@ -641,7 +595,12 @@ def main():
         include_tomorrow=bool(args.include_tomorrow),
         allow_nearest_future=bool(args.allow_nearest_future),
     )
-    archive_fresh_board(fresh_filtered, "SOCCER", pull_ts=pull_ts)
+    if fresh_filtered is not None and "league_id" in fresh_filtered.columns:
+        from scripts.line_history_archive import try_archive_lines
+
+        try_archive_lines(fresh_filtered, sport="SOCCER", only_fetched_at=pull_ts, split_boards=True)
+    else:
+        archive_fresh_board(fresh_filtered, "SOCCER", pull_ts=pull_ts)
 
     if len(df) == 0:
         print(no_props_log_line("Soccer", str(args.date).strip()))
@@ -662,11 +621,24 @@ def main():
     from utils.pick_type_persist import assert_pick_type_persisted
 
     assert_pick_type_persisted(args.output, sport="Soccer")
-    print(f"\n✅ Saved {len(df)} rows -> {args.output}")
+    print(f"\nSaved {len(df)} rows -> {args.output}")
     league_counts = df["league"].value_counts().to_dict()
     print(f"   Leagues: {league_counts}")
     prop_counts = df["prop_type"].value_counts().head(10).to_dict()
     print(f"   Top props: {prop_counts}")
+    from utils.pp_step1_console import emit_board_success
+
+    emit_board_success(
+        df,
+        sport="SOCCER",
+        board="SOCCER",
+        league_id=str(primary_id),
+        output=str(args.output),
+        slate=str(args.date or "")[:10],
+        raw_rows=len(df),
+        seconds=0.0,
+    )
+    print(f"[BOARD_OK] ROWS={len(df)} EXIT=0")
 
 
 if __name__ == "__main__":
