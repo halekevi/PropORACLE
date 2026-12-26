@@ -1969,7 +1969,7 @@ body > nav.snav.glass-card {
           background:rgba(212,175,55,.1)!important;color:var(--accent)!important;
           box-shadow:none!important;cursor:pointer;
           transition:background .15s,border-color .15s,opacity .15s;
-          backdrop-filter:blur(8px) saturate(180%);
+          backdrop-filter:none;-webkit-backdrop-filter:none;
           white-space:normal!important;line-height:1.2!important;min-width:0;
         }
         #props-board .pb-toolbar button:hover,
@@ -1999,38 +1999,116 @@ body > nav.snav.glass-card {
           background:rgba(255,255,255,.05)!important;
         }
         #props-board .pb-tabs{
-          display:grid!important;
-          grid-template-columns:repeat(2,minmax(0,1fr))!important;
+          display:flex!important;
+          flex-wrap:wrap!important;
           gap:8px!important;
           margin:0 0 10px;
           align-items:stretch;
         }
-        #props-board .pb-tab[data-tab="Goblin"]{grid-column:1;grid-row:1;}
-        #props-board .pb-tab[data-tab="Demon"]{grid-column:2;grid-row:1;}
-        #props-board .pb-tab[data-tab="Standard"]{grid-column:1/-1;grid-row:2;}
-        #props-board .pb-side[data-side="OVER"]{grid-column:1;grid-row:3;}
-        #props-board .pb-side[data-side="UNDER"]{grid-column:2;grid-row:3;}
-        #props-board .pb-tab,
-        #props-board .pb-side,
-        #props-board .pb-group{
-          font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;
-          padding:10px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.09);
-          background:rgba(255,255,255,.03);color:var(--muted);cursor:pointer;transition:all .15s;
-          backdrop-filter:blur(8px) saturate(180%);
-          width:100%;box-sizing:border-box;justify-content:center;text-align:center;
-          display:inline-flex;align-items:center;min-width:0;
-          white-space:normal;line-height:1.2;
+        /* Segmented pick-type / side / flag groups */
+        #props-board .pb-pick-seg,
+        #props-board .pb-side-seg,
+        #props-board .pb-flag-seg{
+          display:inline-flex!important;
+          align-items:center;
+          gap:2px;
+          padding:3px;
+          border-radius:20px;
+          border:1px solid rgba(255,255,255,.09);
+          background:rgba(255,255,255,.03);
+          box-sizing:border-box;
+          min-width:0;
+          flex:1 1 auto;
         }
-        #props-board .pb-tab.active,
-        #props-board .pb-side.active,
-        #props-board .pb-group.active{
-          background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.3);color:var(--accent);
+        #props-board .pb-pick-seg{flex:1 1 220px;}
+        #props-board .pb-side-seg{flex:0 1 180px;}
+        #props-board .pb-flag-seg{
+          flex:1 1 280px;
+          gap:4px;
+          overflow:hidden;
+        }
+        #props-board .pb-flag-seg label{
+          display:inline-flex!important;align-items:center;gap:5px;cursor:pointer;user-select:none;
+          font-family:'Inter',sans-serif;font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+          padding:6px 10px;border-radius:20px;border:1px solid transparent;
+          background:transparent;color:var(--muted);
+          transition:all .15s;
+          backdrop-filter:none;
+          width:auto;max-width:100%;box-sizing:border-box;min-width:0;flex:1 1 0;
+          white-space:normal;line-height:1.25;overflow:hidden;
+        }
+        #props-board .pb-flag-seg label:hover{
+          color:var(--accent);
+          background:rgba(255,255,255,.04);
+          border-color:rgba(212,175,55,.18);
+        }
+        #props-board .pb-flag-seg label:has(input:checked){
+          background:rgba(212,175,55,.1);
+          border-color:rgba(212,175,55,.3);
+          color:var(--accent);
+        }
+        #props-board .pb-tab,
+        #props-board .pb-side{
+          font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.2px;
+          padding:8px 14px;border-radius:20px;border:1px solid transparent;
+          background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;
+          width:auto;box-sizing:border-box;justify-content:center;text-align:center;
+          display:inline-flex;align-items:center;min-width:0;flex:1 1 0;
+          white-space:nowrap;line-height:1.2;
+          box-shadow:none;backdrop-filter:none;
+        }
+        #props-board .pb-tab:hover,
+        #props-board .pb-side:hover{
+          color:var(--accent);
+          background:rgba(255,255,255,.04);
+          border-color:rgba(212,175,55,.18);
+        }
+        #props-board .pb-pick-seg .pb-tab.active,
+        #props-board .pb-pick-seg .pb-tab.active.on,
+        #props-board .pb-pick-seg .pb-tab.slate-filter-btn.on,
+        #props-board .pb-side-seg .pb-side.active,
+        #props-board .pb-side-seg .pb-side.slate-filter-btn.on{
+          background:rgba(212,175,55,.1)!important;
+          border-color:rgba(212,175,55,.3)!important;
+          color:var(--accent)!important;
+          box-shadow:none!important;
         }
         #props-board .pb-groups{
-          display:grid!important;
-          grid-template-columns:minmax(0,1fr)!important;
-          gap:8px!important;
+          display:inline-flex!important;
+          align-items:center;
+          gap:2px;
+          padding:3px;
+          border-radius:20px;
+          border:1px solid rgba(255,255,255,.09);
+          background:rgba(255,255,255,.03);
+          box-sizing:border-box;
+          width:100%;
+          max-width:100%;
           margin:0 0 10px;
+          min-width:0;
+        }
+        #props-board .pb-group{
+          font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;
+          padding:10px 12px;border-radius:20px;border:1px solid transparent;
+          background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;
+          backdrop-filter:none;
+          width:auto;box-sizing:border-box;justify-content:center;text-align:center;
+          display:inline-flex;align-items:center;min-width:0;flex:1 1 0;
+          white-space:nowrap;line-height:1.2;
+          box-shadow:none;
+        }
+        #props-board .pb-group:hover{
+          color:var(--accent);
+          background:rgba(255,255,255,.04);
+          border-color:rgba(212,175,55,.18);
+        }
+        #props-board .pb-group.active,
+        #props-board .pb-group.active.on,
+        #props-board .pb-group.slate-filter-btn.on{
+          background:rgba(212,175,55,.1)!important;
+          border-color:rgba(212,175,55,.3)!important;
+          color:var(--accent)!important;
+          box-shadow:none!important;
         }
         #props-board .pb-filters{
           display:flex!important;
@@ -2044,13 +2122,17 @@ body > nav.snav.glass-card {
           gap:8px!important;
           width:100%;
         }
+        #props-board,
+        #props-board *{
+          backdrop-filter:none!important;
+          -webkit-backdrop-filter:none!important;
+        }
         #props-board .pb-filters label{
           display:inline-flex!important;align-items:center;gap:6px;cursor:pointer;user-select:none;
           font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
           padding:6px 8px;border-radius:20px;border:1px solid rgba(255,255,255,.09);
           background:rgba(255,255,255,.03);color:var(--muted);
           transition:background .15s,border-color .15s,color .15s;
-          backdrop-filter:blur(8px) saturate(180%);
           width:100%!important;max-width:100%!important;box-sizing:border-box;min-width:0;
           white-space:normal;line-height:1.25;
           flex:unset!important;grid-column:auto!important;
@@ -2119,26 +2201,31 @@ body > nav.snav.glass-card {
           border-collapse:collapse;
           table-layout:auto;
           font-size:clamp(10px,1.05vw,12px);
-          line-height:1.25;
+          line-height:1.35;
         }
         #props-board table.pb-table th,#props-board table.pb-table td{
-          padding:clamp(3px,.35vw,6px) clamp(4px,.45vw,8px);
+          padding:8px 12px;
           text-align:left;border-bottom:1px solid rgba(255,255,255,.06);
           white-space:nowrap;vertical-align:middle;
         }
         #props-board table.pb-table th{
-          position:sticky;top:0;background:#141820;z-index:2;font-weight:600;cursor:pointer;user-select:none;
-          font-size:clamp(8px,.85vw,10px);letter-spacing:.03em;line-height:1.15;text-transform:uppercase;
+          position:sticky;top:0;background:#0c0c0c;z-index:2;font-weight:600;cursor:pointer;user-select:none;
+          font-size:10px;letter-spacing:.04em;line-height:1.2;text-transform:uppercase;
+          padding-top:10px;padding-bottom:10px;
+          backdrop-filter:none;-webkit-backdrop-filter:none;
         }
         #props-board table.pb-table th.pb-sort-active{color:#f0a500;}
         #props-board table.pb-table th.pb-check-col,#props-board table.pb-table td.pb-check-cell{
-          width:1.6rem;min-width:1.6rem;padding:4px 2px;cursor:default;text-align:center;
+          width:1.6rem;min-width:1.6rem;padding:8px 4px;cursor:default;text-align:center;
         }
-        #props-board table.pb-table th:nth-child(2),#props-board table.pb-table td.pb-side-cell{min-width:3.2rem;}
+        #props-board table.pb-table th:nth-child(2),#props-board table.pb-table td.pb-side-cell{min-width:3.4rem;}
         #props-board table.pb-table th:nth-child(3),#props-board table.pb-table td.pb-player{min-width:8.5rem;}
-        #props-board table.pb-table th:nth-child(4),#props-board table.pb-table td.pb-team{min-width:2.6rem;}
-        #props-board table.pb-table th:nth-child(5),#props-board table.pb-table td.pb-prop{min-width:6.5rem;}
-        #props-board table.pb-table td.pb-num{font-variant-numeric:tabular-nums;text-align:right;}
+        #props-board table.pb-table th:nth-child(4),#props-board table.pb-table td.pb-team{min-width:2.8rem;padding-right:8px;}
+        #props-board table.pb-table th:nth-child(5),#props-board table.pb-table td.pb-prop{min-width:5rem;max-width:9rem;}
+        #props-board table.pb-table td.pb-num{
+          font-variant-numeric:tabular-nums;text-align:right;
+          padding-left:14px;padding-right:14px;
+        }
         #props-board table.pb-table th[data-sort="line"],
         #props-board table.pb-table th[data-sort="proj"],
         #props-board table.pb-table th[data-sort="l5_avg"],
@@ -2147,31 +2234,42 @@ body > nav.snav.glass-card {
         #props-board table.pb-table th[data-sort="season"],
         #props-board table.pb-table th[data-sort="l10"],
         #props-board table.pb-table th[data-sort="l20"],
-        #props-board table.pb-table th[data-sort="games_played"]{text-align:right;}
-        /* Sticky identity cols while scrolling horizontally */
+        #props-board table.pb-table th[data-sort="games_played"]{
+          text-align:right;
+          padding-left:14px;padding-right:14px;
+        }
+        /* Sea carries % + fraction — give it room so it doesn't kiss L10 */
+        #props-board table.pb-table th[data-sort="season"],
+        #props-board table.pb-table td.pb-num:nth-child(10){min-width:5.75rem;}
+        #props-board table.pb-table th[data-sort="l10"],
+        #props-board table.pb-table td.pb-num:nth-child(11){min-width:3.4rem;}
+        #props-board table.pb-table th[data-sort="games_played"],
+        #props-board table.pb-table td.pb-col-gp{min-width:2.6rem;}
+        #props-board table.pb-table td.pb-num small{margin-left:.35em;}
+        /* Sticky identity cols while scrolling horizontally — neutral charcoal, no navy/blue */
         #props-board table.pb-table th:nth-child(1),
         #props-board table.pb-table td.pb-check-cell{
-          position:sticky;left:0;z-index:3;background:#141820;
+          position:sticky;left:0;z-index:3;background:#0c0c0c;
         }
-        #props-board table.pb-table td.pb-check-cell{background:#0f1218;z-index:1;}
+        #props-board table.pb-table td.pb-check-cell{background:#080808;z-index:1;}
         #props-board table.pb-table th:nth-child(2),
         #props-board table.pb-table td.pb-side-cell{
-          position:sticky;left:1.6rem;z-index:3;background:#141820;
+          position:sticky;left:1.6rem;z-index:3;background:#0c0c0c;
         }
-        #props-board table.pb-table td.pb-side-cell{background:#0f1218;z-index:1;}
+        #props-board table.pb-table td.pb-side-cell{background:#080808;z-index:1;}
         #props-board table.pb-table th:nth-child(3),
         #props-board table.pb-table td.pb-player{
-          position:sticky;left:4.8rem;z-index:3;background:#141820;
+          position:sticky;left:4.8rem;z-index:3;background:#0c0c0c;
           box-shadow:2px 0 0 rgba(255,255,255,.06);
         }
-        #props-board table.pb-table td.pb-player{background:#0f1218;z-index:1;white-space:normal;max-width:14rem;}
+        #props-board table.pb-table td.pb-player{background:#080808;z-index:1;white-space:normal;max-width:14rem;}
         #props-board table.pb-table td.pb-prop{white-space:normal;max-width:11rem;}
         #props-board table.pb-table tr.pb-flag-thin{background:rgba(255,180,60,.06);}
         #props-board table.pb-table tr.pb-selected{background:rgba(240,165,0,.08);}
         #props-board table.pb-table tr.pb-max-gate > td{background:rgba(125,255,203,.07);}
         #props-board table.pb-table tr.pb-max-gate > td.pb-check-cell,
         #props-board table.pb-table tr.pb-max-gate > td.pb-side-cell,
-        #props-board table.pb-table tr.pb-max-gate > td.pb-player{background:rgba(18,28,24,.98);}
+        #props-board table.pb-table tr.pb-max-gate > td.pb-player{background:rgba(10,14,12,.98);}
         #props-board table.pb-table tr.pb-max-gate > td:first-child{box-shadow:inset 3px 0 0 var(--green);}
         #props-board table.pb-table tr.pb-flag-multi td.pb-player::after{content:" · multi";opacity:.55;font-size:9px;}
         #props-board .pb-na{opacity:.45;font-style:italic;}
@@ -2190,12 +2288,9 @@ body > nav.snav.glass-card {
 
         /* Mid board (~tablet / half desktop): denser chips, 2-up groups */
         @container props-board (min-width:560px){
-          #props-board .pb-groups{
-            grid-template-columns:repeat(2,minmax(0,1fr))!important;
-          }
+          #props-board .pb-group{padding:9px 14px;font-size:11px;}
           #props-board .pb-tab,
-          #props-board .pb-side,
-          #props-board .pb-group{padding:9px 12px;font-size:11px;}
+          #props-board .pb-side{padding:8px 16px;font-size:12px;}
           #props-board .pb-actions-row .hero-btn,
           #props-board .pb-actions-row button{font-size:11px!important;padding-left:10px!important;padding-right:10px!important;}
           #props-board table.pb-table .pb-col-proj{display:table-cell;}
@@ -2204,13 +2299,12 @@ body > nav.snav.glass-card {
         /* Wide board: pack filters + actions; show all cols */
         @container props-board (min-width:820px){
           #props-board .pb-tabs{
-            grid-template-columns:repeat(6,minmax(0,1fr))!important;
+            flex-wrap:nowrap!important;
+            align-items:center;
           }
-          #props-board .pb-tab[data-tab="Goblin"]{grid-column:1;grid-row:1;}
-          #props-board .pb-tab[data-tab="Demon"]{grid-column:2;grid-row:1;}
-          #props-board .pb-tab[data-tab="Standard"]{grid-column:3 / span 2;grid-row:1;}
-          #props-board .pb-side[data-side="OVER"]{grid-column:5;grid-row:1;}
-          #props-board .pb-side[data-side="UNDER"]{grid-column:6;grid-row:1;}
+          #props-board .pb-pick-seg{flex:0 1 auto;}
+          #props-board .pb-side-seg{flex:0 0 auto;}
+          #props-board .pb-flag-seg{flex:1 1 auto;min-width:0;}
           #props-board .pb-filters{
             display:grid!important;
             grid-template-columns:repeat(4,minmax(0,1fr))!important;
@@ -2234,17 +2328,29 @@ body > nav.snav.glass-card {
           #props-board table.pb-table .pb-col-l20,
           #props-board table.pb-table .pb-col-gp{display:table-cell;}
           #props-board table.pb-table td.pb-player{max-width:18rem;}
-          #props-board table.pb-table td.pb-prop{max-width:14rem;}
+          #props-board table.pb-table td.pb-prop{max-width:10rem;}
         }
 
         @container props-board (min-width:1100px){
           #props-board .pb-toolbar{gap:10px 14px;}
           #props-board table.pb-table{font-size:12px;}
+          #props-board table.pb-table th,#props-board table.pb-table td{padding:9px 13px;}
+          #props-board table.pb-table td.pb-num,
+          #props-board table.pb-table th[data-sort="line"],
+          #props-board table.pb-table th[data-sort="proj"],
+          #props-board table.pb-table th[data-sort="l5_avg"],
+          #props-board table.pb-table th[data-sort="gap"],
+          #props-board table.pb-table th[data-sort="sd"],
+          #props-board table.pb-table th[data-sort="season"],
+          #props-board table.pb-table th[data-sort="l10"],
+          #props-board table.pb-table th[data-sort="l20"],
+          #props-board table.pb-table th[data-sort="games_played"]{padding-left:16px;padding-right:16px;}
         }
 
         @media(max-width:640px){
           #props-board .pb-table-wrap{max-height:min(70vh,720px);}
           #props-board table.pb-table{font-size:10px;}
+          #props-board table.pb-table th,#props-board table.pb-table td{padding:6px 8px;}
           #props-board table.pb-table td.pb-player{max-width:9.5rem;}
           #props-board table.pb-table td.pb-prop{max-width:7.5rem;}
         }
@@ -2261,24 +2367,28 @@ body > nav.snav.glass-card {
         <button type="button" class="hero-btn hero-btn-ghost" id="pb-export">Export all props</button>
         <span class="pb-meta" id="pb-count"></span>
       </div>
-      <div class="pb-tabs" role="tablist" aria-label="Pick type and side">
-        <button type="button" class="pb-tab slate-filter-btn active on" data-tab="Goblin">Goblin</button>
-        <button type="button" class="pb-tab slate-filter-btn" data-tab="Demon">Demon</button>
-        <button type="button" class="pb-tab slate-filter-btn" data-tab="Standard">Standard</button>
-        <button type="button" class="pb-side slate-filter-btn" data-side="OVER">▲ OVER</button>
-        <button type="button" class="pb-side slate-filter-btn" data-side="UNDER">▼ UNDER</button>
+      <div class="pb-tabs" aria-label="Pick type, side, and flags">
+        <div class="pb-pick-seg" role="tablist" aria-label="Pick type">
+          <button type="button" class="pb-tab slate-filter-btn" data-tab="Standard">Standard</button>
+          <button type="button" class="pb-tab slate-filter-btn active on" data-tab="Goblin">Goblin</button>
+          <button type="button" class="pb-tab slate-filter-btn" data-tab="Demon">Demon</button>
+        </div>
+        <div class="pb-side-seg" role="group" aria-label="Side">
+          <button type="button" class="pb-side slate-filter-btn" data-side="OVER">▲ OVER</button>
+          <button type="button" class="pb-side slate-filter-btn" data-side="UNDER">▼ UNDER</button>
+        </div>
+        <div class="pb-flag-seg" role="group" aria-label="Flags">
+          <label title="Flag &lt;5 current-season games, and &lt;15"><input type="checkbox" id="pb-flag-thin"> Flag &lt;5 / &lt;15</label>
+          <label title="Flag multi-line"><input type="checkbox" id="pb-flag-multi"> Flag multi-line</label>
+        </div>
       </div>
-      <div class="pb-groups" id="pb-groups"></div>
+      <div class="pb-groups" id="pb-groups" role="tablist" aria-label="Prop group"></div>
       <div class="pb-filters">
         <div class="pb-filters-row">
           <label><input type="checkbox" id="pb-l5-5" checked> L5 = 5/5</label>
           <label><input type="checkbox" id="pb-l5-4"> L5 = 4/5</label>
           <label><input type="checkbox" id="pb-l10-8"> L10 ≥ 8</label>
           <label><input type="checkbox" id="pb-l10-10"> L10 = 10</label>
-        </div>
-        <div class="pb-filters-row">
-          <label><input type="checkbox" id="pb-flag-thin"> Flag &lt;5 current-season games, and &lt;15</label>
-          <label><input type="checkbox" id="pb-flag-multi"> Flag multi-line</label>
         </div>
       </div>
       <div class="pb-actions">
