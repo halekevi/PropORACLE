@@ -64,8 +64,8 @@
   },
   "tennis": {
     "slate": {
-      "exists": false,
-      "modified": "",
+      "exists": true,
+      "modified": "2026-12-26 03:03:27",
       "no_slate": true
     }
   },
@@ -103,5 +103,9 @@
       "modified": "2026-12-25 19:31:37",
       "no_slate": false
     }
+  },
+  "tennis_match_day": "2026-12-26",
+  "game_day": {
+    "tennis": true
   }
 }
