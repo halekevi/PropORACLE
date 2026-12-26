@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26 10:16:10 UTC",
+  "generated_at": "2026-12-26 14:02:26 UTC",
   "date": "2026-12-26",
   "tennis_date": "2026-12-26",
   "filters": {
@@ -120,7 +120,7 @@
             "p_all_win": 0.535,
             "p_miss_1": 0.0,
             "ev": 0.068,
-            "recommendation": "MARGINAL",
+            "recommendation": "HOLD",
             "entry_10_to_win_guarantee": 20.0,
             "entry_20_to_win_guarantee": 40.0,
             "audit_all_hit_x": 2.0,
@@ -131,8 +131,7 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          },
-          "empirical_recommendation": "MARGINAL"
+          }
         }
       ],
       "board_date": "2026-12-26",
@@ -278,7 +277,7 @@
             "p_all_win": 0.444,
             "p_miss_1": 0.0,
             "ev": 0.022,
-            "recommendation": "SKIP",
+            "recommendation": "HOLD",
             "entry_10_to_win_guarantee": 23.0,
             "entry_20_to_win_guarantee": 46.0,
             "audit_all_hit_x": 2.3,
@@ -289,8 +288,7 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          },
-          "empirical_recommendation": "SKIP"
+          }
         }
       ],
       "board_date": "2026-12-26",
@@ -435,167 +433,8 @@
             "ticket_type": "power",
             "p_all_win": 0.444,
             "p_miss_1": 0.0,
-            "ev": -0.3784,
-            "recommendation": "SKIP",
-            "entry_10_to_win_guarantee": 14.0,
-            "entry_20_to_win_guarantee": 28.0,
-            "audit_all_hit_x": 2.3,
-            "payout_source": "live_cdp",
-            "payout_note": "Power all-hit 2.3x from goblin_3. EV = expected N-correct multiple - 1.",
-            "n_correct": {
-              "3": 2.3
-            },
-            "ev_formula": "EV = P(all)*1.40 - 1.0",
-            "captured_at": "2026-12-26T05:50:53-05:00",
-            "power_min_x": 1.4,
-            "display_min_x": 1.4,
-            "power_first_x": 6.0,
-            "min_guarantee": 1.4,
-            "min_payout_x": 1.4,
-            "payout": 1.4,
-            "sweep_payout": 1.4,
-            "sweep_payout_x": 1.4,
-            "entry_10_to_win_sweep": 14.0,
-            "model_min_payout_x": 1.4
-          },
-          "display_min_x": 1.4,
-          "empirical_recommendation": "SKIP"
-        },
-        {
-          "web_group_name": "SOCCER Goblin-100 Power 3",
-          "ticket_id": "2026-12-26|SOCCER Goblin-100 Power 3|2",
-          "ticket_no": 2,
-          "ticket_track": "goblin100",
-          "mode": "goblin100",
-          "exclude_from_winrate": false,
-          "avg_hit_rate": 1.0,
-          "est_win_prob": 0.444,
-          "est_flex_cash_prob": null,
-          "base_power_payout": 2.3,
-          "ev_power": 0.022,
-          "core_build": true,
-          "core_recipe": "goblin100",
-          "core_label": "Goblin-100 (L5=5 + L10>=8 + D + cover; Platinum preferred)",
-          "pool_policy": "goblin100",
-          "strong_builder": false,
-          "legs": [
-            {
-              "ticket_id": "2026-12-26|SOCCER Goblin-100 Power 3|2",
-              "ticket_track": "goblin100",
-              "sport": "Soccer",
-              "player": "Ethan Galbraith",
-              "team": "STOKE",
-              "opp": "WREXHAM",
-              "prop_type": "Shots",
-              "pick_type": "Goblin",
-              "direction": "OVER",
-              "line": 0.5,
-              "edge": 1.3,
-              "abs_edge": 1.3,
-              "pick_platform": "prizepicks",
-              "hit_rate": 1.0,
-              "ml_prob": null,
-              "standard_line": 1.5,
-              "line_underdog": null,
-              "line_draftkings": null,
-              "line_vegas": null,
-              "best_cross_book": "PP",
-              "best_cross_line": 0.5,
-              "cross_edge_vs_pp": 0.0,
-              "tier": "A",
-              "def_tier": "Above Avg",
-              "l5_over": 5.0,
-              "l5_under": null,
-              "l5_side_hit_rate": 1.0,
-              "leg_prob_used": 0.763,
-              "leg_prob_source": "goblin100_hist",
-              "canonical_leg_id": "leg_8a2f1207c0775e1d9c89",
-              "game_date": "2026-12-26",
-              "badge": "Bronze",
-              "cover": 1.3,
-              "matchup": "STOKE vs WREXHAM (Championship)"
-            },
-            {
-              "ticket_id": "2026-12-26|SOCCER Goblin-100 Power 3|2",
-              "ticket_track": "goblin100",
-              "sport": "Soccer",
-              "player": "Callum Brittain",
-              "team": "MIDDLESBROUGH",
-              "opp": "SHEFF UTD",
-              "prop_type": "Shots",
-              "pick_type": "Goblin",
-              "direction": "OVER",
-              "line": 0.5,
-              "edge": 0.8,
-              "abs_edge": 0.8,
-              "pick_platform": "prizepicks",
-              "hit_rate": 1.0,
-              "ml_prob": null,
-              "standard_line": 1.5,
-              "line_underdog": null,
-              "line_draftkings": null,
-              "line_vegas": null,
-              "best_cross_book": "PP",
-              "best_cross_line": 0.5,
-              "cross_edge_vs_pp": 0.0,
-              "tier": "A",
-              "def_tier": "Avg",
-              "l5_over": 5.0,
-              "l5_under": null,
-              "l5_side_hit_rate": 1.0,
-              "leg_prob_used": 0.763,
-              "leg_prob_source": "goblin100_hist",
-              "canonical_leg_id": "leg_b5476a92d87274fc01dc",
-              "game_date": "2026-12-26",
-              "badge": "Silver",
-              "cover": 0.8,
-              "matchup": "MIDDLESBROUGH vs SHEFF UTD (Championship)"
-            },
-            {
-              "ticket_id": "2026-12-26|SOCCER Goblin-100 Power 3|2",
-              "ticket_track": "goblin100",
-              "sport": "Soccer",
-              "player": "Lewis O'Brien",
-              "team": "WREXHAM",
-              "opp": "STOKE",
-              "prop_type": "Shots",
-              "pick_type": "Goblin",
-              "direction": "OVER",
-              "line": 0.5,
-              "edge": 0.6,
-              "abs_edge": 0.6,
-              "pick_platform": "prizepicks",
-              "hit_rate": 1.0,
-              "ml_prob": null,
-              "standard_line": 1.5,
-              "line_underdog": null,
-              "line_draftkings": null,
-              "line_vegas": null,
-              "best_cross_book": "PP",
-              "best_cross_line": 0.5,
-              "cross_edge_vs_pp": 0.0,
-              "tier": "A",
-              "def_tier": "",
-              "l5_over": 5.0,
-              "l5_under": null,
-              "l5_side_hit_rate": 1.0,
-              "leg_prob_used": 0.763,
-              "leg_prob_source": "goblin100_hist",
-              "canonical_leg_id": "leg_9195e9f6eca888c028fb",
-              "game_date": "2026-12-26",
-              "badge": "Silver",
-              "cover": 0.6,
-              "matchup": "WREXHAM vs STOKE (Championship)"
-            }
-          ],
-          "n_legs": 3,
-          "play": "Power",
-          "payout": {
-            "ticket_type": "power",
-            "p_all_win": 0.444,
-            "p_miss_1": 0.0,
             "ev": 0.022,
-            "recommendation": "SKIP",
+            "recommendation": "HOLD",
             "entry_10_to_win_guarantee": 23.0,
             "entry_20_to_win_guarantee": 46.0,
             "audit_all_hit_x": 2.3,
@@ -606,8 +445,7 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          },
-          "empirical_recommendation": "SKIP"
+          }
         }
       ],
       "board_date": "2026-12-26",
@@ -6478,13 +6316,6 @@
         "caleb martin::points::OVER"
       ]
     },
-    "callum brittain": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "callum brittain::shots::OVER"
-      ]
-    },
     "cooper flagg": {
       "anchor_tickets": 1,
       "nonanchor_tickets": 1,
@@ -6555,13 +6386,6 @@
       "nonanchor_tickets": 1,
       "props": [
         "dyson daniels::rebounds::OVER"
-      ]
-    },
-    "ethan galbraith": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "ethan galbraith::shots::OVER"
       ]
     },
     "fer lopez": {
@@ -6639,13 +6463,6 @@
       "nonanchor_tickets": 1,
       "props": [
         "kyshawn george::points::OVER"
-      ]
-    },
-    "lewis o'brien": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "lewis o'brien::shots::OVER"
       ]
     },
     "mads hermansen": {
@@ -6775,7 +6592,7 @@
     "goblin100",
     "graded_main"
   ],
-  "schedule_gate_blocked": 0,
+  "schedule_gate_blocked": 1,
   "sport_boards": [
     {
       "sport": "CFB",
