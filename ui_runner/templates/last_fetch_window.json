@@ -1,19 +1,100 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "window": "9PM",
-  "generated_at": "2026-12-24T22:39:08-05:00",
-  "n_pulls_this_window": 17,
-  "n_moved_this_window": 683,
-  "n_moved_from_initial": 0,
-  "is_initial_stamp": true,
+  "generated_at": "2026-12-25T22:17:56-05:00",
+  "n_pulls_this_window": 21,
+  "n_moved_this_window": 533,
+  "n_moved_from_initial": 1377,
+  "is_initial_stamp": false,
   "force_payout": true,
   "rebuild_tickets": true,
-  "new_by_sport": {},
-  "sport_rebuild_triggered": [],
+  "new_by_sport": {
+    "NFL": {
+      "new_rows": 99,
+      "new_prop_types": []
+    },
+    "NBA": {
+      "new_rows": 1245,
+      "new_prop_types": [
+        "3-PT Made",
+        "Assists",
+        "Blks+Stls",
+        "Blocked Shots",
+        "Double-Double",
+        "Points",
+        "Pts+Asts",
+        "Pts+Rebs",
+        "Pts+Rebs+Asts",
+        "Rebounds",
+        "Rebs+Asts",
+        "Steals",
+        "Triple-Double",
+        "Turnovers"
+      ]
+    },
+    "NHL": {
+      "new_rows": 3134,
+      "new_prop_types": [
+        "Assists",
+        "Blocked Shots",
+        "Faceoffs Won",
+        "Goals",
+        "Hits",
+        "Plus/Minus",
+        "Points",
+        "Power Play Points",
+        "Shots On Goal",
+        "Skater Fantasy Score",
+        "Time On Ice"
+      ]
+    },
+    "NFL1Q": {
+      "new_rows": 13,
+      "new_prop_types": []
+    },
+    "NFL1H": {
+      "new_rows": 1,
+      "new_prop_types": []
+    },
+    "NHL1P": {
+      "new_rows": 834,
+      "new_prop_types": [
+        "Assists",
+        "Goals",
+        "Points",
+        "Shots On Goal"
+      ]
+    },
+    "NBA1Q": {
+      "new_rows": 184,
+      "new_prop_types": [
+        "Assists",
+        "Points",
+        "Rebounds"
+      ]
+    },
+    "SOCCER": {
+      "new_rows": 71,
+      "new_prop_types": []
+    },
+    "NFLP": {
+      "new_rows": 99,
+      "new_prop_types": []
+    }
+  },
+  "sport_rebuild_triggered": [
+    "NBA",
+    "NBA1Q",
+    "NFL",
+    "NFLP",
+    "NHL",
+    "NHL1P",
+    "SOCCER"
+  ],
   "sport_rebuild_enabled": [
     "TENNIS"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-12-24T21:34:07-05:00",
-  "initial_fetched_at": "2026-12-20T21:14:12-05:00"
+  "latest_fetched_at": "2026-12-25T21:37:25-05:00",
+  "initial_fetched_at": "2026-12-21T09:10:37-05:00"
 }
