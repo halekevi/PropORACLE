@@ -1,0 +1,201 @@
+{
+  "sample": "backfill",
+  "placed": false,
+  "window": {
+    "start": "2026-10-29",
+    "end": "2026-12-12",
+    "covered_dates": [
+      "2026-10-29",
+      "2026-10-30",
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-07",
+      "2026-11-08",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-14",
+      "2026-11-15",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12"
+    ],
+    "skipped_dates": {
+      "2026-11-03": "step1 empty",
+      "2026-11-26": "step1 empty",
+      "2026-12-09": "step1 empty"
+    }
+  },
+  "dedupe": "one row per (date, player, prop, line, Standard, UNDER); repeat snapshots dropped",
+  "rank_rule": "full_rotation_stat_ranks on boxes strictly before game_date; listed PG out on Assists",
+  "promotion_arm": "rule4_applied",
+  "thresholds_tuned_on_replay": false,
+  "legs_first": {
+    "rule4_applied": {
+      "n_logged": 106,
+      "decided": 103,
+      "hits": 47,
+      "hit_rate": 0.4563,
+      "wilson_low": 0.3634,
+      "wilson_high": 0.5523,
+      "void": 0,
+      "push": 1,
+      "dnp": 2,
+      "clears_55_03": false,
+      "clears_57_74": false
+    },
+    "rule4_waived": {
+      "n_logged": 129,
+      "decided": 126,
+      "hits": 56,
+      "hit_rate": 0.4444,
+      "wilson_low": 0.3606,
+      "wilson_high": 0.5316,
+      "void": 0,
+      "push": 1,
+      "dnp": 2,
+      "clears_55_03": false,
+      "clears_57_74": false
+    },
+    "cells_rule4_applied": {
+      "assists": {
+        "n_logged": 12,
+        "decided": 12,
+        "hits": 6,
+        "hit_rate": 0.5,
+        "wilson_low": 0.2538,
+        "wilson_high": 0.7462,
+        "void": 0,
+        "push": 0,
+        "dnp": 0,
+        "clears_55_03": false,
+        "clears_57_74": false
+      },
+      "rebounds": {
+        "n_logged": 20,
+        "decided": 19,
+        "hits": 11,
+        "hit_rate": 0.5789,
+        "wilson_low": 0.3628,
+        "wilson_high": 0.7686,
+        "void": 0,
+        "push": 1,
+        "dnp": 0,
+        "clears_55_03": false,
+        "clears_57_74": false
+      },
+      "points": {
+        "n_logged": 74,
+        "decided": 72,
+        "hits": 30,
+        "hit_rate": 0.4167,
+        "wilson_low": 0.3099,
+        "wilson_high": 0.5319,
+        "void": 0,
+        "push": 0,
+        "dnp": 2,
+        "clears_55_03": false,
+        "clears_57_74": false
+      }
+    }
+  },
+  "slips_second": {
+    "rule4_applied": {
+      "2": {
+        "slips": 38,
+        "decided": 36,
+        "wins": 8,
+        "win_rate": 0.2222,
+        "net": -240.0,
+        "roi": -33.33,
+        "void_loss_ct": 2,
+        "ungraded": 0
+      },
+      "3": {
+        "slips": 19,
+        "decided": 19,
+        "wins": 3,
+        "win_rate": 0.1579,
+        "net": -20.0,
+        "roi": -5.26,
+        "void_loss_ct": 0,
+        "ungraded": 0
+      },
+      "4": {
+        "slips": 12,
+        "decided": 12,
+        "wins": 1,
+        "win_rate": 0.0833,
+        "net": -40.0,
+        "roi": -16.67,
+        "void_loss_ct": 0,
+        "ungraded": 0
+      }
+    },
+    "rule4_waived": {
+      "2": {
+        "slips": 49,
+        "decided": 47,
+        "wins": 11,
+        "win_rate": 0.234,
+        "net": -280.0,
+        "roi": -29.79,
+        "void_loss_ct": 2,
+        "ungraded": 0
+      },
+      "3": {
+        "slips": 26,
+        "decided": 26,
+        "wins": 4,
+        "win_rate": 0.1538,
+        "net": -40.0,
+        "roi": -7.69,
+        "void_loss_ct": 0,
+        "ungraded": 0
+      },
+      "4": {
+        "slips": 15,
+        "decided": 15,
+        "wins": 2,
+        "win_rate": 0.1333,
+        "net": 100.0,
+        "roi": 33.33,
+        "void_loss_ct": 0,
+        "ungraded": 0
+      }
+    }
+  },
+  "five_leg": "blocked",
+  "bars": {
+    "three_leg_6x": 0.5503,
+    "two_leg_3x": 0.5774
+  }
+}
