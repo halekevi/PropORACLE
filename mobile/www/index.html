@@ -1383,6 +1383,7 @@ body > nav.snav.glass-card {
   /* expand area */
   .slate-expand{display:none;border-top:1px solid rgba(255,255,255,0.07);background:rgba(0,0,0,0.2);}
   .slate-expand.open{display:block;}
+  #props-board .pb-sub{display:block;font-size:.78em;color:var(--muted);margin-top:2px;white-space:nowrap;}
   #props-board.slate-props-board{
     display:none;
     margin:12px 0 0;
@@ -5237,6 +5238,8 @@ function openPropDetailPanel(p) {
       ["RANK", pct(p.rank_score)], ["DEF", pct(p.def_tier)], ["ML PROB", mlStr],
       ["EDGE", edgeStr], ["BOOK LINE", pct(p.book_line ?? p.prop_line ?? p.line)],
       ["SEASON AVG", pct(p.season_avg)], ["PROJECTION", pct(p.projection)],
+      ["SEASON LOW", pct(p.season_low)], ["SEASON HIGH", pct(p.season_high)],
+      ["ALWAYS OVER", pct(p.always_over_line)], ["ALWAYS UNDER", pct(p.always_under_line)],
       ["GAME TIME", formatGameTimeDisplay(p.game_time)],
     ];
     meta.innerHTML = rows.map(([lbl, val]) =>

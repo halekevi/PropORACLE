@@ -12567,6 +12567,13 @@ def dataframe_to_slate_sport_rows(df: Optional[pd.DataFrame]) -> List[dict]:
         n_sea = stamp_board_sea(rows, as_of=as_of)
         if n_sea:
             print(f"  [season-sea] stamped Sea/GP/L20 on {n_sea}/{len(rows)} rows (as_of={as_of})")
+        from utils.season_prop_leaders import stamp_season_always_lines
+
+        n_always = stamp_season_always_lines(rows, as_of=as_of)
+        if n_always:
+            print(
+                f"  [season-always] stamped always-over/under lines on {n_always}/{len(rows)} rows (as_of={as_of})"
+            )
         from utils.season_prop_leaders import strip_full_game_proxy_period_stats
 
         n_proxy = strip_full_game_proxy_period_stats(rows)

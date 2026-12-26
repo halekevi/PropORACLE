@@ -114,6 +114,22 @@
    * Season hit% vs tonight's line = hits / current-season games for this prop.
    * Never derived from L5/L10/L20 windows or a truncated g1..g10 tape.
    */
+  function seasonAlwaysHtml(r) {
+    const n = num(r.season_always_n);
+    const low = num(r.season_low);
+    const high = num(r.season_high);
+    if (n == null || low == null || high == null) return "";
+    const over = num(r.always_over_line);
+    const under = num(r.always_under_line);
+    const overTxt = over == null ? "—" : String(over);
+    const underTxt = under == null ? "—" : String(under);
+    const title =
+      `Season ${Math.round(n)} games, low ${low}, high ${high}. ` +
+      `Always over ${overTxt}. Always under ${underTxt}.`;
+    const safe = title.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    return `<span class="pb-sub" title="${safe}">Sea O ${overTxt} · U ${underTxt}</span>`;
+  }
+
   function seasonHits(r) {
     const side = sideOf(r);
     let n = num(r.season_n);
@@ -747,7 +763,7 @@
         <td class="pb-player">${playerBtn}${typeof window.maxGateChipHtml === "function" ? window.maxGateChipHtml(r) : ""}</td>
         <td class="pb-team">${r.team || NA}</td>
         <td class="pb-prop">${r.prop || r.prop_type || NA}</td>
-        <td class="pb-num">${fmt2(r.line)}</td>
+        <td class="pb-num">${fmt2(r.line)}${seasonAlwaysHtml(r)}</td>
         <td class="pb-num pb-col-proj">${cell(fmt2(proj), proj == null)}</td>
         <td class="pb-num">${cell(fmt2(r.l5_avg), num(r.l5_avg) == null)}</td>
         <td class="pb-num">${cell(fmt2(gapOf(r)), gapOf(r) == null)}</td>
@@ -833,7 +849,7 @@
 
   function exportCsv() {
     const { rows } = filtered();
-    const headers = ["side", "player", "team", "prop", "line", "proj", "l5_avg", "gap", "sd", "season", "season_pct", "l10", "l20", "games_played"];
+    const headers = ["side", "player", "team", "prop", "line", "proj", "l5_avg", "gap", "sd", "season", "season_pct", "season_low", "season_high", "always_over_line", "always_under_line", "l10", "l20", "games_played"];
     const lines = [headers.join(",")];
     for (const r of rows) {
       const season = seasonHits(r);
@@ -851,6 +867,10 @@
         fmt2(r.sd),
         season ? season.text : NA,
         season && season.pct != null ? String(season.pct) : NA,
+        num(r.season_low) == null ? NA : String(r.season_low),
+        num(r.season_high) == null ? NA : String(r.season_high),
+        num(r.always_over_line) == null ? NA : String(r.always_over_line),
+        num(r.always_under_line) == null ? NA : String(r.always_under_line),
         l10 ? l10.text : NA,
         l20 ? l20.text : NA,
         (() => {

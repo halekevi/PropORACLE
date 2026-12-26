@@ -190,6 +190,21 @@
    * Season hit% vs tonight's line = hits / current-season games for this prop.
    * Never derived from L5/L10/L20 windows or a truncated g1..g10 tape.
    */
+  function seasonAlwaysHtml(r) {
+    const n = num(r.season_always_n);
+    const low = num(r.season_low);
+    const high = num(r.season_high);
+    if (n == null || low == null || high == null) return "";
+    const over = num(r.always_over_line);
+    const under = num(r.always_under_line);
+    const overTxt = over == null ? "—" : String(over);
+    const underTxt = under == null ? "—" : String(under);
+    const title =
+      `Season ${Math.round(n)} games, low ${low}, high ${high}. ` +
+      `Always over ${overTxt}. Always under ${underTxt}.`;
+    return `<span class="pb-sub" title="${esc(title)}">Sea O ${esc(overTxt)} · U ${esc(underTxt)}</span>`;
+  }
+
   function seasonHits(r) {
     const side = sideOf(r);
     let n = num(r.season_n);
@@ -850,6 +865,7 @@
         const playerBtn = r.player
           ? `<button type="button" class="pb-player-link" data-pb-key="${key.replace(/"/g, "&quot;")}" data-pb-team="${teamAttr}" data-pb-prop="${propAttr}" data-pb-player="${playerName}" data-pb-sport="${String(state.sport || "").replace(/"/g, "&quot;")}" title="Load Matchup Edge for this player">${playerName}</button>`
           : NA;
+        const alwaysHtml = seasonAlwaysHtml(r);
         const seasonTitle = season ? esc(season.title || "") : "";
         const seasonPct = season ? (season.pct != null ? `${Math.round(season.pct)}%` : season.text) : "";
         const seasonCell = season
@@ -884,8 +900,8 @@
         <td class="pb-prop pb-dense-col">${r.prop || r.prop_type || NA}</td>
         <td class="pb-prop pb-rich-col"><b>${esc(r.prop || r.prop_type || NA)}</b><span class="pb-pl-line" style="display:flex">` +
           `<span class="pb-arrow ${side === "UNDER" ? "down" : "up"}">${side === "UNDER" ? "▼" : "▲"}</span><b>${num(r.line) == null ? NA : num(r.line)}</b>` +
-          (ptypeLbl ? `<span class="pb-ptype ${ptype}">${ptypeLbl}</span>` : "") + `</span></td>
-        <td class="pb-num pb-dense-col">${fmt2(r.line)}</td>
+          (ptypeLbl ? `<span class="pb-ptype ${ptype}">${ptypeLbl}</span>` : "") + `</span>${alwaysHtml}</td>
+        <td class="pb-num pb-dense-col">${fmt2(r.line)}${alwaysHtml}</td>
         <td class="pb-num pb-dense-col pb-col-proj">${cell(fmt2(proj), proj == null)}</td>
         <td class="pb-num pb-dense-col">${cell(fmt2(r.l5_avg), num(r.l5_avg) == null)}</td>
         <td class="pb-num">${gapCell}</td>
@@ -990,7 +1006,7 @@
     } catch (_e) {
       rows = filtered().rows;
     }
-    const headers = ["side", "player", "team", "prop", "line", "proj", "l5_avg", "gap", "sd", "season", "season_pct", "l10", "l20", "games_played"];
+    const headers = ["side", "player", "team", "prop", "line", "proj", "l5_avg", "gap", "sd", "season", "season_pct", "season_low", "season_high", "always_over_line", "always_under_line", "l10", "l20", "games_played"];
     const lines = [headers.join(",")];
     for (const r of rows) {
       const season = seasonHits(r);
@@ -1008,6 +1024,10 @@
         fmt2(r.sd),
         season ? season.text : NA,
         season && season.pct != null ? String(season.pct) : NA,
+        num(r.season_low) == null ? NA : String(r.season_low),
+        num(r.season_high) == null ? NA : String(r.season_high),
+        num(r.always_over_line) == null ? NA : String(r.always_over_line),
+        num(r.always_under_line) == null ? NA : String(r.always_under_line),
         l10 ? l10.text : NA,
         l20 ? l20.text : NA,
         (() => {

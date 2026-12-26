@@ -1505,6 +1505,138 @@ def stamp_board_sea(rows: Iterable[dict[str, Any]], *, as_of: str) -> int:
     return n
 
 
+def always_over_line(season_low: float) -> float | None:
+    """Highest half-point line strictly below the season low.
+
+    A season low of 0 means the player has a zero game, so no over line
+    was cleared every game.
+    """
+    low = _f(season_low)
+    if low is None or low <= 0:
+        return None
+    line = math.ceil(low - 1e-9) - 0.5
+    if line >= low:
+        line -= 1.0
+    if line < 0:
+        return None
+    return round(line, 1)
+
+
+def always_under_line(season_high: float) -> float | None:
+    """Lowest half-point line strictly above the season high."""
+    high = _f(season_high)
+    if high is None:
+        return None
+    line = math.floor(high + 1e-9) + 0.5
+    if line <= high:
+        line += 1.0
+    return round(line, 1)
+
+
+def _nba_regular_season_start(as_of: str) -> str:
+    try:
+        from utils.nba_board_team import first_regular_season_date
+
+        opener = first_regular_season_date(as_of=as_of)
+        if opener is not None:
+            return opener.isoformat()
+    except Exception:
+        pass
+    return _season_start("NBA", as_of)
+
+
+@lru_cache(maxsize=8)
+def _nba_always_index(as_of: str) -> dict[str, dict[str, PlayerSeasonStat]]:
+    """NBA regular-season boxes only. Preseason lows are not the season floor."""
+    start = _nba_regular_season_start(as_of)
+    df = _load_ref_logs("nba", start=start, as_of=as_of)
+    if df.empty or "player" not in df.columns:
+        return {}
+    if "season_window" in df.columns:
+        window = df["season_window"].astype(str).str.strip().str.lower()
+        df = df[window.ne("preseason")]
+    if df.empty:
+        return {}
+    from utils.pp_board_prop_map import categories_for_sport
+
+    by_prop: dict[str, dict[str, PlayerSeasonStat]] = {}
+    props = [c.key for c in categories_for_sport("NBA")]
+    for prop in props:
+        series = _player_series(df, family="NBA", prop_canon=prop, player_col="player")
+        if not series:
+            continue
+        key = _canon_for_family("NBA", prop) or str(prop).strip().lower()
+        by_prop[key] = series
+        raw = str(prop).strip().lower()
+        if raw and raw != key:
+            by_prop[raw] = series
+    return by_prop
+
+
+def _always_stat_for_row(
+    r: dict[str, Any], *, default_as_of: str
+) -> tuple[PlayerSeasonStat | None, str]:
+    sport = str(r.get("sport") or "")
+    if _is_period_sport(sport):
+        return None, ""
+    family = _sport_family(sport)
+    if family in {"GOLF", "TENNIS", ""}:
+        return None, ""
+    prop = _canon_for_family(family, r.get("prop") or r.get("prop_type"))
+    if not prop:
+        return None, ""
+    row_as_of = str(r.get("game_date") or "")[:10]
+    if len(row_as_of) != 10:
+        row_as_of = str(default_as_of)[:10]
+    if len(row_as_of) != 10:
+        return None, ""
+    if family == "NBA":
+        idx = _nba_always_index(row_as_of)
+    else:
+        idx = _season_index(family, row_as_of)
+    series = idx.get(prop) or {}
+    stat = series.get(_fold(r.get("player")))
+    if stat is None:
+        return None, row_as_of
+    return _trim_stat_before(stat, row_as_of), row_as_of
+
+
+def stamp_season_always_lines(rows: Iterable[dict[str, Any]], *, as_of: str) -> int:
+    """Stamp season low/high and the always-over / always-under lines.
+
+    always_over_line is the line cleared in every counted season game.
+    always_under_line is the line the player has not reached this season.
+    Period boards are skipped: a full-game floor is the wrong sample for a
+    quarter or half line.
+    """
+    stamped = 0
+    default_as_of = str(as_of)[:10]
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        stat, _row_as_of = _always_stat_for_row(r, default_as_of=default_as_of)
+        if stat is None or not stat.values:
+            continue
+        low = min(stat.values)
+        high = max(stat.values)
+        r["season_low"] = int(low) if float(low).is_integer() else round(float(low), 2)
+        r["season_high"] = int(high) if float(high).is_integer() else round(float(high), 2)
+        r["season_always_n"] = int(stat.n)
+        over = always_over_line(low)
+        under = always_under_line(high)
+        if over is None:
+            r.pop("always_over_line", None)
+        else:
+            r["always_over_line"] = over
+        if under is None:
+            r.pop("always_under_line", None)
+        else:
+            r["always_under_line"] = under
+        stamped += 1
+    return stamped
+
+
 def clear_caches() -> None:
     _season_index.cache_clear()
     _period_season_index.cache_clear()
+    _nba_always_index.cache_clear()

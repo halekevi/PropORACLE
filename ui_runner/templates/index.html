@@ -5396,6 +5396,8 @@ function openPropDetailPanel(p) {
       ["RANK", pct(p.rank_score)], ["DEF", pct(p.def_tier)], ["ML PROB", mlStr],
       ["EDGE", edgeStr], ["BOOK LINE", pct(p.book_line ?? p.prop_line ?? p.line)],
       ["SEASON AVG", pct(p.season_avg)], ["PROJECTION", pct(p.projection)],
+      ["SEASON LOW", pct(p.season_low)], ["SEASON HIGH", pct(p.season_high)],
+      ["ALWAYS OVER", pct(p.always_over_line)], ["ALWAYS UNDER", pct(p.always_under_line)],
       ["GAME TIME", formatGameTimeDisplay(p.game_time)],
     ];
     meta.innerHTML = rows.map(([lbl, val]) =>

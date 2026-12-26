@@ -1518,6 +1518,11 @@ _SLATE_SPORT_UI_KEYS = frozenset(
         "season_under_hits",
         "season_hit_pct_over",
         "season_hit_pct_under",
+        "season_low",
+        "season_high",
+        "season_always_n",
+        "always_over_line",
+        "always_under_line",
         "ml_prob",
         "def_tier",
         "standard_line",
@@ -1733,6 +1738,10 @@ def _slim_slate_sport_cell(key: str, v: Any) -> Any:
             "standard_line",
             "season_avg",
             "l5_avg",
+            "season_low",
+            "season_high",
+            "always_over_line",
+            "always_under_line",
         ):
             fv = float(v)
             if fv.is_integer():
@@ -2025,6 +2034,7 @@ def _slim_slate_sport_payload(payload: dict) -> dict:
     try:
         from utils.season_prop_leaders import (
             stamp_board_sea,
+            stamp_season_always_lines,
             strip_full_game_proxy_period_stats,
         )
 
@@ -2048,6 +2058,7 @@ def _slim_slate_sport_payload(payload: dict) -> dict:
                 need.append(r)
         if need:
             stamp_board_sea(need, as_of=as_of)
+            stamp_season_always_lines(need, as_of=as_of)
     except Exception:
         pass
     slim_sports: dict[str, Any] = {}
