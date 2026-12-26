@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T09:03:33.392396-05:00",
+ "generated_at": "2026-12-26T10:17:19.552254-05:00",
  "legs": [
   {
    "sport": "NHL",
@@ -990,6 +990,23 @@
   {
    "sport": "NFL",
    "date": "2026-12-27",
+   "player": "Ted Hurst III",
+   "prop": "receptions",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 1.5,
+   "hold_hit": 78.3,
+   "hold_n": 60,
+   "gate": "L5 5/5 \u00b7 season avg 10%+ past line",
+   "season_avg": 2.143,
+   "l5": 5,
+   "l5_vals": "3/6/2/3/5",
+   "own_off_rank": 17,
+   "opp_def_rank": 11
+  },
+  {
+   "sport": "NFL",
+   "date": "2026-12-27",
    "player": "Josh Cameron",
    "prop": "receptions",
    "pick_type": "Goblin",
@@ -1020,23 +1037,6 @@
    "l5_vals": "5/4/3/7/4",
    "own_off_rank": 30,
    "opp_def_rank": 1
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-12-27",
-   "player": "Ted Hurst III",
-   "prop": "receptions",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 1.5,
-   "hold_hit": 78.3,
-   "hold_n": 60,
-   "gate": "L5 5/5 \u00b7 season avg 10%+ past line",
-   "season_avg": 2.143,
-   "l5": 5,
-   "l5_vals": "3/6/2/3/5",
-   "own_off_rank": 17,
-   "opp_def_rank": 11
   },
   {
    "sport": "NFL",
@@ -1844,23 +1844,6 @@
    "prop": "rush_rec_yds",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 70.5,
-   "hold_hit": 64.4,
-   "hold_n": 59,
-   "gate": "team strong at stat",
-   "season_avg": 76.643,
-   "l5": 4,
-   "l5_vals": "96/73/74/84/46",
-   "own_off_rank": 9,
-   "opp_def_rank": 9
-  },
-  {
-   "sport": "NFL",
-   "date": "2026-12-27",
-   "player": "Braelon Allen",
-   "prop": "rush_rec_yds",
-   "pick_type": "Standard",
-   "side": "OVER",
    "line": 74.5,
    "hold_hit": 64.4,
    "hold_n": 59,
@@ -1929,7 +1912,7 @@
    "prop": "rush_rec_yds",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 34.5,
+   "line": 35.5,
    "hold_hit": 64.4,
    "hold_n": 59,
    "gate": "team strong at stat",
@@ -1946,7 +1929,7 @@
    "prop": "rush_rec_yds",
    "pick_type": "Standard",
    "side": "OVER",
-   "line": 71.5,
+   "line": 70.5,
    "hold_hit": 64.4,
    "hold_n": 59,
    "gate": "team strong at stat",
@@ -2140,8 +2123,8 @@
    "season_avg": 21.381,
    "l5": 4,
    "l5_vals": "23/19/18/22/20",
-   "own_off_rank": 77,
-   "opp_def_rank": 65
+   "own_off_rank": 73,
+   "opp_def_rank": 59
   }
  ]
 }

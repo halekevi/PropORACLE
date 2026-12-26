@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "generated_at": "2026-12-26T06:14:17-05:00",
+  "generated_at": "2026-12-26T09:36:24-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-12-21T09:10:37-05:00",
@@ -552,6 +552,84 @@
       "fetched_at": "2026-12-26T04:19:42-05:00",
       "window": "5AM",
       "n_props": 23,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-26T09:10:02-05:00",
+      "window": "9AM",
+      "n_props": 6772,
+      "n_moved": 123
+    },
+    {
+      "fetched_at": "2026-12-26T09:12:26-05:00",
+      "window": "9AM",
+      "n_props": 6140,
+      "n_moved": 413
+    },
+    {
+      "fetched_at": "2026-12-26T09:15:35-05:00",
+      "window": "9AM",
+      "n_props": 3300,
+      "n_moved": 22
+    },
+    {
+      "fetched_at": "2026-12-26T09:17:41-05:00",
+      "window": "9AM",
+      "n_props": 3421,
+      "n_moved": 81
+    },
+    {
+      "fetched_at": "2026-12-26T09:19:47-05:00",
+      "window": "9AM",
+      "n_props": 5,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-26T09:23:19-05:00",
+      "window": "9:45",
+      "n_props": 1315,
+      "n_moved": 18
+    },
+    {
+      "fetched_at": "2026-12-26T09:25:35-05:00",
+      "window": "9:45",
+      "n_props": 1406,
+      "n_moved": 39
+    },
+    {
+      "fetched_at": "2026-12-26T09:28:09-05:00",
+      "window": "9:45",
+      "n_props": 981,
+      "n_moved": 4
+    },
+    {
+      "fetched_at": "2026-12-26T09:29:27-05:00",
+      "window": "9:45",
+      "n_props": 101,
+      "n_moved": 8
+    },
+    {
+      "fetched_at": "2026-12-26T09:31:54-05:00",
+      "window": "9:45",
+      "n_props": 885,
+      "n_moved": 41
+    },
+    {
+      "fetched_at": "2026-12-26T09:33:05-05:00",
+      "window": "9:45",
+      "n_props": 407,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-26T09:35:15-05:00",
+      "window": "9:45",
+      "n_props": 1676,
+      "n_moved": 22
+    },
+    {
+      "fetched_at": "2026-12-26T09:36:23-05:00",
+      "window": "9:45",
+      "n_props": 16,
       "n_moved": 0
     }
   ],
