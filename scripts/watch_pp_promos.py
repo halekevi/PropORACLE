@@ -510,6 +510,152 @@ def _discount_from_saved(row: dict, board: str) -> dict | None:
     }
 
 
+_INVENTORY_LOG = _LIVE / "data" / "reports" / "pp_board_inventory.jsonl"
+_INVENTORY_LOG_LOCAL = _REPO / "data" / "reports" / "pp_board_inventory.jsonl"
+
+
+def _prop_col(frame) -> str:
+    for col in ("prop_type", "prop", "stat_type", "market"):
+        if col in frame.columns:
+            return col
+    return ""
+
+
+def _league_col(frame) -> str:
+    for col in ("league", "sport", "board", "league_name"):
+        if col in frame.columns:
+            return col
+    return ""
+
+
+def _inventory_frame(frame, board: str, source_path: Path) -> dict:
+    """Per-league + per-prop-type counts from one saved board (no network)."""
+    from collections import Counter
+
+    prop_c = _prop_col(frame)
+    league_c = _league_col(frame)
+    by_prop: Counter[str] = Counter()
+    by_league: Counter[str] = Counter()
+    n = int(len(frame))
+    if prop_c:
+        for v in frame[prop_c].astype(str).fillna("").tolist():
+            label = v.strip() or "unknown"
+            by_prop[label] += 1
+    if league_c:
+        for v in frame[league_c].astype(str).fillna("").tolist():
+            by_league[v.strip() or board or "unknown"] += 1
+    else:
+        by_league[board or "unknown"] = n
+
+    groups = {"core": 0, "shooting_volume": 0, "other": 0}
+    try:
+        if str(_LIVE) not in sys.path:
+            sys.path.insert(0, str(_LIVE))
+        from utils.pp_fetch_prop_mix import classify_prop_group, prop_mix_from_props
+
+        if prop_c and str(board or "").upper() in {
+            "NBA",
+            "NBAP",
+            "NBA1H",
+            "NBA1Q",
+            "WNBA",
+            "WNBA1H",
+            "WNBA1Q",
+            "CBB",
+            "WCBB",
+        }:
+            mix = prop_mix_from_props(frame[prop_c].tolist(), sport=board)
+            groups = dict(mix.get("by_group") or groups)
+        else:
+            for label, cnt in by_prop.items():
+                groups[classify_prop_group(label)] = groups.get(
+                    classify_prop_group(label), 0
+                ) + cnt
+    except Exception:
+        # Fallback: keyword buckets without live-tree util.
+        for label, cnt in by_prop.items():
+            low = label.lower()
+            if any(
+                x in low
+                for x in (
+                    "fg attempted",
+                    "fg made",
+                    "ft attempted",
+                    "ft made",
+                    "2-pt",
+                    "2pt",
+                    "3-pt attempted",
+                    "3pt attempted",
+                    "personal foul",
+                    "fouls",
+                )
+            ):
+                groups["shooting_volume"] += cnt
+            elif any(
+                x in low
+                for x in (
+                    "point",
+                    "rebound",
+                    "assist",
+                    "3-pt made",
+                    "3pt made",
+                    "steal",
+                    "block",
+                    "turnover",
+                )
+            ):
+                groups["core"] += cnt
+            else:
+                groups["other"] += cnt
+
+    return {
+        "board": board,
+        "source_path": str(source_path),
+        "n_rows": n,
+        "by_league": dict(sorted(by_league.items(), key=lambda kv: (-kv[1], kv[0]))),
+        "by_prop_type": dict(sorted(by_prop.items(), key=lambda kv: (-kv[1], kv[0]))),
+        "by_group": groups,
+        "has_shooting_volume": int(groups.get("shooting_volume") or 0) > 0,
+    }
+
+
+def _write_inventory(entries: list[dict]) -> None:
+    if not entries:
+        return
+    payload = {
+        "ts_et": _stamp(),
+        "source": "promo_watcher_disk",
+        "prizepicks_calls": 0,
+        "n_boards": len(entries),
+        "boards": entries,
+        "league_totals": {},
+        "nba_has_shooting_volume": False,
+    }
+    league_totals: dict[str, int] = {}
+    for ent in entries:
+        for lg, n in (ent.get("by_league") or {}).items():
+            league_totals[lg] = league_totals.get(lg, 0) + int(n)
+        if str(ent.get("board") or "").upper() in {"NBA", "NBAP"} and ent.get(
+            "has_shooting_volume"
+        ):
+            payload["nba_has_shooting_volume"] = True
+    payload["league_totals"] = dict(
+        sorted(league_totals.items(), key=lambda kv: (-kv[1], kv[0]))
+    )
+    line = json.dumps(payload, ensure_ascii=False, default=str) + "\n"
+    for path in (_INVENTORY_LOG, _INVENTORY_LOG_LOCAL):
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("a", encoding="utf-8") as fh:
+                fh.write(line)
+        except OSError as exc:
+            print(f"  [promo-watch] inventory log skip {path}: {exc}")
+    print(
+        f"[promo-watch] inventory boards={len(entries)} leagues={len(league_totals)} "
+        f"nba_shooting={payload['nba_has_shooting_volume']} -> {_INVENTORY_LOG.name}"
+    )
+
+
 def _read_saved_boards() -> tuple[list[dict], int]:
     """Read the newest saved board for each sport. No network."""
     import pandas as pd
@@ -517,6 +663,7 @@ def _read_saved_boards() -> tuple[list[dict], int]:
     rows: list[dict] = []
     boards = 0
     seen_files: set[str] = set()
+    inventory: list[dict] = []
     for root in _board_roots():
         raw_root = root / "data" / "ledger" / "raw_boards"
         if raw_root.is_dir():
@@ -533,6 +680,7 @@ def _read_saved_boards() -> tuple[list[dict], int]:
                 seen_files.add(key)
                 boards += 1
                 frame = pd.read_parquet(path)
+                inventory.append(_inventory_frame(frame, sport, path))
                 for rec in frame.to_dict(orient="records"):
                     hit = _discount_from_saved(rec, sport)
                     if hit and hit["projection_id"]:
@@ -547,6 +695,7 @@ def _read_saved_boards() -> tuple[list[dict], int]:
                 sport = path.parent.name.split("=", 1)[-1]
                 boards += 1
                 frame = pd.read_parquet(path)
+                inventory.append(_inventory_frame(frame, sport, path))
                 for rec in frame.to_dict(orient="records"):
                     hit = _discount_from_saved(rec, sport)
                     if hit and hit["projection_id"]:
@@ -566,10 +715,15 @@ def _read_saved_boards() -> tuple[list[dict], int]:
                     except Exception:
                         continue
                     board = path.parent.name.upper()
+                    inventory.append(_inventory_frame(frame, board, path))
                     for rec in frame.to_dict(orient="records"):
                         hit = _discount_from_saved(rec, board)
                         if hit and hit["projection_id"]:
                             rows.append(hit)
+    try:
+        _write_inventory(inventory)
+    except Exception as exc:
+        print(f"  [promo-watch] inventory failed: {exc}")
     return rows, boards
 
 
