@@ -378,17 +378,19 @@ def _parse_legs(raw: object) -> list[dict]:
         direction = str(item.get("direction") or item.get("dir") or "").strip().upper()
         if direction == "LOWER":
             direction = "UNDER"
-        out.append(
-            {
-                "sport": str(item.get("sport") or ""),
-                "player": player,
-                "prop_type": str(item.get("prop_type") or item.get("prop") or "").strip(),
-                "direction": direction,
-                "line": item.get("line"),
-                "pick_type": str(item.get("pick_type") or item.get("pick") or "Standard").strip(),
-                "standard_line": item.get("standard_line") or item.get("book_line"),
-            }
-        )
+        leg = {
+            "sport": str(item.get("sport") or ""),
+            "player": player,
+            "prop_type": str(item.get("prop_type") or item.get("prop") or "").strip(),
+            "direction": direction,
+            "line": item.get("line"),
+            "pick_type": str(item.get("pick_type") or item.get("pick") or "Standard").strip(),
+            "standard_line": item.get("standard_line") or item.get("book_line"),
+        }
+        for key in ("game_date", "start_time", "event_start_time", "game_start"):
+            if item.get(key) not in (None, ""):
+                leg[key] = item.get(key)
+        out.append(leg)
     return out
 
 
@@ -531,9 +533,22 @@ def api_custom_slip():
         stake = 20.0
     if stake < 0 or stake > 10000:
         return jsonify({"error": "Stake must be between 0 and 10000."}), 400
+    from datetime import datetime, timezone
+
+    from utils.manual_leg_snapshot import enrich_legs
+
+    placed_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    legs = enrich_legs(
+        legs,
+        placed_at=placed_at,
+        slate_date=slate,
+        snapshot_source="live_submit",
+    )
     snap = pnl.snapshot_from_custom(
         legs, product=product, n_correct=table, stake=stake, group_name="MANUAL"
     )
+    snap["legs"] = legs
+    snap["placed_at"] = placed_at
     fp = str(snap.get("fingerprint") or "")
     if not fp:
         return jsonify({"error": "Could not fingerprint those legs."}), 400
@@ -805,6 +820,15 @@ def api_placed_fix():
         stake = float(payload.get("stake") if payload.get("stake") is not None else row.get("stake") or 20)
     except (TypeError, ValueError):
         stake = 20.0
+    from utils.manual_leg_snapshot import enrich_legs
+
+    placed_at = str(row.get("placed_at") or snap.get("placed_at") or "")
+    legs = enrich_legs(
+        legs,
+        placed_at=placed_at,
+        slate_date=slate,
+        snapshot_source="live_submit",
+    )
     new_snap = pnl.snapshot_from_custom(
         legs,
         product=product,
@@ -812,6 +836,9 @@ def api_placed_fix():
         stake=stake,
         group_name="MANUAL",
     )
+    new_snap["legs"] = legs
+    if placed_at:
+        new_snap["placed_at"] = placed_at
     new_fp = str(new_snap.get("fingerprint") or "")
     try:
         store.replace_placed(

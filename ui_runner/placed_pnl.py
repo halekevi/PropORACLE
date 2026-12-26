@@ -124,19 +124,45 @@ def snapshot_from_ticket(
 ) -> dict[str, Any]:
     legs_in = ticket.get("legs") or []
     legs: list[dict[str, Any]] = []
+    # Preserve manual board-feature snapshot keys when present (account logging).
+    _keep = (
+        "standard_line",
+        "abs_gap",
+        "norm_gap",
+        "L5",
+        "L10",
+        "edge",
+        "ml_prob",
+        "defense_tier",
+        "defense_rank",
+        "role",
+        "projection",
+        "minutes",
+        "game_date",
+        "board_fetched_at",
+        "snapshot_matched",
+        "snapshot_source",
+        "start_time",
+        "event_start_time",
+        "game_start",
+    )
     for leg in legs_in:
         if not isinstance(leg, dict):
             continue
-        legs.append(
-            {
-                "sport": str(leg.get("sport") or ""),
-                "player": str(leg.get("player") or ""),
-                "prop_type": str(leg.get("prop_type") or leg.get("prop") or ""),
-                "direction": _dir(leg.get("direction") or leg.get("dir")),
-                "line": leg.get("line"),
-                "pick_type": str(leg.get("pick_type") or ""),
-            }
-        )
+        item = {
+            "sport": str(leg.get("sport") or ""),
+            "player": str(leg.get("player") or ""),
+            "prop_type": str(leg.get("prop_type") or leg.get("prop") or ""),
+            "direction": _dir(leg.get("direction") or leg.get("dir")),
+            "line": leg.get("line"),
+            "pick_type": str(leg.get("pick_type") or ""),
+        }
+        for key in _keep:
+            if key in leg and leg.get(key) not in (None, ""):
+                item[key] = leg.get(key)
+            elif key in ("snapshot_matched",) and key in leg:
+                item[key] = leg.get(key)
+        legs.append(item)
     gname = str(group_name or ticket.get("web_group_name") or ticket.get("group_name") or "")
     table = n_correct_table(ticket)
     display = ticket.get("display_min_x")

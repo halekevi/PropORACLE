@@ -307,6 +307,71 @@ def replace_placed(
             conn.close()
 
 
+def list_all_placed_rows(*, limit: int = 5000) -> list[dict[str, Any]]:
+    """All users' placed slips (backfill / reports)."""
+    with _LOCK:
+        conn = _connect()
+        try:
+            rows = conn.execute(
+                "SELECT user_id, slate_date, fingerprint, placed_at, stake, snapshot "
+                "FROM placed_slips ORDER BY placed_at DESC LIMIT ?",
+                (int(limit),),
+            ).fetchall()
+            out: list[dict[str, Any]] = []
+            for r in rows:
+                snap = None
+                raw = r["snapshot"]
+                if raw:
+                    try:
+                        parsed = json.loads(raw)
+                        if isinstance(parsed, dict):
+                            snap = parsed
+                    except (TypeError, json.JSONDecodeError):
+                        snap = None
+                try:
+                    stake_f = float(r["stake"]) if r["stake"] is not None else None
+                except (TypeError, ValueError):
+                    stake_f = None
+                out.append(
+                    {
+                        "user_id": int(r["user_id"]),
+                        "slate_date": str(r["slate_date"] or "")[:10],
+                        "fingerprint": str(r["fingerprint"] or ""),
+                        "placed_at": str(r["placed_at"] or ""),
+                        "stake": stake_f,
+                        "snapshot": snap,
+                    }
+                )
+            return out
+        finally:
+            conn.close()
+
+
+def update_placed_snapshot(
+    user_id: int,
+    slate_date: str,
+    fingerprint: str,
+    snapshot: dict[str, Any],
+) -> None:
+    """Replace snapshot JSON only (keeps placed_at)."""
+    day = str(slate_date or "").strip()[:10]
+    fp = str(fingerprint or "").strip()
+    if not day or not fp:
+        raise ValueError("Missing slate date or ticket fingerprint.")
+    snap_json = json.dumps(snapshot)
+    with _LOCK:
+        conn = _connect()
+        try:
+            conn.execute(
+                "UPDATE placed_slips SET snapshot = ? "
+                "WHERE user_id = ? AND slate_date = ? AND fingerprint = ?",
+                (snap_json, int(user_id), day, fp),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+
+
 def set_placed(
     user_id: int,
     slate_date: str,
