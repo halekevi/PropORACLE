@@ -581,6 +581,15 @@ def api_custom_slip():
         user_id=int(user["id"]),
         snap=snap,
     )
+    _record_real_ticket_log(
+        slate=slate,
+        product=product,
+        legs=legs,
+        n_correct=table,
+        stake=stake,
+        fingerprint=fp,
+        snap=snap,
+    )
     return jsonify(
         {
             "ok": True,
@@ -633,6 +642,56 @@ def _record_manual_delta_quote(
         }
         with out.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except Exception:
+        return
+
+
+def _record_real_ticket_log(
+    *,
+    slate: str,
+    product: str,
+    legs: list,
+    n_correct: dict,
+    stake: float,
+    fingerprint: str,
+    snap: dict,
+) -> None:
+    """Append to the real-ticket logger (never Card). Mixed quotes stay null until logged."""
+    try:
+        from pathlib import Path
+
+        from utils.real_ticket_log import (
+            append_slip,
+            build_slip,
+            enrich_legs_from_slate,
+            load_slips,
+        )
+
+        root = Path(__file__).resolve().parents[2]
+        n_legs = int(snap.get("n_legs") or len(legs) or 0)
+        quoted = None
+        if n_legs and isinstance(n_correct, dict):
+            quoted = n_correct.get(n_legs) or n_correct.get(str(n_legs))
+            try:
+                quoted = float(quoted) if quoted is not None else None
+            except (TypeError, ValueError):
+                quoted = None
+        enriched = enrich_legs_from_slate(list(legs), repo_root=root)
+        existing = load_slips(root)
+        slip = build_slip(
+            date=slate,
+            legs=enriched,
+            power_or_flex=product,
+            stake=stake,
+            exact_quoted_payout=quoted,
+            result="pending",
+            returned_amount=None,
+            source="manual_api",
+            slip_id=fingerprint or None,
+            notes="logged from /api/account/custom-slip",
+            existing=existing,
+        )
+        append_slip(slip, repo_root=root)
     except Exception:
         return
 

@@ -246,3 +246,10 @@ data/reports/slip_void_*.csv
 data/reports/supplement_sports_slices.csv
 data/reports/winrate_goblin_policy_backtest.json
 data/reports/manual_daily_pnl_latest.json
+# Real PrizePicks ticket logger (append-only; keep README)
+data/reports/real_tickets/slips.jsonl
+data/reports/real_tickets/running_log.csv
+data/reports/real_tickets/summary_latest.json
+data/reports/real_tickets/summary_latest.md
+!data/reports/real_tickets/README.md
+

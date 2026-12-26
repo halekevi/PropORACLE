@@ -46,6 +46,15 @@ PAPER_TRACKS = frozenset(
     }
 )
 
+# Hand-logged PrizePicks slips — never Card / Manual / Paper rollups.
+REAL_TICKET_TRACKS = frozenset(
+    {
+        "real",
+        "real_tickets",
+        "real_ticket",
+    }
+)
+
 
 def norm_track(raw: object) -> str:
     return str(raw or "").strip().lower()
@@ -58,10 +67,17 @@ def is_paper_track(raw: object) -> bool:
     return t.startswith("paper")
 
 
+def is_real_ticket_track(raw: object) -> bool:
+    t = norm_track(raw)
+    if t in REAL_TICKET_TRACKS:
+        return True
+    return t.startswith("real_ticket")
+
+
 def is_g100_track(raw: object) -> bool:
     """True for Goblin-100 history tracks (still Card for Income; used for pick_blocks)."""
     t = norm_track(raw)
-    if is_paper_track(t):
+    if is_paper_track(t) or is_real_ticket_track(t):
         return False
     if t in G100_TRACKS:
         return True
@@ -82,7 +98,7 @@ def is_card_track(raw: object) -> bool:
     writes from 2026-09-19 onward (same card as ``graded_main``).
     """
     t = norm_track(raw)
-    if is_paper_track(t):
+    if is_paper_track(t) or is_real_ticket_track(t):
         return False
     if "yolo" in t:
         return False
@@ -102,6 +118,8 @@ def row_in_scope(row: dict[str, Any], *, scope: str) -> bool:
         return True
     if s == "paper":
         return is_paper_track(row.get("track")) or bool(row.get("paper"))
+    if s in {"real", "real_tickets"}:
+        return is_real_ticket_track(row.get("track")) or bool(row.get("exclude_from_card"))
     # legacy "g100" scope → Card (G100 tab removed; Goblin-100 is inside Card)
     if s in {"g100", "g70"}:
         return is_card_track(row.get("track"))

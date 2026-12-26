@@ -1,4 +1,10 @@
-from utils.income_tracks import is_card_track, is_g100_track, is_paper_track, row_in_scope
+from utils.income_tracks import (
+    is_card_track,
+    is_g100_track,
+    is_paper_track,
+    is_real_ticket_track,
+    row_in_scope,
+)
 
 
 def test_card_tracks_include_g100_exclude_paper():
@@ -11,6 +17,8 @@ def test_card_tracks_include_g100_exclude_paper():
     assert is_card_track("goblin_only_3leg")
     assert is_card_track("goblin_only")
     assert not is_card_track("paper")
+    assert not is_card_track("real_tickets")
+    assert is_real_ticket_track("real_tickets")
 
 
 def test_g100_tracks():
