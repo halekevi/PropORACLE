@@ -1,0 +1,48 @@
+{
+  "paper_only": true,
+  "rule": "ranked NBA Goblin OVER, last full fetch, current-season 100%, season_n>=10, one prop per player",
+  "unranked_logged": false,
+  "baseline": {
+    "source": "last-full-fetch restamp regrade, Oct 20 through Dec 25 2026",
+    "ranked_graded": 27,
+    "ranked_hit": 24,
+    "ranked_rate": 88.89,
+    "note": "Forward legs start 2026-12-26. At an 88.89% rate the Wilson lower bound does not clear 85.50% near 60 legs. Revisit when the ranked sample, baseline plus graded forward legs, is large enough for that bound."
+  },
+  "forward_logged": 1,
+  "forward_graded": 0,
+  "forward_hit": 0,
+  "forward_rate": null,
+  "combined_graded": 27,
+  "combined_hit": 24,
+  "combined_rate": 88.89,
+  "quoted_legs": 0,
+  "date": "2026-12-26",
+  "last_full": {
+    "fetches": 4,
+    "last_full": "2026-12-26T09:12:26-05:00",
+    "last_full_props": 1054,
+    "max_props": 1054,
+    "last_clock": "2026-12-26T09:12:26-05:00",
+    "floor": 527,
+    "matchups": 205,
+    "board_props": 1054
+  },
+  "ranked_legs_today": 1,
+  "skipped": {
+    "not_100": 1049,
+    "under_10": 2,
+    "out_or_doubtful": 0,
+    "role_flag": 0,
+    "no_matchup": 0,
+    "rank_fail": 0,
+    "quarters": 0
+  },
+  "payout": {
+    "power_2_quote": null,
+    "power_3_quote": null,
+    "payout_source": "",
+    "payout_blocker": "need at least 2 ranked legs for a quoted Power slip"
+  },
+  "log": "H:\\PropORACLE_wt_paper_goblin_log\\data\\reports\\paper_tickets\\ranked_last_fetch_legs.jsonl"
+}
