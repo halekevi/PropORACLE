@@ -1,0 +1,22 @@
+# NBA pocket × ladder highlights
+
+When scanning NBA / NBA1Q / NBA1H lists or best-props output, look for `★POCKET…` tags from `utils.nba_pocket_ladder_highlight`.
+
+| Pool | Pocket | Ladder add-on | Tag example |
+|---|---|---|---|
+| Goblin OVER | MEDIUM **L5** mins + Below Avg \| Avg D | 10/5 (else 9/5) | `POCKET★10/5` / `POCKET+★10/5` |
+| Standard OVER | MEDIUM **L5** mins + Above Avg \| Avg D | **8/4** (not 10/5) | `POCKET★8/4` |
+| Standard UNDER | HIGH **L5** mins + LOW share | 9/5 | `POCKET+★9/5` ; `!D` = soft D (fail UNDER align) |
+| Demon OVER | — | — | no tag (unplayable) |
+
+**Minutes rule (confirmed 2026-11-02):** pocket uses **L5 MPG** (`Min Tier L5` / `min_last5_avg`), not season `Min Tier`. Season HIGH vs L5 MEDIUM (Cameron Johnson) must still tag. Keep **both** columns visible: `Minutes_tier` (season) + `Minutes_tier_L5` (+ `Minutes_flag` when role/minutes_down).
+
+`POCKET+` = share bonus also on (from `share_tier` or workbook `shot_role` LOW_VOL/MID_VOL/HIGH_VOL). `POCKET~` = UNDER HIGH mins without share/shot_role.
+
+**Console / list highlight = ★ladder only.** Base POCKET / POCKET+ (~+2–4 pts) stay in xlsx `NBA_pocket` but are not printed as highlights (`NBA_pocket_highlight` is the ladder-only column). Standing sort stays tier/badge/L10 — pocket★ does not jump a weaker L10 over a clean 10/5.
+
+**Forward track:** `nba_pocket_ladder` in `track_comparison.jsonl` (observe-only, not placed). Grade as its own group; no history until walk-forward fills.
+
+Do not treat Demon cells as pocket hits. Do not use Std OVER 10/5 as the ladder add-on — that cell is thin in the Std pocket.
+
+Best-props must read a **fresh** dated NBA step8 (`outputs/<date>/nba/step8_all_direction_clean.xlsx`). If step1–7 are newer than step8, rebuild step8 before ranking.

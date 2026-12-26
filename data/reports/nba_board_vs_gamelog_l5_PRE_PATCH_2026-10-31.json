@@ -1,0 +1,15 @@
+{
+  "sport": "NBA",
+  "slate": "2026-10-31",
+  "audit_kind": "board_vs_game_log_card_window_independent",
+  "source_audit": "H:\\PropORACLE\\data\\reports\\nba_l5_card_window_audit_2026-10-31.json",
+  "board": "H:\\PropORACLE_main_cp\\outputs\\2026-10-30\\step8_nba_direction_clean_2026-10-30.xlsx",
+  "n_compared": 1063,
+  "n_mismatch": 4,
+  "mismatch_rate": 0.0038,
+  "ok": true,
+  "hard_checks": {
+    "scoot_ptsasts_u17_5": true,
+    "camara_rebsasts_u6_5": true
+  }
+}

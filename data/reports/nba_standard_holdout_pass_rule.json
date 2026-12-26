@@ -1,0 +1,32 @@
+{
+  "written_before_holdout": true,
+  "written_at": "2026-10-31T14:27:52Z",
+  "gates_evaluated": [
+    {
+      "id": "UNDER_search",
+      "direction": "UNDER",
+      "gate": "gap_l10>0 & line_above_mean & minutes_HIGH",
+      "note": "search survivor; gap_l10>0 \u2248 line_above_mean (redundant)"
+    },
+    {
+      "id": "UNDER_simple",
+      "direction": "UNDER",
+      "gate": "line_above_L10_mean & minutes_HIGH",
+      "note": "non-redundant twin \u2014 line above prior same-phase L10 mean + HIGH minutes"
+    },
+    {
+      "id": "OVER_asof",
+      "direction": "OVER",
+      "gate": "L10>=8 & line_below_mode & opp_def_bottom10_asof",
+      "note": "same Over candidate with as-of opp def rank (not snapshot)"
+    }
+  ],
+  "pass": {
+    "night_cluster_95_low_min": 0.55,
+    "min_picks": 60,
+    "formula": "PASS iff night_ci_lo >= 0.55 AND picks >= 60"
+  },
+  "fail_policy": "no retune; report Fail",
+  "even_if_pass": "3-pick Power only; forward-tracking flags \u2014 neither cleared 2-pick BE (57.7%) on train night-CI low",
+  "holdout_label": "Train nights 2026-02-26..2026-04-27 (mostly late RS + play-in start). Holdout = newest 40% of matched nights: almost all playoffs (late Apr through June Finals) plus a thin 2026-10 regular-season slice. This test says little about regular-season Standards."
+}

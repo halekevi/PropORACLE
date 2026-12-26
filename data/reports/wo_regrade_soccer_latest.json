@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "sport": "SOCCER",
+  "before": {
+    "HIT": 0,
+    "MISS": 0,
+    "VOID": 0,
+    "OTHER": 2411,
+    "n": 2411
+  },
+  "after": {
+    "HIT": 0,
+    "MISS": 0,
+    "VOID": 0,
+    "OTHER": 2411,
+    "n": 2411
+  },
+  "void_before": 0,
+  "void_after": 0,
+  "flips": 0,
+  "pt_map_size": 67255,
+  "files": [
+    "H:\\PropORACLE\\outputs\\2026-10-24\\graded_soccer_2026-10-24.xlsx"
+  ],
+  "note": "Game-log PT evidence attached; VOID rate alone is not the pass bar when scratches are real.",
+  "pulled_at": "2026-10-31T19:44:20Z"
+}

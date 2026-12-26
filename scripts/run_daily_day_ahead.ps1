@@ -149,6 +149,17 @@ if (Test-Path -LiteralPath $goblin70) {
     }
 }
 
+$bookLines = Join-Path $Root "scripts\run_book_line_capture.ps1"
+if (Test-Path -LiteralPath $bookLines) {
+    Write-Host "[DAY-AHEAD] Book line capture (FD/DK/UD, non-blocking)..." -ForegroundColor Cyan
+    try {
+        & pwsh -NoProfile -File $bookLines -Date $SlateDate -Root $Root -Window "9PM"
+        Write-Host "[DAY-AHEAD] Book line capture exit $LASTEXITCODE" -ForegroundColor DarkGray
+    } catch {
+        Write-Host "[DAY-AHEAD] WARN: book line capture failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
+    }
+}
+
 # Initial payout scrape on the dual card — first scrape of slate D is always Force
 # (runs the evening of D-1). Later 1AM/5AM/8AM+ use Auto (missing + changed only).
 $livePayScript = Join-Path $Root "scripts\run_live_payout_capture.ps1"

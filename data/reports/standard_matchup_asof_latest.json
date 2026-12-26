@@ -1,0 +1,4345 @@
+{
+  "protocol": {
+    "protocol_version": "1.2",
+    "wilson_z": 2.241402727604948,
+    "wilson_confidence": 0.975,
+    "night_bootstrap_draws": 5000,
+    "night_bootstrap_seed": 20261030,
+    "min_player_games": 4,
+    "min_def_games": {
+      "NBA": 10,
+      "NFL": 4,
+      "CFB": 4
+    },
+    "full_league_teams": {
+      "NBA": 30,
+      "NFL": 32,
+      "CFB": 130
+    },
+    "top_n_players": 5,
+    "top_n_def": 5,
+    "bottom_n_def": 5,
+    "middle_n_def": 10,
+    "break_even": 0.55,
+    "ticket_min_n": 100,
+    "ticket_min_nights": 5,
+    "oos_latest_frac": 0.3,
+    "sports_props": {
+      "NBA": [
+        "points"
+      ],
+      "NFL": [
+        "passing yards",
+        "rushing yards"
+      ],
+      "CFB": [
+        "pass yards",
+        "rush yards"
+      ]
+    },
+    "primary": "pooled_all_props_per_gate_side",
+    "secondary": "per_sport_per_prop",
+    "co_primary_gates": [
+      "ungated",
+      "l5ge4",
+      "l10ge8"
+    ],
+    "descriptive_gates": [
+      "l5eq5"
+    ],
+    "ticket_wiring": false,
+    "lift_requires_delta_lo_gt_0": true,
+    "v1_1_verdict": "inconclusive_not_clean_zero"
+  },
+  "generated_at": "2026-10-31T01:45:58.308199+00:00",
+  "audits": {
+    "kept": 5050,
+    "skip_result": 1890,
+    "nights_scored": 115,
+    "top5_faces": 574,
+    "matchup_banded": 234,
+    "oos_nights": 28,
+    "ungated_n": 234,
+    "l5eq5_n": 7,
+    "l5ge4_n": 61,
+    "l10ge8_n": 22,
+    "padded_n": 33,
+    "early_def_n": 0
+  },
+  "windows": {
+    "all": {
+      "window": "all",
+      "coverage_overall": {
+        "nights": 93,
+        "player_nights": 231,
+        "legs": 234
+      },
+      "coverage_by_family": {
+        "CFB|pass yards": {
+          "nights": 6,
+          "player_nights": 8,
+          "legs": 8,
+          "top5_player_nights": 8,
+          "padded_player_legs": 8,
+          "early_def_legs": 0
+        },
+        "CFB|rush yards": {
+          "nights": 3,
+          "player_nights": 3,
+          "legs": 3,
+          "top5_player_nights": 3,
+          "padded_player_legs": 3,
+          "early_def_legs": 0
+        },
+        "NBA|points": {
+          "nights": 83,
+          "player_nights": 207,
+          "legs": 207,
+          "top5_player_nights": 207,
+          "padded_player_legs": 6,
+          "early_def_legs": 0
+        },
+        "NFL|passing yards": {
+          "nights": 3,
+          "player_nights": 6,
+          "legs": 6,
+          "top5_player_nights": 6,
+          "padded_player_legs": 6,
+          "early_def_legs": 0
+        },
+        "NFL|rushing yards": {
+          "nights": 4,
+          "player_nights": 7,
+          "legs": 10,
+          "top5_player_nights": 7,
+          "padded_player_legs": 10,
+          "early_def_legs": 0
+        }
+      },
+      "primary": [
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 21,
+            "player_nights": 27,
+            "legs": 27
+          },
+          "control_coverage": {
+            "nights": 55,
+            "player_nights": 79,
+            "legs": 79
+          },
+          "cell": {
+            "nights": 21,
+            "player_nights": 27,
+            "legs": 27,
+            "hits": 13,
+            "misses": 14,
+            "hit_rate": 0.4815,
+            "wilson_975_lo": 0.2865,
+            "wilson_975_hi": 0.6823,
+            "night_cluster_975_lo": 0.2937,
+            "night_cluster_975_hi": 0.754,
+            "n": 27
+          },
+          "delta": {
+            "test_n": 27,
+            "control_n": 79,
+            "test_rate": 0.4815,
+            "control_rate": 0.3797,
+            "delta_pooled": 0.1017,
+            "paired_nights": 10,
+            "delta_night_mean": 0.1,
+            "delta_975_lo": -0.2,
+            "delta_975_hi": 0.5,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 37,
+            "player_nights": 55,
+            "legs": 55
+          },
+          "control_coverage": {
+            "nights": 48,
+            "player_nights": 73,
+            "legs": 73
+          },
+          "cell": {
+            "nights": 37,
+            "player_nights": 55,
+            "legs": 55,
+            "hits": 29,
+            "misses": 26,
+            "hit_rate": 0.5273,
+            "wilson_975_lo": 0.3805,
+            "wilson_975_hi": 0.6694,
+            "night_cluster_975_lo": 0.3378,
+            "night_cluster_975_hi": 0.6757,
+            "n": 55
+          },
+          "delta": {
+            "test_n": 55,
+            "control_n": 73,
+            "test_rate": 0.5273,
+            "control_rate": 0.6164,
+            "delta_pooled": -0.0892,
+            "paired_nights": 19,
+            "delta_night_mean": -0.0702,
+            "delta_975_lo": -0.3333,
+            "delta_975_hi": 0.2105,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5ge4",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 5,
+            "player_nights": 5,
+            "legs": 5
+          },
+          "control_coverage": {
+            "nights": 15,
+            "player_nights": 17,
+            "legs": 17
+          },
+          "cell": {
+            "nights": 5,
+            "player_nights": 5,
+            "legs": 5,
+            "hits": 3,
+            "misses": 2,
+            "hit_rate": 0.6,
+            "wilson_975_lo": 0.1995,
+            "wilson_975_hi": 0.9003,
+            "night_cluster_975_lo": 0.2,
+            "night_cluster_975_hi": 1.0,
+            "n": 5
+          },
+          "delta": {
+            "test_n": 5,
+            "control_n": 17,
+            "test_rate": 0.6,
+            "control_rate": 0.4118,
+            "delta_pooled": 0.1882,
+            "paired_nights": 1,
+            "delta_night_mean": 0.0,
+            "delta_975_lo": 0.0,
+            "delta_975_hi": 0.0,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 10,
+            "player_nights": 10,
+            "legs": 10
+          },
+          "control_coverage": {
+            "nights": 24,
+            "player_nights": 29,
+            "legs": 29
+          },
+          "cell": {
+            "nights": 10,
+            "player_nights": 10,
+            "legs": 10,
+            "hits": 7,
+            "misses": 3,
+            "hit_rate": 0.7,
+            "wilson_975_lo": 0.3598,
+            "wilson_975_hi": 0.9064,
+            "night_cluster_975_lo": 0.3,
+            "night_cluster_975_hi": 1.0,
+            "n": 10
+          },
+          "delta": {
+            "test_n": 10,
+            "control_n": 29,
+            "test_rate": 0.7,
+            "control_rate": 0.7241,
+            "delta_pooled": -0.0241,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l10ge8",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "control_coverage": {
+            "nights": 6,
+            "player_nights": 6,
+            "legs": 6
+          },
+          "cell": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2,
+            "hits": 2,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.2847,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 2
+          },
+          "delta": {
+            "test_n": 2,
+            "control_n": 6,
+            "test_rate": 1.0,
+            "control_rate": 0.3333,
+            "delta_pooled": 0.6667,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l10ge8",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 10,
+            "player_nights": 13,
+            "legs": 13
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 13,
+            "test_rate": 1.0,
+            "control_rate": 0.8462,
+            "delta_pooled": 0.1538,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        }
+      ],
+      "secondary": [
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 5,
+            "player_nights": 5,
+            "legs": 5
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 5,
+            "player_nights": 5,
+            "legs": 5,
+            "hits": 4,
+            "misses": 1,
+            "hit_rate": 0.8,
+            "wilson_975_lo": 0.329,
+            "wilson_975_hi": 0.9703,
+            "night_cluster_975_lo": 0.4,
+            "night_cluster_975_hi": 1.0,
+            "n": 5
+          },
+          "delta": {
+            "test_n": 5,
+            "control_n": 1,
+            "test_rate": 0.8,
+            "control_rate": 1.0,
+            "delta_pooled": -0.2,
+            "paired_nights": 1,
+            "delta_night_mean": 0.0,
+            "delta_975_lo": 0.0,
+            "delta_975_hi": 0.0,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 2,
+            "test_rate": null,
+            "control_rate": 0.5,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "l5ge4",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2,
+            "hits": 2,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.2847,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 2
+          },
+          "delta": {
+            "test_n": 2,
+            "control_n": 0,
+            "test_rate": 1.0,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 2,
+            "test_rate": null,
+            "control_rate": 0.5,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "l10ge8",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 0,
+            "test_rate": 1.0,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "rush yards",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 0,
+            "misses": 1,
+            "hit_rate": 0.0,
+            "wilson_975_lo": 0.0,
+            "wilson_975_hi": 0.834,
+            "night_cluster_975_lo": 0.0,
+            "night_cluster_975_hi": 0.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 2,
+            "test_rate": 0.0,
+            "control_rate": 0.5,
+            "delta_pooled": -0.5,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "rush yards",
+          "gate": "l5ge4",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 1,
+            "test_rate": null,
+            "control_rate": 1.0,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 15,
+            "player_nights": 21,
+            "legs": 21
+          },
+          "control_coverage": {
+            "nights": 49,
+            "player_nights": 68,
+            "legs": 68
+          },
+          "cell": {
+            "nights": 15,
+            "player_nights": 21,
+            "legs": 21,
+            "hits": 9,
+            "misses": 12,
+            "hit_rate": 0.4286,
+            "wilson_975_lo": 0.2245,
+            "wilson_975_hi": 0.6602,
+            "night_cluster_975_lo": 0.2111,
+            "night_cluster_975_hi": 0.7444,
+            "n": 21
+          },
+          "delta": {
+            "test_n": 21,
+            "control_n": 68,
+            "test_rate": 0.4286,
+            "control_rate": 0.3676,
+            "delta_pooled": 0.0609,
+            "paired_nights": 7,
+            "delta_night_mean": 0.1429,
+            "delta_975_lo": -0.2857,
+            "delta_975_hi": 0.6429,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 34,
+            "player_nights": 52,
+            "legs": 52
+          },
+          "control_coverage": {
+            "nights": 43,
+            "player_nights": 66,
+            "legs": 66
+          },
+          "cell": {
+            "nights": 34,
+            "player_nights": 52,
+            "legs": 52,
+            "hits": 27,
+            "misses": 25,
+            "hit_rate": 0.5192,
+            "wilson_975_lo": 0.3692,
+            "wilson_975_hi": 0.6658,
+            "night_cluster_975_lo": 0.3235,
+            "night_cluster_975_hi": 0.6569,
+            "n": 52
+          },
+          "delta": {
+            "test_n": 52,
+            "control_n": 66,
+            "test_rate": 0.5192,
+            "control_rate": 0.6212,
+            "delta_pooled": -0.102,
+            "paired_nights": 17,
+            "delta_night_mean": -0.049,
+            "delta_975_lo": -0.3333,
+            "delta_975_hi": 0.2647,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "l5ge4",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 3,
+            "player_nights": 3,
+            "legs": 3
+          },
+          "control_coverage": {
+            "nights": 14,
+            "player_nights": 16,
+            "legs": 16
+          },
+          "cell": {
+            "nights": 3,
+            "player_nights": 3,
+            "legs": 3,
+            "hits": 1,
+            "misses": 2,
+            "hit_rate": 0.3333,
+            "wilson_975_lo": 0.0504,
+            "wilson_975_hi": 0.825,
+            "night_cluster_975_lo": 0.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 3
+          },
+          "delta": {
+            "test_n": 3,
+            "control_n": 16,
+            "test_rate": 0.3333,
+            "control_rate": 0.375,
+            "delta_pooled": -0.0417,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 9,
+            "player_nights": 9,
+            "legs": 9
+          },
+          "control_coverage": {
+            "nights": 21,
+            "player_nights": 26,
+            "legs": 26
+          },
+          "cell": {
+            "nights": 9,
+            "player_nights": 9,
+            "legs": 9,
+            "hits": 6,
+            "misses": 3,
+            "hit_rate": 0.6667,
+            "wilson_975_lo": 0.3186,
+            "wilson_975_hi": 0.8954,
+            "night_cluster_975_lo": 0.3333,
+            "night_cluster_975_hi": 1.0,
+            "n": 9
+          },
+          "delta": {
+            "test_n": 9,
+            "control_n": 26,
+            "test_rate": 0.6667,
+            "control_rate": 0.7308,
+            "delta_pooled": -0.0641,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "l10ge8",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 6,
+            "player_nights": 6,
+            "legs": 6
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 6,
+            "test_rate": 1.0,
+            "control_rate": 0.3333,
+            "delta_pooled": 0.6667,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "l10ge8",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 9,
+            "player_nights": 12,
+            "legs": 12
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 12,
+            "test_rate": null,
+            "control_rate": 0.8333,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "passing yards",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 3,
+            "player_nights": 4,
+            "legs": 4
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 4,
+            "test_rate": null,
+            "control_rate": 0.25,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "passing yards",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 0,
+            "misses": 1,
+            "hit_rate": 0.0,
+            "wilson_975_lo": 0.0,
+            "wilson_975_hi": 0.834,
+            "night_cluster_975_lo": 0.0,
+            "night_cluster_975_hi": 0.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 1,
+            "test_rate": 0.0,
+            "control_rate": 1.0,
+            "delta_pooled": -1.0,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "passing yards",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 1,
+            "test_rate": null,
+            "control_rate": 1.0,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "rushing yards",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 4,
+            "legs": 4
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 4,
+            "test_rate": null,
+            "control_rate": 0.5,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "rushing yards",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 4,
+            "legs": 4
+          },
+          "cell": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2,
+            "hits": 2,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.2847,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 2
+          },
+          "delta": {
+            "test_n": 2,
+            "control_n": 4,
+            "test_rate": 1.0,
+            "control_rate": 0.5,
+            "delta_pooled": 0.5,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "rushing yards",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 0,
+            "test_rate": 1.0,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "rushing yards",
+          "gate": "l10ge8",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 1,
+            "test_rate": 1.0,
+            "control_rate": 1.0,
+            "delta_pooled": 0.0,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        }
+      ],
+      "descriptive": [
+        {
+          "level": "descriptive_l5eq5",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5eq5",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 3,
+            "player_nights": 3,
+            "legs": 3
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 3,
+            "test_rate": 1.0,
+            "control_rate": 0.6667,
+            "delta_pooled": 0.3333,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "descriptive_l5eq5",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5eq5",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 2,
+            "test_rate": 1.0,
+            "control_rate": 1.0,
+            "delta_pooled": 0.0,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        }
+      ]
+    },
+    "oos_latest_30pct": {
+      "window": "oos_latest_30pct",
+      "coverage_overall": {
+        "nights": 28,
+        "player_nights": 58,
+        "legs": 61
+      },
+      "coverage_by_family": {
+        "CFB|pass yards": {
+          "nights": 6,
+          "player_nights": 8,
+          "legs": 8,
+          "top5_player_nights": 8,
+          "padded_player_legs": 8,
+          "early_def_legs": 0
+        },
+        "CFB|rush yards": {
+          "nights": 3,
+          "player_nights": 3,
+          "legs": 3,
+          "top5_player_nights": 3,
+          "padded_player_legs": 3,
+          "early_def_legs": 0
+        },
+        "NBA|points": {
+          "nights": 18,
+          "player_nights": 34,
+          "legs": 34,
+          "top5_player_nights": 34,
+          "padded_player_legs": 6,
+          "early_def_legs": 0
+        },
+        "NFL|passing yards": {
+          "nights": 3,
+          "player_nights": 6,
+          "legs": 6,
+          "top5_player_nights": 6,
+          "padded_player_legs": 6,
+          "early_def_legs": 0
+        },
+        "NFL|rushing yards": {
+          "nights": 4,
+          "player_nights": 7,
+          "legs": 10,
+          "top5_player_nights": 7,
+          "padded_player_legs": 10,
+          "early_def_legs": 0
+        }
+      },
+      "primary": [
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 7,
+            "player_nights": 7,
+            "legs": 7
+          },
+          "control_coverage": {
+            "nights": 10,
+            "player_nights": 15,
+            "legs": 15
+          },
+          "cell": {
+            "nights": 7,
+            "player_nights": 7,
+            "legs": 7,
+            "hits": 5,
+            "misses": 2,
+            "hit_rate": 0.7143,
+            "wilson_975_lo": 0.3193,
+            "wilson_975_hi": 0.9302,
+            "night_cluster_975_lo": 0.2857,
+            "night_cluster_975_hi": 1.0,
+            "n": 7
+          },
+          "delta": {
+            "test_n": 7,
+            "control_n": 15,
+            "test_rate": 0.7143,
+            "control_rate": 0.4,
+            "delta_pooled": 0.3143,
+            "paired_nights": 3,
+            "delta_night_mean": 0.0,
+            "delta_975_lo": 0.0,
+            "delta_975_hi": 0.0,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 18,
+            "player_nights": 26,
+            "legs": 26
+          },
+          "control_coverage": {
+            "nights": 10,
+            "player_nights": 13,
+            "legs": 13
+          },
+          "cell": {
+            "nights": 18,
+            "player_nights": 26,
+            "legs": 26,
+            "hits": 13,
+            "misses": 13,
+            "hit_rate": 0.5,
+            "wilson_975_lo": 0.2988,
+            "wilson_975_hi": 0.7012,
+            "night_cluster_975_lo": 0.25,
+            "night_cluster_975_hi": 0.6944,
+            "n": 26
+          },
+          "delta": {
+            "test_n": 26,
+            "control_n": 13,
+            "test_rate": 0.5,
+            "control_rate": 0.6154,
+            "delta_pooled": -0.1154,
+            "paired_nights": 5,
+            "delta_night_mean": -0.3,
+            "delta_975_lo": -0.8,
+            "delta_975_hi": 0.2,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5ge4",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "cell": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2,
+            "hits": 2,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.2847,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 2
+          },
+          "delta": {
+            "test_n": 2,
+            "control_n": 2,
+            "test_rate": 1.0,
+            "control_rate": 0.5,
+            "delta_pooled": 0.5,
+            "paired_nights": 1,
+            "delta_night_mean": 0.0,
+            "delta_975_lo": 0.0,
+            "delta_975_hi": 0.0,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 5,
+            "player_nights": 5,
+            "legs": 5
+          },
+          "control_coverage": {
+            "nights": 5,
+            "player_nights": 5,
+            "legs": 5
+          },
+          "cell": {
+            "nights": 5,
+            "player_nights": 5,
+            "legs": 5,
+            "hits": 3,
+            "misses": 2,
+            "hit_rate": 0.6,
+            "wilson_975_lo": 0.1995,
+            "wilson_975_hi": 0.9003,
+            "night_cluster_975_lo": 0.2,
+            "night_cluster_975_hi": 1.0,
+            "n": 5
+          },
+          "delta": {
+            "test_n": 5,
+            "control_n": 5,
+            "test_rate": 0.6,
+            "control_rate": 0.8,
+            "delta_pooled": -0.2,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l10ge8",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 0,
+            "test_rate": 1.0,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l10ge8",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 1,
+            "test_rate": 1.0,
+            "control_rate": 1.0,
+            "delta_pooled": 0.0,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        }
+      ],
+      "secondary": [
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 5,
+            "player_nights": 5,
+            "legs": 5
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 5,
+            "player_nights": 5,
+            "legs": 5,
+            "hits": 4,
+            "misses": 1,
+            "hit_rate": 0.8,
+            "wilson_975_lo": 0.329,
+            "wilson_975_hi": 0.9703,
+            "night_cluster_975_lo": 0.4,
+            "night_cluster_975_hi": 1.0,
+            "n": 5
+          },
+          "delta": {
+            "test_n": 5,
+            "control_n": 1,
+            "test_rate": 0.8,
+            "control_rate": 1.0,
+            "delta_pooled": -0.2,
+            "paired_nights": 1,
+            "delta_night_mean": 0.0,
+            "delta_975_lo": 0.0,
+            "delta_975_hi": 0.0,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 2,
+            "test_rate": null,
+            "control_rate": 0.5,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "l5ge4",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2,
+            "hits": 2,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.2847,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 2
+          },
+          "delta": {
+            "test_n": 2,
+            "control_n": 0,
+            "test_rate": 1.0,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 2,
+            "test_rate": null,
+            "control_rate": 0.5,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "l10ge8",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 0,
+            "test_rate": 1.0,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "rush yards",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 0,
+            "misses": 1,
+            "hit_rate": 0.0,
+            "wilson_975_lo": 0.0,
+            "wilson_975_hi": 0.834,
+            "night_cluster_975_lo": 0.0,
+            "night_cluster_975_hi": 0.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 2,
+            "test_rate": 0.0,
+            "control_rate": 0.5,
+            "delta_pooled": -0.5,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "rush yards",
+          "gate": "l5ge4",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 1,
+            "test_rate": null,
+            "control_rate": 1.0,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 4,
+            "player_nights": 4,
+            "legs": 4
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 4,
+            "test_rate": 1.0,
+            "control_rate": 0.25,
+            "delta_pooled": 0.75,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 15,
+            "player_nights": 23,
+            "legs": 23
+          },
+          "control_coverage": {
+            "nights": 5,
+            "player_nights": 6,
+            "legs": 6
+          },
+          "cell": {
+            "nights": 15,
+            "player_nights": 23,
+            "legs": 23,
+            "hits": 11,
+            "misses": 12,
+            "hit_rate": 0.4783,
+            "wilson_975_lo": 0.2706,
+            "wilson_975_hi": 0.6937,
+            "night_cluster_975_lo": 0.2,
+            "night_cluster_975_hi": 0.6667,
+            "n": 23
+          },
+          "delta": {
+            "test_n": 23,
+            "control_n": 6,
+            "test_rate": 0.4783,
+            "control_rate": 0.6667,
+            "delta_pooled": -0.1884,
+            "paired_nights": 3,
+            "delta_night_mean": -0.3333,
+            "delta_975_lo": -1.0,
+            "delta_975_hi": 0.5,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "l5ge4",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 1,
+            "test_rate": null,
+            "control_rate": 0.0,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 4,
+            "player_nights": 4,
+            "legs": 4
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "cell": {
+            "nights": 4,
+            "player_nights": 4,
+            "legs": 4,
+            "hits": 2,
+            "misses": 2,
+            "hit_rate": 0.5,
+            "wilson_975_lo": 0.1269,
+            "wilson_975_hi": 0.8731,
+            "night_cluster_975_lo": 0.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 4
+          },
+          "delta": {
+            "test_n": 4,
+            "control_n": 2,
+            "test_rate": 0.5,
+            "control_rate": 1.0,
+            "delta_pooled": -0.5,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "passing yards",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 3,
+            "player_nights": 4,
+            "legs": 4
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 4,
+            "test_rate": null,
+            "control_rate": 0.25,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "passing yards",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 0,
+            "misses": 1,
+            "hit_rate": 0.0,
+            "wilson_975_lo": 0.0,
+            "wilson_975_hi": 0.834,
+            "night_cluster_975_lo": 0.0,
+            "night_cluster_975_hi": 0.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 1,
+            "test_rate": 0.0,
+            "control_rate": 1.0,
+            "delta_pooled": -1.0,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "passing yards",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 1,
+            "test_rate": null,
+            "control_rate": 1.0,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "rushing yards",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 4,
+            "legs": 4
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 4,
+            "test_rate": null,
+            "control_rate": 0.5,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "rushing yards",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 4,
+            "legs": 4
+          },
+          "cell": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2,
+            "hits": 2,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.2847,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 2
+          },
+          "delta": {
+            "test_n": 2,
+            "control_n": 4,
+            "test_rate": 1.0,
+            "control_rate": 0.5,
+            "delta_pooled": 0.5,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "rushing yards",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 0,
+            "test_rate": 1.0,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "rushing yards",
+          "gate": "l10ge8",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 1,
+            "test_rate": 1.0,
+            "control_rate": 1.0,
+            "delta_pooled": 0.0,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        }
+      ],
+      "descriptive": [
+        {
+          "level": "descriptive_l5eq5",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5eq5",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 0,
+            "test_rate": null,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "descriptive_l5eq5",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5eq5",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 0,
+            "test_rate": 1.0,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        }
+      ]
+    },
+    "mature_def": {
+      "window": "mature_def",
+      "coverage_overall": {
+        "nights": 93,
+        "player_nights": 231,
+        "legs": 234
+      },
+      "coverage_by_family": {
+        "CFB|pass yards": {
+          "nights": 6,
+          "player_nights": 8,
+          "legs": 8,
+          "top5_player_nights": 8,
+          "padded_player_legs": 8,
+          "early_def_legs": 0
+        },
+        "CFB|rush yards": {
+          "nights": 3,
+          "player_nights": 3,
+          "legs": 3,
+          "top5_player_nights": 3,
+          "padded_player_legs": 3,
+          "early_def_legs": 0
+        },
+        "NBA|points": {
+          "nights": 83,
+          "player_nights": 207,
+          "legs": 207,
+          "top5_player_nights": 207,
+          "padded_player_legs": 6,
+          "early_def_legs": 0
+        },
+        "NFL|passing yards": {
+          "nights": 3,
+          "player_nights": 6,
+          "legs": 6,
+          "top5_player_nights": 6,
+          "padded_player_legs": 6,
+          "early_def_legs": 0
+        },
+        "NFL|rushing yards": {
+          "nights": 4,
+          "player_nights": 7,
+          "legs": 10,
+          "top5_player_nights": 7,
+          "padded_player_legs": 10,
+          "early_def_legs": 0
+        }
+      },
+      "primary": [
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 21,
+            "player_nights": 27,
+            "legs": 27
+          },
+          "control_coverage": {
+            "nights": 55,
+            "player_nights": 79,
+            "legs": 79
+          },
+          "cell": {
+            "nights": 21,
+            "player_nights": 27,
+            "legs": 27,
+            "hits": 13,
+            "misses": 14,
+            "hit_rate": 0.4815,
+            "wilson_975_lo": 0.2865,
+            "wilson_975_hi": 0.6823,
+            "night_cluster_975_lo": 0.2937,
+            "night_cluster_975_hi": 0.754,
+            "n": 27
+          },
+          "delta": {
+            "test_n": 27,
+            "control_n": 79,
+            "test_rate": 0.4815,
+            "control_rate": 0.3797,
+            "delta_pooled": 0.1017,
+            "paired_nights": 10,
+            "delta_night_mean": 0.1,
+            "delta_975_lo": -0.2,
+            "delta_975_hi": 0.5,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 37,
+            "player_nights": 55,
+            "legs": 55
+          },
+          "control_coverage": {
+            "nights": 48,
+            "player_nights": 73,
+            "legs": 73
+          },
+          "cell": {
+            "nights": 37,
+            "player_nights": 55,
+            "legs": 55,
+            "hits": 29,
+            "misses": 26,
+            "hit_rate": 0.5273,
+            "wilson_975_lo": 0.3805,
+            "wilson_975_hi": 0.6694,
+            "night_cluster_975_lo": 0.3378,
+            "night_cluster_975_hi": 0.6757,
+            "n": 55
+          },
+          "delta": {
+            "test_n": 55,
+            "control_n": 73,
+            "test_rate": 0.5273,
+            "control_rate": 0.6164,
+            "delta_pooled": -0.0892,
+            "paired_nights": 19,
+            "delta_night_mean": -0.0702,
+            "delta_975_lo": -0.3333,
+            "delta_975_hi": 0.2105,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5ge4",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 5,
+            "player_nights": 5,
+            "legs": 5
+          },
+          "control_coverage": {
+            "nights": 15,
+            "player_nights": 17,
+            "legs": 17
+          },
+          "cell": {
+            "nights": 5,
+            "player_nights": 5,
+            "legs": 5,
+            "hits": 3,
+            "misses": 2,
+            "hit_rate": 0.6,
+            "wilson_975_lo": 0.1995,
+            "wilson_975_hi": 0.9003,
+            "night_cluster_975_lo": 0.2,
+            "night_cluster_975_hi": 1.0,
+            "n": 5
+          },
+          "delta": {
+            "test_n": 5,
+            "control_n": 17,
+            "test_rate": 0.6,
+            "control_rate": 0.4118,
+            "delta_pooled": 0.1882,
+            "paired_nights": 1,
+            "delta_night_mean": 0.0,
+            "delta_975_lo": 0.0,
+            "delta_975_hi": 0.0,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 10,
+            "player_nights": 10,
+            "legs": 10
+          },
+          "control_coverage": {
+            "nights": 24,
+            "player_nights": 29,
+            "legs": 29
+          },
+          "cell": {
+            "nights": 10,
+            "player_nights": 10,
+            "legs": 10,
+            "hits": 7,
+            "misses": 3,
+            "hit_rate": 0.7,
+            "wilson_975_lo": 0.3598,
+            "wilson_975_hi": 0.9064,
+            "night_cluster_975_lo": 0.3,
+            "night_cluster_975_hi": 1.0,
+            "n": 10
+          },
+          "delta": {
+            "test_n": 10,
+            "control_n": 29,
+            "test_rate": 0.7,
+            "control_rate": 0.7241,
+            "delta_pooled": -0.0241,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l10ge8",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "control_coverage": {
+            "nights": 6,
+            "player_nights": 6,
+            "legs": 6
+          },
+          "cell": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2,
+            "hits": 2,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.2847,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 2
+          },
+          "delta": {
+            "test_n": 2,
+            "control_n": 6,
+            "test_rate": 1.0,
+            "control_rate": 0.3333,
+            "delta_pooled": 0.6667,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l10ge8",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 10,
+            "player_nights": 13,
+            "legs": 13
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 13,
+            "test_rate": 1.0,
+            "control_rate": 0.8462,
+            "delta_pooled": 0.1538,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        }
+      ],
+      "secondary": [
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 5,
+            "player_nights": 5,
+            "legs": 5
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 5,
+            "player_nights": 5,
+            "legs": 5,
+            "hits": 4,
+            "misses": 1,
+            "hit_rate": 0.8,
+            "wilson_975_lo": 0.329,
+            "wilson_975_hi": 0.9703,
+            "night_cluster_975_lo": 0.4,
+            "night_cluster_975_hi": 1.0,
+            "n": 5
+          },
+          "delta": {
+            "test_n": 5,
+            "control_n": 1,
+            "test_rate": 0.8,
+            "control_rate": 1.0,
+            "delta_pooled": -0.2,
+            "paired_nights": 1,
+            "delta_night_mean": 0.0,
+            "delta_975_lo": 0.0,
+            "delta_975_hi": 0.0,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 2,
+            "test_rate": null,
+            "control_rate": 0.5,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "l5ge4",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2,
+            "hits": 2,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.2847,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 2
+          },
+          "delta": {
+            "test_n": 2,
+            "control_n": 0,
+            "test_rate": 1.0,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 2,
+            "test_rate": null,
+            "control_rate": 0.5,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "pass yards",
+          "gate": "l10ge8",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 0,
+            "test_rate": 1.0,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "rush yards",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 0,
+            "misses": 1,
+            "hit_rate": 0.0,
+            "wilson_975_lo": 0.0,
+            "wilson_975_hi": 0.834,
+            "night_cluster_975_lo": 0.0,
+            "night_cluster_975_hi": 0.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 2,
+            "test_rate": 0.0,
+            "control_rate": 0.5,
+            "delta_pooled": -0.5,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "CFB",
+          "prop": "rush yards",
+          "gate": "l5ge4",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 1,
+            "test_rate": null,
+            "control_rate": 1.0,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 15,
+            "player_nights": 21,
+            "legs": 21
+          },
+          "control_coverage": {
+            "nights": 49,
+            "player_nights": 68,
+            "legs": 68
+          },
+          "cell": {
+            "nights": 15,
+            "player_nights": 21,
+            "legs": 21,
+            "hits": 9,
+            "misses": 12,
+            "hit_rate": 0.4286,
+            "wilson_975_lo": 0.2245,
+            "wilson_975_hi": 0.6602,
+            "night_cluster_975_lo": 0.2111,
+            "night_cluster_975_hi": 0.7444,
+            "n": 21
+          },
+          "delta": {
+            "test_n": 21,
+            "control_n": 68,
+            "test_rate": 0.4286,
+            "control_rate": 0.3676,
+            "delta_pooled": 0.0609,
+            "paired_nights": 7,
+            "delta_night_mean": 0.1429,
+            "delta_975_lo": -0.2857,
+            "delta_975_hi": 0.6429,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 34,
+            "player_nights": 52,
+            "legs": 52
+          },
+          "control_coverage": {
+            "nights": 43,
+            "player_nights": 66,
+            "legs": 66
+          },
+          "cell": {
+            "nights": 34,
+            "player_nights": 52,
+            "legs": 52,
+            "hits": 27,
+            "misses": 25,
+            "hit_rate": 0.5192,
+            "wilson_975_lo": 0.3692,
+            "wilson_975_hi": 0.6658,
+            "night_cluster_975_lo": 0.3235,
+            "night_cluster_975_hi": 0.6569,
+            "n": 52
+          },
+          "delta": {
+            "test_n": 52,
+            "control_n": 66,
+            "test_rate": 0.5192,
+            "control_rate": 0.6212,
+            "delta_pooled": -0.102,
+            "paired_nights": 17,
+            "delta_night_mean": -0.049,
+            "delta_975_lo": -0.3333,
+            "delta_975_hi": 0.2647,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "l5ge4",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 3,
+            "player_nights": 3,
+            "legs": 3
+          },
+          "control_coverage": {
+            "nights": 14,
+            "player_nights": 16,
+            "legs": 16
+          },
+          "cell": {
+            "nights": 3,
+            "player_nights": 3,
+            "legs": 3,
+            "hits": 1,
+            "misses": 2,
+            "hit_rate": 0.3333,
+            "wilson_975_lo": 0.0504,
+            "wilson_975_hi": 0.825,
+            "night_cluster_975_lo": 0.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 3
+          },
+          "delta": {
+            "test_n": 3,
+            "control_n": 16,
+            "test_rate": 0.3333,
+            "control_rate": 0.375,
+            "delta_pooled": -0.0417,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 9,
+            "player_nights": 9,
+            "legs": 9
+          },
+          "control_coverage": {
+            "nights": 21,
+            "player_nights": 26,
+            "legs": 26
+          },
+          "cell": {
+            "nights": 9,
+            "player_nights": 9,
+            "legs": 9,
+            "hits": 6,
+            "misses": 3,
+            "hit_rate": 0.6667,
+            "wilson_975_lo": 0.3186,
+            "wilson_975_hi": 0.8954,
+            "night_cluster_975_lo": 0.3333,
+            "night_cluster_975_hi": 1.0,
+            "n": 9
+          },
+          "delta": {
+            "test_n": 9,
+            "control_n": 26,
+            "test_rate": 0.6667,
+            "control_rate": 0.7308,
+            "delta_pooled": -0.0641,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "l10ge8",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 6,
+            "player_nights": 6,
+            "legs": 6
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 6,
+            "test_rate": 1.0,
+            "control_rate": 0.3333,
+            "delta_pooled": 0.6667,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NBA",
+          "prop": "points",
+          "gate": "l10ge8",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 9,
+            "player_nights": 12,
+            "legs": 12
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 12,
+            "test_rate": null,
+            "control_rate": 0.8333,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "passing yards",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 3,
+            "player_nights": 4,
+            "legs": 4
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 4,
+            "test_rate": null,
+            "control_rate": 0.25,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "passing yards",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 0,
+            "misses": 1,
+            "hit_rate": 0.0,
+            "wilson_975_lo": 0.0,
+            "wilson_975_hi": 0.834,
+            "night_cluster_975_lo": 0.0,
+            "night_cluster_975_hi": 0.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 1,
+            "test_rate": 0.0,
+            "control_rate": 1.0,
+            "delta_pooled": -1.0,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "passing yards",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 1,
+            "test_rate": null,
+            "control_rate": 1.0,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "rushing yards",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 4,
+            "legs": 4
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 4,
+            "test_rate": null,
+            "control_rate": 0.5,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "rushing yards",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 4,
+            "legs": 4
+          },
+          "cell": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2,
+            "hits": 2,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.2847,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 2
+          },
+          "delta": {
+            "test_n": 2,
+            "control_n": 4,
+            "test_rate": 1.0,
+            "control_rate": 0.5,
+            "delta_pooled": 0.5,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "rushing yards",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 0,
+            "test_rate": 1.0,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "secondary",
+          "sport": "NFL",
+          "prop": "rushing yards",
+          "gate": "l10ge8",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 1,
+            "test_rate": 1.0,
+            "control_rate": 1.0,
+            "delta_pooled": 0.0,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        }
+      ],
+      "descriptive": [
+        {
+          "level": "descriptive_l5eq5",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5eq5",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 3,
+            "player_nights": 3,
+            "legs": 3
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 3,
+            "test_rate": 1.0,
+            "control_rate": 0.6667,
+            "delta_pooled": 0.3333,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "descriptive_l5eq5",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5eq5",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1
+          },
+          "control_coverage": {
+            "nights": 2,
+            "player_nights": 2,
+            "legs": 2
+          },
+          "cell": {
+            "nights": 1,
+            "player_nights": 1,
+            "legs": 1,
+            "hits": 1,
+            "misses": 0,
+            "hit_rate": 1.0,
+            "wilson_975_lo": 0.166,
+            "wilson_975_hi": 1.0,
+            "night_cluster_975_lo": 1.0,
+            "night_cluster_975_hi": 1.0,
+            "n": 1
+          },
+          "delta": {
+            "test_n": 1,
+            "control_n": 2,
+            "test_rate": 1.0,
+            "control_rate": 1.0,
+            "delta_pooled": 0.0,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        }
+      ]
+    },
+    "early_def": {
+      "window": "early_def",
+      "coverage_overall": {
+        "nights": 0,
+        "player_nights": 0,
+        "legs": 0
+      },
+      "coverage_by_family": {
+        "CFB|pass yards": {
+          "nights": 0,
+          "player_nights": 0,
+          "legs": 0,
+          "top5_player_nights": 0,
+          "padded_player_legs": 0,
+          "early_def_legs": 0
+        },
+        "CFB|rush yards": {
+          "nights": 0,
+          "player_nights": 0,
+          "legs": 0,
+          "top5_player_nights": 0,
+          "padded_player_legs": 0,
+          "early_def_legs": 0
+        },
+        "NBA|points": {
+          "nights": 0,
+          "player_nights": 0,
+          "legs": 0,
+          "top5_player_nights": 0,
+          "padded_player_legs": 0,
+          "early_def_legs": 0
+        },
+        "NFL|passing yards": {
+          "nights": 0,
+          "player_nights": 0,
+          "legs": 0,
+          "top5_player_nights": 0,
+          "padded_player_legs": 0,
+          "early_def_legs": 0
+        },
+        "NFL|rushing yards": {
+          "nights": 0,
+          "player_nights": 0,
+          "legs": 0,
+          "top5_player_nights": 0,
+          "padded_player_legs": 0,
+          "early_def_legs": 0
+        }
+      },
+      "primary": [
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "ungated",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 0,
+            "test_rate": null,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "ungated",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 0,
+            "test_rate": null,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5ge4",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 0,
+            "test_rate": null,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5ge4",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 0,
+            "test_rate": null,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l10ge8",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 0,
+            "test_rate": null,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "primary_pooled",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l10ge8",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 0,
+            "test_rate": null,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        }
+      ],
+      "secondary": [],
+      "descriptive": [
+        {
+          "level": "descriptive_l5eq5",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5eq5",
+          "side": "OVER",
+          "test_arm": "over_bottom5",
+          "control_arm": "over_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 0,
+            "test_rate": null,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        },
+        {
+          "level": "descriptive_l5eq5",
+          "sport": "ALL",
+          "prop": "ALL",
+          "gate": "l5eq5",
+          "side": "UNDER",
+          "test_arm": "under_top5",
+          "control_arm": "under_middle10",
+          "coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "control_coverage": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0
+          },
+          "cell": {
+            "nights": 0,
+            "player_nights": 0,
+            "legs": 0,
+            "hits": 0,
+            "misses": 0,
+            "hit_rate": null,
+            "wilson_975_lo": null,
+            "wilson_975_hi": null,
+            "night_cluster_975_lo": null,
+            "night_cluster_975_hi": null,
+            "n": 0
+          },
+          "delta": {
+            "test_n": 0,
+            "control_n": 0,
+            "test_rate": null,
+            "control_rate": null,
+            "delta_pooled": null,
+            "paired_nights": 0,
+            "delta_night_mean": null,
+            "delta_975_lo": null,
+            "delta_975_hi": null,
+            "lift": false
+          },
+          "interesting_observe_only": false
+        }
+      ]
+    }
+  },
+  "verdict_note": "v1.1 inconclusive (not clean zero). v1.2 tests star+consistency via l5ge4/l10ge8."
+}

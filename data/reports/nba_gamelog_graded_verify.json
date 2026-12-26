@@ -1,0 +1,83 @@
+{
+  "rebounds": {
+    "scope": "NBA Standard HIT/MISS, exact calendar date, deduped player_key\u00d7date",
+    "matched_player_nights": 2548,
+    "exact_matches": 2543,
+    "mismatches": 5,
+    "ok": false,
+    "sample_mismatches": [
+      {
+        "player": "Amen Thompson",
+        "game_date": "2026-03-10",
+        "actual": 4.0,
+        "log": 3.0
+      },
+      {
+        "player": "Donovan Clingan",
+        "game_date": "2026-10-23",
+        "actual": 10.0,
+        "log": 11.0
+      },
+      {
+        "player": "Toumani Camara",
+        "game_date": "2026-10-23",
+        "actual": 3.0,
+        "log": 2.0
+      },
+      {
+        "player": "Deni Avdija",
+        "game_date": "2026-10-23",
+        "actual": 6.0,
+        "log": 7.0
+      },
+      {
+        "player": "Jrue Holiday",
+        "game_date": "2026-10-23",
+        "actual": 2.0,
+        "log": 1.0
+      }
+    ]
+  },
+  "points": {
+    "scope": "NBA Standard HIT/MISS, exact calendar date, deduped player_key\u00d7date",
+    "matched_player_nights": 3825,
+    "exact_matches": 3823,
+    "mismatches": 2,
+    "ok": false,
+    "sample_mismatches": [
+      {
+        "player": "Cedric Coward",
+        "game_date": "2026-10-25",
+        "actual": 15.0,
+        "log": 17.0
+      },
+      {
+        "player": "Cameron Boozer",
+        "game_date": "2026-10-25",
+        "actual": 16.0,
+        "log": 14.0
+      }
+    ]
+  },
+  "assists": {
+    "scope": "NBA Standard HIT/MISS, exact calendar date, deduped player_key\u00d7date",
+    "matched_player_nights": 1477,
+    "exact_matches": 1475,
+    "mismatches": 2,
+    "ok": false,
+    "sample_mismatches": [
+      {
+        "player": "Dyson Daniels",
+        "game_date": "2026-10-23",
+        "actual": 4.0,
+        "log": 5.0
+      },
+      {
+        "player": "Ausar Thompson",
+        "game_date": "2026-10-23",
+        "actual": 4.0,
+        "log": 5.0
+      }
+    ]
+  }
+}

@@ -203,6 +203,17 @@ if (Test-Path -LiteralPath $goblin70) {
     }
 }
 
+$bookLines = Join-Path $Root "scripts\run_book_line_capture.ps1"
+if (Test-Path -LiteralPath $bookLines) {
+    Write-Host "[MLB FILL $Window] Book line capture (FD/DK/UD, non-blocking)..." -ForegroundColor Cyan
+    try {
+        & pwsh -NoProfile -File $bookLines -Date $SlateDate -Root $Root -Window $Window
+        Write-Host "[MLB FILL $Window] Book line capture exit $LASTEXITCODE" -ForegroundColor DarkGray
+    } catch {
+        Write-Host "[MLB FILL $Window] WARN: book line capture failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
+    }
+}
+
 $livePay = Join-Path $Root "scripts\run_live_payout_capture.ps1"
 $dualTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
 if ((Test-Path -LiteralPath $livePay) -and (Test-Path -LiteralPath $dualTickets)) {

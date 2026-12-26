@@ -1,0 +1,2167 @@
+{
+  "window": "2026-03-24..2026-10-20",
+  "wo_note": "All-pick exact-name miss rate 171/2584 (6.6%) \u2248 WO 128/1930 (6.6%). After player_key (Jr./accent/da) most resolve; residual is graded_date_shift on 2026-05-14\u219205-15 and rare true absences.",
+  "all_pick_reb_nights_exact_name": 2584,
+  "all_pick_missing_exact_name_count": 171,
+  "all_pick_missing_exact_name_by_why": {
+    "name_key_mismatch": 156,
+    "graded_date_shift": 15
+  },
+  "all_pick_missing_player_key_count": 15,
+  "all_pick_missing_player_key_by_why": {
+    "graded_date_shift": 15
+  },
+  "graded_standard_reb_nights_exact_name": 1449,
+  "graded_standard_reb_nights_player_key": 1449,
+  "missing_exact_name_count": 104,
+  "missing_exact_name_by_why": {
+    "name_key_mismatch": 93,
+    "graded_date_shift": 11
+  },
+  "missing_player_key_count": 11,
+  "missing_player_key_by_why": {
+    "graded_date_shift": 11
+  },
+  "pull_fix": "ESPN scoreboard 2026-05-14 returns 0 events. Those nights match 2026-05-15 box rows exactly (graded file date vs ESPN local date) \u2014 not a missing pull. Tristan Silva \u2192 Tristan da Silva via particle strip. Remaining exact-name misses are Jr./accent labels resolved by player_key. DNP/inactive nights (player_ok_date_ok_no_row) stay out of the box by design.",
+  "missing_exact_name_list": [
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-03-24",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-03-24",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-03-25",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-03-25",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-03-25",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Gary Payton",
+      "game_date": "2026-03-25",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-03-26",
+      "actual": 11.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-03-27",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Marvin Bagley",
+      "game_date": "2026-03-27",
+      "actual": 9.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-03-29",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-03-29",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-03-29",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Ronald Holland",
+      "game_date": "2026-03-30",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-03-30",
+      "actual": 11.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Walter Clayton",
+      "game_date": "2026-03-30",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-03-31",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-03-31",
+      "actual": 12.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-03-31",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Luka Don\u010di\u0107",
+      "game_date": "2026-03-31",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-01",
+      "actual": 17.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-01",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Jaime Jaquez",
+      "game_date": "2026-04-01",
+      "actual": 10.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Gary Trent",
+      "game_date": "2026-04-01",
+      "actual": 0.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-01",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Trey Murphy",
+      "game_date": "2026-04-02",
+      "actual": 8.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-02",
+      "actual": 9.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Luka Don\u010di\u0107",
+      "game_date": "2026-04-02",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-04-02",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-04-02",
+      "actual": 10.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kristaps Porzi\u0146\u0123is",
+      "game_date": "2026-04-02",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-03",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-03",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-03",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-04",
+      "actual": 8.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-04",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Jaime Jaquez",
+      "game_date": "2026-04-04",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-04-05",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-06",
+      "actual": 14.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-06",
+      "actual": 8.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-06",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Jaime Jaquez",
+      "game_date": "2026-04-07",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Gary Payton",
+      "game_date": "2026-04-07",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Marvin Bagley",
+      "game_date": "2026-04-07",
+      "actual": 9.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-04-07",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-08",
+      "actual": 16.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-04-08",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Walter Clayton",
+      "game_date": "2026-04-08",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-08",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-09",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-04-10",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-10",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-10",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-10",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kristaps Porzi\u0146\u0123is",
+      "game_date": "2026-04-10",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Jaime Jaquez",
+      "game_date": "2026-04-14",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-04-14",
+      "actual": 14.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-14",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-15",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-04-15",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-15",
+      "actual": 11.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kristaps Porzi\u0146\u0123is",
+      "game_date": "2026-04-15",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-17",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kristaps Porzi\u0146\u0123is",
+      "game_date": "2026-04-17",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-04-18",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Tristan Silva",
+      "game_date": "2026-04-22",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-22",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-23",
+      "actual": 15.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Nikola Vu\u010devi\u0107",
+      "game_date": "2026-04-24",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-24",
+      "actual": 9.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-24",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-04-25",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Tristan Silva",
+      "game_date": "2026-04-25",
+      "actual": 0.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-25",
+      "actual": 17.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-25",
+      "actual": 15.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-26",
+      "actual": 8.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-26",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-26",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-27",
+      "actual": 12.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-27",
+      "actual": 11.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Nikola Vu\u010devi\u0107",
+      "game_date": "2026-04-28",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-28",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-28",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-29",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-05-06",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Terrence Shannon",
+      "game_date": "2026-05-06",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Ronald Holland",
+      "game_date": "2026-05-07",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-05-08",
+      "actual": 8.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-05-09",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-05-10",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-05-11",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "De'Aaron Fox",
+      "game_date": "2026-05-14",
+      "actual": 4.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 4.0"
+    },
+    {
+      "player": "Dylan Harper",
+      "game_date": "2026-05-14",
+      "actual": 5.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 5.0"
+    },
+    {
+      "player": "Keldon Johnson",
+      "game_date": "2026-05-14",
+      "actual": 0.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 0.0"
+    },
+    {
+      "player": "Rudy Gobert",
+      "game_date": "2026-05-14",
+      "actual": 3.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 3.0"
+    },
+    {
+      "player": "Anthony Edwards",
+      "game_date": "2026-05-14",
+      "actual": 2.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 2.0"
+    },
+    {
+      "player": "Naz Reid",
+      "game_date": "2026-05-14",
+      "actual": 7.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 7.0"
+    },
+    {
+      "player": "Jaden McDaniels",
+      "game_date": "2026-05-14",
+      "actual": 1.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 1.0"
+    },
+    {
+      "player": "Julius Randle",
+      "game_date": "2026-05-14",
+      "actual": 7.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 7.0"
+    },
+    {
+      "player": "Victor Wembanyama",
+      "game_date": "2026-05-14",
+      "actual": 6.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 6.0"
+    },
+    {
+      "player": "Devin Vassell",
+      "game_date": "2026-05-14",
+      "actual": 5.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 5.0"
+    },
+    {
+      "player": "Stephon Castle",
+      "game_date": "2026-05-14",
+      "actual": 11.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 11.0"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-05-15",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-05-23",
+      "actual": 0.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    },
+    {
+      "player": "Ronald Holland",
+      "game_date": "2026-10-20",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent-normalized player_key"
+    }
+  ],
+  "missing_player_key_list": [
+    {
+      "player": "De'Aaron Fox",
+      "player_key": "deaaron fox",
+      "game_date": "2026-05-14",
+      "actual": 4.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 4.0"
+    },
+    {
+      "player": "Dylan Harper",
+      "player_key": "dylan harper",
+      "game_date": "2026-05-14",
+      "actual": 5.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 5.0"
+    },
+    {
+      "player": "Keldon Johnson",
+      "player_key": "keldon johnson",
+      "game_date": "2026-05-14",
+      "actual": 0.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 0.0"
+    },
+    {
+      "player": "Rudy Gobert",
+      "player_key": "rudy gobert",
+      "game_date": "2026-05-14",
+      "actual": 3.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 3.0"
+    },
+    {
+      "player": "Anthony Edwards",
+      "player_key": "anthony edwards",
+      "game_date": "2026-05-14",
+      "actual": 2.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 2.0"
+    },
+    {
+      "player": "Naz Reid",
+      "player_key": "naz reid",
+      "game_date": "2026-05-14",
+      "actual": 7.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 7.0"
+    },
+    {
+      "player": "Jaden McDaniels",
+      "player_key": "jaden mcdaniels",
+      "game_date": "2026-05-14",
+      "actual": 1.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 1.0"
+    },
+    {
+      "player": "Julius Randle",
+      "player_key": "julius randle",
+      "game_date": "2026-05-14",
+      "actual": 7.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 7.0"
+    },
+    {
+      "player": "Victor Wembanyama",
+      "player_key": "victor wembanyama",
+      "game_date": "2026-05-14",
+      "actual": 6.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 6.0"
+    },
+    {
+      "player": "Devin Vassell",
+      "player_key": "devin vassell",
+      "game_date": "2026-05-14",
+      "actual": 5.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 5.0"
+    },
+    {
+      "player": "Stephon Castle",
+      "player_key": "stephon castle",
+      "game_date": "2026-05-14",
+      "actual": 11.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 11.0"
+    }
+  ],
+  "all_pick_missing_exact_name_list": [
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-03-24",
+      "actual": 11.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-03-24",
+      "actual": 17.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Trey Murphy",
+      "game_date": "2026-03-24",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-03-24",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-03-24",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-03-24",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-03-25",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Walter Clayton",
+      "game_date": "2026-03-25",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jaime Jaquez",
+      "game_date": "2026-03-25",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-03-25",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Ronald Holland",
+      "game_date": "2026-03-25",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-03-25",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-03-25",
+      "actual": 12.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Gary Payton",
+      "game_date": "2026-03-25",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-03-26",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-03-26",
+      "actual": 11.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-03-27",
+      "actual": 0.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-03-27",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jaime Jaquez",
+      "game_date": "2026-03-27",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-03-27",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-03-27",
+      "actual": 16.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Marvin Bagley",
+      "game_date": "2026-03-27",
+      "actual": 9.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Gary Payton",
+      "game_date": "2026-03-27",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-03-29",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Gary Payton",
+      "game_date": "2026-03-29",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-03-29",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-03-29",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-03-29",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-03-29",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Ronald Holland",
+      "game_date": "2026-03-30",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-03-30",
+      "actual": 11.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-03-30",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Walter Clayton",
+      "game_date": "2026-03-30",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-03-31",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-03-31",
+      "actual": 12.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-03-31",
+      "actual": 12.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-03-31",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Luka Don\u010di\u0107",
+      "game_date": "2026-03-31",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-03-31",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-04-01",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Gary Trent",
+      "game_date": "2026-04-01",
+      "actual": 0.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-01",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-01",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-01",
+      "actual": 17.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-01",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jaime Jaquez",
+      "game_date": "2026-04-01",
+      "actual": 10.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-04-02",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Trey Murphy",
+      "game_date": "2026-04-02",
+      "actual": 8.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-02",
+      "actual": 9.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kristaps Porzi\u0146\u0123is",
+      "game_date": "2026-04-02",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Luka Don\u010di\u0107",
+      "game_date": "2026-04-02",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-04-02",
+      "actual": 10.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-04-02",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Trey Murphy",
+      "game_date": "2026-04-03",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-03",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-03",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-03",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-04-04",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-04",
+      "actual": 8.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jaime Jaquez",
+      "game_date": "2026-04-04",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-04",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-04-05",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-04-05",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-05",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-04-05",
+      "actual": 9.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-04-06",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-06",
+      "actual": 14.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-06",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-06",
+      "actual": 8.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-06",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-04-07",
+      "actual": 10.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Gary Payton",
+      "game_date": "2026-04-07",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Marvin Bagley",
+      "game_date": "2026-04-07",
+      "actual": 9.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jaime Jaquez",
+      "game_date": "2026-04-07",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-07",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-04-07",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Nikola Vu\u010devi\u0107",
+      "game_date": "2026-04-07",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-04-08",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-08",
+      "actual": 16.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Walter Clayton",
+      "game_date": "2026-04-08",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-04-08",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-08",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-08",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jaime Jaquez",
+      "game_date": "2026-04-09",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-09",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-09",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-10",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-10",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Marvin Bagley",
+      "game_date": "2026-04-10",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-04-10",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-10",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kristaps Porzi\u0146\u0123is",
+      "game_date": "2026-04-10",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-04-10",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-10",
+      "actual": 10.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jaime Jaquez",
+      "game_date": "2026-04-14",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-04-14",
+      "actual": 14.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-14",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Gary Payton",
+      "game_date": "2026-04-15",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-15",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Derrick Jones",
+      "game_date": "2026-04-15",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-15",
+      "actual": 11.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kristaps Porzi\u0146\u0123is",
+      "game_date": "2026-04-15",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-04-17",
+      "actual": 8.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tristan Silva",
+      "game_date": "2026-04-17",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-17",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kristaps Porzi\u0146\u0123is",
+      "game_date": "2026-04-17",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-18",
+      "actual": 13.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-04-18",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-18",
+      "actual": 12.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-22",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tristan Silva",
+      "game_date": "2026-04-22",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-04-23",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-23",
+      "actual": 15.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-04-23",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Nikola Vu\u010devi\u0107",
+      "game_date": "2026-04-24",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-24",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-24",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-24",
+      "actual": 9.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-25",
+      "actual": 17.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-25",
+      "actual": 15.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-04-25",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tristan Silva",
+      "game_date": "2026-04-25",
+      "actual": 0.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Nikola Vu\u010devi\u0107",
+      "game_date": "2026-04-26",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-26",
+      "actual": 8.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-26",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-26",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-04-27",
+      "actual": 0.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-04-27",
+      "actual": 12.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-27",
+      "actual": 11.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Tristan Silva",
+      "game_date": "2026-04-27",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Nikola Vu\u010devi\u0107",
+      "game_date": "2026-04-28",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Robert Williams",
+      "game_date": "2026-04-28",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-04-28",
+      "actual": 6.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Jabari Smith",
+      "game_date": "2026-04-29",
+      "actual": 7.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-04-29",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-05-02",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-05-04",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-05-05",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-05-06",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Terrence Shannon",
+      "game_date": "2026-05-06",
+      "actual": 5.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-05-07",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Ronald Holland",
+      "game_date": "2026-05-07",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-05-08",
+      "actual": 8.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Terrence Shannon",
+      "game_date": "2026-05-08",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-05-09",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Terrence Shannon",
+      "game_date": "2026-05-10",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Kelly Oubre",
+      "game_date": "2026-05-10",
+      "actual": 4.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-05-11",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Terrence Shannon",
+      "game_date": "2026-05-12",
+      "actual": 0.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-05-13",
+      "actual": 0.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Harrison Barnes",
+      "game_date": "2026-05-14",
+      "actual": 4.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 4.0"
+    },
+    {
+      "player": "Ayo Dosunmu",
+      "game_date": "2026-05-14",
+      "actual": 1.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 1.0"
+    },
+    {
+      "player": "Luke Kornet",
+      "game_date": "2026-05-14",
+      "actual": 6.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 6.0"
+    },
+    {
+      "player": "De'Aaron Fox",
+      "game_date": "2026-05-14",
+      "actual": 4.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 4.0"
+    },
+    {
+      "player": "Dylan Harper",
+      "game_date": "2026-05-14",
+      "actual": 5.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 5.0"
+    },
+    {
+      "player": "Anthony Edwards",
+      "game_date": "2026-05-14",
+      "actual": 2.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 2.0"
+    },
+    {
+      "player": "Naz Reid",
+      "game_date": "2026-05-14",
+      "actual": 7.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 7.0"
+    },
+    {
+      "player": "Jaden McDaniels",
+      "game_date": "2026-05-14",
+      "actual": 1.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 1.0"
+    },
+    {
+      "player": "Julius Randle",
+      "game_date": "2026-05-14",
+      "actual": 7.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 7.0"
+    },
+    {
+      "player": "Julian Champagnie",
+      "game_date": "2026-05-14",
+      "actual": 5.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 5.0"
+    },
+    {
+      "player": "Victor Wembanyama",
+      "game_date": "2026-05-14",
+      "actual": 6.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 6.0"
+    },
+    {
+      "player": "Devin Vassell",
+      "game_date": "2026-05-14",
+      "actual": 5.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 5.0"
+    },
+    {
+      "player": "Rudy Gobert",
+      "game_date": "2026-05-14",
+      "actual": 3.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 3.0"
+    },
+    {
+      "player": "Stephon Castle",
+      "game_date": "2026-05-14",
+      "actual": 11.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 11.0"
+    },
+    {
+      "player": "Keldon Johnson",
+      "game_date": "2026-05-14",
+      "actual": 0.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 0.0"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-05-15",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Terrence Shannon",
+      "game_date": "2026-05-15",
+      "actual": 2.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-05-17",
+      "actual": 3.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-05-19",
+      "actual": 0.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-05-23",
+      "actual": 0.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    },
+    {
+      "player": "Ronald Holland",
+      "game_date": "2026-10-20",
+      "actual": 1.0,
+      "why": "name_key_mismatch",
+      "note": "in log under Jr./accent/particle-normalized player_key"
+    }
+  ],
+  "all_pick_missing_player_key_list": [
+    {
+      "player": "Harrison Barnes",
+      "player_key": "harrison barnes",
+      "game_date": "2026-05-14",
+      "actual": 4.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 4.0"
+    },
+    {
+      "player": "Ayo Dosunmu",
+      "player_key": "ayo dosunmu",
+      "game_date": "2026-05-14",
+      "actual": 1.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 1.0"
+    },
+    {
+      "player": "Luke Kornet",
+      "player_key": "luke kornet",
+      "game_date": "2026-05-14",
+      "actual": 6.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 6.0"
+    },
+    {
+      "player": "De'Aaron Fox",
+      "player_key": "deaaron fox",
+      "game_date": "2026-05-14",
+      "actual": 4.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 4.0"
+    },
+    {
+      "player": "Dylan Harper",
+      "player_key": "dylan harper",
+      "game_date": "2026-05-14",
+      "actual": 5.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 5.0"
+    },
+    {
+      "player": "Anthony Edwards",
+      "player_key": "anthony edwards",
+      "game_date": "2026-05-14",
+      "actual": 2.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 2.0"
+    },
+    {
+      "player": "Naz Reid",
+      "player_key": "naz reid",
+      "game_date": "2026-05-14",
+      "actual": 7.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 7.0"
+    },
+    {
+      "player": "Jaden McDaniels",
+      "player_key": "jaden mcdaniels",
+      "game_date": "2026-05-14",
+      "actual": 1.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 1.0"
+    },
+    {
+      "player": "Julius Randle",
+      "player_key": "julius randle",
+      "game_date": "2026-05-14",
+      "actual": 7.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 7.0"
+    },
+    {
+      "player": "Julian Champagnie",
+      "player_key": "julian champagnie",
+      "game_date": "2026-05-14",
+      "actual": 5.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 5.0"
+    },
+    {
+      "player": "Victor Wembanyama",
+      "player_key": "victor wembanyama",
+      "game_date": "2026-05-14",
+      "actual": 6.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 6.0"
+    },
+    {
+      "player": "Devin Vassell",
+      "player_key": "devin vassell",
+      "game_date": "2026-05-14",
+      "actual": 5.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 5.0"
+    },
+    {
+      "player": "Rudy Gobert",
+      "player_key": "rudy gobert",
+      "game_date": "2026-05-14",
+      "actual": 3.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 3.0"
+    },
+    {
+      "player": "Stephon Castle",
+      "player_key": "stephon castle",
+      "game_date": "2026-05-14",
+      "actual": 11.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 11.0"
+    },
+    {
+      "player": "Keldon Johnson",
+      "player_key": "keldon johnson",
+      "game_date": "2026-05-14",
+      "actual": 0.0,
+      "why": "graded_date_shift",
+      "note": "row on 2026-05-15 (next_day) matches actual 0.0"
+    }
+  ]
+}

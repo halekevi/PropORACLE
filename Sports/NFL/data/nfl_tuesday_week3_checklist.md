@@ -36,6 +36,8 @@ After Week 2 grades land (Tue AM). Do **not** run this Monday while MNF is live.
    - Confirm `ODDS_API_KEY` in env / `.env`
    - Confirm `x-requests-remaining` > 0 (401 `OUT_OF_USAGE_CREDITS` = quota, not a dead key — refresh/upgrade at the-odds-api.com or wait for monthly reset)
    - step6b skips blank fallback caches and uses ESPN totals when Odds API is out of credits
+   - If still dry, see `Sports/NFL/data/nfl_odds_source_notes.md` (ParlayAPI free tier is the first alternate to trial)
+5. **Line snapshots** — every step1 already archives into `data/line_history.db`. Keep Tue/Wed/Sat/Sun rescrapes so open→close movement has ≥2 pulls. Study: `py -3 Sports/NFL/scripts/study_nfl_line_movement.py`
 
 ## Current vs sealed
 

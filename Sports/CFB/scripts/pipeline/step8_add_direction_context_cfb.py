@@ -148,6 +148,9 @@ def main() -> None:
     sport_code = "CFB1H" if _is_cfb1h(args.input, args.output) else "CFB"
     work = attach_hit_tracking_columns(work, sport_code)
     work["sport"] = sport_code
+    from utils.football_weather import attach_frozen_weather
+
+    work = attach_frozen_weather(work, sport="CFB", slate_date=str(args.date or ""))
 
     tier = _col(work, "tier").astype(str).str.upper().str.strip()
     rs = pd.to_numeric(_col(work, "final_score", "rank_score"), errors="coerce")
@@ -229,6 +232,11 @@ def main() -> None:
             "Tgt Share": (
                 pd.to_numeric(_col(work, "rec_tgt_share"), errors="coerce") * 100
             ).round(1),
+            "Weather": _col(work, "weather_flag"),
+            "Wind MPH": pd.to_numeric(_col(work, "wind_mph"), errors="coerce"),
+            "Temp F": pd.to_numeric(_col(work, "temp_f"), errors="coerce"),
+            "Precip MM": pd.to_numeric(_col(work, "precip_mm"), errors="coerce"),
+            "Dome": _col(work, "dome"),
         }
     )
     for i in range(1, 11):
@@ -269,6 +277,16 @@ def main() -> None:
             print(f"[CFB step8] Observe report -> {_rep}")
         except Exception as exc:
             print(f"[CFB step8] WARN observe report: {exc}")
+
+    try:
+        from utils.board_rank_display import enrich_cfb_board
+
+        clean = enrich_cfb_board(clean, repo=_REPO)
+        unmatched = clean.attrs.get("unmatched_abbrevs") or []
+        if unmatched:
+            print(f"[CFB step8] unmatched abbrevs: {unmatched[:20]}")
+    except Exception as e:
+        print(f"[CFB step8] WARN board_rank_display: {e}")
 
     out_path = Path(args.output)
     if not out_path.is_absolute():

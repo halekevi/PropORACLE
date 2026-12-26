@@ -31,6 +31,9 @@ $script:FetchStarted = (Get-Date).ToUniversalTime().ToString("o")
 
 $env:PYTHONUTF8 = "1"
 $env:PYTHONIOENCODING = "utf-8"
+if ("$($env:NODE_OPTIONS)" -notmatch "(^|\s)--no-deprecation(\s|$)") {
+    $env:NODE_OPTIONS = (("" + $env:NODE_OPTIONS).Trim() + " --no-deprecation").Trim()
+}
 if (-not "$($env:PROPORACLE_CURL_IMPERSONATE)".Trim()) {
     $env:PROPORACLE_CURL_IMPERSONATE = "chrome131"
 }
@@ -218,6 +221,81 @@ function Invoke-CFBStep8RebuildIfNeeded {
     Write-FootballStep8MissingWarn -Sport "CFB" -Step1Path $Step1Path -Step8Path $step8
 }
 
+function Split-CbbStep1ByEtDate {
+    param(
+        [Parameter(Mandatory)][string]$SourceCsv,
+        [Parameter(Mandatory)][string]$OutputsRoot,
+        [string]$FileName = "step1_cbb.csv"
+    )
+    if (-not (Test-Path -LiteralPath $SourceCsv)) { return @{} }
+    $py = @"
+import pandas as pd
+from pathlib import Path
+src = Path(r'$SourceCsv')
+root = Path(r'$OutputsRoot')
+name = r'$FileName'
+df = pd.read_csv(src)
+if df.empty or 'start_time' not in df.columns:
+    print('EMPTY')
+    raise SystemExit(0)
+gd = pd.to_datetime(df['start_time'], errors='coerce', utc=True).dt.tz_convert('America/New_York').dt.strftime('%Y-%m-%d')
+counts = {}
+for d, g in df.assign(_gd=gd).groupby('_gd'):
+    if not str(d).startswith('20'):
+        continue
+    out = root / str(d) / 'cbb'
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / name
+    g.drop(columns=['_gd'], errors='ignore').to_csv(path, index=False)
+    counts[str(d)] = len(g)
+    print(f'{d}\t{len(g)}\t{path}')
+"@
+    $tmpPy = Join-Path $env:TEMP ("split_cbb_{0:yyyyMMddHHmmss}.py" -f (Get-Date))
+    Set-Content -LiteralPath $tmpPy -Value $py -Encoding UTF8
+    $map = @{}
+    try {
+        $lines = & py -3.14 $tmpPy 2>$null
+        foreach ($line in @($lines)) {
+            if ("$line" -match '^(\d{4}-\d{2}-\d{2})\t(\d+)\t(.+)$') {
+                $map[$Matches[1]] = [int]$Matches[2]
+            }
+        }
+    } finally {
+        Remove-Item -LiteralPath $tmpPy -Force -ErrorAction SilentlyContinue
+    }
+    return $map
+}
+
+function Invoke-CBBStep8RebuildIfNeeded {
+    param([string]$Step1Path)
+    if ((Get-CsvDataRowCount -CsvPath $Step1Path) -le 0) { return }
+    $step8 = Join-Path $Root "outputs\$PipeDate\cbb\step8_cbb_direction_clean.xlsx"
+    $need = $true
+    if (Test-Path -LiteralPath $step8) {
+        try {
+            if ((Get-Item -LiteralPath $step8).LastWriteTimeUtc -ge (Get-Item -LiteralPath $Step1Path).LastWriteTimeUtc) {
+                $need = $false
+            }
+        } catch { $need = $true }
+    }
+    if (-not $need) { return }
+    $n = Get-CsvDataRowCount -CsvPath $Step1Path
+    Write-Host "[LATE_FETCH] CBB step1 has $n rows — rebuilding steps 2-8 (SkipFetch)..." -ForegroundColor Cyan
+    $pipeScript = Join-Path $Root "run_pipeline.ps1"
+    if (-not (Test-Path -LiteralPath $pipeScript)) {
+        Write-Host "[LATE_FETCH] WARNING: missing $pipeScript — cannot rebuild CBB" -ForegroundColor Yellow
+        return
+    }
+    $exit = Invoke-TimedCommand -Label "CBB step2-8" -FilePath "pwsh" -ArgumentList @(
+        "-NoProfile", "-File", $pipeScript,
+        "-CBBOnly", "-SkipFetch", "-SkipCombined", "-SkipLivePayoutCapture",
+        "-Date", $PipeDate
+    ) -WorkingDirectory $Root -TimeoutSec 2400
+    if ($exit -ne 0) {
+        Write-Host "[LATE_FETCH] WARNING: CBB rebuild exit $exit" -ForegroundColor Yellow
+    }
+}
+
 function Resolve-LateFetchMaxRetries {
     param([string]$Label)
     $lbl = "$Label".Trim()
@@ -293,7 +371,7 @@ function Resolve-Step1MorningFallback {
         return ($rows -gt 0)
     }
     if ($rows -gt 0) {
-        Write-Host "[LATE_FETCH] ${Sport}: 403 after $MaxRetries retries — using morning step1 ($rows rows)"
+        Write-Host "[LATE_FETCH] ${Sport}: fetch did not replace step1 — keeping existing file ($rows rows). This is not assumed to be a 403."
         return $true
     }
     if ($Reason -eq "empty") {
@@ -362,10 +440,18 @@ $httpUp = if (Get-Command Test-PrizePicksCdpHttp -ErrorAction SilentlyContinue) 
 if (-not $httpUp) {
     $ppChromePs1 = Join-Path $Root "scripts\launch_prizepicks_chrome_cdp.ps1"
     if (Test-Path -LiteralPath $ppChromePs1) {
-        Write-Host "[LATE_FETCH] CDP down ($CdpUrl) — launching PP Chrome (same as daily STEP C0a)" -ForegroundColor Yellow
-        & pwsh -NoProfile -File $ppChromePs1 -OpenBoard -LeagueId 2
+        Write-Host "[LATE_FETCH] CDP down ($CdpUrl) — launching PP Chrome (plain /board, no league hop)" -ForegroundColor Yellow
+        & pwsh -NoProfile -File $ppChromePs1 -OpenBoard
         Start-Sleep -Seconds 8
     }
+}
+# If DataDome already blocked this IP, stop hammering — keep overnight step1 files.
+$ddCooldown = & py -3.14 -c "from utils.prizepicks_cdp import datadome_cooldown_active; a,s=datadome_cooldown_active(); print(f'{int(a)} {s}')" 2>$null
+if ("$ddProbe" -match '^1\s+(\d+)') {
+    $left = [int]$Matches[1]
+    Write-Host "[LATE_FETCH] DataDome cooldown active (${left}s) — skipping all PP step1 pulls this window" -ForegroundColor Yellow
+    Write-Host "[LATE_FETCH] Solve 'Access is temporarily restricted' in CDP Chrome, then delete data\cache\pp_datadome_cooldown.stamp" -ForegroundColor DarkYellow
+    exit 0
 }
 $CdpReachable = if (Get-Command Test-PrizePicksCdpReachable -ErrorAction SilentlyContinue) {
     Test-PrizePicksCdpReachable -CdpUrl $CdpUrl
@@ -374,6 +460,10 @@ $CdpReachable = if (Get-Command Test-PrizePicksCdpReachable -ErrorAction Silentl
 }
 if ($CdpReachable) {
     Write-Host "[LATE_FETCH] CDP attach OK at $CdpUrl" -ForegroundColor Green
+    & py -3.14 -c "from utils.prizepicks_cdp import shared_league_counts; shared_league_counts(cdp_url=r'$CdpUrl')"
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[LATE_FETCH] /leagues read failed — each board will fetch (fail open)" -ForegroundColor Yellow
+    }
 } else {
     Write-Host "[LATE_FETCH] CDP attach failed — HTTP/fail-fast (empty boards likely)" -ForegroundColor Yellow
 }
@@ -388,7 +478,7 @@ if ($NBAOffSeason) {
     Write-Host "[LATE_FETCH] Skipping NBA fetch (off-season until $NBA_SEASON_RESUME)" -ForegroundColor DarkGray
 }
 else {
-    Write-Host "[LATE_FETCH] Fetching NBA + NBAP props (append)..."
+    Write-Host "[LATE_FETCH] Fetching NBA props (append)..."
     $NBADir = Join-Path $SportsRoot "NBA"
     $nbaRunOut = Ensure-RunOutDir -SportTag "nba"
     $nbaStep1 = Join-Path $nbaRunOut "step1_pp_props_today.csv"
@@ -405,7 +495,6 @@ else {
         "--jitter_seconds", "14.0",
         "--append",
         "--date", $PipeDate,
-        "--allow-nearest-future",
         "--output", $nbaStep1
     )
     if ($CdpReachable) {
@@ -430,7 +519,7 @@ else {
         Copy-Step1Mirror -Source $nbaStep1 -MirrorPath $nbaLegacy
     }
     else {
-        [void](Resolve-Step1MorningFallback -Sport "NBA" -Step1Path $nbaStep1 -MaxRetries $MaxRetries -FetchFailed $true -Reason "empty")
+        Write-Host "[LATE_FETCH] NBA: no games on $PipeDate — empty slate kept (morning file not restored)" -ForegroundColor Yellow
     }
 }
 
@@ -449,10 +538,12 @@ if (Test-Path -LiteralPath $wnbaPs1) {
     }
     $wnbaTimeout = if ($CdpReachable) { 240 } else { 180 }
     $wnbaExit = Invoke-TimedCommand -Label "WNBA step1" -FilePath "pwsh" -ArgumentList $wnbaArgs -WorkingDirectory $Root -TimeoutSec $wnbaTimeout
-    $wnbaFailed = ($wnbaExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $wnbaStep1) -eq 0)
-    if ($wnbaFailed) {
-        $wnbaReason = if ($wnbaExit -eq 0) { "empty" } else { "fetch" }
-        [void](Resolve-Step1MorningFallback -Sport "WNBA" -Step1Path $wnbaStep1 -MaxRetries $MaxRetries -FetchFailed $true -Reason $wnbaReason)
+    $wnbaRows = Get-CsvDataRowCount -CsvPath $wnbaStep1
+    if ($wnbaExit -eq 0 -and $wnbaRows -eq 0) {
+        Write-Host "[LATE_FETCH] WNBA: no games on $PipeDate (playoff board can be a later day) — not a failure" -ForegroundColor DarkGray
+    }
+    elseif ($wnbaExit -ne 0) {
+        [void](Resolve-Step1MorningFallback -Sport "WNBA" -Step1Path $wnbaStep1 -MaxRetries $MaxRetries -FetchFailed $true -Reason "fetch")
         [void](Copy-SiblingDatedStep1 -Sport "WNBA" -SportTag "wnba" -FileName "step1_wnba_props.csv" -Step1Path $wnbaStep1)
     }
 }
@@ -649,6 +740,63 @@ else {
     }
 }
 
+# CBB — in-season daily (resume 2026-10-20). Morning refreshes must re-pull; was missing
+# from late_fetch so 8AM/9AM kept stale or empty boards.
+$CBB_SEASON_RESUME = "2026-10-20"
+if ($env:PROPORACLE_CBB_RESUME) { $CBB_SEASON_RESUME = "$($env:PROPORACLE_CBB_RESUME)".Trim() }
+$CBBOffSeason = ($PipeDate -lt $CBB_SEASON_RESUME)
+if ($CBBOffSeason) {
+    Write-Host "[LATE_FETCH] Skipping CBB fetch (off-season until $CBB_SEASON_RESUME)" -ForegroundColor DarkGray
+}
+else {
+    Write-Host "[LATE_FETCH] Fetching CBB props..."
+    $CBBDir = Join-Path $SportsRoot "CBB"
+    $cbbRunOut = Ensure-RunOutDir -SportTag "cbb"
+    $cbbStep1 = Join-Path $cbbRunOut "step1_cbb.csv"
+    $cbbTmp = Join-Path $env:TEMP ("cbb_late_fetch_{0}.csv" -f $PipeDate)
+    $cbbArgs = @(
+        "-3.14", "-u", ".\scripts\pipeline\step1_pp_cbb_scraper.py",
+        "--board", "cbb",
+        "--out", $cbbTmp,
+        "--include_combos",
+        "--fail-fast"
+    )
+    if ($CdpReachable) {
+        $cbbArgs += @("--cdp", $CdpUrl)
+        Write-Host "[LATE_FETCH] CBB: CDP reachable — in-page pickem fetch" -ForegroundColor DarkGray
+    } else {
+        Write-Host "[LATE_FETCH] CBB: CDP down — HTTP prizepools (may 403)" -ForegroundColor DarkGray
+    }
+    $cbbTimeout = if ($CdpReachable) { 240 } else { 180 }
+    $cbbExit = Invoke-TimedCommand -Label "CBB step1" -FilePath "py" -ArgumentList $cbbArgs -WorkingDirectory $CBBDir -TimeoutSec $cbbTimeout
+    $cbbFailed = ($cbbExit -ne 0) -or ((Get-CsvDataRowCount -CsvPath $cbbTmp) -eq 0)
+    if ($cbbFailed) {
+        [void](Resolve-Step1MorningFallback -Sport "CBB" -Step1Path $cbbStep1 -MaxRetries $MaxRetries -FetchFailed $true)
+        [void](Copy-SiblingDatedStep1 -Sport "CBB" -SportTag "cbb" -FileName "step1_cbb.csv" -Step1Path $cbbStep1)
+    }
+    else {
+        $splitMap = Split-CbbStep1ByEtDate -SourceCsv $cbbTmp -OutputsRoot (Join-Path $Root "outputs")
+        foreach ($kv in $splitMap.GetEnumerator()) {
+            Write-Host ("[LATE_FETCH] CBB split {0}: {1} rows" -f $kv.Key, $kv.Value) -ForegroundColor DarkGray
+        }
+        # Ensure PipeDate file exists even when PP only has adjacent-day tips.
+        if (-not (Test-Path -LiteralPath $cbbStep1)) {
+            New-Item -ItemType Directory -Force -Path $cbbRunOut | Out-Null
+            if (Test-Path -LiteralPath $cbbTmp) {
+                # header-only empty slate for this PipeDate
+                $hdr = Get-Content -LiteralPath $cbbTmp -TotalCount 1
+                Set-Content -LiteralPath $cbbStep1 -Value $hdr -Encoding UTF8
+            }
+        }
+        if ((Get-CsvDataRowCount -CsvPath $cbbStep1) -gt 0) {
+            Copy-Step1Mirror -Source $cbbStep1 -MirrorPath (Join-Path $CBBDir "outputs\step1_cbb.csv")
+            Invoke-CBBStep8RebuildIfNeeded -Step1Path $cbbStep1
+        } else {
+            Write-Host "[LATE_FETCH] CBB: no tips for $PipeDate on live board (adjacent dates split if present)" -ForegroundColor DarkGray
+        }
+    }
+}
+
 # MLB — CDP-first when Chrome is listening (same DataDome pattern as WNBA).
 # HTTP full waves only when CDP is down; never burn 20–40 min of 403 stacks with CDP already up.
 Write-Host "[LATE_FETCH] Fetching MLB props (append)..." -ForegroundColor Cyan
@@ -729,7 +877,14 @@ if ((Get-CsvDataRowCount -CsvPath $mlbStep1) -eq 0) {
 }
 
 $stampPy = Join-Path $Root "scripts\stamp_fetch_window.py"
+$logSportPy = Join-Path $Root "scripts\log_sport_rebuild.py"
 $rebuildTickets = $true
+# Per-sport rebuild: a sport that gained >= 25 new props (or any new prop type) while lines did not
+# move runs only that sport's steps 2-8 + Combined. Flag: PROPORACLE_LATE_SPORT_REBUILD (default TENNIS).
+$sportRebuildSwitch = @{ TENNIS = "-TennisOnly" }
+$rebuildSportsReq = @()
+$pipeScopes = @("")
+$rebuildMode = "full"
 if (Test-Path -LiteralPath $stampPy) {
     Write-Host "[LATE_FETCH] Stamping this window into line_history (even if n_moved=0)..." -ForegroundColor Cyan
     & py -3.14 $stampPy --date $PipeDate --window $RunLabel --write-stamp --restamp-csvs
@@ -740,30 +895,27 @@ if (Test-Path -LiteralPath $stampPy) {
             Write-Host ("[LATE_FETCH] window={0} moved_this={1} from_initial={2} rebuild={3}" -f `
                 $delta.window, $delta.n_moved_this_window, $delta.n_moved_from_initial, $delta.rebuild_tickets) -ForegroundColor DarkGray
             $ticketsNow = Join-Path $Root "ui_runner\templates\tickets_latest.json"
-            $slateNow = Join-Path $Root "ui_runner\templates\slate_latest.json"
             if (($delta.rebuild_tickets -eq $false) -and (Test-Path -LiteralPath $ticketsNow)) {
                 $rebuildTickets = $false
-                $pubDate = ""
-                try {
-                    if (Test-Path -LiteralPath $slateNow) {
-                        $sj = Get-Content -LiteralPath $slateNow -Raw | ConvertFrom-Json
-                        $pubDate = [string]$sj.date
+                $rebuildMode = "none"
+                if ($delta.sport_rebuild_triggered) {
+                    Write-Host ("[LATE_FETCH] new props by sport (triggered={0}, enabled={1}): {2}" -f `
+                        (($delta.sport_rebuild_triggered) -join ","), (($delta.sport_rebuild_enabled) -join ","), `
+                        (($delta.new_by_sport | ConvertTo-Json -Compress -Depth 4))) -ForegroundColor DarkGray
+                }
+                if ($delta.rebuild_sports) {
+                    $rebuildSportsReq = @($delta.rebuild_sports | ForEach-Object { "$_".ToUpper() })
+                    $scopes = @($rebuildSportsReq | Where-Object { $sportRebuildSwitch.ContainsKey($_) } | ForEach-Object { $sportRebuildSwitch[$_] })
+                    $unsupported = @($rebuildSportsReq | Where-Object { -not $sportRebuildSwitch.ContainsKey($_) })
+                    if ($unsupported.Count -gt 0) {
+                        Write-Host ("[LATE_FETCH] per-sport rebuild not wired for: {0}" -f ($unsupported -join ",")) -ForegroundColor Yellow
                     }
-                } catch { }
-                if (-not $pubDate) {
-                    try {
-                        $tj = Get-Content -LiteralPath $ticketsNow -Raw | ConvertFrom-Json
-                        $pubDate = [string]$tj.date
-                    } catch { }
-                }
-                $pubYmd = if ($pubDate.Length -ge 10) { $pubDate.Substring(0, 10) } else { "" }
-                if (-not $pubYmd) {
-                    Write-Host "[LATE_FETCH] Published slate date unreadable — force pipeline rebuild" -ForegroundColor Yellow
-                    $rebuildTickets = $true
-                }
-                elseif ($pubYmd -ne $PipeDate) {
-                    Write-Host "[LATE_FETCH] Published slate date $pubYmd != $PipeDate — force pipeline rebuild (skip-rebuild would leave a stale card)" -ForegroundColor Yellow
-                    $rebuildTickets = $true
+                    if ($scopes.Count -gt 0) {
+                        $rebuildTickets = $true
+                        $pipeScopes = $scopes
+                        $rebuildMode = "sport"
+                        Write-Host ("[LATE_FETCH] New props posted - per-sport rebuild: {0}" -f ($rebuildSportsReq -join ",")) -ForegroundColor Cyan
+                    }
                 }
             }
         } catch { }
@@ -785,15 +937,22 @@ if ($env:PROPORACLE_REFRESH_TICKET_GEN_STARTS) {
     }
 }
 if (-not $rebuildTickets) {
+    if (Test-Path -LiteralPath $logSportPy) {
+        & py -3.14 $logSportPy --date $PipeDate --window $RunLabel --mode none --rebuilt "" --outcome "skipped_no_move_no_new_props"
+    }
     Write-Host "[LATE_FETCH] Lines unchanged vs previous stamp — skip pipeline rebuild (timestamps + publish still run)" -ForegroundColor DarkGray
     # Football may still need step8 when morning STEP C failed at step5.
     $nflStep1Final = Join-Path $Root "outputs\$PipeDate\nfl\step1_pp_props_today.csv"
     $cfbStep1Final = Join-Path $Root "outputs\$PipeDate\cfb\step1_cfb.csv"
+    $cbbStep1Final = Join-Path $Root "outputs\$PipeDate\cbb\step1_cbb.csv"
     if (-not $NFLOffSeason -and (Get-CsvDataRowCount -CsvPath $nflStep1Final) -gt 0) {
         Invoke-NFLStep8RebuildIfNeeded -Step1Path $nflStep1Final
     }
     if (-not $CFBOffSeason -and (Get-CsvDataRowCount -CsvPath $cfbStep1Final) -gt 0) {
         Invoke-CFBStep8RebuildIfNeeded -Step1Path $cfbStep1Final
+    }
+    if (-not $CBBOffSeason -and (Get-CsvDataRowCount -CsvPath $cbbStep1Final) -gt 0) {
+        Invoke-CBBStep8RebuildIfNeeded -Step1Path $cbbStep1Final
     }
 }
 else {
@@ -829,10 +988,20 @@ if ($NoOverwrite) {
         Preserve-ExistingFile -Path $pt -Reason "pre-LATE_FETCH pipeline snapshot"
     }
 }
-& pwsh -NoProfile -File $pipeScript -SkipFetch -SkipLivePayoutCapture -TicketGenStarts $middayTicketStarts -Date $PipeDate
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "[LATE_FETCH] Pipeline failed (exit $LASTEXITCODE)" -ForegroundColor Red
-    exit 1
+foreach ($scope in $pipeScopes) {
+    $scopeArgs = @()
+    if ($scope) { $scopeArgs += $scope }
+    & pwsh -NoProfile -File $pipeScript @scopeArgs -SkipFetch -SkipLivePayoutCapture -TicketGenStarts $middayTicketStarts -Date $PipeDate
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[LATE_FETCH] Pipeline failed (exit $LASTEXITCODE) scope='$scope'" -ForegroundColor Red
+        if (Test-Path -LiteralPath $logSportPy) {
+            & py -3.14 $logSportPy --date $PipeDate --window $RunLabel --mode $rebuildMode --rebuilt ($rebuildSportsReq -join ",") --outcome "pipeline_failed_exit_$LASTEXITCODE"
+        }
+        exit 1
+    }
+}
+if (Test-Path -LiteralPath $logSportPy) {
+    & py -3.14 $logSportPy --date $PipeDate --window $RunLabel --mode $rebuildMode --rebuilt ($rebuildSportsReq -join ",") --outcome "ok"
 }
 
 $goblin70 = Join-Path $Root "scripts\build_goblin70_tickets.py"

@@ -1,0 +1,690 @@
+{
+  "pulled_at": "2026-10-31T19:55:04Z",
+  "slate": "2026-10-31",
+  "order": [
+    "NHL",
+    "NFL",
+    "TENNIS",
+    "SOCCER",
+    "MLB",
+    "CBB",
+    "WCBB",
+    "GOLF"
+  ],
+  "results": [
+    {
+      "sport": "NHL",
+      "notes": "Saves/Longest/Combo off tickets; TOI>0 only; goalies separate from skaters.",
+      "board": "H:\\PropORACLE\\outputs\\2026-10-31\\nhl\\step8_nhl_direction_clean.xlsx",
+      "board_ok": true,
+      "gates": {
+        "clean_regrade": {
+          "ok": true,
+          "reason": null,
+          "files": [
+            "H:\\PropORACLE\\outputs\\2026-10-24\\graded_nhl_2026-10-24.xlsx",
+            "H:\\PropORACLE\\outputs\\2026-10-20\\graded_nhl_2026-10-20.xlsx"
+          ],
+          "totals": {
+            "HIT": 70,
+            "MISS": 179,
+            "VOID": 245,
+            "OTHER": 0,
+            "n": 494
+          },
+          "void_rate": 0.4959514170040486,
+          "before": 245,
+          "after": 245,
+          "flips": 0,
+          "note": "VOID explained: NHL VOID 50% on recent graded: 10/10 sampled VOIDs have no player-game row that night (scratch / inactive / grader NO_DATA). Not the null-TOI fake-zero bug (that was L5 padding, already fixed). | summary={'ok_void_dnp': 0, 'ok_void_grader_no_data_no_box': 10, 'grader_NO_DATA_despite_box': 0, 'suspect_played': 0, 'no_box_row': 0, 'unknown_pt': 0}",
+          "source": "H:\\PropORACLE\\data\\reports\\wo_regrade_nhl_latest.json"
+        },
+        "game_log": {
+          "ok": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\nhl_player_games.parquet",
+          "rows": 151279,
+          "cols": [
+            "game_date",
+            "event_id",
+            "home_team",
+            "away_team",
+            "player",
+            "team",
+            "position",
+            "goals",
+            "assists",
+            "points",
+            "shots_on_goal",
+            "hits",
+            "blocked_shots",
+            "pim",
+            "plus_minus",
+            "pp_points",
+            "faceoffs_won",
+            "toi",
+            "saves",
+            "goals_allowed"
+          ]
+        },
+        "l5_mismatch_under_1pct": {
+          "ok": true,
+          "n_compared": 148,
+          "n_mismatch": 0,
+          "mismatch_rate": 0.0,
+          "source": "H:\\PropORACLE\\data\\reports\\nhl_board_vs_gamelog_l5_2026-10-31.json"
+        },
+        "lookahead": {
+          "ok": true,
+          "source": "H:\\PropORACLE\\data\\game_logs\\nhl_gamelog_checks.json",
+          "detail": {
+            "ok": true,
+            "n_checked": 5000,
+            "n_thin_with_l5": 0,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (toi>0) games"
+          }
+        },
+        "thin_lt5_dropped": {
+          "ok": true,
+          "n_5of5": 2,
+          "n_4of5": 41,
+          "partial_shown": 0,
+          "dropped_thin": 1
+        }
+      },
+      "failed": [],
+      "ready_for_claude_review": true,
+      "on_daily_tickets": false
+    },
+    {
+      "sport": "NFL",
+      "notes": "Goblins stay off tickets. Freeze board before 1 PM ET Sunday. L10 often n<10 \u2014 show n; rank by L10 only when n>=7.",
+      "board": "H:\\PropORACLE\\Sports\\NFL\\outputs\\step8_nfl_direction_clean.xlsx",
+      "board_ok": true,
+      "gates": {
+        "clean_regrade": {
+          "ok": true,
+          "reason": null,
+          "files": [],
+          "totals": {
+            "HIT": 0,
+            "MISS": 0,
+            "VOID": 0,
+            "OTHER": 0,
+            "n": 0
+          },
+          "void_rate": null,
+          "before": 0,
+          "after": 0,
+          "flips": 0,
+          "note": "Game-log PT evidence attached; VOID rate alone is not the pass bar when scratches are real.",
+          "source": "H:\\PropORACLE\\data\\reports\\wo_regrade_nfl_latest.json"
+        },
+        "game_log": {
+          "ok": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\nfl_player_games.parquet",
+          "rows": 18220,
+          "cols": [
+            "team_id",
+            "player_norm",
+            "espn_athlete_id",
+            "game_date",
+            "event_id",
+            "jersey",
+            "last_name",
+            "PASS_YDS",
+            "PASS_TD",
+            "PASS_CMP",
+            "PASS_ATT",
+            "PASS_INT",
+            "RUSH_YDS",
+            "RUSH_TD",
+            "RUSH_ATT",
+            "RUSH_LONG",
+            "REC_YDS",
+            "REC",
+            "REC_TD",
+            "SACK"
+          ]
+        },
+        "l5_mismatch_under_1pct": {
+          "ok": false,
+          "n_compared": 3,
+          "n_mismatch": 3,
+          "mismatch_rate": 1.0,
+          "source": "H:\\PropORACLE\\data\\reports\\nfl_board_vs_gamelog_l5_2026-10-31.json"
+        },
+        "lookahead": {
+          "ok": true,
+          "source": "H:\\PropORACLE\\data\\game_logs\\nfl_gamelog_checks.json",
+          "detail": {
+            "ok": true,
+            "n_checked": 5000,
+            "n_thin_with_l5": 0,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (minutes>0) games"
+          }
+        },
+        "thin_lt5_dropped": {
+          "ok": true,
+          "n_5of5": 0,
+          "n_4of5": 24,
+          "partial_shown": 0,
+          "dropped_thin": 4
+        }
+      },
+      "failed": [
+        "l5_mismatch_under_1pct"
+      ],
+      "ready_for_claude_review": false,
+      "on_daily_tickets": false
+    },
+    {
+      "sport": "TENNIS",
+      "notes": "Unit = MATCHES; retirements/walkovers VOID.",
+      "board": "H:\\PropORACLE\\Sports\\Tennis\\step8_tennis_direction_clean.xlsx",
+      "board_ok": true,
+      "gates": {
+        "clean_regrade": {
+          "ok": true,
+          "reason": null,
+          "files": [
+            "H:\\PropORACLE\\outputs\\2026-10-24\\graded_tennis_2026-10-24.xlsx",
+            "H:\\PropORACLE\\outputs\\2026-10-20\\graded_tennis_2026-10-20.xlsx",
+            "H:\\PropORACLE\\outputs\\2026-09-27\\graded_tennis_2026-09-27.xlsx",
+            "H:\\PropORACLE\\outputs\\2026-09-14\\graded_tennis_2026-09-14.xlsx",
+            "H:\\PropORACLE\\outputs\\2026-09-13\\graded_tennis_2026-09-13.xlsx",
+            "H:\\PropORACLE\\outputs\\2026-09-10\\graded_tennis_2026-09-10.xlsx",
+            "H:\\PropORACLE\\outputs\\2026-09-09\\graded_tennis_2026-09-09.xlsx",
+            "H:\\PropORACLE\\outputs\\2026-08-29\\graded_tennis_2026-08-29.xlsx"
+          ],
+          "totals": {
+            "HIT": 510,
+            "MISS": 1691,
+            "VOID": 7015,
+            "OTHER": 0,
+            "n": 9216
+          },
+          "void_rate": 0.7611762152777778,
+          "before": 7015,
+          "after": 7015,
+          "flips": 0,
+          "note": "VOID explained: Tennis VOID 73%: sample is mostly missing box attach / NO_DATA on match date (retirements/walkovers and unattached Sackmann rows). Not fake counting zeros. | summary={'ok_void_dnp': 0, 'ok_void_grader_no_data_no_box': 10, 'grader_NO_DATA_despite_box': 0, 'suspect_played': 0, 'no_box_row': 0, 'unknown_pt': 0}",
+          "source": "H:\\PropORACLE\\data\\reports\\wo_regrade_tennis_latest.json"
+        },
+        "game_log": {
+          "ok": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\tennis_player_games.parquet",
+          "rows": 40088,
+          "cols": [
+            "game_date",
+            "event_id",
+            "player",
+            "player_key",
+            "opponent",
+            "team",
+            "home_team",
+            "away_team",
+            "home_away",
+            "tour",
+            "surface",
+            "best_of",
+            "result_role",
+            "aces",
+            "double_faults",
+            "service_games",
+            "matches",
+            "void_match",
+            "phase",
+            "score"
+          ]
+        },
+        "l5_mismatch_under_1pct": {
+          "ok": false,
+          "n_compared": 5,
+          "n_mismatch": 4,
+          "mismatch_rate": 0.8,
+          "source": "H:\\PropORACLE\\data\\reports\\tennis_board_vs_gamelog_l5_2026-10-31.json"
+        },
+        "lookahead": {
+          "ok": true,
+          "source": "H:\\PropORACLE\\data\\game_logs\\tennis_gamelog_checks.json",
+          "detail": {
+            "ok": true,
+            "n_checked": 5000,
+            "n_thin_with_l5": 0,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (matches>0) games"
+          }
+        },
+        "thin_lt5_dropped": {
+          "ok": true,
+          "n_5of5": 109,
+          "n_4of5": 112,
+          "partial_shown": 0,
+          "dropped_thin": 0
+        }
+      },
+      "failed": [
+        "l5_mismatch_under_1pct"
+      ],
+      "ready_for_claude_review": false,
+      "on_daily_tickets": false
+    },
+    {
+      "sport": "SOCCER",
+      "notes": "Minutes>0 only; flag bench (<45 min); pass% off until fixed.",
+      "board": "H:\\PropORACLE\\Sports\\Soccer\\step8_soccer_direction_clean.xlsx",
+      "board_ok": true,
+      "gates": {
+        "clean_regrade": {
+          "ok": true,
+          "reason": null,
+          "files": [
+            "H:\\PropORACLE\\outputs\\2026-10-24\\graded_soccer_2026-10-24.xlsx"
+          ],
+          "totals": {
+            "HIT": 0,
+            "MISS": 0,
+            "VOID": 0,
+            "OTHER": 2411,
+            "n": 2411
+          },
+          "void_rate": 0.0,
+          "before": 0,
+          "after": 0,
+          "flips": 0,
+          "note": "Game-log PT evidence attached; VOID rate alone is not the pass bar when scratches are real.",
+          "source": "H:\\PropORACLE\\data\\reports\\wo_regrade_soccer_latest.json"
+        },
+        "game_log": {
+          "ok": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\soccer_player_games.parquet",
+          "rows": 119166,
+          "cols": [
+            "game_date",
+            "event_id",
+            "league",
+            "home_team",
+            "away_team",
+            "player",
+            "team",
+            "espn_player_id",
+            "sh",
+            "sog",
+            "g",
+            "a",
+            "sv",
+            "pa",
+            "kp",
+            "tk",
+            "fc",
+            "yc",
+            "minutes_played",
+            "clearances"
+          ]
+        },
+        "l5_mismatch_under_1pct": {
+          "ok": false,
+          "n_compared": 0,
+          "n_mismatch": 0,
+          "mismatch_rate": null,
+          "source": "H:\\PropORACLE\\data\\reports\\soccer_board_vs_gamelog_l5_2026-10-31.json"
+        },
+        "lookahead": {
+          "ok": true,
+          "source": "H:\\PropORACLE\\data\\game_logs\\soccer_gamelog_checks.json",
+          "detail": {
+            "ok": true,
+            "n_checked": 5000,
+            "n_thin_with_l5": 0,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (minutes>0) games"
+          }
+        },
+        "thin_lt5_dropped": {
+          "ok": true,
+          "n_5of5": 5,
+          "n_4of5": 21,
+          "partial_shown": 0,
+          "dropped_thin": 0
+        }
+      },
+      "failed": [
+        "l5_mismatch_under_1pct"
+      ],
+      "ready_for_claude_review": false,
+      "on_daily_tickets": false
+    },
+    {
+      "sport": "MLB",
+      "notes": "Off-season build; hitters vs pitchers; pitcher props = starts only.",
+      "board": null,
+      "board_ok": false,
+      "gates": {
+        "clean_regrade": {
+          "ok": true,
+          "reason": null,
+          "files": [],
+          "totals": {
+            "HIT": 0,
+            "MISS": 0,
+            "VOID": 0,
+            "OTHER": 0,
+            "n": 0
+          },
+          "void_rate": null,
+          "before": 0,
+          "after": 0,
+          "flips": 0,
+          "note": "Game-log PT evidence attached; VOID rate alone is not the pass bar when scratches are real.",
+          "source": "H:\\PropORACLE\\data\\reports\\wo_regrade_mlb_latest.json"
+        },
+        "game_log": {
+          "ok": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\mlb_player_games.parquet",
+          "rows": 58302,
+          "cols": [
+            "player",
+            "game_date",
+            "event_id",
+            "player_type",
+            "team",
+            "opponent",
+            "balls_counted",
+            "balls_thrown",
+            "batters_faced",
+            "doubles",
+            "earned_runs",
+            "fantasy_score",
+            "first_inning_runs_allowed",
+            "first_inning_walks_allowed",
+            "hits",
+            "hits_allowed",
+            "hits_runs_rbi",
+            "hitter_strikeouts",
+            "home_runs",
+            "innings_pitched"
+          ]
+        },
+        "l5_mismatch_under_1pct": {
+          "ok": true,
+          "n_compared": 0,
+          "n_mismatch": 0,
+          "mismatch_rate": 0.0,
+          "source": "H:\\PropORACLE\\data\\reports\\mlb_board_vs_gamelog_l5_2026-10-31.json"
+        },
+        "lookahead": {
+          "ok": true,
+          "source": "H:\\PropORACLE\\data\\game_logs\\mlb_gamelog_checks.json",
+          "detail": {
+            "ok": true,
+            "n_checked": 5000,
+            "n_thin_with_l5": 0,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (pt>0) games"
+          }
+        },
+        "thin_lt5_dropped": {
+          "ok": true,
+          "n_5of5": 0,
+          "n_4of5": 0,
+          "partial_shown": 0,
+          "dropped_thin": 0
+        }
+      },
+      "failed": [],
+      "ready_for_claude_review": true,
+      "on_daily_tickets": false
+    },
+    {
+      "sport": "CBB",
+      "notes": "Minutes-driven; drop n<5; flag starter vs bench (men's).",
+      "board": null,
+      "board_ok": false,
+      "gates": {
+        "clean_regrade": {
+          "ok": true,
+          "reason": null,
+          "files": [],
+          "totals": {
+            "HIT": 0,
+            "MISS": 0,
+            "VOID": 0,
+            "OTHER": 0,
+            "n": 0
+          },
+          "void_rate": null,
+          "before": 0,
+          "after": 0,
+          "flips": 0,
+          "note": "Game-log PT evidence attached; VOID rate alone is not the pass bar when scratches are real.",
+          "source": "H:\\PropORACLE\\data\\reports\\wo_regrade_cbb_latest.json"
+        },
+        "game_log": {
+          "ok": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\cbb_player_games.parquet",
+          "rows": 128153,
+          "cols": [
+            "team_id",
+            "opp_team_id",
+            "player_norm",
+            "espn_athlete_id",
+            "game_date",
+            "event_id",
+            "MIN",
+            "PTS",
+            "REB",
+            "AST",
+            "STL",
+            "BLK",
+            "TO",
+            "3PM",
+            "opp_team_abbr",
+            "player",
+            "player_key",
+            "team",
+            "opponent",
+            "home_team"
+          ]
+        },
+        "l5_mismatch_under_1pct": {
+          "ok": true,
+          "n_compared": 0,
+          "n_mismatch": 0,
+          "mismatch_rate": 0.0,
+          "source": "H:\\PropORACLE\\data\\reports\\cbb_board_vs_gamelog_l5_2026-10-31.json"
+        },
+        "lookahead": {
+          "ok": true,
+          "source": "H:\\PropORACLE\\data\\game_logs\\cbb_gamelog_checks.json",
+          "detail": {
+            "ok": true,
+            "n_checked": 5000,
+            "n_thin_with_l5": 0,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (minutes>0) games"
+          }
+        },
+        "thin_lt5_dropped": {
+          "ok": true,
+          "n_5of5": 0,
+          "n_4of5": 0,
+          "partial_shown": 0,
+          "dropped_thin": 0
+        }
+      },
+      "failed": [],
+      "ready_for_claude_review": true,
+      "on_daily_tickets": false
+    },
+    {
+      "sport": "WCBB",
+      "notes": "Minutes-driven; drop n<5; flag starter vs bench (women's).",
+      "board": null,
+      "board_ok": false,
+      "gates": {
+        "clean_regrade": {
+          "ok": true,
+          "reason": null,
+          "files": [],
+          "totals": {
+            "HIT": 0,
+            "MISS": 0,
+            "VOID": 0,
+            "OTHER": 0,
+            "n": 0
+          },
+          "void_rate": null,
+          "before": 0,
+          "after": 0,
+          "flips": 0,
+          "note": "Game-log PT evidence attached; VOID rate alone is not the pass bar when scratches are real.",
+          "source": "H:\\PropORACLE\\data\\reports\\wo_regrade_wcbb_latest.json"
+        },
+        "game_log": {
+          "ok": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\wcbb_player_games.parquet",
+          "rows": 7404,
+          "cols": [
+            "team_id",
+            "opp_team_id",
+            "player_norm",
+            "espn_athlete_id",
+            "game_date",
+            "event_id",
+            "MIN",
+            "PTS",
+            "REB",
+            "AST",
+            "STL",
+            "BLK",
+            "TO",
+            "3PM",
+            "player",
+            "player_key",
+            "team",
+            "opponent",
+            "home_team",
+            "away_team"
+          ]
+        },
+        "l5_mismatch_under_1pct": {
+          "ok": true,
+          "n_compared": 0,
+          "n_mismatch": 0,
+          "mismatch_rate": 0.0,
+          "source": "H:\\PropORACLE\\data\\reports\\wcbb_board_vs_gamelog_l5_2026-10-31.json"
+        },
+        "lookahead": {
+          "ok": true,
+          "source": "H:\\PropORACLE\\data\\game_logs\\wcbb_gamelog_checks.json",
+          "detail": {
+            "ok": true,
+            "n_checked": 34,
+            "n_thin_with_l5": 0,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (minutes>0) games"
+          }
+        },
+        "thin_lt5_dropped": {
+          "ok": true,
+          "n_5of5": 0,
+          "n_4of5": 0,
+          "partial_shown": 0,
+          "dropped_thin": 0
+        }
+      },
+      "failed": [],
+      "ready_for_claude_review": true,
+      "on_daily_tickets": false
+    },
+    {
+      "sport": "GOLF",
+      "notes": "PGA \u2014 unit = ROUNDS; show n after missed cut.",
+      "board": "H:\\PropORACLE_main_cp\\outputs\\2026-10-31\\golf\\step8_golf_direction.csv",
+      "board_ok": true,
+      "gates": {
+        "clean_regrade": {
+          "ok": false,
+          "reason": "Golf VOID=100% is grader NO_DATA (no strokes attached) \u2014 not clean until grader fills actuals. VOID explained: Golf VOID 100%: graded file has actual=NaN reason=NO_DATA on every sampled leg. Round cache has rows, but the grader never attached strokes/birdies. This is a missing-actuals VOID, not a DNP-zero VOID. | summary={'ok_void_dnp': 0, 'ok_void_grader_no_data_no_box': 0, 'grader_NO_DATA_despite_box': 10, 'suspect_played': 0, 'no_box_row': 0, 'unknown_pt': 0}",
+          "files": [
+            "H:\\PropORACLE\\outputs\\2026-08-30\\graded_golf_2026-08-30.xlsx"
+          ],
+          "totals": {
+            "HIT": 0,
+            "MISS": 0,
+            "VOID": 77,
+            "OTHER": 0,
+            "n": 77
+          },
+          "void_rate": 1.0,
+          "before": 77,
+          "after": 77,
+          "flips": 0,
+          "note": "Golf VOID=100% is grader NO_DATA (no strokes attached) \u2014 not clean until grader fills actuals. VOID explained: Golf VOID 100%: graded file has actual=NaN reason=NO_DATA on every sampled leg. Round cache has rows, but the grader never attached strokes/birdies. This is a missing-actuals VOID, not a DNP-zero VOID. | summary={'ok_void_dnp': 0, 'ok_void_grader_no_data_no_box': 0, 'grader_NO_DATA_despite_box': 10, 'suspect_played': 0, 'no_box_row': 0, 'unknown_pt': 0}",
+          "source": "H:\\PropORACLE\\data\\reports\\wo_regrade_golf_latest.json"
+        },
+        "game_log": {
+          "ok": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\pga_player_games.parquet",
+          "rows": 2564,
+          "cols": [
+            "espn_id",
+            "player_name",
+            "player_key",
+            "tournament_date",
+            "tournament_name",
+            "round",
+            "strokes",
+            "birdies",
+            "bogeys",
+            "pars",
+            "birdies_or_better",
+            "bogeys_or_worse",
+            "holes_played",
+            "to_par",
+            "course_par",
+            "vs_field",
+            "stat_source",
+            "attach_suspect",
+            "attach_flags",
+            "course_id"
+          ]
+        },
+        "l5_mismatch_under_1pct": {
+          "ok": false,
+          "n_compared": 31,
+          "n_mismatch": 24,
+          "mismatch_rate": 0.7741935483870968,
+          "source": "H:\\PropORACLE\\data\\reports\\golf_board_vs_gamelog_l5_2026-10-31.json"
+        },
+        "lookahead": {
+          "ok": true,
+          "source": "H:\\PropORACLE\\data\\game_logs\\golf_gamelog_checks.json",
+          "detail": {
+            "ok": true,
+            "n_checked": 1503,
+            "n_thin_with_l5": 0,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (rounds>0) games"
+          }
+        },
+        "thin_lt5_dropped": {
+          "ok": true,
+          "n_5of5": 0,
+          "n_4of5": 38,
+          "partial_shown": 0,
+          "dropped_thin": 0
+        }
+      },
+      "failed": [
+        "clean_regrade",
+        "l5_mismatch_under_1pct"
+      ],
+      "ready_for_claude_review": false,
+      "on_daily_tickets": false
+    }
+  ],
+  "policy": "Do not add a sport to daily tickets until Claude reviews a passing readiness report. NFL: freeze board before 1 PM ET Sunday. NFL Goblins stay off tickets."
+}

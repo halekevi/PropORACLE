@@ -1,0 +1,43 @@
+{
+  "sport": "NHL",
+  "board": "H:\\PropORACLE\\outputs\\2026-11-02\\nhl\\step8_nhl_direction_clean.xlsx",
+  "ok": true,
+  "n_5of5": 2,
+  "n_4of5": 2,
+  "n_goblin_5of5": 12,
+  "n_goblin_4of5": 16,
+  "n_demon_5of5": 0,
+  "n_demon_4of5": 0,
+  "board_standard": 95,
+  "board_goblin": 99,
+  "board_demon": 982,
+  "partial_shown": 0,
+  "dropped_thin": 0,
+  "funnel": {
+    "board_date_check": "ok _META.slate_date=2026-11-02",
+    "board_sheet": "All Props",
+    "board_rows": 1176,
+    "l5_source": "game_log",
+    "standard_rows": 95,
+    "goblin_rows": 99,
+    "demon_rows": 982,
+    "dropped_l10_below_gate": 16,
+    "dropped_l5_below_4": 59,
+    "kept_4of5": 2,
+    "dropped_no_gamelog_l5": 16,
+    "kept_5of5": 2,
+    "goblin_kept_5of5": 12,
+    "goblin_kept_4of5": 16,
+    "goblin_dropped_l10": 26,
+    "goblin_dropped_l5": 45,
+    "demon_dropped_l10": 6,
+    "demon_dropped_l5": 868,
+    "demon_dropped_no_gamelog_l5": 108
+  },
+  "gates": {
+    "5of5": "Standard, L5=5, L10 gate (NBA\u22658/10 n\u226510; else \u226580% n\u22657)",
+    "4of5": "Standard, L5\u22654, SAME L10 gate (never L10 5\u20137)",
+    "goblin": "Goblin OVER, L5\u22654, SAME L10 gate",
+    "demon": "Demon OVER only, L5\u22654, SAME L10 gate"
+  }
+}

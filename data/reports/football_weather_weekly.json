@@ -1,0 +1,490 @@
+{
+  "sports": {
+    "CFB": {
+      "Pass Yards": {
+        "Goblin": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 466,
+            "n": 643
+          }
+        },
+        "Standard OVER": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 54,
+            "n": 99
+          }
+        },
+        "Standard UNDER": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 114,
+            "n": 244
+          }
+        }
+      },
+      "Receptions": {
+        "Goblin": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 463,
+            "n": 662
+          }
+        },
+        "Standard OVER": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 56,
+            "n": 109
+          }
+        },
+        "Standard UNDER": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 83,
+            "n": 164
+          }
+        }
+      },
+      "Receiving Yards": {
+        "Goblin": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 1413,
+            "n": 2035
+          }
+        },
+        "Standard OVER": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 303,
+            "n": 557
+          }
+        },
+        "Standard UNDER": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 268,
+            "n": 542
+          }
+        }
+      }
+    },
+    "NFL": {
+      "Pass Yards": {
+        "Goblin": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 135,
+            "n": 183
+          }
+        },
+        "Standard OVER": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 37,
+            "n": 59
+          }
+        },
+        "Standard UNDER": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 41,
+            "n": 98
+          }
+        }
+      },
+      "Receptions": {
+        "Goblin": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 244,
+            "n": 356
+          }
+        },
+        "Standard OVER": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 218,
+            "n": 418
+          }
+        },
+        "Standard UNDER": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 262,
+            "n": 346
+          }
+        }
+      },
+      "Receiving Yards": {
+        "Goblin": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 435,
+            "n": 651
+          }
+        },
+        "Standard OVER": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 417,
+            "n": 831
+          }
+        },
+        "Standard UNDER": {
+          "calm": {
+            "hits": 0,
+            "n": 0
+          },
+          "wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "high_wind": {
+            "hits": 0,
+            "n": 0
+          },
+          "precip": {
+            "hits": 0,
+            "n": 0
+          },
+          "dome": {
+            "hits": 0,
+            "n": 0
+          },
+          "unproven": {
+            "hits": 296,
+            "n": 424
+          }
+        }
+      }
+    }
+  },
+  "decided": 8421,
+  "unproven": 8421
+}

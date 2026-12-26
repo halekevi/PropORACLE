@@ -1,11 +1,13 @@
 ---
-description: Never pick Demons, and a Demon is never an Under
+description: Demons off Goblin-70/mixer; ON for WO Demon books; Demon never Under
 alwaysApply: true
 ---
 
-# No Demons
+# Demons
 
-Never pick a Demon on the general best-props / Goblin-70 / mixer paths. Demons stay off those replies, ranked lists, and tickets.
+**WO daily master (Kevin 1a, 2026-10-31):** Demons are pulled with Standards for every sport. Build a separate Demon book (More/Over only) with the same L5/L10 gates and 2–6 leg ticket rules under `<sport>_demon/`. Best-of-the-day runs a Demon pass. Never drop Demon rows at step1/step8 — route them to Demon lists. Short/empty Demon lists report the funnel.
+
+**Still off the general best-props / Goblin-70 / mixer paths.** Do not mix Demons onto those replies, ranked lists, or tickets.
 
 **Exception — NBA attempt / volume edge scan:**
 `FG Attempted`, `Two Pointers Attempted`, `3-PT Attempted`, `Free Throws Attempted` (and related role-volume `FG Made` / `2PM` / `FTM`) may include Demon OVER on the card-window L5=5 list (`scripts/_scan_nba_attempt_props_l5eq5.py`). Demon L5=5 attempt legs are **allowed on that list**. Hit rates stay observe-only until the cell clears n≥100 — no ticket gate, and do not mix these Demons onto Goblin-70 or graded-main until that bar is met.
@@ -16,7 +18,7 @@ Goblin and Standard faces are unchanged. Goblins stay Over-only. Standard Over a
 
 ```text
 Demon UNDER receiving yards 97.5  → drop
-Demon OVER passing yards 249.5    → drop (general path — we do not pick Demons)
+Demon OVER passing yards 249.5    → WO Demon book only (not Goblin-70 / mixer / best-props)
 Demon OVER Two Pointers Attempted 8.5 → allowed on attempt L5=5 edge list; ticket observe until n≥100
 Goblin OVER receiving yards 19.5  → allowed
 Standard UNDER rush+rec yards 29.5 → allowed

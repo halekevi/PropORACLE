@@ -239,9 +239,16 @@ def _normalize_rankings_csv(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _maybe_refresh_cfb_rankings(rank_path: Path, season: int = 0) -> None:
-    """Refresh reference rankings via scripts/refresh_rankings.py when stale (>7 days)."""
+    """Refresh reference rankings via scripts/refresh_rankings.py when stale (>3 days)."""
     if REFRESH_SCRIPT.is_file():
-        cmd = [sys.executable, str(REFRESH_SCRIPT), "--sport", "cfb"]
+        cmd = [
+            sys.executable,
+            str(REFRESH_SCRIPT),
+            "--sport",
+            "cfb",
+            "--max-age-days",
+            "3",
+        ]
         if season:
             cmd.extend(["--season", str(int(season))])
         proc = subprocess.run(cmd, cwd=str(_REPO), capture_output=True, text=True)

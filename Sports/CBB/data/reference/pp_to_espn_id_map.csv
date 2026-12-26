@@ -16,6 +16,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 182904,5106058,248,emanuel sharp,HOU,name_team,2026-03-16
 182930,5107069,2335,zach cleveland,LIB,name_team,2026-03-21
 186449,4702484,333,latrell wrightsell,ALA,name_team,2026-03-16
+187456,4912455,87,braeden shrewsberry,ND,name_team,2026-10-31
 189533,5109789,2541,jake ensminger,SCU,name_team,2026-03-16
 190980,4684596,130,will tschetter,MICH,name_team,2026-03-29
 218019,4432243,251,tramon mark,TEX,name_team,2026-03-20
@@ -402,6 +403,15 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 310701,5196914,2633,amari evans,TENN,name_team,2026-03-29
 310702,5142710,2633,dewayne brown,TENN,name_team,2026-03-29
 310703,5311527,2633,ethan burg,TENN,name_team,2026-03-29
+358066,5312256,87,brady koehler,ND,name_team,2026-10-31
+358067,4895776,194,devin royal,VILL,name_only,2026-10-31
+358068,4682856,2737,logan duncomb,ND,name_only,2026-10-31
+358279,5105527,96,denzel aberdeen,FLA,name_only,2026-10-31
+360473,5263812,2142,ethan brown,ILL,name_only,2026-11-04
+360766,5093142,2633,j p estrella,MICH,name_only,2026-11-04
+361542,5313054,265,ace glass,VAN,name_only,2026-11-04
+361543,5174982,158,berke buyuktuncel,VAN,name_only,2026-11-04
+361544,5095154,2,sebastian williams adams,VAN,name_only,2026-11-04
 88130,5105837,194,bruce thornton,OSU,name_team,2026-03-16
 88238,5105853,2509,fletcher loyer,PUR,name_team,2026-03-15
 88458,4698719,8,trevon brazile,ARK,name_team,2026-03-15

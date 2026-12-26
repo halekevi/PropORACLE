@@ -1,0 +1,26 @@
+{
+  "pulled_at": "2026-11-04T11:35:08Z",
+  "espn_rows": 27028,
+  "nhle_rows": 127413,
+  "espn_date_min": "2026-02-25",
+  "espn_date_max": "2026-11-01",
+  "nhle_date_min": "2023-10-10",
+  "nhle_date_max": "2026-04-16",
+  "n_rows": 154247,
+  "n_before_dedupe": 154247,
+  "n_blank_dropped": 0,
+  "n_players": 991,
+  "n_games": 127931,
+  "n_goalie_rows": 1468,
+  "phase_counts": {
+    "REGULAR": 150913,
+    "PLAYOFF": 3030,
+    "PRESEASON": 304
+  },
+  "toi_non_null_pct": 0.9922980673854273,
+  "date_min": "2023-10-10",
+  "date_max": "2026-11-01",
+  "l5_l10_rule": "Card window REGULAR+PLAYOFF played (toi>0); PRESEASON out; no lookahead; blank until 5/10 played.",
+  "output_parquet": "H:\\PropORACLE\\data\\game_logs\\nhl_player_games.parquet",
+  "notes": "Saves/Longest/Combo stay off tickets; skaters vs goalies flagged."
+}

@@ -1,0 +1,35 @@
+{
+  "sport": "CFB",
+  "board": "H:\\PropORACLE\\outputs\\2026-10-31\\cfb\\step5b_cfb.csv",
+  "ok": true,
+  "n_5of5": 7,
+  "n_4of5": 14,
+  "n_goblin_5of5": 189,
+  "n_goblin_4of5": 167,
+  "partial_shown": 0,
+  "dropped_thin": 0,
+  "funnel": {
+    "board_date_check": "ok modal=2026-10-31 in_window=100% n=6349",
+    "board_rows": 6349,
+    "l5_source": "game_log",
+    "dropped_demon": 3782,
+    "standard_rows": 979,
+    "goblin_rows": 1588,
+    "dropped_l5_below_4": 422,
+    "dropped_l10_below_gate": 80,
+    "dropped_no_gamelog_l5": 136,
+    "dropped_longest_combo_fantasy": 320,
+    "kept_4of5": 14,
+    "kept_5of5": 7,
+    "goblin_dropped_l5": 785,
+    "goblin_dropped_l10": 348,
+    "goblin_kept_4of5": 167,
+    "goblin_kept_5of5": 189,
+    "goblin_dropped_longest_combo": 99
+  },
+  "gates": {
+    "5of5": "Standard, L5=5, L10 gate (NBA\u22658/10 n\u226510; else \u226580% n\u22657)",
+    "4of5": "Standard, L5\u22654, SAME L10 gate (never L10 5\u20137)",
+    "goblin": "Goblin OVER, L5\u22654, SAME L10 gate"
+  }
+}

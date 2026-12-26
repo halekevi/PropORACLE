@@ -1,0 +1,28 @@
+{
+  "sport": "NFL",
+  "audit_kind": "PRE_PATCH_board_vs_game_log",
+  "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\nfl\\step8_nfl_pre_log_l5_2026-10-31.xlsx",
+  "ok": false,
+  "n_compared": 4,
+  "n_mismatch": 1,
+  "n_skip": 595,
+  "mismatch_rate": 0.25,
+  "sample_mismatches": [
+    {
+      "player": "Tucker Kraft",
+      "prop": "receptions",
+      "side": "OVER",
+      "line": 4.5,
+      "board_l5": 3,
+      "log_l5": 4,
+      "log_values": [
+        6.0,
+        5.0,
+        5.0,
+        4.0,
+        6.0
+      ]
+    }
+  ],
+  "note": "PRE-PATCH L5 mismatch 1/4 (25.0%) \u2014 this is the real check"
+}

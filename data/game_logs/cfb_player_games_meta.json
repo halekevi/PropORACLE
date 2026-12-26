@@ -1,0 +1,10 @@
+{
+  "sport": "CFB",
+  "source": "espn_boxscore_rows:db",
+  "unit": "game (MIN as PT)",
+  "pulled_at": "2026-10-31T22:39:19Z",
+  "date_min": "2024-08-24",
+  "date_max": "2026-10-31",
+  "output_parquet": "H:\\PropORACLE\\data\\game_logs\\cfb_player_games.parquet",
+  "n_rows": 165072
+}

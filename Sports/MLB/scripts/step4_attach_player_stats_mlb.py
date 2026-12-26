@@ -2,26 +2,17 @@
 """
 step4_attach_player_stats_mlb.py  (MLB Pipeline)
 
-Pulls last-N game stats from the official MLB Stats API.
-Playoff games count in L5. Regular season (gameType=R) is merged with
-postseason (gameType=P: Wild Card, Division Series, LCS, World Series).
-Each attach also writes completed games dated on or after the newest stored
-game, so a finished playoff game lands on the next refresh.
-  https://statsapi.mlb.com/api/v1/people/{id}/stats?stats=gameLog&group=hitting&season={year}&gameType=R
-  https://statsapi.mlb.com/api/v1/people/{id}/stats?stats=gameLog&group=hitting&season={year}&gameType=P
+Pulls last-N game stats from the official MLB Stats API:
+  https://statsapi.mlb.com/api/v1/people/{id}/stats?stats=gameLog&group=hitting&season={year}
+  https://statsapi.mlb.com/api/v1/people/{id}/stats?stats=gameLog&group=pitching&season={year}
 
 Handles:
   - Hitter props: hits, total_bases, home_runs, rbi, runs, walks,
                   stolen_bases, fantasy_score, hits_runs_rbi, singles, doubles, triples,
-                  hitter_strikeouts (game log strikeOuts), plate_appearances,
-                  pitches_seen (numberOfPitches), balls_counted / strikes_counted (PBP)
+                  hitter_strikeouts (game log strikeOuts)
   - Pitcher props: strikeouts, pitching_outs, innings_pitched, hits_allowed,
                    earned_runs, walks_allowed, batters_faced, pitches_thrown (numberOfPitches),
-                   strikes_thrown / balls_thrown (game log), pitches_thrown_95 (PBP >= 95 mph),
                    first_inning_runs_allowed, first_inning_walks_allowed (PBP feed/live)
-  - Combo pitcher Ks: strikeouts_combo aliases to strikeouts and sums both arms
-  - Pitcher Strikeouts + Total Bases: same-game Ks+TB for one player; recency
-    sum of pitcher Ks + hitter TB for two-player combos
 
 Outputs:
   step4_mlb_with_stats.csv
@@ -40,7 +31,7 @@ import argparse
 import random
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 from functools import lru_cache
@@ -78,12 +69,9 @@ MLB_HEADERS = {
     "Connection": "keep-alive",
 }
 
-# Playoff games count in L5, same as PrizePicks. R is the regular season.
-# P is Wild Card (F), Division Series (D), LCS (L), and World Series (W).
-MLB_L5_GAME_TYPES = ("R", "P")
 GAMELOG_URL = (
     "https://statsapi.mlb.com/api/v1/people/{player_id}/stats"
-    "?stats=gameLog&group={group}&season={season}&gameType={game_type}&language=en"
+    "?stats=gameLog&group={group}&season={season}&language=en"
 )
 LIVE_FEED_URL = "https://statsapi.mlb.com/api/v1.1/game/{game_pk}/feed/live"
 
@@ -92,31 +80,23 @@ PITCHER_PROPS = {
     "hits_allowed", "earned_runs", "walks_allowed", "batters_faced",
     "pitches_thrown", "pitcher_fantasy_score",
     "first_inning_runs_allowed", "first_inning_walks_allowed",
-    "balls_thrown", "strikes_thrown", "pitches_thrown_95",
 }
 
 PROP_ALIASES = {
     # Safe aliases: preserve existing stat derivations/cache shape.
     "hitter_fantasy_score": "fantasy_score",
     "earned_runs_allowed": "earned_runs",
-    "strikeouts_combo": "strikeouts",
 }
 
-# Pitch-level stats that need feed/live playEvents. Empty cache rows are skipped
-# so a failed fetch can retry on the next run.
-PBP_PROPS = frozenset({
-    "balls_counted",
-    "strikes_counted",
-    "pitches_thrown_95",
-})
-
-UNSUPPORTED_PROPS: set[str] = set()
+UNSUPPORTED_PROPS = {
+    "strikeouts_combo",
+    "strikeouts_total_bases",
+}
 
 _WARNED_UNSUPPORTED_PROPS: set[str] = set()
 _WARNED_PITCHER_WIN_FALLBACK: set[tuple[str, str]] = set()
 _PITCHER_WIN_FIELD_AVAILABLE: dict[tuple[str, str], bool] = {}
 _FIRST_INNING_BY_GAME: Dict[str, Dict[str, Dict[str, float]]] = {}
-_LIVE_FEED_STATS_BY_GAME: Dict[str, dict] = {}
 
 # MLB Stats API teamId values (regular season). Common slate abbreviations included.
 MLB_TEAM_ID_MAP: Dict[str, int] = {
@@ -370,71 +350,6 @@ def _parse_first_inning_pitcher_stats(feed: dict) -> Dict[str, Dict[str, float]]
     return out
 
 
-def _parse_pitch_level_from_feed(feed: dict) -> Dict[str, Dict[str, Dict[str, float]]]:
-    """Per-player balls/strikes/pitches-seen and 95+ mph counts from feed/live playEvents."""
-    pitcher: Dict[str, Dict[str, float]] = {}
-    hitter: Dict[str, Dict[str, float]] = {}
-    plays = (feed.get("liveData") or {}).get("plays", {}).get("allPlays") or []
-    for play in plays:
-        matchup = play.get("matchup") or {}
-        batter_id = str((matchup.get("batter") or {}).get("id") or "").strip()
-        pitcher_id = str((matchup.get("pitcher") or {}).get("id") or "").strip()
-        for ev in play.get("playEvents") or []:
-            if not ev.get("isPitch"):
-                continue
-            details = ev.get("details") or {}
-            is_ball = bool(details.get("isBall"))
-            is_strike = bool(details.get("isStrike")) or bool(details.get("isInPlay"))
-            speed_raw = (ev.get("pitchData") or {}).get("startSpeed")
-            try:
-                speed = float(speed_raw) if speed_raw is not None else None
-            except (TypeError, ValueError):
-                speed = None
-            if pitcher_id:
-                rec = pitcher.setdefault(
-                    pitcher_id,
-                    {"balls_thrown": 0.0, "strikes_thrown": 0.0, "pitches_thrown_95": 0.0},
-                )
-                if is_ball:
-                    rec["balls_thrown"] += 1.0
-                if is_strike:
-                    rec["strikes_thrown"] += 1.0
-                if speed is not None and speed >= 95.0:
-                    rec["pitches_thrown_95"] += 1.0
-            if batter_id:
-                rec = hitter.setdefault(
-                    batter_id,
-                    {"pitches_seen": 0.0, "balls_counted": 0.0, "strikes_counted": 0.0},
-                )
-                rec["pitches_seen"] += 1.0
-                if is_ball:
-                    rec["balls_counted"] += 1.0
-                if is_strike:
-                    rec["strikes_counted"] += 1.0
-    return {"pitcher": pitcher, "hitter": hitter}
-
-
-def fetch_live_feed_stats(game_pk: str) -> dict:
-    """Fetch and cache first-inning + pitch-level stats for a gamePk."""
-    key = str(game_pk or "").strip()
-    if not key:
-        return {"first_inning": {}, "pitcher": {}, "hitter": {}}
-    if key in _LIVE_FEED_STATS_BY_GAME:
-        return _LIVE_FEED_STATS_BY_GAME[key]
-    url = LIVE_FEED_URL.format(game_pk=key)
-    data = _get(url) or {}
-    pitch = _parse_pitch_level_from_feed(data)
-    parsed = {
-        "first_inning": _parse_first_inning_pitcher_stats(data),
-        "pitcher": pitch.get("pitcher") or {},
-        "hitter": pitch.get("hitter") or {},
-    }
-    _LIVE_FEED_STATS_BY_GAME[key] = parsed
-    _FIRST_INNING_BY_GAME[key] = parsed["first_inning"]
-    time.sleep(0.12)
-    return parsed
-
-
 def fetch_first_inning_pitcher_stats(game_pk: str) -> Dict[str, Dict[str, float]]:
     """Fetch and cache inning-1 pitcher stats for a gamePk."""
     key = str(game_pk or "").strip()
@@ -442,20 +357,12 @@ def fetch_first_inning_pitcher_stats(game_pk: str) -> Dict[str, Dict[str, float]
         return {}
     if key in _FIRST_INNING_BY_GAME:
         return _FIRST_INNING_BY_GAME[key]
-    return fetch_live_feed_stats(key).get("first_inning") or {}
-
-
-def _pitch_level_stat(game: dict, role: str, pid: str, key: str) -> float:
-    game_pk = str((game.get("game") or {}).get("gamePk", "")).strip()
-    if not game_pk or not pid:
-        return np.nan
-    rec = ((fetch_live_feed_stats(game_pk).get(role) or {}).get(pid) or {})
-    if key not in rec:
-        return np.nan
-    try:
-        return float(rec[key])
-    except (TypeError, ValueError):
-        return np.nan
+    url = LIVE_FEED_URL.format(game_pk=key)
+    data = _get(url)
+    parsed = _parse_first_inning_pitcher_stats(data or {})
+    _FIRST_INNING_BY_GAME[key] = parsed
+    time.sleep(0.12)
+    return parsed
 
 
 def _pitcher_id_from_split(split: dict) -> str:
@@ -513,14 +420,8 @@ def derive_hitter_stat(game: dict, prop_norm: str) -> float:
         "triples":             t3,
         "hitter_strikeouts":   h_so,
         "plate_appearances":   pa,
-        "pitches_seen":        g("numberOfPitches", 0),
     }
-    if prop_norm in mapping:
-        return mapping[prop_norm]
-    if prop_norm in ("balls_counted", "strikes_counted"):
-        pid = str((game.get("player") or {}).get("id") or "").strip()
-        return _pitch_level_stat(game, "hitter", pid, prop_norm)
-    return np.nan
+    return mapping.get(prop_norm, np.nan)
 
 
 def derive_pitcher_stat(game: dict, prop_norm: str) -> float:
@@ -563,10 +464,6 @@ def derive_pitcher_stat(game: dict, prop_norm: str) -> float:
         return 0.0
 
     pitches = _pitch_count()
-    strikes = g("strikes", np.nan)
-    if strikes != strikes:  # NaN
-        strikes = 0.0
-    balls_thrown = max(0.0, float(pitches) - float(strikes))
     ha        = g("hits",            0)
     er        = g("earnedRuns",      0)
     bb        = g("baseOnBalls",     0)
@@ -590,16 +487,9 @@ def derive_pitcher_stat(game: dict, prop_norm: str) -> float:
         "walks_allowed":   bb,
         "batters_faced":   bf,
         "pitches_thrown":  pitches,
-        "strikes_thrown":  float(strikes),
-        "balls_thrown":    balls_thrown,
         "pitcher_fantasy_score": pitcher_fantasy,
     }
-    if prop_norm in mapping:
-        return mapping[prop_norm]
-    if prop_norm == "pitches_thrown_95":
-        pid = _pitcher_id_from_split(game)
-        return _pitch_level_stat(game, "pitcher", pid, "pitches_thrown_95")
-    return np.nan
+    return mapping.get(prop_norm, np.nan)
 
 
 # ── Cache management ──────────────────────────────────────────────────────────
@@ -625,12 +515,7 @@ def _load_cache_csv(path: Path) -> pd.DataFrame:
         return pd.DataFrame(columns=CACHE_COLS)
 
 
-def _load_cache_db(
-    con,
-    *,
-    player_ids: list[str] | None = None,
-    seasons: list[str] | None = None,
-) -> pd.DataFrame:
+def _load_cache_db(con) -> pd.DataFrame:
     q = """
     SELECT mlb_player_id AS MLB_PLAYER_ID,
            season AS SEASON,
@@ -643,36 +528,8 @@ def _load_cache_db(
            COALESCE(opp_team_id,'') AS OPP_TEAM_ID
     FROM mlb_gamelog
     """
-    clauses: list[str] = []
-    params: list[str] = []
-    ids = [str(p).strip() for p in (player_ids or []) if str(p).strip()]
-    seas = [str(s).strip()[:4] for s in (seasons or []) if str(s).strip()]
-    if ids:
-        # Chunked IN — sqlite variable limit. Merge frames.
-        frames: list[pd.DataFrame] = []
-        chunk = 400
-        extra = ""
-        extra_params: list[str] = []
-        if seas:
-            extra = " AND season IN (" + ",".join("?" * len(seas)) + ")"
-            extra_params = seas
-        for i in range(0, len(ids), chunk):
-            part = ids[i : i + chunk]
-            where = " WHERE mlb_player_id IN (" + ",".join("?" * len(part)) + ")" + extra
-            frames.append(pd.read_sql_query(q + where, con, params=part + extra_params, dtype=str).fillna(""))
-        df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=CACHE_COLS)
-    else:
-        if seas:
-            clauses.append("season IN (" + ",".join("?" * len(seas)) + ")")
-            params.extend(seas)
-        if clauses:
-            q = q + " WHERE " + " AND ".join(clauses)
-        df = pd.read_sql_query(q, con, params=params, dtype=str).fillna("")
-    print(
-        f"  Loaded cache: {len(df)} rows from proporacle_ref.db mlb_gamelog"
-        + (f" (players={len(ids)})" if ids else "")
-        + (f" seasons={seas}" if seas else "")
-    )
+    df = pd.read_sql_query(q, con, dtype=str).fillna("")
+    print(f"  Loaded cache: {len(df)} rows from proporacle_ref.db mlb_gamelog")
     return df
 
 
@@ -709,27 +566,8 @@ def upsert_cache_to_db(con, cache: pd.DataFrame) -> int:
     return n
 
 
-_MLB_CACHE_SOURCE = "csv"
-
-
-def load_cache(
-    path: Path,
-    con=None,
-    *,
-    player_ids: list[str] | None = None,
-    seasons: list[str] | None = None,
-    min_db_rows: int = 1000,
-) -> pd.DataFrame:
-    """Prefer SQLite mlb_gamelog; only parse CSV when the DB is empty/thin."""
-    global _MLB_CACHE_SOURCE
-    _MLB_CACHE_SOURCE = "csv"
-    if con is not None:
-        ensure_mlb_schema(con)
-        total, with_opp = mlb_gamelog_counts(con)
-        if total >= min_db_rows:
-            _MLB_CACHE_SOURCE = "db"
-            return _load_cache_db(con, player_ids=player_ids, seasons=seasons)
-
+def load_cache(path: Path, con=None) -> pd.DataFrame:
+    """Prefer SQLite mlb_gamelog; fall back to CSV and backfill the DB."""
     csv_df = _load_cache_csv(path)
     if con is None:
         return csv_df if not csv_df.empty else pd.DataFrame(columns=CACHE_COLS)
@@ -750,24 +588,20 @@ def load_cache(
         print(f"  Upserted {n} CSV rows → mlb_gamelog")
         total, with_opp = mlb_gamelog_counts(con)
 
-    if total >= min_db_rows and (csv_df.empty or total >= int(len(csv_df) * 0.8)):
-        db_df = _load_cache_db(con, player_ids=player_ids, seasons=seasons)
+    if total >= 1000 and (csv_df.empty or total >= int(len(csv_df) * 0.8)):
+        db_df = _load_cache_db(con)
         if not db_df.empty:
-            _MLB_CACHE_SOURCE = "db"
             return db_df
     if not csv_df.empty:
         if total == 0:
             upsert_cache_to_db(con, csv_df)
         return csv_df
     if total > 0:
-        _MLB_CACHE_SOURCE = "db"
-        return _load_cache_db(con, player_ids=player_ids, seasons=seasons)
+        return _load_cache_db(con)
     return pd.DataFrame(columns=CACHE_COLS)
 
 
 def save_cache(cache: pd.DataFrame, path: Path) -> None:
-    if _MLB_CACHE_SOURCE == "db":
-        return
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f"{path.stem}.tmp{path.suffix}")
@@ -869,37 +703,17 @@ def _maybe_save_cache(cache: pd.DataFrame, path: Path, *, force: bool = False) -
     _CACHE_SAVE_PENDING = 0
 
 
-def fetch_game_log(
-    player_id: str,
-    group: str,
-    season: str,
-    game_types: tuple[str, ...] = MLB_L5_GAME_TYPES,
-) -> List[dict]:
-    """Game log splits, oldest first.
-
-    Regular season and postseason are both included. A later game type wins
-    when the same gamePk appears twice.
-    """
-    merged: Dict[str, dict] = {}
-    for game_type in game_types:
-        url = GAMELOG_URL.format(
-            player_id=player_id,
-            group=group,
-            season=season,
-            game_type=game_type,
-        )
-        data = _get(url)
-        if not data:
-            continue
-        for stat_block in (data.get("stats") or []):
-            for split in (stat_block.get("splits") or []):
-                gid = str((split.get("game") or {}).get("gamePk") or "").strip()
-                if not gid:
-                    continue
-                merged[gid] = split
-            if stat_block.get("splits"):
-                break
-    return sorted(merged.values(), key=lambda sp: str(sp.get("date") or ""))
+def fetch_game_log(player_id: str, group: str, season: str) -> List[dict]:
+    """Fetch raw game log entries from MLB Stats API."""
+    url  = GAMELOG_URL.format(player_id=player_id, group=group, season=season)
+    data = _get(url)
+    if not data:
+        return []
+    for stat_block in (data.get("stats") or []):
+        splits = stat_block.get("splits") or []
+        if splits:
+            return splits
+    return []
 
 
 @lru_cache(maxsize=1)
@@ -938,53 +752,6 @@ def _resolve_team_id(team_value: str) -> str:
     return _mlb_team_lookup().get(key, "")
 
 
-_SCHEDULE_URL = (
-    "https://statsapi.mlb.com/api/v1/schedule"
-    "?sportId=1&startDate={start}&endDate={end}&gameType=R,F,D,L,W"
-)
-_OPEN_GAME_PKS: Optional[set[str]] = None
-
-
-def _schedule_games(start: str, end: str) -> List[dict]:
-    data = _get(_SCHEDULE_URL.format(start=start, end=end)) or {}
-    games: List[dict] = []
-    for day in (data.get("dates") or []):
-        games.extend(day.get("games") or [])
-    return games
-
-
-def open_game_pks() -> set[str]:
-    """In-progress game pks near today. Cached for this process.
-
-    A live line is partial. Storing it would freeze L5, because a later
-    refresh skips a game id that is already in the cache. The next attach
-    writes the game once it is Final.
-    """
-    global _OPEN_GAME_PKS
-    if _OPEN_GAME_PKS is not None:
-        return _OPEN_GAME_PKS
-    today = datetime.now().date()
-    start = (today - timedelta(days=2)).isoformat()
-    end = (today + timedelta(days=1)).isoformat()
-    pks: set[str] = set()
-    for game in _schedule_games(start, end):
-        state = str((game.get("status") or {}).get("abstractGameState") or "")
-        if state == "Final":
-            continue
-        pk = str(game.get("gamePk") or "").strip()
-        if pk:
-            pks.add(pk)
-    _OPEN_GAME_PKS = pks
-    return pks
-
-
-def _game_day(date_str: str) -> Optional[pd.Timestamp]:
-    dt = pd.to_datetime(str(date_str or "")[:10], errors="coerce")
-    if pd.isna(dt):
-        return None
-    return pd.Timestamp(dt).normalize()
-
-
 def _infer_opp_team_for_row(slate: pd.DataFrame, idx: int) -> str:
     """
     Infer opp team code for rows where opp_team is missing using pp_game_id.
@@ -1013,7 +780,6 @@ def update_cache(
     player_type: str,
     season: str,
     n_games: int,
-    game_types: tuple[str, ...] = MLB_L5_GAME_TYPES,
 ) -> Tuple[pd.DataFrame, int]:
     """Fetch game log and add new rows to cache."""
     group = "pitching" if player_type == "pitcher" else "hitting"
@@ -1026,7 +792,7 @@ def update_cache(
         ].astype(str).tolist()
     )
 
-    splits  = fetch_game_log(player_id, group, season, game_types=game_types)
+    splits  = fetch_game_log(player_id, group, season)
     if player_type == "pitcher":
         key = (str(player_id), str(season))
         _wins_available = any("wins" in (sp.get("stat") or {}) for sp in splits)
@@ -1042,13 +808,11 @@ def update_cache(
     prop_list = (
         ["strikeouts", "pitching_outs", "innings_pitched",
          "hits_allowed", "earned_runs", "walks_allowed", "batters_faced", "pitches_thrown",
-         "strikes_thrown", "balls_thrown", "pitches_thrown_95",
          "pitcher_fantasy_score", "first_inning_runs_allowed", "first_inning_walks_allowed"]
         if player_type == "pitcher" else
         ["hits", "total_bases", "home_runs", "rbi", "runs", "walks",
          "stolen_bases", "fantasy_score", "hits_runs_rbi", "singles", "doubles", "triples",
-         "hitter_strikeouts", "plate_appearances",
-         "pitches_seen", "balls_counted", "strikes_counted"]
+         "hitter_strikeouts", "plate_appearances"]
     )
     derive_fn = derive_pitcher_stat if player_type == "pitcher" else derive_hitter_stat
 
@@ -1061,25 +825,14 @@ def update_cache(
         for gid, grp in sub.groupby(sub["GAME_ID"].astype(str)):
             cached_props_by_game[str(gid)] = set(grp["PROP_NORM"].astype(str).tolist())
 
-    last_dt = player_cache_max_date(cache, player_id, season)
-    if last_dt is not None:
-        last_dt = pd.Timestamp(last_dt).normalize()
-    live_pks = open_game_pks()
-
     for split in splits:
         game_id  = str(split.get("game", {}).get("gamePk", "")).strip()
         date_str = str(split.get("date", "")).strip()
-        if not game_id or game_id in live_pks:
+        if not game_id:
             continue
-        game_day = _game_day(date_str)
-        # Every completed game after the last stored date is written. The
-        # n_games cap only limits how far back an empty cache is filled.
-        after_stored = last_dt is not None and game_day is not None and game_day > last_dt
         cached_props = cached_props_by_game.get(game_id, set())
         props_to_write = [p for p in prop_list if p not in cached_props]
         if not props_to_write:
-            if last_dt is not None and game_day is not None and game_day < last_dt:
-                break
             continue
 
         for prop_norm in props_to_write:
@@ -1113,15 +866,6 @@ def update_cache(
                     continue
                 if prop_norm == "first_inning_walks_allowed" and v > 5:
                     continue
-                if prop_norm in ("pitches_seen", "balls_counted", "strikes_counted") and v > 80:
-                    continue
-                if prop_norm in ("balls_thrown", "strikes_thrown") and v > 200:
-                    continue
-                if prop_norm == "pitches_thrown_95" and v > 150:
-                    continue
-
-            if prop_norm in PBP_PROPS and (val is None or (isinstance(val, float) and np.isnan(val))):
-                continue
 
             new_rows.append({
                 "MLB_PLAYER_ID": str(player_id),
@@ -1138,7 +882,7 @@ def update_cache(
         if game_id not in existing_game_ids:
             existing_game_ids.add(game_id)
             added += 1
-            if not after_stored and added >= n_games:
+            if added >= n_games:
                 break
 
     if new_rows:
@@ -1190,102 +934,6 @@ def player_cache_is_stale(
     if stale_before is None:
         stale_before = pd.Timestamp(datetime.utcnow().date()) - pd.Timedelta(days=1)
     return pd.Timestamp(max_dt).normalize() < pd.Timestamp(stale_before).normalize()
-
-
-def ks_tb_arm_ids(row: pd.Series, ids: List[str]) -> Tuple[str, str]:
-    """Pitcher id, hitter id for strikeouts_total_bases (same id when two-way)."""
-    if not ids:
-        return "", ""
-    if len(ids) == 1:
-        return ids[0], ids[0]
-    try:
-        from step2_attach_picktypes_mlb import order_ks_tb_ids
-    except Exception:
-        from Sports.MLB.scripts.step2_attach_picktypes_mlb import order_ks_tb_ids  # type: ignore
-    return order_ks_tb_ids(ids[0], ids[1], str(row.get("pos", "") or ""))
-
-
-def strikeouts_plus_total_bases(pitch_split: Optional[dict], hit_split: Optional[dict]) -> float:
-    """Same-game pitcher Ks + hitter TB. Missing hitting log counts as 0 TB."""
-    if not pitch_split:
-        return np.nan
-    ks = derive_pitcher_stat(pitch_split, "strikeouts")
-    if ks is None or (isinstance(ks, float) and np.isnan(ks)):
-        return np.nan
-    tb = 0.0
-    if hit_split:
-        raw = derive_hitter_stat(hit_split, "total_bases")
-        if raw is not None and not (isinstance(raw, float) and np.isnan(raw)):
-            tb = float(raw)
-    return float(ks) + float(tb)
-
-
-def get_dated_vals_from_cache(
-    cache: pd.DataFrame,
-    player_id: str,
-    prop_norm: str,
-    season: str,
-) -> List[Tuple[str, str, float]]:
-    """(game_id, YYYY-MM-DD, value) newest first."""
-    if cache is None or cache.empty:
-        return []
-    mask = (
-        (cache["MLB_PLAYER_ID"].astype(str) == str(player_id))
-        & (cache["SEASON"].astype(str) == str(season))
-        & (cache["PROP_NORM"].astype(str) == str(prop_norm))
-        & (cache["STAT_VALUE"].astype(str).str.strip() != "")
-    )
-    sub = cache.loc[mask].copy()
-    if sub.empty:
-        return []
-    sub["GAME_DATE"] = pd.to_datetime(sub["GAME_DATE"], errors="coerce")
-    sub = sub[sub["GAME_DATE"].notna()].sort_values("GAME_DATE", ascending=False)
-    out: List[Tuple[str, str, float]] = []
-    for _, r in sub.iterrows():
-        try:
-            val = float(r["STAT_VALUE"])
-        except (TypeError, ValueError):
-            continue
-        if val != val:
-            continue
-        gid = str(r.get("GAME_ID", "") or "").strip()
-        d = pd.Timestamp(r["GAME_DATE"]).strftime("%Y-%m-%d")
-        out.append((gid, d, val))
-    return out
-
-
-def compose_strikeouts_total_bases(
-    cache: pd.DataFrame,
-    pitcher_id: str,
-    hitter_id: str,
-    season: str,
-    n: int = 10,
-) -> List[float]:
-    """L5/L10 values for Pitcher Strikeouts + Total Bases."""
-    pitcher_id = str(pitcher_id or "").strip()
-    hitter_id = str(hitter_id or "").strip()
-    if not pitcher_id or not hitter_id:
-        return []
-    if pitcher_id == hitter_id:
-        so = get_dated_vals_from_cache(cache, pitcher_id, "strikeouts", season)
-        tb_rows = get_dated_vals_from_cache(cache, hitter_id, "total_bases", season)
-        tb_by_gid = {gid: v for gid, _d, v in tb_rows if gid}
-        tb_by_date: Dict[str, float] = {}
-        for _gid, d, v in tb_rows:
-            tb_by_date.setdefault(d, v)
-        vals: List[float] = []
-        for gid, d, ks in so:
-            tb = tb_by_gid.get(gid)
-            if tb is None:
-                tb = tb_by_date.get(d, 0.0)
-            vals.append(float(ks) + float(tb))
-            if len(vals) >= n:
-                break
-        return vals
-    so_vals = get_vals_from_cache(cache, pitcher_id, "strikeouts", season, n=n)
-    tb_vals = get_vals_from_cache(cache, hitter_id, "total_bases", season, n=n)
-    min_g = min(len(so_vals), len(tb_vals))
-    return [float(so_vals[i]) + float(tb_vals[i]) for i in range(min_g)]
 
 
 def get_vals_from_cache(
@@ -1380,14 +1028,6 @@ def _row_stat_refresh_keys(row: pd.Series) -> set[tuple[str, str]]:
     is_combo = (len(ids) > 1) or (
         str(row.get("is_combo_player", "")).strip().lower() in ("1", "true", "yes")
     )
-    if prop == "strikeouts_total_bases":
-        pid_p, pid_h = ks_tb_arm_ids(row, ids)
-        out: set[tuple[str, str]] = set()
-        if pid_p:
-            out.add((pid_p, "pitcher"))
-        if pid_h:
-            out.add((pid_h, "hitter"))
-        return out
     if not is_combo:
         return {(ids[0], ptype)}
     return {(str(pid), ptype) for pid in ids}
@@ -1502,34 +1142,7 @@ def _process_slate_row_for_stats(
     cache_updates = 0
     same_opp_vals: List[float] = []
 
-    if prop == "strikeouts_total_bases":
-        pitcher_id, hitter_id = ks_tb_arm_ids(row, ids)
-        if not pitcher_id or not hitter_id:
-            slate.at[idx, "stat_status"] = "NO_MLB_PLAYER_ID"
-            return cache, 0
-        for pid_arm, ptype_arm in ((pitcher_id, "pitcher"), (hitter_id, "hitter")):
-            if not allow_live_refresh:
-                continue
-            key = (pid_arm, ptype_arm)
-            attempts = attempted_refresh.get(key, 0)
-            arm_prop = "strikeouts" if ptype_arm == "pitcher" else "total_bases"
-            arm_vals = get_vals_from_cache(cache, pid_arm, arm_prop, season, n=n_games)
-            needs_refresh = (len(arm_vals) < 3) or player_cache_is_stale(cache, pid_arm, season)
-            if needs_refresh and attempts < max_refresh_attempts:
-                attempted_refresh[key] = attempts + 1
-                cache, added = update_cache(cache, pid_arm, ptype_arm, season, n_games=n_games)
-                if added > 0:
-                    cache_updates += added
-                    _maybe_save_cache(cache, cache_path)
-                    _db_mirror_player_cache_rows(cache, con, pid_arm, season)
-        vals = compose_strikeouts_total_bases(
-            cache, pitcher_id, hitter_id, season, n=n_games
-        )
-        if not vals:
-            slate.at[idx, "stat_status"] = "NO_CACHE_DATA"
-            return cache, cache_updates
-        same_opp_vals = []
-    elif not is_combo:
+    if not is_combo:
         pid = ids[0]
         cached_vals = get_vals_from_cache(cache, pid, prop_for_stats, season, n=n_games)
         if allow_live_refresh:
@@ -1608,9 +1221,18 @@ def _process_slate_row_for_stats(
         s = vals[:k] if len(vals) >= k else vals
         return float(np.mean(s)) if s else np.nan
 
+    def med_k(k: int) -> float:
+        s = vals[:k] if len(vals) >= k else vals
+        return float(np.median(s)) if s else np.nan
+
     slate.at[idx, "stat_last5_avg"] = fmt_num(avg_k(5))
     slate.at[idx, "stat_last10_avg"] = fmt_num(avg_k(10))
     slate.at[idx, "stat_season_avg"] = fmt_num(float(np.mean(vals)) if vals else np.nan)
+    slate.at[idx, "stat_last5_median"] = fmt_num(med_k(5))
+    slate.at[idx, "stat_last10_median"] = fmt_num(med_k(10))
+    slate.at[idx, "stat_season_median"] = fmt_num(
+        float(np.median(vals)) if vals else np.nan
+    )
 
     if not np.isnan(line):
         o5, u5, p5, hr5, hr5_ou, ur5_ou = calc_hit_context(vals, line, k=5)
@@ -1633,167 +1255,6 @@ def _process_slate_row_for_stats(
     return cache, cache_updates
 
 
-def _boxscore_player_roles(game_pk: str) -> List[Tuple[str, str]]:
-    box = _get(f"https://statsapi.mlb.com/api/v1/game/{game_pk}/boxscore") or {}
-    found: set[Tuple[str, str]] = set()
-    teams = box.get("teams") or {}
-    for side in ("home", "away"):
-        players = (teams.get(side) or {}).get("players") or {}
-        for entry in players.values():
-            pid = str((entry.get("person") or {}).get("id") or "").strip()
-            if not pid:
-                continue
-            stats = entry.get("stats") or {}
-            batting = stats.get("batting") or {}
-            pitching = stats.get("pitching") or {}
-            if batting.get("atBats") not in (None, ""):
-                found.add((pid, "hitter"))
-            if pitching.get("inningsPitched") not in (None, ""):
-                found.add((pid, "pitcher"))
-    return sorted(found)
-
-
-def sync_completed_games_after_last_stored(
-    cache: pd.DataFrame,
-    con,
-    season: str,
-    n_games: int,
-) -> Tuple[pd.DataFrame, int]:
-    """Write completed games on or after the newest stored date.
-
-    The normal attach calls this. A finished playoff game is stored on the
-    next refresh. In-progress games stay out until they are Final.
-    """
-    row = con.execute(
-        "SELECT MAX(game_date) FROM mlb_gamelog WHERE season = ?",
-        (str(season),),
-    ).fetchone()
-    last = str((row[0] if row else "") or "").strip()[:10]
-    if not last:
-        return cache, 0
-    end = (datetime.now().date() + timedelta(days=1)).isoformat()
-    stored = {
-        str(r[0])
-        for r in con.execute(
-            """
-            SELECT DISTINCT game_id FROM mlb_gamelog
-            WHERE season = ? AND game_date >= ?
-            """,
-            (str(season), last),
-        )
-        if r and r[0]
-    }
-    roles: List[Tuple[str, str]] = []
-    seen: set[Tuple[str, str]] = set()
-    new_final = 0
-    for game in _schedule_games(last, end):
-        state = str((game.get("status") or {}).get("abstractGameState") or "")
-        pk = str(game.get("gamePk") or "").strip()
-        if state != "Final" or not pk or pk in stored:
-            continue
-        new_final += 1
-        for role in _boxscore_player_roles(pk):
-            if role not in seen:
-                seen.add(role)
-                roles.append(role)
-    print(
-        f"  Incremental MLB games on/after {last}: "
-        f"{new_final} final not yet stored, {len(roles)} player-roles"
-    )
-    if not roles:
-        return cache, 0
-    have = set(cache["MLB_PLAYER_ID"].astype(str)) if len(cache) else set()
-    missing = sorted({pid for pid, _ptype in roles if pid not in have})
-    if missing:
-        extra = _load_cache_db(con, player_ids=missing, seasons=[str(season)])
-        if extra is not None and not extra.empty:
-            cache = pd.concat([cache, extra], ignore_index=True)
-            if _CACHE_INDEX is not None:
-                for pid in missing:
-                    _CACHE_INDEX.refresh_player(cache, pid, season)
-    added = 0
-    window = max(int(n_games), 10)
-    for pid, ptype in roles:
-        cache, n = update_cache(cache, pid, ptype, season, n_games=window)
-        if n:
-            _db_mirror_player_cache_rows(cache, con, pid, season)
-            added += n
-    return cache, added
-
-
-def postseason_player_types(season: str, end_date: str) -> tuple[List[Tuple[str, str]], set[str]]:
-    """Completed postseason (player id, role) pairs, plus those final game pks.
-
-    The schedule does not accept gameType=P. F, D, L, and W are Wild Card,
-    Division Series, LCS, and World Series. Playoff games count in L5.
-    In-progress games are left for the next fetch.
-    """
-    start = f"{season}-09-28"
-    url = (
-        "https://statsapi.mlb.com/api/v1/schedule"
-        f"?sportId=1&startDate={start}&endDate={end_date}&gameType=F,D,L,W"
-    )
-    data = _get(url) or {}
-    game_pks: List[str] = []
-    for day in (data.get("dates") or []):
-        for game in (day.get("games") or []):
-            state = str((game.get("status") or {}).get("abstractGameState") or "")
-            if state != "Final":
-                continue
-            pk = str(game.get("gamePk") or "").strip()
-            if pk:
-                game_pks.append(pk)
-    final_pks = set(game_pks)
-    found: set[Tuple[str, str]] = set()
-    for pk in game_pks:
-        box = _get(f"https://statsapi.mlb.com/api/v1/game/{pk}/boxscore") or {}
-        teams = box.get("teams") or {}
-        for side in ("home", "away"):
-            players = (teams.get(side) or {}).get("players") or {}
-            for entry in players.values():
-                pid = str((entry.get("person") or {}).get("id") or "").strip()
-                if not pid:
-                    continue
-                stats = entry.get("stats") or {}
-                batting = stats.get("batting") or {}
-                pitching = stats.get("pitching") or {}
-                if batting.get("atBats") not in (None, ""):
-                    found.add((pid, "hitter"))
-                if pitching.get("inningsPitched") not in (None, ""):
-                    found.add((pid, "pitcher"))
-    return sorted(found), final_pks
-
-
-def backfill_postseason_gamelog(connections, season: str = "2026", end_date: str = "") -> int:
-    """Write completed postseason games into each mlb_gamelog. Returns new game count."""
-    if not isinstance(connections, (list, tuple)):
-        connections = [connections]
-    if not end_date:
-        end_date = (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
-    appearances, final_pks = postseason_player_types(season, end_date)
-    print(
-        f"  Postseason appearances: {len(appearances)} player-roles, "
-        f"{len(final_pks)} final games, through {end_date}"
-    )
-    if not appearances:
-        return 0
-    cache = pd.DataFrame(columns=CACHE_COLS)
-    added = 0
-    for i, (pid, ptype) in enumerate(appearances, start=1):
-        cache, n = update_cache(
-            cache, pid, ptype, season, n_games=40, game_types=("P",)
-        )
-        if n:
-            drop = (cache["MLB_PLAYER_ID"].astype(str) == str(pid)) & ~cache["GAME_ID"].astype(str).isin(final_pks)
-            cache = cache.loc[~drop]
-            for con in connections:
-                _db_mirror_player_cache_rows(cache, con, pid, season)
-            added += n
-        if i % 25 == 0:
-            print(f"  backfill {i}/{len(appearances)} new_games={added}")
-    return added
-
-
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main() -> None:
@@ -1802,32 +1263,10 @@ def main() -> None:
     ap.add_argument("--cache",        default="mlb_stats_cache.csv")
     ap.add_argument("--output",       default="step4_mlb_with_stats.csv")
     ap.add_argument("--db",           default="", help="Override DB path (default: data/cache/proporacle_ref.db)")
-    ap.add_argument(
-        "--backfill-postseason",
-        action="store_true",
-        help="Write completed postseason games into mlb_gamelog and exit. Playoff games count in L5.",
-    )
-    ap.add_argument("--season",       default="2026")
     ap.add_argument("--n",            type=int,   default=10, help="Games per player")
+    ap.add_argument("--season",       default="2026")
     ap.add_argument("--debug_misses", default="")
     args = ap.parse_args()
-
-    db_path = Path(args.db) if args.db else None
-    if args.backfill_postseason:
-        con = open_db(db_path)
-        ensure_mlb_schema(con)
-        cons = [con]
-        this_path = Path(con.execute("PRAGMA database_list").fetchone()[2]).resolve()
-        other = Path(r"H:\PropORACLE_main_cp\data\cache\proporacle_ref.db")
-        if other.exists() and other.resolve() != this_path:
-            print(f"→ Also writing {other}")
-            other_con = open_db(other)
-            ensure_mlb_schema(other_con)
-            cons.append(other_con)
-        print(f"→ Backfill postseason gamelog season={args.season} db={this_path}")
-        added = backfill_postseason_gamelog(cons, season=str(args.season))
-        print(f"→ Postseason games added: {added}")
-        return
 
     print(f"→ Loading Step3: {args.input}")
     slate = pd.read_csv(args.input, low_memory=False, encoding="utf-8-sig").fillna("")
@@ -1839,17 +1278,7 @@ def main() -> None:
 
     global _CACHE_INDEX
     cache_path = Path(args.cache)
-    seasons = [str(args.season).strip()[:4]]
-    try:
-        seasons.append(str(int(seasons[0]) - 1))
-    except ValueError:
-        pass
-    pids: list[str] = []
-    if "mlb_player_id" in slate.columns:
-        for raw in slate["mlb_player_id"].astype(str):
-            pids.extend(_parse_ids(raw))
-    pids = sorted(set(pids))
-    cache      = load_cache(cache_path, con, player_ids=pids or None, seasons=seasons)
+    cache      = load_cache(cache_path, con)
     t_idx = time.perf_counter()
     _CACHE_INDEX = _MlbCacheIndex(cache)
     print(
@@ -1862,6 +1291,7 @@ def main() -> None:
     stat_cols = [f"stat_g{i}" for i in range(1, N + 1)]
     out_cols  = stat_cols + [
         "stat_last5_avg", "stat_last10_avg", "stat_season_avg",
+        "stat_last5_median", "stat_last10_median", "stat_season_median",
         "last5_over", "last5_under", "last5_push", "last5_hit_rate",
         "line_hit_rate_over_ou_5", "line_hit_rate_under_ou_5",
         "line_hit_rate_over_ou_10", "line_hit_rate_under_ou_10",
@@ -1881,10 +1311,6 @@ def main() -> None:
     max_refresh_attempts = 2
 
     print(f"\n→ Attaching stats | rows={len(slate)}")
-    cache, synced = sync_completed_games_after_last_stored(
-        cache, con, str(args.season), N
-    )
-    cache_updates += synced
 
     for idx, _row in slate.iterrows():
         cache, du = _process_slate_row_for_stats(

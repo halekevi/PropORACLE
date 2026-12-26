@@ -1,0 +1,270 @@
+{
+  "built_at_et": "2026-11-05T00:00:23.566105-05:00",
+  "tip_buffer_min": 30,
+  "rule_1b": true,
+  "rule_1a_demons": true,
+  "preview": true,
+  "standard": {
+    "book": "Standard",
+    "qualifying": [
+      "GOLF"
+    ],
+    "sport_meta": {
+      "NBA": {
+        "sport": "NBA",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CFB": {
+        "sport": "CFB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NHL": {
+        "sport": "NHL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NFL": {
+        "sport": "NFL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "TENNIS": {
+        "sport": "TENNIS",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "SOCCER": {
+        "sport": "SOCCER",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "GOLF": {
+        "sport": "GOLF",
+        "list_rows": 1,
+        "after_tip": 1,
+        "top3": 1,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Seamus Power UNDER Strokes 69.0 L10=9/10 tip=2026-11-05 14:11"
+        ]
+      },
+      "CBB": {
+        "sport": "CBB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      }
+    },
+    "pool": 1,
+    "tickets": [],
+    "skipped": {
+      "NBA": "empty 5/5 list",
+      "CFB": "empty 5/5 list",
+      "NHL": "empty 5/5 list",
+      "NFL": "empty 5/5 list",
+      "TENNIS": "empty 5/5 list",
+      "SOCCER": "empty 5/5 list",
+      "CBB": "empty 5/5 list"
+    }
+  },
+  "goblin": {
+    "book": "Goblin",
+    "qualifying": [],
+    "sport_meta": {
+      "NBA": {
+        "sport": "NBA",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CFB": {
+        "sport": "CFB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NHL": {
+        "sport": "NHL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "TENNIS": {
+        "sport": "TENNIS",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "SOCCER": {
+        "sport": "SOCCER",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "GOLF": {
+        "sport": "GOLF",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CBB": {
+        "sport": "CBB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      }
+    },
+    "pool": 0,
+    "tickets": [],
+    "skipped": {
+      "NBA": "empty 5/5 list",
+      "CFB": "empty 5/5 list",
+      "NHL": "empty 5/5 list",
+      "TENNIS": "empty 5/5 list",
+      "SOCCER": "empty 5/5 list",
+      "GOLF": "empty 5/5 list",
+      "CBB": "empty 5/5 list"
+    }
+  },
+  "demon": {
+    "book": "Demon",
+    "qualifying": [],
+    "sport_meta": {
+      "NBA": {
+        "sport": "NBA",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CFB": {
+        "sport": "CFB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NHL": {
+        "sport": "NHL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NFL": {
+        "sport": "NFL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "TENNIS": {
+        "sport": "TENNIS",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "SOCCER": {
+        "sport": "SOCCER",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "GOLF": {
+        "sport": "GOLF",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CBB": {
+        "sport": "CBB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      }
+    },
+    "pool": 0,
+    "tickets": [],
+    "skipped": {
+      "NBA": "empty 5/5 list",
+      "CFB": "empty 5/5 list",
+      "NHL": "empty 5/5 list",
+      "NFL": "empty 5/5 list",
+      "TENNIS": "empty 5/5 list",
+      "SOCCER": "empty 5/5 list",
+      "GOLF": "empty 5/5 list",
+      "CBB": "empty 5/5 list"
+    }
+  }
+}

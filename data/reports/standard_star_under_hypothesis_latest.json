@@ -1,0 +1,87 @@
+{
+  "protocol_version": "star_under_1.0",
+  "generated_at": "2026-10-31T01:46:19.016093+00:00",
+  "ticket_wiring": false,
+  "audits": {
+    "kept": 5050,
+    "skip_result": 1890,
+    "nba_points_nights": 89,
+    "top5_faces": 439,
+    "star_unders": 203
+  },
+  "gates": {
+    "ungated": {
+      "gate": "ungated",
+      "coverage": {
+        "nights": 69,
+        "player_nights": 203,
+        "legs": 203
+      },
+      "cell": {
+        "nights": 69,
+        "player_nights": 203,
+        "legs": 203,
+        "hits": 111,
+        "misses": 92,
+        "hit_rate": 0.5468,
+        "wilson_975_lo": 0.4683,
+        "wilson_975_hi": 0.623,
+        "night_cluster_975_lo": 0.4406,
+        "night_cluster_975_hi": 0.6143,
+        "n": 203
+      },
+      "interesting_observe_only": false,
+      "note": "Historical dump only \u2014 forward freeze is the decision sample."
+    },
+    "l5ge4": {
+      "gate": "l5ge4",
+      "coverage": {
+        "nights": 44,
+        "player_nights": 63,
+        "legs": 63
+      },
+      "cell": {
+        "nights": 44,
+        "player_nights": 63,
+        "legs": 63,
+        "hits": 37,
+        "misses": 26,
+        "hit_rate": 0.5873,
+        "wilson_975_lo": 0.4469,
+        "wilson_975_hi": 0.7148,
+        "night_cluster_975_lo": 0.4583,
+        "night_cluster_975_hi": 0.75,
+        "n": 63
+      },
+      "interesting_observe_only": false,
+      "note": "Historical dump only \u2014 forward freeze is the decision sample."
+    },
+    "l10ge8": {
+      "gate": "l10ge8",
+      "coverage": {
+        "nights": 20,
+        "player_nights": 25,
+        "legs": 25
+      },
+      "cell": {
+        "nights": 20,
+        "player_nights": 25,
+        "legs": 25,
+        "hits": 14,
+        "misses": 11,
+        "hit_rate": 0.56,
+        "wilson_975_lo": 0.3467,
+        "wilson_975_hi": 0.7533,
+        "night_cluster_975_lo": 0.275,
+        "night_cluster_975_hi": 0.7417,
+        "n": 25
+      },
+      "interesting_observe_only": false,
+      "note": "Historical dump only \u2014 forward freeze is the decision sample."
+    }
+  },
+  "forward": {
+    "status": "pending",
+    "instruction": "Freeze every NBA board pre-tip; grade next day into this cell."
+  }
+}

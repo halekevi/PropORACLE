@@ -110,9 +110,20 @@ def main() -> int:
     ap.add_argument("--date", default="", help="Slate date YYYY-MM-DD")
     ap.add_argument("--cdp", default=CDP)
     ap.add_argument(
+        "--page-index",
+        type=int,
+        default=0,
+        help="0-based index among prizepicks.com/board tabs (for multi-ticket builds).",
+    )
+    ap.add_argument(
         "--session-only",
         action="store_true",
         help="Seed exposure from submitted session slips only (ignore packed G70 JSON).",
+    )
+    ap.add_argument(
+        "--no-clear",
+        action="store_true",
+        help="Do not clear an existing slip before adding legs.",
     )
     args = ap.parse_args()
     legs = [_parse_leg(x) for x in args.leg]
@@ -153,24 +164,39 @@ def main() -> int:
 
     with sync_playwright() as p:
         browser = p.chromium.connect_over_cdp(args.cdp, timeout=60_000)
-        page = None
+        board_pages = []
         for ctx in browser.contexts:
             for pg in ctx.pages:
-                if "prizepicks.com" in (pg.url or "") and "online-metrix" not in (pg.url or ""):
-                    page = pg
-                    break
-            if page:
-                break
-        if page is None:
+                url = pg.url or ""
+                if "prizepicks.com/board" in url and "online-metrix" not in url:
+                    board_pages.append(pg)
+        if not board_pages:
+            for ctx in browser.contexts:
+                for pg in ctx.pages:
+                    url = pg.url or ""
+                    if "prizepicks.com" in url and "online-metrix" not in url:
+                        board_pages.append(pg)
+        if not board_pages:
             print("ERROR: no PrizePicks board tab")
             return 1
+        idx = int(args.page_index)
+        if idx < 0 or idx >= len(board_pages):
+            # Open extra board tabs as needed.
+            while len(board_pages) <= idx:
+                ctx0 = board_pages[0].context
+                npg = ctx0.new_page()
+                npg.goto("https://app.prizepicks.com/board", wait_until="domcontentloaded", timeout=60_000)
+                board_pages.append(npg)
+                time.sleep(1.5)
+        page = board_pages[idx]
         page.bring_to_front()
         first = ordered[0]
         P.navigate_board_for_sport(page, first["sport"], settle_ms=1800)
         frame = P.find_prizepicks_frame(page)
         P.dismiss_modal(frame, page)
-        P.clear_slip(frame)
-        _, frame = P.verify_slip_empty(frame, page)
+        if not args.no_clear:
+            P.clear_slip(frame)
+            _, frame = P.verify_slip_empty(frame, page)
         P.set_ticket_type(frame, "power")
 
         added: list[str] = []

@@ -1,0 +1,467 @@
+{
+  "n_unique_undecided_matchups": 24,
+  "counts": {
+    "absent_from_espn": 24
+  },
+  "sandwich_still_absent": 9,
+  "note": "Exact-name ESPN probe. CFB box athletes = players with a recorded stat line only; MIN is not available. absent_from_espn is consistent with true DNP or played-without-a-stat. No in-repo CFB snap%. NOT_ON_GAME_ROSTER in the tape means missing from the night actuals file, not an ESPN inactive flag.",
+  "verdict": "Of the undecided gated matchups, none resolve to an ESPN box or PBP hit under exact name ({'absent_from_espn': 24}). The 9 sandwich-pattern absences remain the only plausible hidden zero-catch set. Even treating all 29 voids as MISS leaves ~166/245 (67.8%, Wlo~61.7%) \u2014 far under Goblin BE 84.5%. Rec Yards Goblin OVER stays provisional / not ticketable.",
+  "rows": [
+    {
+      "slate_date": "2026-08-28",
+      "player": "Dakota Twitty",
+      "team": "UVA",
+      "opp": "NCST",
+      "class": "absent_sandwich",
+      "void_reason": "NO_ACTUAL",
+      "deepest_line": 9.5,
+      "espn_date": "20260829",
+      "espn": {
+        "event_id": "401858202",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-09-04",
+      "player": "De'Andre Tamarez",
+      "team": "MRSH",
+      "opp": "PSU",
+      "class": "absent_no_history",
+      "void_reason": "NO_ACTUAL",
+      "deepest_line": 19.5,
+      "espn_date": "20260905",
+      "espn": {
+        "event_id": "401858434",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-09-04",
+      "player": "Josiah Freeman",
+      "team": "FRES",
+      "opp": "USC",
+      "class": "absent_sandwich",
+      "void_reason": "NO_ACTUAL",
+      "deepest_line": 19.5,
+      "espn_date": "20260904",
+      "espn": {
+        "event_id": "401858436",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-09-12",
+      "player": "Colin Chase",
+      "team": "TEM",
+      "opp": "PSU",
+      "class": "absent_sandwich",
+      "void_reason": "NO_ACTUAL",
+      "deepest_line": 24.5,
+      "espn_date": "20260912",
+      "espn": {
+        "event_id": "401858442",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-09-12",
+      "player": "Jayce Brown",
+      "team": "LSU",
+      "opp": "LT",
+      "class": "absent_sandwich",
+      "void_reason": "NO_ACTUAL",
+      "deepest_line": 23.5,
+      "espn_date": "20260911",
+      "espn": {
+        "event_id": "401858215",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-09-12",
+      "player": "Tyler Fortenberry",
+      "team": "ISU",
+      "opp": "IOWA",
+      "class": "absent_sandwich",
+      "void_reason": "NO_ACTUAL",
+      "deepest_line": 14.5,
+      "espn_date": "20260912",
+      "espn": {
+        "event_id": "401856788",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Brady Hunt",
+      "team": "SCAR",
+      "opp": "FLA",
+      "class": "absent_sandwich",
+      "void_reason": "NO_ACTUAL",
+      "deepest_line": 9.5,
+      "espn_date": "20261010",
+      "espn": {
+        "event_id": "401856714",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Brandon Inniss",
+      "team": "OSU",
+      "opp": "MD",
+      "class": "absent_sandwich",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 9.5,
+      "espn_date": "20261010",
+      "espn": {
+        "event_id": "401858483",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Emaree Winston",
+      "team": "TEX",
+      "opp": "OU",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 4.5,
+      "espn_date": "20261010",
+      "espn": {
+        "event_id": "401856717",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Mark Bowman",
+      "team": "USC",
+      "opp": "PSU",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 14.5,
+      "espn_date": "20261010",
+      "espn": {
+        "event_id": "401858485",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Shazz Preston",
+      "team": "IND",
+      "opp": "NEB",
+      "class": "absent_sandwich",
+      "void_reason": "NO_ACTUAL",
+      "deepest_line": 4.5,
+      "espn_date": "20261010",
+      "espn": {
+        "event_id": "401858481",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Vernell Brown III",
+      "team": "FLA",
+      "opp": "SC",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 24.5,
+      "espn_date": "20261009",
+      "espn": {
+        "event_id": "401858254",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-14",
+      "player": "Lofton Howard",
+      "team": "WKU",
+      "opp": "SHSU",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 4.5,
+      "espn_date": "20261014",
+      "espn": {
+        "event_id": "401871068",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-17",
+      "player": "Carlos Hernandez",
+      "team": "WAKE",
+      "opp": "CAL",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 59.5,
+      "espn_date": "20261017",
+      "espn": {
+        "event_id": "401858269",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-17",
+      "player": "Ian Strong",
+      "team": "CAL",
+      "opp": "WAKE",
+      "class": "absent_sandwich",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 39.5,
+      "espn_date": "20261017",
+      "espn": {
+        "event_id": "401858269",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-17",
+      "player": "Micahi Danzy",
+      "team": "FSU",
+      "opp": "MIA",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 14.5,
+      "espn_date": "20261017",
+      "espn": {
+        "event_id": "401858263",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-17",
+      "player": "Vernell Brown III",
+      "team": "FLA",
+      "opp": "TEX",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 19.5,
+      "espn_date": "20261017",
+      "espn": {
+        "event_id": "401856724",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-24",
+      "player": "Dawson Pough",
+      "team": "BC",
+      "opp": "GT",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 9.5,
+      "espn_date": "20261024",
+      "espn": {
+        "event_id": "401858273",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-24",
+      "player": "Hudson Clement",
+      "team": "ILL",
+      "opp": "ORE",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 19.5,
+      "espn_date": "20261024",
+      "espn": {
+        "event_id": "401858495",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-24",
+      "player": "Mark Bowman",
+      "team": "USC",
+      "opp": "WIS",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 14.5,
+      "espn_date": "20261024",
+      "espn": {
+        "event_id": "401858500",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-24",
+      "player": "Nyck Harbor",
+      "team": "SCAR",
+      "opp": "TENN",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 19.5,
+      "espn_date": "20261024",
+      "espn": {
+        "event_id": "401856731",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-24",
+      "player": "Ricky Johnson",
+      "team": "UTAH",
+      "opp": "HOU",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 9.5,
+      "espn_date": "20261024",
+      "espn": {
+        "event_id": "401856837",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-24",
+      "player": "Rodney Bullard Jr.",
+      "team": "MSU",
+      "opp": "UCLA",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 9.5,
+      "espn_date": "20261024",
+      "espn": {
+        "event_id": "401858499",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    },
+    {
+      "slate_date": "2026-10-28",
+      "player": "Josiah Thomas",
+      "team": "NMSU",
+      "opp": "JVST",
+      "class": "absent_one_side",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "deepest_line": 9.5,
+      "espn_date": "20261028",
+      "espn": {
+        "event_id": "401871057",
+        "game_state": "Final",
+        "in_boxscore": false,
+        "box_stats": null,
+        "injury": null,
+        "pbp_mentions": 0
+      },
+      "participation": "absent_from_espn"
+    }
+  ]
+}

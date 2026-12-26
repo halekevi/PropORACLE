@@ -1,0 +1,37 @@
+{
+  "NHL": {
+    "ok": true,
+    "n_compared": 148,
+    "n_mismatch": 1,
+    "mismatch_rate": 0.006756756756756757,
+    "note": null
+  },
+  "NFL": {
+    "ok": true,
+    "n_compared": 18,
+    "n_mismatch": 0,
+    "mismatch_rate": 0.0,
+    "note": null
+  },
+  "TENNIS": {
+    "ok": true,
+    "n_compared": 291,
+    "n_mismatch": 0,
+    "mismatch_rate": 0.0,
+    "note": null
+  },
+  "GOLF": {
+    "ok": false,
+    "n_compared": 0,
+    "n_mismatch": 0,
+    "mismatch_rate": null,
+    "note": "board present but 0 comparable Standard L5 rows (skipped=101); expand prop map / fill board L5"
+  },
+  "SOCCER": {
+    "ok": true,
+    "n_compared": 30,
+    "n_mismatch": 0,
+    "mismatch_rate": 0.0,
+    "note": null
+  }
+}

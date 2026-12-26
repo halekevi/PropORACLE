@@ -1,0 +1,34 @@
+{
+  "sport": "NFL",
+  "board": "H:\\PropORACLE\\outputs\\2026-10-31\\nfl\\step8_nfl_direction_clean.xlsx",
+  "ok": true,
+  "n_5of5": 1,
+  "n_4of5": 0,
+  "n_goblin_5of5": 9,
+  "n_goblin_4of5": 9,
+  "partial_shown": 0,
+  "dropped_thin": 0,
+  "funnel": {
+    "board_date_check": "ok modal=2026-11-01 in_window=100% n=3277",
+    "board_rows": 3277,
+    "l5_source": "game_log",
+    "dropped_demon": 1990,
+    "standard_rows": 599,
+    "goblin_rows": 688,
+    "dropped_no_gamelog_l5": 359,
+    "dropped_longest_combo_fantasy": 222,
+    "dropped_l5_below_4": 12,
+    "dropped_l10_below_gate": 5,
+    "kept_5of5": 1,
+    "goblin_dropped_l5": 559,
+    "goblin_dropped_longest_combo": 95,
+    "goblin_kept_4of5": 9,
+    "goblin_dropped_l10": 16,
+    "goblin_kept_5of5": 9
+  },
+  "gates": {
+    "5of5": "Standard, L5=5, L10 gate (NBA\u22658/10 n\u226510; else \u226580% n\u22657)",
+    "4of5": "Standard, L5\u22654, SAME L10 gate (never L10 5\u20137)",
+    "goblin": "Goblin OVER, L5\u22654, SAME L10 gate"
+  }
+}

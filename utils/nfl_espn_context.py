@@ -196,18 +196,18 @@ def parse_espn_nfl_events(scoreboard: dict) -> list[dict[str, Any]]:
         if not home or not away:
             continue
         venue = comp.get("venue") or {}
-        indoor = bool(venue.get("indoor"))
         addr = venue.get("address") or {}
         wx = comp.get("weather") or {}
-        wind_raw = wx.get("gust") or wx.get("windSpeed") or wx.get("wind")
-        try:
-            wind_espn = float(wind_raw) if wind_raw not in (None, "") else None
-        except (TypeError, ValueError):
-            wind_espn = None
-        try:
-            temp_espn = float(wx.get("temperature")) if wx.get("temperature") not in (None, "") else None
-        except (TypeError, ValueError):
-            temp_espn = None
+        if not isinstance(wx, dict):
+            wx = {}
+        from utils.football_weather import as_bool, num_or_none
+
+        indoor = as_bool(venue.get("indoor")) if "indoor" in venue else None
+        wind_raw = wx.get("windSpeed")
+        if wind_raw in (None, ""):
+            wind_raw = wx.get("wind")
+        if wind_raw in (None, ""):
+            wind_raw = wx.get("gust")
         out.append(
             {
                 "event_id": eid,
@@ -218,9 +218,10 @@ def parse_espn_nfl_events(scoreboard: dict) -> list[dict[str, Any]]:
                 "venue_name": str(venue.get("fullName") or venue.get("name") or ""),
                 "lat": venue.get("latitude") or addr.get("latitude"),
                 "lon": venue.get("longitude") or addr.get("longitude"),
-                "condition": str(wx.get("displayValue") or wx.get("conditionId") or ""),
-                "temp_f_espn": temp_espn,
-                "wind_mph_espn": wind_espn,
+                "condition": str(wx.get("displayValue") or ""),
+                "temp_f_espn": num_or_none(wx.get("temperature")),
+                "wind_mph_espn": num_or_none(wind_raw),
+                "precip_mm_espn": num_or_none(wx.get("precipitation") or wx.get("precip")),
             }
         )
     return out
@@ -361,20 +362,23 @@ def espn_nfl_opp_map_for_dates(dates: list[str]) -> dict[str, str]:
 
 
 def weather_flag(*, indoor: bool, wind_mph: float | None, precip_mm: float | None, condition: str = "") -> str:
-    if indoor:
-        return "dome"
-    cond = str(condition or "").strip().lower()
-    if precip_mm is not None and precip_mm >= 0.5:
-        return "precip"
-    if any(w in cond for w in ("rain", "snow", "storm", "shower")):
-        return "precip"
-    if wind_mph is None:
-        return "unknown"
-    if wind_mph >= WIND_HIGH_MPH:
-        return "high_wind"
-    if wind_mph >= WIND_PASS_MPH:
-        return "wind"
-    return "calm"
+    from utils.football_weather import weather_flag as _flag
+
+    return _flag(indoor=indoor, wind_mph=wind_mph, precip_mm=precip_mm, condition=condition)
+
+
+# Fallback stadium coordinates (home team abbr -> lat, lon). ESPN venue payloads often omit lat/lon,
+# which left wind/temp blank ("unknown"). Added 2026-11-01.
+NFL_STADIUM_COORDS = {
+    "ARI": (33.5276, -112.2626), "ATL": (33.7554, -84.4009), "BAL": (39.2780, -76.6227), "BUF": (42.7738, -78.7870),
+    "CAR": (35.2258, -80.8528), "CHI": (41.8623, -87.6167), "CIN": (39.0955, -84.5161), "CLE": (41.5061, -81.6995),
+    "DAL": (32.7473, -97.0945), "DEN": (39.7439, -105.0201), "DET": (42.3400, -83.0456), "GB": (44.5013, -88.0622),
+    "HOU": (29.6847, -95.4107), "IND": (39.7601, -86.1639), "JAX": (30.3239, -81.6373), "KC": (39.0489, -94.4839),
+    "LV": (36.0909, -115.1833), "LAC": (33.9535, -118.3390), "LAR": (33.9535, -118.3390), "MIA": (25.9580, -80.2389),
+    "MIN": (44.9738, -93.2577), "NE": (42.0909, -71.2643), "NO": (29.9511, -90.0812), "NYG": (40.8135, -74.0745),
+    "NYJ": (40.8135, -74.0745), "PHI": (39.9008, -75.1675), "PIT": (40.4468, -80.0158), "SF": (37.4032, -121.9696),
+    "SEA": (47.5952, -122.3316), "TB": (27.9759, -82.5033), "TEN": (36.1665, -86.7713), "WSH": (38.9076, -76.8645),
+}
 
 
 def _open_meteo_hour(lat: float, lon: float, kickoff_iso: str) -> dict[str, float | None]:
@@ -421,36 +425,29 @@ def _open_meteo_hour(lat: float, lon: float, kickoff_iso: str) -> dict[str, floa
 
 
 def attach_weather_details(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Fill wind/temp from Open-Meteo when the stadium is outdoor."""
+    """ESPN weather when it has wind or precip; Open-Meteo otherwise. Domes skip the call."""
+    from utils.football_weather import resolve_weather
+
     out = []
     for ev in events:
         rec = dict(ev)
-        indoor = bool(rec.get("indoor"))
-        wind = rec.get("wind_mph_espn")
-        temp = rec.get("temp_f_espn")
-        precip = None
-        if not indoor:
+        if not rec.get("indoor"):
             try:
                 lat = float(rec.get("lat"))
                 lon = float(rec.get("lon"))
             except (TypeError, ValueError):
                 lat = lon = None
-            if lat is not None and lon is not None and rec.get("kickoff"):
-                om = _open_meteo_hour(lat, lon, str(rec["kickoff"]))
-                wind = om.get("wind_mph") if om.get("wind_mph") is not None else wind
-                temp = om.get("temp_f") if om.get("temp_f") is not None else temp
-                precip = om.get("precip_mm")
-                time.sleep(0.05)
-        rec["wind_mph"] = wind
-        rec["temp_f"] = temp
-        rec["precip_mm"] = precip
-        rec["weather_flag"] = weather_flag(
-            indoor=indoor,
-            wind_mph=float(wind) if wind is not None else None,
-            precip_mm=float(precip) if precip is not None else None,
-            condition=str(rec.get("condition") or ""),
-        )
-        out.append(rec)
+            if lat is None or lon is None:
+                coords = NFL_STADIUM_COORDS.get(canon_nfl_abbr(rec.get("home")))
+                if coords:
+                    lat, lon = coords
+            if lat is not None and lon is not None:
+                rec["lat"] = lat
+                rec["lon"] = lon
+        resolved = resolve_weather(rec, open_meteo=_open_meteo_hour)
+        if resolved.get("called_open_meteo"):
+            time.sleep(0.05)
+        out.append(resolved)
     return out
 
 

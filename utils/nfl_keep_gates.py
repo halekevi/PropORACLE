@@ -105,7 +105,9 @@ NFL_KEEP_GATE_REAL_FACE_DATES = ("2026-09-20", "2026-09-21", "2026-09-24")
 # rushing_yards) plus passing_yards and rush_attempts.
 # Remaining pass-side stays blocked via NFL_GOBLIN_OVER_KEEP_PASS_LATER.
 # Audit the original four with ``nfl_goblin_wave1_flip_go`` — do NOT use overall Goblin HR.
-NFL_GOBLIN_TICKETS_ENABLED = True
+# 2026-10-30: OFF after zero-fill audit dragged blended Goblin ~79% → ~63%.
+# Sunday boards are freeze/observe-only until a family cell clears a real ladder.
+NFL_GOBLIN_TICKETS_ENABLED = False
 
 # Binary Week-3 Goblin flag flip (wave-1 chips only):
 #   GO  = every prop in NFL_GOBLIN_OVER_KEEP_FLIP has unique-game Goblin OVER
@@ -226,6 +228,18 @@ NFL_STD_UNDER_SKIP_L5_EQ5 = frozenset(
         "receptions",
     }
 )
+
+# Locked on fixed-file scan (choose W1–5 / holdout W6–8).
+# Promote only after pooled W9–W11 clears promotion_rule in
+# Sports/NFL/data/nfl_prop_filter_locks.json (≥3pp vs gate, n≥30 filtered;
+# dropped-leg HR clearly worse than kept; if n<30 at W11 extend to W12).
+# Never turn on from W6–8 alone; never judge week-by-week.
+# Does NOT change ticket eligibility until NFL_TIGHT_FILTERS_LIVE flips.
+NFL_TIGHT_FILTERS_LIVE = False
+NFL_STD_UNDER_TIGHT_L10_MIN: dict[str, int] = {
+    "receiving_yards": 9,  # was L10>=8 live keep; +1 pending W9–W11
+    "receptions": 9,
+}
 
 # Watch-only (not ticket-eligible). Documented for Week 3+ revisit.
 NFL_STD_UNDER_WATCH = frozenset(
@@ -670,6 +684,32 @@ def nfl_std_under_skips_l5_eq5(r: dict[str, Any]) -> bool:
         and _side(r) == "UNDER"
         and _prop(r) in NFL_STD_UNDER_SKIP_L5_EQ5
     )
+
+
+def nfl_std_under_tight_l10_min(r: dict[str, Any]) -> int | None:
+    """Pending W9+ L10 floor for locked Standard UNDER chips, else None."""
+    if _pick(r) != "Standard" or _side(r) != "UNDER":
+        return None
+    return NFL_STD_UNDER_TIGHT_L10_MIN.get(_prop(r))
+
+
+def nfl_std_under_tight_filter_ok(r: dict[str, Any], l10_hits: float | None = None) -> bool:
+    """Observe / pending path for locked L10 tighteners.
+
+    When ``NFL_TIGHT_FILTERS_LIVE`` is False this is documentation-only for
+    ledgers and scans — ticket gates still use L10>=8. When True, callers may
+    require this in addition to the live keep.
+    """
+    need = nfl_std_under_tight_l10_min(r)
+    if need is None:
+        return True
+    if l10_hits is None:
+        raw = r.get("l10_hits", r.get("L10 Hits", r.get("l10_over", r.get("l10_under"))))
+        try:
+            l10_hits = float(raw)
+        except (TypeError, ValueError):
+            return False
+    return float(l10_hits) >= need - 1e-9
 
 
 def nfl_goblin_ticket_eligible(r: dict[str, Any]) -> bool:

@@ -187,6 +187,17 @@ if (Test-Path -LiteralPath $goblin70) {
         Write-Host "[5AM DAILY] WARN: Goblin-70 dual card exit $g70Exit" -ForegroundColor Yellow
     }
 }
+$bookLines = Join-Path $Root "scripts\run_book_line_capture.ps1"
+if (Test-Path -LiteralPath $bookLines) {
+    Write-Host "[5AM DAILY] Book line capture (FD/DK/UD, non-blocking)..." -ForegroundColor Cyan
+    try {
+        & pwsh -NoProfile -File $bookLines -Date $Today -Root $Root -Window "5AM"
+        Write-Host "[5AM DAILY] Book line capture exit $LASTEXITCODE" -ForegroundColor DarkGray
+    } catch {
+        Write-Host "[5AM DAILY] WARN: book line capture failed (non-blocking): $($_.Exception.Message)" -ForegroundColor Yellow
+    }
+}
+
 $livePayScript = Join-Path $Root "scripts\run_live_payout_capture.ps1"
 $dualTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
 if (Test-Path -LiteralPath $livePayScript) {

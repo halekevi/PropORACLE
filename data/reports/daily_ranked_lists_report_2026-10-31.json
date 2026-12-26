@@ -1,0 +1,193 @@
+{
+  "pulled_at": "2026-10-31T18:12:20Z",
+  "slate": "2026-10-31",
+  "now_et": "2026-10-31T14:11:46.172932-04:00",
+  "nba_standard_model": {
+    "source": "calibrated logistic (nba_standard_logistic.pkl): base_rate(category\u00d7side), k5, k10, line-vs-avg gap, z-score, minutes flags",
+    "auc_test": 0.5359,
+    "meta": "H:\\PropORACLE\\models\\nba_standard_logistic_meta.json"
+  },
+  "cfb_score_formula": "0.35*L10_hr + 0.30*(L5/5) + 0.20*cushion + 0.15*matchup",
+  "missing_hit_counts_explain": "missing_hit_counts = board rows where line_hits_over_5 / under_5 / over_10 / under_10 are NaN (no attached L5/L10 on the step file). For CFB we now recompute from stat_g1..g10 instead; rows with no contiguous g-values are dropped as thin_no_stat_g (e.g. Atkinson ORST \u2014 all NaN). Previously those NaN board counts were counted here.",
+  "cfb_g_vs_board_mismatches": 0,
+  "espn_vs_board_l5_diffs": 7,
+  "counts": {
+    "nba_ranked_5of5": 16,
+    "nba_ranked_4of5": 47,
+    "cfb_ranked_5of5": 9,
+    "cfb_ranked_4of5": 24,
+    "nba_goblin_5of5_uncapped": 100,
+    "nba_goblin_5of5_capped": 14,
+    "nba_goblin_4of5": 215,
+    "cfb_goblin_5of5_uncapped": 37,
+    "cfb_goblin_5of5_capped": 25,
+    "cfb_goblin_4of5": 74
+  },
+  "drops": {
+    "nba_standard": {
+      "thin_l10_lt10": 120,
+      "l10_gate_fail": 896,
+      "unmapped_prop": 9,
+      "excluded_prop": 87,
+      "l5_lt4": 25
+    },
+    "cfb_standard": {
+      "tip_buffer": 208,
+      "not_target_pick": 5370,
+      "excluded_prop": 311,
+      "l10_gate_fail": 568,
+      "thin_l10_lt7": 66,
+      "l5_lt4": 14,
+      "missing_hit_counts_board_nan": 88,
+      "thin_no_stat_g_lt5": 88,
+      "cfb_line_vs_avg_error": 6
+    },
+    "nba_goblin": {
+      "l10_gate_fail": 891,
+      "thin_l10_lt10": 247,
+      "l5_lt4": 50,
+      "unmapped_prop": 6,
+      "not_target_pick": 2424
+    },
+    "cfb_goblin": {
+      "not_target_pick": 4761,
+      "tip_buffer": 478,
+      "excluded_prop": 5,
+      "missing_hit_counts_board_nan": 212,
+      "thin_no_stat_g_lt5": 212,
+      "l10_gate_fail": 491,
+      "cfb_line_vs_avg_error": 142,
+      "thin_l10_lt7": 152,
+      "l5_lt4": 13
+    }
+  },
+  "spot_checks": {
+    "bo_jackson_rush_89_5": [
+      {
+        "side": "UNDER",
+        "l10": "9/10",
+        "l5": "5/5",
+        "score": 0.9166,
+        "list": "pool"
+      },
+      {
+        "side": "UNDER",
+        "l10": "9/10",
+        "l5": "5/5",
+        "score": 0.9166,
+        "list": "pool"
+      },
+      {
+        "side": "UNDER",
+        "l10": "9/10",
+        "l5": "5/5",
+        "score": 0.9166,
+        "list": "pool"
+      }
+    ],
+    "rappleyea_rec_38_5": [
+      {
+        "side": "UNDER",
+        "l10": "9/10",
+        "l5": "5/5",
+        "score": 0.7908,
+        "list": "pool"
+      },
+      {
+        "side": "UNDER",
+        "l10": "9/10",
+        "l5": "5/5",
+        "score": 0.7908,
+        "list": "pool"
+      },
+      {
+        "side": "UNDER",
+        "l10": "9/10",
+        "l5": "5/5",
+        "score": 0.7908,
+        "list": "pool"
+      }
+    ],
+    "atkinson_drops": [
+      "thin_no_stat_g n=0 prop=Pass+Rush Yds line=315.5",
+      "thin_no_stat_g n=0 prop=Pass Yards line=312.5",
+      "thin_no_stat_g n=0 prop=Pass Attempts line=35.0",
+      "thin_no_stat_g n=0 prop=Pass Completions line=23.5",
+      "thin_no_stat_g n=0 prop=Rush Attempts line=4.5",
+      "thin_no_stat_g n=0 prop=Rush Yards line=3.5",
+      "thin_no_stat_g n=0 prop=Pass TDs line=2.5",
+      "thin_no_stat_g n=0 prop=INT line=0.5",
+      "thin_no_stat_g n=0 prop=Pass Yards line=299.5",
+      "thin_no_stat_g n=0 prop=Pass Yards line=249.5",
+      "thin_no_stat_g n=0 prop=Pass Yards line=224.5",
+      "thin_no_stat_g n=0 prop=Pass Attempts line=33.5",
+      "thin_no_stat_g n=0 prop=Pass Attempts line=31.5",
+      "thin_no_stat_g n=0 prop=Pass TDs line=1.5"
+    ],
+    "wisner_drops": [
+      "thin_l10_lt7 n=5 prop=Rush+Rec Yds line=93.5 vals=[119.0, 39.0, 106.0, 53.0, 38.0]",
+      "thin_l10_lt7 n=5 prop=Rush Yards line=67.5 vals=[63.0, 20.0, 46.0, 41.0, 34.0]",
+      "thin_l10_lt7 n=5 prop=Receiving Yards line=18.5 vals=[56.0, 19.0, 60.0, 12.0, 4.0]",
+      "thin_no_stat_g n=0 prop=Rush Attempts line=15.5",
+      "thin_l10_lt7 n=5 prop=Rush Yards line=60.5 vals=[63.0, 20.0, 46.0, 41.0, 34.0]",
+      "thin_l10_lt7 n=5 prop=Rush Yards line=49.5 vals=[63.0, 20.0, 46.0, 41.0, 34.0]",
+      "thin_l10_lt7 n=5 prop=Rush Yards line=39.5 vals=[63.0, 20.0, 46.0, 41.0, 34.0]",
+      "thin_l10_lt7 n=5 prop=Receiving Yards line=14.5 vals=[56.0, 19.0, 60.0, 12.0, 4.0]",
+      "thin_no_stat_g n=0 prop=Rush Attempts line=13.5",
+      "thin_l10_lt7 n=5 prop=Receiving Yards line=9.5 vals=[56.0, 19.0, 60.0, 12.0, 4.0]",
+      "thin_l10_lt7 n=5 prop=Receptions line=2.5 vals=[4.0, 2.0, 2.0, 1.0, 3.0]",
+      "thin_l10_lt7 n=5 prop=Receptions line=1.5 vals=[4.0, 2.0, 2.0, 1.0, 3.0]",
+      "thin_no_stat_g n=0 prop=Anytime TDs line=0.5"
+    ],
+    "named_drop_keys": {
+      "Quintrevion Wisner": [
+        "thin_l10_lt7 n=5 prop=Rush+Rec Yds line=93.5 vals=[119.0, 39.0, 106.0, 53.0, 38.0]",
+        "thin_l10_lt7 n=5 prop=Rush Yards line=67.5 vals=[63.0, 20.0, 46.0, 41.0, 34.0]",
+        "thin_l10_lt7 n=5 prop=Receiving Yards line=18.5 vals=[56.0, 19.0, 60.0, 12.0, 4.0]",
+        "thin_no_stat_g n=0 prop=Rush Attempts line=15.5",
+        "thin_l10_lt7 n=5 prop=Rush Yards line=60.5 vals=[63.0, 20.0, 46.0, 41.0, 34.0]",
+        "thin_l10_lt7 n=5 prop=Rush Yards line=49.5 vals=[63.0, 20.0, 46.0, 41.0, 34.0]",
+        "thin_l10_lt7 n=5 prop=Rush Yards line=39.5 vals=[63.0, 20.0, 46.0, 41.0, 34.0]",
+        "thin_l10_lt7 n=5 prop=Receiving Yards line=14.5 vals=[56.0, 19.0, 60.0, 12.0, 4.0]"
+      ],
+      "Braden Atkinson": [
+        "thin_no_stat_g n=0 prop=Pass+Rush Yds line=315.5",
+        "thin_no_stat_g n=0 prop=Pass Yards line=312.5",
+        "thin_no_stat_g n=0 prop=Pass Attempts line=35.0",
+        "thin_no_stat_g n=0 prop=Pass Completions line=23.5",
+        "thin_no_stat_g n=0 prop=Rush Attempts line=4.5",
+        "thin_no_stat_g n=0 prop=Rush Yards line=3.5",
+        "thin_no_stat_g n=0 prop=Pass TDs line=2.5",
+        "thin_no_stat_g n=0 prop=INT line=0.5"
+      ],
+      "Bo Jackson": [
+        "thin_no_stat_g n=0 prop=Rush Attempts line=19.5",
+        "thin_no_stat_g n=0 prop=Anytime TDs line=0.5"
+      ]
+    }
+  },
+  "goblin_history": {
+    "discover_pooled": {
+      "hits": 1907,
+      "n": 2611,
+      "rate": 0.7304,
+      "wilson": [
+        0.713,
+        0.747
+      ]
+    },
+    "night_bootstrap": {
+      "gate": "NBA Goblin OVER L10>=8 (graded_props night bootstrap)",
+      "pooled_hits": 4625,
+      "pooled_n": 6456,
+      "pooled_rate": 0.7163878562577447,
+      "nights": 28,
+      "boot_95": [
+        0.6921626899967573,
+        0.7412481863119978
+      ],
+      "note": "Pooled Wilson understates uncertainty; night bootstrap resamples nights. Even the boot low end is only a few points above ~68% Goblin break-even."
+    }
+  },
+  "tickets": "NOT STARTED \u2014 awaiting Claude review"
+}

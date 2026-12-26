@@ -1,0 +1,12 @@
+{
+  "sport": "MLB",
+  "source": "H:\\PropORACLE\\data\\cache\\proporacle_ref.db::mlb_gamelog",
+  "unit": "game (hitter/pitcher separate via player_type)",
+  "note": "Off-season now; build+test; run when returns. Pitcher props = starts only later.",
+  "pulled_at": "2026-10-31T19:39:42Z",
+  "date_min": "2025-03-19",
+  "date_max": "2026-10-19",
+  "n_hitter": 45860,
+  "output_parquet": "H:\\PropORACLE\\data\\game_logs\\mlb_player_games.parquet",
+  "n_rows": 58302
+}

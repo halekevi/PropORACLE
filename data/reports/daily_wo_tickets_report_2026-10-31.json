@@ -1,0 +1,384 @@
+{
+  "built_at_et": "2026-10-31T19:13:15.799540-04:00",
+  "tip_buffer_min": 30,
+  "rule_1b": "checks are labels not blockers",
+  "books": [
+    {
+      "sport": "MIXED",
+      "book": "Standard",
+      "filter": {
+        "dropped_tip": 0,
+        "before": 4,
+        "after": 4,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00",
+        "botd": true
+      },
+      "pool_after_filter": 4,
+      "pairs": 2,
+      "tickets": [
+        "mixed_standard_pair_01",
+        "mixed_standard_combo3_01"
+      ],
+      "why_short": [
+        "no 4-leg tickets (need \u22652 pair(s); pool=4, pairs=2)",
+        "no 5-leg tickets (need \u22652 pair(s) + unused single; pool=4, pairs=2)",
+        "no 6-leg tickets (need \u22653 pair(s); pool=4, pairs=2)"
+      ],
+      "n_size_2": 1,
+      "n_size_4": 0,
+      "n_size_6": 0,
+      "n_size_3": 1,
+      "n_size_5": 0
+    },
+    {
+      "sport": "NBA",
+      "book": "Standard",
+      "filter": {
+        "dropped_tip": 35,
+        "before": 47,
+        "after": 12,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00"
+      },
+      "pool_after_filter": 12,
+      "pairs": 6,
+      "tickets": [
+        "nba_standard_pair_01",
+        "nba_standard_pair_02",
+        "nba_standard_pair_03",
+        "nba_standard_pair_04",
+        "nba_standard_combo4_01",
+        "nba_standard_combo4_02",
+        "nba_standard_combo6_01",
+        "nba_standard_combo3_01",
+        "nba_standard_combo3_02",
+        "nba_standard_combo3_03",
+        "nba_standard_combo5_01",
+        "nba_standard_combo5_02"
+      ],
+      "why_short": [],
+      "n_size_2": 4,
+      "n_size_4": 2,
+      "n_size_6": 1,
+      "n_size_3": 3,
+      "n_size_5": 2
+    },
+    {
+      "sport": "CFB",
+      "book": "Standard",
+      "filter": {
+        "dropped_tip": 20,
+        "before": 21,
+        "after": 1,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00"
+      },
+      "pool_after_filter": 1,
+      "pairs": 0,
+      "tickets": [],
+      "why_short": [
+        "could not form any valid pairs (need 2+ eligible legs, different games/players)"
+      ]
+    },
+    {
+      "sport": "NHL",
+      "book": "Standard",
+      "filter": {
+        "dropped_tip": 2,
+        "before": 2,
+        "after": 0,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00"
+      },
+      "pool_after_filter": 0,
+      "pairs": 0,
+      "tickets": [],
+      "why_short": [
+        "no rows after tip filter"
+      ]
+    },
+    {
+      "sport": "NFL",
+      "book": "Standard",
+      "filter": {
+        "dropped_tip": 1,
+        "before": 1,
+        "after": 0,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00"
+      },
+      "pool_after_filter": 0,
+      "pairs": 0,
+      "tickets": [],
+      "why_short": [
+        "no rows after tip filter"
+      ]
+    },
+    {
+      "sport": "TENNIS",
+      "book": "Standard",
+      "filter": {
+        "dropped_tip": 17,
+        "before": 17,
+        "after": 0,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00"
+      },
+      "pool_after_filter": 0,
+      "pairs": 0,
+      "tickets": [],
+      "why_short": [
+        "no rows after tip filter"
+      ]
+    },
+    {
+      "sport": "SOCCER",
+      "book": "Standard",
+      "filter": {
+        "dropped_tip": 0,
+        "before": 0,
+        "after": 0,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00"
+      },
+      "pool_after_filter": 0,
+      "pairs": 0,
+      "tickets": [],
+      "why_short": [
+        "no rows after tip filter"
+      ]
+    },
+    {
+      "sport": "GOLF",
+      "book": "Standard",
+      "filter": {
+        "dropped_tip": 3,
+        "before": 3,
+        "after": 0,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00"
+      },
+      "pool_after_filter": 0,
+      "pairs": 0,
+      "tickets": [],
+      "why_short": [
+        "no rows after tip filter"
+      ]
+    },
+    {
+      "sport": "NBA",
+      "book": "Goblin",
+      "filter": {
+        "dropped_tip": 72,
+        "before": 229,
+        "after": 157,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00"
+      },
+      "pool_after_filter": 38,
+      "pairs": 18,
+      "tickets": [
+        "nba_goblin_pair_01",
+        "nba_goblin_pair_02",
+        "nba_goblin_pair_03",
+        "nba_goblin_pair_04",
+        "nba_goblin_pair_05",
+        "nba_goblin_pair_06",
+        "nba_goblin_pair_07",
+        "nba_goblin_pair_08",
+        "nba_goblin_pair_09",
+        "nba_goblin_pair_10",
+        "nba_goblin_pair_11",
+        "nba_goblin_pair_12",
+        "nba_goblin_pair_13",
+        "nba_goblin_pair_14",
+        "nba_goblin_pair_15",
+        "nba_goblin_pair_16",
+        "nba_goblin_pair_17",
+        "nba_goblin_pair_18",
+        "nba_goblin_combo4_01",
+        "nba_goblin_combo4_02",
+        "nba_goblin_combo4_03",
+        "nba_goblin_combo4_04",
+        "nba_goblin_combo4_05",
+        "nba_goblin_combo4_06",
+        "nba_goblin_combo4_07",
+        "nba_goblin_combo4_08",
+        "nba_goblin_combo4_09",
+        "nba_goblin_combo6_01",
+        "nba_goblin_combo6_02",
+        "nba_goblin_combo6_03",
+        "nba_goblin_combo6_04",
+        "nba_goblin_combo6_05",
+        "nba_goblin_combo6_06",
+        "nba_goblin_combo3_01",
+        "nba_goblin_combo3_02",
+        "nba_goblin_combo3_03",
+        "nba_goblin_combo3_04",
+        "nba_goblin_combo3_05",
+        "nba_goblin_combo3_06",
+        "nba_goblin_combo3_07",
+        "nba_goblin_combo3_08",
+        "nba_goblin_combo3_09",
+        "nba_goblin_combo3_10",
+        "nba_goblin_combo3_11",
+        "nba_goblin_combo3_12",
+        "nba_goblin_combo5_01",
+        "nba_goblin_combo5_02",
+        "nba_goblin_combo5_03",
+        "nba_goblin_combo5_04",
+        "nba_goblin_combo5_05",
+        "nba_goblin_combo5_06",
+        "nba_goblin_combo5_07"
+      ],
+      "why_short": [],
+      "n_size_2": 18,
+      "n_size_4": 9,
+      "n_size_6": 6,
+      "n_size_3": 12,
+      "n_size_5": 7
+    },
+    {
+      "sport": "CFB",
+      "book": "Goblin",
+      "filter": {
+        "dropped_tip": 186,
+        "before": 225,
+        "after": 39,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00"
+      },
+      "pool_after_filter": 30,
+      "pairs": 14,
+      "tickets": [
+        "cfb_goblin_pair_01",
+        "cfb_goblin_pair_02",
+        "cfb_goblin_pair_03",
+        "cfb_goblin_pair_04",
+        "cfb_goblin_pair_05",
+        "cfb_goblin_pair_06",
+        "cfb_goblin_pair_07",
+        "cfb_goblin_pair_08",
+        "cfb_goblin_pair_09",
+        "cfb_goblin_pair_10",
+        "cfb_goblin_pair_11",
+        "cfb_goblin_pair_12",
+        "cfb_goblin_pair_13",
+        "cfb_goblin_pair_14",
+        "cfb_goblin_combo4_01",
+        "cfb_goblin_combo4_02",
+        "cfb_goblin_combo4_03",
+        "cfb_goblin_combo4_04",
+        "cfb_goblin_combo4_05",
+        "cfb_goblin_combo4_06",
+        "cfb_goblin_combo4_07",
+        "cfb_goblin_combo6_01",
+        "cfb_goblin_combo6_02",
+        "cfb_goblin_combo6_03",
+        "cfb_goblin_combo6_04",
+        "cfb_goblin_combo3_01",
+        "cfb_goblin_combo3_02",
+        "cfb_goblin_combo3_03",
+        "cfb_goblin_combo3_04",
+        "cfb_goblin_combo3_05",
+        "cfb_goblin_combo3_06",
+        "cfb_goblin_combo3_07",
+        "cfb_goblin_combo3_08",
+        "cfb_goblin_combo3_09",
+        "cfb_goblin_combo5_01",
+        "cfb_goblin_combo5_02",
+        "cfb_goblin_combo5_03",
+        "cfb_goblin_combo5_04",
+        "cfb_goblin_combo5_05"
+      ],
+      "why_short": [],
+      "n_size_2": 14,
+      "n_size_4": 7,
+      "n_size_6": 4,
+      "n_size_3": 9,
+      "n_size_5": 5
+    },
+    {
+      "sport": "NHL",
+      "book": "Goblin",
+      "filter": {
+        "dropped_tip": 26,
+        "before": 32,
+        "after": 6,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00"
+      },
+      "pool_after_filter": 6,
+      "pairs": 3,
+      "tickets": [
+        "nhl_goblin_pair_01",
+        "nhl_goblin_pair_02",
+        "nhl_goblin_pair_03",
+        "nhl_goblin_combo4_01",
+        "nhl_goblin_combo3_01",
+        "nhl_goblin_combo3_02",
+        "nhl_goblin_combo5_01"
+      ],
+      "why_short": [
+        "no 6-leg tickets (need \u22653 pair(s); pool=6, pairs=3)"
+      ],
+      "n_size_2": 3,
+      "n_size_4": 1,
+      "n_size_6": 0,
+      "n_size_3": 2,
+      "n_size_5": 1
+    },
+    {
+      "sport": "TENNIS",
+      "book": "Goblin",
+      "filter": {
+        "dropped_tip": 15,
+        "before": 15,
+        "after": 0,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00"
+      },
+      "pool_after_filter": 0,
+      "pairs": 0,
+      "tickets": [],
+      "why_short": [
+        "no rows after tip filter"
+      ]
+    },
+    {
+      "sport": "SOCCER",
+      "book": "Goblin",
+      "filter": {
+        "dropped_tip": 0,
+        "before": 0,
+        "after": 0,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00"
+      },
+      "pool_after_filter": 0,
+      "pairs": 0,
+      "tickets": [],
+      "why_short": [
+        "no rows after tip filter"
+      ]
+    },
+    {
+      "sport": "GOLF",
+      "book": "Goblin",
+      "filter": {
+        "dropped_tip": 0,
+        "before": 0,
+        "after": 0,
+        "buffer_min": 30,
+        "now_et": "2026-10-31T19:13:15.799540-04:00"
+      },
+      "pool_after_filter": 0,
+      "pairs": 0,
+      "tickets": [],
+      "why_short": [
+        "no rows after tip filter"
+      ]
+    }
+  ]
+}

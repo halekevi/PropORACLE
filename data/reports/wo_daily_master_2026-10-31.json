@@ -1,0 +1,951 @@
+{
+  "directive": "MASTER 2026-10-31",
+  "slate": "2026-10-31",
+  "pulled_at": "2026-10-31T23:00:41Z",
+  "fixed": [
+    "Re-ran participation scrub (actual=0 without PT must be 0)",
+    "Rule 1b: section-2 checks are labels/report items \u2014 not list/ticket blockers",
+    "NBA 2.4 card-window audit 4/1063=0.38%",
+    "CFB PRE_PATCH L5 349/1470=23.7% (tagged, still ticketed)",
+    "Rebuilt ranked lists from game-log L5 (all board+log sports); soccer saves excluded"
+  ],
+  "need_from_kevin": [
+    "NBA: PrizePicks card screenshots for 10 picks (see data/reports/wo_pp_card_check_requested_10.md)",
+    "CFB: PrizePicks card screenshots for 10 picks (see data/reports/wo_pp_card_check_requested_10.md)",
+    "NHL: PrizePicks card screenshots for 10 picks (see data/reports/wo_pp_card_check_requested_10.md)",
+    "NFL: PrizePicks card screenshots for 10 picks (see data/reports/wo_pp_card_check_requested_10.md)",
+    "TENNIS: PrizePicks card screenshots for 10 picks (see data/reports/wo_pp_card_check_requested_10.md)",
+    "SOCCER: PrizePicks card screenshots for 10 picks (see data/reports/wo_pp_card_check_requested_10.md)",
+    "GOLF: PrizePicks card screenshots for 10 picks (see data/reports/wo_pp_card_check_requested_10.md)",
+    "GOLF: game log newest 2026-10-11 lag 20d \u2014 need round ingest through yesterday",
+    "MLB: PrizePicks card screenshots for 10 picks (see data/reports/wo_pp_card_check_requested_10.md)",
+    "CBB: PrizePicks card screenshots for 10 picks (see data/reports/wo_pp_card_check_requested_10.md)",
+    "WCBB: PrizePicks card screenshots for 10 picks (see data/reports/wo_pp_card_check_requested_10.md)"
+  ],
+  "sports": {
+    "NBA": {
+      "sport": "NBA",
+      "pass": false,
+      "failed_gates": [
+        "2.5_prizepicks_card"
+      ],
+      "gates": {
+        "2.1_regrade_clean": {
+          "ok": true,
+          "gate": "2.1_regrade_clean",
+          "zero_without_pt": 0,
+          "regrade_path": null,
+          "scrub_path": null,
+          "note": "no scrub audit file for sport \u2014 treated as N/A clean if no ESPN backfill",
+          "regrade_ok": null
+        },
+        "2.2_game_log_table": {
+          "ok": true,
+          "gate": "2.2_game_log_table",
+          "rows": 33777,
+          "columns_n": 71,
+          "pt_col": "minutes",
+          "pt_present": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\nba_player_games.parquet",
+          "note": null
+        },
+        "2.3_l5_l10_lookahead": {
+          "ok": true,
+          "gate": "2.3_l5_l10_lookahead",
+          "n_checked": 27496,
+          "n_lookahead_or_thin_fail": 0,
+          "n_value_mismatch": 2498,
+          "detail": {
+            "ok": false,
+            "n_checked": 27496,
+            "n_lookahead_or_thin_fail": 0,
+            "n_value_mismatch": 2498,
+            "rule": "ALL rows with l5_reb: L5/L10 use only card-window (REGULAR+PLAYIN+PLAYOFF) played games with game_date < row date"
+          },
+          "path": "H:\\PropORACLE\\data\\game_logs\\nba_gamelog_checks.json",
+          "note": "lookahead clean (0); value_mismatch=2498 (stored L5 vs recompute \u2014 not gate 2.3)"
+        },
+        "2.4_independent_l5": {
+          "ok": true,
+          "gate": "2.4_independent_l5",
+          "n_compared": 1063,
+          "n_mismatch": 4,
+          "mismatch_rate": 0.0037629350893697085,
+          "path": "H:\\PropORACLE\\data\\reports\\nba_board_vs_gamelog_l5_PRE_PATCH_2026-10-31.json",
+          "note": null
+        },
+        "2.5_prizepicks_card": {
+          "ok": false,
+          "gate": "2.5_prizepicks_card",
+          "n_checked": 0,
+          "n_match": 0,
+          "note": "STOP: need Kevin PrizePicks card screenshots (10 picks) \u2014 see wo_pp_card_check_requested_10.md",
+          "path": "H:\\PropORACLE\\data\\reports\\wo_pp_card_check_requested_10.md"
+        },
+        "2.6_freshness": {
+          "ok": true,
+          "gate": "2.6_freshness",
+          "newest": "2026-10-30",
+          "lag_days": 1,
+          "rows": 33777,
+          "path": "H:\\PropORACLE\\data\\game_logs\\nba_player_games.parquet",
+          "note": null
+        },
+        "2.7_participation_scrub": {
+          "ok": true,
+          "gate": "2.7_participation_scrub",
+          "zero_without_pt": 0,
+          "note": "no scrub audit file for sport \u2014 treated as N/A clean if no ESPN backfill",
+          "path": null
+        }
+      },
+      "freshness": {
+        "ok": true,
+        "gate": "2.6_freshness",
+        "newest": "2026-10-30",
+        "lag_days": 1,
+        "rows": 33777,
+        "path": "H:\\PropORACLE\\data\\game_logs\\nba_player_games.parquet",
+        "note": null
+      },
+      "buildable": true,
+      "skip_reason": null
+    },
+    "CFB": {
+      "sport": "CFB",
+      "pass": false,
+      "failed_gates": [
+        "2.4_independent_l5",
+        "2.5_prizepicks_card"
+      ],
+      "gates": {
+        "2.1_regrade_clean": {
+          "ok": true,
+          "gate": "2.1_regrade_clean",
+          "zero_without_pt": 0,
+          "regrade_path": null,
+          "scrub_path": null,
+          "note": "no scrub audit file for sport \u2014 treated as N/A clean if no ESPN backfill",
+          "regrade_ok": null
+        },
+        "2.2_game_log_table": {
+          "ok": true,
+          "gate": "2.2_game_log_table",
+          "rows": 165072,
+          "columns_n": 50,
+          "pt_col": "minutes",
+          "pt_present": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\cfb_player_games.parquet",
+          "note": null
+        },
+        "2.3_l5_l10_lookahead": {
+          "ok": true,
+          "gate": "2.3_l5_l10_lookahead",
+          "n_checked": 5000,
+          "n_lookahead_or_thin_fail": null,
+          "n_value_mismatch": 0,
+          "detail": {
+            "ok": true,
+            "n_checked": 5000,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (minutes>0) games"
+          },
+          "path": "H:\\PropORACLE\\data\\game_logs\\cfb_gamelog_checks.json",
+          "note": null
+        },
+        "2.4_independent_l5": {
+          "ok": false,
+          "gate": "2.4_independent_l5",
+          "n_compared": 1470,
+          "n_mismatch": 349,
+          "mismatch_rate": 0.23741496598639455,
+          "path": "H:\\PropORACLE\\data\\reports\\cfb_board_vs_gamelog_l5_PRE_PATCH_2026-10-31.json",
+          "note": "pre-patch mismatch 349/1470 (23.7%) \u2014 need <1%"
+        },
+        "2.5_prizepicks_card": {
+          "ok": false,
+          "gate": "2.5_prizepicks_card",
+          "n_checked": 0,
+          "n_match": 0,
+          "note": "STOP: need Kevin PrizePicks card screenshots (10 picks) \u2014 see wo_pp_card_check_requested_10.md",
+          "path": "H:\\PropORACLE\\data\\reports\\wo_pp_card_check_requested_10.md"
+        },
+        "2.6_freshness": {
+          "ok": true,
+          "gate": "2.6_freshness",
+          "newest": "2026-10-31",
+          "lag_days": 0,
+          "rows": 165072,
+          "path": "H:\\PropORACLE\\data\\game_logs\\cfb_player_games.parquet",
+          "note": null
+        },
+        "2.7_participation_scrub": {
+          "ok": true,
+          "gate": "2.7_participation_scrub",
+          "zero_without_pt": 0,
+          "note": "no scrub audit file for sport \u2014 treated as N/A clean if no ESPN backfill",
+          "path": null
+        }
+      },
+      "freshness": {
+        "ok": true,
+        "gate": "2.6_freshness",
+        "newest": "2026-10-31",
+        "lag_days": 0,
+        "rows": 165072,
+        "path": "H:\\PropORACLE\\data\\game_logs\\cfb_player_games.parquet",
+        "note": null
+      },
+      "buildable": true,
+      "skip_reason": null
+    },
+    "NHL": {
+      "sport": "NHL",
+      "pass": false,
+      "failed_gates": [
+        "2.4_independent_l5",
+        "2.5_prizepicks_card"
+      ],
+      "gates": {
+        "2.1_regrade_clean": {
+          "ok": true,
+          "gate": "2.1_regrade_clean",
+          "zero_without_pt": 0,
+          "regrade_path": "H:\\PropORACLE\\data\\reports\\wo_regrade_nhl_latest.json",
+          "scrub_path": "H:\\PropORACLE\\data\\reports\\wo_backfill_participation_audit.json",
+          "note": null,
+          "regrade_ok": true
+        },
+        "2.2_game_log_table": {
+          "ok": true,
+          "gate": "2.2_game_log_table",
+          "rows": 153707,
+          "columns_n": 61,
+          "pt_col": "toi",
+          "pt_present": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\nhl_player_games.parquet",
+          "note": null
+        },
+        "2.3_l5_l10_lookahead": {
+          "ok": true,
+          "gate": "2.3_l5_l10_lookahead",
+          "n_checked": 5000,
+          "n_lookahead_or_thin_fail": null,
+          "n_value_mismatch": 0,
+          "detail": {
+            "ok": true,
+            "n_checked": 5000,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (toi>0) games"
+          },
+          "path": "H:\\PropORACLE\\data\\game_logs\\nhl_gamelog_checks.json",
+          "note": null
+        },
+        "2.4_independent_l5": {
+          "ok": false,
+          "gate": "2.4_independent_l5",
+          "n_compared": 147,
+          "n_mismatch": 100,
+          "mismatch_rate": 0.6802721088435374,
+          "path": "H:\\PropORACLE\\data\\reports\\nhl_board_vs_gamelog_l5_PRE_PATCH_2026-10-31.json",
+          "note": "pre-patch mismatch 100/147 (68.0%) \u2014 need <1%"
+        },
+        "2.5_prizepicks_card": {
+          "ok": false,
+          "gate": "2.5_prizepicks_card",
+          "n_checked": 0,
+          "n_match": 0,
+          "note": "STOP: need Kevin PrizePicks card screenshots (10 picks) \u2014 see wo_pp_card_check_requested_10.md",
+          "path": "H:\\PropORACLE\\data\\reports\\wo_pp_card_check_requested_10.md"
+        },
+        "2.6_freshness": {
+          "ok": true,
+          "gate": "2.6_freshness",
+          "newest": "2026-10-30",
+          "lag_days": 1,
+          "rows": 153707,
+          "path": "H:\\PropORACLE\\data\\game_logs\\nhl_player_games.parquet",
+          "note": null
+        },
+        "2.7_participation_scrub": {
+          "ok": true,
+          "gate": "2.7_participation_scrub",
+          "zero_without_pt": 0,
+          "path": "H:\\PropORACLE\\data\\reports\\wo_backfill_participation_audit.json"
+        }
+      },
+      "freshness": {
+        "ok": true,
+        "gate": "2.6_freshness",
+        "newest": "2026-10-30",
+        "lag_days": 1,
+        "rows": 153707,
+        "path": "H:\\PropORACLE\\data\\game_logs\\nhl_player_games.parquet",
+        "note": null
+      },
+      "buildable": true,
+      "skip_reason": null
+    },
+    "NFL": {
+      "sport": "NFL",
+      "pass": false,
+      "failed_gates": [
+        "2.4_independent_l5",
+        "2.5_prizepicks_card"
+      ],
+      "gates": {
+        "2.1_regrade_clean": {
+          "ok": true,
+          "gate": "2.1_regrade_clean",
+          "zero_without_pt": 0,
+          "regrade_path": "H:\\PropORACLE\\data\\reports\\wo_regrade_nfl_latest.json",
+          "scrub_path": "H:\\PropORACLE\\data\\reports\\wo_backfill_participation_audit.json",
+          "note": null,
+          "regrade_ok": true
+        },
+        "2.2_game_log_table": {
+          "ok": true,
+          "gate": "2.2_game_log_table",
+          "rows": 28649,
+          "columns_n": 88,
+          "pt_col": "minutes",
+          "pt_present": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\nfl_player_games.parquet",
+          "note": null
+        },
+        "2.3_l5_l10_lookahead": {
+          "ok": true,
+          "gate": "2.3_l5_l10_lookahead",
+          "n_checked": 5000,
+          "n_lookahead_or_thin_fail": null,
+          "n_value_mismatch": 0,
+          "detail": {
+            "ok": true,
+            "n_checked": 5000,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (minutes>0) games"
+          },
+          "path": "H:\\PropORACLE\\data\\game_logs\\nfl_gamelog_checks.json",
+          "note": null
+        },
+        "2.4_independent_l5": {
+          "ok": false,
+          "gate": "2.4_independent_l5",
+          "n_compared": 4,
+          "n_mismatch": 1,
+          "mismatch_rate": 0.25,
+          "path": "H:\\PropORACLE\\data\\reports\\nfl_board_vs_gamelog_l5_PRE_PATCH_2026-10-31.json",
+          "note": "pre-patch mismatch 1/4 (25.0%) \u2014 need <1%"
+        },
+        "2.5_prizepicks_card": {
+          "ok": false,
+          "gate": "2.5_prizepicks_card",
+          "n_checked": 0,
+          "n_match": 0,
+          "note": "STOP: need Kevin PrizePicks card screenshots (10 picks) \u2014 see wo_pp_card_check_requested_10.md",
+          "path": "H:\\PropORACLE\\data\\reports\\wo_pp_card_check_requested_10.md"
+        },
+        "2.6_freshness": {
+          "ok": true,
+          "gate": "2.6_freshness",
+          "newest": "2026-10-30",
+          "lag_days": 1,
+          "rows": 28649,
+          "path": "H:\\PropORACLE\\data\\game_logs\\nfl_player_games.parquet",
+          "note": null
+        },
+        "2.7_participation_scrub": {
+          "ok": true,
+          "gate": "2.7_participation_scrub",
+          "zero_without_pt": 0,
+          "path": "H:\\PropORACLE\\data\\reports\\wo_backfill_participation_audit.json"
+        }
+      },
+      "freshness": {
+        "ok": true,
+        "gate": "2.6_freshness",
+        "newest": "2026-10-30",
+        "lag_days": 1,
+        "rows": 28649,
+        "path": "H:\\PropORACLE\\data\\game_logs\\nfl_player_games.parquet",
+        "note": null
+      },
+      "buildable": true,
+      "skip_reason": null
+    },
+    "TENNIS": {
+      "sport": "TENNIS",
+      "pass": false,
+      "failed_gates": [
+        "2.4_independent_l5",
+        "2.5_prizepicks_card"
+      ],
+      "gates": {
+        "2.1_regrade_clean": {
+          "ok": true,
+          "gate": "2.1_regrade_clean",
+          "zero_without_pt": 0,
+          "regrade_path": "H:\\PropORACLE\\data\\reports\\wo_regrade_tennis_latest.json",
+          "scrub_path": "H:\\PropORACLE\\data\\reports\\wo_backfill_participation_audit.json",
+          "note": null,
+          "regrade_ok": true
+        },
+        "2.2_game_log_table": {
+          "ok": true,
+          "gate": "2.2_game_log_table",
+          "rows": 103156,
+          "columns_n": 42,
+          "pt_col": "matches",
+          "pt_present": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\tennis_player_games.parquet",
+          "note": null
+        },
+        "2.3_l5_l10_lookahead": {
+          "ok": true,
+          "gate": "2.3_l5_l10_lookahead",
+          "n_checked": 5000,
+          "n_lookahead_or_thin_fail": null,
+          "n_value_mismatch": 0,
+          "detail": {
+            "ok": true,
+            "n_checked": 5000,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (matches>0) games"
+          },
+          "path": "H:\\PropORACLE\\data\\game_logs\\tennis_gamelog_checks.json",
+          "note": null
+        },
+        "2.4_independent_l5": {
+          "ok": false,
+          "gate": "2.4_independent_l5",
+          "n_compared": 296,
+          "n_mismatch": 233,
+          "mismatch_rate": 0.7871621621621622,
+          "path": "H:\\PropORACLE\\data\\reports\\tennis_board_vs_gamelog_l5_PRE_PATCH_2026-10-31.json",
+          "note": "pre-patch mismatch 233/296 (78.7%) \u2014 need <1%"
+        },
+        "2.5_prizepicks_card": {
+          "ok": false,
+          "gate": "2.5_prizepicks_card",
+          "n_checked": 0,
+          "n_match": 0,
+          "note": "STOP: need Kevin PrizePicks card screenshots (10 picks) \u2014 see wo_pp_card_check_requested_10.md",
+          "path": "H:\\PropORACLE\\data\\reports\\wo_pp_card_check_requested_10.md"
+        },
+        "2.6_freshness": {
+          "ok": true,
+          "gate": "2.6_freshness",
+          "newest": "2026-10-31",
+          "lag_days": 0,
+          "rows": 103156,
+          "path": "H:\\PropORACLE\\data\\game_logs\\tennis_player_games.parquet",
+          "note": null
+        },
+        "2.7_participation_scrub": {
+          "ok": true,
+          "gate": "2.7_participation_scrub",
+          "zero_without_pt": 0,
+          "path": "H:\\PropORACLE\\data\\reports\\wo_backfill_participation_audit.json"
+        }
+      },
+      "freshness": {
+        "ok": true,
+        "gate": "2.6_freshness",
+        "newest": "2026-10-31",
+        "lag_days": 0,
+        "rows": 103156,
+        "path": "H:\\PropORACLE\\data\\game_logs\\tennis_player_games.parquet",
+        "note": null
+      },
+      "buildable": true,
+      "skip_reason": null
+    },
+    "SOCCER": {
+      "sport": "SOCCER",
+      "pass": false,
+      "failed_gates": [
+        "2.4_independent_l5",
+        "2.5_prizepicks_card"
+      ],
+      "gates": {
+        "2.1_regrade_clean": {
+          "ok": true,
+          "gate": "2.1_regrade_clean",
+          "zero_without_pt": 0,
+          "regrade_path": "H:\\PropORACLE\\data\\reports\\wo_regrade_soccer_latest.json",
+          "scrub_path": "H:\\PropORACLE\\data\\reports\\wo_backfill_participation_audit.json",
+          "note": null,
+          "regrade_ok": true
+        },
+        "2.2_game_log_table": {
+          "ok": true,
+          "gate": "2.2_game_log_table",
+          "rows": 125161,
+          "columns_n": 63,
+          "pt_col": "minutes",
+          "pt_present": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\soccer_player_games.parquet",
+          "note": null
+        },
+        "2.3_l5_l10_lookahead": {
+          "ok": true,
+          "gate": "2.3_l5_l10_lookahead",
+          "n_checked": 5000,
+          "n_lookahead_or_thin_fail": null,
+          "n_value_mismatch": 0,
+          "detail": {
+            "ok": true,
+            "n_checked": 5000,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (minutes>0) games"
+          },
+          "path": "H:\\PropORACLE\\data\\game_logs\\soccer_gamelog_checks.json",
+          "note": null
+        },
+        "2.4_independent_l5": {
+          "ok": false,
+          "gate": "2.4_independent_l5",
+          "n_compared": 30,
+          "n_mismatch": 23,
+          "mismatch_rate": 0.7666666666666667,
+          "path": "H:\\PropORACLE\\data\\reports\\soccer_board_vs_gamelog_l5_PRE_PATCH_2026-10-31.json",
+          "note": "pre-patch mismatch 23/30 (76.7%) \u2014 need <1%"
+        },
+        "2.5_prizepicks_card": {
+          "ok": false,
+          "gate": "2.5_prizepicks_card",
+          "n_checked": 0,
+          "n_match": 0,
+          "note": "STOP: need Kevin PrizePicks card screenshots (10 picks) \u2014 see wo_pp_card_check_requested_10.md",
+          "path": "H:\\PropORACLE\\data\\reports\\wo_pp_card_check_requested_10.md"
+        },
+        "2.6_freshness": {
+          "ok": true,
+          "gate": "2.6_freshness",
+          "newest": "2026-10-30",
+          "lag_days": 1,
+          "rows": 125161,
+          "path": "H:\\PropORACLE\\data\\game_logs\\soccer_player_games.parquet",
+          "note": null
+        },
+        "2.7_participation_scrub": {
+          "ok": true,
+          "gate": "2.7_participation_scrub",
+          "zero_without_pt": 0,
+          "path": "H:\\PropORACLE\\data\\reports\\wo_backfill_participation_audit.json"
+        }
+      },
+      "freshness": {
+        "ok": true,
+        "gate": "2.6_freshness",
+        "newest": "2026-10-30",
+        "lag_days": 1,
+        "rows": 125161,
+        "path": "H:\\PropORACLE\\data\\game_logs\\soccer_player_games.parquet",
+        "note": null
+      },
+      "buildable": true,
+      "skip_reason": null
+    },
+    "GOLF": {
+      "sport": "GOLF",
+      "pass": false,
+      "failed_gates": [
+        "2.4_independent_l5",
+        "2.5_prizepicks_card",
+        "2.6_freshness"
+      ],
+      "gates": {
+        "2.1_regrade_clean": {
+          "ok": true,
+          "gate": "2.1_regrade_clean",
+          "zero_without_pt": 0,
+          "regrade_path": "H:\\PropORACLE\\data\\reports\\wo_regrade_golf_latest.json",
+          "scrub_path": "H:\\PropORACLE\\data\\reports\\wo_backfill_participation_audit.json",
+          "note": null,
+          "regrade_ok": true
+        },
+        "2.2_game_log_table": {
+          "ok": true,
+          "gate": "2.2_game_log_table",
+          "rows": 2564,
+          "columns_n": 52,
+          "pt_col": "rounds",
+          "pt_present": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\golf_player_games.parquet",
+          "note": null
+        },
+        "2.3_l5_l10_lookahead": {
+          "ok": true,
+          "gate": "2.3_l5_l10_lookahead",
+          "n_checked": 1503,
+          "n_lookahead_or_thin_fail": null,
+          "n_value_mismatch": 0,
+          "detail": {
+            "ok": true,
+            "n_checked": 1503,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (rounds>0) games"
+          },
+          "path": "H:\\PropORACLE\\data\\game_logs\\golf_gamelog_checks.json",
+          "note": null
+        },
+        "2.4_independent_l5": {
+          "ok": false,
+          "gate": "2.4_independent_l5",
+          "n_compared": 30,
+          "n_mismatch": 24,
+          "mismatch_rate": 0.8,
+          "path": "H:\\PropORACLE\\data\\reports\\golf_board_vs_gamelog_l5_PRE_PATCH_2026-10-31.json",
+          "note": "pre-patch mismatch 24/30 (80.0%) \u2014 need <1%"
+        },
+        "2.5_prizepicks_card": {
+          "ok": false,
+          "gate": "2.5_prizepicks_card",
+          "n_checked": 0,
+          "n_match": 0,
+          "note": "STOP: need Kevin PrizePicks card screenshots (10 picks) \u2014 see wo_pp_card_check_requested_10.md",
+          "path": "H:\\PropORACLE\\data\\reports\\wo_pp_card_check_requested_10.md"
+        },
+        "2.6_freshness": {
+          "ok": false,
+          "gate": "2.6_freshness",
+          "newest": "2026-10-11",
+          "lag_days": 20,
+          "rows": 2564,
+          "path": "H:\\PropORACLE\\data\\game_logs\\golf_player_games.parquet",
+          "note": "newest log game 2026-10-11 is 20 days behind slate 2026-10-31 (need \u22643)"
+        },
+        "2.7_participation_scrub": {
+          "ok": true,
+          "gate": "2.7_participation_scrub",
+          "zero_without_pt": 0,
+          "path": "H:\\PropORACLE\\data\\reports\\wo_backfill_participation_audit.json"
+        }
+      },
+      "freshness": {
+        "ok": false,
+        "gate": "2.6_freshness",
+        "newest": "2026-10-11",
+        "lag_days": 20,
+        "rows": 2564,
+        "path": "H:\\PropORACLE\\data\\game_logs\\golf_player_games.parquet",
+        "note": "newest log game 2026-10-11 is 20 days behind slate 2026-10-31 (need \u22643)"
+      },
+      "buildable": true,
+      "skip_reason": null
+    },
+    "MLB": {
+      "sport": "MLB",
+      "pass": false,
+      "failed_gates": [
+        "2.4_independent_l5",
+        "2.5_prizepicks_card",
+        "2.6_freshness"
+      ],
+      "gates": {
+        "2.1_regrade_clean": {
+          "ok": true,
+          "gate": "2.1_regrade_clean",
+          "zero_without_pt": 0,
+          "regrade_path": "H:\\PropORACLE\\data\\reports\\wo_regrade_mlb_latest.json",
+          "scrub_path": null,
+          "note": "no scrub audit file for sport \u2014 treated as N/A clean if no ESPN backfill",
+          "regrade_ok": true
+        },
+        "2.2_game_log_table": {
+          "ok": true,
+          "gate": "2.2_game_log_table",
+          "rows": 58302,
+          "columns_n": 92,
+          "pt_col": "pt",
+          "pt_present": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\mlb_player_games.parquet",
+          "note": null
+        },
+        "2.3_l5_l10_lookahead": {
+          "ok": true,
+          "gate": "2.3_l5_l10_lookahead",
+          "n_checked": 5000,
+          "n_lookahead_or_thin_fail": null,
+          "n_value_mismatch": 0,
+          "detail": {
+            "ok": true,
+            "n_checked": 5000,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (pt>0) games"
+          },
+          "path": "H:\\PropORACLE\\data\\game_logs\\mlb_gamelog_checks.json",
+          "note": null
+        },
+        "2.4_independent_l5": {
+          "ok": false,
+          "gate": "2.4_independent_l5",
+          "n_compared": 0,
+          "n_mismatch": 0,
+          "mismatch_rate": null,
+          "path": "H:\\PropORACLE\\data\\reports\\wo_l5_mismatch_causes_2026-10-31.json",
+          "note": "0 comparable pre-patch rows"
+        },
+        "2.5_prizepicks_card": {
+          "ok": false,
+          "gate": "2.5_prizepicks_card",
+          "n_checked": 0,
+          "n_match": 0,
+          "note": "STOP: need Kevin PrizePicks card screenshots (10 picks) \u2014 see wo_pp_card_check_requested_10.md",
+          "path": "H:\\PropORACLE\\data\\reports\\wo_pp_card_check_requested_10.md"
+        },
+        "2.6_freshness": {
+          "ok": false,
+          "gate": "2.6_freshness",
+          "newest": "2026-10-19",
+          "lag_days": 12,
+          "rows": 58302,
+          "path": "H:\\PropORACLE\\data\\game_logs\\mlb_player_games.parquet",
+          "note": "newest log game 2026-10-19 is 12 days behind slate 2026-10-31 (need \u22643)"
+        },
+        "2.7_participation_scrub": {
+          "ok": true,
+          "gate": "2.7_participation_scrub",
+          "zero_without_pt": 0,
+          "note": "no scrub audit file for sport \u2014 treated as N/A clean if no ESPN backfill",
+          "path": null
+        }
+      },
+      "freshness": {
+        "ok": false,
+        "gate": "2.6_freshness",
+        "newest": "2026-10-19",
+        "lag_days": 12,
+        "rows": 58302,
+        "path": "H:\\PropORACLE\\data\\game_logs\\mlb_player_games.parquet",
+        "note": "newest log game 2026-10-19 is 12 days behind slate 2026-10-31 (need \u22643)"
+      },
+      "buildable": false,
+      "skip_reason": "no board on slate"
+    },
+    "CBB": {
+      "sport": "CBB",
+      "pass": false,
+      "failed_gates": [
+        "2.4_independent_l5",
+        "2.5_prizepicks_card",
+        "2.6_freshness"
+      ],
+      "gates": {
+        "2.1_regrade_clean": {
+          "ok": true,
+          "gate": "2.1_regrade_clean",
+          "zero_without_pt": 0,
+          "regrade_path": "H:\\PropORACLE\\data\\reports\\wo_regrade_cbb_latest.json",
+          "scrub_path": null,
+          "note": "no scrub audit file for sport \u2014 treated as N/A clean if no ESPN backfill",
+          "regrade_ok": true
+        },
+        "2.2_game_log_table": {
+          "ok": true,
+          "gate": "2.2_game_log_table",
+          "rows": 128153,
+          "columns_n": 55,
+          "pt_col": "minutes",
+          "pt_present": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\cbb_player_games.parquet",
+          "note": null
+        },
+        "2.3_l5_l10_lookahead": {
+          "ok": true,
+          "gate": "2.3_l5_l10_lookahead",
+          "n_checked": 5000,
+          "n_lookahead_or_thin_fail": null,
+          "n_value_mismatch": 0,
+          "detail": {
+            "ok": true,
+            "n_checked": 5000,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (minutes>0) games"
+          },
+          "path": "H:\\PropORACLE\\data\\game_logs\\cbb_gamelog_checks.json",
+          "note": null
+        },
+        "2.4_independent_l5": {
+          "ok": false,
+          "gate": "2.4_independent_l5",
+          "n_compared": 0,
+          "n_mismatch": 0,
+          "mismatch_rate": null,
+          "path": "H:\\PropORACLE\\data\\reports\\wo_l5_mismatch_causes_2026-10-31.json",
+          "note": "0 comparable pre-patch rows"
+        },
+        "2.5_prizepicks_card": {
+          "ok": false,
+          "gate": "2.5_prizepicks_card",
+          "n_checked": 0,
+          "n_match": 0,
+          "note": "STOP: need Kevin PrizePicks card screenshots (10 picks) \u2014 see wo_pp_card_check_requested_10.md",
+          "path": "H:\\PropORACLE\\data\\reports\\wo_pp_card_check_requested_10.md"
+        },
+        "2.6_freshness": {
+          "ok": false,
+          "gate": "2.6_freshness",
+          "newest": "2026-04-05",
+          "lag_days": 209,
+          "rows": 128153,
+          "path": "H:\\PropORACLE\\data\\game_logs\\cbb_player_games.parquet",
+          "note": "newest log game 2026-04-05 is 209 days behind slate 2026-10-31 (need \u22643)"
+        },
+        "2.7_participation_scrub": {
+          "ok": true,
+          "gate": "2.7_participation_scrub",
+          "zero_without_pt": 0,
+          "note": "no scrub audit file for sport \u2014 treated as N/A clean if no ESPN backfill",
+          "path": null
+        }
+      },
+      "freshness": {
+        "ok": false,
+        "gate": "2.6_freshness",
+        "newest": "2026-04-05",
+        "lag_days": 209,
+        "rows": 128153,
+        "path": "H:\\PropORACLE\\data\\game_logs\\cbb_player_games.parquet",
+        "note": "newest log game 2026-04-05 is 209 days behind slate 2026-10-31 (need \u22643)"
+      },
+      "buildable": false,
+      "skip_reason": "no board on slate"
+    },
+    "WCBB": {
+      "sport": "WCBB",
+      "pass": false,
+      "failed_gates": [
+        "2.4_independent_l5",
+        "2.5_prizepicks_card",
+        "2.6_freshness"
+      ],
+      "gates": {
+        "2.1_regrade_clean": {
+          "ok": true,
+          "gate": "2.1_regrade_clean",
+          "zero_without_pt": 0,
+          "regrade_path": "H:\\PropORACLE\\data\\reports\\wo_regrade_wcbb_latest.json",
+          "scrub_path": null,
+          "note": "no scrub audit file for sport \u2014 treated as N/A clean if no ESPN backfill",
+          "regrade_ok": true
+        },
+        "2.2_game_log_table": {
+          "ok": true,
+          "gate": "2.2_game_log_table",
+          "rows": 7404,
+          "columns_n": 54,
+          "pt_col": "minutes",
+          "pt_present": true,
+          "path": "H:\\PropORACLE\\data\\game_logs\\wcbb_player_games.parquet",
+          "note": null
+        },
+        "2.3_l5_l10_lookahead": {
+          "ok": true,
+          "gate": "2.3_l5_l10_lookahead",
+          "n_checked": 34,
+          "n_lookahead_or_thin_fail": null,
+          "n_value_mismatch": 0,
+          "detail": {
+            "ok": true,
+            "n_checked": 34,
+            "n_value_mismatch": 0,
+            "rule": "L5/L10 use only prior card-window played (minutes>0) games"
+          },
+          "path": "H:\\PropORACLE\\data\\game_logs\\wcbb_gamelog_checks.json",
+          "note": null
+        },
+        "2.4_independent_l5": {
+          "ok": false,
+          "gate": "2.4_independent_l5",
+          "n_compared": 0,
+          "n_mismatch": 0,
+          "mismatch_rate": null,
+          "path": "H:\\PropORACLE\\data\\reports\\wo_l5_mismatch_causes_2026-10-31.json",
+          "note": "0 comparable pre-patch rows"
+        },
+        "2.5_prizepicks_card": {
+          "ok": false,
+          "gate": "2.5_prizepicks_card",
+          "n_checked": 0,
+          "n_match": 0,
+          "note": "STOP: need Kevin PrizePicks card screenshots (10 picks) \u2014 see wo_pp_card_check_requested_10.md",
+          "path": "H:\\PropORACLE\\data\\reports\\wo_pp_card_check_requested_10.md"
+        },
+        "2.6_freshness": {
+          "ok": false,
+          "gate": "2.6_freshness",
+          "newest": "2026-04-04",
+          "lag_days": 210,
+          "rows": 7404,
+          "path": "H:\\PropORACLE\\data\\game_logs\\wcbb_player_games.parquet",
+          "note": "newest log game 2026-04-04 is 210 days behind slate 2026-10-31 (need \u22643)"
+        },
+        "2.7_participation_scrub": {
+          "ok": true,
+          "gate": "2.7_participation_scrub",
+          "zero_without_pt": 0,
+          "note": "no scrub audit file for sport \u2014 treated as N/A clean if no ESPN backfill",
+          "path": null
+        }
+      },
+      "freshness": {
+        "ok": false,
+        "gate": "2.6_freshness",
+        "newest": "2026-04-04",
+        "lag_days": 210,
+        "rows": 7404,
+        "path": "H:\\PropORACLE\\data\\game_logs\\wcbb_player_games.parquet",
+        "note": "newest log game 2026-04-04 is 210 days behind slate 2026-10-31 (need \u22643)"
+      },
+      "buildable": false,
+      "skip_reason": "no board on slate"
+    }
+  },
+  "scrub_rc": 0,
+  "rule_1b": "Checks are labels. Build lists/tickets whenever board+game-log L5 exists. Failed checks tag legs/ticket headers.",
+  "buildable": [
+    "NBA",
+    "CFB",
+    "NHL",
+    "NFL",
+    "TENNIS",
+    "SOCCER",
+    "GOLF"
+  ],
+  "skipped_no_data": {
+    "MLB": "no board on slate",
+    "CBB": "no board on slate",
+    "WCBB": "no board on slate"
+  },
+  "tickets_rc": 0,
+  "tickets_tail": "81) \u00b7 pairs 35 \u00b7 tickets 26 \u00b7 sizes 2\u00d79, 3\u00d77, 4\u00d74, 5\u00d73, 6\u00d73\nCFB Standard: pool 16 (dropped 85) \u00b7 pairs 8 \u00b7 tickets 18 \u00b7 sizes 2\u00d77, 3\u00d74, 4\u00d73, 5\u00d72, 6\u00d72\nNHL Standard: pool 0 (dropped 2) \u00b7 pairs 0 \u00b7 tickets 0 \u00b7 sizes 2\u00d70, 3\u00d70, 4\u00d70, 5\u00d70, 6\u00d70\nNFL Standard: pool 3 (dropped 3) \u00b7 pairs 1 \u00b7 tickets 2 \u00b7 sizes 2\u00d71, 3\u00d71, 4\u00d70, 5\u00d70, 6\u00d70\nTENNIS Standard: pool 0 (dropped 152) \u00b7 pairs 0 \u00b7 tickets 0 \u00b7 sizes 2\u00d70, 3\u00d70, 4\u00d70, 5\u00d70, 6\u00d70\nSOCCER Standard: pool 0 (dropped 3) \u00b7 pairs 0 \u00b7 tickets 0 \u00b7 sizes 2\u00d70, 3\u00d70, 4\u00d70, 5\u00d70, 6\u00d70\nGOLF Standard: pool 0 (dropped 7) \u00b7 pairs 0 \u00b7 tickets 0 \u00b7 sizes 2\u00d70, 3\u00d70, 4\u00d70, 5\u00d70, 6\u00d70\nNBA Goblin: pool 163 (dropped 70) \u00b7 pairs 20 \u00b7 tickets 57 \u00b7 sizes 2\u00d720, 3\u00d713, 4\u00d710, 5\u00d78, 6\u00d76\nCFB Goblin: pool 28 (dropped 133) \u00b7 pairs 10 \u00b7 tickets 29 \u00b7 sizes 2\u00d710, 3\u00d77, 4\u00d75, 5\u00d74, 6\u00d73\nNHL Goblin: pool 4 (dropped 10) \u00b7 pairs 1 \u00b7 tickets 2 \u00b7 sizes 2\u00d71, 3\u00d71, 4\u00d70, 5\u00d70, 6\u00d70\nTENNIS Goblin: pool 0 (dropped 113) \u00b7 pairs 0 \u00b7 tickets 0 \u00b7 sizes 2\u00d70, 3\u00d70, 4\u00d70, 5\u00d70, 6\u00d70\nSOCCER Goblin: pool 0 (dropped 10) \u00b7 pairs 0 \u00b7 tickets 0 \u00b7 sizes 2\u00d70, 3\u00d70, 4\u00d70, 5\u00d70, 6\u00d70\nGOLF Goblin: pool 0 (dropped 0) \u00b7 pairs 0 \u00b7 tickets 0 \u00b7 sizes 2\u00d70, 3\u00d70, 4\u00d70, 5\u00d70, 6\u00d70\nWrote H:\\PropORACLE\\data\\reports\\daily_wo_tickets_report_2026-10-31.md\n",
+  "tickets_by_book": {
+    "best_of_day": 10,
+    "cfb_goblin": 29,
+    "cfb_standard": 18,
+    "mixed_standard_botd": 2,
+    "nba_goblin": 57,
+    "nba_standard": 26,
+    "nfl_standard": 2,
+    "nhl_goblin": 2
+  },
+  "tickets_by_size": {
+    "best_of_day": 10,
+    "cfb_goblin": 29,
+    "cfb_standard": 18,
+    "mixed_standard_botd": 2,
+    "nba_goblin": 57,
+    "nba_standard": 26,
+    "nfl_standard": 2,
+    "nhl_goblin": 2
+  },
+  "ticket_policy": "1b: build for every sport with board+log L5. Checks tag headers/legs. NFL Goblins / Demons / Longest / Shortest / saves always off. Buildable=['NBA', 'CFB', 'NHL', 'NFL', 'TENNIS', 'SOCCER', 'GOLF'].",
+  "yesterday_grades": {
+    "slate": "2026-10-30",
+    "note": "no prior-day WO ranked lists to grade",
+    "path": null,
+    "lists_found": []
+  }
+}

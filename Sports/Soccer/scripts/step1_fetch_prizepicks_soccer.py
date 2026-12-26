@@ -13,6 +13,7 @@ Usage:
 """
 
 import argparse
+import random
 import sys
 import time
 import json
@@ -28,13 +29,14 @@ _PROPORACLE_ROOT = Path(__file__).resolve().parents[3]
 if str(_PROPORACLE_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROPORACLE_ROOT))
 
-from utils.prizepicks_http import fetch_pp_projections, make_pp_session, ensure_chrome131
+from scripts.line_history_archive import archive_fresh_board
 from utils.pp_fetch_stamp import extract_pp_updated_at, now_et_iso, stamp_fetched_at
-from scripts.line_history_archive import try_archive_lines
+from utils.prizepicks_http import fetch_pp_projections, make_pp_session, ensure_chrome131
 from utils.prizepicks_cdp import (
     align_cdp_context_for_datadome,
     cdp_board_ready,
     connect_over_cdp,
+    shared_league_counts,
     fetch_projections_inpage,
     pick_cdp_warmed_page,
 )
@@ -234,14 +236,27 @@ def fetch_boards_via_cdp(
         print("  Using browser context[0] (existing session / cookies).")
         align_cdp_context_for_datadome(context)
         opened_new = False
+        from utils.prizepicks_cdp import (
+            allow_pp_new_tab,
+            assert_not_in_datadome_cooldown,
+            raise_if_datadome_blocked,
+        )
+
+        assert_not_in_datadome_cooldown()
         page = pick_cdp_warmed_page(context, primary_lid)
         if page is not None:
             print(f"  Reusing warmed PP tab: {page.url}")
-        else:
+        elif allow_pp_new_tab():
             page = context.new_page()
             opened_new = True
-            print("  No warmed PP tab found — opened new page (solve DataDome in Chrome if 403).")
+            print("  No warmed PP tab — opened new page (PROPORACLE_PP_ALLOW_NEW_TAB=1).")
+        else:
+            raise RuntimeError(
+                "No warmed PrizePicks tab — open /board in CDP Chrome "
+                "(refusing new tab / league hop to protect DataDome)."
+            )
         page.set_default_timeout(max(30_000, int(request_timeout_ms) + 5_000))
+        raise_if_datadome_blocked(page)
         if not cdp_board_ready(page, primary_lid):
             print("  [CDP] No PrizePicks tab ready — not navigating (avoids DataDome). Open /board in Chrome first.")
             raise RuntimeError("CDP board not ready; skip league hop")
@@ -251,8 +266,22 @@ def fetch_boards_via_cdp(
             except Exception:
                 pass
             page.wait_for_timeout(1000)
+            raise_if_datadome_blocked(page)
 
-        for lid, lname in boards:
+        counts = shared_league_counts(page=page)
+        if counts:
+            kept: list[tuple[str, str]] = []
+            for lid, lname in boards:
+                n = counts.get(str(lid))
+                if n == 0:
+                    print(f"  [leagues] skip {lname} league_id={lid} projections_count=0")
+                    continue
+                kept.append((lid, lname))
+            boards = kept
+
+        for i, (lid, lname) in enumerate(boards):
+            if i:
+                page.wait_for_timeout(int(random.uniform(1000, 3000)))
             print(f"\n  → {lname} (league_id={lid}) [CDP]")
             data, included, status, url = fetch_projections_inpage(
                 page,
@@ -532,8 +561,7 @@ def main():
     df.loc[_mstd, "standard_line"] = df.loc[_mstd, "standard_line"].fillna(df.loc[_mstd, "line"])
     df = df.drop_duplicates(subset=["projection_id"], keep="first").reset_index(drop=True)
     pull_ts = now_et_iso()
-    df = stamp_fetched_at(df, when=pull_ts, overwrite=True)
-    try_archive_lines(df, sport="SOCCER", only_fetched_at=pull_ts)
+    fresh_fetch = df.copy()
 
     if args.append and out_path.is_file():
         try:
@@ -595,21 +623,17 @@ def main():
     if fallback_date:
         print("[WARNING] Soccer step1 allow-nearest-future: skipping date filter")
     df = filtered
+    fresh_filtered, _ = apply_game_date_filter(
+        fresh_fetch,
+        target_date=str(args.date).strip(),
+        tz_name=str(args.tz).strip() or DEFAULT_TZ,
+        include_tomorrow=bool(args.include_tomorrow),
+        allow_nearest_future=bool(args.allow_nearest_future),
+    )
+    archive_fresh_board(fresh_filtered, "SOCCER", pull_ts=pull_ts)
 
     if len(df) == 0:
         print(no_props_log_line("Soccer", str(args.date).strip()))
-        try:
-            from utils.step1_board_reconcile import run_step1_reconcile
-
-            run_step1_reconcile(
-                sport="SOCCER",
-                df=pd.DataFrame(),
-                out_dir=out_path.parent,
-                fetched_n=int(fetched_rows),
-                fetch_failed=False,
-            )
-        except Exception as _rec_exc:
-            print(f"  [WARN] category reconcile skipped: {_rec_exc}")
         if should_preserve_append_output(out_path, args.append):
             print("   (--append: left existing output file unchanged)")
             sys.exit(0)
@@ -622,21 +646,7 @@ def main():
         print(f"\n[INFO] Saved empty date-filtered Soccer step1 CSV -> {args.output}")
         sys.exit(0)
 
-    try:
-        from utils.step1_board_reconcile import run_step1_reconcile
-
-        df, _ = run_step1_reconcile(
-            sport="SOCCER",
-            df=df,
-            out_dir=out_path.parent,
-            fetched_n=int(fetched_rows),
-        )
-    except RuntimeError as _cov_exc:
-        print(f"❌ {_cov_exc}")
-        raise SystemExit(2) from _cov_exc
-    except Exception as _rec_exc:
-        print(f"  [WARN] category reconcile skipped: {_rec_exc}")
-
+    df = stamp_fetched_at(df, when=pull_ts, overwrite=True)
     df.to_csv(args.output, index=False, encoding="utf-8-sig")
     from utils.pick_type_persist import assert_pick_type_persisted
 

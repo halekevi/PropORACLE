@@ -1,0 +1,33 @@
+{
+  "sport": "NHL",
+  "board": "H:\\PropORACLE\\outputs\\2026-10-31\\nhl\\step8_nhl_direction_clean.xlsx",
+  "ok": true,
+  "n_5of5": 2,
+  "n_4of5": 4,
+  "n_goblin_5of5": 14,
+  "n_goblin_4of5": 19,
+  "partial_shown": 0,
+  "dropped_thin": 0,
+  "funnel": {
+    "board_date_check": "ok modal=2026-10-31 in_window=100% n=2463",
+    "board_rows": 2463,
+    "l5_source": "game_log",
+    "dropped_demon": 2192,
+    "standard_rows": 181,
+    "goblin_rows": 90,
+    "dropped_l5_below_4": 113,
+    "kept_5of5": 2,
+    "kept_4of5": 4,
+    "dropped_l10_below_gate": 28,
+    "dropped_no_gamelog_l5": 34,
+    "goblin_kept_5of5": 14,
+    "goblin_kept_4of5": 19,
+    "goblin_dropped_l10": 18,
+    "goblin_dropped_l5": 39
+  },
+  "gates": {
+    "5of5": "Standard, L5=5, L10 gate (NBA\u22658/10 n\u226510; else \u226580% n\u22657)",
+    "4of5": "Standard, L5\u22654, SAME L10 gate (never L10 5\u20137)",
+    "goblin": "Goblin OVER, L5\u22654, SAME L10 gate"
+  }
+}

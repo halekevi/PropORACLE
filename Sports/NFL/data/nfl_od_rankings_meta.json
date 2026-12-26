@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-10-24T02:53:45.722396+00:00",
+  "built_at": "2026-11-02T13:18:07.272854+00:00",
   "season": 2026,
   "week": null,
   "current_md": "Sports/NFL/data/nfl_od_rankings_current.md",
@@ -7,12 +7,12 @@
   "pairing_source": null,
   "sources": {
     "nfl_team_unit_ranks.csv": {
-      "mtime": "2026-10-24T02:53:44.471192+00:00",
-      "season": 2025,
+      "mtime": "2026-11-02T13:18:06.349259+00:00",
+      "season": 2026,
       "n": 32
     },
     "defense_rankings.csv": {
-      "mtime": "2026-10-24T02:53:17.074397+00:00",
+      "mtime": "2026-11-02T13:17:48.787772+00:00",
       "season": 2026,
       "n": 32
     },

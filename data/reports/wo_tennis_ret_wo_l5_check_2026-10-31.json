@@ -1,0 +1,320 @@
+{
+  "pulled_at": "2026-10-31T21:21:42Z",
+  "slate": "2026-10-31",
+  "builder_rule": "build_tennis sets matches=0 on RET/W/O/DEF scores; L5 uses matches>0 so void rows should already be excluded. Ranked-list path now also drops void_match==1 and RET/W/O scores. games_won is only parsed when not voidish.",
+  "void_rows_in_log": 1426,
+  "void_rows_with_games_won_filled": 0,
+  "void_rows_with_matches_gt0": 0,
+  "pollution_risk": "LOW \u2014 void rows have matches=0 and games_won left null at build time",
+  "ranked_5of5_tgw_unders": {
+    "n_5of5": 37,
+    "n_tgw": 34,
+    "n_tgw_under": 31,
+    "n_tgw_under_5of5": 31
+  },
+  "focus_players": [
+    {
+      "player": "Adam Walton",
+      "n_played_matches": 62,
+      "n_void_flagged": 0,
+      "void_in_last10_raw": [],
+      "last5_raw": [
+        {
+          "game_date": "2026-03-30",
+          "score": "6-2 6-3",
+          "games_won": 5.0,
+          "void_match": 0
+        },
+        {
+          "game_date": "2026-04-22",
+          "score": "6-2 6-3",
+          "games_won": 12.0,
+          "void_match": 0
+        },
+        {
+          "game_date": "2026-04-22",
+          "score": "6-2 6-3",
+          "games_won": 5.0,
+          "void_match": 0
+        },
+        {
+          "game_date": "2026-05-25",
+          "score": "6-2 1-6 6-1 1-6 6-4",
+          "games_won": 20.0,
+          "void_match": 0
+        },
+        {
+          "game_date": "2026-05-25",
+          "score": "6-3 6-4 6-7(4) 6-2",
+          "games_won": 16.0,
+          "void_match": 0
+        }
+      ],
+      "last5_clean_no_ret_wo": [
+        {
+          "game_date": "2026-03-30",
+          "score": "6-2 6-3",
+          "games_won": 5.0
+        },
+        {
+          "game_date": "2026-04-22",
+          "score": "6-2 6-3",
+          "games_won": 12.0
+        },
+        {
+          "game_date": "2026-04-22",
+          "score": "6-2 6-3",
+          "games_won": 5.0
+        },
+        {
+          "game_date": "2026-05-25",
+          "score": "6-2 1-6 6-1 1-6 6-4",
+          "games_won": 20.0
+        },
+        {
+          "game_date": "2026-05-25",
+          "score": "6-3 6-4 6-7(4) 6-2",
+          "games_won": 16.0
+        }
+      ],
+      "line": 20.5,
+      "side": "UNDER",
+      "prop": "Total Games Won",
+      "l5_hits_clean_path": 5,
+      "l5_hits_if_raw_includes_completed_only": 5
+    },
+    {
+      "player": "Adrian Mannarino",
+      "n_played_matches": 159,
+      "n_void_flagged": 4,
+      "void_in_last10_raw": [
+        {
+          "game_date": "2023-08-14",
+          "score": "6-4 3-0 RET",
+          "games_won": null,
+          "matches": 0.0,
+          "void_match": 1
+        },
+        {
+          "game_date": "2024-02-05",
+          "score": "W/O",
+          "games_won": null,
+          "matches": 0.0,
+          "void_match": 1
+        },
+        {
+          "game_date": "2024-02-05",
+          "score": "6-2 3-1 RET",
+          "games_won": null,
+          "matches": 0.0,
+          "void_match": 1
+        },
+        {
+          "game_date": "2025-08-25",
+          "score": "3-6 6-3 4-6 6-4 RET",
+          "games_won": null,
+          "matches": 0.0,
+          "void_match": 1
+        }
+      ],
+      "last5_raw": [
+        {
+          "game_date": "2026-04-13",
+          "score": "6-3 6-4",
+          "games_won": 7.0,
+          "void_match": 0
+        },
+        {
+          "game_date": "2026-04-22",
+          "score": "6-4 6-2",
+          "games_won": 6.0,
+          "void_match": 0
+        },
+        {
+          "game_date": "2026-05-06",
+          "score": "6-4 6-0",
+          "games_won": 4.0,
+          "void_match": 0
+        },
+        {
+          "game_date": "2026-05-17",
+          "score": "6-3 7-6(5)",
+          "games_won": 9.0,
+          "void_match": 0
+        },
+        {
+          "game_date": "2026-05-25",
+          "score": "6-3 6-4 6-3",
+          "games_won": 10.0,
+          "void_match": 0
+        }
+      ],
+      "last5_clean_no_ret_wo": [
+        {
+          "game_date": "2026-04-13",
+          "score": "6-3 6-4",
+          "games_won": 7.0
+        },
+        {
+          "game_date": "2026-04-22",
+          "score": "6-4 6-2",
+          "games_won": 6.0
+        },
+        {
+          "game_date": "2026-05-06",
+          "score": "6-4 6-0",
+          "games_won": 4.0
+        },
+        {
+          "game_date": "2026-05-17",
+          "score": "6-3 7-6(5)",
+          "games_won": 9.0
+        },
+        {
+          "game_date": "2026-05-25",
+          "score": "6-3 6-4 6-3",
+          "games_won": 10.0
+        }
+      ],
+      "line": 18.5,
+      "side": "UNDER",
+      "prop": "Total Games Won",
+      "l5_hits_clean_path": 5,
+      "l5_hits_if_raw_includes_completed_only": 5
+    },
+    {
+      "player": "Camila Osorio",
+      "n_played_matches": 124,
+      "n_void_flagged": 9,
+      "void_in_last10_raw": [
+        {
+          "game_date": "2023-02-27",
+          "score": "7-6(5) 4-2 RET",
+          "games_won": null,
+          "matches": 0.0,
+          "void_match": 1
+        },
+        {
+          "game_date": "2023-09-11",
+          "score": "6-3 2-2 RET",
+          "games_won": null,
+          "matches": 0.0,
+          "void_match": 1
+        },
+        {
+          "game_date": "2024-05-20",
+          "score": "3-6 6-4 4-0 RET",
+          "games_won": null,
+          "matches": 0.0,
+          "void_match": 1
+        },
+        {
+          "game_date": "2024-07-01",
+          "score": "3-0 RET",
+          "games_won": null,
+          "matches": 0.0,
+          "void_match": 1
+        },
+        {
+          "game_date": "2025-08-07",
+          "score": "W/O",
+          "games_won": null,
+          "matches": 0.0,
+          "void_match": 1
+        },
+        {
+          "game_date": "2025-09-24",
+          "score": "6-0 0-0 RET",
+          "games_won": null,
+          "matches": 0.0,
+          "void_match": 1
+        },
+        {
+          "game_date": "2025-10-27",
+          "score": "6-2 3-0 RET",
+          "games_won": null,
+          "matches": 0.0,
+          "void_match": 1
+        },
+        {
+          "game_date": "2026-02-08",
+          "score": "2-6 6-4 2-0 RET",
+          "games_won": null,
+          "matches": 0.0,
+          "void_match": 1
+        },
+        {
+          "game_date": "2026-02-23",
+          "score": "6-3 0-0 RET",
+          "games_won": null,
+          "matches": 0.0,
+          "void_match": 1
+        }
+      ],
+      "last5_raw": [
+        {
+          "game_date": "2026-05-18",
+          "score": "6-3 3-6 6-0",
+          "games_won": 15.0,
+          "void_match": 0
+        },
+        {
+          "game_date": "2026-05-18",
+          "score": "7-5 6-3",
+          "games_won": 8.0,
+          "void_match": 0
+        },
+        {
+          "game_date": "2026-05-25",
+          "score": "6-2 6-4",
+          "games_won": 12.0,
+          "void_match": 0
+        },
+        {
+          "game_date": "2026-05-25",
+          "score": "7-5 6-7(6) 7-5",
+          "games_won": 20.0,
+          "void_match": 0
+        },
+        {
+          "game_date": "2026-05-25",
+          "score": "6-3 0-6 6-2",
+          "games_won": 11.0,
+          "void_match": 0
+        }
+      ],
+      "last5_clean_no_ret_wo": [
+        {
+          "game_date": "2026-05-18",
+          "score": "6-3 3-6 6-0",
+          "games_won": 15.0
+        },
+        {
+          "game_date": "2026-05-18",
+          "score": "7-5 6-3",
+          "games_won": 8.0
+        },
+        {
+          "game_date": "2026-05-25",
+          "score": "6-2 6-4",
+          "games_won": 12.0
+        },
+        {
+          "game_date": "2026-05-25",
+          "score": "7-5 6-7(6) 7-5",
+          "games_won": 20.0
+        },
+        {
+          "game_date": "2026-05-25",
+          "score": "6-3 0-6 6-2",
+          "games_won": 11.0
+        }
+      ],
+      "line": 6.5,
+      "side": "UNDER",
+      "prop": "Total Games Won",
+      "l5_hits_clean_path": 0,
+      "l5_hits_if_raw_includes_completed_only": 0
+    }
+  ]
+}

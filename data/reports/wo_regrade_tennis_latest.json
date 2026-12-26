@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "sport": "TENNIS",
+  "before": {
+    "HIT": 510,
+    "MISS": 1691,
+    "VOID": 7015,
+    "OTHER": 0,
+    "n": 9216
+  },
+  "after": {
+    "HIT": 510,
+    "MISS": 1691,
+    "VOID": 7015,
+    "OTHER": 0,
+    "n": 9216
+  },
+  "void_before": 7015,
+  "void_after": 7015,
+  "flips": 0,
+  "pt_map_size": 21092,
+  "files": [
+    "H:\\PropORACLE\\outputs\\2026-10-24\\graded_tennis_2026-10-24.xlsx",
+    "H:\\PropORACLE\\outputs\\2026-10-20\\graded_tennis_2026-10-20.xlsx",
+    "H:\\PropORACLE\\outputs\\2026-09-27\\graded_tennis_2026-09-27.xlsx",
+    "H:\\PropORACLE\\outputs\\2026-09-14\\graded_tennis_2026-09-14.xlsx",
+    "H:\\PropORACLE\\outputs\\2026-09-13\\graded_tennis_2026-09-13.xlsx",
+    "H:\\PropORACLE\\outputs\\2026-09-10\\graded_tennis_2026-09-10.xlsx",
+    "H:\\PropORACLE\\outputs\\2026-09-09\\graded_tennis_2026-09-09.xlsx",
+    "H:\\PropORACLE\\outputs\\2026-08-29\\graded_tennis_2026-08-29.xlsx"
+  ],
+  "note": "Game-log PT evidence attached; VOID rate alone is not the pass bar when scratches are real.",
+  "pulled_at": "2026-10-31T19:44:18Z"
+}

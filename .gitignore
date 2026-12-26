@@ -126,6 +126,9 @@ data/historical/sport_root_backups/
 data/historical/sport_root_stale/
 data/historical/archive_manifest_*.txt
 
+# Book ladder history (large monthly parquet; keep report MD/JSON tracked)
+data/book_line_history/*.parquet
+
 # Daily reports and hot-player snapshots (accumulate endlessly)
 data/reports/void_validator/
 data/reports/miss_attribution/

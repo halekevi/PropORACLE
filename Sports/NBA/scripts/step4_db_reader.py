@@ -17,6 +17,8 @@ Key functions:
 Output columns added by attach_stats() — identical schema across all sports:
     stat_g1 .. stat_gN
     stat_last5_avg, stat_last10_avg, stat_season_avg
+    stat_last5_median, stat_last10_median, stat_season_median
+        (median twins kept beside means for typical-level vs prop-line compare)
     last5_over, last5_under, last5_push, last5_hit_rate
     line_hit_rate_over_ou_5,  line_hit_rate_under_ou_5
     line_hit_rate_over_ou_10, line_hit_rate_under_ou_10
@@ -32,78 +34,59 @@ Soccer also adds:
 from __future__ import annotations
 
 import sqlite3
+import sys
 from pathlib import Path
 from typing import List, Optional
 
 import numpy as np
 import pandas as pd
 
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from utils.dnp_zero_void import is_dnp_zero_actual
+from utils.proporacle_ref_db import connect_ref_db, log_ref_db, resolve_ref_db
+from utils.stat_attach_guard import decide_attach
+
 # ── Default DB path ────────────────────────────────────────────────────────────
 _HERE = Path(__file__).resolve().parent
-# Canonical root cache (Sports/NBA/data/cache copy goes stale — do not prefer it).
-_REPO_ROOT = _HERE.parents[2]  # Sports/NBA/scripts -> PropORACLE
-DB_PATH = _REPO_ROOT / "data" / "cache" / "proporacle_ref.db"
+DB_PATH = resolve_ref_db(allow_missing=True)
 MIN_SAMPLE_FOR_TICKET = 4
 PERIOD_OVERRIDES_PATH = _HERE.parent / "data" / "reference" / "period_actual_overrides.csv"
 _PERIOD_OVERRIDES_CACHE: dict[tuple[str, str, str], List[float]] | None = None
 
 
-_LEGACY_NBA_DB = _HERE.parent / "data" / "cache" / "proporacle_ref.db"
-
-
-def _table_or_view_exists(con: sqlite3.Connection, name: str) -> bool:
-    row = con.execute(
-        "SELECT 1 FROM sqlite_master WHERE type IN ('table', 'view') AND name=? LIMIT 1",
-        (name,),
-    ).fetchone()
-    return row is not None
-
-
-def _ensure_period_history_visible(con: sqlite3.Connection, primary: Path) -> None:
-    """
-    Period step4 needs the nba1q table. History used to land only in
-    Sports/NBA/data/cache/proporacle_ref.db while step4 reads the root cache.
-    Attach that legacy DB and expose nba1q as a TEMP VIEW when missing.
-    """
-    if _table_or_view_exists(con, "nba1q"):
-        return
-    legacy = _LEGACY_NBA_DB
-    if not legacy.exists():
-        return
-    try:
-        if legacy.resolve() == Path(primary).resolve():
-            return
-    except OSError:
-        return
-    try:
-        con.execute("ATTACH DATABASE ? AS nba_period_legacy", (str(legacy),))
-        has = con.execute(
-            "SELECT 1 FROM nba_period_legacy.sqlite_master "
-            "WHERE type='table' AND name='nba1q' LIMIT 1"
-        ).fetchone()
-        if not has:
-            con.execute("DETACH DATABASE nba_period_legacy")
-            return
-        con.execute(
-            "CREATE TEMP VIEW nba1q AS SELECT * FROM nba_period_legacy.nba1q"
-        )
-        print(f"[step4-db] Attached period history from {legacy} (nba1q TEMP VIEW)")
-    except Exception as exc:  # noqa: BLE001 — soft fallback for period boards
-        print(f"[step4-db] WARN: could not attach legacy nba1q ({exc})")
+# Sports/NBA cache holds nba1q only; ATTACH it so period tables still resolve.
+NBA1Q_DB_PATH = _HERE.parent / "data" / "cache" / "proporacle_ref.db"
+REPO_DB_PATH = DB_PATH
 
 
 def open_db(db_path: Optional[Path] = None) -> sqlite3.Connection:
-    """Open the PropOracle reference DB (read-only safe, WAL mode)."""
-    path = Path(db_path) if db_path else DB_PATH
-    if not path.exists():
+    """Open the canonical ref DB (busy-timeout + retry). ATTACH nba1q sibling."""
+    path = Path(db_path) if db_path else resolve_ref_db()
+    candidates = [p for p in (path, DB_PATH, NBA1Q_DB_PATH) if p.exists()]
+    if not candidates:
         raise FileNotFoundError(
             f"PropOracle reference DB not found at {path}\n"
-            f"Run: py scripts/build_boxscore_ref.py --backfill --days 30"
+            f"Run: py scripts/build_boxscore_ref.py --backfill --days 30 --db {path}"
         )
-    con = sqlite3.connect(path)
-    con.execute("PRAGMA journal_mode=WAL;")
+    primary = candidates[0]
+    log_ref_db(primary, extra="source=step4")
+    con = connect_ref_db(primary)
     con.row_factory = sqlite3.Row
-    _ensure_period_history_visible(con, path)
+    seen = {primary.resolve()}
+    for i, extra in enumerate(candidates[1:]):
+        try:
+            rp = extra.resolve()
+        except OSError:
+            continue
+        if rp in seen:
+            continue
+        seen.add(rp)
+        try:
+            con.execute(f"ATTACH DATABASE ? AS ref{i}", (str(extra),))
+        except sqlite3.Error:
+            pass
     return con
 
 
@@ -222,10 +205,6 @@ _NBA_PROP_MAP = {
     "personal fouls":          "pf",
     "personalfouls":           "pf",
     "pf":                      "pf",
-    # Dunks: no dedicated ESPN traditional box column in this DB — attach
-    # leaves empty and step5 stamps no_five_game_file (flag, not a drop).
-    "dunks":                   "dunks",
-    "dunk":                    "dunks",
     "fantasy score":           "fantasy_score",
     "fantasy_score":           "fantasy_score",
     "fantasy":                 "fantasy_score",   # norm_prop maps "Fantasy Score" → "fantasy"
@@ -320,69 +299,136 @@ _SOCCER_PROP_MAP = {
 }
 
 
+# Canon key (from prop_key) → SQL box column. Spellings live in utils.prop_norm.
+_CANON_TO_NBA_BOX = {
+    "points": "pts",
+    "rebounds": "reb",
+    "assists": "ast",
+    "steals": "stl",
+    "blocks": "blk",
+    "turnovers": "tov",
+    "fgm": "fgm",
+    "fga": "fga",
+    "threes": "fg3m",
+    "threes_att": "fg3a",
+    "fg2m": "fg2m",
+    "fg2a": "fg2a",
+    "ftm": "ftm",
+    "fta": "fta",
+    "oreb": "oreb",
+    "dreb": "dreb",
+    "pf": "pf",
+    "dunks": "dunks",
+    "fantasy": "fantasy_score",
+    "pra": "pts + reb + ast",
+    "pts+reb": "pts + reb",
+    "pts+ast": "pts + ast",
+    "reb+ast": "reb + ast",
+    "stocks": "blk + stl",
+    "minutes": "minutes",
+}
+
+
 def _resolve_prop(prop_norm: str, sport: str) -> Optional[str]:
     """Return the SQL column expression for a prop_norm, or None if unknown."""
     p = str(prop_norm or "").lower().strip()
     # Strip trailing (combo) marker
     p = p.replace("(combo)", "").strip()
-    if sport in ("nba", "cbb"):
+    sport_u = str(sport or "").strip().lower()
+    try:
+        from utils.prop_norm import prop_key
+
+        key = prop_key(p, sport_u.upper())
+    except Exception:
+        key = None
+    if sport_u in ("nba", "cbb"):
+        if key and key in _CANON_TO_NBA_BOX:
+            return _CANON_TO_NBA_BOX[key]
         return _NBA_PROP_MAP.get(p)
-    if sport == "nhl":
+    if sport_u == "nhl":
         return _NHL_PROP_MAP.get(p)
-    if sport == "soccer":
+    if sport_u == "soccer":
         return _SOCCER_PROP_MAP.get(p)
     return None
 
 
 # ── Core DB query ──────────────────────────────────────────────────────────────
+_PT_COL = {
+    "soccer": "minutes_played",
+    "nba": "minutes",
+    "cbb": "minutes",
+    "nhl": "toi",
+}
+
+
 def _query_vals(con: sqlite3.Connection, table: str, where_clause: str,
                 stat_expr: str, params: tuple, n: int,
+                max_game_date: str = "",
                 *, card_window: bool = False,
                 regular_season_only: bool = False) -> List[float]:
-    """
-    Generic indexed stat query.
-    Returns up to n most-recent non-null values, newest first.
+    """Most-recent non-null values. DNP-zero (minutes/TOI==0) is voided, not an Under hit.
+
     card_window: keep regular + playoffs, drop preseason (PP card L5).
-    regular_season_only: legacy alias — prefer card_window (playoffs stay).
+    regular_season_only: legacy — prefer card_window (playoffs stay).
     """
+    from datetime import date as _date
+
+    from utils.step4_asof import game_date_before_slate_sql
+
+    ceil_sql, ceil_params = game_date_before_slate_sql(max_game_date)
+    pt = _PT_COL.get(table)
     filter_windows = card_window or regular_season_only
-    fetch_n = max(n * 8, n) if filter_windows else n
+    extra = max(n * 8, n) if filter_windows else max(n * 3, n)
+    pt_sel = pt if pt else "NULL"
     sql = f"""
-        SELECT game_date, {stat_expr} AS val
+        SELECT game_date, {stat_expr} AS val, {pt_sel} AS pt
         FROM {table}
         WHERE {where_clause}
           AND {stat_expr} IS NOT NULL
+          {ceil_sql}
         ORDER BY game_date DESC
-        LIMIT {fetch_n}
+        LIMIT {extra}
     """
     try:
-        rows = con.execute(sql, params).fetchall()
+        rows = con.execute(sql, tuple(params) + tuple(ceil_params)).fetchall()
     except Exception:
         return []
-    if not filter_windows:
-        return [float(r[1]) for r in rows if r[1] is not None]
-    try:
-        from datetime import date as _date
-        from utils.nba_minutes_role import classify_game
-    except Exception:
-        return [float(r[1]) for r in rows if r[1] is not None][:n]
-    # Card window = RS + playoffs. Legacy regular_season_only dropped playoffs
-    # and mismatched the PP card (Allen). Prefer card_window.
+
     if card_window:
         allow = {"regular", "playoffs"}
-    else:
+    elif regular_season_only:
         allow = {"regular"}
+    else:
+        allow = None
+
+    classify_game = None
+    if allow is not None:
+        try:
+            from utils.nba_minutes_role import classify_game as _cg
+
+            classify_game = _cg
+        except Exception:
+            allow = None
+
     out: List[float] = []
-    for gd, val in rows:
-        if val is None:
+    for r in rows:
+        gd, raw_val, pt_v = r[0], r[1], r[2] if len(r) > 2 else None
+        if raw_val is None:
             continue
         try:
-            d = _date.fromisoformat(str(gd)[:10])
-        except ValueError:
+            val = float(raw_val)
+        except (TypeError, ValueError):
             continue
-        if classify_game(d) not in allow:
+        if allow is not None and classify_game is not None:
+            try:
+                d = _date.fromisoformat(str(gd)[:10])
+            except ValueError:
+                continue
+            if classify_game(d) not in allow:
+                continue
+        if is_dnp_zero_actual(val, {"minutes": pt_v, "toi": pt_v}):
             continue
-        out.append(float(val))
+        out.append(val)
         if len(out) >= n:
             break
     return out
@@ -390,20 +436,25 @@ def _query_vals(con: sqlite3.Connection, table: str, where_clause: str,
 
 def get_vals_nba(con: sqlite3.Connection, espn_id: str,
                   prop_norm: str, n: int = 10, player_name: str = "",
-                  card_window: bool = False,
+                  max_game_date: str = "",
+                  *, card_window: bool = False,
                   regular_season_only: bool = False) -> List[float]:
     expr = _resolve_prop(prop_norm, "nba")
     if not expr:
         return []
     vals = _query_vals(
-        con, "nba", "ESPN_ATHLETE_ID = ?", expr, (str(espn_id),), n,
+        con, "nba",
+        "ESPN_ATHLETE_ID = ?", expr, (str(espn_id),), n,
+        max_game_date=max_game_date,
         card_window=card_window,
         regular_season_only=regular_season_only,
     )
     if not vals and player_name:
         norm = player_name.strip().lower()
         vals = _query_vals(
-            con, "nba", "lower(player) = ?", expr, (norm,), n,
+            con, "nba",
+            "lower(player) = ?", expr, (norm,), n,
+            max_game_date=max_game_date,
             card_window=card_window,
             regular_season_only=regular_season_only,
         )
@@ -478,11 +529,14 @@ def get_vals_nba_period(
     n: int = 10,
     player_name: str = "",
     segment: str = "1Q",
+    max_game_date: str = "",
 ) -> List[float]:
     """
     Period-scoped history lookup from nba1q table by segment (1Q/1H).
     Requires at least MIN_SAMPLE_FOR_TICKET rows to be considered usable.
     """
+    from utils.step4_asof import game_date_before_slate_sql
+    ceil_sql, ceil_params = game_date_before_slate_sql(max_game_date)
     prop_key = _norm_nba1q_prop(prop_norm)
     if not prop_key:
         return []
@@ -490,32 +544,34 @@ def get_vals_nba_period(
         vals = []
         if str(espn_id or "").strip():
             rows = con.execute(
-                """
+                f"""
                 SELECT actual
                 FROM nba1q
                 WHERE espn_player_id = ?
                   AND lower(prop_type) = ?
                   AND segment = ?
                   AND actual IS NOT NULL
+                  {ceil_sql}
                 ORDER BY game_date DESC
                 LIMIT ?
                 """,
-                (str(espn_id).strip(), prop_key, str(segment).strip().upper(), int(n)),
+                (str(espn_id).strip(), prop_key, str(segment).strip().upper()) + ceil_params + (int(n),),
             ).fetchall()
             vals = [float(r[0]) for r in rows if r[0] is not None]
         if not vals and player_name:
             rows = con.execute(
-                """
+                f"""
                 SELECT actual
                 FROM nba1q
                 WHERE lower(player) = ?
                   AND lower(prop_type) = ?
                   AND segment = ?
                   AND actual IS NOT NULL
+                  {ceil_sql}
                 ORDER BY game_date DESC
                 LIMIT ?
                 """,
-                (str(player_name).strip().lower(), prop_key, str(segment).strip().upper(), int(n)),
+                (str(player_name).strip().lower(), prop_key, str(segment).strip().upper()) + ceil_params + (int(n),),
             ).fetchall()
             vals = [float(r[0]) for r in rows if r[0] is not None]
         return vals
@@ -529,6 +585,7 @@ def get_vals_nba1q(
     prop_norm: str,
     n: int = 10,
     player_name: str = "",
+    max_game_date: str = "",
 ) -> List[float]:
     return get_vals_nba_period(
         con,
@@ -537,6 +594,7 @@ def get_vals_nba1q(
         n=n,
         player_name=player_name,
         segment="1Q",
+        max_game_date=max_game_date,
     )
 
 
@@ -546,6 +604,7 @@ def get_vals_nba1h(
     prop_norm: str,
     n: int = 10,
     player_name: str = "",
+    max_game_date: str = "",
 ) -> List[float]:
     """
     Build 1H history with period-safe precedence:
@@ -570,6 +629,7 @@ def get_vals_nba1h(
             n=n,
             player_name=player_name,
             segment="1H",
+            max_game_date=max_game_date,
         )
 
         # 2) Use 2Q rows as first-half cumulative fallback.
@@ -581,6 +641,7 @@ def get_vals_nba1h(
                 n=n,
                 player_name=player_name,
                 segment="2Q",
+                max_game_date=max_game_date,
             )
 
         # 3) Final fallback: sum 1Q + 2Q, but only when both are present.
@@ -593,12 +654,13 @@ def get_vals_nba1h(
                   AND lower(prop_type) = ?
                   AND segment IN ('1Q', '2Q')
                   AND actual IS NOT NULL
+                  AND (? = '' OR game_date < ?)
                 GROUP BY game_date
                 HAVING COUNT(DISTINCT segment) >= 2
                 ORDER BY game_date DESC
                 LIMIT ?
                 """,
-                (str(espn_id).strip(), prop_key, int(n)),
+                (str(espn_id).strip(), prop_key, str(max_game_date or ""), str(max_game_date or ""), int(n)),
             ).fetchall()
             vals = [float(r[1]) for r in rows if r[1] is not None]
 
@@ -611,12 +673,13 @@ def get_vals_nba1h(
                   AND lower(prop_type) = ?
                   AND segment IN ('1Q', '2Q')
                   AND actual IS NOT NULL
+                  AND (? = '' OR game_date < ?)
                 GROUP BY game_date
                 HAVING COUNT(DISTINCT segment) >= 2
                 ORDER BY game_date DESC
                 LIMIT ?
                 """,
-                (str(player_name).strip().lower(), prop_key, int(n)),
+                (str(player_name).strip().lower(), prop_key, str(max_game_date or ""), str(max_game_date or ""), int(n)),
             ).fetchall()
             vals = [float(r[1]) for r in rows if r[1] is not None]
 
@@ -626,16 +689,19 @@ def get_vals_nba1h(
 
 
 def get_vals_cbb(con: sqlite3.Connection, espn_id: str,
-                  prop_norm: str, n: int = 10) -> List[float]:
+                  prop_norm: str, n: int = 10,
+                  max_game_date: str = "") -> List[float]:
     expr = _resolve_prop(prop_norm, "cbb")
     if not expr:
         return []
     return _query_vals(con, "cbb",
-                       "ESPN_ATHLETE_ID = ?", expr, (str(espn_id),), n)
+                       "ESPN_ATHLETE_ID = ?", expr, (str(espn_id),), n,
+                       max_game_date=max_game_date)
 
 
 def get_vals_nhl(con: sqlite3.Connection, player: str,
-                  prop_norm: str, n: int = 10) -> List[float]:
+                  prop_norm: str, n: int = 10,
+                  max_game_date: str = "") -> List[float]:
     """
     NHL lookup by player name (no ESPN ID in NHL pipeline).
     Exact match first, then case-insensitive fallback.
@@ -644,28 +710,33 @@ def get_vals_nhl(con: sqlite3.Connection, player: str,
     if not expr:
         return []
     vals = _query_vals(con, "nhl",
-                       "player = ?", expr, (str(player),), n)
+                       "player = ?", expr, (str(player),), n,
+                       max_game_date=max_game_date)
     if not vals:
         vals = _query_vals(con, "nhl",
-                           "lower(player) = lower(?)", expr, (str(player),), n)
+                           "lower(player) = lower(?)", expr, (str(player),), n,
+                           max_game_date=max_game_date)
     return vals
 
 
 def get_vals_soccer(con: sqlite3.Connection, espn_player_id: str,
                      prop_norm: str, n: int = 10,
-                     player_name: str = "") -> List[float]:
+                     player_name: str = "",
+                     max_game_date: str = "") -> List[float]:
     expr = _resolve_prop(prop_norm, "soccer")
     if not expr:
         return []
     # Primary: lookup by ESPN player ID
     vals = _query_vals(con, "soccer",
-                       "espn_player_id = ?", expr, (str(espn_player_id),), n)
+                       "espn_player_id = ?", expr, (str(espn_player_id),), n,
+                       max_game_date=max_game_date)
     # Fallback: name-based lookup for FBref-sourced rows
     if not vals and player_name:
         norm = player_name.strip().lower()
         vals = _query_vals(con, "soccer",
                            "lower(player) = ? AND espn_player_id LIKE 'fbref_%'",
-                           expr, (norm,), n)
+                           expr, (norm,), n,
+                           max_game_date=max_game_date)
     return vals
 
 
@@ -683,14 +754,17 @@ def get_avg_passes_soccer(con: sqlite3.Connection, espn_player_id: str,
 
 
 def get_avg_minutes_nba(con: sqlite3.Connection, espn_id: str,
-                         n: int = 5, table: str = "nba") -> Optional[float]:
+                         n: int = 5, table: str = "nba",
+                         max_game_date: str = "") -> Optional[float]:
     vals = _query_vals(con, table, "ESPN_ATHLETE_ID = ?",
-                       "minutes", (str(espn_id),), n)
+                       "minutes", (str(espn_id),), n,
+                       max_game_date=max_game_date)
     return float(np.mean(vals)) if vals else None
 
 
 # ── Combo player support ───────────────────────────────────────────────────────
-def get_vals_combo(get_fn, con, ids: List[str], prop_norm: str, n: int) -> List[float]:
+def get_vals_combo(get_fn, con, ids: List[str], prop_norm: str, n: int,
+                   max_game_date: str = "") -> List[float]:
     """
     Sum stats across multiple players (combo props).
     Aligns by game index (most recent game 1, etc.).
@@ -698,7 +772,7 @@ def get_vals_combo(get_fn, con, ids: List[str], prop_norm: str, n: int) -> List[
     """
     per_player = []
     for pid in ids:
-        vals = get_fn(con, pid, prop_norm, n)
+        vals = get_fn(con, pid, prop_norm, n, max_game_date=max_game_date)
         if not vals:
             return []
         per_player.append(vals)
@@ -748,7 +822,6 @@ def attach_stats(
     line_col: str = "line",
     n: int = 10,
     combo_sep: str = "|",
-    slate_date: str = "",
 ) -> pd.DataFrame:
     """
     Attach stat columns to slate DataFrame from the SQLite reference DB.
@@ -775,6 +848,7 @@ def attach_stats(
     stat_cols = [f"stat_g{i}" for i in range(1, n + 1)]
     out_cols = stat_cols + [
         "stat_last5_avg", "stat_last10_avg", "stat_season_avg",
+        "stat_last5_median", "stat_last10_median", "stat_season_median",
         "last5_over", "last5_under", "last5_push", "last5_hit_rate",
         "line_hit_rate_over_ou_5",  "line_hit_rate_under_ou_5",
         "line_hit_rate_over_ou_10", "line_hit_rate_under_ou_10",
@@ -792,7 +866,8 @@ def attach_stats(
     slate["_line_num"] = pd.to_numeric(slate.get(line_col, ""), errors="coerce")
 
     status_counts = {"OK": 0, "NO_ID": 0, "NO_DATA": 0,
-                     "UNSUPPORTED_PROP": 0, "INSUFFICIENT_GAMES": 0}
+                     "UNSUPPORTED_PROP": 0, "INSUFFICIENT_GAMES": 0,
+                     "MAPPING_FAILURE": 0, "IMPLAUSIBLE_L5": 0}
 
     for idx, row in slate.iterrows():
         prop     = str(row.get(prop_col, "")).lower().strip()
@@ -820,23 +895,25 @@ def attach_stats(
             str(row.get("is_combo_player", "")).strip().lower() in ("1", "true", "yes")
         )
 
+        from utils.step4_asof import row_l5_cutoff
+        cutoff = row_l5_cutoff(row)
         if is_combo:
             ids = [p.strip() for p in raw_id.split(combo_sep) if p.strip()]
-            vals = get_vals_combo(get_fn, con, ids, prop, n)
+            vals = get_vals_combo(get_fn, con, ids, prop, n, max_game_date=cutoff)
         else:
             player_name = str(row.get("player", "")).strip()
-            if sport in ("nba", "nba1q", "nba1h", "cbb") and player_name:
-                if sport == "nba":
-                    # PP card L5 = RS + playoffs, never preseason.
-                    vals = get_fn(
-                        con, raw_id, prop, n,
-                        player_name=player_name,
-                        card_window=True,
-                    )
-                else:
-                    vals = get_fn(con, raw_id, prop, n, player_name=player_name)
+            if sport == "nba" and player_name:
+                # PP card L5 = RS + playoffs, never preseason.
+                vals = get_fn(
+                    con, raw_id, prop, n,
+                    player_name=player_name,
+                    max_game_date=cutoff,
+                    card_window=True,
+                )
+            elif sport in ("nba", "nba1q", "nba1h", "cbb") and player_name:
+                vals = get_fn(con, raw_id, prop, n, player_name=player_name, max_game_date=cutoff)
             else:
-                vals = get_fn(con, raw_id, prop, n)
+                vals = get_fn(con, raw_id, prop, n, max_game_date=cutoff)
 
         # Optional manual correction layer for known period feed mismatches.
         if sport in ("nba1q", "nba1h") and player_name:
@@ -849,24 +926,38 @@ def attach_stats(
             status_counts["NO_DATA"] += 1
             continue
 
-        if len(vals) < 2:
-            slate.at[idx, "stat_status"] = "INSUFFICIENT_GAMES"
-            status_counts["INSUFFICIENT_GAMES"] += 1
-            # Still attach what we have rather than voiding
-            # (1-game players are better than no data)
+        role = str(row.get("pos") or row.get("position_group") or row.get("role") or "")
+        kept, attach_status = decide_attach(vals, prop, line, role=role, min_games=2)
+        if kept is None or attach_status != "OK":
+            slate.at[idx, "stat_status"] = attach_status
+            status_counts[attach_status] = status_counts.get(attach_status, 0) + 1
+            continue
+        vals = kept
 
         # ── Fill per-game columns ──────────────────────────────────────────
         for i in range(1, n + 1):
             v = vals[i - 1] if (i - 1) < len(vals) else np.nan
             slate.at[idx, f"stat_g{i}"] = fmt_num(v)
+        if sport == "nba":
+            if "l5_window" not in slate.columns:
+                slate["l5_window"] = ""
+            slate.at[idx, "l5_window"] = "card_rs_playoffs"
 
         def avg_k(k):
             s = vals[:k] if len(vals) >= k else vals
             return float(np.mean(s)) if s else np.nan
 
+        def med_k(k):
+            s = vals[:k] if len(vals) >= k else vals
+            return float(np.median(s)) if s else np.nan
+
+        # Keep both: mean (existing) + median (typical level; ignores one-off spikes).
         slate.at[idx, "stat_last5_avg"]  = fmt_num(avg_k(5))
         slate.at[idx, "stat_last10_avg"] = fmt_num(avg_k(10))
         slate.at[idx, "stat_season_avg"] = fmt_num(float(np.mean(vals)))
+        slate.at[idx, "stat_last5_median"]  = fmt_num(med_k(5))
+        slate.at[idx, "stat_last10_median"] = fmt_num(med_k(10))
+        slate.at[idx, "stat_season_median"] = fmt_num(float(np.median(vals)))
 
         # ── Hit rates ──────────────────────────────────────────────────────
         if not np.isnan(line):
@@ -883,7 +974,7 @@ def attach_stats(
 
         # ── Sport-specific context columns ─────────────────────────────────
         if sport in ("nba", "cbb") and not is_combo:
-            min_avg = get_avg_minutes_nba(con, raw_id, n=5, table=sport)
+            min_avg = get_avg_minutes_nba(con, raw_id, n=5, table=sport, max_game_date=cutoff)
             if min_avg is not None:
                 slate.at[idx, "min_last5_avg"] = fmt_num(min_avg)
 

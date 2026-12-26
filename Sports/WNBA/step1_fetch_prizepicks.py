@@ -477,37 +477,21 @@ def _fetch_one_page(
 
         if r.status_code == 403:
             forbidden_retries += 1
-            if forbidden_retries > max_403_retries:
-                if not _QUIET_403:
-                    print(f"🛑 403 persists on page {page}. Stopping early.")
-                return False, True, cooldowns_used, forbidden_retries, [], []
+            # Polite client: one 403 ends the sport. No TLS rotation / warm retries —
+            # those were the main traffic burst after DataDome blocks.
             try:
-                session.cookies.clear()
-            except Exception:
-                pass
-            # Cap exponential sleep so CDP failover is not delayed 5–15+ minutes.
-            backoff = forbidden_backoff_base * (2 ** (forbidden_retries - 1)) + random.uniform(2, 8)
-            if fail_fast_403:
-                backoff = min(backoff, 12.0)
+                from utils.prizepicks_cdp import mark_datadome_cooldown
+
+                mark_datadome_cooldown(minutes=240)
+            except Exception as _cd_exc:
+                if not _QUIET_403:
+                    print(f"  [DataDome] could not write cooldown stamp: {_cd_exc}")
             if not _QUIET_403:
-                if forbidden_retries >= 2:
-                    print(
-                        f"⏸️ 403 retry {forbidden_retries}/{max_403_retries} (page {page}): "
-                        "rotating TLS-matched browser profile…"
-                    )
-                    _rotate_session_headers(session)
-                else:
-                    print(
-                        f"⏸️ 403 retry {forbidden_retries}/{max_403_retries} (page {page}): "
-                        "same client fingerprint; cookies cleared only"
-                    )
-                print(f"⏸️ sleeping {backoff:.1f}s...")
-            else:
-                if forbidden_retries >= 2:
-                    _rotate_session_headers(session)
-            time.sleep(backoff)
-            _warm_session(session)
-            continue
+                print(
+                    f"🛑 403 on page {page} — stopping immediately "
+                    f"(no retries; 4h shared cooldown)."
+                )
+            return False, True, cooldowns_used, forbidden_retries, [], []
 
         if r.status_code >= 500:
             time.sleep(5.0 * attempt)
@@ -540,9 +524,9 @@ def _fetch_pages_for_in_game(
     jitter_seconds: float,
     in_game: str,
     seen_ids: Set[str],
-    max_403_retries: int = 5,
+    max_403_retries: int = 0,
     forbidden_backoff_base: float = 15.0,
-    first_page_waves: int = 3,
+    first_page_waves: int = 1,
     fail_fast_403: bool = False,
 ) -> Tuple[List[dict], List[dict]]:
     all_data: List[dict] = []
@@ -552,9 +536,9 @@ def _fetch_pages_for_in_game(
     stop_paging = False
 
     session: Any | None = None
-    waves = max(1, int(first_page_waves))
+    # Never multi-wave after a 403 — session waves were re-hammering DataDome.
+    waves = 1 if fail_fast_403 else max(1, int(first_page_waves))
     if fail_fast_403:
-        waves = min(waves, 1)
         forbidden_backoff_base = min(float(forbidden_backoff_base), 6.0)
     page1_ok = False
 
@@ -659,9 +643,9 @@ def fetch_pages(
     cooldown_seconds: float,
     max_cooldowns: int,
     jitter_seconds: float,
-    max_403_retries: int = 5,
+    max_403_retries: int = 0,
     forbidden_backoff_base: float = 15.0,
-    first_page_waves: int = 3,
+    first_page_waves: int = 1,
     fail_fast_403: bool = False,
 ) -> Tuple[List[dict], List[dict]]:
     all_data: List[dict] = []
@@ -988,7 +972,13 @@ def main():
     ap.add_argument("--cooldown_seconds", type=float, default=60.0)
     ap.add_argument("--max_cooldowns",    type=int,   default=3)
     ap.add_argument("--jitter_seconds",   type=float, default=10.0)
-    ap.add_argument("--max_403_retries", "--max-retries", type=int, default=5)
+    ap.add_argument(
+        "--max_403_retries",
+        "--max-retries",
+        type=int,
+        default=0,
+        help="Deprecated: any 403 stops immediately and marks the shared 4h cooldown.",
+    )
     ap.add_argument(
         "--quiet-403",
         action="store_true",
@@ -997,13 +987,13 @@ def main():
     ap.add_argument(
         "--first-page-waves",
         type=int,
-        default=3,
-        help="On repeated page-1 403/empty failure, discard session and retry with fresh TLS (NBA-style).",
+        default=1,
+        help="Fresh-session waves on page-1 failure (default 1; kept low to avoid DataDome bursts).",
     )
     ap.add_argument(
         "--fail-fast-403",
         action="store_true",
-        help="Cap 403 backoff and session waves so callers can fail over to CDP quickly.",
+        help="Cap session waves so callers can fail over to CDP quickly (403 never retries).",
     )
     ap.add_argument("--min_rows",         type=int,   default=30)
     ap.add_argument("--min_teams",        type=int,   default=2)
@@ -1053,6 +1043,18 @@ def main():
             sport_tag = SPORT_TAG_BY_LEAGUE_ID.get(lid_s, "WNBA")
         except Exception:
             sport_tag = "WNBA"
+    try:
+        from utils.prizepicks_cdp import datadome_cooldown_active
+
+        _cd_active, _cd_secs = datadome_cooldown_active()
+        if _cd_active:
+            print(
+                f"🛑 DataDome cooldown active (~{_cd_secs}s left) — skipping "
+                f"{sport_tag} PrizePicks fetch."
+            )
+            sys.exit(2)
+    except Exception:
+        pass
     print(f"📡 Fetching PrizePicks {sport_tag} | league_id={lid_s}")
 
     data: List[dict] = []

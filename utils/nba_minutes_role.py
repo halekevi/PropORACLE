@@ -83,9 +83,24 @@ def _norm_team(v: object) -> str:
     return _TEAM_ALIASES.get(t, t)
 
 
+_NAME_SUFFIX_RE = None  # compiled lazily
+
+
 def _norm_name(s: object) -> str:
+    """Lowercase + strip accents + drop Jr/Sr/II–IV so PP 'Bobby Portis Jr.' hits box 'Bobby Portis'."""
+    global _NAME_SUFFIX_RE
+    import re
+
+    if _NAME_SUFFIX_RE is None:
+        _NAME_SUFFIX_RE = re.compile(
+            r"[\s.,]*\b(?:jr|sr|ii|iii|iv)\b\.?\s*$",
+            re.IGNORECASE,
+        )
     t = unicodedata.normalize("NFKD", str(s or "").strip().lower())
-    return "".join(c for c in t if not unicodedata.combining(c))
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    t = _NAME_SUFFIX_RE.sub("", t).strip(" .,")
+    # collapse internal whitespace
+    return " ".join(t.split())
 
 
 def _parse_date(raw: object) -> date | None:
@@ -128,31 +143,15 @@ def classify_game(d: date) -> str:
 
 # Root cache is canonical. Sports/NBA copy is supplemental (playoff rows) only.
 NBA_BOX_ROOT = _REPO / "data" / "cache" / "proporacle_ref.db"
-NBA_BOX_MAX_STALE_DAYS = 3
+# Kept for callers; freshness is last completed slate, not this calendar gap.
+NBA_BOX_MAX_STALE_DAYS = 1
 
 
 def _db_path() -> Path:
-    """Canonical NBA box DB = repo ``data/cache/proporacle_ref.db``.
+    """Canonical box DB: env / pin / newest worktree copy (see proporacle_ref_db)."""
+    from utils.proporacle_ref_db import resolve_ref_db
 
-    Do not fall through to the Sports/NBA copy — that path went stale through
-    June while the root DB already had October openers.
-    """
-    if NBA_BOX_ROOT.exists():
-        return NBA_BOX_ROOT
-    try:
-        from scripts.db_utils import default_db_path
-
-        p = Path(default_db_path())
-        if p.exists():
-            return p
-    except Exception:
-        pass
-    raise FileNotFoundError(
-        f"NBA box DB missing at {NBA_BOX_ROOT}. "
-        "Run: py -3.14 Sports/NBA/scripts/build_boxscore_ref.py "
-        "--sports nba --backfill --days 7 "
-        f"--db {NBA_BOX_ROOT}"
-    )
+    return resolve_ref_db()
 
 
 def nba_box_max_date(df: pd.DataFrame | None = None) -> date | None:
@@ -161,18 +160,9 @@ def nba_box_max_date(df: pd.DataFrame | None = None) -> date | None:
         mx = pd.to_datetime(df["game_date"], errors="coerce").max()
         if pd.notna(mx):
             return mx.date()
-    root = _db_path()
-    con = sqlite3.connect(str(root))
-    try:
-        row = con.execute("SELECT max(game_date) FROM nba").fetchone()
-    finally:
-        con.close()
-    if not row or not row[0]:
-        return None
-    try:
-        return date.fromisoformat(str(row[0])[:10])
-    except ValueError:
-        return None
+    from utils.proporacle_ref_db import peek_nba_max_date
+
+    return peek_nba_max_date(_db_path())
 
 
 def assert_nba_box_fresh(
@@ -180,21 +170,26 @@ def assert_nba_box_fresh(
     as_of: date | None = None,
     max_stale_days: int = NBA_BOX_MAX_STALE_DAYS,
     df: pd.DataFrame | None = None,
+    last_completed: date | None = None,
+    has_final=None,
 ) -> date:
-    """Raise if root/merged NBA boxes lag ``as_of`` by more than ``max_stale_days``."""
+    """Raise if boxes lag the last completed NBA slate (not calendar yesterday)."""
+    from utils.proporacle_ref_db import assert_ref_db_fresh
+
     as_of = as_of or date.today()
     mx = nba_box_max_date(df)
-    if mx is None:
-        raise RuntimeError(f"NBA box DB has no game_date rows (as_of={as_of})")
-    lag = (as_of - mx).days
-    if lag > int(max_stale_days):
-        raise RuntimeError(
-            f"NBA box DB stale: max game_date={mx} as_of={as_of} "
-            f"lag={lag}d > {max_stale_days}d. "
-            f"Refresh root DB: py -3.14 Sports/NBA/scripts/build_boxscore_ref.py "
-            f"--sports nba --date {as_of.isoformat()} --db {NBA_BOX_ROOT}"
-        )
-    return mx
+    _ = max_stale_days  # calendar gap is not the test
+    try:
+        path = _db_path()
+    except Exception:
+        path = NBA_BOX_ROOT
+    return assert_ref_db_fresh(
+        as_of=as_of,
+        db_max=mx,
+        last_completed=last_completed,
+        has_final=has_final,
+        path=path,
+    )
 
 
 _NBA_BOX_SQL = (
@@ -217,7 +212,9 @@ def _nba_db_candidates() -> list[Path]:
 
 
 def _read_nba_boxes(path: Path) -> pd.DataFrame:
-    con = sqlite3.connect(str(path))
+    from utils.proporacle_ref_db import connect_ref_db
+
+    con = connect_ref_db(path)
     try:
         # Older Sports/NBA copies may lack starter / season_window cols.
         have = {r[1] for r in con.execute("PRAGMA table_info(nba)")}
@@ -251,7 +248,7 @@ def _read_nba_boxes(path: Path) -> pd.DataFrame:
             "bs",
             "fantasy_score",
         ]
-        for opt in ("starter", "season_window", "preseason_year"):
+        for opt in ("starter", "season_window", "preseason_year", "dunks"):
             if opt in have:
                 cols.append(opt)
         sql = f"SELECT {', '.join(cols)} FROM nba"
@@ -262,15 +259,20 @@ def _read_nba_boxes(path: Path) -> pd.DataFrame:
         con.close()
 
 
-@lru_cache(maxsize=1)
-def load_nba_box_frame() -> pd.DataFrame:
+@lru_cache(maxsize=4)
+def load_nba_box_frame(require_fresh: bool = True) -> pd.DataFrame:
     """Union of NBA box caches (player + game_date).
 
-    Root ``data/cache/proporacle_ref.db`` is required and must be fresh
-    (max game_date within ``NBA_BOX_MAX_STALE_DAYS`` of today).
-    Sports/NBA copy may still merge in for playoff rows, but never as the
-    sole source.
+    Canonical ref DB (env / pin / newest worktree) must include the last
+    completed NBA slate. Sports/NBA copy may still merge playoff rows.
+
+    ``require_fresh=False`` still loads whatever boxes exist so step8 can
+    stamp minutes / RS-n columns; ``_META`` freshness FAIL is the board-level
+    gate when those columns stay blank.
     """
+    from utils.proporacle_ref_db import log_ref_db
+
+    log_ref_db(extra="source=load_nba_box_frame")
     frames = [_read_nba_boxes(p) for p in _nba_db_candidates()]
     frames = [f for f in frames if f is not None and not f.empty]
     if not frames:
@@ -314,10 +316,12 @@ def load_nba_box_frame() -> pd.DataFrame:
         "ra",
         "bs",
         "fantasy_score",
+        "dunks",
     ):
         if c in df.columns:
             df[c] = pd.to_numeric(df[c], errors="coerce")
-    assert_nba_box_fresh(as_of=date.today(), df=df)
+    if require_fresh:
+        assert_nba_box_fresh(as_of=date.today(), df=df)
     return df
 
 
@@ -412,6 +416,70 @@ def role_changed_from_minutes(
 
 
 CLEAN_MINUTES_GAP = 3.0
+NO_MINUTES_TOKEN = "no_minutes_data"
+_NBA_FAMILY_SPORTS = frozenset({"NBA", "NBA1H", "NBA1Q", "NBAP"})
+_BLANK_TOKENS = frozenset({"", "nan", "none", "<na>", "<na>"})
+
+
+def _row_sport(getter) -> str:
+    for key in ("sport", "League", "league", "Sport"):
+        raw = getter(key)
+        if raw is None:
+            continue
+        s = str(raw).strip().upper()
+        if s and s.lower() not in _BLANK_TOKENS:
+            return s
+    return ""
+
+
+def _is_blank_minutes_value(raw: object) -> bool:
+    if raw is None:
+        return True
+    try:
+        if isinstance(raw, float) and raw != raw:
+            return True
+    except (TypeError, ValueError):
+        pass
+    s = str(raw).strip().lower()
+    return s in _BLANK_TOKENS
+
+
+def ticket_minutes_fail_closed(row: object) -> bool:
+    """Ticket-facing minutes gate.
+
+    ``no_minutes_data`` always fails closed. For NBA-family rows a blank
+    Clean Minutes also fails closed (the 10-28 board left the column empty
+    and the missing-flag path treated that as fine). NFL / CFB / MLB never
+    carry the column and stay exempt.
+    """
+    getter = row.get if hasattr(row, "get") else None
+    if getter is None:
+        return False
+    for key in (
+        "minutes_flag",
+        "Minutes Flag",
+        "l5_minutes_gap",
+        "min_last5_avg",
+        "min_per_game",
+        "min_season_avg",
+        "clean_minutes",
+        "Clean Minutes",
+    ):
+        raw = getter(key)
+        if raw is None:
+            continue
+        s = str(raw).strip().lower()
+        if not s or s in _BLANK_TOKENS:
+            continue
+        if NO_MINUTES_TOKEN in s:
+            return True
+    sport = _row_sport(getter)
+    if sport not in _NBA_FAMILY_SPORTS:
+        return False
+    for key in ("clean_minutes", "Clean Minutes"):
+        if not _is_blank_minutes_value(getter(key)):
+            return False
+    return True
 
 
 def clean_minutes_ok(
@@ -440,6 +508,7 @@ def clean_minutes_ok(
 def player_minutes_profiles(
     *,
     as_of: date | None = None,
+    require_fresh: bool = True,
 ) -> dict[str, PlayerMinutesProfile]:
     """Key = normalized player name. Uses latest team from most recent game.
 
@@ -449,7 +518,7 @@ def player_minutes_profiles(
     Min Tier / role_mpg = season minutes (starter status). Preseason is stored
     separately and only drives the role_changed flag on attach.
     """
-    df = load_nba_box_frame()
+    df = load_nba_box_frame(require_fresh=require_fresh)
     if df.empty:
         return {}
     as_of = as_of or date.today()
@@ -546,7 +615,12 @@ def _status_from_preseason_starter(
     return _status_from_mpg(mpg)
 
 
-def attach_minutes_role_columns(df: pd.DataFrame, *, as_of: date | None = None) -> pd.DataFrame:
+def attach_minutes_role_columns(
+    df: pd.DataFrame,
+    *,
+    as_of: date | None = None,
+    require_fresh: bool = True,
+) -> pd.DataFrame:
     """Fill season/preseason minutes, l5 gap, Min Tier from season mpg.
 
     Preseason does not pull Min Tier down for rested starters. role_changed
@@ -554,7 +628,7 @@ def attach_minutes_role_columns(df: pd.DataFrame, *, as_of: date | None = None) 
     fields get no_minutes_data. clean_minutes marks the uncontaminated pool.
     """
     out = df.copy()
-    profiles = player_minutes_profiles(as_of=as_of)
+    profiles = player_minutes_profiles(as_of=as_of, require_fresh=require_fresh)
 
     def _ensure(col: str, default=None) -> None:
         if col not in out.columns:
@@ -580,12 +654,20 @@ def attach_minutes_role_columns(df: pd.DataFrame, *, as_of: date | None = None) 
     if player_col is None:
         return out
 
-    min_l5 = pd.to_numeric(out.get("min_last5_avg"), errors="coerce")
-    # Preserve L5-based tier in its own column before overwrite
-    if "minutes_tier" in out.columns:
-        out["minutes_tier_l5"] = out["minutes_tier"]
+    if "min_last5_avg" in out.columns:
+        min_l5 = pd.to_numeric(out["min_last5_avg"], errors="coerce")
     else:
-        out["minutes_tier_l5"] = min_l5.apply(tier_minutes_from_mpg)
+        min_l5 = pd.Series(float("nan"), index=out.index, dtype="float64")
+    # Always keep an L5-MPG tier (pocket ladders use this; season Min Tier can differ).
+    out["minutes_tier_l5"] = min_l5.map(tier_minutes_from_mpg)
+    # If L5 mpg missing, fall back to an existing string label (MEDIUM/HIGH/LOW).
+    if "minutes_tier_label" in out.columns:
+        lbl = out["minutes_tier_label"].astype(str).str.strip().str.upper()
+        miss = out["minutes_tier_l5"].isna() | out["minutes_tier_l5"].astype(str).isin(
+            {"", "NAN", "NONE", "UNKNOWN"}
+        )
+        ok = miss & lbl.isin({"HIGH", "MEDIUM", "LOW", "MED", "MID"})
+        out.loc[ok, "minutes_tier_l5"] = lbl[ok].replace({"MED": "MEDIUM", "MID": "MEDIUM"})
 
     season_avg: list[Any] = []
     pre_avg: list[Any] = []

@@ -105,17 +105,20 @@ NBA_CATEGORIES: tuple[PropCategory, ...] = (
         aliases=("FT Attempted", "FTA", "FT Att"),
         box=("fta",),
     ),
+    # DREB/OREB tabs are not always posted (thick board can omit them) — not required.
     _cat(
         "dreb",
         "Defensive Rebounds",
         aliases=("Def Rebounds", "DREB"),
         box=("dreb",),
+        required=False,
     ),
     _cat(
         "oreb",
         "Offensive Rebounds",
         aliases=("Off Rebounds", "OREB"),
         box=("oreb",),
+        required=False,
     ),
     _cat("turnovers", "Turnovers", aliases=("TO", "TOV"), box=("tov",)),
     _cat("pf", "Personal Fouls", aliases=("Fouls", "PF"), box=("pf",)),

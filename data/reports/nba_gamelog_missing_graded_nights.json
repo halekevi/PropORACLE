@@ -1,0 +1,268 @@
+{
+  "graded_player_nights": 10023,
+  "missing": 5277,
+  "window_nights": 4940,
+  "window_missing": 2346,
+  "reasons": {
+    "player_never_in_log": 2113,
+    "player_ok_date_ok_but_no_row": 171,
+    "date_absent_from_log": 62
+  },
+  "missing_dates": [
+    "2026-05-14"
+  ],
+  "players_never_in_log": [
+    "Aaron Gordon + Ace Bailey",
+    "Aaron Gordon + Brandin Podziemski",
+    "Aaron Gordon + Brice Sensabaugh",
+    "Aaron Gordon + De'Aaron Fox",
+    "Aaron Gordon + De'Anthony Melton",
+    "Aaron Gordon + Deni Avdija",
+    "Aaron Gordon + Gui Santos",
+    "Aaron Gordon + Jaden McDaniels",
+    "Aaron Gordon + Jrue Holiday",
+    "Aaron Gordon + Julius Randle",
+    "Aaron Gordon + Keldon Johnson",
+    "Aaron Gordon + Kristaps Porzi\u0146\u0123is",
+    "Aaron Gordon + Naz Reid",
+    "Aaron Gordon + Scoot Henderson",
+    "Aaron Gordon + Stephon Castle",
+    "Aaron Gordon + Toumani Camara",
+    "Aaron Nesmith + LeBron James",
+    "Ace Bailey + Aaron Gordon",
+    "Ace Bailey + Evan Mobley",
+    "Ace Bailey + Jamal Murray",
+    "Ace Bailey + James Harden",
+    "Ace Bailey + Jamir Watkins",
+    "Ace Bailey + Nikola Joki\u0107",
+    "Ace Bailey + Tim Hardaway",
+    "Adem Bona + Ausar Thompson",
+    "Adem Bona + Julius Randle",
+    "Adem Bona + Naz Reid",
+    "Adem Bona + Tobias Harris",
+    "Ajay Mitchell + Ace Bailey",
+    "Ajay Mitchell + Austin Reaves",
+    "Ajay Mitchell + Daniss Jenkins",
+    "Ajay Mitchell + De'Aaron Fox",
+    "Ajay Mitchell + Karl-Anthony Towns",
+    "Ajay Mitchell + LeBron James",
+    "Ajay Mitchell + Marcus Smart",
+    "Ajay Mitchell + Rui Hachimura",
+    "Ajay Mitchell + Stephon Castle",
+    "Alex Caruso + Stephon Castle",
+    "Alex Sarr + Joel Embiid",
+    "Alex Sarr + Paul George",
+    "Alex Sarr + VJ Edgecombe",
+    "Alperen Sengun + Ace Bailey",
+    "Alperen Sengun + Austin Reaves",
+    "Alperen Sengun + Brice Sensabaugh",
+    "Alperen Sengun + Cody Williams",
+    "Alperen Sengun + Deandre Ayton",
+    "Alperen Sengun + Jalen Brunson",
+    "Alperen Sengun + Joel Embiid",
+    "Alperen Sengun + Josh Hart",
+    "Alperen Sengun + Karl-Anthony Towns"
+  ],
+  "samples": [
+    {
+      "player": "Dennis Schr\u00f6der",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Nikola Joki\u0107",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Moussa Diabat\u00e9",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Killian Hayes",
+      "game_date": "2026-03-24",
+      "why": "player_ok_date_ok_but_no_row"
+    },
+    {
+      "player": "Precious Achiuwa",
+      "game_date": "2026-03-24",
+      "why": "player_ok_date_ok_but_no_row"
+    },
+    {
+      "player": "Tim Hardaway",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Trey Murphy",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Wendell Carter",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Tristan Silva",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "LaMelo Ball + Maxime Raynaud",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Brandon Miller + Maxime Raynaud",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Kon Knueppel + Maxime Raynaud",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Brandon Miller + DeMar DeRozan",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "LaMelo Ball + DeMar DeRozan",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Brandon Miller + Malik Monk",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "LaMelo Ball + Malik Monk",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Kon Knueppel + DeMar DeRozan",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Moussa Diabat\u00e9 + Maxime Raynaud",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Moussa Diabat\u00e9 + Precious Achiuwa",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Brandon Miller + Precious Achiuwa",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Coby White + DeMar DeRozan",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Coby White + Malik Monk",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Jalen Brunson + Trey Murphy",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Jalen Brunson + Zion Williamson",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Karl-Anthony Towns + Trey Murphy",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Karl-Anthony Towns + Zion Williamson",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Karl-Anthony Towns + Saddiq Bey",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "OG Anunoby + Zion Williamson",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "OG Anunoby + Trey Murphy",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "OG Anunoby + Saddiq Bey",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Mitchell Robinson + Zion Williamson",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Jalen Brunson + Dejounte Murray",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Josh Hart + Zion Williamson",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Josh Hart + Dejounte Murray",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Josh Hart + Trey Murphy",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Mikal Bridges + Trey Murphy",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Devin Booker + Nikola Joki\u0107",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Jalen Green + Nikola Joki\u0107",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Devin Booker + Jamal Murray",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    },
+    {
+      "player": "Jalen Green + Jamal Murray",
+      "game_date": "2026-03-24",
+      "why": "player_never_in_log"
+    }
+  ]
+}

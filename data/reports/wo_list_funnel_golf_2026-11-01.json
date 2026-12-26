@@ -1,0 +1,38 @@
+{
+  "sport": "GOLF",
+  "board": "H:\\PropORACLE\\outputs\\2026-11-01\\golf\\step8_golf_direction_clean.xlsx",
+  "ok": true,
+  "n_5of5": 1,
+  "n_4of5": 2,
+  "n_goblin_5of5": 0,
+  "n_goblin_4of5": 0,
+  "n_demon_5of5": 0,
+  "n_demon_4of5": 0,
+  "board_standard": 82,
+  "board_goblin": 17,
+  "board_demon": 10,
+  "partial_shown": 0,
+  "dropped_thin": 0,
+  "funnel": {
+    "board_date_check": "ok _META.slate_date=2026-11-01",
+    "board_sheet": "Golf",
+    "board_rows": 109,
+    "l5_source": "game_log",
+    "standard_rows": 82,
+    "goblin_rows": 17,
+    "demon_rows": 10,
+    "dropped_no_gamelog_l5": 57,
+    "dropped_l5_below_4": 18,
+    "kept_4of5": 2,
+    "kept_5of5": 1,
+    "dropped_l10_below_gate": 4,
+    "goblin_dropped_l5": 17,
+    "demon_dropped_no_gamelog_l5": 10
+  },
+  "gates": {
+    "5of5": "Standard, L5=5, L10 gate (NBA\u22658/10 n\u226510; else \u226580% n\u22657)",
+    "4of5": "Standard, L5\u22654, SAME L10 gate (never L10 5\u20137)",
+    "goblin": "Goblin OVER, L5\u22654, SAME L10 gate",
+    "demon": "Demon OVER only, L5\u22654, SAME L10 gate"
+  }
+}

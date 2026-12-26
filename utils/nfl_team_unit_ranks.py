@@ -303,6 +303,31 @@ def build_nfl_team_unit_ranks(
         method="min", ascending=True
     ).astype("Int64")
 
+    def _conf_rank(col: str, *, high: bool) -> pd.Series:
+        fn = _rank_high if high else _rank_low
+        return out.groupby("conference", group_keys=False)[col].transform(
+            lambda s: fn(pd.to_numeric(s, errors="coerce"))
+        )
+
+    out["conf_score_off_rank"] = _conf_rank("pf_pg", high=True)
+    out["conf_score_def_rank"] = _conf_rank("pa_pg", high=False)
+    out["conf_pass_off_rank"] = _conf_rank("pass_off_ypg", high=True)
+    out["conf_rush_off_rank"] = _conf_rank("rush_off_ypg", high=True)
+    out["conf_pass_def_rank"] = out.groupby("conference", group_keys=False)["pass_def_rank"].rank(
+        method="min", ascending=True
+    ).astype("Int64")
+    out["conf_rush_def_rank"] = out.groupby("conference", group_keys=False)["rush_def_rank"].rank(
+        method="min", ascending=True
+    ).astype("Int64")
+
+    out["nat_size"] = int(out["team"].nunique()) or 32
+    out["conf_size"] = out.groupby("conference")["team"].transform("count").astype("Int64")
+    out["div_size"] = out.groupby("division")["team"].transform("count").astype("Int64")
+    from datetime import datetime, timezone
+
+    out["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out["rank_as_of"] = out["updated_at"].str[:10]
+
     out["division"] = pd.Categorical(out["division"], categories=list(DIVISION_ORDER), ordered=True)
     out = out.sort_values(["division", "div_score_off_rank", "team"]).reset_index(drop=True)
     out["division"] = out["division"].astype(str)
@@ -409,8 +434,14 @@ def attach_nfl_unit_ranks(df: pd.DataFrame, repo: Path | None = None) -> pd.Data
         "team_score_def_rank",
         "team_pass_off_rank",
         "team_rush_off_rank",
+        "team_conf_score_off_rank",
+        "team_conf_score_def_rank",
         "opp_score_off_rank",
         "opp_score_def_rank",
+        "opp_conf_score_off_rank",
+        "opp_conf_score_def_rank",
+        "rank_as_of",
+        "rank_games",
     ]
     for c in extra:
         if c not in out.columns:
@@ -457,11 +488,17 @@ def attach_nfl_unit_ranks(df: pd.DataFrame, repo: Path | None = None) -> pd.Data
     out["team_score_def_rank"] = _join(t, "score_def_rank")
     out["team_pass_off_rank"] = _join(t, "pass_off_rank")
     out["team_rush_off_rank"] = _join(t, "rush_off_rank")
+    out["team_conf_score_off_rank"] = _join(t, "conf_score_off_rank")
+    out["team_conf_score_def_rank"] = _join(t, "conf_score_def_rank")
+    out["rank_as_of"] = _join(t, "rank_as_of")
+    out["rank_games"] = _join(t, "games")
     if opp_col:
         out["opp_div_score_off_rank"] = _join(o, "div_score_off_rank")
         out["opp_div_score_def_rank"] = _join(o, "div_score_def_rank")
         out["opp_score_off_rank"] = _join(o, "score_off_rank")
         out["opp_score_def_rank"] = _join(o, "score_def_rank")
+        out["opp_conf_score_off_rank"] = _join(o, "conf_score_off_rank")
+        out["opp_conf_score_def_rank"] = _join(o, "conf_score_def_rank")
         # Opponent offense ranks (tackle props use opp rush OFF, not rush D)
         out["opp_pass_off_rank"] = _join(o, "pass_off_rank")
         out["opp_rush_off_rank"] = _join(o, "rush_off_rank")
@@ -474,6 +511,7 @@ def write_nfl_unit_rank_artifacts(
     season: int | None = None,
     extra_seasons: list[int] | None = None,
     refresh_games: bool = False,
+    as_of: str | None = None,
 ) -> dict[str, Any]:
     root = repo or _REPO
     seasons = list(extra_seasons or [])
@@ -482,6 +520,11 @@ def write_nfl_unit_rank_artifacts(
         if s not in seasons:
             seasons.append(int(s))
     games = load_or_fetch_games(root, seasons=seasons, refresh=refresh_games)
+    # No lookahead: drop games on/after as_of (board date).
+    if as_of and not games.empty and "date" in games.columns:
+        cutoff = pd.Timestamp(str(as_of)[:10])
+        gdate = pd.to_datetime(games["date"], errors="coerce")
+        games = games.loc[gdate.isna() | (gdate < cutoff)].copy()
     if season is not None:
         yr = int(season)
     else:
@@ -490,9 +533,20 @@ def write_nfl_unit_rank_artifacts(
             if not games.empty and "season" in games.columns
             else pd.Series(dtype=int)
         )
+        # Prefer in-progress season with any games; else last full season.
+        inprog = [int(s) for s, n in counts.items() if int(n) >= 16]
         full = [int(s) for s, n in counts.items() if int(n) >= 200]
-        yr = max(full) if full else int(hint) - 1
+        if hint in inprog:
+            yr = int(hint)
+        elif inprog:
+            yr = max(inprog)
+        elif full:
+            yr = max(full)
+        else:
+            yr = int(hint) - 1
     ranks = build_nfl_team_unit_ranks(root, season=yr, games=games)
+    if as_of and not ranks.empty:
+        ranks["rank_as_of"] = str(as_of)[:10]
     ranks_path = root / "Sports/NFL/data/nfl_team_unit_ranks.csv"
     ranks_path.parent.mkdir(parents=True, exist_ok=True)
     ranks.to_csv(ranks_path, index=False, encoding="utf-8-sig")

@@ -400,15 +400,26 @@ def build_display_row(raw: dict, available_cols: set) -> dict:
     raw_under_L10 = safe_float(r("under_L10"))
     s5  = safe_float(r("sample_L5"))
     s10 = safe_float(r("sample_L10"))
+    def _safe_int(v):
+        if v is None:
+            return ""
+        try:
+            import math
+            if isinstance(v, float) and math.isnan(v):
+                return ""
+            return int(v)
+        except (TypeError, ValueError, OverflowError):
+            return ""
+
     if direction == "UNDER":
         # UNDER bets win when value < line, so "wins" = under count
-        win_L5  = int(raw_under_L5) if raw_under_L5 is not None else ""
-        win_L10 = int(raw_under_L10) if raw_under_L10 is not None else ""
+        win_L5 = _safe_int(raw_under_L5)
+        win_L10 = _safe_int(raw_under_L10)
     else:
-        win_L5  = int(raw_over_L5)  if raw_over_L5  is not None else ""
-        win_L10 = int(raw_over_L10) if raw_over_L10 is not None else ""
-    tot_L5  = int(s5)  if s5  is not None else ""
-    tot_L10 = int(s10) if s10 is not None else ""
+        win_L5 = _safe_int(raw_over_L5)
+        win_L10 = _safe_int(raw_over_L10)
+    tot_L5 = _safe_int(s5)
+    tot_L10 = _safe_int(s10)
     hit_L5_display  = f"{win_L5}/{tot_L5}"   if win_L5  != "" and tot_L5  != "" else ""
     hit_L10_display = f"{win_L10}/{tot_L10}" if win_L10 != "" and tot_L10 != "" else ""
 
@@ -449,14 +460,14 @@ def build_display_row(raw: dict, available_cols: set) -> dict:
         # Projection: best available rolling avg (used by combined_slate_tickets as "Proj")
         "projection":       fmt_num(r("avg_L5"), 2) or fmt_num(r("avg_L10"), 2) or fmt_num(r("avg_L20"), 2) or "",
         # Raw over/under counts for combined slate L5 Over / L5 Under columns
-        "over_L5_raw":      int(raw_over_L5)  if raw_over_L5  is not None else "",
-        "under_L5_raw":     int(raw_under_L5) if raw_under_L5 is not None else "",
-        "over_L10_raw":     int(raw_over_L10) if raw_over_L10 is not None else "",
-        "under_L10_raw":    int(raw_under_L10) if raw_under_L10 is not None else "",
-        "l5_over":          r("l5_over") or (int(raw_over_L5) if raw_over_L5 is not None else ""),
-        "l5_under":         r("l5_under") or (int(raw_under_L5) if raw_under_L5 is not None else ""),
-        "l10_over":         r("l10_over") or (int(raw_over_L10) if raw_over_L10 is not None else ""),
-        "l10_under":        r("l10_under") or (int(raw_under_L10) if raw_under_L10 is not None else ""),
+        "over_L5_raw":      _safe_int(raw_over_L5),
+        "under_L5_raw":     _safe_int(raw_under_L5),
+        "over_L10_raw":     _safe_int(raw_over_L10),
+        "under_L10_raw":    _safe_int(raw_under_L10),
+        "l5_over":          r("l5_over") or _safe_int(raw_over_L5),
+        "l5_under":         r("l5_under") or _safe_int(raw_under_L5),
+        "l10_over":         r("l10_over") or _safe_int(raw_over_L10),
+        "l10_under":        r("l10_under") or _safe_int(raw_under_L10),
         "l10_games_played": r("l10_games_played") or r("sample_L10"),
         "l10_streak":       r("l10_streak"),
         "hit_rate_l5":      r("hit_rate_l5"),

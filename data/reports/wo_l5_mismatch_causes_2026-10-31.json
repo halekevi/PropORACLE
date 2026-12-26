@@ -1,0 +1,4810 @@
+{
+  "pulled_at": "2026-10-31T23:01:11Z",
+  "slate": "2026-10-31",
+  "note": "PRE-PATCH board vs game-log L5. Cause tags are hypotheses \u2014 PrizePicks card last-5 is the ground truth. Do not patch board from log.",
+  "sports": {
+    "NHL": {
+      "sport": "NHL",
+      "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\nhl\\step8_nhl_pre_log_l5_2026-10-31.xlsx",
+      "n_compared": 147,
+      "n_mismatch": 100,
+      "mismatch_rate": 0.6802721088435374,
+      "cause_counts": {
+        "log_hotter_than_board_or_board_stale_line": 28,
+        "suspect_log_includes_zero_games_board_excludes": 3,
+        "one_game_disagreement_window_or_value": 40,
+        "board_hotter_than_log_window_or_missing_log_games": 16,
+        "suspect_board_padded_or_log_missing_easy_overs": 13
+      },
+      "samples": [
+        {
+          "player": "Jacob Trouba",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 3,
+          "log_l5": 5,
+          "delta_board_minus_log": -2,
+          "log_l5_values": [
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-20",
+              "stat": 1.0,
+              "toi": 23.133333333333333,
+              "opponent": "MTL",
+              "team": "SJ"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 1.0,
+              "toi": 23.783333333333335,
+              "opponent": "OTT",
+              "team": "SJ"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 0.0,
+              "toi": 23.533333333333335,
+              "opponent": "BOS",
+              "team": "SJ"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 1.0,
+              "toi": 24.65,
+              "opponent": "BUF",
+              "team": "SJ"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 0.0,
+              "toi": 24.0,
+              "opponent": "VAN",
+              "team": "SJ"
+            }
+          ],
+          "cause_tag": "log_hotter_than_board_or_board_stale_line",
+          "board_l5_over": 2,
+          "board_l5_under": 3
+        },
+        {
+          "player": "Filip Hronek",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 4,
+          "log_l5": 3,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            0.0,
+            0.0,
+            1.0,
+            2.0,
+            3.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-20",
+              "stat": 0.0,
+              "toi": 27.0,
+              "opponent": "CAR",
+              "team": "VAN"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 0.0,
+              "toi": 24.433333333333334,
+              "opponent": "DET",
+              "team": "VAN"
+            },
+            {
+              "game_date": "2026-10-25",
+              "stat": 1.0,
+              "toi": 25.65,
+              "opponent": "MIN",
+              "team": "VAN"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 2.0,
+              "toi": 27.133333333333333,
+              "opponent": "ANA",
+              "team": "VAN"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 3.0,
+              "toi": 27.05,
+              "opponent": "SJ",
+              "team": "VAN"
+            }
+          ],
+          "cause_tag": "suspect_log_includes_zero_games_board_excludes",
+          "board_l5_over": 1,
+          "board_l5_under": 4
+        },
+        {
+          "player": "Ridly Greig",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 4,
+          "log_l5": 3,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            1.0,
+            2.0,
+            2.0,
+            1.0,
+            0.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-21",
+              "stat": 1.0,
+              "toi": 17.116666666666667,
+              "opponent": "FLA",
+              "team": "OTT"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 2.0,
+              "toi": 19.116666666666667,
+              "opponent": "SJ",
+              "team": "OTT"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 2.0,
+              "toi": 19.4,
+              "opponent": "NYR",
+              "team": "OTT"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 1.0,
+              "toi": 15.866666666666667,
+              "opponent": "VGK",
+              "team": "OTT"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 0.0,
+              "toi": 19.366666666666667,
+              "opponent": "LA",
+              "team": "OTT"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1,
+          "board_l5_under": 4
+        },
+        {
+          "player": "Jake Sanderson",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 2.5,
+          "board_l5": 5,
+          "log_l5": 3,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            4.0,
+            2.0,
+            2.0,
+            4.0,
+            1.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-21",
+              "stat": 4.0,
+              "toi": 22.6,
+              "opponent": "FLA",
+              "team": "OTT"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 2.0,
+              "toi": 26.15,
+              "opponent": "SJ",
+              "team": "OTT"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 2.0,
+              "toi": 23.85,
+              "opponent": "NYR",
+              "team": "OTT"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 4.0,
+              "toi": 26.633333333333333,
+              "opponent": "VGK",
+              "team": "OTT"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 1.0,
+              "toi": 29.283333333333335,
+              "opponent": "LA",
+              "team": "OTT"
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 0,
+          "board_l5_under": 5
+        },
+        {
+          "player": "Martin Necas",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 2.5,
+          "board_l5": 5,
+          "log_l5": 3,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            2.0,
+            3.0,
+            1.0,
+            0.0,
+            4.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-19",
+              "stat": 2.0,
+              "toi": 17.666666666666668,
+              "opponent": "PHI",
+              "team": "COL"
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 3.0,
+              "toi": 19.083333333333332,
+              "opponent": "NJ",
+              "team": "COL"
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 1.0,
+              "toi": 16.533333333333335,
+              "opponent": "TB",
+              "team": "COL"
+            },
+            {
+              "game_date": "2026-10-25",
+              "stat": 0.0,
+              "toi": 19.116666666666667,
+              "opponent": "NSH",
+              "team": "COL"
+            },
+            {
+              "game_date": "2026-10-28",
+              "stat": 4.0,
+              "toi": 19.583333333333332,
+              "opponent": "NJ",
+              "team": "COL"
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 0,
+          "board_l5_under": 5
+        },
+        {
+          "player": "Anton Frondell",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 3,
+          "log_l5": 4,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            1.0,
+            1.0,
+            2.0,
+            1.0,
+            0.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-17",
+              "stat": 1.0,
+              "toi": 12.666666666666666,
+              "opponent": "DAL",
+              "team": "CHI"
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 1.0,
+              "toi": 14.1,
+              "opponent": "MTL",
+              "team": "CHI"
+            },
+            {
+              "game_date": "2026-10-25",
+              "stat": 2.0,
+              "toi": 16.783333333333335,
+              "opponent": "FLA",
+              "team": "CHI"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 1.0,
+              "toi": 15.533333333333333,
+              "opponent": "LA",
+              "team": "CHI"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 0.0,
+              "toi": 11.733333333333333,
+              "opponent": "DET",
+              "team": "CHI"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 2,
+          "board_l5_under": 3
+        },
+        {
+          "player": "Easton Cowan",
+          "prop": "points",
+          "side": "OVER",
+          "line": 0.5,
+          "board_l5": 4,
+          "log_l5": 5,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            3.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-20",
+              "stat": 3.0,
+              "toi": 13.633333333333333,
+              "opponent": "CBJ",
+              "team": "TOR"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 1.0,
+              "toi": 16.8,
+              "opponent": "NYR",
+              "team": "TOR"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 1.0,
+              "toi": 15.333333333333334,
+              "opponent": "EDM",
+              "team": "TOR"
+            },
+            {
+              "game_date": "2026-10-26",
+              "stat": 1.0,
+              "toi": 15.5,
+              "opponent": "CGY",
+              "team": "TOR"
+            },
+            {
+              "game_date": "2026-10-28",
+              "stat": 1.0,
+              "toi": 19.133333333333333,
+              "opponent": "SEA",
+              "team": "TOR"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 4,
+          "board_l5_under": 1
+        },
+        {
+          "player": "Emil Heineman",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 3,
+          "log_l5": 2,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            0.0,
+            6.0,
+            0.0,
+            4.0,
+            2.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-20",
+              "stat": 0.0,
+              "toi": 14.466666666666667,
+              "opponent": "ANA",
+              "team": "NYI"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 6.0,
+              "toi": 17.083333333333332,
+              "opponent": "LA",
+              "team": "NYI"
+            },
+            {
+              "game_date": "2026-10-25",
+              "stat": 0.0,
+              "toi": 15.0,
+              "opponent": "DAL",
+              "team": "NYI"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 4.0,
+              "toi": 18.0,
+              "opponent": "NSH",
+              "team": "NYI"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 2.0,
+              "toi": 17.15,
+              "opponent": "MIN",
+              "team": "NYI"
+            }
+          ],
+          "cause_tag": "suspect_log_includes_zero_games_board_excludes",
+          "board_l5_over": 2,
+          "board_l5_under": 3
+        },
+        {
+          "player": "Brandt Clarke",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 2,
+          "log_l5": 4,
+          "delta_board_minus_log": -2,
+          "log_l5_values": [
+            2.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-22",
+              "stat": 2.0,
+              "toi": 19.9,
+              "opponent": "NYI",
+              "team": "LA"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 1.0,
+              "toi": 20.033333333333335,
+              "opponent": "NJ",
+              "team": "LA"
+            },
+            {
+              "game_date": "2026-10-26",
+              "stat": 1.0,
+              "toi": 20.166666666666668,
+              "opponent": "NYR",
+              "team": "LA"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 1.0,
+              "toi": 22.283333333333335,
+              "opponent": "CHI",
+              "team": "LA"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 0.0,
+              "toi": 11.616666666666667,
+              "opponent": "OTT",
+              "team": "LA"
+            }
+          ],
+          "cause_tag": "log_hotter_than_board_or_board_stale_line",
+          "board_l5_over": 3,
+          "board_l5_under": 2
+        },
+        {
+          "player": "Alex Laferriere",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 2.5,
+          "board_l5": 4,
+          "log_l5": 3,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            2.0,
+            0.0,
+            2.0,
+            5.0,
+            7.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-22",
+              "stat": 2.0,
+              "toi": 22.283333333333335,
+              "opponent": "NYI",
+              "team": "LA"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 0.0,
+              "toi": 21.533333333333335,
+              "opponent": "NJ",
+              "team": "LA"
+            },
+            {
+              "game_date": "2026-10-26",
+              "stat": 2.0,
+              "toi": 18.283333333333335,
+              "opponent": "NYR",
+              "team": "LA"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 5.0,
+              "toi": 20.45,
+              "opponent": "CHI",
+              "team": "LA"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 7.0,
+              "toi": 22.3,
+              "opponent": "OTT",
+              "team": "LA"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1,
+          "board_l5_under": 4
+        },
+        {
+          "player": "Adam Fantilli",
+          "prop": "hits",
+          "side": "UNDER",
+          "line": 2.5,
+          "board_l5": 4,
+          "log_l5": 2,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            0.0,
+            2.0,
+            3.0,
+            3.0,
+            5.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-18",
+              "stat": 0.0,
+              "toi": 21.3,
+              "opponent": "MIN",
+              "team": "CBJ"
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 2.0,
+              "toi": 21.35,
+              "opponent": "TOR",
+              "team": "CBJ"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 3.0,
+              "toi": 19.166666666666668,
+              "opponent": "VGK",
+              "team": "CBJ"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 3.0,
+              "toi": 20.75,
+              "opponent": "PHI",
+              "team": "CBJ"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 5.0,
+              "toi": 22.283333333333335,
+              "opponent": "CAR",
+              "team": "CBJ"
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 1,
+          "board_l5_under": 4
+        },
+        {
+          "player": "Valeri Nichushkin",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 3,
+          "log_l5": 4,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            1.0,
+            0.0,
+            2.0,
+            1.0,
+            1.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-18",
+              "stat": 1.0,
+              "toi": 16.55,
+              "opponent": "MIN",
+              "team": "CBJ"
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 0.0,
+              "toi": 12.45,
+              "opponent": "TOR",
+              "team": "CBJ"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 2.0,
+              "toi": 17.216666666666665,
+              "opponent": "VGK",
+              "team": "CBJ"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 1.0,
+              "toi": 16.833333333333332,
+              "opponent": "PHI",
+              "team": "CBJ"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 1.0,
+              "toi": 18.033333333333335,
+              "opponent": "CAR",
+              "team": "CBJ"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 2,
+          "board_l5_under": 3
+        },
+        {
+          "player": "Nazem Kadri",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 2.5,
+          "board_l5": 2,
+          "log_l5": 4,
+          "delta_board_minus_log": -2,
+          "log_l5_values": [
+            1.0,
+            2.0,
+            1.0,
+            3.0,
+            2.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-19",
+              "stat": 1.0,
+              "toi": 21.283333333333335,
+              "opponent": "PHI",
+              "team": "COL"
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 2.0,
+              "toi": 21.6,
+              "opponent": "NJ",
+              "team": "COL"
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 1.0,
+              "toi": 15.05,
+              "opponent": "TB",
+              "team": "COL"
+            },
+            {
+              "game_date": "2026-10-25",
+              "stat": 3.0,
+              "toi": 16.666666666666668,
+              "opponent": "NSH",
+              "team": "COL"
+            },
+            {
+              "game_date": "2026-10-28",
+              "stat": 2.0,
+              "toi": 15.1,
+              "opponent": "NJ",
+              "team": "COL"
+            }
+          ],
+          "cause_tag": "log_hotter_than_board_or_board_stale_line",
+          "board_l5_over": 3,
+          "board_l5_under": 2
+        },
+        {
+          "player": "Anthony Cirelli",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 4,
+          "log_l5": 3,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            1.0,
+            2.0,
+            1.0,
+            2.0,
+            1.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-17",
+              "stat": 1.0,
+              "toi": 17.066666666666666,
+              "opponent": "VAN",
+              "team": "TB"
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 2.0,
+              "toi": 10.5,
+              "opponent": "VGK",
+              "team": "TB"
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 1.0,
+              "toi": 17.316666666666666,
+              "opponent": "COL",
+              "team": "TB"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 2.0,
+              "toi": 19.766666666666666,
+              "opponent": "UTA",
+              "team": "TB"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 1.0,
+              "toi": 19.0,
+              "opponent": "WPG",
+              "team": "TB"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1,
+          "board_l5_under": 4
+        },
+        {
+          "player": "David Pastrnak",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 3.5,
+          "board_l5": 1,
+          "log_l5": 4,
+          "delta_board_minus_log": -3,
+          "log_l5_values": [
+            0.0,
+            3.0,
+            5.0,
+            1.0,
+            3.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-20",
+              "stat": 0.0,
+              "toi": 21.683333333333334,
+              "opponent": "DAL",
+              "team": "BOS"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 3.0,
+              "toi": 16.616666666666667,
+              "opponent": "NSH",
+              "team": "BOS"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 5.0,
+              "toi": 20.4,
+              "opponent": "SJ",
+              "team": "BOS"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 1.0,
+              "toi": 22.65,
+              "opponent": "CAR",
+              "team": "BOS"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 3.0,
+              "toi": 21.466666666666665,
+              "opponent": "STL",
+              "team": "BOS"
+            }
+          ],
+          "cause_tag": "log_hotter_than_board_or_board_stale_line",
+          "board_l5_over": 4,
+          "board_l5_under": 1
+        },
+        {
+          "player": "Philip Broberg",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 3,
+          "log_l5": 2,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            6.0,
+            3.0,
+            1.0,
+            6.0,
+            1.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-20",
+              "stat": 6.0,
+              "toi": 23.683333333333334,
+              "opponent": "WPG",
+              "team": "STL"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 3.0,
+              "toi": 22.85,
+              "opponent": "VGK",
+              "team": "STL"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 1.0,
+              "toi": 24.55,
+              "opponent": "CAR",
+              "team": "STL"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 6.0,
+              "toi": 26.183333333333334,
+              "opponent": "MTL",
+              "team": "STL"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 1.0,
+              "toi": 25.916666666666668,
+              "opponent": "BOS",
+              "team": "STL"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 2,
+          "board_l5_under": 3
+        },
+        {
+          "player": "Dylan Cozens",
+          "prop": "hits",
+          "side": "UNDER",
+          "line": 3.0,
+          "board_l5": 3,
+          "log_l5": 2,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            2.0,
+            1.0,
+            5.0,
+            4.0,
+            4.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-21",
+              "stat": 2.0,
+              "toi": 18.4,
+              "opponent": "FLA",
+              "team": "OTT"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 1.0,
+              "toi": 17.283333333333335,
+              "opponent": "SJ",
+              "team": "OTT"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 5.0,
+              "toi": 16.766666666666666,
+              "opponent": "NYR",
+              "team": "OTT"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 4.0,
+              "toi": 17.5,
+              "opponent": "VGK",
+              "team": "OTT"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 4.0,
+              "toi": 17.5,
+              "opponent": "LA",
+              "team": "OTT"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 0,
+          "board_l5_under": 3
+        },
+        {
+          "player": "William Nylander",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 2.5,
+          "board_l5": 1,
+          "log_l5": 2,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            2.0,
+            1.0,
+            3.0,
+            4.0,
+            3.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-20",
+              "stat": 2.0,
+              "toi": 17.933333333333334,
+              "opponent": "CBJ",
+              "team": "TOR"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 1.0,
+              "toi": 20.2,
+              "opponent": "NYR",
+              "team": "TOR"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 3.0,
+              "toi": 15.983333333333333,
+              "opponent": "EDM",
+              "team": "TOR"
+            },
+            {
+              "game_date": "2026-10-26",
+              "stat": 4.0,
+              "toi": 19.233333333333334,
+              "opponent": "CGY",
+              "team": "TOR"
+            },
+            {
+              "game_date": "2026-10-28",
+              "stat": 3.0,
+              "toi": 22.216666666666665,
+              "opponent": "SEA",
+              "team": "TOR"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 4,
+          "board_l5_under": 1
+        },
+        {
+          "player": "Bo Horvat",
+          "prop": "faceoffs_won",
+          "side": "UNDER",
+          "line": 10.0,
+          "board_l5": 5,
+          "log_l5": 1,
+          "delta_board_minus_log": 4,
+          "log_l5_values": [
+            11.0,
+            11.0,
+            7.0,
+            11.0,
+            11.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-20",
+              "stat": 11.0,
+              "toi": 21.583333333333332,
+              "opponent": "ANA",
+              "team": "NYI"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 11.0,
+              "toi": 21.55,
+              "opponent": "LA",
+              "team": "NYI"
+            },
+            {
+              "game_date": "2026-10-25",
+              "stat": 7.0,
+              "toi": 19.3,
+              "opponent": "DAL",
+              "team": "NYI"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 11.0,
+              "toi": 26.066666666666666,
+              "opponent": "NSH",
+              "team": "NYI"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 11.0,
+              "toi": 20.95,
+              "opponent": "MIN",
+              "team": "NYI"
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 0,
+          "board_l5_under": 5
+        },
+        {
+          "player": "Kiefer Sherwood",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 4,
+          "log_l5": 0,
+          "delta_board_minus_log": 4,
+          "log_l5_values": [
+            2.0,
+            3.0,
+            5.0,
+            3.0,
+            3.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-20",
+              "stat": 2.0,
+              "toi": 16.233333333333334,
+              "opponent": "MTL",
+              "team": "SJ"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 3.0,
+              "toi": 18.65,
+              "opponent": "OTT",
+              "team": "SJ"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 5.0,
+              "toi": 14.933333333333334,
+              "opponent": "BOS",
+              "team": "SJ"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 3.0,
+              "toi": 16.033333333333335,
+              "opponent": "BUF",
+              "team": "SJ"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 3.0,
+              "toi": 18.016666666666666,
+              "opponent": "VAN",
+              "team": "SJ"
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 1,
+          "board_l5_under": 4
+        }
+      ]
+    },
+    "NFL": {
+      "sport": "NFL",
+      "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\nfl\\step8_nfl_pre_log_l5_2026-10-31.xlsx",
+      "n_compared": 4,
+      "n_mismatch": 1,
+      "mismatch_rate": 0.25,
+      "cause_counts": {
+        "one_game_disagreement_window_or_value": 1
+      },
+      "samples": [
+        {
+          "player": "Tucker Kraft",
+          "prop": "receptions",
+          "side": "OVER",
+          "line": 4.5,
+          "board_l5": 3,
+          "log_l5": 4,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            6.0,
+            5.0,
+            5.0,
+            4.0,
+            6.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-04",
+              "stat": 6.0,
+              "minutes": 1.0,
+              "team": "9"
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 5.0,
+              "minutes": 1.0,
+              "team": "9"
+            },
+            {
+              "game_date": "2026-10-19",
+              "stat": 5.0,
+              "minutes": 1.0,
+              "team": "9"
+            },
+            {
+              "game_date": "2026-10-25",
+              "stat": 4.0,
+              "minutes": 1.0,
+              "team": "9"
+            },
+            {
+              "game_date": "2026-10-30",
+              "stat": 6.0,
+              "minutes": 1.0,
+              "team": "9"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 3.0,
+          "board_l5_under": 2.0
+        }
+      ]
+    },
+    "TENNIS": {
+      "sport": "TENNIS",
+      "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\tennis\\step8_tennis_pre_log_l5_2026-10-31.xlsx",
+      "n_compared": 296,
+      "n_mismatch": 233,
+      "mismatch_rate": 0.7871621621621622,
+      "cause_counts": {
+        "one_game_disagreement_window_or_value": 46,
+        "board_hotter_than_log_window_or_missing_log_games": 129,
+        "log_hotter_than_board_or_board_stale_line": 56,
+        "suspect_board_padded_or_log_missing_easy_overs": 2
+      },
+      "samples": [
+        {
+          "player": "Storm Hunter",
+          "prop": "total games won",
+          "side": "OVER",
+          "line": 6.5,
+          "board_l5": 1,
+          "log_l5": 0,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-03",
+              "stat": 4.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Maria Sakkari",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-03",
+              "stat": 4.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Maria Sakkari",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-03",
+              "stat": 4.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Maria Sakkari",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-03",
+              "stat": 4.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Maria Sakkari",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-03",
+              "stat": 4.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Maria Sakkari",
+              "team": ""
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Toby Samuel",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 39.5,
+          "board_l5": 1,
+          "log_l5": 0,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-20",
+              "stat": 22.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Zizou Bergs",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 22.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Zizou Bergs",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 22.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Zizou Bergs",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 22.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Zizou Bergs",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 22.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Zizou Bergs",
+              "team": ""
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Toby Samuel",
+          "prop": "total games won",
+          "side": "OVER",
+          "line": 20.5,
+          "board_l5": 1,
+          "log_l5": 0,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-20",
+              "stat": 9.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Zizou Bergs",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 9.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Zizou Bergs",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 9.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Zizou Bergs",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 9.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Zizou Bergs",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 9.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Zizou Bergs",
+              "team": ""
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Rei Sakamoto",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 39.5,
+          "board_l5": 1,
+          "log_l5": 0,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            18.0,
+            18.0,
+            18.0,
+            18.0,
+            18.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-20",
+              "stat": 18.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 18.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 18.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 18.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 18.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Rei Sakamoto",
+          "prop": "total games won",
+          "side": "OVER",
+          "line": 20.5,
+          "board_l5": 1,
+          "log_l5": 0,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-20",
+              "stat": 6.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 6.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 6.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 6.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 6.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Juncheng Shang",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 38.5,
+          "board_l5": 5,
+          "log_l5": 1,
+          "delta_board_minus_log": 4,
+          "log_l5_values": [
+            20.0,
+            39.0,
+            30.0,
+            18.0,
+            16.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-01-05",
+              "stat": 20.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-1 7-6(2)",
+              "opponent": "Alexander Bublik",
+              "team": ""
+            },
+            {
+              "game_date": "2026-01-19",
+              "stat": 39.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-4 6-7(2) 6-4 6-0",
+              "opponent": "Roberto Bautista Agut",
+              "team": ""
+            },
+            {
+              "game_date": "2026-01-19",
+              "stat": 30.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "7-6(6) 6-2 6-3",
+              "opponent": "Botic Van De Zandschulp",
+              "team": ""
+            },
+            {
+              "game_date": "2026-02-16",
+              "stat": 18.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-4 6-2",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            },
+            {
+              "game_date": "2026-02-23",
+              "stat": 16.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-1 6-3",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 5.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Juncheng Shang",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 38.5,
+          "board_l5": 5,
+          "log_l5": 1,
+          "delta_board_minus_log": 4,
+          "log_l5_values": [
+            20.0,
+            39.0,
+            30.0,
+            18.0,
+            16.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-01-05",
+              "stat": 20.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-1 7-6(2)",
+              "opponent": "Alexander Bublik",
+              "team": ""
+            },
+            {
+              "game_date": "2026-01-19",
+              "stat": 39.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-4 6-7(2) 6-4 6-0",
+              "opponent": "Roberto Bautista Agut",
+              "team": ""
+            },
+            {
+              "game_date": "2026-01-19",
+              "stat": 30.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "7-6(6) 6-2 6-3",
+              "opponent": "Botic Van De Zandschulp",
+              "team": ""
+            },
+            {
+              "game_date": "2026-02-16",
+              "stat": 18.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-4 6-2",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            },
+            {
+              "game_date": "2026-02-23",
+              "stat": 16.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-1 6-3",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 5.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Dalibor Svrcina",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 38.5,
+          "board_l5": 2,
+          "log_l5": 0,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            17.0,
+            17.0,
+            17.0,
+            17.0,
+            17.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-12",
+              "stat": 17.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-12",
+              "stat": 17.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-12",
+              "stat": 17.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-12",
+              "stat": 17.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-12",
+              "stat": 17.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 2.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Xiyu Wang",
+          "prop": "total games won",
+          "side": "OVER",
+          "line": 6.5,
+          "board_l5": 5,
+          "log_l5": 4,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            12.0,
+            5.0,
+            12.0,
+            13.0,
+            9.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2025-10-20",
+              "stat": 12.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-3 2-6 6-3",
+              "opponent": "Elisabetta Cocciaretto",
+              "team": ""
+            },
+            {
+              "game_date": "2025-10-27",
+              "stat": 5.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-1 6-4",
+              "opponent": "Leylah Fernandez",
+              "team": ""
+            },
+            {
+              "game_date": "2026-05-25",
+              "stat": 12.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-3 6-1",
+              "opponent": "Danka Kovinic",
+              "team": ""
+            },
+            {
+              "game_date": "2026-05-25",
+              "stat": 13.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-3 7-5",
+              "opponent": "Yuliia Starodubtseva",
+              "team": ""
+            },
+            {
+              "game_date": "2026-05-25",
+              "stat": 9.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-3 7-6(4)",
+              "opponent": "Sorana Cirstea",
+              "team": ""
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 5.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Yibing Wu",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 39.0,
+          "board_l5": 5,
+          "log_l5": 0,
+          "delta_board_minus_log": 5,
+          "log_l5_values": [
+            20.0,
+            21.0,
+            21.0,
+            30.0,
+            30.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-02-23",
+              "stat": 20.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "7-6(4) 6-1",
+              "opponent": "Flavio Cobolli",
+              "team": ""
+            },
+            {
+              "game_date": "2026-03-18",
+              "stat": 21.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-2 7-6(3)",
+              "opponent": "Gabriel Diallo",
+              "team": ""
+            },
+            {
+              "game_date": "2026-03-30",
+              "stat": 21.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "7-6(6) 6-2",
+              "opponent": "Alex Bolt",
+              "team": ""
+            },
+            {
+              "game_date": "2026-05-25",
+              "stat": 30.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "7-5 6-2 6-4",
+              "opponent": "Marcos Giron",
+              "team": ""
+            },
+            {
+              "game_date": "2026-05-25",
+              "stat": 30.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "6-4 6-4 6-4",
+              "opponent": "Flavio Cobolli",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 5.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Dino Prizmic",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 37.5,
+          "board_l5": 4,
+          "log_l5": 0,
+          "delta_board_minus_log": 4,
+          "log_l5_values": [
+            29.0,
+            29.0,
+            29.0,
+            29.0,
+            29.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-21",
+              "stat": 29.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Damir Dzumhur",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-21",
+              "stat": 29.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Damir Dzumhur",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-21",
+              "stat": 29.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Damir Dzumhur",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-21",
+              "stat": 29.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Damir Dzumhur",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-21",
+              "stat": 29.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Damir Dzumhur",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 4.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Tommy Paul",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 33.5,
+          "board_l5": 5,
+          "log_l5": 0,
+          "delta_board_minus_log": 5,
+          "log_l5_values": [
+            23.0,
+            23.0,
+            23.0,
+            23.0,
+            23.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-30",
+              "stat": 23.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Carlos Alcaraz",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-30",
+              "stat": 23.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Carlos Alcaraz",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-30",
+              "stat": 23.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Carlos Alcaraz",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-30",
+              "stat": 23.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Carlos Alcaraz",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-30",
+              "stat": 23.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Carlos Alcaraz",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 5.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Terence Atmane",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 39.5,
+          "board_l5": 4,
+          "log_l5": 0,
+          "delta_board_minus_log": 4,
+          "log_l5_values": [
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-23",
+              "stat": 20.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 20.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 20.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 20.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 20.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Daniil Medvedev",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 4.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Alexander Bublik",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 38.5,
+          "board_l5": 2,
+          "log_l5": 0,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            36.0,
+            36.0,
+            36.0,
+            36.0,
+            36.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-23",
+              "stat": 36.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 36.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 36.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 36.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 36.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 2.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Alexander Bublik",
+          "prop": "total games won",
+          "side": "OVER",
+          "line": 20.5,
+          "board_l5": 2,
+          "log_l5": 0,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            18.0,
+            18.0,
+            18.0,
+            18.0,
+            18.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-23",
+              "stat": 18.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 18.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 18.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 18.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 18.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Karen Khachanov",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 2.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Brandon Nakashima",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 35.5,
+          "board_l5": 5,
+          "log_l5": 0,
+          "delta_board_minus_log": 5,
+          "log_l5_values": [
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-28",
+              "stat": 30.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Tallon Griekspoor",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-28",
+              "stat": 30.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Tallon Griekspoor",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-28",
+              "stat": 30.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Tallon Griekspoor",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-28",
+              "stat": 30.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Tallon Griekspoor",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-28",
+              "stat": 30.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Tallon Griekspoor",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 5.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Karen Khachanov",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 36.5,
+          "board_l5": 5,
+          "log_l5": 0,
+          "delta_board_minus_log": 5,
+          "log_l5_values": [
+            23.0,
+            23.0,
+            23.0,
+            23.0,
+            23.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-27",
+              "stat": 23.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Carlos Alcaraz",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 23.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Carlos Alcaraz",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 23.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Carlos Alcaraz",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 23.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Carlos Alcaraz",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 23.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Carlos Alcaraz",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 5.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Lorenzo Musetti",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 35.5,
+          "board_l5": 5,
+          "log_l5": 0,
+          "delta_board_minus_log": 5,
+          "log_l5_values": [
+            32.0,
+            32.0,
+            32.0,
+            32.0,
+            32.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-29",
+              "stat": 32.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Arthur Fery",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 32.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Arthur Fery",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 32.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Arthur Fery",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 32.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Arthur Fery",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 32.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Arthur Fery",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 5.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Alexander Blockx",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 35.5,
+          "board_l5": 2,
+          "log_l5": 0,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            33.0,
+            33.0,
+            33.0,
+            33.0,
+            33.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-09",
+              "stat": 33.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Quentin Halys",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 33.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Quentin Halys",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 33.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Quentin Halys",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 33.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Quentin Halys",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 33.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Quentin Halys",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 2.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Quentin Halys",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 37.5,
+          "board_l5": 5,
+          "log_l5": 0,
+          "delta_board_minus_log": 5,
+          "log_l5_values": [
+            36.0,
+            36.0,
+            36.0,
+            36.0,
+            36.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-26",
+              "stat": 36.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Holger Rune",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-26",
+              "stat": 36.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Holger Rune",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-26",
+              "stat": 36.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Holger Rune",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-26",
+              "stat": 36.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Holger Rune",
+              "team": ""
+            },
+            {
+              "game_date": "2026-10-26",
+              "stat": 36.0,
+              "matches": 1.0,
+              "void_match": 0,
+              "score": "",
+              "opponent": "Holger Rune",
+              "team": ""
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 5.0,
+          "board_l5_under": 0.0
+        }
+      ]
+    },
+    "SOCCER": {
+      "sport": "SOCCER",
+      "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\soccer\\step8_soccer_pre_log_l5_2026-10-31.xlsx",
+      "n_compared": 30,
+      "n_mismatch": 23,
+      "mismatch_rate": 0.7666666666666667,
+      "cause_counts": {
+        "one_game_disagreement_window_or_value": 12,
+        "board_hotter_than_log_window_or_missing_log_games": 5,
+        "suspect_board_padded_or_log_missing_easy_overs": 2,
+        "suspect_log_includes_zero_games_board_excludes": 2,
+        "log_hotter_than_board_or_board_stale_line": 2
+      },
+      "samples": [
+        {
+          "player": "\u00d3scar Jim\u00e9nez",
+          "prop": "goalie saves",
+          "side": "OVER",
+          "line": 3.0,
+          "board_l5": 2,
+          "log_l5": 1,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            5.0,
+            1.0,
+            1.0,
+            1.0,
+            3.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-25",
+              "stat": 5.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ATL"
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ATL"
+            },
+            {
+              "game_date": "2026-10-16",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ATL"
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ATL"
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ATL"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 2.0,
+          "board_l5_under": 0.0
+        },
+        {
+          "player": "Orlando Mosquera",
+          "prop": "goalie saves",
+          "side": "OVER",
+          "line": 2.5,
+          "board_l5": 3,
+          "log_l5": 4,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            3.0,
+            1.0,
+            3.0,
+            5.0,
+            5.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-12",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "FAY"
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "FAY"
+            },
+            {
+              "game_date": "2026-10-15",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "FAY"
+            },
+            {
+              "game_date": "2026-10-19",
+              "stat": 5.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "FAY"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 5.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "FAY"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 3.0,
+          "board_l5_under": 2.0
+        },
+        {
+          "player": "Cristiano Ronaldo",
+          "prop": "shots",
+          "side": "UNDER",
+          "line": 5.0,
+          "board_l5": 5,
+          "log_l5": 3,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            2.0,
+            0.0,
+            6.0,
+            3.0,
+            6.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-12",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NSR"
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NSR"
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 6.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NSR"
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NSR"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 6.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NSR"
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 0.0,
+          "board_l5_under": 5.0
+        },
+        {
+          "player": "Alex Freeman",
+          "prop": "shots",
+          "side": "OVER",
+          "line": 0.5,
+          "board_l5": 3,
+          "log_l5": 2,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-17",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "VIL"
+            },
+            {
+              "game_date": "2026-09-20",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "VIL"
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "VIL"
+            },
+            {
+              "game_date": "2026-10-17",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "VIL"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "VIL"
+            }
+          ],
+          "cause_tag": "suspect_board_padded_or_log_missing_easy_overs",
+          "board_l5_over": 3.0,
+          "board_l5_under": 2.0
+        },
+        {
+          "player": "Berke \u00d6zer",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.5,
+          "board_l5": 5,
+          "log_l5": 4,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            3.0,
+            2.0,
+            1.0,
+            5.0,
+            3.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-20",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LILL"
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LILL"
+            },
+            {
+              "game_date": "2026-10-21",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LILL"
+            },
+            {
+              "game_date": "2026-10-25",
+              "stat": 5.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LILL"
+            },
+            {
+              "game_date": "2026-10-30",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LILL"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 0.0,
+          "board_l5_under": 5.0
+        },
+        {
+          "player": "Jo\u00e3o F\u00e9lix",
+          "prop": "shots on target",
+          "side": "OVER",
+          "line": 1.5,
+          "board_l5": 3,
+          "log_l5": 1,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            1.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-12",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NSR"
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NSR"
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NSR"
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NSR"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NSR"
+            }
+          ],
+          "cause_tag": "suspect_board_padded_or_log_missing_easy_overs",
+          "board_l5_over": 3.0,
+          "board_l5_under": 2.0
+        },
+        {
+          "player": "Luis Jim\u00e9nez",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.5,
+          "board_l5": 4,
+          "log_l5": 2,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            5.0,
+            5.0,
+            3.0,
+            4.0,
+            3.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-08-28",
+              "stat": 5.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NCX"
+            },
+            {
+              "game_date": "2026-09-05",
+              "stat": 5.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NCX"
+            },
+            {
+              "game_date": "2026-09-11",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NCX"
+            },
+            {
+              "game_date": "2026-09-27",
+              "stat": 4.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NCX"
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "NCX"
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 1.0,
+          "board_l5_under": 4.0
+        },
+        {
+          "player": "Nicol\u00e1s Ib\u00e1\u00f1ez",
+          "prop": "shots",
+          "side": "UNDER",
+          "line": 3.5,
+          "board_l5": 4,
+          "log_l5": 5,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            2.0,
+            3.0,
+            3.0,
+            1.0,
+            2.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-12",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            },
+            {
+              "game_date": "2026-09-26",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            },
+            {
+              "game_date": "2026-10-17",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            },
+            {
+              "game_date": "2026-10-25",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1.0,
+          "board_l5_under": 4.0
+        },
+        {
+          "player": "Manuel Neuer",
+          "prop": "goalie saves",
+          "side": "OVER",
+          "line": 2.0,
+          "board_l5": 2,
+          "log_l5": 3,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            3.0,
+            1.0,
+            2.0,
+            3.0,
+            3.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-08-28",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "MUN"
+            },
+            {
+              "game_date": "2026-09-05",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "MUN"
+            },
+            {
+              "game_date": "2026-09-18",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "MUN"
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "MUN"
+            },
+            {
+              "game_date": "2026-10-21",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "MUN"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 2.0,
+          "board_l5_under": 1.0
+        },
+        {
+          "player": "Julen Agirrezabala",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.0,
+          "board_l5": 4,
+          "log_l5": 2,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            3.0,
+            4.0,
+            0.0,
+            5.0,
+            0.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-16",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "RAC"
+            },
+            {
+              "game_date": "2026-09-19",
+              "stat": 4.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "RAC"
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "RAC"
+            },
+            {
+              "game_date": "2026-10-18",
+              "stat": 5.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "RAC"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "RAC"
+            }
+          ],
+          "cause_tag": "suspect_log_includes_zero_games_board_excludes",
+          "board_l5_over": 1.0,
+          "board_l5_under": 4.0
+        },
+        {
+          "player": "\u00d3scar Garc\u00eda",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.0,
+          "board_l5": 3,
+          "log_l5": 1,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            2.0,
+            3.0,
+            5.0,
+            6.0,
+            4.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-14",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LEO"
+            },
+            {
+              "game_date": "2026-09-20",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LEO"
+            },
+            {
+              "game_date": "2026-10-17",
+              "stat": 5.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LEO"
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 6.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LEO"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 4.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LEO"
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 1.0,
+          "board_l5_under": 3.0
+        },
+        {
+          "player": "Mat\u00edas Dituro",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.0,
+          "board_l5": 3,
+          "log_l5": 2,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            2.0,
+            4.0,
+            0.0,
+            6.0,
+            4.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-15",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ELC"
+            },
+            {
+              "game_date": "2026-09-18",
+              "stat": 4.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ELC"
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ELC"
+            },
+            {
+              "game_date": "2026-10-17",
+              "stat": 6.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ELC"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 4.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ELC"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1.0,
+          "board_l5_under": 3.0
+        },
+        {
+          "player": "Donovan L\u00e9on",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.0,
+          "board_l5": 2,
+          "log_l5": 4,
+          "delta_board_minus_log": -2,
+          "log_l5_values": [
+            4.0,
+            0.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-09",
+              "stat": 4.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ABH"
+            },
+            {
+              "game_date": "2026-09-13",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ABH"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ABH"
+            },
+            {
+              "game_date": "2026-10-27",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ABH"
+            },
+            {
+              "game_date": "2026-10-30",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "ABH"
+            }
+          ],
+          "cause_tag": "log_hotter_than_board_or_board_stale_line",
+          "board_l5_over": 1.0,
+          "board_l5_under": 2.0
+        },
+        {
+          "player": "Kevin Mier",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.0,
+          "board_l5": 3,
+          "log_l5": 2,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            3.0,
+            1.0,
+            7.0,
+            4.0,
+            2.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-08-28",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            },
+            {
+              "game_date": "2026-09-06",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            },
+            {
+              "game_date": "2026-09-12",
+              "stat": 7.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            },
+            {
+              "game_date": "2026-09-19",
+              "stat": 4.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1.0,
+          "board_l5_under": 3.0
+        },
+        {
+          "player": "Olivier Giroud",
+          "prop": "shots on target",
+          "side": "UNDER",
+          "line": 0.5,
+          "board_l5": 3,
+          "log_l5": 2,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            2.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-08-23",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LILL"
+            },
+            {
+              "game_date": "2026-08-28",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LILL"
+            },
+            {
+              "game_date": "2026-09-03",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LILL"
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LILL"
+            },
+            {
+              "game_date": "2026-10-17",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "LILL"
+            }
+          ],
+          "cause_tag": "suspect_log_includes_zero_games_board_excludes",
+          "board_l5_over": 2.0,
+          "board_l5_under": 3.0
+        },
+        {
+          "player": "Agust\u00edn Palavecino",
+          "prop": "shots",
+          "side": "OVER",
+          "line": 3.0,
+          "board_l5": 3,
+          "log_l5": 1,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            1.0,
+            5.0,
+            1.0,
+            2.0,
+            2.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-26",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 5.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            },
+            {
+              "game_date": "2026-10-17",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            },
+            {
+              "game_date": "2026-10-21",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            },
+            {
+              "game_date": "2026-10-25",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "CAZ"
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 3.0,
+          "board_l5_under": 1.0
+        },
+        {
+          "player": "James Beadle",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 2.5,
+          "board_l5": 3,
+          "log_l5": 2,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            3.0,
+            2.0,
+            1.0,
+            4.0,
+            3.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-19",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "BIR"
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "BIR"
+            },
+            {
+              "game_date": "2026-10-13",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "BIR"
+            },
+            {
+              "game_date": "2026-10-17",
+              "stat": 4.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "BIR"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "BIR"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 2.0,
+          "board_l5_under": 3.0
+        },
+        {
+          "player": "R\u00faben Neves",
+          "prop": "shots",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 2,
+          "log_l5": 4,
+          "delta_board_minus_log": -2,
+          "log_l5_values": [
+            1.0,
+            1.0,
+            1.0,
+            2.0,
+            1.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-07",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "HIL"
+            },
+            {
+              "game_date": "2026-09-12",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "HIL"
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "HIL"
+            },
+            {
+              "game_date": "2026-10-19",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "HIL"
+            },
+            {
+              "game_date": "2026-10-23",
+              "stat": 1.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "HIL"
+            }
+          ],
+          "cause_tag": "log_hotter_than_board_or_board_stale_line",
+          "board_l5_over": 3.0,
+          "board_l5_under": 2.0
+        },
+        {
+          "player": "Milan Borjan",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.5,
+          "board_l5": 3,
+          "log_l5": 4,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            3.0,
+            3.0,
+            0.0,
+            3.0,
+            10.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-13",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "RIY"
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "RIY"
+            },
+            {
+              "game_date": "2026-10-20",
+              "stat": 0.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "RIY"
+            },
+            {
+              "game_date": "2026-10-24",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "RIY"
+            },
+            {
+              "game_date": "2026-10-29",
+              "stat": 10.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "RIY"
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 2.0,
+          "board_l5_under": 3.0
+        },
+        {
+          "player": "Mike Maignan",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 2.0,
+          "board_l5": 3,
+          "log_l5": 0,
+          "delta_board_minus_log": 3,
+          "log_l5_values": [
+            3.0,
+            2.0,
+            3.0,
+            5.0,
+            2.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-11",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "MIL"
+            },
+            {
+              "game_date": "2026-10-18",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "MIL"
+            },
+            {
+              "game_date": "2026-10-22",
+              "stat": 3.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "MIL"
+            },
+            {
+              "game_date": "2026-10-25",
+              "stat": 5.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "MIL"
+            },
+            {
+              "game_date": "2026-10-28",
+              "stat": 2.0,
+              "minutes": 90.0,
+              "opponent": "",
+              "team": "MIL"
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 2.0,
+          "board_l5_under": 3.0
+        }
+      ]
+    },
+    "GOLF": {
+      "sport": "GOLF",
+      "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\golf\\step8_golf_pre_log_l5_2026-10-31.xlsx",
+      "n_compared": 30,
+      "n_mismatch": 24,
+      "mismatch_rate": 0.8,
+      "cause_counts": {
+        "one_game_disagreement_window_or_value": 14,
+        "board_hotter_than_log_window_or_missing_log_games": 10
+      },
+      "samples": [
+        {
+          "player": "Corey Conners",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.0,
+          "board_l5": 2,
+          "log_l5": 1,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            70.0,
+            70.0,
+            69.0,
+            69.0,
+            64.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-08-16",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-09-17",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-09-18",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-09-19",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-09-20",
+              "stat": 64.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1.0,
+          "board_l5_under": 2.0
+        },
+        {
+          "player": "Brian Campbell",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 69.0,
+          "board_l5": 4,
+          "log_l5": 2,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            68.0,
+            70.0,
+            72.0,
+            70.0,
+            68.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-07-31",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-08-01",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-08-02",
+              "stat": 72.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-08-06",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-08-07",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 1.0,
+          "board_l5_under": 4.0
+        },
+        {
+          "player": "Christiaan Bezuidenhout",
+          "prop": "strokes",
+          "side": "OVER",
+          "line": 68.0,
+          "board_l5": 3,
+          "log_l5": 1,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            68.0,
+            68.0,
+            68.0,
+            70.0,
+            68.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-04",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-08",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 3.0,
+          "board_l5_under": 1.0
+        },
+        {
+          "player": "Tom Kim",
+          "prop": "strokes",
+          "side": "OVER",
+          "line": 67.5,
+          "board_l5": 3,
+          "log_l5": 4,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            68.0,
+            67.0,
+            68.0,
+            68.0,
+            68.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-08-23",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-08-27",
+              "stat": 67.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-08-28",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-08-29",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-08-30",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 3.0,
+          "board_l5_under": 2.0
+        },
+        {
+          "player": "Chandler Phillips",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.5,
+          "board_l5": 2,
+          "log_l5": 0,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            70.0,
+            70.0,
+            71.0,
+            71.0,
+            69.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-02",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-08",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 71.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 71.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 3.0,
+          "board_l5_under": 2.0
+        },
+        {
+          "player": "Trace Crowe",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.5,
+          "board_l5": 4,
+          "log_l5": 5,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            67.0,
+            66.0,
+            65.0,
+            64.0,
+            66.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-20",
+              "stat": 67.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-01",
+              "stat": 66.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-02",
+              "stat": 65.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-03",
+              "stat": 64.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-04",
+              "stat": 66.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1.0,
+          "board_l5_under": 4.0
+        },
+        {
+          "player": "Keita Nakajima",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.0,
+          "board_l5": 1,
+          "log_l5": 0,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            71.0,
+            69.0,
+            74.0,
+            69.0,
+            68.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-18",
+              "stat": 71.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-08",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 74.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1.0,
+          "board_l5_under": 1.0
+        },
+        {
+          "player": "Brice Garnett",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 69.0,
+          "board_l5": 4,
+          "log_l5": 1,
+          "delta_board_minus_log": 3,
+          "log_l5_values": [
+            73.0,
+            69.0,
+            65.0,
+            69.0,
+            69.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-20",
+              "stat": 73.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-01",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-02",
+              "stat": 65.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-03",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-04",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 1.0,
+          "board_l5_under": 4.0
+        },
+        {
+          "player": "Max Homa",
+          "prop": "strokes",
+          "side": "OVER",
+          "line": 68.5,
+          "board_l5": 3,
+          "log_l5": 2,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            68.0,
+            65.0,
+            68.0,
+            70.0,
+            70.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-04",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-08",
+              "stat": 65.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 3.0,
+          "board_l5_under": 2.0
+        },
+        {
+          "player": "Steven Fisk",
+          "prop": "strokes",
+          "side": "OVER",
+          "line": 68.5,
+          "board_l5": 2,
+          "log_l5": 3,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            67.0,
+            74.0,
+            76.0,
+            70.0,
+            67.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-04",
+              "stat": 67.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-08",
+              "stat": 74.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 76.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 67.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 2.0,
+          "board_l5_under": 3.0
+        },
+        {
+          "player": "Zecheng Dou",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.5,
+          "board_l5": 3,
+          "log_l5": 2,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            65.0,
+            69.0,
+            65.0,
+            70.0,
+            73.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-20",
+              "stat": 65.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-01",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-02",
+              "stat": 65.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-03",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-04",
+              "stat": 73.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 2.0,
+          "board_l5_under": 3.0
+        },
+        {
+          "player": "Jeffrey Kang",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 69.0,
+          "board_l5": 4,
+          "log_l5": 1,
+          "delta_board_minus_log": 3,
+          "log_l5_values": [
+            69.0,
+            70.0,
+            71.0,
+            69.0,
+            68.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-08-07",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-09-17",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-09-18",
+              "stat": 71.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-01",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-02",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 0.0,
+          "board_l5_under": 4.0
+        },
+        {
+          "player": "Luke Clanton",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.5,
+          "board_l5": 5,
+          "log_l5": 3,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            75.0,
+            67.0,
+            69.0,
+            65.0,
+            62.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-18",
+              "stat": 75.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-01",
+              "stat": 67.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-02",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-03",
+              "stat": 65.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-04",
+              "stat": 62.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 0.0,
+          "board_l5_under": 5.0
+        },
+        {
+          "player": "Jackson Suber",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.0,
+          "board_l5": 4,
+          "log_l5": 1,
+          "delta_board_minus_log": 3,
+          "log_l5_values": [
+            70.0,
+            72.0,
+            70.0,
+            67.0,
+            70.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-04",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-08",
+              "stat": 72.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 67.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 1.0,
+          "board_l5_under": 4.0
+        },
+        {
+          "player": "Doug Ghim",
+          "prop": "strokes",
+          "side": "OVER",
+          "line": 67.5,
+          "board_l5": 3,
+          "log_l5": 4,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            69.0,
+            69.0,
+            68.0,
+            70.0,
+            67.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-04",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-08",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 67.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 3.0,
+          "board_l5_under": 2.0
+        },
+        {
+          "player": "Gordon Sargent",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.5,
+          "board_l5": 4,
+          "log_l5": 3,
+          "delta_board_minus_log": 1,
+          "log_l5_values": [
+            70.0,
+            67.0,
+            65.0,
+            66.0,
+            69.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-20",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-01",
+              "stat": 67.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-02",
+              "stat": 65.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-03",
+              "stat": 66.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-04",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 1.0,
+          "board_l5_under": 4.0
+        },
+        {
+          "player": "Mackenzie Hughes",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.5,
+          "board_l5": 3,
+          "log_l5": 1,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            70.0,
+            64.0,
+            70.0,
+            70.0,
+            71.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-18",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-09-19",
+              "stat": 64.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-09-20",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-01",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-02",
+              "stat": 71.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 2.0,
+          "board_l5_under": 3.0
+        },
+        {
+          "player": "Max Greyserman",
+          "prop": "strokes",
+          "side": "OVER",
+          "line": 68.5,
+          "board_l5": 2,
+          "log_l5": 3,
+          "delta_board_minus_log": -1,
+          "log_l5_values": [
+            67.0,
+            70.0,
+            71.0,
+            74.0,
+            68.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-10-02",
+              "stat": 67.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-08",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-09",
+              "stat": 71.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-10",
+              "stat": 74.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-11",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "one_game_disagreement_window_or_value",
+          "board_l5_over": 2.0,
+          "board_l5_under": 3.0
+        },
+        {
+          "player": "Kensei Hirata",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 69.5,
+          "board_l5": 4,
+          "log_l5": 2,
+          "delta_board_minus_log": 2,
+          "log_l5_values": [
+            71.0,
+            68.0,
+            79.0,
+            70.0,
+            68.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-08-09",
+              "stat": 71.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-09-17",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-09-18",
+              "stat": 79.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-01",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-02",
+              "stat": 68.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 1.0,
+          "board_l5_under": 4.0
+        },
+        {
+          "player": "Adrien Dumont De Chassart",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 69.0,
+          "board_l5": 5,
+          "log_l5": 1,
+          "delta_board_minus_log": 4,
+          "log_l5_values": [
+            78.0,
+            69.0,
+            65.0,
+            69.0,
+            70.0
+          ],
+          "log_l5_box": [
+            {
+              "game_date": "2026-09-18",
+              "stat": 78.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-01",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-02",
+              "stat": 65.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-03",
+              "stat": 69.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            },
+            {
+              "game_date": "2026-10-04",
+              "stat": 70.0,
+              "opponent": "",
+              "team": "",
+              "rounds": 1.0
+            }
+          ],
+          "cause_tag": "board_hotter_than_log_window_or_missing_log_games",
+          "board_l5_over": 0.0,
+          "board_l5_under": 5.0
+        }
+      ]
+    }
+  }
+}

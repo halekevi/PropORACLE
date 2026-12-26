@@ -1,0 +1,295 @@
+{
+  "built_at_et": "2026-11-01T16:01:02.736655-05:00",
+  "tip_buffer_min": 30,
+  "rule_1b": true,
+  "rule_1a_demons": true,
+  "preview": false,
+  "standard": {
+    "book": "Standard",
+    "qualifying": [
+      "TENNIS"
+    ],
+    "sport_meta": {
+      "NBA": {
+        "sport": "NBA",
+        "list_rows": 3,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "all tips started or within 30m (or unparseable)",
+        "players": []
+      },
+      "CFB": {
+        "sport": "CFB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NHL": {
+        "sport": "NHL",
+        "list_rows": 1,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "all tips started or within 30m (or unparseable)",
+        "players": []
+      },
+      "NFL": {
+        "sport": "NFL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "TENNIS": {
+        "sport": "TENNIS",
+        "list_rows": 5,
+        "after_tip": 4,
+        "top3": 3,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Ignacio Buse OVER Total Games Won 11.5 L10=10/10 tip=2026-11-02 05:00",
+          "Novak Djokovic OVER Total Games 23.5 L10=10/10 tip=2026-11-02 05:00",
+          "Luca Van Assche OVER Total Games 22.5 L10=9/10 tip=2026-11-02 05:00"
+        ]
+      },
+      "SOCCER": {
+        "sport": "SOCCER",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "GOLF": {
+        "sport": "GOLF",
+        "list_rows": 1,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "all tips started or within 30m (or unparseable)",
+        "players": []
+      },
+      "CBB": {
+        "sport": "CBB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      }
+    },
+    "pool": 3,
+    "tickets": [
+      "bestofday_standard_2leg",
+      "bestofday_standard_3leg"
+    ],
+    "skipped": {
+      "NBA": "all tips started or within 30m (or unparseable)",
+      "CFB": "empty 5/5 list",
+      "NHL": "all tips started or within 30m (or unparseable)",
+      "NFL": "empty 5/5 list",
+      "SOCCER": "empty 5/5 list",
+      "GOLF": "all tips started or within 30m (or unparseable)",
+      "CBB": "empty 5/5 list"
+    }
+  },
+  "goblin": {
+    "book": "Goblin",
+    "qualifying": [
+      "NHL",
+      "TENNIS",
+      "SOCCER"
+    ],
+    "sport_meta": {
+      "NBA": {
+        "sport": "NBA",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CFB": {
+        "sport": "CFB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NHL": {
+        "sport": "NHL",
+        "list_rows": 25,
+        "after_tip": 7,
+        "top3": 3,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Connor McDavid OVER points 0.5 L10=10/10 tip=2026-11-01 6:00 PM",
+          "Gabe Perreault OVER shots_on_goal 0.5 L10=10/10 tip=2026-11-01 6:00 PM",
+          "Tye Kartye OVER shots_on_goal 0.5 L10=10/10 tip=2026-11-01 6:00 PM"
+        ]
+      },
+      "TENNIS": {
+        "sport": "TENNIS",
+        "list_rows": 18,
+        "after_tip": 18,
+        "top3": 3,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Karen Khachanov OVER Total Games 19.5 L10=10/10 tip=2026-11-02 05:00",
+          "Novak Djokovic OVER Total Games 21.5 L10=10/10 tip=2026-11-02 05:00",
+          "Luca Van Assche OVER Total Games 19.5 L10=9/10 tip=2026-11-02 05:00"
+        ]
+      },
+      "SOCCER": {
+        "sport": "SOCCER",
+        "list_rows": 3,
+        "after_tip": 1,
+        "top3": 1,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "D\u00edber Cambindo OVER Shots 1.5 L10=10/10 tip=2026-11-01 20:10"
+        ]
+      },
+      "GOLF": {
+        "sport": "GOLF",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CBB": {
+        "sport": "CBB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      }
+    },
+    "pool": 7,
+    "tickets": [
+      "bestofday_goblin_2leg",
+      "bestofday_goblin_3leg",
+      "bestofday_goblin_4leg",
+      "bestofday_goblin_5leg",
+      "bestofday_goblin_6leg"
+    ],
+    "skipped": {
+      "NBA": "empty 5/5 list",
+      "CFB": "empty 5/5 list",
+      "GOLF": "empty 5/5 list",
+      "CBB": "empty 5/5 list"
+    }
+  },
+  "demon": {
+    "book": "Demon",
+    "qualifying": [
+      "TENNIS"
+    ],
+    "sport_meta": {
+      "NBA": {
+        "sport": "NBA",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CFB": {
+        "sport": "CFB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NHL": {
+        "sport": "NHL",
+        "list_rows": 1,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "all tips started or within 30m (or unparseable)",
+        "players": []
+      },
+      "NFL": {
+        "sport": "NFL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "TENNIS": {
+        "sport": "TENNIS",
+        "list_rows": 1,
+        "after_tip": 1,
+        "top3": 1,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Rafael Jodar OVER Total Games 22.5 L10=8/10 tip=2026-11-02 05:00"
+        ]
+      },
+      "SOCCER": {
+        "sport": "SOCCER",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "GOLF": {
+        "sport": "GOLF",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CBB": {
+        "sport": "CBB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      }
+    },
+    "pool": 1,
+    "tickets": [],
+    "skipped": {
+      "NBA": "empty 5/5 list",
+      "CFB": "empty 5/5 list",
+      "NHL": "all tips started or within 30m (or unparseable)",
+      "NFL": "empty 5/5 list",
+      "SOCCER": "empty 5/5 list",
+      "GOLF": "empty 5/5 list",
+      "CBB": "empty 5/5 list"
+    }
+  }
+}

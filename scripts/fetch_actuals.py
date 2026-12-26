@@ -1076,7 +1076,14 @@ def parse_nhl_boxscore(box):
 
         for stat_group in team_block.get("statistics", []):
             labels = stat_group.get("labels") or stat_group.get("keys") or []
-            norm_labels = [re.sub(r"[^A-Z0-9]", "", str(l).upper()) for l in labels]
+            # SV% must not collapse to SV (save count). Same remap as build_boxscore_ref.
+            norm_labels = []
+            for l in labels:
+                raw = str(l).strip().upper()
+                if raw in {"SV%", "SV PCT", "SVPCT", "SAVE%"}:
+                    norm_labels.append("SVPCT")
+                else:
+                    norm_labels.append(re.sub(r"[^A-Z0-9]", "", raw))
             athletes = stat_group.get("athletes") or []
 
             espn_keys = stat_group.get("keys") or []
@@ -1108,7 +1115,20 @@ def parse_nhl_boxscore(box):
                 fow  = _nhl_faceoffs_won(key_map, label_map)
                 toi_raw = _nhl_stat_from_label_map(label_map, "time_on_ice")
                 toi  = _nhl_toi_to_minutes(toi_raw)
-                sv   = _parse_nhl_stat(label_map, "saves")
+                # Prefer ESPN key "saves" (count) over label SV; never use SVPCT.
+                sv = None
+                if "saves" in key_map:
+                    try:
+                        raw_sv = key_map.get("saves")
+                        if raw_sv not in ("--", "", None):
+                            sv = float(raw_sv)
+                    except (TypeError, ValueError):
+                        sv = None
+                if sv is None:
+                    sv = _parse_nhl_stat(label_map, "saves")
+                # Reject save-% values that landed on the count field
+                if sv is not None and (0 < sv <= 1.0 or (50.0 <= sv <= 100.0 and sv != int(sv))):
+                    sv = None
                 ga   = _parse_nhl_stat(label_map, "goals_allowed")
 
                 is_goalie_row = (sv is not None or ga is not None) and all(

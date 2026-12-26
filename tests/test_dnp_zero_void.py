@@ -4,11 +4,13 @@ from __future__ import annotations
 from utils.dnp_zero_void import (
     FACEOFF_PCT_MISMATCH,
     NFL_UNDER_ZERO_NO_SNAPS,
+    NHL_UNDER_ZERO_NO_TOI,
     SOCCER_UNDER_ZERO_NO_MINUTES,
     is_dnp_zero_actual,
     void_if_dnp_zero,
     void_if_nfl_under_zero_no_snaps,
     void_if_nhl_faceoff_pct_vs_count,
+    void_if_nhl_under_zero_no_toi,
     void_if_soccer_under_zero_no_minutes,
     would_old_unknown_pt_void,
 )
@@ -126,4 +128,25 @@ def test_soccer_under_zero_minutes_played_zero_is_dnp():
 def test_soccer_over_zero_unknown_minutes_stays_graded():
     row = {"sport": "SOCCER", "bet_direction": "OVER", "prop": "shots"}
     assert void_if_soccer_under_zero_no_minutes(0.0, row) is None
+    assert void_if_dnp_zero(0.0, row) is None
+
+
+def test_nhl_under_zero_without_toi_voids():
+    row = {"sport": "NHL", "bet_direction": "UNDER", "prop": "shots_on_goal"}
+    assert void_if_nhl_under_zero_no_toi(0.0, row) == ("VOID", NHL_UNDER_ZERO_NO_TOI)
+
+
+def test_nhl_under_zero_with_toi_stands():
+    row = {
+        "sport": "NHL",
+        "bet_direction": "UNDER",
+        "prop": "Hits",
+        "toi": 12.4,
+    }
+    assert void_if_nhl_under_zero_no_toi(0.0, row) is None
+
+
+def test_nhl_over_zero_unknown_toi_stays_graded():
+    row = {"sport": "NHL", "bet_direction": "OVER", "prop": "shots_on_goal"}
+    assert void_if_nhl_under_zero_no_toi(0.0, row) is None
     assert void_if_dnp_zero(0.0, row) is None

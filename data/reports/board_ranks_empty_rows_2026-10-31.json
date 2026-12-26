@@ -1,0 +1,446 @@
+{
+  "empty_own": 21,
+  "empty_opp": 31,
+  "empty_rows": [
+    {
+      "sport": "CFB",
+      "player": "Evan Stewart",
+      "team": "ORE",
+      "opp": "NW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "25/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Evan Stewart",
+      "team": "ORE",
+      "opp": "NW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "25/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Evan Stewart",
+      "team": "ORE",
+      "opp": "NW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "25/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Evan Stewart",
+      "team": "ORE",
+      "opp": "NW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "25/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Dakorien Moore",
+      "team": "ORE",
+      "opp": "NW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "25/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Aidan Chiles",
+      "team": "NW",
+      "opp": "ORE",
+      "prop": "Longest Rush",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": "49/137"
+    },
+    {
+      "sport": "CFB",
+      "player": "Drew Wagner",
+      "team": "NW",
+      "opp": "ORE",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": "42/137"
+    },
+    {
+      "sport": "CFB",
+      "player": "Dierre Hill Jr.",
+      "team": "ORE",
+      "opp": "NW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "25/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Dierre Hill Jr.",
+      "team": "ORE",
+      "opp": "NW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "25/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Messiah Hampton",
+      "team": "ORE",
+      "opp": "NW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "25/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Drew Wagner",
+      "team": "NW",
+      "opp": "ORE",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": "42/137"
+    },
+    {
+      "sport": "CFB",
+      "player": "Aidan Chiles",
+      "team": "NW",
+      "opp": "ORE",
+      "prop": "Rush TDs",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": "49/137"
+    },
+    {
+      "sport": "CFB",
+      "player": "Gio Lopez",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Pass+Rush Yds",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Gio Lopez",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Pass Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Carlos Hernandez",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Jack Foley",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Jack Foley",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Jack Foley",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Deuce Lawrence",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Rush Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "70/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Da'Shawn Martin",
+      "team": "UVA",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "98/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Jack Foley",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Deuce Lawrence",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Rush Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "70/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Antonio Meeks",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Jack Foley",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Rec TDs",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Ahmad Hardy",
+      "team": "MIZZ",
+      "opp": "ARK",
+      "prop": "Rush Yards",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": "74/137"
+    },
+    {
+      "sport": "CFB",
+      "player": "Ahmad Hardy",
+      "team": "MIZZ",
+      "opp": "ARK",
+      "prop": "Rush Yards",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": "74/137"
+    },
+    {
+      "sport": "CFB",
+      "player": "Ahmad Hardy",
+      "team": "MIZZ",
+      "opp": "ARK",
+      "prop": "Rush Yards",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": "74/137"
+    },
+    {
+      "sport": "CFB",
+      "player": "Donovan Olugbode",
+      "team": "MIZZ",
+      "opp": "ARK",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": "73/137"
+    },
+    {
+      "sport": "CFB",
+      "player": "Ahmad Hardy",
+      "team": "MIZZ",
+      "opp": "ARK",
+      "prop": "Rush Yards",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": "74/137"
+    },
+    {
+      "sport": "CFB",
+      "player": "Ty Lockwood",
+      "team": "ARK",
+      "opp": "MIZZ",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "64/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Ty Lockwood",
+      "team": "ARK",
+      "opp": "MIZZ",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "64/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Ty Lockwood",
+      "team": "ARK",
+      "opp": "MIZZ",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "64/137",
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "CFB",
+      "player": "Ahmad Hardy",
+      "team": "MIZZ",
+      "opp": "ARK",
+      "prop": "Rush Yards",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": "74/137"
+    },
+    {
+      "sport": "CFB",
+      "player": "Cayden Lee",
+      "team": "MIZZ",
+      "opp": "ARK",
+      "prop": "Receptions",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": "73/137"
+    },
+    {
+      "sport": "CFB",
+      "player": "Ahmad Hardy",
+      "team": "MIZZ",
+      "opp": "ARK",
+      "prop": "Rush Yards",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": "74/137"
+    },
+    {
+      "sport": "CFB",
+      "player": "Jamal Roberts",
+      "team": "MIZZ",
+      "opp": "ARK",
+      "prop": "Receptions",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": "73/137"
+    },
+    {
+      "sport": "Soccer",
+      "player": "Moritz Nicolas",
+      "team": "M'GLADBACH",
+      "opp": "PADERBORN",
+      "prop": "Goalie Saves",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "Soccer",
+      "player": "Moritz Nicolas",
+      "team": "M'GLADBACH",
+      "opp": "PADERBORN",
+      "prop": "Goalie Saves",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "Soccer",
+      "player": "Santiago Casta\u00f1eda",
+      "team": "PADERBORN",
+      "opp": "M'GLADBACH",
+      "prop": "Shots",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "Soccer",
+      "player": "Raphael Obermair",
+      "team": "PADERBORN",
+      "opp": "M'GLADBACH",
+      "prop": "Shots",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "Soccer",
+      "player": "Gregor Kobel",
+      "team": "DORTMUND",
+      "opp": "FC BAYERN",
+      "prop": "Goalie Saves",
+      "side": "UNDER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "Soccer",
+      "player": "Michael Olise",
+      "team": "FC BAYERN",
+      "opp": "DORTMUND",
+      "prop": "Shots",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "Soccer",
+      "player": "Michael Olise",
+      "team": "FC BAYERN",
+      "opp": "DORTMUND",
+      "prop": "Shots On Target",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": NaN
+    },
+    {
+      "sport": "Soccer",
+      "player": "Dayot Upamecano",
+      "team": "FC BAYERN",
+      "opp": "DORTMUND",
+      "prop": "Shots",
+      "side": "OVER",
+      "own_off_rank_nat": NaN,
+      "opp_def_rank_nat": NaN
+    }
+  ]
+}

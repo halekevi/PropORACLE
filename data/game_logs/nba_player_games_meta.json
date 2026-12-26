@@ -1,0 +1,40 @@
+{
+  "pulled_at": "2026-10-31T17:03:03Z",
+  "source_db": "H:\\PropORACLE\\data\\cache\\proporacle_ref.db",
+  "provider": "ESPN via build_boxscore_ref.py",
+  "n_raw": 33865,
+  "date_min": "2025-10-10",
+  "date_max": "2026-10-30",
+  "n_rows": 33777,
+  "n_deduped_from": 33777,
+  "n_dropped_allstar": 63,
+  "n_dropped_allstar_by_event_id": 63,
+  "allstar_event_ids": [
+    "401838140",
+    "401838141",
+    "401838142",
+    "401838143"
+  ],
+  "n_dropped_blank_player": 25,
+  "blank_players_list": "H:\\PropORACLE\\data\\reports\\nba_gamelog_blank_players_dropped.csv",
+  "n_players": 796,
+  "n_games": 1514,
+  "phase_counts": {
+    "REGULAR": 28521,
+    "PRESEASON": 3192,
+    "PLAYOFF": 1937,
+    "PLAYIN": 127
+  },
+  "minutes_non_null_pct": 0.9978683719690914,
+  "spread_non_null_pct": 0.2217189211593688,
+  "starter_espn_fill_pct": 0.06981081801225686,
+  "starter_flag_rule": "starter_flag=1 when mean minutes over last 10 prior same-phase played games (minutes>0) >= 28.0; else 0; blank until 10 same-phase played games exist. ESPN starter unused (fill ~7.8%).",
+  "starter_minutes_cutoff": 28.0,
+  "role_tier_rule": "starter>=28.0; rotation [16.0,28.0); bench <16.0. minutes_tier uses board bands (<=20 LOW / <=30 MEDIUM / >30 HIGH) on the same L10 avg.",
+  "l5_l10_rule": "Card window: REGULAR+PLAYIN+PLAYOFF played games only (newest first), matching PrizePicks L5/L10. PRESEASON excluded. Phase is a column only \u2014 not used to drop L5/L10 games. DNP (minutes==0) excluded. Blank until 5 / 10 card-window played games exist. No lookahead.",
+  "dnp_rule": "Listed rows with minutes==0 are excluded from L5/L10 windows and counted in dnp_last10 (among prior 10 listed card-window rows).",
+  "preseason_rule": "game_date <= 2025-10-20 OR 2026-10-03..2026-10-16 OR season_window pre \u2192 PRESEASON",
+  "playin_rule": "2026-04-14..2026-04-17 (mm-dd 04-14..04-17) \u2192 PLAYIN; PLAYOFF from 04-18",
+  "spread_total_gates": "deferred until fill improves (currently ~22%)",
+  "output_parquet": "H:\\PropORACLE\\data\\game_logs\\nba_player_games.parquet"
+}

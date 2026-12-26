@@ -1,0 +1,41 @@
+{
+  "count": 2,
+  "source": "manual_placed_slip",
+  "note": "Godts Under 3 Shots HIT; Fery Over 8.5 Games Won MISS; 2-Pick Power 3.0x stake 50 realized -50",
+  "props": [
+    {
+      "on_ticket": true,
+      "line": "3",
+      "hit": 1,
+      "sport": "Soccer",
+      "direction": "UNDER",
+      "ticket_id": "manual|2026-10-30|godts_fery_std2_power",
+      "actual_value": "1",
+      "placed_manual": true,
+      "pick_type": "Standard",
+      "team": "Paris SG",
+      "player": "Mika Godts",
+      "prop": "Shots",
+      "result": "HIT",
+      "opp_team": "Le Havre",
+      "face_verified": true
+    },
+    {
+      "on_ticket": true,
+      "line": "8.5",
+      "hit": 0,
+      "sport": "Tennis",
+      "direction": "OVER",
+      "ticket_id": "manual|2026-10-30|godts_fery_std2_power",
+      "actual_value": "2",
+      "placed_manual": true,
+      "pick_type": "Standard",
+      "player": "Arthur Fery",
+      "prop": "Total Games Won",
+      "result": "MISS",
+      "opp_team": "Alexander Zverev",
+      "face_verified": true
+    }
+  ],
+  "date": "2026-10-30"
+}

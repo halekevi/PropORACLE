@@ -1,0 +1,20 @@
+{
+  "canonical_freeze": {
+    "sha256": "d9cdfef472a951b54184a005a13554f52efd475dd546ec75fbc0a6b8b83c8f93",
+    "sha16": "d9cdfef472a951b5",
+    "path": "sha=d9cdfef472a951b5.parquet",
+    "frozen_at": "2026-10-31T13:39:22Z",
+    "note": "current.json is the pointer. The manifest 'supersedes' line at 13:28 UTC is the event that *installed* 03022e51 as current (superseding 4800f2c9), not a missing newer file. After this re-freeze, current.json moves again."
+  },
+  "filled": {
+    "rows": 6349,
+    "own_off_rank_nat": 6330,
+    "opp_def_rank_nat": 6135,
+    "player_team_rank": 2117,
+    "player_conf_rank": 2117,
+    "player_nat_rank": 2117,
+    "matchup_support": 6349,
+    "matchup_both": 6349,
+    "opp_def_ypg_vs_nat": 6135
+  }
+}

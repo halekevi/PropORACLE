@@ -324,20 +324,18 @@ def void_if_nfl_under_zero_no_snaps(
 
 
 SOCCER_UNDER_ZERO_NO_MINUTES = "SOCCER_UNDER_ZERO_NO_MINUTES"
+NHL_UNDER_ZERO_NO_TOI = "NHL_UNDER_ZERO_NO_TOI"
 
 
-def void_if_soccer_under_zero_no_minutes(
+def _void_under_zero_without_playing_time(
     actual: float | None,
     row: dict[str, Any] | Any,
+    *,
+    sports: set[str],
+    reason_unknown_pt: str,
 ) -> tuple[str, str] | None:
-    """Soccer UNDER actual=0 without minutes evidence must not count as a HIT.
-
-    Same shape as the NFL snap rule. Positive DNP (minutes==0) still voids
-    via ``void_if_dnp_zero``. Unknown minutes + a silent zero is VOID, not
-    an Under hit that pads L5. A played-box 0 (minutes > 0) stays graded.
-    OVER zeros with unknown minutes stay MISS.
-    """
-    if _sport(row) not in {"SOCCER", "SOC"}:
+    """Shared UNDER silent-zero guard (soccer minutes / NHL TOI / NFL snaps)."""
+    if _sport(row) not in sports:
         return None
     if _direction(row) != "UNDER":
         return None
@@ -355,13 +353,50 @@ def void_if_soccer_under_zero_no_minutes(
         return None
     pt = playing_time_value(row)
     if pt is None:
-        return "VOID", SOCCER_UNDER_ZERO_NO_MINUTES
+        return "VOID", reason_unknown_pt
     if pt <= 0.0:
         return "VOID", VOID_REASON
     return None
 
 
+def void_if_soccer_under_zero_no_minutes(
+    actual: float | None,
+    row: dict[str, Any] | Any,
+) -> tuple[str, str] | None:
+    """Soccer UNDER actual=0 without minutes evidence must not count as a HIT.
+
+    Same shape as the NFL snap rule. Positive DNP (minutes==0) still voids
+    via ``void_if_dnp_zero``. Unknown minutes + a silent zero is VOID, not
+    an Under hit that pads L5. A played-box 0 (minutes > 0) stays graded.
+    OVER zeros with unknown minutes stay MISS.
+    """
+    return _void_under_zero_without_playing_time(
+        actual,
+        row,
+        sports={"SOCCER", "SOC"},
+        reason_unknown_pt=SOCCER_UNDER_ZERO_NO_MINUTES,
+    )
+
+
+def void_if_nhl_under_zero_no_toi(
+    actual: float | None,
+    row: dict[str, Any] | Any,
+) -> tuple[str, str] | None:
+    """NHL UNDER actual=0 without TOI evidence must not count as a HIT.
+
+    Missing-box players were graded as 0 → fake Under hits (SOG/Hits ~85%+).
+    Unknown TOI + silent zero → VOID. TOI>0 real zero stays graded.
+    """
+    return _void_under_zero_without_playing_time(
+        actual,
+        row,
+        sports={"NHL"},
+        reason_unknown_pt=NHL_UNDER_ZERO_NO_TOI,
+    )
+
+
 FACEOFF_PCT_MISMATCH = "FACEOFF_PCT_MISMATCH"
+SAVE_PCT_MISMATCH = "SAVE_PCT_MISMATCH"
 
 
 def void_if_nhl_faceoff_pct_vs_count(
@@ -388,4 +423,40 @@ def void_if_nhl_faceoff_pct_vs_count(
     # Count lines are typically 0.5–15; FO% is typically 20–80.
     if a > 20.0 and line < 20.0:
         return "VOID", FACEOFF_PCT_MISMATCH
+    return None
+
+
+def void_if_nhl_save_pct_vs_count(
+    actual: float | None,
+    row: dict[str, Any] | Any,
+) -> tuple[str, str] | None:
+    """VOID when SV% is graded against an NHL Goalie Saves count line.
+
+    Only NHL. Actual 1.0 is a real save count, not 100% — require a fractional
+    SV% in ~0.70–0.99 or a percent in ~70–99.5.
+    """
+    # Soccer goalie saves are counts; never apply this NHL SV% guard there.
+    sp = _sport(row)
+    if sp and sp != "NHL":
+        return None
+    prop = _prop_key(row)
+    if "save" not in prop:
+        return None
+    if actual is None:
+        return None
+    try:
+        a = float(actual)
+    except (TypeError, ValueError):
+        return None
+    line = None
+    for k in ("line", "Line", "line_score", "LINE"):
+        line = _num(_get(row, k))
+        if line is not None:
+            break
+    if line is None:
+        return None
+    # Count lines typically 15–45. SV% is 0.85–0.95 or 85–95 — never integer 1.
+    looks_like_pct = (0.70 <= a <= 0.999) or (70.0 <= a <= 99.5)
+    if looks_like_pct and line >= 5.0:
+        return "VOID", SAVE_PCT_MISMATCH
     return None

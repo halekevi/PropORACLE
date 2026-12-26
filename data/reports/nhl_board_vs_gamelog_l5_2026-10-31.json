@@ -1,0 +1,131 @@
+{
+  "sport": "NHL",
+  "ok": false,
+  "n_compared": 148,
+  "n_mismatch": 101,
+  "n_skip": 33,
+  "mismatch_rate": 0.6824324324324325,
+  "sample_mismatches": [
+    {
+      "player": "Jacob Trouba",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board": 3,
+      "log": 5
+    },
+    {
+      "player": "Filip Hronek",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board": 4,
+      "log": 3
+    },
+    {
+      "player": "Ridly Greig",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board": 4,
+      "log": 3
+    },
+    {
+      "player": "Jake Sanderson",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 2.5,
+      "board": 5,
+      "log": 3
+    },
+    {
+      "player": "Martin Necas",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 2.5,
+      "board": 5,
+      "log": 3
+    },
+    {
+      "player": "Anton Frondell",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board": 3,
+      "log": 4
+    },
+    {
+      "player": "Easton Cowan",
+      "prop": "points",
+      "side": "OVER",
+      "line": 0.5,
+      "board": 4,
+      "log": 5
+    },
+    {
+      "player": "Emil Heineman",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board": 3,
+      "log": 2
+    },
+    {
+      "player": "Brandt Clarke",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board": 2,
+      "log": 4
+    },
+    {
+      "player": "Alex Laferriere",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 2.5,
+      "board": 4,
+      "log": 3
+    },
+    {
+      "player": "Adam Fantilli",
+      "prop": "hits",
+      "side": "UNDER",
+      "line": 2.5,
+      "board": 4,
+      "log": 2
+    },
+    {
+      "player": "Valeri Nichushkin",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board": 3,
+      "log": 4
+    },
+    {
+      "player": "Nazem Kadri",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 2.5,
+      "board": 2,
+      "log": 4
+    },
+    {
+      "player": "Anthony Cirelli",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board": 4,
+      "log": 3
+    },
+    {
+      "player": "David Pastrnak",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 3.5,
+      "board": 1,
+      "log": 4
+    }
+  ],
+  "note": "L5 mismatch 101/148 (68.2%) \u2014 FAIL"
+}

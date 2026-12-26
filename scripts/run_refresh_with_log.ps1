@@ -264,6 +264,16 @@ try {
         if (Test-Path -LiteralPath $stampPy) {
             & py -3.14 $stampPy --date $todayEt --window $RunLabel --write-stamp
         }
+        # Still snapshot FD/DK/UD ladders — independent of PP fetch stacking.
+        $bookLines = Join-Path $Root "scripts\run_book_line_capture.ps1"
+        if (Test-Path -LiteralPath $bookLines) {
+            Write-Host "[REFRESH $RunLabel] Book line capture still runs (queued window)" -ForegroundColor Cyan
+            try {
+                & pwsh -NoProfile -File $bookLines -Date $todayEt -Root $Root -Window $RunLabel
+            } catch {
+                Write-Host "[REFRESH $RunLabel] WARN: book line capture failed: $($_.Exception.Message)" -ForegroundColor Yellow
+            }
+        }
         Publish-RefreshWindow -Date $todayEt -Label $RunLabel -Suffix "queued"
     }
     else {
@@ -337,6 +347,17 @@ try {
                     $delta.window, $delta.n_moved_this_window, $delta.n_moved_from_initial, $forcePayout) -ForegroundColor DarkGray
             } catch { }
         }
+        $bookLines = Join-Path $Root "scripts\run_book_line_capture.ps1"
+        if (Test-Path -LiteralPath $bookLines) {
+            Write-Host "[REFRESH $RunLabel] Book line capture (FD/DK/UD, non-blocking)" -ForegroundColor Cyan
+            try {
+                & pwsh -NoProfile -File $bookLines -Date $todayEt -Root $Root -Window $RunLabel
+                Write-Host "[REFRESH $RunLabel] Book line capture exit $LASTEXITCODE" -ForegroundColor DarkGray
+            } catch {
+                Write-Host "[REFRESH $RunLabel] WARN: book line capture failed: $($_.Exception.Message)" -ForegroundColor Yellow
+            }
+        }
+
         $livePayScript = Join-Path $Root "scripts\run_live_payout_capture.ps1"
         if (Test-Path -LiteralPath $livePayScript) {
             # Auto: missing live_cdp + slips whose lines/types moved. Force only when stamp says so.

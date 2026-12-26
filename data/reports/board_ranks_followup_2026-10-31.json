@@ -1,0 +1,162 @@
+{
+  "empty_cfb_after_fix": [
+    {
+      "player": "Gio Lopez",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Pass+Rush Yds",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": ""
+    },
+    {
+      "player": "Gio Lopez",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Pass Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": ""
+    },
+    {
+      "player": "Carlos Hernandez",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": ""
+    },
+    {
+      "player": "Jack Foley",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": ""
+    },
+    {
+      "player": "Jack Foley",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": ""
+    },
+    {
+      "player": "Jack Foley",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": ""
+    },
+    {
+      "player": "Deuce Lawrence",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Rush Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "70/137",
+      "opp_def_rank_nat": ""
+    },
+    {
+      "player": "Da'Shawn Martin",
+      "team": "UVA",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "98/137",
+      "opp_def_rank_nat": ""
+    },
+    {
+      "player": "Jack Foley",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": ""
+    },
+    {
+      "player": "Deuce Lawrence",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Rush Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "70/137",
+      "opp_def_rank_nat": ""
+    },
+    {
+      "player": "Antonio Meeks",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Receiving Yards",
+      "side": "OVER",
+      "own_off_rank_nat": "13/137",
+      "opp_def_rank_nat": ""
+    },
+    {
+      "player": "Jack Foley",
+      "team": "WAKE",
+      "opp": "IW",
+      "prop": "Rec TDs",
+      "side": "OVER",
+      "own_off_rank_nat": "18/137",
+      "opp_def_rank_nat": ""
+    }
+  ],
+  "empty_cfb_count": 12,
+  "soccer_rows": 8,
+  "unmatched_by_sport": {
+    "CFB": [
+      "IW"
+    ],
+    "SOCCER": []
+  },
+  "frozen_cfb": {
+    "sha": "03022e51c9cb8cca",
+    "frozen_at": "2026-10-31T13:26:37Z",
+    "rows": 6349,
+    "own_off_rank_nat_filled": 6330,
+    "opp_def_rank_nat_filled": 6135,
+    "matchup_support_filled": 6349,
+    "has_rank_cols": [
+      "own_off_rank_nat",
+      "own_off_rank_conf",
+      "opp_def_rank_nat",
+      "opp_def_rank_conf",
+      "pts_off_rank_nat",
+      "pts_off_rank_conf",
+      "pts_def_rank_nat",
+      "pts_def_rank_conf",
+      "player_team_rank",
+      "player_conf_rank",
+      "player_nat_rank",
+      "matchup_support",
+      "rank_as_of",
+      "rank_games",
+      "rank_nat_size",
+      "rank_note"
+    ]
+  },
+  "nfl_as_of": {
+    "rank_as_of": "2026-11-01",
+    "games_total_2026": 108,
+    "games_before_as_of": 108,
+    "games_on_or_after_as_of": 0,
+    "max_game_date_used": "2026-10-30",
+    "band_nfl_32": 12,
+    "band_cfb_137": 54,
+    "matchup_band_frac": 0.4
+  },
+  "nfl_l5_matchup": {
+    "AGAINST": 63,
+    "MIXED": 29,
+    "FOR": 21
+  },
+  "rules_path": "data/reports/board_ranks_rules.md"
+}

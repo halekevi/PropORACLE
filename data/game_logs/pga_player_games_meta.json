@@ -1,0 +1,13 @@
+{
+  "sport": "GOLF",
+  "alias": "PGA",
+  "source": "H:\\PropORACLE\\Sports\\Golf\\cache\\golf_round_cache.csv",
+  "unit": "ROUND",
+  "note": "Missed cut \u2192 fewer rounds; show n",
+  "pulled_at": "2026-11-04T11:34:57Z",
+  "date_min": "2026-08-06",
+  "date_max": "2026-10-31",
+  "output_parquet": "H:\\PropORACLE\\data\\game_logs\\golf_player_games.parquet",
+  "n_rows": 4868,
+  "alias_of": "GOLF"
+}

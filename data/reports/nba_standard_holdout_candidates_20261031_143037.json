@@ -1,0 +1,239 @@
+{
+  "created_at": "2026-10-31T14:30:37Z",
+  "pass_rule_path": "H:\\PropORACLE\\data\\reports\\nba_standard_holdout_pass_rule.json",
+  "pass_rule": {
+    "written_before_holdout": true,
+    "written_at": "2026-10-31T14:27:52Z",
+    "gates_evaluated": [
+      {
+        "id": "UNDER_search",
+        "direction": "UNDER",
+        "gate": "gap_l10>0 & line_above_mean & minutes_HIGH",
+        "note": "search survivor; gap_l10>0 \u2248 line_above_mean (redundant)"
+      },
+      {
+        "id": "UNDER_simple",
+        "direction": "UNDER",
+        "gate": "line_above_L10_mean & minutes_HIGH",
+        "note": "non-redundant twin \u2014 line above prior same-phase L10 mean + HIGH minutes"
+      },
+      {
+        "id": "OVER_asof",
+        "direction": "OVER",
+        "gate": "L10>=8 & line_below_mode & opp_def_bottom10_asof",
+        "note": "same Over candidate with as-of opp def rank (not snapshot)"
+      }
+    ],
+    "pass": {
+      "night_cluster_95_low_min": 0.55,
+      "min_picks": 60,
+      "formula": "PASS iff night_ci_lo >= 0.55 AND picks >= 60"
+    },
+    "fail_policy": "no retune; report Fail",
+    "even_if_pass": "3-pick Power only; forward-tracking flags \u2014 neither cleared 2-pick BE (57.7%) on train night-CI low",
+    "holdout_label": "Train nights 2026-02-26..2026-04-27 (mostly late RS + play-in start). Holdout = newest 40% of matched nights: almost all playoffs (late Apr through June Finals) plus a thin 2026-10 regular-season slice. This test says little about regular-season Standards."
+  },
+  "split": {
+    "train_nights": 49,
+    "train_faces": 16987,
+    "train_span": [
+      "2026-02-26",
+      "2026-04-27"
+    ],
+    "train_phase_faces": {
+      "REGULAR": 14369,
+      "PLAYIN": 578,
+      "PLAYOFF": 2040
+    },
+    "holdout_nights": 33,
+    "holdout_faces": 6199,
+    "holdout_span": [
+      "2026-04-28",
+      "2026-10-25"
+    ],
+    "holdout_phase_faces": {
+      "PLAYOFF": 4081,
+      "REGULAR": 2118
+    },
+    "holdout_label": "Train nights 2026-02-26..2026-04-27 (mostly late RS + play-in start). Holdout = newest 40% of matched nights: almost all playoffs (late Apr through June Finals) plus a thin 2026-10 regular-season slice. This test says little about regular-season Standards."
+  },
+  "asof_rank": {
+    "rule": "def PA/G from team boxes with game_date < night; rank 1=stingiest; bottom10=rank>=23",
+    "n_faces_with_rank": 23186,
+    "n_faces": 23186
+  },
+  "train": [
+    {
+      "id": "UNDER_search",
+      "gate": "gap_l10>0 & line_above_mean & minutes_HIGH",
+      "direction": "UNDER",
+      "split": "train",
+      "picks": 131,
+      "hits": 89,
+      "hit_rate": 0.6793893129770993,
+      "player_nights": 77,
+      "nights": 29,
+      "night_ci_lo": 0.5727808599167822,
+      "night_ci_hi": 0.7485737203972498,
+      "wilson_lo": 0.5953372121469508,
+      "wilson_hi": 0.7532199096908203,
+      "phase_mix": {
+        "REGULAR": 131
+      },
+      "night_min": "2026-02-26",
+      "night_max": "2026-04-10",
+      "be_2pick": 0.577,
+      "be_3pick": 0.55,
+      "clears_be3_night_lo": true
+    },
+    {
+      "id": "UNDER_simple",
+      "gate": "line_above_L10_mean & minutes_HIGH",
+      "direction": "UNDER",
+      "split": "train",
+      "picks": 1501,
+      "hits": 781,
+      "hit_rate": 0.5203197868087941,
+      "player_nights": 540,
+      "nights": 37,
+      "night_ci_lo": 0.48083988466883776,
+      "night_ci_hi": 0.5566201161526498,
+      "wilson_lo": 0.4950259775717991,
+      "wilson_hi": 0.5455098502522057,
+      "phase_mix": {
+        "REGULAR": 1501
+      },
+      "night_min": "2026-02-26",
+      "night_max": "2026-04-10",
+      "be_2pick": 0.577,
+      "be_3pick": 0.55,
+      "clears_be3_night_lo": false
+    },
+    {
+      "id": "OVER_asof",
+      "gate": "L10>=8 & line_below_mode & opp_def_bottom10_asof",
+      "direction": "OVER",
+      "split": "train",
+      "picks": 84,
+      "hits": 45,
+      "hit_rate": 0.5357142857142857,
+      "player_nights": 50,
+      "nights": 24,
+      "night_ci_lo": 0.3975643955130868,
+      "night_ci_hi": 0.6595899607519107,
+      "wilson_lo": 0.4298452712277691,
+      "wilson_hi": 0.6384594955342205,
+      "phase_mix": {
+        "REGULAR": 84
+      },
+      "night_min": "2026-02-26",
+      "night_max": "2026-04-10",
+      "be_2pick": 0.577,
+      "be_3pick": 0.55,
+      "clears_be3_night_lo": false
+    },
+    {
+      "id": "OVER_snapshot_AUDIT_ONLY",
+      "gate": "L10>=8 & line_below_mode & opp_def_bottom10_SNAPSHOT",
+      "direction": "OVER",
+      "split": "train_audit",
+      "picks": 113,
+      "hits": 75,
+      "hit_rate": 0.6637168141592921,
+      "player_nights": 65,
+      "nights": 28,
+      "night_ci_lo": 0.5566965486329001,
+      "night_ci_hi": 0.7692307692307693,
+      "wilson_lo": 0.5725004846938809,
+      "wilson_hi": 0.7441675513480769,
+      "phase_mix": {
+        "REGULAR": 113
+      },
+      "night_min": "2026-02-26",
+      "night_max": "2026-04-10",
+      "be_2pick": 0.577,
+      "be_3pick": 0.55,
+      "note": "lookahead snapshot \u2014 do not holdout; comparison only"
+    }
+  ],
+  "holdout": [
+    {
+      "id": "UNDER_search",
+      "gate": "gap_l10>0 & line_above_mean & minutes_HIGH",
+      "direction": "UNDER",
+      "split": "holdout",
+      "picks": 30,
+      "hits": 25,
+      "hit_rate": 0.8333333333333334,
+      "player_nights": 20,
+      "nights": 8,
+      "night_ci_lo": 0.6,
+      "night_ci_hi": 0.9187499999999981,
+      "wilson_lo": 0.6643529481431982,
+      "wilson_hi": 0.9266356575964831,
+      "phase_mix": {
+        "PLAYOFF": 6,
+        "REGULAR": 24
+      },
+      "night_min": "2026-05-13",
+      "night_max": "2026-10-25",
+      "be_2pick": 0.577,
+      "be_3pick": 0.55,
+      "pass_rule": "night_ci_lo>=0.55 & picks>=60",
+      "verdict": "FAIL",
+      "ticket_note": "rejected on holdout"
+    },
+    {
+      "id": "UNDER_simple",
+      "gate": "line_above_L10_mean & minutes_HIGH",
+      "direction": "UNDER",
+      "split": "holdout",
+      "picks": 395,
+      "hits": 257,
+      "hit_rate": 0.6506329113924051,
+      "player_nights": 123,
+      "nights": 24,
+      "night_ci_lo": 0.596748455730954,
+      "night_ci_hi": 0.7107142857142856,
+      "wilson_lo": 0.6023682700281274,
+      "wilson_hi": 0.6959957922963644,
+      "phase_mix": {
+        "PLAYOFF": 214,
+        "REGULAR": 181
+      },
+      "night_min": "2026-05-10",
+      "night_max": "2026-10-25",
+      "be_2pick": 0.577,
+      "be_3pick": 0.55,
+      "pass_rule": "night_ci_lo>=0.55 & picks>=60",
+      "verdict": "PASS",
+      "ticket_note": "3-pick Power only; forward-tracking flag"
+    },
+    {
+      "id": "OVER_asof",
+      "gate": "L10>=8 & line_below_mode & opp_def_bottom10_asof",
+      "direction": "OVER",
+      "split": "holdout",
+      "picks": 38,
+      "hits": 18,
+      "hit_rate": 0.47368421052631576,
+      "player_nights": 16,
+      "nights": 2,
+      "night_ci_lo": 0.4594594594594595,
+      "night_ci_hi": 1.0,
+      "wilson_lo": 0.32478778808941583,
+      "wilson_hi": 0.6274128925728913,
+      "phase_mix": {
+        "REGULAR": 38
+      },
+      "night_min": "2026-10-23",
+      "night_max": "2026-10-25",
+      "be_2pick": 0.577,
+      "be_3pick": 0.55,
+      "pass_rule": "night_ci_lo>=0.55 & picks>=60",
+      "verdict": "FAIL",
+      "ticket_note": "rejected on holdout"
+    }
+  ],
+  "note": "Holdout scored once. No retune."
+}

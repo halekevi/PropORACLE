@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "sport": "NHL",
+  "before": {
+    "HIT": 70,
+    "MISS": 179,
+    "VOID": 245,
+    "OTHER": 0,
+    "n": 494
+  },
+  "after": {
+    "HIT": 70,
+    "MISS": 179,
+    "VOID": 245,
+    "OTHER": 0,
+    "n": 494
+  },
+  "void_before": 245,
+  "void_after": 245,
+  "flips": 0,
+  "pt_map_size": 136001,
+  "files": [
+    "H:\\PropORACLE\\outputs\\2026-10-24\\graded_nhl_2026-10-24.xlsx",
+    "H:\\PropORACLE\\outputs\\2026-10-20\\graded_nhl_2026-10-20.xlsx"
+  ],
+  "note": "Game-log PT evidence attached; VOID rate alone is not the pass bar when scratches are real.",
+  "pulled_at": "2026-10-31T19:44:12Z"
+}

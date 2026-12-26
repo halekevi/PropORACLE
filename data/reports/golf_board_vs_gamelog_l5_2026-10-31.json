@@ -1,0 +1,9 @@
+{
+  "sport": "GOLF",
+  "ok": true,
+  "n_compared": 30,
+  "n_mismatch": 0,
+  "n_skip": 71,
+  "mismatch_rate": 0.0,
+  "sample_mismatches": []
+}

@@ -1,0 +1,58 @@
+{
+  "track": "cfb_manual_card",
+  "card_name": "sat_cfb_play_card_v2",
+  "slate_date": "2026-10-31",
+  "frozen_at": "2026-10-30T22:15:23Z",
+  "content_sha256": "bfff43f7b9834215211ed807078dbedec437cc4c9ba6ec330e0a5b21e8ecd530",
+  "n_faces": 8,
+  "parent_board_freeze_sha256": "d3d38eb4badf4f63b9a329f9582199e3c2a4d56267797ca6dadc8725c177e16b",
+  "selection_rule": "manual_card_v2: Goblin OVER L5=5; order pass>receptions>rush; exact face; no line/avg band; no D in selection (D observe-only)",
+  "counts_toward_forward_n100": false,
+  "d_in_selection": false,
+  "faces": [
+    {
+      "player": "Brad Jackson",
+      "prop": "Pass Yards",
+      "line": 149.5
+    },
+    {
+      "player": "Noah Fifita",
+      "prop": "Pass Yards",
+      "line": 249.5
+    },
+    {
+      "player": "Arch Manning",
+      "prop": "Pass Yards",
+      "line": 149.5
+    },
+    {
+      "player": "LaNorris Sellers",
+      "prop": "Pass Yards",
+      "line": 149.5
+    },
+    {
+      "player": "Devon Dampier",
+      "prop": "Pass Yards",
+      "line": 199.5
+    },
+    {
+      "player": "Anthony Evans III",
+      "prop": "Receptions",
+      "line": 4.5
+    },
+    {
+      "player": "Andrew Marsh",
+      "prop": "Receptions",
+      "line": 2.5
+    },
+    {
+      "player": "Caleb Hawkins",
+      "prop": "Rush Yards",
+      "line": 49.5
+    }
+  ],
+  "path": "sha=bfff43f7b9834215.parquet",
+  "proof_eligible_means": "Recorded before tip with freeze sha/timestamp only. Hand-picked faces are not a representative sample and must not be read as unbiased. counts_toward_forward_n100 stays false for that reason.",
+  "unbiased": false,
+  "representative_sample": false
+}

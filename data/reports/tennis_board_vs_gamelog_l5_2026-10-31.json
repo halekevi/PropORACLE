@@ -1,0 +1,131 @@
+{
+  "sport": "TENNIS",
+  "ok": false,
+  "n_compared": 287,
+  "n_mismatch": 221,
+  "n_skip": 118,
+  "mismatch_rate": 0.7700348432055749,
+  "sample_mismatches": [
+    {
+      "player": "Storm Hunter",
+      "prop": "total games won",
+      "side": "OVER",
+      "line": 6.5,
+      "board": 1,
+      "log": 3
+    },
+    {
+      "player": "Juncheng Shang",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 38.5,
+      "board": 5,
+      "log": 1
+    },
+    {
+      "player": "Juncheng Shang",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 38.5,
+      "board": 5,
+      "log": 1
+    },
+    {
+      "player": "Dalibor Svrcina",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 38.5,
+      "board": 2,
+      "log": 0
+    },
+    {
+      "player": "Xiyu Wang",
+      "prop": "total games won",
+      "side": "OVER",
+      "line": 6.5,
+      "board": 5,
+      "log": 4
+    },
+    {
+      "player": "Yibing Wu",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 39.0,
+      "board": 5,
+      "log": 0
+    },
+    {
+      "player": "Dino Prizmic",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 37.5,
+      "board": 4,
+      "log": 1
+    },
+    {
+      "player": "Tommy Paul",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 33.5,
+      "board": 5,
+      "log": 2
+    },
+    {
+      "player": "Terence Atmane",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 39.5,
+      "board": 4,
+      "log": 1
+    },
+    {
+      "player": "Novak Djokovic",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 34.5,
+      "board": 5,
+      "log": 3
+    },
+    {
+      "player": "Alexander Bublik",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 38.5,
+      "board": 2,
+      "log": 1
+    },
+    {
+      "player": "Alexander Bublik",
+      "prop": "total games won",
+      "side": "OVER",
+      "line": 20.5,
+      "board": 2,
+      "log": 1
+    },
+    {
+      "player": "Brandon Nakashima",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 35.5,
+      "board": 5,
+      "log": 2
+    },
+    {
+      "player": "Karen Khachanov",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 36.5,
+      "board": 5,
+      "log": 2
+    },
+    {
+      "player": "Lorenzo Musetti",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 35.5,
+      "board": 5,
+      "log": 0
+    }
+  ],
+  "note": "L5 mismatch 221/287 (77.0%) \u2014 FAIL"
+}

@@ -984,7 +984,7 @@ def main():
             row["void_reason"] = "DROPPED_NEG_EDGE_GOBLIN"
             dropped.append(row)
         else:
-            # Demons pass through for data/tracking — excluded from tickets in combined_slate
+            # Demons pass through (Kevin 1a: WO Demon book; still off Goblin-70/mixer)
             active.append(row)
 
     for row in dropped:

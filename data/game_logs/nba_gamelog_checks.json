@@ -1,0 +1,131 @@
+{
+  "rest_b2b_lookahead": {
+    "ok": true,
+    "n_checked": 32982,
+    "n_mismatch": 0,
+    "n_same_day_pairs": 1,
+    "rule": "rest_days = (game_date - prior_game_date).days - 1; prior strictly earlier"
+  },
+  "l5_l10_lookahead": {
+    "ok": false,
+    "n_checked": 27496,
+    "n_rows_with_l5": 27496,
+    "n_lookahead_or_thin_fail": 0,
+    "n_value_mismatch": 2498,
+    "rule": "ALL rows with l5_reb: L5/L10 use only card-window (REGULAR+PLAYIN+PLAYOFF) played games with game_date < row date"
+  },
+  "missing_rebounds": {
+    "wo_note": "All-pick exact-name miss rate 171/2584 (6.6%) \u2248 WO 128/1930 (6.6%). After player_key (Jr./accent/da) most resolve; residual is graded_date_shift on 2026-05-14\u219205-15 and rare true absences.",
+    "all_pick_nights": 2584,
+    "all_pick_exact_name_missing": 171,
+    "all_pick_exact_by_why": {
+      "name_key_mismatch": 156,
+      "graded_date_shift": 15
+    },
+    "all_pick_player_key_missing": 15,
+    "all_pick_player_key_by_why": {
+      "graded_date_shift": 15
+    },
+    "standard_exact_name_missing": 104,
+    "standard_exact_by_why": {
+      "name_key_mismatch": 93,
+      "graded_date_shift": 11
+    },
+    "standard_player_key_missing": 11,
+    "standard_player_key_by_why": {
+      "graded_date_shift": 11
+    },
+    "pull_fix": "ESPN scoreboard 2026-05-14 returns 0 events. Those nights match 2026-05-15 box rows exactly (graded file date vs ESPN local date) \u2014 not a missing pull. Tristan Silva \u2192 Tristan da Silva via particle strip. Remaining exact-name misses are Jr./accent labels resolved by player_key. DNP/inactive nights (player_ok_date_ok_no_row) stay out of the box by design.",
+    "list_path": "H:\\PropORACLE\\data\\reports\\nba_gamelog_missing_graded_rebounds.json"
+  },
+  "graded_verify": {
+    "rebounds": {
+      "scope": "NBA Standard HIT/MISS, exact calendar date, deduped player_key\u00d7date",
+      "matched_player_nights": 2548,
+      "exact_matches": 2543,
+      "mismatches": 5,
+      "ok": false,
+      "sample_mismatches": [
+        {
+          "player": "Amen Thompson",
+          "game_date": "2026-03-10",
+          "actual": 4.0,
+          "log": 3.0
+        },
+        {
+          "player": "Donovan Clingan",
+          "game_date": "2026-10-23",
+          "actual": 10.0,
+          "log": 11.0
+        },
+        {
+          "player": "Toumani Camara",
+          "game_date": "2026-10-23",
+          "actual": 3.0,
+          "log": 2.0
+        },
+        {
+          "player": "Deni Avdija",
+          "game_date": "2026-10-23",
+          "actual": 6.0,
+          "log": 7.0
+        },
+        {
+          "player": "Jrue Holiday",
+          "game_date": "2026-10-23",
+          "actual": 2.0,
+          "log": 1.0
+        }
+      ]
+    },
+    "points": {
+      "scope": "NBA Standard HIT/MISS, exact calendar date, deduped player_key\u00d7date",
+      "matched_player_nights": 3825,
+      "exact_matches": 3823,
+      "mismatches": 2,
+      "ok": false,
+      "sample_mismatches": [
+        {
+          "player": "Cedric Coward",
+          "game_date": "2026-10-25",
+          "actual": 15.0,
+          "log": 17.0
+        },
+        {
+          "player": "Cameron Boozer",
+          "game_date": "2026-10-25",
+          "actual": 16.0,
+          "log": 14.0
+        }
+      ]
+    },
+    "assists": {
+      "scope": "NBA Standard HIT/MISS, exact calendar date, deduped player_key\u00d7date",
+      "matched_player_nights": 1477,
+      "exact_matches": 1475,
+      "mismatches": 2,
+      "ok": false,
+      "sample_mismatches": [
+        {
+          "player": "Dyson Daniels",
+          "game_date": "2026-10-23",
+          "actual": 4.0,
+          "log": 5.0
+        },
+        {
+          "player": "Ausar Thompson",
+          "game_date": "2026-10-23",
+          "actual": 4.0,
+          "log": 5.0
+        }
+      ]
+    }
+  },
+  "phase_counts": {
+    "REGULAR": 28521,
+    "PRESEASON": 3192,
+    "PLAYOFF": 1937,
+    "PLAYIN": 127
+  },
+  "n_rows": 33777
+}

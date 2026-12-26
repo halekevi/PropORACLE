@@ -1,0 +1,131 @@
+{
+  "sport": "SOCCER",
+  "ok": false,
+  "n_compared": 30,
+  "n_mismatch": 23,
+  "n_skip": 107,
+  "mismatch_rate": 0.7666666666666667,
+  "sample_mismatches": [
+    {
+      "player": "\u00d3scar Jim\u00e9nez",
+      "prop": "goalie saves",
+      "side": "OVER",
+      "line": 3.0,
+      "board": 2,
+      "log": 1
+    },
+    {
+      "player": "Orlando Mosquera",
+      "prop": "goalie saves",
+      "side": "OVER",
+      "line": 2.5,
+      "board": 3,
+      "log": 4
+    },
+    {
+      "player": "Cristiano Ronaldo",
+      "prop": "shots",
+      "side": "UNDER",
+      "line": 5.0,
+      "board": 5,
+      "log": 3
+    },
+    {
+      "player": "Alex Freeman",
+      "prop": "shots",
+      "side": "OVER",
+      "line": 0.5,
+      "board": 3,
+      "log": 2
+    },
+    {
+      "player": "Berke \u00d6zer",
+      "prop": "goalie saves",
+      "side": "UNDER",
+      "line": 3.5,
+      "board": 5,
+      "log": 4
+    },
+    {
+      "player": "Jo\u00e3o F\u00e9lix",
+      "prop": "shots on target",
+      "side": "OVER",
+      "line": 1.5,
+      "board": 3,
+      "log": 1
+    },
+    {
+      "player": "Luis Jim\u00e9nez",
+      "prop": "goalie saves",
+      "side": "UNDER",
+      "line": 3.5,
+      "board": 4,
+      "log": 2
+    },
+    {
+      "player": "Nicol\u00e1s Ib\u00e1\u00f1ez",
+      "prop": "shots",
+      "side": "UNDER",
+      "line": 3.5,
+      "board": 4,
+      "log": 5
+    },
+    {
+      "player": "Manuel Neuer",
+      "prop": "goalie saves",
+      "side": "OVER",
+      "line": 2.0,
+      "board": 2,
+      "log": 3
+    },
+    {
+      "player": "Julen Agirrezabala",
+      "prop": "goalie saves",
+      "side": "UNDER",
+      "line": 3.0,
+      "board": 4,
+      "log": 2
+    },
+    {
+      "player": "\u00d3scar Garc\u00eda",
+      "prop": "goalie saves",
+      "side": "UNDER",
+      "line": 3.0,
+      "board": 3,
+      "log": 1
+    },
+    {
+      "player": "Mat\u00edas Dituro",
+      "prop": "goalie saves",
+      "side": "UNDER",
+      "line": 3.0,
+      "board": 3,
+      "log": 2
+    },
+    {
+      "player": "Donovan L\u00e9on",
+      "prop": "goalie saves",
+      "side": "UNDER",
+      "line": 3.0,
+      "board": 2,
+      "log": 4
+    },
+    {
+      "player": "Kevin Mier",
+      "prop": "goalie saves",
+      "side": "UNDER",
+      "line": 3.0,
+      "board": 3,
+      "log": 2
+    },
+    {
+      "player": "Olivier Giroud",
+      "prop": "shots on target",
+      "side": "UNDER",
+      "line": 0.5,
+      "board": 3,
+      "log": 2
+    }
+  ],
+  "note": "L5 mismatch 23/30 (76.7%) \u2014 FAIL"
+}

@@ -1,0 +1,40 @@
+{
+  "sport": "SOCCER",
+  "board": "H:\\PropORACLE\\outputs\\2026-11-04\\soccer\\step8_soccer_direction_clean.xlsx",
+  "ok": true,
+  "n_5of5": 0,
+  "n_4of5": 0,
+  "n_goblin_5of5": 2,
+  "n_goblin_4of5": 5,
+  "n_demon_5of5": 0,
+  "n_demon_4of5": 0,
+  "board_standard": 4,
+  "board_goblin": 107,
+  "board_demon": 722,
+  "partial_shown": 0,
+  "dropped_thin": 0,
+  "funnel": {
+    "board_date_check": "ok modal=2026-11-05 in_window=100% n=833",
+    "board_sheet": "ALL",
+    "board_rows": 833,
+    "l5_source": "game_log",
+    "standard_rows": 4,
+    "goblin_rows": 107,
+    "demon_rows": 722,
+    "dropped_saves_off_tickets": 4,
+    "goblin_dropped_l5": 83,
+    "goblin_dropped_l10": 8,
+    "goblin_dropped_saves": 9,
+    "goblin_kept_4of5": 5,
+    "goblin_kept_5of5": 2,
+    "demon_dropped_l5": 333,
+    "demon_dropped_saves": 14,
+    "demon_dropped_no_gamelog_l5": 375
+  },
+  "gates": {
+    "5of5": "Standard, L5=5, L10 gate (NBA\u22658/10 n\u226510; else \u226580% n\u22657)",
+    "4of5": "Standard, L5\u22654, SAME L10 gate (never L10 5\u20137)",
+    "goblin": "Goblin OVER, L5\u22654, SAME L10 gate",
+    "demon": "Demon OVER only, L5\u22654, SAME L10 gate"
+  }
+}

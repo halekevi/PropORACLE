@@ -364,7 +364,17 @@ def _query_vals(con: sqlite3.Connection, table: str, where_clause: str,
                 continue
             if classify_game(d) not in allow:
                 continue
-        if is_dnp_zero_actual is not None and is_dnp_zero_actual(
+        # WO card L5/L10: only games with positive playing time when PT exists.
+        # Null TOI/minutes + 0-stat ESPN stubs (612 NHL rows) were fake Under hits.
+        if pt:
+            try:
+                pt_f = float(pt_v) if pt_v is not None else None
+            except (TypeError, ValueError):
+                pt_f = None
+            if pt_f is None or pt_f <= 0:
+                skipped_dnp += 1
+                continue
+        elif is_dnp_zero_actual is not None and is_dnp_zero_actual(
             fval, {"minutes": pt_v, "toi": pt_v}
         ):
             skipped_dnp += 1
@@ -671,17 +681,25 @@ def get_vals_nhl(con: sqlite3.Connection, player: str,
     if not expr:
         return []
     lookup = _nhl_lookup_name(player)
-    vals = _query_vals(con, "nhl",
-                       "player = ?", expr, (lookup,), n)
+    # Do NOT use NBA card_window (Oct-before-opener ⇒ preseason). NHL RS starts
+    # early Oct; only drop Sep preseason via min_game_date caller or SQL below.
+    # PT=toi null/≤0 skipped inside _query_vals.
+    def _nhl_vals(where: str, params: tuple) -> list:
+        expr_local = expr
+        # Exclude Sep preseason (mm-dd 09-01..09-30)
+        where2 = (
+            f"({where}) AND NOT (substr(game_date, 6, 5) >= '09-01' "
+            f"AND substr(game_date, 6, 5) <= '09-30')"
+        )
+        return _query_vals(con, "nhl", where2, expr_local, params, n, sport="nhl")
+
+    vals = _nhl_vals("player = ?", (lookup,))
     if not vals:
-        vals = _query_vals(con, "nhl",
-                           "lower(player) = lower(?)", expr, (lookup,), n)
+        vals = _nhl_vals("lower(player) = lower(?)", (lookup,))
     if not vals and lookup != player:
-        vals = _query_vals(con, "nhl",
-                           "player = ?", expr, (str(player),), n)
+        vals = _nhl_vals("player = ?", (str(player),))
         if not vals:
-            vals = _query_vals(con, "nhl",
-                               "lower(player) = lower(?)", expr, (str(player),), n)
+            vals = _nhl_vals("lower(player) = lower(?)", (str(player),))
     if not vals:
         norm_ascii = _nfkd_norm(player)
         if norm_ascii:

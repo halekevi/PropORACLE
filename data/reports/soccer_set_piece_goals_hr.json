@@ -1,0 +1,45 @@
+{
+  "season": "2026-2027",
+  "boards": 12,
+  "scoring_rows": 8374,
+  "set_piece_true": 76,
+  "by_prop_set_piece": {
+    "assists": {
+      "set_piece": {
+        "n": 0,
+        "hits": 0,
+        "hr": null,
+        "note": "no result/hit col"
+      },
+      "not_set_piece": {
+        "n": 0,
+        "hits": 0,
+        "hr": null,
+        "note": "no result/hit col"
+      },
+      "role_counts": {
+        "NONE": 3326,
+        "PK": 26
+      }
+    },
+    "goals": {
+      "set_piece": {
+        "n": 0,
+        "hits": 0,
+        "hr": null,
+        "note": "no result/hit col"
+      },
+      "not_set_piece": {
+        "n": 0,
+        "hits": 0,
+        "hr": null,
+        "note": "no result/hit col"
+      },
+      "role_counts": {
+        "NONE": 4972,
+        "PK": 50
+      }
+    }
+  },
+  "note": "Board attach only unless result/hit columns exist. Do not unfade Goals/Assists until a set-piece cell clears ~50%+ at usable n."
+}

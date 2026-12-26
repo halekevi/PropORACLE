@@ -1,0 +1,11 @@
+{
+  "sport": "NFL",
+  "source": "espn_boxscore_rows:db",
+  "unit": "game (MIN as PT)",
+  "note": "Goblins off tickets; freeze board before 1PM ET Sunday",
+  "pulled_at": "2026-11-04T11:34:10Z",
+  "date_min": "2025-08-23",
+  "date_max": "2026-11-02",
+  "output_parquet": "H:\\PropORACLE\\data\\game_logs\\nfl_player_games.parquet",
+  "n_rows": 29383
+}

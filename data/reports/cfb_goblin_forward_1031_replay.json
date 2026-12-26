@@ -1,0 +1,28 @@
+{
+  "step8": "H:\\PropORACLE_main_cp\\outputs\\2026-10-31\\cfb\\step8_cfb_direction_clean.xlsx",
+  "board_n": 2395,
+  "eligible_row_by_arm": {},
+  "unique_pg_by_arm": {},
+  "production_1031_by_arm": {
+    "receptions_l5eq5": 23,
+    "pass_rush_own_l5_cover": 6
+  },
+  "missing_before_rerun": [],
+  "missing_by_arm": {},
+  "rerun": {
+    "n_legs": 0,
+    "n_slips": 0,
+    "by_arm": {
+      "receptions_l5eq5": 0,
+      "rush_yds_stack": 0,
+      "pass_yds_l5_cover": 0,
+      "pass_rush_own_l5_cover": 0
+    },
+    "skipped": {
+      "rec_yds_excluded": 532,
+      "no_game_date": 790,
+      "not_goblin": 979,
+      "player_td_faded": 94
+    }
+  }
+}

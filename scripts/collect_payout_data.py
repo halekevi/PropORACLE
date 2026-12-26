@@ -668,6 +668,25 @@ def prop_type_to_board_filter(prop: str) -> str:
         "tackles": "Tackles",
         "tacklesast": "Tackles+Ast",
         "tackles+ast": "Tackles+Ast",
+        # CFB board chips
+        "passyds": "Pass Yards",
+        "passingyards": "Pass Yards",
+        "passyards": "Pass Yards",
+        "rushyds": "Rush Yards",
+        "rushingyards": "Rush Yards",
+        "rushyards": "Rush Yards",
+        "recyds": "Receiving Yards",
+        "receivingyards": "Receiving Yards",
+        "recyards": "Receiving Yards",
+        "rush+recyds": "Rush+Rec Yds",
+        "rush+recyards": "Rush+Rec Yds",
+        "rushrecyds": "Rush+Rec Yds",
+        "rushatt": "Rush Attempts",
+        "rushatts": "Rush Attempts",
+        "rushattempts": "Rush Attempts",
+        "passtds": "Pass TDs",
+        "passingtds": "Pass TDs",
+        "passingtouchdowns": "Pass TDs",
     }
     if key in mapping:
         return mapping[key]
@@ -1831,32 +1850,49 @@ MIN_SAMPLES = {
 
 def dismiss_modal(frame, page) -> bool:
     dismissed = False
+    # Force-clicking MuiBackdrop often hits the lineup "Clear" control under it
+    # and wipes a partial slip mid-build. Skip backdrop clicks when a lineup
+    # already has players selected.
+    slip_has_players = False
     try:
-        for sel in [".MuiBackdrop-root", "[class*='MuiBackdrop']"]:
-            bd = frame.locator(sel).first
-            if bd.count() > 0:
-                try:
-                    bd.click(force=True, timeout=600)
-                    frame.wait_for_timeout(400)
-                    print("[MODAL] Dismissed backdrop (force)")
-                    dismissed = True
-                except Exception:
-                    pass
+        slip_has_players = bool(
+            frame.locator("body").evaluate(
+                """() => {
+                  const t = document.body ? (document.body.innerText || '') : '';
+                  return /\\d+\\s+Players? Selected/i.test(t)
+                    && !/Click players to the left/i.test(t);
+                }"""
+            )
+        )
     except Exception:
-        pass
-    try:
-        backdrop = frame.locator(
-            "[class*='MuiBackdrop'], [class*='backdrop'], "
-            "[class*='modal'], [class*='Modal'], "
-            "[class*='overlay'], [class*='Overlay']"
-        ).first
-        if backdrop.count() > 0 and backdrop.is_visible():
-            backdrop.click(force=True, timeout=800)
-            frame.wait_for_timeout(500)
-            print("[MODAL] Dismissed backdrop")
-            dismissed = True
-    except Exception:
-        pass
+        slip_has_players = False
+    if not slip_has_players:
+        try:
+            for sel in [".MuiBackdrop-root", "[class*='MuiBackdrop']"]:
+                bd = frame.locator(sel).first
+                if bd.count() > 0:
+                    try:
+                        bd.click(force=True, timeout=600)
+                        frame.wait_for_timeout(400)
+                        print("[MODAL] Dismissed backdrop (force)")
+                        dismissed = True
+                    except Exception:
+                        pass
+        except Exception:
+            pass
+        try:
+            backdrop = frame.locator(
+                "[class*='MuiBackdrop'], [class*='backdrop'], "
+                "[class*='modal'], [class*='Modal'], "
+                "[class*='overlay'], [class*='Overlay']"
+            ).first
+            if backdrop.count() > 0 and backdrop.is_visible():
+                backdrop.click(force=True, timeout=800)
+                frame.wait_for_timeout(500)
+                print("[MODAL] Dismissed backdrop")
+                dismissed = True
+        except Exception:
+            pass
     try:
         for _ in range(2):
             page.keyboard.press("Escape")

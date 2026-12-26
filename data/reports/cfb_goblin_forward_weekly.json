@@ -1,0 +1,240 @@
+{
+  "track": "cfb_goblin_forward",
+  "prereg": "2026-10-30",
+  "amendment": "2026-10-30f",
+  "bar_decided": 100,
+  "futility_checkpoints": [
+    50,
+    70
+  ],
+  "clock": "2026-10-31 \u2192 2027 RS (bowls out); 2026 is partial only",
+  "likely_outcome_at_flat_1_40": "didnt_clear",
+  "arms": {
+    "receptions_l5eq5": {
+      "n_logged": 29,
+      "n_decided": 0,
+      "hits": 0,
+      "rate": null,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "quote": 1.4,
+      "breakeven": 0.8452,
+      "real_quote": false,
+      "bar_met": false,
+      "futility_kill": false,
+      "futility_detail": null,
+      "checkpoints": {
+        "50": {
+          "reached": false,
+          "need": 50
+        },
+        "70": {
+          "reached": false,
+          "need": 70
+        }
+      },
+      "l5_source": "step8",
+      "needs": "need 100 more decided (2026 partial; clock\u21922027 RS)",
+      "grade_status": {
+        "ungraded": 29
+      },
+      "n_ungraded": 29,
+      "ungraded_pending": 29,
+      "ambiguous_name_team": 0,
+      "no_team": 0,
+      "zero_fill": 0,
+      "grade_ok": 0,
+      "l5_sample_split": {
+        "sample_n_lt_5": {
+          "n_logged": 2,
+          "n_decided": 0,
+          "hits": 0,
+          "rate": null,
+          "wilson_lo": null,
+          "wilson_hi": null
+        },
+        "sample_n_ge_5": {
+          "n_logged": 27,
+          "n_decided": 0,
+          "hits": 0,
+          "rate": null,
+          "wilson_lo": null,
+          "wilson_hi": null
+        },
+        "sample_n_unknown": {
+          "n_logged": 0,
+          "n_decided": 0,
+          "hits": 0,
+          "rate": null,
+          "wilson_lo": null,
+          "wilson_hi": null
+        },
+        "note": "Thin face L5 = l5_sample_n < 5. prior_season_fill alone is the 8-game L10 fill, not proof the L5 window is padded."
+      }
+    },
+    "rush_yds_stack": {
+      "n_logged": 4,
+      "n_decided": 0,
+      "hits": 0,
+      "rate": null,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "quote": 1.4,
+      "breakeven": 0.8452,
+      "real_quote": false,
+      "bar_met": false,
+      "futility_kill": false,
+      "futility_detail": null,
+      "checkpoints": {
+        "50": {
+          "reached": false,
+          "need": 50
+        },
+        "70": {
+          "reached": false,
+          "need": 70
+        }
+      },
+      "l5_source": "step8",
+      "needs": "need 100 more decided (2026 partial; clock\u21922027 RS)",
+      "grade_status": {
+        "ungraded": 4
+      },
+      "n_ungraded": 4,
+      "ungraded_pending": 4,
+      "ambiguous_name_team": 0,
+      "no_team": 0,
+      "zero_fill": 0,
+      "grade_ok": 0,
+      "l5_sample_split": {
+        "sample_n_lt_5": {
+          "n_logged": 0,
+          "n_decided": 0,
+          "hits": 0,
+          "rate": null,
+          "wilson_lo": null,
+          "wilson_hi": null
+        },
+        "sample_n_ge_5": {
+          "n_logged": 4,
+          "n_decided": 0,
+          "hits": 0,
+          "rate": null,
+          "wilson_lo": null,
+          "wilson_hi": null
+        },
+        "sample_n_unknown": {
+          "n_logged": 0,
+          "n_decided": 0,
+          "hits": 0,
+          "rate": null,
+          "wilson_lo": null,
+          "wilson_hi": null
+        },
+        "note": "Thin face L5 = l5_sample_n < 5. prior_season_fill alone is the 8-game L10 fill, not proof the L5 window is padded."
+      }
+    },
+    "pass_yds_l5_cover": {
+      "n_logged": 19,
+      "n_decided": 0,
+      "hits": 0,
+      "rate": null,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "quote": 1.4,
+      "breakeven": 0.8452,
+      "real_quote": false,
+      "bar_met": false,
+      "futility_kill": false,
+      "futility_detail": null,
+      "checkpoints": {
+        "50": {
+          "reached": false,
+          "need": 50
+        },
+        "70": {
+          "reached": false,
+          "need": 70
+        }
+      },
+      "l5_source": "step8",
+      "needs": "need 100 more decided (2026 partial; clock\u21922027 RS)",
+      "grade_status": {
+        "ungraded": 19
+      },
+      "n_ungraded": 19,
+      "ungraded_pending": 19,
+      "ambiguous_name_team": 0,
+      "no_team": 0,
+      "zero_fill": 0,
+      "grade_ok": 0,
+      "l5_sample_split": {
+        "sample_n_lt_5": {
+          "n_logged": 1,
+          "n_decided": 0,
+          "hits": 0,
+          "rate": null,
+          "wilson_lo": null,
+          "wilson_hi": null
+        },
+        "sample_n_ge_5": {
+          "n_logged": 18,
+          "n_decided": 0,
+          "hits": 0,
+          "rate": null,
+          "wilson_lo": null,
+          "wilson_hi": null
+        },
+        "sample_n_unknown": {
+          "n_logged": 0,
+          "n_decided": 0,
+          "hits": 0,
+          "rate": null,
+          "wilson_lo": null,
+          "wilson_hi": null
+        },
+        "note": "Thin face L5 = l5_sample_n < 5. prior_season_fill alone is the 8-game L10 fill, not proof the L5 window is padded."
+      }
+    },
+    "pass_rush_own_l5_cover": {
+      "n_logged": 6,
+      "n_decided": 0,
+      "hits": 0,
+      "rate": null,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "quote": 1.4,
+      "breakeven": 0.8452,
+      "real_quote": false,
+      "bar_met": false,
+      "futility_kill": false,
+      "futility_detail": null,
+      "checkpoints": {
+        "50": {
+          "reached": false,
+          "need": 50
+        },
+        "70": {
+          "reached": false,
+          "need": 70
+        }
+      },
+      "l5_source": "own_l5",
+      "needs": "need 100 more decided (2026 partial; clock\u21922027 RS)",
+      "own_l5_team_scoped_n": 6,
+      "own_l5_unscoped_n": 0,
+      "own_l5_blank_team_n": 0,
+      "grade_status": {
+        "ungraded": 6
+      },
+      "n_ungraded": 6,
+      "ungraded_pending": 6,
+      "ambiguous_name_team": 0,
+      "no_team": 0,
+      "zero_fill": 0,
+      "grade_ok": 0
+    }
+  },
+  "as_of": "2026-10-31T14:17:09.363494+00:00",
+  "graded_this_run": 0
+}

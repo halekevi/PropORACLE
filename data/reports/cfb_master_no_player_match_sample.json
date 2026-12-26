@@ -1,0 +1,499 @@
+{
+  "n_flagged": 2861,
+  "n_sampled": 40,
+  "likely_counts": {
+    "name_mismatch": 29,
+    "dnp_or_absent": 11
+  },
+  "note": "fuzzy cutoff 0.72 on normalized names vs that night's actuals players. name_mismatch = close match exists; dnp_or_absent = no close name in file.",
+  "sampled": [
+    {
+      "slate_date": "2026-10-17",
+      "player": "Cam Coleman",
+      "player_fold": "cam coleman",
+      "prop": "Longest Reception",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3439,
+      "fuzzy_matches": [
+        "cam coleman",
+        "camden coleman",
+        "cam cole"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Joshisa Trader",
+      "player_fold": "joshisa trader",
+      "prop": "Longest Reception",
+      "void_reason": "NO_ACTUAL",
+      "actuals_n_players": 3068,
+      "fuzzy_matches": [],
+      "likely": "dnp_or_absent"
+    },
+    {
+      "slate_date": "2026-09-26",
+      "player": "Kam Shanks",
+      "player_fold": "kam shanks",
+      "prop": "Receiving Yards",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 4588,
+      "fuzzy_matches": [
+        "keegan shank"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-10-17",
+      "player": "Carlos Hernandez",
+      "player_fold": "carlos hernandez",
+      "prop": "Receiving Yards",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3439,
+      "fuzzy_matches": [],
+      "likely": "dnp_or_absent"
+    },
+    {
+      "slate_date": "2026-09-04",
+      "player": "Dylan Riley",
+      "player_fold": "dylan riley",
+      "prop": "Longest Rush",
+      "void_reason": "NO_ACTUAL",
+      "actuals_n_players": 624,
+      "fuzzy_matches": [
+        "dylan lee"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-04",
+      "player": "Luke Tevis",
+      "player_fold": "luke tevis",
+      "prop": "Longest Reception",
+      "void_reason": "NO_ACTUAL",
+      "actuals_n_players": 624,
+      "fuzzy_matches": [],
+      "likely": "dnp_or_absent"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Michael Hawkins Jr.",
+      "player_fold": "michael hawkins jr",
+      "prop": "Longest Completion",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3068,
+      "fuzzy_matches": [
+        "michael hawkins jr",
+        "marcellous hawkins jr",
+        "michael hurst jr"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-10-28",
+      "player": "Antonio Martin Jr.",
+      "player_fold": "antonio martin jr",
+      "prop": "Rush Yards",
+      "void_reason": "",
+      "actuals_n_players": 131,
+      "fuzzy_matches": [
+        "antonio martin"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-19",
+      "player": "Kian Afrookhteh",
+      "player_fold": "kian afrookhteh",
+      "prop": "Kicking Points",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 5022,
+      "fuzzy_matches": [],
+      "likely": "dnp_or_absent"
+    },
+    {
+      "slate_date": "2026-10-24",
+      "player": "Carson Kolb",
+      "player_fold": "carson kolb",
+      "prop": "Longest Reception",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 2895,
+      "fuzzy_matches": [
+        "carson kent",
+        "carson boyd"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-19",
+      "player": "Harold Mack",
+      "player_fold": "harold mack",
+      "prop": "Longest Reception",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 5022,
+      "fuzzy_matches": [],
+      "likely": "dnp_or_absent"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Waymond Jordan",
+      "player_fold": "waymond jordan",
+      "prop": "Longest Reception",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3068,
+      "fuzzy_matches": [
+        "waymond jordan"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-10-17",
+      "player": "Braylon Staley",
+      "player_fold": "braylon staley",
+      "prop": "Longest Reception",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3439,
+      "fuzzy_matches": [
+        "braylon staley",
+        "braylon conley",
+        "braylin presley"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Michael Hawkins Jr.",
+      "player_fold": "michael hawkins jr",
+      "prop": "Longest Completion",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3068,
+      "fuzzy_matches": [
+        "michael hawkins jr",
+        "marcellous hawkins jr",
+        "michael hurst jr"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-10-17",
+      "player": "Ian Strong",
+      "player_fold": "ian strong",
+      "prop": "Longest Reception",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3439,
+      "fuzzy_matches": [],
+      "likely": "dnp_or_absent"
+    },
+    {
+      "slate_date": "2026-09-04",
+      "player": "Jayden Moore",
+      "player_fold": "jayden moore",
+      "prop": "Longest Reception",
+      "void_reason": "NO_ACTUAL",
+      "actuals_n_players": 624,
+      "fuzzy_matches": [
+        "jayden reed"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-26",
+      "player": "Rico Scott",
+      "player_fold": "rico scott",
+      "prop": "Longest Reception",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 4588,
+      "fuzzy_matches": [
+        "rico scott",
+        "corey scott",
+        "brycen scott"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-12",
+      "player": "Ja'Kyrian Turner",
+      "player_fold": "jakyrian turner",
+      "prop": "Rush Yards",
+      "void_reason": "NO_ACTUAL",
+      "actuals_n_players": 6194,
+      "fuzzy_matches": [],
+      "likely": "dnp_or_absent"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Winston Watkins Jr.",
+      "player_fold": "winston watkins jr",
+      "prop": "Longest Reception",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3068,
+      "fuzzy_matches": [
+        "winston watkins jr"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-04",
+      "player": "Zack Marshall",
+      "player_fold": "zack marshall",
+      "prop": "Longest Reception",
+      "void_reason": "NO_ACTUAL",
+      "actuals_n_players": 624,
+      "fuzzy_matches": [
+        "jason marshall"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-26",
+      "player": "Sam West",
+      "player_fold": "sam west",
+      "prop": "Longest Reception",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 4588,
+      "fuzzy_matches": [
+        "sam west",
+        "sean west",
+        "sam owens"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Mackenzie Alleyne",
+      "player_fold": "mackenzie alleyne",
+      "prop": "Longest Reception",
+      "void_reason": "NO_ACTUAL",
+      "actuals_n_players": 3068,
+      "fuzzy_matches": [],
+      "likely": "dnp_or_absent"
+    },
+    {
+      "slate_date": "2026-10-17",
+      "player": "Avery Johnson",
+      "player_fold": "avery johnson",
+      "prop": "Longest Completion",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3439,
+      "fuzzy_matches": [
+        "avery johnson",
+        "avery jones",
+        "tanner johnson"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-04",
+      "player": "Kirby Vorhees",
+      "player_fold": "kirby vorhees",
+      "prop": "Longest Reception",
+      "void_reason": "NO_ACTUAL",
+      "actuals_n_players": 624,
+      "fuzzy_matches": [],
+      "likely": "dnp_or_absent"
+    },
+    {
+      "slate_date": "2026-10-24",
+      "player": "Messiah Hampton",
+      "player_fold": "messiah hampton",
+      "prop": "Receptions",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 2895,
+      "fuzzy_matches": [
+        "evan hampton"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-10-17",
+      "player": "Aneyas Williams",
+      "player_fold": "aneyas williams",
+      "prop": "Longest Rush",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3439,
+      "fuzzy_matches": [
+        "aneyas williams",
+        "nasir williams",
+        "lance williams"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Dierre Hill Jr.",
+      "player_fold": "dierre hill jr",
+      "prop": "Longest Rush",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3068,
+      "fuzzy_matches": [
+        "dierre hill jr"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-26",
+      "player": "Quinn Henicle",
+      "player_fold": "quinn henicle",
+      "prop": "Anytime TDs",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 4588,
+      "fuzzy_matches": [],
+      "likely": "dnp_or_absent"
+    },
+    {
+      "slate_date": "2026-10-22",
+      "player": "TJ Engleman Jr.",
+      "player_fold": "tj engleman jr",
+      "prop": "Longest Rush",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 219,
+      "fuzzy_matches": [
+        "tj engleman jr"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-19",
+      "player": "Javon Robinson",
+      "player_fold": "javon robinson",
+      "prop": "Receiving Yards",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 5022,
+      "fuzzy_matches": [
+        "javan robinson",
+        "taveon robinson",
+        "jaden robinson"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Antonio Meeks",
+      "player_fold": "antonio meeks",
+      "prop": "Receiving Yards",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3068,
+      "fuzzy_matches": [
+        "antonio menard",
+        "antonio kite"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-26",
+      "player": "Anthony Colandrea",
+      "player_fold": "anthony colandrea",
+      "prop": "Longest Rush",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 4588,
+      "fuzzy_matches": [
+        "anthony colandrea",
+        "anthony carrie"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-05",
+      "player": "Nic Trujillo",
+      "player_fold": "nic trujillo",
+      "prop": "Receiving Yards",
+      "void_reason": "NO_ACTUAL",
+      "actuals_n_players": 5212,
+      "fuzzy_matches": [],
+      "likely": "dnp_or_absent"
+    },
+    {
+      "slate_date": "2026-10-17",
+      "player": "Will Hammond",
+      "player_fold": "will hammond",
+      "prop": "Longest Completion",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3439,
+      "fuzzy_matches": [
+        "will hammond",
+        "william mason"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-10-17",
+      "player": "Cutter Boley",
+      "player_fold": "cutter boley",
+      "prop": "Longest Completion",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3439,
+      "fuzzy_matches": [
+        "cutter boley"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-04",
+      "player": "Christian Neptune",
+      "player_fold": "christian neptune",
+      "prop": "Longest Reception",
+      "void_reason": "NO_ACTUAL",
+      "actuals_n_players": 624,
+      "fuzzy_matches": [
+        "christian teeter",
+        "christian pierce",
+        "christian pritchett"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-10-10",
+      "player": "Jaden Bray",
+      "player_fold": "jaden bray",
+      "prop": "Receiving Yards",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 3068,
+      "fuzzy_matches": [
+        "hayden bray",
+        "jayden bryant",
+        "braden bays"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-26",
+      "player": "Alessio Milivojevic",
+      "player_fold": "alessio milivojevic",
+      "prop": "Pass Attempts",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 4588,
+      "fuzzy_matches": [
+        "alessio milivojevic"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-12",
+      "player": "Hayden Hansen",
+      "player_fold": "hayden hansen",
+      "prop": "Receiving Yards",
+      "void_reason": "NO_ACTUAL",
+      "actuals_n_players": 6194,
+      "fuzzy_matches": [
+        "hayden john",
+        "brayden hapner",
+        "jayden wayne"
+      ],
+      "likely": "name_mismatch"
+    },
+    {
+      "slate_date": "2026-09-26",
+      "player": "King Miller",
+      "player_fold": "king miller",
+      "prop": "Longest Reception",
+      "void_reason": "NOT_ON_GAME_ROSTER",
+      "actuals_n_players": 4588,
+      "fuzzy_matches": [
+        "king miller",
+        "mekhi miller",
+        "ryan miller"
+      ],
+      "likely": "name_mismatch"
+    }
+  ]
+}

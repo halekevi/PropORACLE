@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "sport": "WCBB",
+  "before": {
+    "HIT": 0,
+    "MISS": 0,
+    "VOID": 0,
+    "OTHER": 0,
+    "n": 0
+  },
+  "after": {
+    "HIT": 0,
+    "MISS": 0,
+    "VOID": 0,
+    "OTHER": 0,
+    "n": 0
+  },
+  "void_before": 0,
+  "void_after": 0,
+  "flips": 0,
+  "pt_map_size": 7363,
+  "files": [],
+  "note": "Game-log PT evidence attached; VOID rate alone is not the pass bar when scratches are real.",
+  "pulled_at": "2026-10-31T19:44:25Z"
+}

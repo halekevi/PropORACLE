@@ -1,0 +1,185 @@
+# WO list funnels — 2026-11-05
+
+## NBA
+- Board Std/Gob/Dem: **257** / **497** / **776**
+- Standard 5/5: **7** · 4/5+: **13** · Goblin 5/5: **21** · 4/5+: **37** · Demon 5/5: **1** · 4/5+: **1**
+- Drop / funnel reasons:
+  - `board_rows`: 1530
+  - `demon_rows`: 776
+  - `demon_dropped_l5`: 610
+  - `goblin_rows`: 497
+  - `goblin_dropped_l5`: 330
+  - `standard_rows`: 257
+  - `demon_dropped_no_gamelog_l5`: 139
+  - `dropped_l5_below_4`: 135
+  - `goblin_dropped_l10`: 99
+  - `dropped_no_gamelog_l5`: 50
+  - `goblin_kept_4of5`: 37
+  - `dropped_longest_combo_fantasy`: 29
+  - `dropped_l10_below_gate`: 23
+  - `goblin_kept_5of5`: 21
+  - `demon_dropped_l10`: 15
+  - `kept_4of5`: 13
+  - `demon_dropped_longest_combo`: 10
+  - `goblin_dropped_longest_combo`: 10
+  - `kept_5of5`: 7
+  - `demon_kept_4of5`: 1
+  - `demon_kept_5of5`: 1
+  - `board_date_check`: ok _META.slate_date=2026-11-05
+  - `board_sheet`: ALL
+  - `l5_source`: game_log
+
+## NHL
+- Board Std/Gob/Dem: **29** / **192** / **1042**
+- Standard 5/5: **0** · 4/5+: **1** · Goblin 5/5: **39** · 4/5+: **29** · Demon 5/5: **0** · 4/5+: **0**
+- Drop / funnel reasons:
+  - `board_rows`: 1263
+  - `demon_rows`: 1042
+  - `demon_dropped_l5`: 1004
+  - `goblin_rows`: 192
+  - `goblin_dropped_l5`: 85
+  - `goblin_dropped_l10`: 39
+  - `goblin_kept_5of5`: 39
+  - `goblin_kept_4of5`: 29
+  - `standard_rows`: 29
+  - `demon_dropped_l10`: 19
+  - `demon_dropped_no_gamelog_l5`: 19
+  - `dropped_l5_below_4`: 17
+  - `dropped_l10_below_gate`: 11
+  - `kept_4of5`: 1
+  - `board_date_check`: ok _META.slate_date=2026-11-05
+  - `board_sheet`: All Props
+  - `l5_source`: game_log
+
+## NFL
+- Board Std/Gob/Dem: **83** / **93** / **230**
+- Standard 5/5: **0** · 4/5+: **0** · Goblin 5/5: **1** · 4/5+: **3** · Demon 5/5: **0** · 4/5+: **0**
+- Drop / funnel reasons:
+  - `board_rows`: 406
+  - `demon_rows`: 230
+  - `demon_dropped_no_gamelog_l5`: 133
+  - `goblin_rows`: 93
+  - `standard_rows`: 83
+  - `demon_dropped_longest_combo`: 63
+  - `goblin_dropped_l5`: 62
+  - `dropped_longest_combo_fantasy`: 39
+  - `dropped_no_gamelog_l5`: 39
+  - `demon_dropped_l5`: 34
+  - `goblin_dropped_longest_combo`: 21
+  - `goblin_dropped_l10`: 6
+  - `dropped_l5_below_4`: 4
+  - `goblin_kept_4of5`: 3
+  - `dropped_l10_below_gate`: 1
+  - `goblin_kept_5of5`: 1
+  - `board_date_check`: ok modal=2026-11-05 in_window=100% n=406
+  - `board_sheet`: ALL
+  - `l5_source`: game_log
+
+## CFB
+- Board Std/Gob/Dem: **0** / **9** / **63**
+- Standard 5/5: **0** · 4/5+: **0** · Goblin 5/5: **0** · 4/5+: **0** · Demon 5/5: **0** · 4/5+: **0**
+- Drop / funnel reasons:
+  - `board_rows`: 72
+  - `demon_dropped_longest_combo`: 63
+  - `demon_rows`: 63
+  - `goblin_dropped_longest_combo`: 9
+  - `goblin_rows`: 9
+  - `board_date_check`: ok modal=2026-11-05 in_window=100% n=72
+  - `l5_source`: game_log
+  - `standard_rows`: 0
+
+## TENNIS
+- Board Std/Gob/Dem: **80** / **169** / **230**
+- Standard 5/5: **2** · 4/5+: **1** · Goblin 5/5: **10** · 4/5+: **9** · Demon 5/5: **1** · 4/5+: **0**
+- Drop / funnel reasons:
+  - `board_rows`: 479
+  - `demon_rows`: 230
+  - `goblin_rows`: 169
+  - `goblin_dropped_l5`: 113
+  - `demon_dropped_l5`: 106
+  - `demon_dropped_no_gamelog_l5`: 102
+  - `standard_rows`: 80
+  - `dropped_no_gamelog_l5`: 27
+  - `dropped_longest_combo_fantasy`: 24
+  - `dropped_l5_below_4`: 22
+  - `goblin_dropped_l10`: 21
+  - `demon_dropped_longest_combo`: 16
+  - `goblin_dropped_longest_combo`: 16
+  - `goblin_kept_5of5`: 10
+  - `goblin_kept_4of5`: 9
+  - `demon_dropped_l10`: 5
+  - `dropped_l10_below_gate`: 4
+  - `kept_5of5`: 2
+  - `demon_kept_5of5`: 1
+  - `kept_4of5`: 1
+  - `board_date_check`: ok _META.slate_date=2026-11-05
+  - `board_sheet`: Tennis
+  - `l5_source`: game_log
+
+## SOCCER
+- Board Std/Gob/Dem: **76** / **401** / **2813**
+- Standard 5/5: **0** · 4/5+: **1** · Goblin 5/5: **7** · 4/5+: **7** · Demon 5/5: **0** · 4/5+: **0**
+- Drop / funnel reasons:
+  - `board_rows`: 3290
+  - `demon_rows`: 2813
+  - `demon_dropped_no_gamelog_l5`: 1785
+  - `demon_dropped_l5`: 967
+  - `goblin_rows`: 401
+  - `goblin_dropped_l5`: 322
+  - `standard_rows`: 76
+  - `demon_dropped_saves`: 55
+  - `goblin_dropped_saves`: 39
+  - `dropped_no_gamelog_l5`: 30
+  - `goblin_dropped_l10`: 26
+  - `dropped_longest_combo_fantasy`: 18
+  - `dropped_l5_below_4`: 13
+  - `dropped_saves_off_tickets`: 12
+  - `goblin_kept_4of5`: 7
+  - `goblin_kept_5of5`: 7
+  - `demon_dropped_l10`: 6
+  - `dropped_l10_below_gate`: 2
+  - `kept_4of5`: 1
+  - `board_date_check`: ok modal=2026-11-05 in_window=100% n=3290
+  - `board_sheet`: ALL
+  - `l5_source`: game_log
+
+## GOLF
+- Board Std/Gob/Dem: **63** / **37** / **16**
+- Standard 5/5: **1** · 4/5+: **2** · Goblin 5/5: **0** · 4/5+: **0** · Demon 5/5: **0** · 4/5+: **0**
+- Drop / funnel reasons:
+  - `board_rows`: 116
+  - `standard_rows`: 63
+  - `dropped_no_gamelog_l5`: 38
+  - `goblin_dropped_l5`: 37
+  - `goblin_rows`: 37
+  - `demon_dropped_no_gamelog_l5`: 16
+  - `demon_rows`: 16
+  - `dropped_l5_below_4`: 16
+  - `dropped_l10_below_gate`: 6
+  - `kept_4of5`: 2
+  - `kept_5of5`: 1
+  - `board_date_check`: ok _META.slate_date=2026-11-05
+  - `board_sheet`: Golf
+  - `l5_source`: game_log
+
+## CBB
+- Board Std/Gob/Dem: **35** / **62** / **143**
+- Standard 5/5: **3** · 4/5+: **2** · Goblin 5/5: **0** · 4/5+: **1** · Demon 5/5: **0** · 4/5+: **0**
+- Drop / funnel reasons:
+  - `board_rows`: 240
+  - `demon_rows`: 143
+  - `demon_dropped_l5`: 77
+  - `demon_dropped_no_gamelog_l5`: 66
+  - `goblin_rows`: 62
+  - `goblin_dropped_l5`: 55
+  - `standard_rows`: 35
+  - `dropped_no_gamelog_l5`: 19
+  - `dropped_l5_below_4`: 8
+  - `goblin_dropped_l10`: 6
+  - `dropped_l10_below_gate`: 3
+  - `kept_5of5`: 3
+  - `kept_4of5`: 2
+  - `goblin_kept_4of5`: 1
+  - `board_date_check`: ok _META.slate_date=2026-11-05
+  - `board_sheet`: ALL
+  - `l5_source`: game_log

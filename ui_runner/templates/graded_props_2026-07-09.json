@@ -4395,13 +4395,13 @@
       "actual_source": "",
       "actual_source_conflict": "",
       "over_under": "OVER",
-      "void_reason": "",
-      "result": "MISS",
+      "void_reason": "DNP_ZERO",
+      "result": "VOID",
       "pp_projection_id": "",
       "ticket_id": null,
       "on_ticket": false,
       "on_shadow_ticket": false,
-      "hit": 0,
+      "hit": "",
       "graded_at": ""
     },
     {
@@ -8053,13 +8053,13 @@
       "actual_source": "",
       "actual_source_conflict": "",
       "over_under": "OVER",
-      "void_reason": "",
-      "result": "MISS",
+      "void_reason": "DNP_ZERO",
+      "result": "VOID",
       "pp_projection_id": "",
       "ticket_id": null,
       "on_ticket": false,
       "on_shadow_ticket": false,
-      "hit": 0,
+      "hit": "",
       "graded_at": ""
     },
     {
@@ -17911,13 +17911,13 @@
       "actual_source": "",
       "actual_source_conflict": "",
       "over_under": "OVER",
-      "void_reason": "",
-      "result": "MISS",
+      "void_reason": "DNP_ZERO",
+      "result": "VOID",
       "pp_projection_id": "",
       "ticket_id": null,
       "on_ticket": false,
       "on_shadow_ticket": false,
-      "hit": 0,
+      "hit": "",
       "graded_at": ""
     },
     {
@@ -18469,13 +18469,13 @@
       "actual_source": "",
       "actual_source_conflict": "",
       "over_under": "OVER",
-      "void_reason": "",
-      "result": "MISS",
+      "void_reason": "DNP_ZERO",
+      "result": "VOID",
       "pp_projection_id": "",
       "ticket_id": null,
       "on_ticket": false,
       "on_shadow_ticket": false,
-      "hit": 0,
+      "hit": "",
       "graded_at": ""
     },
     {
@@ -19337,13 +19337,13 @@
       "actual_source": "",
       "actual_source_conflict": "",
       "over_under": "OVER",
-      "void_reason": "",
-      "result": "MISS",
+      "void_reason": "DNP_ZERO",
+      "result": "VOID",
       "pp_projection_id": "",
       "ticket_id": null,
       "on_ticket": false,
       "on_shadow_ticket": false,
-      "hit": 0,
+      "hit": "",
       "graded_at": ""
     },
     {
@@ -20515,13 +20515,13 @@
       "actual_source": "",
       "actual_source_conflict": "",
       "over_under": "OVER",
-      "void_reason": "",
-      "result": "MISS",
+      "void_reason": "DNP_ZERO",
+      "result": "VOID",
       "pp_projection_id": "",
       "ticket_id": null,
       "on_ticket": false,
       "on_shadow_ticket": false,
-      "hit": 0,
+      "hit": "",
       "graded_at": ""
     },
     {
@@ -21011,13 +21011,13 @@
       "actual_source": "",
       "actual_source_conflict": "",
       "over_under": "OVER",
-      "void_reason": "",
-      "result": "MISS",
+      "void_reason": "DNP_ZERO",
+      "result": "VOID",
       "pp_projection_id": "",
       "ticket_id": null,
       "on_ticket": false,
       "on_shadow_ticket": false,
-      "hit": 0,
+      "hit": "",
       "graded_at": ""
     },
     {
@@ -183854,5 +183854,6 @@
       "decided": 2,
       "hits": 2
     }
-  ]
+  ],
+  "regraded_voids_at": "2026-10-31T11:17:40Z"
 }

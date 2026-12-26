@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-02",
+  "generated_at": "2026-11-02T08:17:43-05:00",
+  "line_pulls": [
+    {
+      "fetched_at": "2026-10-27T18:04:20-04:00",
+      "window": "18:04",
+      "n_props": 246,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-10-31T19:28:10-04:00",
+      "window": "19:28",
+      "n_props": 517,
+      "n_moved": 48
+    },
+    {
+      "fetched_at": "2026-10-31T19:29:31-04:00",
+      "window": "19:29",
+      "n_props": 517,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-11-01T09:05:26-05:00",
+      "window": "9AM",
+      "n_props": 562,
+      "n_moved": 18
+    },
+    {
+      "fetched_at": "2026-11-02T08:15:29-05:00",
+      "window": "8AM",
+      "n_props": 1456,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-11-02T08:16:12-05:00",
+      "window": "8AM",
+      "n_props": 723,
+      "n_moved": 5
+    },
+    {
+      "fetched_at": "2026-11-02T08:17:42-05:00",
+      "window": "8AM",
+      "n_props": 1113,
+      "n_moved": 65
+    }
+  ],
+  "payout_scrapes": [],
+  "note": "N-correct / To Win only. Line pulls from line_history.db; payouts from CDP jsonl."
+}

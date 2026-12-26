@@ -1,0 +1,64 @@
+{
+  "locked_at": "2026-10-31T14:35:00Z",
+  "status": "FORWARD_TRACKING_FLAGS",
+  "live_board_policy": "flags_not_drops — do not gate, drop, or ticket from these alone",
+  "tonight_policy": "Skip NBA Standards tickets on regular-season slates until RS forward bar clears. Watch list only.",
+  "holdout_label": "Train 2026-02-26..04-27 (late RS + play-in). Holdout mostly playoffs (Apr 28–Jun) plus thin Oct RS — little RS signal.",
+  "pass_rule_forward_rs": {
+    "scope": "regular_season graded faces only (log RS vs playoffs separately)",
+    "min_picks": 100,
+    "min_nights": 5,
+    "night_cluster_95_low_min": 0.55,
+    "formula": "flag clears RS forward bar iff RS picks>=100 over >=5 nights and night_ci_lo>=0.55",
+    "unchanged_from_holdout_pass": "same 55% night-CI low; RS bar adds 100 picks / 5 nights (holdout used 60 picks once)"
+  },
+  "dead": [
+    {
+      "id": "OVER_asof",
+      "gate": "L10>=8 & line_below_mode & opp_def_bottom10_asof",
+      "direction": "OVER",
+      "verdict": "DEAD",
+      "train": {"hit_rate": 0.536, "picks": 84, "night_ci": [0.398, 0.66]},
+      "holdout": {"hit_rate": 0.474, "picks": 38, "night_ci": [0.459, 1.0]},
+      "note": "Snapshot 66.4% was lookahead; as-of ranks kill the edge."
+    }
+  ],
+  "flags": [
+    {
+      "id": "UNDER_search",
+      "gate": "gap_l10>0 & line_above_mean & minutes_HIGH",
+      "direction": "UNDER",
+      "props": ["points", "rebounds", "assists", "pra", "pr", "pa", "ra"],
+      "verdict": "FORWARD_TRACKING_FLAG",
+      "train": {"hit_rate": 0.679, "picks": 131, "night_ci": [0.573, 0.749]},
+      "holdout": {"hit_rate": 0.833, "picks": 30, "night_ci": [0.60, 0.919], "note": "n<60 — not judged"},
+      "ticket": false,
+      "drop": false,
+      "log_phase_split": true
+    },
+    {
+      "id": "UNDER_simple",
+      "gate": "line_above_L10_mean & minutes_HIGH",
+      "direction": "UNDER",
+      "props": ["points", "rebounds", "assists", "pra", "pr", "pa", "ra"],
+      "verdict": "FORWARD_TRACKING_FLAG",
+      "train": {"hit_rate": 0.52, "picks": 1501, "night_ci": [0.481, 0.557], "note": "failed train screen; ~BE on late RS"},
+      "holdout": {"hit_rate": 0.651, "picks": 395, "night_ci": [0.597, 0.711], "note": "passed holdout but holdout is mostly playoffs"},
+      "ticket": false,
+      "drop": false,
+      "log_phase_split": true,
+      "rs_note": "On regular-season evidence (~52%) do not build 3-pick tickets; watch list only until RS forward bar clears."
+    }
+  ],
+  "do_not": [
+    "Tune more Standard gates on this train/holdout split",
+    "Use opp_def snapshot ranks in any gate",
+    "Build NBA Standard tickets tonight from these Unders",
+    "Drop live-board legs that fail these flags"
+  ],
+  "sources": [
+    "data/reports/nba_standard_holdout_pass_rule.json",
+    "data/reports/nba_standard_holdout_candidates_latest.json",
+    "data/reports/nba_standard_gates_train_latest.md"
+  ]
+}

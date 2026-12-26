@@ -948,8 +948,8 @@ def main():
     eligible.loc[miss]   = False
     void_reason.loc[miss] = "NO_PROJECTION_OR_LINE"
 
-    # Mark Demon + neg-edge Goblin ticket-ineligible, but keep them on ALL so the
-    # grader can record Demon OVER hit rates (data collection). WCBB keeps all rows.
+    # Mark Demon + neg-edge Goblin ineligible for legacy CFB ticket pack, but keep
+    # them on ALL (Kevin 1a: WO Demon book reads board Demons). WCBB keeps all rows.
     is_demon     = pick_type.apply(lambda x: _norm_pick_type(x) == "Demon")
     goblin_neg   = pick_type.apply(lambda x: _norm_pick_type(x) == "Goblin") & (out.get("edge", pd.Series(0.0, index=out.index)).pipe(lambda s: pd.to_numeric(s, errors="coerce")).fillna(0) < 0)
     drop_mask    = pd.Series(False, index=out.index) if is_wcbb_slate else (is_demon | goblin_neg)

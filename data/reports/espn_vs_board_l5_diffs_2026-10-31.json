@@ -1,0 +1,135 @@
+[
+  {
+    "sport": "NBA",
+    "book": "Standard",
+    "player": "Donovan Clingan",
+    "prop": "Rebs+Asts",
+    "line": 13.5,
+    "board_over": 0,
+    "board_under": 5,
+    "espn_over": 1,
+    "espn_under": 4,
+    "espn_vals_newest_first": [
+      9.0,
+      11.0,
+      14.0,
+      9.0,
+      11.0
+    ],
+    "note": "kept ESPN"
+  },
+  {
+    "sport": "NBA",
+    "book": "Goblin",
+    "player": "CJ McCollum",
+    "prop": "Assists",
+    "line": 1.5,
+    "board_over": 3,
+    "board_under": 2,
+    "espn_over": 2,
+    "espn_under": 3,
+    "espn_vals_newest_first": [
+      8.0,
+      1.0,
+      3.0,
+      1.0,
+      1.0
+    ],
+    "note": "kept ESPN"
+  },
+  {
+    "sport": "NBA",
+    "book": "Goblin",
+    "player": "Toumani Camara",
+    "prop": "Rebounds",
+    "line": 2.5,
+    "board_over": 2,
+    "board_under": 3,
+    "espn_over": 1,
+    "espn_under": 4,
+    "espn_vals_newest_first": [
+      2.0,
+      1.0,
+      2.0,
+      2.0,
+      8.0
+    ],
+    "note": "kept ESPN"
+  },
+  {
+    "sport": "NBA",
+    "book": "Goblin",
+    "player": "CJ McCollum",
+    "prop": "Pts+Asts",
+    "line": 14.5,
+    "board_over": 3,
+    "board_under": 2,
+    "espn_over": 2,
+    "espn_under": 3,
+    "espn_vals_newest_first": [
+      13.0,
+      14.0,
+      23.0,
+      18.0,
+      14.0
+    ],
+    "note": "kept ESPN"
+  },
+  {
+    "sport": "NBA",
+    "book": "Goblin",
+    "player": "Donovan Clingan",
+    "prop": "Rebounds",
+    "line": 10.5,
+    "board_over": 0,
+    "board_under": 5,
+    "espn_over": 1,
+    "espn_under": 4,
+    "espn_vals_newest_first": [
+      8.0,
+      10.0,
+      11.0,
+      7.0,
+      5.0
+    ],
+    "note": "kept ESPN"
+  },
+  {
+    "sport": "NBA",
+    "book": "Goblin",
+    "player": "Dyson Daniels",
+    "prop": "Pts+Asts",
+    "line": 15.5,
+    "board_over": 1,
+    "board_under": 4,
+    "espn_over": 2,
+    "espn_under": 3,
+    "espn_vals_newest_first": [
+      9.0,
+      14.0,
+      8.0,
+      21.0,
+      16.0
+    ],
+    "note": "kept ESPN"
+  },
+  {
+    "sport": "NBA",
+    "book": "Goblin",
+    "player": "Dyson Daniels",
+    "prop": "Assists",
+    "line": 4.5,
+    "board_over": 2,
+    "board_under": 3,
+    "espn_over": 3,
+    "espn_under": 2,
+    "espn_vals_newest_first": [
+      5.0,
+      7.0,
+      4.0,
+      3.0,
+      5.0
+    ],
+    "note": "kept ESPN"
+  }
+]

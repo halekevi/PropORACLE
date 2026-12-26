@@ -32,13 +32,13 @@ for _ in range(10):
 else:
     raise RuntimeError("Could not locate repo root with utils/step8_edge_direction.py")
 
-from proporacle.data.table_io import copy_parquet_sidecar, write_parquet_sidecars, read_table_str, write_excel_sheets
 from scripts.l10_streak_utils import finalize_l10_ui_columns
-from utils.hit_tracking_columns import HIT_TRACKING_RENAME, attach_hit_tracking_columns, fill_l5_from_stat_games
+from utils.hit_tracking_columns import HIT_TRACKING_RENAME, attach_hit_tracking_columns
 from utils.step8_edge_direction import reconcile_signed_edge_abs_dataframe
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
+from datetime import date
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -46,20 +46,17 @@ except Exception:
     pass
 
 
-def _copy_dated_step8_soccer(output_xlsx_path: str, slate_date: str) -> None:
+def _copy_dated_step8_soccer(output_xlsx_path: str) -> None:
     src = Path(output_xlsx_path)
     if not src.is_file():
         return
-    tag = str(slate_date or "").strip()[:10]
-    if len(tag) != 10:
-        return
+    today = date.today().isoformat()
     repo_root = Path(__file__).resolve().parents[3]
-    dated_dir = repo_root / "outputs" / tag
+    dated_dir = repo_root / "outputs" / today
     try:
         dated_dir.mkdir(parents=True, exist_ok=True)
-        dated_path = dated_dir / f"step8_soccer_direction_clean_{tag}.xlsx"
+        dated_path = dated_dir / f"step8_soccer_direction_clean_{today}.xlsx"
         shutil.copy2(src, dated_path)
-        copy_parquet_sidecar(src, dated_path)
         print(f"[Soccer step8] Dated copy -> {dated_path}")
     except Exception as e:
         print(f"[Soccer step8] WARN: dated copy failed: {e}")
@@ -185,6 +182,7 @@ def write_sheet(wb, name: str, data: pd.DataFrame) -> None:
         "Direction": 9, "Edge": 7, "Projection": 10,
         "ML Prob": 9, "Edge Score": 10, "Blended Score": 12,
         "Hit Rate (5g)": 12, "Hit Rate (10g)": 12, "Last 5 Avg": 10, "Season Avg": 10,
+        "Last 5 Median": 12, "Last 10 Median": 12, "Season Median": 12, "Last 10 Avg": 10,
         "L5 Over": 8, "L5 Under": 8,
         "Def Rank": 9, "Def Tier": 10,
         "Def Boost Hist": 12, "Team Top3 Rank": 10, "Top3 Weak Over": 18, "Top3 Elite Fade": 14,
@@ -257,16 +255,13 @@ def build_clean_xlsx(df: pd.DataFrame, xlsx_path: str) -> None:
 
     if "line" in df2.columns:
         df2 = finalize_l10_ui_columns(df2, line_col="line")
-    df2 = fill_l5_from_stat_games(df2, line_col="line", min_games=1)
     df2 = attach_hit_tracking_columns(df2, "SOCCER")
 
     keep = [
         "tier", "rank_score",
         "player", "pos", "position_group", "team", "opp_team", "days_rest", "is_back_to_back", "opp_days_rest", "opp_b2b",
         "h2h_avg", "h2h_over_pct", "h2h_games", "h2h_last",
-        "game_total", "spread", "league", "league_id",
-        "pp_projection_id", "projection_id",
-        "game_time",
+        "game_total", "spread", "league", "game_time",
         "espn_player_id",
         "prop_type", "pick_type", "line", "standard_line", "standard_line_source",
         "final_bet_direction",
@@ -281,13 +276,11 @@ def build_clean_xlsx(df: pd.DataFrame, xlsx_path: str) -> None:
         "line_hit_rate_over_ou_5",
         "line_hit_rate_over_ou_10",
         "stat_last5_avg", "stat_season_avg",
+        "stat_last5_median", "stat_last10_median", "stat_season_median",
+        "stat_last10_avg",
         "last5_over", "last5_under",
         "l10_over", "l10_under", "l10_over_pct", "l10_streak", "l10_games_played",
         "OVERALL_DEF_RANK", "DEF_TIER", "def_tier",
-        "SHOTS_DEF_RANK", "SHOTS_DEF_TIER", "GOALS_DEF_RANK", "GOALS_DEF_TIER",
-        "def_metric",
-        "player_xg_per90", "player_xag_per90", "player_goals_minus_xg",
-        "player_shots_per90", "xg_tier",
         "def_boost_hist", "team_top3_rank", "top3_weak_overperformer", "top3_elite_fader",
         "deviation_level", "opp_pace",
         "minutes_tier", "starter_tier", "shot_role", "usage_role",
@@ -324,7 +317,14 @@ def build_clean_xlsx(df: pd.DataFrame, xlsx_path: str) -> None:
         if col in clean.columns:
             rnd = 4 if col in ("ml_prob", "edge_score", "blended_score") else (3 if col == "line_movement" else 2)
             clean[col] = pd.to_numeric(clean[col], errors="coerce").round(rnd)
-    for col in ["stat_last5_avg", "stat_season_avg"]:
+    for col in [
+        "stat_last5_avg",
+        "stat_season_avg",
+        "stat_last10_avg",
+        "stat_last5_median",
+        "stat_last10_median",
+        "stat_season_median",
+    ]:
         if col in clean.columns:
             clean[col] = pd.to_numeric(clean[col], errors="coerce").round(1)
     if "def_boost_hist" in clean.columns:
@@ -371,6 +371,10 @@ def build_clean_xlsx(df: pd.DataFrame, xlsx_path: str) -> None:
         "line_hit_rate_over_ou_5": "Hit Rate (5g)",
         "line_hit_rate_over_ou_10": "Hit Rate (10g)",
         "stat_last5_avg": "Last 5 Avg", "stat_season_avg": "Season Avg",
+        "stat_last10_avg": "Last 10 Avg",
+        "stat_last5_median": "Last 5 Median",
+        "stat_last10_median": "Last 10 Median",
+        "stat_season_median": "Season Median",
         "last5_over": "L5 Over", "last5_under": "L5 Under",
         "OVERALL_DEF_RANK": "Def Rank", "DEF_TIER": "Def Tier", "def_tier": "Def Tier",
         "def_boost_hist": "Def Boost Hist",
@@ -382,7 +386,6 @@ def build_clean_xlsx(df: pd.DataFrame, xlsx_path: str) -> None:
         "cv_pct": "CV%",
         "void_reason": "Void Reason",
         # Game log
-        "stat_last10_avg": "Last 10 Avg",
         "stat_g1": "G1", "stat_g2": "G2", "stat_g3": "G3",
         "stat_g4": "G4", "stat_g5": "G5", "stat_g6": "G6",
         "stat_g7": "G7", "stat_g8": "G8", "stat_g9": "G9", "stat_g10": "G10",
@@ -404,11 +407,16 @@ def build_clean_xlsx(df: pd.DataFrame, xlsx_path: str) -> None:
     else:
         clean_eligible = clean.copy()
 
-    sheets = {"ALL": clean}
+    wb = Workbook()
+    wb.remove(wb.active)
+    write_sheet(wb, "ALL", clean)
     for tier in ["A", "B", "C", "D"]:
         subset = clean_eligible[clean_eligible["Tier"] == tier].copy()
-        sheets[f"Tier {tier}"] = subset if len(subset) else clean_eligible.head(0)
-    write_excel_sheets(xlsx_path, sheets)
+        # Always write every Tier sheet (even if empty) so step9 never crashes
+        # on a missing sheet_name
+        write_sheet(wb, f"Tier {tier}", subset if len(subset) else clean_eligible.head(0))
+
+    wb.save(xlsx_path)
     print(f"Clean XLSX saved -> {xlsx_path}")
 
 
@@ -422,7 +430,7 @@ def main() -> None:
     args = ap.parse_args()
 
     print(f"Loading: {args.input} (sheet={args.sheet})")
-    df  = read_table_str(args.input, sheet=args.sheet, sheet_order=(args.sheet, "ALL"))
+    df  = pd.read_excel(args.input, sheet_name=args.sheet, dtype=str).fillna("")
 
     if df.empty:
         print("ERROR [PropOracle-Soccer-S8] Empty input from S7 — aborting.")
@@ -606,13 +614,18 @@ def main() -> None:
         print(f"WARN build_clean_xlsx failed: {e}")
         print("   Writing raw fallback xlsx so combined pipeline can proceed...")
         try:
-            write_excel_sheets(xlsx_path, {"ALL": out})
+            with pd.ExcelWriter(xlsx_path, engine="openpyxl") as w:
+                out.to_excel(w, sheet_name="ALL", index=False)
+                for _tier in ["A", "B", "C", "D"]:
+                    _mask = out.get("tier", pd.Series(dtype=str)) == _tier
+                    _void = out.get("void_reason", pd.Series("", index=out.index)).fillna("")
+                    _elig = out[_mask & (_void == "")].copy() if _mask.any() else out.head(0)
+                    _elig.to_excel(w, sheet_name=f"Tier {_tier}", index=False)
             print(f"Fallback xlsx saved -> {xlsx_path}")
         except Exception as e2:
             print(f"ERROR Fallback xlsx also failed: {e2}")
 
-    write_parquet_sidecars(out, args.output, xlsx_path)
-    _copy_dated_step8_soccer(xlsx_path, target_str)
+    _copy_dated_step8_soccer(xlsx_path)
 
 
 if __name__ == "__main__":

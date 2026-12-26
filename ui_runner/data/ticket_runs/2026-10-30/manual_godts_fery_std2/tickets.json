@@ -1,0 +1,59 @@
+{
+  "note": "Manual PrizePicks 2-Pick Power; negative-EV shape logged after settle",
+  "run_id": "manual_godts_fery_std2",
+  "generated_at": "2026-10-30 20:49:08 UTC",
+  "date": "2026-10-30",
+  "mode": "manual",
+  "ticket_track": "manual_placed",
+  "groups": [
+    {
+      "tickets": [
+        {
+          "mode": "Power",
+          "legs": [
+            {
+              "sport": "Soccer",
+              "pick_type": "Standard",
+              "result": "HIT",
+              "actual_value": 1,
+              "player": "Mika Godts",
+              "opp": "Le Havre",
+              "direction": "UNDER",
+              "line": 3,
+              "prop": "Shots",
+              "team": "Paris SG"
+            },
+            {
+              "sport": "Tennis",
+              "pick_type": "Standard",
+              "result": "MISS",
+              "actual_value": 2,
+              "player": "Arthur Fery",
+              "opp": "Alexander Zverev",
+              "direction": "OVER",
+              "line": 8.5,
+              "prop": "Total Games Won"
+            }
+          ],
+          "ticket_no": 1,
+          "payout_x": 3.0,
+          "ticket_track": "manual_placed",
+          "stake": 50.0,
+          "payout_source": "prizepicks_n_correct",
+          "placed": true,
+          "ticket_id": "manual|2026-10-30|godts_fery_std2_power",
+          "power_payout": 3.0,
+          "result": "MISS",
+          "realized_net": -50.0,
+          "payout": {
+            "payout_source": "prizepicks_n_correct",
+            "power": 3.0,
+            "captured_at": "2026-10-30"
+          },
+          "n_legs": 2
+        }
+      ],
+      "group_name": "Manual Power 2 Standard"
+    }
+  ]
+}

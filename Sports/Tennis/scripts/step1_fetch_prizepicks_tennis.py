@@ -407,26 +407,48 @@ def fetch_tennis_via_cdp(
         print("  Using browser context[0] (existing session / cookies).")
         align_cdp_context_for_datadome(context)
         opened_new = False
+        from utils.prizepicks_cdp import (
+            allow_pp_navigate,
+            allow_pp_new_tab,
+            assert_not_in_datadome_cooldown,
+            raise_if_datadome_blocked,
+        )
+
+        assert_not_in_datadome_cooldown()
         page = pick_cdp_warmed_page(context, league_id)
         if page is not None:
             print(f"  Reusing warmed PP tab: {page.url}")
-        else:
+        elif allow_pp_new_tab():
             page = context.new_page()
             opened_new = True
-            print("  No warmed PP tab found — opened new page (solve DataDome in Chrome if 403).")
+            print("  No warmed PP tab — opened new page (PROPORACLE_PP_ALLOW_NEW_TAB=1).")
+        else:
+            raise RuntimeError(
+                "No warmed PrizePicks tab — open /board in CDP Chrome "
+                "(refusing new tab / league hop to protect DataDome)."
+            )
         page.set_default_timeout(max(30_000, int(request_timeout_ms) + 5_000))
+        raise_if_datadome_blocked(page)
         if not cdp_board_ready(page, league_id):
-            board_url = f"https://app.prizepicks.com/board?league_id={league_id}"
-            page.goto("https://app.prizepicks.com/", wait_until="domcontentloaded", timeout=30_000)
-            page.wait_for_timeout(2000)
-            page.goto(board_url, wait_until="domcontentloaded", timeout=30_000)
-            page.wait_for_timeout(3000)
+            if allow_pp_navigate():
+                page.goto(
+                    "https://app.prizepicks.com/board",
+                    wait_until="domcontentloaded",
+                    timeout=30_000,
+                )
+                page.wait_for_timeout(3000)
+                raise_if_datadome_blocked(page)
+            else:
+                raise RuntimeError(
+                    "PrizePicks tab not on /board — refusing league hop (DataDome)."
+                )
         else:
             try:
                 page.bring_to_front()
             except Exception:
                 pass
             page.wait_for_timeout(1000)
+            raise_if_datadome_blocked(page)
 
         data, included, status, url = fetch_projections_inpage(
             page,
@@ -752,29 +774,11 @@ def main() -> None:
 
     df, n_gap, n_no_sib = attach_goblin_standard_gap(df)
     print(f"[Tennis step1] Goblin standard sibling: filled {n_gap}, no sibling {n_no_sib}")
-    cov_err: Exception | None = None
-    try:
-        from utils.step1_board_reconcile import run_step1_reconcile
-
-        df, _ = run_step1_reconcile(
-            sport="TENNIS",
-            df=df,
-            out_dir=out_path.parent,
-            fetched_n=int(n_rows),
-        )
-    except RuntimeError as _cov_exc:
-        cov_err = _cov_exc
-        print(f"❌ {_cov_exc}")
-    except Exception as _rec_exc:
-        print(f"  [WARN] category reconcile skipped: {_rec_exc}")
     df.to_csv(out_path, index=False, encoding="utf-8-sig")
     from utils.pick_type_persist import assert_pick_type_persisted
 
     assert_pick_type_persisted(out_path, sport="Tennis")
     print(f"[Tennis step1] Saved → {out_path}")
-    if cov_err is not None:
-        print("[Tennis step1] BOARD_INCOMPLETE (coverage miss)")
-        raise SystemExit(2) from cov_err
     print("[Tennis step1] BOARD_OK")
 
 

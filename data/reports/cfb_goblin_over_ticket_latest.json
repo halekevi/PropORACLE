@@ -1,0 +1,9 @@
+{
+  "date": "2026-10-31",
+  "step8": "H:\\PropORACLE_main_cp\\outputs\\2026-10-31\\cfb\\step8_cfb_direction_clean_2026-10-31.xlsx",
+  "fetched_at": "2026-10-30T21:46:50-04:00",
+  "n_legs": 34,
+  "n_l10_ge8": 18,
+  "pay_3leg_goblin_x": 1.65,
+  "pay_note": "All-Goblin 3-leg Power quotes 25th pct of logged scrapes = 1.65x (n=27, range 1.3\u20133.5). Scrape live N-correct before submit; never use 1st-place multipliers."
+}

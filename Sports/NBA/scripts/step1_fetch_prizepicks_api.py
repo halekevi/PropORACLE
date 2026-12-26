@@ -399,6 +399,18 @@ def _api_get(
     short_http = _http_fail_fast(
         fail_fast=fail_fast, forbid_max_cooldown_windows=forbid_max_cooldown_windows
     )
+    try:
+        from utils.prizepicks_cdp import datadome_cooldown_active
+
+        _cd_active, _cd_secs = datadome_cooldown_active()
+        if _cd_active:
+            raise RuntimeError(
+                f"HTTP_403_COOLDOWN_ACTIVE: ~{_cd_secs}s left — skipping PrizePicks GET"
+            )
+    except RuntimeError:
+        raise
+    except Exception:
+        pass
     for attempt in range(1, retries + 1):
         try:
             if attempt > 1:
@@ -422,58 +434,19 @@ def _api_get(
 
             if r.status_code == 403:
                 consecutive_403 += 1
-                if short_http:
-                    print(
-                        f"  [403] Forbidden — fail-fast, not stacking cooldowns "
-                        f"(attempt {attempt}/{retries})"
-                    )
-                    raise RuntimeError(f"HTTP_403_FAIL_FAST: {url}")
+                # Polite client: any 403 ends this request. No TLS rotation /
+                # warm retries — those amplified DataDome traffic after a block.
                 try:
-                    session.cookies.clear()
-                except Exception:
-                    pass
-                # First 403: keep the same UA/client-hint fingerprint (TLS already fixed to impersonate).
-                # Later 403s: rotate within the TLS-matched pool only (see _profiles_for_current_transport).
-                if consecutive_403 < 2:
-                    print(
-                        f"  [403] Forbidden on attempt {attempt}/{retries} — "
-                        f"same client fingerprint; clearing cookies only"
-                    )
-                else:
-                    print(
-                        f"  [403] Forbidden on attempt {attempt}/{retries} — "
-                        f"rotating browser profile (TLS-matched pool)"
-                    )
-                    _rotate_session_headers(session)
-                # Softer backoff: avoid hammering; escalate slowly.
-                base = min(72.0, 10.0 + float(attempt) * 3.2 + float(consecutive_403) * 4.5)
-                wait = random.uniform(base, base + 16.0)
-                print(f"    [403] Backing off {wait:.1f}s before retry")
-                time.sleep(wait)
-                if consecutive_403 >= max(1, int(forbid_cooldown_threshold)):
-                    cooldown_windows += 1
-                    cd_lo, cd_hi = forbid_cooldown_jitter
-                    cooldown_scale = 1.0 + max(0, cooldown_windows - 1) * 0.35
-                    cooldown_wait = (
-                        max(15.0, float(forbid_cooldown_seconds)) * cooldown_scale
-                        + random.uniform(cd_lo, cd_hi)
-                    )
-                    print(
-                        f"    [403] Cooldown window hit ({consecutive_403} consecutive, "
-                        f"window {cooldown_windows}/{max(1, int(forbid_max_cooldown_windows))}). "
-                        f"Sleeping {cooldown_wait:.1f}s"
-                    )
-                    time.sleep(cooldown_wait)
-                    _hard_reset_session(
-                        session,
-                        reason="Consecutive 403 threshold reached; rebuilding pooled connection fingerprint",
-                    )
-                    consecutive_403 = 0
-                    if cooldown_windows >= max(1, int(forbid_max_cooldown_windows)):
-                        raise RuntimeError(
-                            f"HTTP_403_COOLDOWNS_EXHAUSTED: {url} after {cooldown_windows} cooldown windows"
-                        )
-                continue
+                    from utils.prizepicks_cdp import mark_datadome_cooldown
+
+                    mark_datadome_cooldown(minutes=240)
+                except Exception as _cd_exc:
+                    print(f"  [DataDome] could not write cooldown stamp: {_cd_exc}")
+                print(
+                    f"  [403] Forbidden — stop immediately "
+                    f"(attempt {attempt}/{retries}; 4h shared cooldown; no retries)"
+                )
+                raise RuntimeError(f"HTTP_403_FAIL_FAST: {url}")
 
             if r.status_code >= 500:
                 consecutive_403 = 0
@@ -816,14 +789,24 @@ OUTPUT_COLS = [
 
 
 def _board_size_ok(df: pd.DataFrame, min_rows: int, min_teams: int) -> bool:
-    """Regular NBA still needs min_rows. NBAP-only (or NBA+NBAP) may be thinner."""
+    """Regular NBA still needs min_rows. NBAP / period boards may be thinner."""
     n = len(df)
     n_teams = df["team"].astype(str).replace("", pd.NA).dropna().nunique()
-    n_nbap = 0
+    leagues = set()
     if "league" in df.columns:
-        n_nbap = int(df["league"].astype(str).str.upper().eq("NBAP").sum())
+        leagues = {
+            str(x).strip().upper()
+            for x in df["league"].tolist()
+            if str(x).strip() and str(x).strip().lower() != "nan"
+        }
+    n_nbap = int(df["league"].astype(str).str.upper().eq("NBAP").sum()) if "league" in df.columns else 0
     if n_nbap >= 5:
         return n >= 5 and n_teams >= min(int(min_teams), 2)
+    # NBA1H / NBA1Q often post only early games at 5AM / day-ahead — keep a real
+    # thin board (e.g. 46 props / 2 teams) instead of hard-failing at full-game 50.
+    if leagues and leagues <= {"NBA1H", "NBA1Q"}:
+        period_floor = min(int(min_rows), 15)
+        return n >= period_floor and n_teams >= min(int(min_teams), 2)
     return n >= int(min_rows) and n_teams >= int(min_teams)
 
 

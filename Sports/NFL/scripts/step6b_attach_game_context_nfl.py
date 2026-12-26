@@ -4,8 +4,11 @@
 Attaches game_total, spread, implied_team_total, blowout_risk, wind_mph,
 weather_flag, indoor, game_context_score. Odds API is preferred (ODDS_API_KEY);
 HTTP 401 OUT_OF_USAGE_CREDITS falls back to ESPN scoreboard totals so implied
-totals stay live. Weather always tries ESPN scoreboard + Open-Meteo for outdoor
-stadiums. Blank all-fallback caches are ignored.
+totals stay live. Weather uses ESPN when that payload has wind or precip, and
+Open-Meteo for the kickoff hour otherwise. Domes are not sent to Open-Meteo.
+The pre-tip reading is stored in nfl_weather_freeze.json and can refresh
+until kickoff. After kickoff that row is kept. Blank all-fallback caches
+are ignored.
 """
 
 from __future__ import annotations
@@ -289,24 +292,45 @@ def main() -> int:
     if espn_map:
         df = fill_opp_team_from_game(df, espn_opp_map=espn_map)
     events = attach_weather_details(events)
+    from utils.football_weather import lock_events
+
+    events, freeze_counts = lock_events(events, sport="NFL")
+    print(
+        f"[NFL step6b] weather freeze frozen={freeze_counts['frozen']} "
+        f"updated={freeze_counts['updated']} kept={freeze_counts['kept']} "
+        f"after_tip={freeze_counts['skipped_after_tip']} "
+        f"unknown={freeze_counts['skipped_unknown']}"
+    )
     wx_by_team = weather_lookup_by_team(events)
+    prior_games: dict = {}
+    if WEATHER_CACHE.is_file():
+        try:
+            prior = json.loads(WEATHER_CACHE.read_text(encoding="utf-8"))
+            if isinstance(prior, dict) and isinstance(prior.get("games"), dict):
+                prior_games = dict(prior["games"])
+        except Exception:
+            prior_games = {}
+    for e in events:
+        flag = str(e.get("weather_flag") or "")
+        if flag not in {"dome", "precip", "high_wind", "wind", "calm"}:
+            continue
+        prior_games[f"{e['away']}|{e['home']}"] = {
+            "home": e["home"],
+            "away": e["away"],
+            "indoor": e.get("indoor"),
+            "wind_mph": e.get("wind_mph"),
+            "temp_f": e.get("temp_f"),
+            "precip_mm": e.get("precip_mm"),
+            "weather_flag": flag,
+            "venue_name": e.get("venue_name"),
+            "event_id": e.get("event_id"),
+        }
     save_json(
         WEATHER_CACHE,
         {
             "fetched_at": datetime.now().isoformat(timespec="seconds"),
             "dates": dates,
-            "games": {
-                f"{e['away']}|{e['home']}": {
-                    "home": e["home"],
-                    "away": e["away"],
-                    "indoor": e.get("indoor"),
-                    "wind_mph": e.get("wind_mph"),
-                    "temp_f": e.get("temp_f"),
-                    "weather_flag": e.get("weather_flag"),
-                    "venue_name": e.get("venue_name"),
-                }
-                for e in events
-            },
+            "games": prior_games,
         },
     )
 

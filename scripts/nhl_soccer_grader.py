@@ -896,24 +896,50 @@ def grade(slate: pd.DataFrame, actuals: pd.DataFrame, sport: str) -> pd.DataFram
             continue
         line_val = float(sline)
 
-        # NHL: FO win-% must not grade against faceoffs-won count lines.
-        if sport == "NHL":
-            from utils.dnp_zero_void import void_if_nhl_faceoff_pct_vs_count
-
-            fo_void = void_if_nhl_faceoff_pct_vs_count(
-                actual_val,
-                {
-                    "prop": sprop_src,
-                    "prop_type": sprop_src,
-                    "line": line_val,
-                    "sport": "NHL",
-                },
+        # NHL/Soccer: unit mismatches + silent-zero Unders must not become HITs.
+        if sport in {"NHL", "SOCCER", "SOC"}:
+            from utils.dnp_zero_void import (
+                void_if_dnp_zero,
+                void_if_nhl_faceoff_pct_vs_count,
+                void_if_nhl_save_pct_vs_count,
+                void_if_nhl_under_zero_no_toi,
+                void_if_soccer_under_zero_no_minutes,
             )
-            if fo_void is not None:
-                slate.at[idx, "actual"] = actual_val
-                slate.at[idx, "result"] = "VOID"
-                slate.at[idx, "void_reason_grade"] = fo_void[1]
-                voids += 1
+
+            _row = {
+                "prop": sprop_src,
+                "prop_type": sprop_src,
+                "line": line_val,
+                "sport": sport,
+                "direction": str(
+                    slate.at[idx, "direction"]
+                    if "direction" in slate.columns
+                    else slate.at[idx, "bet_direction"]
+                    if "bet_direction" in slate.columns
+                    else ""
+                ),
+                "minutes": slate.at[idx, "minutes"]
+                if "minutes" in slate.columns
+                else None,
+                "toi": slate.at[idx, "toi"] if "toi" in slate.columns else None,
+            }
+            for _fn in (
+                void_if_dnp_zero,
+                void_if_soccer_under_zero_no_minutes,
+                void_if_nhl_under_zero_no_toi,
+                void_if_nhl_faceoff_pct_vs_count,
+                void_if_nhl_save_pct_vs_count,
+            ):
+                _v = _fn(actual_val, _row)
+                if _v is not None:
+                    slate.at[idx, "actual"] = actual_val
+                    slate.at[idx, "result"] = "VOID"
+                    slate.at[idx, "void_reason_grade"] = _v[1]
+                    voids += 1
+                    break
+            else:
+                _v = None
+            if _v is not None:
                 continue
 
         slate.at[idx, "actual"] = actual_val

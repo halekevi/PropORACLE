@@ -1736,7 +1736,12 @@ def main() -> None:
     _sd_gs = str(_repo_gs / "scripts")
     if _sd_gs not in _sys_pc.path:
         _sys_pc.path.insert(0, _sd_gs)
-    from game_script_risk import get_game_script_multiplier  # noqa: E402
+    from game_script_risk import (  # noqa: E402
+        DEFAULT_DB as _GS_DB,
+        _load_game_row,
+        get_game_script_multiplier,
+    )
+    import sqlite3 as _sqlite3_gs
 
     _fallback_gd = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if "start_time" in out.columns:
@@ -1749,6 +1754,30 @@ def main() -> None:
     _prop_gs = "prop_norm" if "prop_norm" in out.columns else "prop_type"
     _gmults: list[float] = []
     _gnotes: list[str] = []
+    # Backfill Game Total / Spread from ESPN game_lines when Odds API left them empty
+    # (Game Script Note already uses this DB — keep columns in sync).
+    # Always fill per-row NaNs (not only when the whole column is empty).
+    import re as _re_gs
+
+    if "spread" not in out.columns:
+        out["spread"] = np.nan
+    if "game_total" not in out.columns:
+        out["game_total"] = np.nan
+    out["spread"] = _to_num(out["spread"])
+    out["game_total"] = _to_num(out["game_total"])
+    _gs_cache: dict[tuple[str, str], tuple[float | None, float | None]] = {}
+    _gs_conn = None
+    try:
+        if _GS_DB.is_file():
+            _gs_conn = _sqlite3_gs.connect(str(_GS_DB))
+    except Exception:
+        _gs_conn = None
+    _note_margin_re = _re_gs.compile(
+        r"([A-Z0-9]{2,4})\s+([+\-]?\d+(?:\.\d+)?)\s+pt margin",
+        _re_gs.IGNORECASE,
+    )
+    _n_spread_fill = 0
+    _n_total_fill = 0
     for _i in range(len(out)):
         _r = out.iloc[_i]
         _gd = str(_gd_series.iloc[_i])
@@ -1757,6 +1786,54 @@ def main() -> None:
         _gm, _gn = get_game_script_multiplier(_tm, sport_for_usage, _pt, _gd)
         _gmults.append(round(float(_gm), 3))
         _gnotes.append(_gn)
+        _idx = out.index[_i]
+        _need_sp = pd.isna(out.at[_idx, "spread"])
+        _need_gt = pd.isna(out.at[_idx, "game_total"])
+        if (_need_sp or _need_gt) and _gs_conn is not None:
+            _ck = (_gd, _tm.upper())
+            if _ck not in _gs_cache:
+                try:
+                    _game, _h, _a, _margin = _load_game_row(
+                        _gs_conn, sport_for_usage.strip().upper(), _gd, _tm
+                    )
+                    _tot = None
+                    if _game and _game.get("total") is not None:
+                        try:
+                            _tot = float(_game["total"])
+                        except (TypeError, ValueError):
+                            _tot = None
+                    _gs_cache[_ck] = (_margin, _tot)
+                except Exception:
+                    _gs_cache[_ck] = (None, None)
+            _mgn, _tot = _gs_cache[_ck]
+            if _need_sp and _mgn is not None:
+                # team_margin is player's perspective (+ = favored); store as team spread
+                out.at[_idx, "spread"] = float(-_mgn)
+                _n_spread_fill += 1
+                _need_sp = False
+            if _need_gt and _tot is not None:
+                out.at[_idx, "game_total"] = float(_tot)
+                _n_total_fill += 1
+                _need_gt = False
+        # Last resort: parse margin from the Game Script Note we just built
+        # (e.g. "DET +7.5 pt margin vs ...") when the DB row was missed.
+        if _need_sp and _gn:
+            _m = _note_margin_re.search(str(_gn))
+            if _m:
+                try:
+                    _note_mgn = float(_m.group(2))
+                    out.at[_idx, "spread"] = float(-_note_mgn)
+                    _n_spread_fill += 1
+                except (TypeError, ValueError):
+                    pass
+    if _gs_conn is not None:
+        _gs_conn.close()
+    print(
+        f"[{sport_for_usage} step7] game_lines backfill: "
+        f"spread={_n_spread_fill}/{len(out)} total={_n_total_fill}/{len(out)} "
+        f"(non-null now spread={int(out['spread'].notna().sum())} "
+        f"total={int(out['game_total'].notna().sum())})"
+    )
     out["game_script_mult"] = _gmults
     out["game_script_note"] = _gnotes
     out["final_score"] = _to_num(out["final_score"]).astype(float) * pd.Series(_gmults, dtype=float).values

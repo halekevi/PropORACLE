@@ -1,0 +1,32 @@
+{
+  "pulled_at": "2026-11-02T13:33:42Z",
+  "slate": "2026-11-02",
+  "note": "PRE-PATCH board vs game-log L5. Cause tags are hypotheses \u2014 PrizePicks card last-5 is the ground truth. Do not patch board from log.",
+  "sports": {
+    "NHL": {
+      "sport": "NHL",
+      "ok": false,
+      "reason": "missing log or board"
+    },
+    "NFL": {
+      "sport": "NFL",
+      "ok": false,
+      "reason": "missing log or board"
+    },
+    "TENNIS": {
+      "sport": "TENNIS",
+      "ok": false,
+      "reason": "missing log or board"
+    },
+    "SOCCER": {
+      "sport": "SOCCER",
+      "ok": false,
+      "reason": "missing log or board"
+    },
+    "GOLF": {
+      "sport": "GOLF",
+      "ok": false,
+      "reason": "missing log or board"
+    }
+  }
+}

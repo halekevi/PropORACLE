@@ -1,4 +1,4 @@
-"""Underdog pick'em fetch: v5 alternate rungs map to Goblin/Demon."""
+"""Underdog pick'em fetch: v1 mains + alternate rungs map to Goblin/Demon."""
 from __future__ import annotations
 
 import sys
@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from fetch_underdog_pickem import _pick_type, build_rows  # noqa: E402
+from fetch_underdog_pickem import _pick_type, build_rows, rows_to_ladder  # noqa: E402
 
 
 def _line(val: str, lt: str, ouid: str, lid: str) -> dict:
@@ -29,7 +29,9 @@ def _line(val: str, lt: str, ouid: str, lid: str) -> dict:
                 "stat": "games_played",
             },
         },
-        "options": [],
+        "options": [
+            {"choice": "higher", "american_price": "-110", "payout_multiplier": "1.0"},
+        ],
     }
 
 
@@ -81,3 +83,11 @@ def test_build_rows_includes_alternate_rungs():
     assert by_line[38.5]["pick_type"] == "Demon"
     assert by_line[38.5]["player"] == "Carlos Alcaraz"
     assert by_line[34.5]["prop_type"] == "Games Played"
+
+
+def test_rows_to_ladder_schema():
+    rows = build_rows(_payload(), {"TENNIS"})
+    ladder = rows_to_ladder(rows, slate_date="2026-08-31", fetched_at="2026-08-31T12:00:00Z")
+    assert "american_odds" in ladder.columns
+    assert "payout_multiplier" in ladder.columns
+    assert set(ladder["kind"]) >= {"main", "alt"}

@@ -1,0 +1,42 @@
+{
+  "NHL": {
+    "files_with_bak": 2,
+    "void_before": 245,
+    "void_after": 70,
+    "pending_before": 0,
+    "pending_after": 0,
+    "espn_filled_rows": 175
+  },
+  "SOCCER": {
+    "files_with_bak": 6,
+    "void_before": 36,
+    "void_after": 247,
+    "pending_before": 7605,
+    "pending_after": 6740,
+    "espn_filled_rows": 654
+  },
+  "NFL": {
+    "files_with_bak": 7,
+    "void_before": 633,
+    "void_after": 482,
+    "pending_before": 0,
+    "pending_after": 0,
+    "espn_filled_rows": 151
+  },
+  "TENNIS": {
+    "files_with_bak": 13,
+    "void_before": 7192,
+    "void_after": 5929,
+    "pending_before": 0,
+    "pending_after": 0,
+    "espn_filled_rows": 1263
+  },
+  "GOLF": {
+    "files_with_bak": 1,
+    "void_before": 77,
+    "void_after": 21,
+    "pending_before": 0,
+    "pending_after": 0,
+    "espn_filled_rows": 56
+  }
+}

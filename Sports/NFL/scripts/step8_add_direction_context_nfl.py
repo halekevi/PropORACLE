@@ -92,6 +92,9 @@ def main() -> None:
                     break
         df = attach_hit_tracking_columns(work, "NFL")
         df = fill_opp_team_from_game(df)
+        from utils.football_weather import attach_frozen_weather
+
+        df = attach_frozen_weather(df, sport="NFL", slate_date=str(args.date or ""))
 
     if df.empty:
         out = Path(args.output)
@@ -219,6 +222,9 @@ def main() -> None:
             "Injury Type": col("injury_type"),
             "Weather": col("weather_flag"),
             "Wind MPH": pd.to_numeric(col("wind_mph"), errors="coerce"),
+            "Temp F": pd.to_numeric(col("temp_f"), errors="coerce"),
+            "Precip MM": pd.to_numeric(col("precip_mm"), errors="coerce"),
+            "Dome": col("dome"),
             "Indoor": col("indoor"),
             "Spread": pd.to_numeric(col("spread"), errors="coerce"),
             "Game Total": pd.to_numeric(col("game_total"), errors="coerce"),
@@ -265,6 +271,17 @@ def main() -> None:
             np.where(has_pl.to_numpy(), from_side, d_prev.to_numpy()),
         ),
     )
+
+    # National / conference unit ranks + consistency columns (1 = best).
+    try:
+        from utils.board_rank_display import enrich_nfl_board
+
+        clean = enrich_nfl_board(clean, repo=_repo)
+        unmatched = clean.attrs.get("unmatched_abbrevs") or []
+        if unmatched:
+            print(f"[NFL step8] unmatched abbrevs: {unmatched[:20]}")
+    except Exception as e:
+        print(f"[NFL step8] WARN board_rank_display: {e}")
 
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)

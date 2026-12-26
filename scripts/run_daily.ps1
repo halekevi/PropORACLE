@@ -401,12 +401,8 @@ function Get-MissingTodaySlateOutputs {
             (Join-Path $SportsRoot "NBA\data\outputs\step8_all_direction_clean.xlsx"),
             (Join-Path $SportsRoot "NBA\step8_all_direction_clean.xlsx")
         )
-        "step8_nba1h_direction_clean_$RunDate.xlsx" = @(
-            (Join-Path $SportsRoot "NBA\step8_nba1h_direction_clean.xlsx")
-        )
-        "step8_nba1q_direction_clean_$RunDate.xlsx" = @(
-            (Join-Path $SportsRoot "NBA\step8_nba1q_direction_clean.xlsx")
-        )
+        # Period boards: never repair date-root from undated Sports/NBA copies
+        # (those create stale-date-root alerts and fake boards after BOARD_TOO_SMALL).
         "step8_nhl_direction_clean_$RunDate.xlsx" = @(
             (Join-Path $SportsRoot "NHL\outputs\step8_nhl_direction_clean.xlsx"),
             (Join-Path $SportsRoot "NHL\step8_nhl_direction_clean.xlsx")
@@ -451,7 +447,8 @@ function Get-MissingTodaySlateOutputs {
             $ex = $noSlateExempt[$name]
             $sportKey = $ex.key
             $status = if ($slateStatus -and $slateStatus.sports.ContainsKey($sportKey)) { $slateStatus.sports[$sportKey] } else { "" }
-            if ($status -in @("no_slate", "off_season")) { continue }
+            # failed / no_slate / off_season: never invent a dated root from undated Sports/*
+            if ($status -in @("no_slate", "off_season", "failed")) { continue }
             if (-not $status -and (Test-SportStep1NoSlate -CsvPath $ex.step1)) { continue }
         }
         $p = Join-Path $outDir $name
@@ -1523,6 +1520,106 @@ else {
     }
     else {
         Write-Log "STEP D-G70 - Goblin-70 dual card: SKIP (build_goblin70_tickets.py missing)"
+    }
+}
+
+# =============================================================================
+# STEP D-ranks — refresh team unit ranks + attach national/conf columns to
+# step8 and L5=5 pick files before freeze. CFB fails if ranks >3 days old.
+# =============================================================================
+if ($script:PipelineFailed) {
+    Write-Log "STEP D-ranks - board ranks: SKIPPED (pipeline failed)"
+}
+else {
+    $enrichRanks = Join-Path $Root "scripts\enrich_board_with_ranks.py"
+    if (Test-Path -LiteralPath $enrichRanks) {
+        Write-Log "STEP D-ranks - board ranks: START"
+        foreach ($sp in @("NFL", "CFB", "CBB", "NBA")) {
+            # WNBA/NHL/MLB stay stubbed until game-log tables exist — do not enrich as live ranks.
+            try {
+                & py -3.14 $enrichRanks --sport $sp --date $Today
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Log "STEP D-ranks - ${sp}: WARN (exit $LASTEXITCODE)"
+                }
+                else {
+                    Write-Log "STEP D-ranks - ${sp}: OK"
+                }
+            }
+            catch {
+                Write-Log "STEP D-ranks - ${sp}: WARN ($($_.Exception.Message))"
+            }
+        }
+        Write-Log "STEP D-ranks - board ranks: DONE"
+    }
+    else {
+        Write-Log "STEP D-ranks - board ranks: SKIP (enrich_board_with_ranks.py missing)"
+    }
+}
+
+# =============================================================================
+# STEP D-freeze — stamp spread / game_total / open_line into pre_tip ledger
+# before tip. Never backfill these onto graded history after the game.
+# =============================================================================
+if ($script:PipelineFailed) {
+    Write-Log "STEP D-freeze - pre-tip markets: SKIPPED (pipeline failed)"
+}
+else {
+    $freezeScript = Join-Path $Root "scripts\freeze_pre_tip_markets.py"
+    if (Test-Path -LiteralPath $freezeScript) {
+        Write-Log "STEP D-freeze - pre-tip markets: START"
+        $freezePairs = @(
+            @{ Sport = "NBA";    Paths = @(
+                (Join-Path $Root "outputs\$Today\step8_nba_direction_clean_$Today.xlsx"),
+                (Join-Path $Root "outputs\$Today\nba\step8_all_direction_clean.xlsx")
+            )},
+            @{ Sport = "NFL";    Paths = @(
+                (Join-Path $Root "outputs\$Today\nfl\step8_nfl_direction_clean_$Today.xlsx"),
+                (Join-Path $Root "outputs\$Today\nfl\step8_nfl_direction_clean.xlsx"),
+                (Join-Path $Root "Sports\NFL\outputs\step8_nfl_direction_clean.xlsx")
+            )},
+            @{ Sport = "CFB";    Paths = @(
+                (Join-Path $Root "outputs\$Today\cfb\step8_cfb_direction_clean_$Today.xlsx"),
+                (Join-Path $Root "outputs\$Today\cfb\step8_cfb_direction_clean.xlsx")
+            )},
+            @{ Sport = "NHL";    Paths = @(
+                (Join-Path $Root "outputs\$Today\nhl\step8_nhl_direction_clean.xlsx"),
+                (Join-Path $Root "outputs\$Today\step8_nhl_direction_clean_$Today.xlsx")
+            )},
+            @{ Sport = "SOCCER"; Paths = @(
+                (Join-Path $Root "outputs\$Today\soccer\step8_soccer_direction_clean.xlsx"),
+                (Join-Path $Root "outputs\$Today\step8_soccer_direction_clean_$Today.xlsx")
+            )},
+            @{ Sport = "TENNIS"; Paths = @(
+                (Join-Path $Root "outputs\$Today\tennis\step8_tennis_direction_clean.xlsx"),
+                (Join-Path $Root "outputs\$Today\step8_tennis_direction_clean_$Today.xlsx")
+            )}
+        )
+        foreach ($pair in $freezePairs) {
+            $src = $null
+            foreach ($cand in $pair.Paths) {
+                if (Test-Path -LiteralPath $cand) { $src = $cand; break }
+            }
+            if (-not $src) {
+                Write-Log "STEP D-freeze - $($pair.Sport): SKIP (no step8)"
+                continue
+            }
+            try {
+                & py -3.14 $freezeScript --sport $pair.Sport --date $Today --source $src
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Log "STEP D-freeze - $($pair.Sport): WARN (exit $LASTEXITCODE)"
+                }
+                else {
+                    Write-Log "STEP D-freeze - $($pair.Sport): OK ($([IO.Path]::GetFileName($src)))"
+                }
+            }
+            catch {
+                Write-Log "STEP D-freeze - $($pair.Sport): WARN ($($_.Exception.Message))"
+            }
+        }
+        Write-Log "STEP D-freeze - pre-tip markets: DONE"
+    }
+    else {
+        Write-Log "STEP D-freeze - pre-tip markets: SKIP (freeze_pre_tip_markets.py missing)"
     }
 }
 

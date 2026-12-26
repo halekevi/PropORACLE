@@ -1,0 +1,12 @@
+{
+  "sport": "SOCCER",
+  "source": "H:\\PropORACLE\\data\\cache\\proporacle_ref.db::soccer",
+  "unit": "game with minutes>0",
+  "minutes_non_null_pct": 0.557453631612217,
+  "note": "Pass% off until fixed; flag minutes<45 as bench",
+  "pulled_at": "2026-11-04T11:34:32Z",
+  "date_min": "2019-04-03",
+  "date_max": "2026-11-01",
+  "output_parquet": "H:\\PropORACLE\\data\\game_logs\\soccer_player_games.parquet",
+  "n_rows": 129722
+}

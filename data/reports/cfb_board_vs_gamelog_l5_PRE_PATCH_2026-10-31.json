@@ -1,0 +1,173 @@
+{
+  "sport": "CFB",
+  "slate": "2026-10-31",
+  "audit_kind": "board_vs_game_log_pre_patch_step8",
+  "board": "H:\\PropORACLE\\outputs\\2026-10-31\\cfb\\step8_cfb_direction_clean_2026-10-31.xlsx",
+  "n_compared": 1470,
+  "n_mismatch": 349,
+  "n_skip": 925,
+  "mismatch_rate": 0.23741496598639455,
+  "ok": false,
+  "sample_mismatches": [
+    {
+      "player": "Emmett Mosley V",
+      "prop": "receptions",
+      "side": "OVER",
+      "line": 1.5,
+      "board": 5,
+      "log": 4
+    },
+    {
+      "player": "Kevin Roche Jr.",
+      "prop": "receiving yards",
+      "side": "OVER",
+      "line": 19.5,
+      "board": 5,
+      "log": 4
+    },
+    {
+      "player": "Chris Durr Jr.",
+      "prop": "receptions",
+      "side": "OVER",
+      "line": 4.5,
+      "board": 5,
+      "log": 4
+    },
+    {
+      "player": "Emmett Mosley V",
+      "prop": "receptions",
+      "side": "OVER",
+      "line": 2.5,
+      "board": 5,
+      "log": 2
+    },
+    {
+      "player": "Dorian Fleming",
+      "prop": "receiving yards",
+      "side": "OVER",
+      "line": 9.5,
+      "board": 5,
+      "log": 4
+    },
+    {
+      "player": "Chris Durr Jr.",
+      "prop": "receiving yards",
+      "side": "OVER",
+      "line": 49.5,
+      "board": 5,
+      "log": 4
+    },
+    {
+      "player": "Dalen Penson",
+      "prop": "receiving yards",
+      "side": "OVER",
+      "line": 29.5,
+      "board": 5,
+      "log": 4
+    },
+    {
+      "player": "Kevin Roche Jr.",
+      "prop": "receiving yards",
+      "side": "OVER",
+      "line": 24.5,
+      "board": 5,
+      "log": 4
+    },
+    {
+      "player": "Noah Bennee",
+      "prop": "receiving yards",
+      "side": "OVER",
+      "line": 19.5,
+      "board": 4,
+      "log": 3
+    },
+    {
+      "player": "Chris Durr Jr.",
+      "prop": "receptions",
+      "side": "OVER",
+      "line": 5.5,
+      "board": 5,
+      "log": 4
+    },
+    {
+      "player": "Noah Bennee",
+      "prop": "receiving yards",
+      "side": "OVER",
+      "line": 24.5,
+      "board": 4,
+      "log": 3
+    },
+    {
+      "player": "DeCorion Temple",
+      "prop": "receiving yards",
+      "side": "OVER",
+      "line": 9.5,
+      "board": 5,
+      "log": 4
+    },
+    {
+      "player": "Emmett Mosley V",
+      "prop": "receiving yards",
+      "side": "OVER",
+      "line": 29.5,
+      "board": 5,
+      "log": 3
+    },
+    {
+      "player": "Creed Whittemore",
+      "prop": "receiving yards",
+      "side": "OVER",
+      "line": 19.5,
+      "board": 4,
+      "log": 5
+    },
+    {
+      "player": "Dalen Penson",
+      "prop": "receiving yards",
+      "side": "OVER",
+      "line": 39.5,
+      "board": 5,
+      "log": 4
+    },
+    {
+      "player": "Micah Ford",
+      "prop": "rush yards",
+      "side": "OVER",
+      "line": 29.5,
+      "board": 4,
+      "log": 5
+    },
+    {
+      "player": "Benjamin Brahmer",
+      "prop": "receiving yards",
+      "side": "OVER",
+      "line": 14.5,
+      "board": 4,
+      "log": 3
+    },
+    {
+      "player": "Micah Ford",
+      "prop": "rush yards",
+      "side": "OVER",
+      "line": 39.5,
+      "board": 4,
+      "log": 5
+    },
+    {
+      "player": "Caleb Hawkins",
+      "prop": "rush yards",
+      "side": "OVER",
+      "line": 49.5,
+      "board": 4,
+      "log": 5
+    },
+    {
+      "player": "Ryan Wingo",
+      "prop": "receiving yards",
+      "side": "OVER",
+      "line": 29.5,
+      "board": 3,
+      "log": 4
+    }
+  ]
+}

@@ -109,40 +109,6 @@ function Invoke-PyStep7b {
     return $true
 }
 
-function Invoke-PyNbaStatProjection {
-    param(
-        [Parameter(Mandatory)][string]$RepoRoot,
-        [string]$Step7Xlsx = "",
-        [string]$PipelineDate = ""
-    )
-    Push-Location $RepoRoot
-    try {
-        $p = Join-Path $RepoRoot "scripts\score_nba_stat_projections.py"
-        if (-not (Test-Path -LiteralPath $p)) {
-            Write-Output "  [NBA] stat-proj: WARN (missing scripts\score_nba_stat_projections.py)"
-            return
-        }
-        if (-not $Step7Xlsx) {
-            Write-Output "  [NBA] stat-proj: WARN (no step7 xlsx)"
-            return
-        }
-        $argList = @("--input", $Step7Xlsx)
-        if ($PipelineDate) { $argList += @("--date", $PipelineDate) }
-        Write-Output "  --> NBA stat projection (P(over line))"
-        Write-Output "        CMD: py -3.14 $p $($argList -join ' ')"
-        $output = & py -3.14 $p @argList 2>&1
-        $exit = $LASTEXITCODE
-        foreach ($line in $output) { Write-Output "        $line" }
-        if ($exit -ne 0) {
-            Write-Output "  [NBA] stat-proj: WARN (exit $exit)"
-        } else {
-            Write-Output "  [NBA] stat-proj: OK"
-        }
-    } catch {
-        Write-Output "  [NBA] stat-proj: WARN ($($_.Exception.Message))"
-    } finally { Pop-Location }
-}
-
 function Get-PrizePicksCdpUrl {
     foreach ($v in @($env:PROPORACLE_PP_CDP, $env:PRIZEPICKS_CDP, $env:PROPORACLE_MLB_CDP_URL)) {
         if ($v -and "$v".Trim()) { return "$v".Trim() }
@@ -325,20 +291,35 @@ function Invoke-PrizePicksStep1Cascade {
 
     $cdpUrl = Get-PrizePicksCdpUrl
     $cdpReachable = Test-PrizePicksCdpReachable -CdpUrl $cdpUrl
-    # CFB used to be HTTP-only (old CDP pickem returned 0 on prizepools).
-    # Scraper now supports --cdp/--playwright with prizepools; allow CDP fallback after HTTP 403.
-    $httpOnly = $HttpOnly.IsPresent
-    $cdpFirst = -not $httpOnly -and $cdpReachable -and ($SportLabel -in @("Tennis", "Soccer"))
+    # If DataDome already tripped this IP, do not stack more HTTP/CDP hits.
+    $ddActive = $false
+    try {
+        $ddOut = & py -3.14 -c "from utils.prizepicks_cdp import datadome_cooldown_active; a,s=datadome_cooldown_active(); print(f'{int(a)} {s}')" 2>$null
+        if ("$ddOut" -match '^1\s+') { $ddActive = $true }
+    } catch { $ddActive = $false }
+    if ($ddActive) {
+        Write-PP "      [$SportLabel] DataDome cooldown — skip step1 (keep existing file)" "Yellow"
+        return $true
+    }
+    # CFB prizepools + combos: CDP in-page pickem returns 0 rows and would
+    # keep overnight lines. Tennis/soccer HTTP almost always 403 — CDP first.
+    $httpOnly = $HttpOnly.IsPresent -or ($SportLabel -eq "CFB")
+    # CBB/WCBB HTTP is DataDome-blocked like Tennis/Soccer — prefer warmed CDP when up.
+    $cdpFirst = -not $httpOnly -and $cdpReachable -and ($SportLabel -in @("Tennis", "Soccer", "CBB", "WCBB"))
     Write-PP "  --> $SportLabel Step 1 - Fetch PrizePicks (HTTP first, then CDP, then Playwright)" "Yellow"
     if ($httpOnly) {
-        Write-PP "      [$SportLabel] HTTP only — CDP disabled by caller" "DarkCyan"
+        Write-PP "      [$SportLabel] HTTP prizepools only — not CDP pickem" "DarkCyan"
         $cdpReachable = $false
     }
     elseif ($cdpFirst) {
         Write-PP "      [$SportLabel] CDP-first at $cdpUrl — skip HTTP 403" "DarkCyan"
     }
     elseif ($cdpReachable) {
-        Write-PP "      [$SportLabel] CDP up at $cdpUrl — fail-fast HTTP then CDP" "DarkCyan"
+        if ($SportLabel -in @("NBA", "NBA1H", "NBA1Q")) {
+            Write-PP "      [$SportLabel] CDP up at $cdpUrl — full HTTP pages (no fail-fast 4-page cap)" "DarkCyan"
+        } else {
+            Write-PP "      [$SportLabel] CDP up at $cdpUrl — fail-fast HTTP then CDP" "DarkCyan"
+        }
     }
 
     Push-Location $WorkDir
@@ -350,7 +331,10 @@ function Invoke-PrizePicksStep1Cascade {
 
         $base = @($HttpArgs | Where-Object { $_ -notin @("--fail-fast", "--fail-fast-403") })
         $http = @($HttpArgs)
-        if ($FailFastFlag -and ($cdpReachable -or $httpOnly)) {
+        $nbaFamily = $SportLabel -in @("NBA", "NBA1H", "NBA1Q")
+        # NBA fail-fast caps pagination at 4 pages (~1k rows). A full slate is
+        # one 3k page today, but a 10k night paginates — keep the 20-page pull.
+        if ($FailFastFlag -and -not $nbaFamily -and ($cdpReachable -or $httpOnly)) {
             if ($http -notcontains $FailFastFlag) { $http += $FailFastFlag }
         }
 

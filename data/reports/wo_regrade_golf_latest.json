@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "sport": "GOLF",
+  "before": {
+    "HIT": 0,
+    "MISS": 0,
+    "VOID": 77,
+    "OTHER": 0,
+    "n": 77
+  },
+  "after": {
+    "HIT": 0,
+    "MISS": 0,
+    "VOID": 77,
+    "OTHER": 0,
+    "n": 77
+  },
+  "void_before": 77,
+  "void_after": 77,
+  "flips": 0,
+  "pt_map_size": 2564,
+  "files": [
+    "H:\\PropORACLE\\outputs\\2026-08-30\\graded_golf_2026-08-30.xlsx"
+  ],
+  "note": "Game-log PT evidence attached; VOID rate alone is not the pass bar when scratches are real.",
+  "pulled_at": "2026-10-31T19:44:25Z"
+}

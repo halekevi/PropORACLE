@@ -84,6 +84,11 @@ CFB_TEAM_ALIASES: dict[str, str] = {
     "TEXAS ST": "TXST",
     "TROY": "TROY",
     "GTECH": "GT",
+    # Actuals CSV uses ESPN BOIS; PrizePicks slate uses BSU (Ball St = BALL).
+    "BOIS": "BSU",
+    "BOISE": "BSU",
+    "BOISE ST": "BSU",
+    "BOISE STATE": "BSU",
 }
 
 # 2025–26 College Football Playoff (12-team field; Jan 2026 championship)

@@ -1,0 +1,238 @@
+{
+  "sport": "GOLF",
+  "audit_kind": "PRE_PATCH_board_vs_game_log",
+  "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\golf\\step8_golf_pre_log_l5_2026-10-31.xlsx",
+  "ok": false,
+  "n_compared": 30,
+  "n_mismatch": 24,
+  "n_skip": 71,
+  "mismatch_rate": 0.8,
+  "sample_mismatches": [
+    {
+      "player": "Corey Conners",
+      "prop": "strokes",
+      "side": "UNDER",
+      "line": 68.0,
+      "board_l5": 2,
+      "log_l5": 1,
+      "log_values": [
+        70.0,
+        70.0,
+        69.0,
+        69.0,
+        64.0
+      ]
+    },
+    {
+      "player": "Brian Campbell",
+      "prop": "strokes",
+      "side": "UNDER",
+      "line": 69.0,
+      "board_l5": 4,
+      "log_l5": 2,
+      "log_values": [
+        68.0,
+        70.0,
+        72.0,
+        70.0,
+        68.0
+      ]
+    },
+    {
+      "player": "Christiaan Bezuidenhout",
+      "prop": "strokes",
+      "side": "OVER",
+      "line": 68.0,
+      "board_l5": 3,
+      "log_l5": 1,
+      "log_values": [
+        68.0,
+        68.0,
+        68.0,
+        70.0,
+        68.0
+      ]
+    },
+    {
+      "player": "Tom Kim",
+      "prop": "strokes",
+      "side": "OVER",
+      "line": 67.5,
+      "board_l5": 3,
+      "log_l5": 4,
+      "log_values": [
+        68.0,
+        67.0,
+        68.0,
+        68.0,
+        68.0
+      ]
+    },
+    {
+      "player": "Chandler Phillips",
+      "prop": "strokes",
+      "side": "UNDER",
+      "line": 68.5,
+      "board_l5": 2,
+      "log_l5": 0,
+      "log_values": [
+        70.0,
+        70.0,
+        71.0,
+        71.0,
+        69.0
+      ]
+    },
+    {
+      "player": "Trace Crowe",
+      "prop": "strokes",
+      "side": "UNDER",
+      "line": 68.5,
+      "board_l5": 4,
+      "log_l5": 5,
+      "log_values": [
+        67.0,
+        66.0,
+        65.0,
+        64.0,
+        66.0
+      ]
+    },
+    {
+      "player": "Keita Nakajima",
+      "prop": "strokes",
+      "side": "UNDER",
+      "line": 68.0,
+      "board_l5": 1,
+      "log_l5": 0,
+      "log_values": [
+        71.0,
+        69.0,
+        74.0,
+        69.0,
+        68.0
+      ]
+    },
+    {
+      "player": "Brice Garnett",
+      "prop": "strokes",
+      "side": "UNDER",
+      "line": 69.0,
+      "board_l5": 4,
+      "log_l5": 1,
+      "log_values": [
+        73.0,
+        69.0,
+        65.0,
+        69.0,
+        69.0
+      ]
+    },
+    {
+      "player": "Max Homa",
+      "prop": "strokes",
+      "side": "OVER",
+      "line": 68.5,
+      "board_l5": 3,
+      "log_l5": 2,
+      "log_values": [
+        68.0,
+        65.0,
+        68.0,
+        70.0,
+        70.0
+      ]
+    },
+    {
+      "player": "Steven Fisk",
+      "prop": "strokes",
+      "side": "OVER",
+      "line": 68.5,
+      "board_l5": 2,
+      "log_l5": 3,
+      "log_values": [
+        67.0,
+        74.0,
+        76.0,
+        70.0,
+        67.0
+      ]
+    },
+    {
+      "player": "Zecheng Dou",
+      "prop": "strokes",
+      "side": "UNDER",
+      "line": 68.5,
+      "board_l5": 3,
+      "log_l5": 2,
+      "log_values": [
+        65.0,
+        69.0,
+        65.0,
+        70.0,
+        73.0
+      ]
+    },
+    {
+      "player": "Jeffrey Kang",
+      "prop": "strokes",
+      "side": "UNDER",
+      "line": 69.0,
+      "board_l5": 4,
+      "log_l5": 1,
+      "log_values": [
+        69.0,
+        70.0,
+        71.0,
+        69.0,
+        68.0
+      ]
+    },
+    {
+      "player": "Luke Clanton",
+      "prop": "strokes",
+      "side": "UNDER",
+      "line": 68.5,
+      "board_l5": 5,
+      "log_l5": 3,
+      "log_values": [
+        75.0,
+        67.0,
+        69.0,
+        65.0,
+        62.0
+      ]
+    },
+    {
+      "player": "Jackson Suber",
+      "prop": "strokes",
+      "side": "UNDER",
+      "line": 68.0,
+      "board_l5": 4,
+      "log_l5": 1,
+      "log_values": [
+        70.0,
+        72.0,
+        70.0,
+        67.0,
+        70.0
+      ]
+    },
+    {
+      "player": "Doug Ghim",
+      "prop": "strokes",
+      "side": "OVER",
+      "line": 67.5,
+      "board_l5": 3,
+      "log_l5": 4,
+      "log_values": [
+        69.0,
+        69.0,
+        68.0,
+        70.0,
+        67.0
+      ]
+    }
+  ],
+  "note": "PRE-PATCH L5 mismatch 24/30 (80.0%) \u2014 this is the real check"
+}

@@ -1,0 +1,9 @@
+{
+  "sport": "TENNIS",
+  "pulled_at": "2026-11-15T12:36:46Z",
+  "n_rows": 249388,
+  "date_min": "2023-01-02",
+  "date_max": "2026-11-14",
+  "espn_appended": 209300,
+  "note": "Sackmann base + ESPN scoreboard append for freshness"
+}

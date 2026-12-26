@@ -144,8 +144,10 @@ def main() -> None:
         out["player_key"] = out["Player"].map(_norm_name)
         out["opponent_key"] = out["Opp"].map(_norm_name)
         out = out.merge(sack, how="left", on=["player_key", "opponent_key"])
-        out["aces"] = pd.to_numeric(out.get("aces"), errors="coerce").fillna(0.0)
-        out["double_faults"] = pd.to_numeric(out.get("double_faults"), errors="coerce").fillna(0.0)
+        # Do NOT fillna(0): missing serve stats must stay NaN (None→0 made
+        # Standard UNDER Aces/DF look near-automatic hits).
+        out["aces"] = pd.to_numeric(out.get("aces"), errors="coerce")
+        out["double_faults"] = pd.to_numeric(out.get("double_faults"), errors="coerce")
         is_ace = out["Prop"].astype(str).str.lower().str.contains("aces", na=False)
         is_df = out["Prop"].astype(str).str.lower().str.contains("double faults?|double_faults", na=False)
         out.loc[is_ace, "Season Avg"] = out.loc[is_ace, "aces"]

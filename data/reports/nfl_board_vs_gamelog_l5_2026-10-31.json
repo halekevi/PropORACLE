@@ -1,0 +1,19 @@
+{
+  "sport": "NFL",
+  "ok": false,
+  "n_compared": 4,
+  "n_mismatch": 1,
+  "n_skip": 595,
+  "mismatch_rate": 0.25,
+  "sample_mismatches": [
+    {
+      "player": "Tucker Kraft",
+      "prop": "receptions",
+      "side": "OVER",
+      "line": 4.5,
+      "board": 3,
+      "log": 4
+    }
+  ],
+  "note": "L5 mismatch 1/4 (25.0%) \u2014 FAIL"
+}

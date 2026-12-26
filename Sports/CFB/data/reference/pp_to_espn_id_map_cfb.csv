@@ -87,6 +87,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 255712,5079301,152,cj bailey,NCSU,box_cache,2026-10-22
 255872,4680018,2534,alton mccaskill,SHSU,box_cache,2026-09-11
 255877,5164350,52,jayvan boggs,FSU,box_cache,2026-08-18
+255879,5082559,276,rece verhoff,UNC,box_cache,2026-10-30
 255887,5294439,2306,luis rodriguez,KSU,box_cache,2026-10-09
 255891,4870923,278,jahlil mcclain,FRES,box_cache,2026-10-09
 255898,4921108,2633,desean bishop,TENN,box_cache,2026-09-11
@@ -272,6 +273,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 257977,4869602,276,toby payne,MRSH,box_cache,2026-09-11
 257980,5146689,2117,brock townsend,CMU,box_cache,2026-10-09
 257983,4685254,23,jabari bates,SJSU,box_cache,2026-08-18
+257985,5149056,2117,jadyn glasser,CMU,box_cache,2026-11-04
 257988,4869694,2117,langston lewis,CMU,box_cache,2026-10-09
 257990,4870994,23,malachi riley,SJSU,box_cache,2026-08-27
 258022,5079663,2628,jeremy payne,TCU,box_cache,2026-08-18
@@ -306,6 +308,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 258273,5222752,77,drew wagner,NW,box_cache,2026-10-22
 258278,4869601,2084,chance morrow,BUFF,box_cache,2026-09-11
 258281,5141572,130,andrew marsh,MICH,box_cache,2026-08-24
+258282,5197065,2433,ahmad hardy,MIZZ,box_cache,2026-10-30
 258334,5086101,2006,cameron monteiro,AKR,box_cache,2026-08-24
 258335,5141406,2751,deion deblanc,WYO,box_cache,2026-10-21
 258338,5146708,2006,sean patrick,AKR,box_cache,2026-10-09
@@ -329,6 +332,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 258736,4837391,2655,maurice turner,TULN,box_cache,2026-09-03
 258770,5186586,154,ty clark,WAKE,box_cache,2026-08-28
 258772,5228152,154,connor calvert,WAKE,box_cache,2026-09-11
+258786,5226837,120,sean o haire,MD,box_cache,2026-10-30
 258787,5077226,61,peyton woodring,UGA,box_cache,2026-10-09
 258788,5221037,30,ryon sayeri,USC,box_cache,2026-08-18
 258789,5092504,145,lucas carneiro,MISS,box_cache,2026-08-24
@@ -417,6 +421,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 260309,5121664,2229,kyle mcneal,FIU,box_cache,2026-09-11
 260333,5078110,258,noah vaughn,UVA,box_cache,2026-10-21
 260348,5160955,252,jojo phillips,BYU,box_cache,2026-09-11
+260350,5219689,252,sione moa,BYU,box_cache,2026-10-30
 260356,5078165,238,junior sherrill,VAN,box_cache,2026-09-11
 260357,5030333,238,sedrick alexander,VAN,box_cache,2026-09-11
 260362,5214566,103,dawson pough,BC,box_cache,2026-08-24
@@ -521,6 +526,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 262569,5259971,38,zach atkins,COLO,box_cache,2026-09-03
 262572,4917172,275,chris brooks,WIS,box_cache,2026-10-22
 262592,5165154,25,mason mini,CAL,box_cache,2026-09-10
+262603,5024359,265,trey leckner,WSU,box_cache,2026-10-30
 262660,4799991,238,cole spence,VAN,box_cache,2026-09-11
 262751,4879292,2638,kam thomas,UTEP,box_cache,2026-10-09
 262758,5155000,201,jer michael carter,OU,box_cache,2026-10-22
@@ -534,6 +540,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 262772,5295070,6,keenan phillips,USA,box_cache,2026-09-11
 262774,5151368,6,micah woods,USA,box_cache,2026-09-11
 262776,5124334,6,pj martin,USA,box_cache,2026-09-11
+262777,4685157,326,blake smith,TXST,box_cache,2026-10-30
 262780,5169039,2617,jaylen jenkins,TXST,box_cache,2026-09-11
 262781,5149265,326,kylen evans,TXST,box_cache,2026-10-22
 262785,5088888,326,torrance burgess,TXST,box_cache,2026-09-11
@@ -578,6 +585,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 264212,5154732,265,kirby vorhees,WSU,box_cache,2026-09-11
 264317,5193270,193,d shawntae jones,M-OH,box_cache,2026-08-24
 264319,5017177,193,keith reynolds,M-OH,box_cache,2026-09-03
+264357,4920896,36,lavon brown,CSU,box_cache,2026-10-30
 264377,5093886,2294,kamari moulton,IOWA,box_cache,2026-08-24
 264389,5093886,2294,kamari moulton,IOWA,box_cache,2026-09-10
 264395,5079687,153,jordan shipp,UNC,box_cache,2026-10-22
@@ -622,6 +630,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 267415,5296622,2751,eric richardson,WYO,box_cache,2026-10-21
 267416,4871069,202,micah tease,TLSA,box_cache,2026-09-11
 267417,4833591,2440,ky woods,NEV,box_cache,2026-10-09
+267426,5097058,257,zach palmer smith,ULM,box_cache,2026-10-30
 267727,5141499,2483,dierre hill,ORE,box_cache,2026-10-22
 267753,5086628,2393,aj jones,MTU,box_cache,2026-09-11
 267757,5079435,2393,tayvion galloway,MTU,box_cache,2026-09-11
@@ -630,6 +639,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 267778,5121453,2348,eli finley,LT,box_cache,2026-09-11
 267780,5218381,2348,jalen mickens,LT,box_cache,2026-09-11
 267794,5151111,290,jamarian samuel,GASO,box_cache,2026-09-11
+267795,5123988,290,taylor bradshaw,GASO,box_cache,2026-10-30
 267806,5122157,55,caden creel,JVST,box_cache,2026-08-27
 267813,5069231,55,deondre johnson,JVST,box_cache,2026-08-27
 267814,5226550,55,khristian lando,JVST,box_cache,2026-08-27
@@ -686,6 +696,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 271550,5141560,52,ousmane kromah,FSU,box_cache,2026-09-03
 272040,5236210,2229,jackson verdugo,FIU,box_cache,2026-09-11
 272073,5296412,2393,dj taylor,MTU,box_cache,2026-09-11
+272117,5222534,2229,tyson carter,FIU,box_cache,2026-10-30
 272403,5193926,2247,cameran brown,GAST,box_cache,2026-09-11
 272404,5229332,2247,grant hollier,GAST,box_cache,2026-09-11
 272415,5205097,2440,carter jones,NEV,box_cache,2026-10-09
@@ -731,6 +742,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 276845,5191056,2050,donovan hamilton,BALL,box_cache,2026-10-09
 276942,5088143,2309,terik mulder,KENT,box_cache,2026-08-24
 277033,5141423,2483,jordon davison,ORE,box_cache,2026-10-22
+277066,4685706,194,bennett christian,OSU,box_cache,2026-10-30
 277084,5027432,2309,ardell banks,KENT,box_cache,2026-08-24
 277118,5083407,2309,hunter hopperton,KENT,box_cache,2026-10-21
 277120,5079289,57,tj abrams,FLA,box_cache,2026-08-24
@@ -778,12 +790,14 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 282486,5295532,2199,joshua long,EMU,box_cache,2026-09-11
 282517,5264764,113,elijah faulkner,MASS,box_cache,2026-10-09
 282521,4891198,12,tre spivey,ARIZ,box_cache,2026-09-10
+282522,5216639,21,jaylon hawkins,SDSU,box_cache,2026-10-30
 282530,5079506,333,daniel hill,ALA,box_cache,2026-09-10
 282532,5214409,259,jeffrey overton,VT,box_cache,2026-09-11
 282728,5295723,239,caden knighten,BAY,box_cache,2026-09-03
 282902,4685704,2572,larry simmons,UTAH,box_cache,2026-09-11
 283154,5148611,152,will wilson,NCST,box_cache,2026-08-27
 283280,4826637,96,henry boyer,UK,box_cache,2026-09-11
+283285,4819250,2440,aj bianco,NEV,box_cache,2026-10-30
 283453,5214401,2628,jon denman,TCU,box_cache,2026-08-18
 283498,5095071,2241,darius johnson,SYR,box_cache,2026-10-21
 283613,5142591,333,kaleb edwards,ALA,box_cache,2026-09-10
@@ -1272,6 +1286,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 339672,5141505,275,eugene hilton,WIS,box_cache,2026-10-21
 339673,5089194,275,gavin lahm,WIS,roster,2026-10-21
 339674,5122018,189,jacob harris,WIS,box_cache,2026-10-21
+339675,5154809,2545,jaylon domingeaux,WIS,box_cache,2026-10-30
 339676,5148363,2509,spencer porath,ND,box_cache,2026-10-09
 339678,5078005,66,abu sama,WIS,box_cache,2026-09-03
 339681,5079742,87,aneyas williams,ND,box_cache,2026-09-03
@@ -1349,6 +1364,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 340160,5161012,23,carson clark,SJSU,roster,2026-10-21
 340258,4869294,2459,jake appleget,FRES,box_cache,2026-10-09
 340259,5010409,278,jayden mandal,FRES,roster,2026-10-09
+340260,5158934,30,shahn alston,USC,roster,2026-10-30
 340261,5158959,30,tron baker,USC,roster,2026-10-09
 340426,5121169,150,darian mensah,MIA,box_cache,2026-10-22
 340437,4899368,25,kendrick raphael,SMU,box_cache,2026-09-03
@@ -1438,8 +1454,10 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 340593,5121030,2294,jeremy hecklinski,IOWA,box_cache,2026-09-11
 340594,4881032,2459,taron dickens,NIU,roster,2026-10-09
 340596,4894661,2,durell robinson,CSU,box_cache,2026-10-21
+340597,5079443,197,hauss hejny,CSU,box_cache,2026-10-30
 340598,5077803,41,jackson harper,CSU,box_cache,2026-10-21
 340599,5193325,2751,jake wilson,WYO,roster,2026-10-21
+340601,4899418,41,juice vereen,CSU,box_cache,2026-10-30
 340602,5215395,2751,kyle frendt,WYO,box_cache,2026-10-21
 340604,5227257,2710,markell holman,WYO,box_cache,2026-10-21
 340605,5196928,2751,nico hamilton,WYO,roster,2026-10-21
@@ -1465,9 +1483,12 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 341042,5155746,265,jordan dees,WSU,roster,2026-09-11
 341043,5222221,57,tank hawkins,WSU,box_cache,2026-09-11
 341044,4711408,2,horatio fields,MISS,box_cache,2026-09-11
+341045,5125900,145,joshua dye,MISS,roster,2026-10-30
+341046,5141420,142,marquise davis,LOU,box_cache,2026-10-30
 341048,5142596,87,james flanigan,ND,roster,2026-09-11
 341049,4917947,135,malachi coleman,WIS,box_cache,2026-10-21
 341050,5155975,2450,nolan james,ND,box_cache,2026-09-11
+341051,5244759,2567,christian rhodes,SMU,roster,2026-10-30
 341052,4870776,2567,jalen hale,SMU,roster,2026-10-21
 341054,4801276,2636,houston thomas,TAMU,box_cache,2026-09-11
 341059,5125521,2509,arhmad branch,USF,box_cache,2026-09-11
@@ -1497,10 +1518,12 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 341092,5295488,2117,justin ruffin,CMU,box_cache,2026-10-09
 341093,5146726,249,kiefer sibley,UNM,box_cache,2026-10-22
 341095,5181311,167,massiah mingo,UNM,roster,2026-10-22
+341096,5084027,331,miles williams,UNM,box_cache,2026-10-30
 341097,5387646,2117,myles peters,CMU,roster,2026-10-09
 341098,5193288,2117,nasir williams,CMU,box_cache,2026-10-09
 341101,5122147,2335,vaughn blue,CMU,box_cache,2026-10-09
 341102,5294510,2433,demarcco blanton,ULM,roster,2026-09-11
+341103,5295735,2433,jp coulter,ULM,box_cache,2026-10-30
 341104,5209427,344,kolin wilson,MSST,box_cache,2026-09-11
 341105,5218754,2433,parker fulghum,ULM,roster,2026-09-11
 341106,4920164,344,sam west,MSST,box_cache,2026-09-11
@@ -1541,6 +1564,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 341646,4871053,152,hollywood smothers,TEX,box_cache,2026-09-10
 341658,5079405,2116,stacy gage,LSU,box_cache,2026-09-11
 341671,4686223,2509,malachi thomas,LSU,box_cache,2026-09-11
+341924,5079475,87,micah gilbert,ND,box_cache,2026-11-04
 341989,5159087,87,jonaz walton,ND,roster,2026-10-09
 342218,5122076,193,cole weaver,SYR,box_cache,2026-09-11
 342219,5261613,183,tylik hill,SYR,box_cache,2026-09-11
@@ -1905,6 +1929,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 343718,4431484,2348,jay wilkerson,LT,roster,2026-10-09
 343724,5296378,2348,clay thevenin,RUTG,box_cache,2026-10-22
 343733,5263766,61,craig dandridge,UGA,roster,2026-10-09
+343735,5446770,61,nick peal,UGA,roster,2026-10-30
 343750,5089540,221,cole gonzales,CHAR,box_cache,2026-10-09
 343751,5153730,2026,jaden barnes,CHAR,box_cache,2026-10-09
 343752,5156879,2429,jaylen hampton,CHAR,box_cache,2026-10-09
@@ -1915,6 +1940,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 343930,5153318,2572,aj little,USM,roster,2026-10-22
 343931,5156440,97,jamarice wilder,USM,box_cache,2026-10-22
 343932,5218891,356,mario sanders,USM,box_cache,2026-10-22
+343933,5161233,2837,preston kilgore,USM,box_cache,2026-10-30
 343934,5394596,2572,steven robinson,USM,roster,2026-10-22
 343935,5297929,2449,chris kiel,NDSU,roster,2026-10-09
 343938,5238869,2005,matt long,AFA,box_cache,2026-10-09
@@ -1926,6 +1952,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 343950,5194804,309,steven blanco,UL,box_cache,2026-10-09
 343952,4907786,36,rocky beers,OU,box_cache,2026-10-22
 343958,4899366,130,semaj morgan,UCLA,box_cache,2026-10-22
+344264,5211200,154,dominick barry,WAKE,roster,2026-10-30
 344265,5216695,154,bryce kania,WAKE,roster,2026-10-09
 344272,5209381,2641,matt ludwig,TTU,roster,2026-10-21
 344296,5078223,248,re shaun sanford,HOU,name_team,2026-10-22
@@ -1935,6 +1962,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 344375,5159039,153,c j sadler,UNC,roster,2026-10-09
 344376,5093141,228,jarvis green,CLEM,roster,2026-10-21
 344377,5161835,153,jaylen mcgill,UNC,box_cache,2026-10-09
+344467,5276674,2390,gavin mueller,MIA,roster,2026-10-30
 344473,5153389,231,colton hinton,CCU,box_cache,2026-10-09
 344474,5095242,2569,cyrus ellison,CCU,box_cache,2026-10-09
 344476,5110516,2655,arnold barnes,ISU,box_cache,2026-10-21
@@ -1976,12 +2004,15 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 344676,5092352,2241,chris lofton,APP,box_cache,2026-10-09
 344677,4879655,2429,henry rutledge,CHAR,box_cache,2026-10-09
 344678,4700811,2032,ja quez cross,APP,box_cache,2026-10-09
+344680,5125595,2229,eric nelson,FIU,box_cache,2026-10-30
 344686,5081172,276,xayvion turner bradshaw,MRSH,box_cache,2026-10-09
 344695,5078105,295,tj lott,TROY,box_cache,2026-10-22
 344696,5148784,2653,tk keyes,TROY,roster,2026-10-21
 344697,5144288,242,ben grice,RICE,roster,2026-10-09
 344698,4869581,242,braylen walker,RICE,box_cache,2026-10-09
 344700,5087069,107,max mosey,RICE,box_cache,2026-10-09
+344701,5394591,2572,eelijah singleton,USM,roster,2026-10-30
+344703,5293671,2572,jeremiah beck,USM,roster,2026-10-30
 344704,5141757,251,emaree winston,TEX,box_cache,2026-10-09
 344709,5085337,2229,keyone jenkins,UCF,box_cache,2026-10-09
 344710,5244023,2247,qwantavius wiggins,GAST,roster,2026-10-22
@@ -1990,6 +2021,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 344717,5261479,167,toa fa avae,UNM,box_cache,2026-10-22
 344718,5081089,290,dylan gary,KENN,box_cache,2026-10-21
 344720,5215337,152,preston douglas,NCSU,box_cache,2026-10-22
+344723,5230068,2010,kaleb brown,UAB,box_cache,2026-10-30
 344724,5221103,309,landon strother,UL,box_cache,2026-10-09
 344725,5141364,309,russell babineaux,UL,roster,2026-10-09
 344728,5221285,2628,jacobe hayes,TCU,roster,2026-10-21
@@ -2002,13 +2034,17 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 344751,5225335,2678,noah grevious,JMU,box_cache,2026-10-09
 344756,5310992,2449,barry kpeenu,NDSU,box_cache,2026-10-09
 344757,5161820,16,isaiah ene,SAC,roster,2026-10-09
+344758,5214408,23,jase nix,SJSU,box_cache,2026-10-30
 344760,5262650,278,julius gillick,FRES,box_cache,2026-10-09
+344788,5296134,97,carson hilbert,LOU,roster,2026-10-30
+344806,5123219,52,jake weinberg,MIA,box_cache,2026-10-30
 344809,5326947,167,bailen george,UNM,roster,2026-10-22
 344835,5082358,167,luke drzewiecki,MINN,box_cache,2026-10-09
 344931,5083249,2458,fisher clements,COLO,box_cache,2026-10-21
 345039,5091725,84,lee beebe,IND,box_cache,2026-10-22
 345056,5168788,2458,brayden munroe,KENN,box_cache,2026-10-22
 345059,4900351,2692,noah bennee,UTAH,box_cache,2026-10-22
+345110,5265474,167,darrion bowers,UNM,roster,2026-10-30
 345124,5165803,256,corey scott,JMU,name_team,2026-10-22
 345126,5084769,2117,angel flores,CMU,box_cache,2026-10-09
 345133,5326123,66,jamal polite,ISU,roster,2026-10-21
@@ -2030,6 +2066,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 346470,4870912,145,traylon ray,MISS,box_cache,2026-10-22
 346475,4910222,239,hawkins polley,BAY,roster,2026-10-21
 346481,5295539,2294,braeden jackson,IOWA,roster,2026-10-21
+346482,5150831,61,jeremy bell,UGA,box_cache,2026-10-30
 346484,5158450,99,zach grace,LSU,roster,2026-10-09
 346488,5138131,154,deshawn purdie,LIB,box_cache,2026-10-22
 346494,5088336,2026,makai jackson,LIB,box_cache,2026-10-22
@@ -2038,6 +2075,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 346509,5217177,25,taimane purcell,CAL,roster,2026-10-21
 346510,5221319,2483,brady bidwell,ORE,roster,2026-10-09
 346511,5211889,2483,messiah hampton,ORE,roster,2026-10-09
+346512,5274332,264,trez davis,WASH,roster,2026-10-30
 346514,5141384,194,phillip bell,OSU,roster,2026-10-09
 346519,5212641,290,weston bryan,GASO,box_cache,2026-10-09
 346644,5154341,2579,maurice brown,SC,box_cache,2026-10-09
@@ -2050,11 +2088,14 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 346668,5295925,2006,titus myers,AKR,roster,2026-10-09
 346669,5227793,2534,jerrian parker,SHSU,box_cache,2026-10-21
 346681,5211889,2483,messiah hampton,ORE,name_team,2026-10-22
+346683,5290862,36,cedric ross,CSU,roster,2026-10-30
+346684,5146769,36,dominic toy,CSU,roster,2026-10-30
 346685,5212610,36,k saan farrar,CSU,roster,2026-10-21
 346699,5083748,2459,cam thompson,NIU,roster,2026-10-09
 346702,5219946,2459,jason fowler,NIU,box_cache,2026-10-09
 346703,5218882,62,josiah fetui,HAW,roster,2026-10-09
 346704,5219270,338,lyndon ravare,NMSU,box_cache,2026-10-21
+346780,5155975,2450,nolan james,ND,box_cache,2026-11-04
 346802,5107875,24,cole tabb,CIN,box_cache,2026-10-22
 346805,5086646,153,isaiah johnson,CIN,box_cache,2026-10-22
 346821,5295326,26,noah fox flores,UCLA,box_cache,2026-10-09
@@ -2065,6 +2106,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 347188,5160003,152,tyran warren,NCSU,roster,2026-10-09
 347195,5229589,2065,javon ross,TLSA,box_cache,2026-10-09
 347198,5172260,2638,cash cheeks,UTEP,roster,2026-10-09
+347199,4879572,204,gabe milbourn,ORST,box_cache,2026-10-30
 347200,5085883,204,jake reichle,ORST,box_cache,2026-10-09
 347201,5390023,2638,jeremiah nash,UTEP,roster,2026-10-09
 347203,5141402,197,royal capell,UTEP,box_cache,2026-10-09
@@ -2072,6 +2114,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 347216,4923288,2132,barry jackson,RICE,box_cache,2026-10-09
 347217,5151063,242,carson morgan,RICE,box_cache,2026-10-09
 347218,5295221,278,gavin correia,FRES,roster,2026-10-09
+347219,5207934,248,austin carlisle,ULM,box_cache,2026-10-30
 347220,5122155,2226,brady tillman,FAU,roster,2026-10-21
 347221,5382841,2433,lt robinson,ULM,roster,2026-10-21
 347222,5382869,2433,marcellus jackson,ULM,roster,2026-10-21
@@ -2086,6 +2129,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 347434,5142319,2534,kyan berry johnson,SHSU,roster,2026-10-21
 347435,5141657,258,isaiah robinson,IW,box_cache,2026-10-09
 347437,5393808,5,mosley,UAB,roster,2026-10-09
+347439,5198507,264,mason james,WASH,roster,2026-10-30
 347440,5369947,135,quayd hendryx,MINN,roster,2026-10-21
 347444,4897730,2433,bam mcreynolds,UAB,box_cache,2026-10-09
 347448,5144853,265,landon wright,BC,box_cache,2026-10-21
@@ -2121,6 +2165,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 348248,5194308,249,kyle koch,UNT,box_cache,2026-10-21
 348377,5159036,183,calvin russell,SYR,roster,2026-10-21
 348407,5391321,2426,truman brasfield,NAVY,roster,2026-10-09
+348408,5223116,2005,grant wayne,AFA,roster,2026-10-30
 348441,5209316,2628,amante martin,TCU,roster,2026-10-21
 348457,5296086,202,chris gacayan,TLSA,roster,2026-10-21
 348461,5198251,153,jojo troupe,UNC,roster,2026-10-21
@@ -2144,6 +2189,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 348620,5236380,195,irving brown,OHIO,roster,2026-10-09
 348621,5221306,195,jake furtney,OHIO,roster,2026-10-21
 348632,5148852,2199,antonio floyd,EMU,box_cache,2026-10-09
+348634,5148858,6,jared hollins,USA,box_cache,2026-10-30
 348635,4872845,2046,carson smith,ASU,box_cache,2026-10-21
 348643,5224217,2198,marcus calwise,LT,box_cache,2026-10-09
 348644,5081332,2294,jaziun patterson,MSU,box_cache,2026-10-22
@@ -2153,6 +2199,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 348702,5141351,258,josiah abdullah,UVA,box_cache,2026-10-21
 348816,4698471,41,matt ragan,CONN,roster,2026-10-22
 348855,5122047,2309,jared kelley,KENT,box_cache,2026-10-21
+348856,5091384,113,dallas elliott,MASS,box_cache,2026-11-02
 348858,5152503,166,adam damante,NMSU,box_cache,2026-10-21
 348869,5388435,193,caleb heavner,M-OH,roster,2026-10-21
 348938,5095138,2097,trevor wilson,BUFF,box_cache,2026-10-09
@@ -2162,12 +2209,17 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 349123,5198318,12,isaiah mizell,ARIZ,box_cache,2026-10-22
 349130,4870843,245,theo melin ohrstrom,SMU,box_cache,2026-10-22
 349225,5295391,2426,christian cromer,NAVY,roster,2026-10-09
+349233,5077877,2655,justyn reid,LOU,box_cache,2026-10-30
 349419,4869802,2572,davis dalton,USM,box_cache,2026-10-22
+349443,4685510,2572,kaden saunders,USM,roster,2026-10-30
 349460,5159029,201,jonathan hatton,OU,roster,2026-10-09
 349461,5147382,2572,reed jesiolowski,KENN,box_cache,2026-10-21
+349470,5290624,6,caleb wynn,USA,roster,2026-10-30
 349491,5393157,252,journee tonga,BYU,roster,2026-10-21
+349517,5215185,2636,isaiah butler tanner,UTSA,box_cache,2026-11-04
 349547,5147191,338,javon rogers,KENN,box_cache,2026-10-22
 349565,4871040,254,creed whittemore,UTAH,box_cache,2026-10-22
+349653,5086629,328,rex haynes,USU,roster,2026-10-30
 349654,5079572,158,dylan raiola,ORE,box_cache,2026-10-09
 349656,5141729,251,michael terry,TEX,roster,2026-10-09
 349657,5293827,201,manny choice,OU,roster,2026-10-09
@@ -2186,6 +2238,7 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 349862,5157011,2449,brady wavrunek,NDSU,box_cache,2026-10-09
 349865,5154317,221,sam carpenter,SHSU,box_cache,2026-10-21
 349891,5232049,2415,raymond moore,UTEP,box_cache,2026-10-09
+349899,5159087,87,jonaz walton,ND,name_team,2026-11-04
 350094,5214639,2459,lazaro rogers,M-OH,box_cache,2026-10-09
 350114,5146972,2309,ayden harris,KENT,box_cache,2026-10-09
 350120,5158251,277,khalil wilkins,MRSH,box_cache,2026-10-09
@@ -2202,18 +2255,26 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 350517,5277128,25,tyree sams,CAL,roster,2026-10-21
 351035,5384799,2534,mj dowdy,SHSU,roster,2026-10-21
 352397,4568237,2534,matt smith,SHSU,roster,2026-10-21
+352419,5122390,5,kj daniels,UAB,roster,2026-10-30
+352435,5085497,326,ty stamey,TXST,box_cache,2026-10-30
 352443,4911906,2026,kanen hamlett,ECU,box_cache,2026-10-22
+352444,5121898,41,nader chirchi,CSU,box_cache,2026-10-30
+352458,5164349,87,jerome bettis,ND,box_cache,2026-10-30
+352460,5226271,2803,elijah brown,WASH,box_cache,2026-10-30
 352472,5222675,103,danny edgehille,BC,roster,2026-10-21
 352485,5266919,99,corey barber,LSU,roster,2026-10-21
 352487,5227998,2653,roman mothershed,LSU,box_cache,2026-10-21
+352612,5116115,194,maxence leblanc,OSU,roster,2026-10-30
 352614,5158944,164,elias coke,RUTG,roster,2026-10-21
 352821,5292032,248,john hebert,HOU,roster,2026-10-21
 352829,5092275,13,ty dieffenbach,UCLA,box_cache,2026-10-21
 352844,5264742,254,lamarcus bell,UTAH,roster,2026-10-21
 352845,5221211,254,semi taulanga,UTAH,box_cache,2026-10-21
+352895,5216505,154,jamar searcy,WAKE,box_cache,2026-10-30
 352900,5263246,265,owen eshelman,WSU,roster,2026-10-22
 353034,5203610,103,nedrick boldin,BC,roster,2026-10-21
 353257,5092275,13,ty dieffenbach,UCLA,box_cache,2026-10-22
+353280,5390044,290,tyrese woodgett,GASO,roster,2026-10-30
 353288,5082283,2050,alex scherle,BALL,roster,2026-10-21
 353293,5209334,2026,jamel howse,APP,roster,2026-10-22
 353294,5146664,2026,henry hasselbeck,APP,roster,2026-10-21
@@ -2279,3 +2340,33 @@ pp_player_id,espn_athlete_id,team_id,player_name,team_abbr,source,updated_at
 356509,5159888,59,chris elko,GT,box_cache,2026-10-22
 356510,5215624,59,jayden barr,GT,roster,2026-10-22
 356511,5155033,59,spencer mermans,GT,roster,2026-10-22
+357009,4736246,2306,jacob knuth,KSU,box_cache,2026-10-30
+357012,5309369,264,jd hill,WASH,roster,2026-10-30
+357020,5126514,2305,harry stewart,BSU,box_cache,2026-10-30
+357308,5141664,21,stone saunders,SDSU,roster,2026-10-30
+357535,5214646,194,luke fahey,OSU,roster,2026-10-30
+357536,5214646,194,luke fahey,OSU,roster,2026-10-30
+357538,5201871,8,antonio jordan,ARK,roster,2026-10-30
+357552,5155426,2261,christian greenlaw,ISU,box_cache,2026-10-30
+357553,5209295,9,jake fette,ASU,roster,2026-10-30
+358014,5211746,2426,merrick barlow,NAVY,roster,2026-10-30
+358015,5391330,2426,nolan bartley,NAVY,roster,2026-10-30
+358033,5146824,194,tavien st clair,OSU,roster,2026-10-30
+358291,5219598,2440,trace estes,NEV,roster,2026-10-30
+358333,4690467,2440,joe mcfadden,NEV,box_cache,2026-10-30
+358338,5269148,326,juntavious harris,TXST,roster,2026-10-30
+358468,5083966,2678,morgan mcphaul,OKST,box_cache,2026-10-30
+358492,5223789,2638,nik henry,UTEP,box_cache,2026-10-30
+358516,5209415,204,jameson powell,ORST,roster,2026-10-30
+358517,5382524,278,andrew chavez,FRES,roster,2026-10-30
+359520,5083490,2771,ayden pereira,GAST,box_cache,2026-10-30
+359521,5083490,2771,ayden pereira,GAST,box_cache,2026-10-30
+359564,5363611,41,raymond liggins,CONN,roster,2026-10-30
+359565,5175719,21,ryan wolfer,SDSU,box_cache,2026-10-30
+359567,5303239,290,zay hilliard,GASO,roster,2026-10-30
+359603,5218743,25,carson perry smith,CAL,box_cache,2026-10-30
+360879,5083458,160,peyton strickland,TOL,box_cache,2026-11-04
+360880,5301047,16,elijah huddle,SAC,roster,2026-11-04
+361152,5150658,2117,rusty vanwetzinga,CMU,roster,2026-11-04
+361153,5158467,16,grant meadors,SAC,box_cache,2026-11-04
+361154,5153413,2382,reice griffith,TOL,box_cache,2026-11-04

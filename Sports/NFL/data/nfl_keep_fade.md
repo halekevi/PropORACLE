@@ -197,3 +197,21 @@ Fantasy / Player TDs / Sacks OVER stay off.
 3. `passing_yards` / `passing_tds` Standard OVER — reopen at L5=5 **n≥10**.
 4. Goblin: run `nfl_goblin_wave1_flip_go` on Week-3 unique-game rates → binary flip or hold.
 5. Ping when PrizePicks posts Week 3 and step1 has real rows.
+
+---
+
+## Team-strength gap — SHELVED (2026-11-01)
+
+`team_str_gap` / `team_str_gap_off` / `team_str_gap_def` live on
+`nfl_leg_training_rows.csv` (own vs opp score O/D ranks from
+`nfl_team_unit_ranks.csv`; positive = own team weaker).
+
+Tested as a filter on `rush_attempts` / `rushing_yards` OVER (Goblin + Standard).
+**Did not lift.** Standard rush_attempts stayed ~coin-flip (50–54%). Goblin
+rush_attempts holdout fell. rushing_yards Standard holdout looked better while
+choose weeks were worse than base (noise). Quintile splits were non-monotonic.
+
+Also: ranks are a **season snapshot**, so early-week legs see future games —
+leakage. Retry only with **as-of-before-slate ranks** or **spreads / implied
+totals** (Odds API). Gap flagged Taylor (script) and missed Jones (role) —
+columns stay for that sanity check; **not a ticket gate**. Rush Overs stay off.

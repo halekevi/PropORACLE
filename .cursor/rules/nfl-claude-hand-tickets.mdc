@@ -1,0 +1,29 @@
+---
+description: NFL Standard/Demon tickets from Claude game-log builder until pipeline maps props
+alwaysApply: true
+---
+
+# NFL Claude hand tickets (Kevin / Claude, 2026-11-01)
+
+The WO pipeline NFL Standard list is often **0** on 5/5 and 4/5+ because most NFL props are unmapped in the game-log L5 path. That empty `nfl_standard` book is **not** the live NFL Standard set.
+
+## Source of truth (until prop mapping is folded in)
+
+- Tickets: `outputs/<date>/claude_NFL_STANDARD_TICKETS_<date>.md`
+- Lists: `outputs/<date>/ranked/claude_nfl_standard_5of5.csv`, `claude_nfl_standard_4of5plus.csv`
+- Optional Demon twin: `claude_NFL_DEMON_TICKETS_<date>.md` + `ranked/claude_nfl_demon_*.csv`
+- Builder: `scripts/claude_nfl/` (`nfl_build.py` → `nfl_build_d.py` → `nfl_tix.py`; see README there)
+
+**9 AM Final** must not treat empty pipeline `tickets/nfl_standard/` as the NFL Standard card. Point reports and replies at the Claude file above.
+
+## “rebuild NFL” cue
+
+When Kevin says **rebuild NFL** (target ~**11:30 AM ET**, after inactives):
+
+1. Do **not** invent a new WO NFL Standard list from the empty pipeline mapping.
+2. Ask Claude / run `scripts/claude_nfl/` on copies (edit `D` and `R` in those scripts) so inactives are dropped.
+3. Keep NFL Goblins off tickets.
+
+CFB with **0 board rows on Sunday** is expected (no Sunday slate) — not a pipeline bug.
+
+Tennis WO legs may still sit on a stale log — caution tag, not a silent drop.

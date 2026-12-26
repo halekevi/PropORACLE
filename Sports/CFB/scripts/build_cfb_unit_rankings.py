@@ -600,8 +600,28 @@ def add_national_ranks(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def _cache_updated_at_age_days(path: Path) -> float | None:
+    if not path.is_file():
+        return None
+    try:
+        df = pd.read_csv(path, encoding="utf-8-sig", usecols=["updated_at"])
+        ts = pd.to_datetime(df["updated_at"], utc=True, errors="coerce").min()
+        if pd.isna(ts):
+            return None
+        return (
+            datetime.datetime.now(datetime.timezone.utc) - ts.to_pydatetime()
+        ).total_seconds() / 86400.0
+    except Exception:
+        return None
+
+
 def build_rankings_table(
-    session: object, season_hint: int, fallback_csv: Path
+    session: object,
+    season_hint: int,
+    fallback_csv: Path,
+    *,
+    force: bool = False,
+    max_cache_age_days: float = 3.0,
 ) -> tuple[pd.DataFrame, int]:
     cached = fetch_fbs_teams_from_existing_csv(fallback_csv)
     live: list[dict[str, str]] = []
@@ -611,12 +631,23 @@ def build_rankings_table(
         print(f"[CFB rankings] standings merge skipped ({exc})")
     extras = [dict(t) for t in EXTRA_FBS_TEAMS]
     cached_season = _csv_season(fallback_csv)
+    cache_age = _cache_updated_at_age_days(fallback_csv)
+    cache_stale = cache_age is None or cache_age > max_cache_age_days
     same_year_cache = (
-        bool(season_hint)
+        (not force)
+        and (not cache_stale)
+        and bool(season_hint)
         and bool(cached)
         and cached_season is not None
         and int(cached_season) == int(season_hint)
     )
+    if force:
+        print("[CFB rankings] --force: full ESPN refetch")
+    elif cache_stale and cached:
+        print(
+            f"[CFB rankings] Cache stale "
+            f"(age={cache_age:.1f}d > {max_cache_age_days}d) — full ESPN refetch"
+        )
 
     if same_year_cache:
         teams = merge_team_lists(cached, live, extras)
@@ -706,6 +737,17 @@ def main() -> None:
         default="",
         help="Output CSV (default: data/reference/cfb_team_unit_rankings.csv).",
     )
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="Full ESPN refetch even when same-year cache exists.",
+    )
+    ap.add_argument(
+        "--max-cache-age-days",
+        type=float,
+        default=3.0,
+        help="Full refetch when updated_at older than this (default 3).",
+    )
     args = ap.parse_args()
 
     out_path = (
@@ -719,7 +761,13 @@ def main() -> None:
     session = None
 
     print(f"→ CFB FBS unit rankings (national) | season hint={season_hint}")
-    df, season = build_rankings_table(session, season_hint, out_path)
+    df, season = build_rankings_table(
+        session,
+        season_hint,
+        out_path,
+        force=bool(args.force),
+        max_cache_age_days=float(args.max_cache_age_days),
+    )
     if df.empty:
         print("❌ No FBS teams ranked — check season / network.")
         raise SystemExit(1)

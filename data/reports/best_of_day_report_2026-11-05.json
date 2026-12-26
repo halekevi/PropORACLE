@@ -1,0 +1,303 @@
+{
+  "built_at_et": "2026-11-04T23:44:00.292267-05:00",
+  "tip_buffer_min": 30,
+  "rule_1b": true,
+  "rule_1a_demons": true,
+  "preview": true,
+  "standard": {
+    "book": "Standard",
+    "qualifying": [
+      "TENNIS",
+      "GOLF",
+      "CBB"
+    ],
+    "sport_meta": {
+      "NBA": {
+        "sport": "NBA",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CFB": {
+        "sport": "CFB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NHL": {
+        "sport": "NHL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NFL": {
+        "sport": "NFL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "TENNIS": {
+        "sport": "TENNIS",
+        "list_rows": 2,
+        "after_tip": 2,
+        "top3": 2,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Arthur Rinderknech OVER Total Games Won 11.5 L10=9/10 tip=2026-11-05 06:10",
+          "Quentin Halys OVER Total Games Won 11.5 L10=8/10 tip=2026-11-05 05:00"
+        ]
+      },
+      "SOCCER": {
+        "sport": "SOCCER",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "GOLF": {
+        "sport": "GOLF",
+        "list_rows": 1,
+        "after_tip": 1,
+        "top3": 1,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Seamus Power UNDER Strokes 69.0 L10=9/10 tip=2026-11-05 14:11"
+        ]
+      },
+      "CBB": {
+        "sport": "CBB",
+        "list_rows": 3,
+        "after_tip": 3,
+        "top3": 2,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Ethan Brown UNDER Assists 4.5 L10=10/10 tip=2026-11-05T20:30:00",
+          "Chandler Bing UNDER Points 7.5 L10=8/10 tip=2026-11-05T18:00:00"
+        ]
+      }
+    },
+    "pool": 5,
+    "tickets": [
+      "bestofday_standard_2leg",
+      "bestofday_standard_3leg",
+      "bestofday_standard_4leg",
+      "bestofday_standard_5leg"
+    ],
+    "skipped": {
+      "NBA": "empty 5/5 list",
+      "CFB": "empty 5/5 list",
+      "NHL": "empty 5/5 list",
+      "NFL": "empty 5/5 list",
+      "SOCCER": "empty 5/5 list"
+    }
+  },
+  "goblin": {
+    "book": "Goblin",
+    "qualifying": [
+      "NHL",
+      "TENNIS",
+      "SOCCER"
+    ],
+    "sport_meta": {
+      "NBA": {
+        "sport": "NBA",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CFB": {
+        "sport": "CFB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NHL": {
+        "sport": "NHL",
+        "list_rows": 39,
+        "after_tip": 39,
+        "top3": 3,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Alex DeBrincat OVER shots_on_goal 1.5 L10=10/10 tip=2026-11-05 7:00 PM",
+          "Barrett Hayton OVER shots_on_goal 0.5 L10=10/10 tip=2026-11-05 7:00 PM",
+          "Bo Horvat OVER shots_on_goal 1.5 L10=10/10 tip=2026-11-05 7:00 PM"
+        ]
+      },
+      "TENNIS": {
+        "sport": "TENNIS",
+        "list_rows": 10,
+        "after_tip": 10,
+        "top3": 3,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Sorana Cirstea OVER Aces 0.5 L10=10/10 tip=2026-11-05 06:40",
+          "Arthur Rinderknech OVER Total Games Won 10.5 L10=9/10 tip=2026-11-05 06:10",
+          "Ben Shelton OVER Total Games 19.5 L10=9/10 tip=2026-11-05 06:10"
+        ]
+      },
+      "SOCCER": {
+        "sport": "SOCCER",
+        "list_rows": 7,
+        "after_tip": 7,
+        "top3": 3,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Mauricio OVER Shots 1.5 L10=9/9 tip=2026-11-05T17:30:00",
+          "Wouter Burger OVER Shots 0.5 L10=9/10 tip=2026-11-05T12:45:00",
+          "Agust\u00edn Giay OVER Shots 0.5 L10=8/10 tip=2026-11-05T17:30:00"
+        ]
+      },
+      "GOLF": {
+        "sport": "GOLF",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CBB": {
+        "sport": "CBB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      }
+    },
+    "pool": 9,
+    "tickets": [
+      "bestofday_goblin_2leg",
+      "bestofday_goblin_3leg",
+      "bestofday_goblin_4leg",
+      "bestofday_goblin_5leg",
+      "bestofday_goblin_6leg"
+    ],
+    "skipped": {
+      "NBA": "empty 5/5 list",
+      "CFB": "empty 5/5 list",
+      "GOLF": "empty 5/5 list",
+      "CBB": "empty 5/5 list"
+    }
+  },
+  "demon": {
+    "book": "Demon",
+    "qualifying": [
+      "TENNIS"
+    ],
+    "sport_meta": {
+      "NBA": {
+        "sport": "NBA",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CFB": {
+        "sport": "CFB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NHL": {
+        "sport": "NHL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NFL": {
+        "sport": "NFL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "TENNIS": {
+        "sport": "TENNIS",
+        "list_rows": 1,
+        "after_tip": 1,
+        "top3": 1,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Lucrezia Stefanini OVER Double Faults 2.5 L10=8/10 tip=2026-11-05 05:40"
+        ]
+      },
+      "SOCCER": {
+        "sport": "SOCCER",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "GOLF": {
+        "sport": "GOLF",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CBB": {
+        "sport": "CBB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      }
+    },
+    "pool": 1,
+    "tickets": [],
+    "skipped": {
+      "NBA": "empty 5/5 list",
+      "CFB": "empty 5/5 list",
+      "NHL": "empty 5/5 list",
+      "NFL": "empty 5/5 list",
+      "SOCCER": "empty 5/5 list",
+      "GOLF": "empty 5/5 list",
+      "CBB": "empty 5/5 list"
+    }
+  }
+}

@@ -97,9 +97,19 @@ from utils.cfb_keep_gates import (  # noqa: E402
 )
 from utils.tennis_keep_gates import tennis_list_eligible  # noqa: E402
 from utils.l5_push_aware import is_clean_l5_five  # noqa: E402
+from utils.stat_attach_guard import row_qualifies_for_list  # noqa: E402
+from utils.season_prop_leaders import annotate_rows as annotate_season_leaders  # noqa: E402
 from utils.l5_recency_policy import WNBA_L5_MIN, is_wnba_family  # noqa: E402
 from utils.pp_board_prop_map import is_ou_ranker_prop  # noqa: E402
 from utils.ticket_70_pool import skip_combo_player  # noqa: E402
+from utils.nba_pocket_ladder_highlight import (  # noqa: E402
+    NBA_SPORTS,
+    attach_nba_pocket_ladder_highlight,
+    format_nba_pocket_highlight,
+)
+from utils.nba_pocket_ladder_track import (  # noqa: E402
+    record_nba_pocket_ladder_legs,
+)
 
 WEAK = {"weak", "easy", "easiest"}
 ELITE = {"elite", "hard", "hardest", "tough"}
@@ -394,13 +404,13 @@ def _avg_windows(r) -> tuple[float | None, float | None, float | None]:
     PrizePicks last-5 is the list sample. Season/L10 on MLB pitching is often
     pulled down by short outings (Lowder L5 94 vs L10/season 70).
     """
-    l5 = _first_num(r, "stat_last5_avg", "Last 5 Avg", "last5_avg")
+    l5 = _first_num(r, "stat_last5_avg", "Last 5 Avg", "last5_avg", "avg_L5", "avg_l5")
     if l5 is None:
         l5 = _mean_stat_g(r, 5)
-    l10 = _first_num(r, "stat_last10_avg", "Last 10 Avg", "last10_avg")
+    l10 = _first_num(r, "stat_last10_avg", "Last 10 Avg", "last10_avg", "avg_L10", "avg_l10")
     if l10 is None:
         l10 = _mean_stat_g(r, 10)
-    seas = _first_num(r, "stat_season_avg", "season_avg", "Season Avg", "Projection")
+    seas = _first_num(r, "stat_season_avg", "season_avg", "Season Avg", "Projection", "avg_season")
     if seas is None:
         seas = l10 if l10 is not None else l5
     return l5, l10, seas
@@ -451,8 +461,20 @@ def _first_count(*vals):
 
 def _l5(r, over: bool):
     if over:
-        return _first_count(r.get("l5_over"), r.get("last5_over"), r.get("L5 Over"))
-    return _first_count(r.get("l5_under"), r.get("last5_under"), r.get("L5 Under"))
+        return _first_count(
+            r.get("l5_over"),
+            r.get("last5_over"),
+            r.get("L5 Over"),
+            r.get("line_hits_over_5"),
+            r.get("over_L5_raw"),
+        )
+    return _first_count(
+        r.get("l5_under"),
+        r.get("last5_under"),
+        r.get("L5 Under"),
+        r.get("line_hits_under_5"),
+        r.get("under_L5_raw"),
+    )
 
 
 def _l5_push(r) -> int | None:
@@ -556,6 +578,30 @@ def _cfb_prior_fill(r: dict) -> bool:
     return flag in _CFB_PRIOR_FILL_FLAGS
 
 
+def _nba_thin_rs(r: dict) -> bool:
+    """True when NBA-family current-season RS n is missing or below 5.
+
+    Blank ``l5_current_season_n`` also caps (fail closed). A filled 0 is a
+    real count and does not cap by itself when RS n is >= 5.
+    """
+    sport = str(r.get("sport") or "").strip().upper()
+    if sport not in {"NBA", "NBA1H", "NBA1Q"}:
+        return False
+    n = _num(
+        r.get("current_season_rs_n")
+        or r.get("Current Season RS N")
+        or r.get("n_current_season_rs")
+    )
+    l5n = _num(
+        r.get("l5_current_season_n")
+        or r.get("L5 Current RS N")
+        or r.get("L5rs")
+    )
+    if n is None or l5n is None:
+        return True
+    return int(n) < 5
+
+
 def _promo(r: dict) -> str:
     gold = r.get("badge") == "Gold"
     l10 = r.get("l10")
@@ -566,7 +612,8 @@ def _promo(r: dict) -> str:
         and r["season_hr"] > 0.70
     )
     # Filled CFB L5 is listable; it is not a genuine 5-game 2026 Diamond/Platinum.
-    if gold and _cfb_prior_fill(r):
+    # NBA card L5 is last-season until 5 current RS games — same Gold cap.
+    if gold and (_cfb_prior_fill(r) or _nba_thin_rs(r)):
         return "Gold"
     if gold and l10_ok and szn_ok:
         return "Diamond"
@@ -903,7 +950,24 @@ def _attach_nfl_box_logs(df: pd.DataFrame, root: Path) -> pd.DataFrame:
         lines = line.map(lambda value: "" if pd.isna(value) else f"{float(value):.2f}")
         return names + "|" + pd.Series(folded, index=frame.index) + "|" + lines
 
-    keep = ["_box_key", *stat_cols, *cur_cols]
+    extra = [
+        c
+        for c in (
+            "stat_last5_avg",
+            "stat_last10_avg",
+            "stat_season_avg",
+            "stat_status",
+            "line_hits_over_5",
+            "line_hits_under_5",
+            "line_hits_push_5",
+            "line_hits_over_10",
+            "line_hits_under_10",
+            "games_used",
+            "l5_sample_n",
+        )
+        if c in logs.columns
+    ]
+    keep = ["_box_key", *stat_cols, *cur_cols, *extra]
     logs = logs.copy()
     logs["_box_key"] = _key(logs, ("player", "player_name"), ("prop_type", "prop"))
     logs = logs.dropna(subset=[stat_cols[0]])
@@ -911,7 +975,7 @@ def _attach_nfl_box_logs(df: pd.DataFrame, root: Path) -> pd.DataFrame:
     board = df.copy()
     board["_box_key"] = _key(board, ("Player", "player"), ("Prop", "prop", "prop_type"))
     merged = board.merge(logs[keep], on="_box_key", how="left", suffixes=("", "_box"))
-    for col in (*stat_cols, *cur_cols):
+    for col in (*stat_cols, *cur_cols, *extra):
         boxed = f"{col}_box"
         if boxed not in merged.columns:
             continue
@@ -934,7 +998,12 @@ def load_nfl(root: Path, date: str) -> pd.DataFrame:
         root / "outputs" / date / f"step8_nfl_direction_clean_{date}.xlsx",
     ]
     path = next((p for p in candidates if table_exists(p)), None)
+    step5 = root / "Sports" / "NFL" / "data" / "outputs" / "step5_nfl_with_stats.csv"
     if path is None:
+        if step5.is_file():
+            df = pd.read_csv(step5, low_memory=False)
+            df["sport"] = "NFL"
+            return df
         return pd.DataFrame()
     df = read_table(path, sheet_order=("ALL",))
     df["sport"] = "NFL"
@@ -1164,6 +1233,18 @@ def load_nba(root: Path, date: str) -> pd.DataFrame:
         break
     if df.empty:
         return pd.DataFrame()
+    if chosen is not None:
+        from proporacle.data.table_io import read_step8_meta_freshness
+
+        fresh = read_step8_meta_freshness(chosen)
+        if fresh == "FAIL":
+            print(
+                f"  [WARN] NBA skip step8 freshness=FAIL {chosen.name} "
+                "(required safety columns blank)"
+            )
+            return pd.DataFrame()
+        if fresh == "STALE":
+            print(f"  [WARN] NBA step8 freshness=STALE {chosen.name}")
     df = df.copy()
     df["sport"] = "NBA"
     df = filter_step8_to_slate_date(df, date, "NBA")
@@ -1198,11 +1279,20 @@ def load_wnba1h(root: Path, date: str) -> pd.DataFrame:
     return _load_folder_step8(root, date, "WNBA1H", "wnba1h", ("Sports", "WNBA"))
 
 
-def recs(df: pd.DataFrame) -> list[dict]:
+def recs(df: pd.DataFrame, *, as_of: str | None = None) -> list[dict]:
     out = []
     n_teams = _n_teams(df)
+    attach_drop: dict[str, int] = {}
+    n_in = 0
     for _, r in df.iterrows():
+        n_in += 1
         if str(r.get("sport") or "").upper() == "TENNIS" and tennis_bo5_graded_on_bo3_tape(r):
+            continue
+        ok_attach, _why_attach = row_qualifies_for_list(r)
+        if not ok_attach:
+            sport = str(r.get("sport") or r.get("Sport") or "?").strip().upper() or "?"
+            key = f"{sport}:{_why_attach or 'attach'}"
+            attach_drop[key] = attach_drop.get(key, 0) + 1
             continue
         prop = str(r.get("prop_type") or r.get("prop") or r.get("Prop") or "").strip()
         if prop.lower() in SKIP_PROPS:
@@ -1248,9 +1338,23 @@ def recs(df: pd.DataFrame) -> list[dict]:
             "season_l5_flag": _clean(
                 r.get("season_l5_flag") or r.get("Season L5 Flag")
             ),
-            "games_used": _num(r.get("games_used") or r.get("Games Used")),
-            "l5_sample_n": _num(r.get("l5_sample_n") or r.get("L5 Sample N")),
+            "games_used": _num(
+                r.get("games_used") or r.get("Games Used") or r.get("Games Played")
+            ),
+            "l5_sample_n": _num(
+                r.get("l5_sample_n") or r.get("L5 Sample N") or r.get("Games Played")
+            ),
             "l5_window_n": _num(r.get("l5_window_n") or r.get("L5 Window N")),
+            "current_season_rs_n": _num(
+                r.get("current_season_rs_n")
+                or r.get("Current Season RS N")
+                or r.get("n_current_season_rs")
+            ),
+            "l5_current_season_n": _num(
+                r.get("l5_current_season_n")
+                or r.get("L5 Current RS N")
+                or r.get("L5rs")
+            ),
             "l5_source_counts": _clean(
                 r.get("l5_source_counts") or r.get("L5 Source Counts")
             ),
@@ -1315,6 +1419,11 @@ def recs(df: pd.DataFrame) -> list[dict]:
                 or r.get("shot_role")
                 or r.get("Shot Role")
             ),
+            # Workbook share bands live on Shot Role (LOW_VOL/MID_VOL/HIGH_VOL).
+            "shot_role": _clean(r.get("shot_role") or r.get("Shot Role")),
+            "share_tier": _clean(
+                r.get("share_tier") or r.get("Share Tier") or r.get("stat_share_tier")
+            ),
             "starter_tier": _clean(r.get("starter_tier") or r.get("Starter Tier")),
             "pass_role": _clean(r.get("pass_role") or r.get("Pass Role")),
             "usage_tier": _clean(
@@ -1322,6 +1431,21 @@ def recs(df: pd.DataFrame) -> list[dict]:
             ),
             "minutes_tier": _clean(
                 r.get("minutes_tier") or r.get("min_tier") or r.get("Min Tier")
+            ),
+            # Pocket ladders use L5 MPG bands (can differ from season Min Tier).
+            "minutes_tier_l5": _clean(
+                r.get("minutes_tier_l5")
+                or r.get("Min Tier L5")
+                or r.get("minutes_tier_label")
+            ),
+            "min_last5_avg": _flt(
+                r.get("min_last5_avg")
+                or r.get("Min Last5 Avg")
+                or r.get("Min L5")
+                or r.get("min_l5")
+            ),
+            "minutes_flag": _clean(
+                r.get("minutes_flag") or r.get("Minutes Flag")
             ),
             "opp_lefty": _clean(r.get("opp_lefty") or r.get("Opp Lefty")),
             "opponent_hand": _clean(
@@ -1362,56 +1486,12 @@ def recs(df: pd.DataFrame) -> list[dict]:
             "roster_note": _clean(r.get("roster_note")),
             "new_teammates": _clean(r.get("new_teammates")),
             "roster_change_reason": _clean(r.get("roster_change_reason")),
-            "l5_zero_or_dnp": int(r.get("l5_zero_or_dnp") or 0) == 1
-            or str(r.get("l5_zero_or_dnp") or r.get("L5 Zero Or DNP") or "")
-            .strip()
-            .lower()
-            in {"1", "true", "yes"},
-            "l5_has_zero": int(r.get("l5_has_zero") or 0) == 1
-            or str(r.get("l5_has_zero") or r.get("L5 Has Zero") or "")
-            .strip()
-            .lower()
-            in {"1", "true", "yes"},
-            "l5_skipped_dnp": _first_count(
-                r.get("l5_skipped_dnp"), r.get("L5 Skipped DNP")
-            )
-            or 0,
-            "role_fit": _clean(r.get("role_fit") or r.get("Role Fit")).lower(),
-            "primary_stats": _clean(
-                r.get("primary_stats") or r.get("Primary Stats")
-            ),
-            "primary_source": _clean(
-                r.get("primary_source") or r.get("Primary Source")
-            ),
-            "position_bucket": _clean(
-                r.get("position_bucket") or r.get("Position Bucket")
-            ),
-            "spread": _flt(r.get("spread") or r.get("Spread")),
-            "snap_pct_L3": _flt(
-                r.get("snap_pct_L3") or r.get("Snap L3") or r.get("snap_pct_season")
-            ),
-            "target_share_L3": _flt(
-                r.get("target_share_L3")
-                or r.get("Tgt Share L3")
-                or r.get("target_share_season")
-            ),
-            "rush_att_share": _flt(
-                r.get("rush_att_share")
-                or r.get("rush_att_share_pct")
-                or r.get("Rush Att Share")
-            ),
-            "rec_tgt_share": _flt(
-                r.get("rec_tgt_share")
-                or r.get("rec_tgt_share_pct")
-                or r.get("Rec Tgt Share")
-            ),
-            "injury_status": _clean(
-                r.get("injury_status") or r.get("Injury") or r.get("Injury Status")
-            ),
         }
         rec["starter_policy"] = policy_from_row({**dict(r), **rec})
         rec["expected_snaps"] = expected_snaps_bucket(rec["starter_policy"])
         rec.update(_badge(rec, n_teams))
+        if str(rec.get("sport") or "").upper() in NBA_SPORTS:
+            attach_nba_pocket_ladder_highlight(rec)
         if str(rec.get("sport") or "").upper() == "MLB":
             parts = mlb_matchup_parts(rec)
             rec["batting_strength"] = parts.get("batting_strength") or ""
@@ -1517,10 +1597,33 @@ def recs(df: pd.DataFrame) -> list[dict]:
                 f"{rec['matchup_note']} {extra}".strip() if rec.get("matchup_note") else extra
             )
         out.append(rec)
+    # Loud when a sport loses most L5-bearing rows to attach (silent CFB outage
+    # Oct 25–Nov 21: step8 "Last 5 Avg"/"Games Played" missed the guard aliases).
+    n_drop = sum(attach_drop.values())
+    if n_in and n_drop * 2 >= n_in:
+        top = sorted(attach_drop.items(), key=lambda kv: -kv[1])[:6]
+        detail = ", ".join(f"{k}={v}" for k, v in top)
+        print(
+            f"WARN: attach guard dropped {n_drop}/{n_in} board rows "
+            f"({100 * n_drop / n_in:.0f}%): {detail}",
+            flush=True,
+        )
+    if as_of and out:
+        n_lead = annotate_season_leaders(out, as_of=str(as_of)[:10])
+        if n_lead:
+            sport0 = str(out[0].get("sport") or "").strip() or "?"
+            print(f"  [season leaders] {sport0}: tagged {n_lead} row(s)", flush=True)
     return out
 
 
 recs = recs  # diamond_2x_tickets import alias
+
+
+def _injury_out(r: dict) -> bool:
+    """True when board marks the player Out (do not list or ticket)."""
+    from utils.injury_gate import is_injury_out
+
+    return is_injury_out(r)
 
 
 def _clears_list_gate(r: dict) -> bool:
@@ -1535,10 +1638,13 @@ def _clears_list_gate(r: dict) -> bool:
     gates (Shots L5=5+L10; SOT L5>=4+Off; Saves L5>=4+own D). Other soccer props
     stay off. CFB drops Goblin OVER rush_att / kick_pts; other CFB rows stay
     on L5>=4 (D badge-only).
+    ESPN Out players are dropped from the list (not just flagged).
     """
     pt = r.get("pick_type")
     side = r.get("side") or ""
     if pt == "Demon":
+        return False
+    if _injury_out(r):
         return False
     sport_u = str(r.get("sport") or "").strip().upper()
     # Yes/no specials + multi-player combos stay off the O/U 5/5 list.
@@ -1600,6 +1706,8 @@ def bucket(rows: list[dict], sport: str) -> tuple[list[dict], list[dict], list[d
     def dedup(lst, over: bool):
         seen = set()
         out = []
+        # Keep standing sort (tier/badge/L10…). Pocket★ is a highlight tag only —
+        # unverified candidates must not float above a cleaner 10/5 with no tag.
         lst = sorted(lst, key=lambda x: sort_key_tier_then_badge(x, over=over))
         for r in lst:
             k = (r["player"], r["prop"], r["line"])
@@ -1666,30 +1774,24 @@ def _fmt(r: dict, side: str) -> str:
             roster_s = "  roster_changed"
         if mates and mates not in roster_s:
             roster_s += f"  new:{mates}"
-    zero_s = ""
-    if r.get("l5_zero_or_dnp"):
-        bits = []
-        if r.get("l5_has_zero"):
-            bits.append("zero")
-        skipped = r.get("l5_skipped_dnp") or 0
-        try:
-            skipped_n = int(skipped)
-        except (TypeError, ValueError):
-            skipped_n = 0
-        if skipped_n > 0:
-            bits.append(f"dnp×{skipped_n}")
-        zero_s = f"  L5_zero_or_dnp({'+'.join(bits) or 'flag'})"
-    role_s = ""
-    rf = str(r.get("role_fit") or "").strip().lower()
-    if rf:
-        pri = str(r.get("primary_stats") or "").strip()
-        role_s = f"  role={rf}"
-        if pri:
-            role_s += f"({pri})"
+    # Console: ★ladder only. Plain POCKET/POCKET+ stay in xlsx NBA_pocket.
+    pocket = format_nba_pocket_highlight(r)
+    pocket_s = f"  ★{pocket}" if pocket else ""
+    # Season vs L5 minutes when they disagree (role / minutes_down context).
+    mt_s = str(r.get("minutes_tier") or "").strip().upper()
+    mt_l5 = str(r.get("minutes_tier_l5") or "").strip().upper()
+    min_note = ""
+    if pocket and mt_s and mt_l5 and mt_s != mt_l5:
+        min_note = f"  minL5={mt_l5}/szn={mt_s}"
+        flag = str(r.get("minutes_flag") or "").strip()
+        if flag and flag.lower() not in {"nan", "none"}:
+            min_note += f"({flag})"
+    lead = str(r.get("season_leader_tag") or "").strip()
+    lead_s = f"  {lead}" if lead else ""
     return (
         f"  {tag:12} {r['player']:24} {r['prop']:24} {prefix}{line}  "
         f"L5 {l5}  L5avg {l5a_s}  L10avg {l10a_s}  szn {avg_s}  cov {cov_s}  "
-        f"{d_s:12}{miss_s}{note_s}{pol_s}{l8_s}{roster_s}{zero_s}{role_s}  "
+        f"{d_s:12}{miss_s}{note_s}{pol_s}{l8_s}{roster_s}{pocket_s}{min_note}{lead_s}  "
         f"{r.get('matchup') or ''}"
     )
 
@@ -1714,6 +1816,18 @@ def _row_for_xlsx(r: dict, category: str) -> dict:
         "Promote_reason": r.get("prop_promote_reason") or "",
         "Badge": r.get("badge") or "",
         "Promo": r.get("promo") or r.get("badge") or "",
+        "Season_leader_flag": r.get("season_leader_flag") or "",
+        "Season_prop_rank": r.get("season_prop_rank"),
+        "Season_prop_pool": r.get("season_prop_pool"),
+        "Season_prop_avg": r.get("season_prop_avg"),
+        "Season_line_hit_rate": (
+            None
+            if r.get("season_line_hit_rate") is None
+            else round(100 * float(r["season_line_hit_rate"]), 1)
+        ),
+        "Season_line_n": r.get("season_line_n"),
+        "Season_consistent": bool(r.get("season_consistent")),
+        "Season_leader_tag": r.get("season_leader_tag") or "",
         "L10": r.get("l10"),
         "Season_HR": None if r.get("season_hr") is None else round(100 * r["season_hr"], 1),
         "Season_N": r.get("season_n") or 0,
@@ -1752,6 +1866,14 @@ def _row_for_xlsx(r: dict, category: str) -> dict:
         "Roster_changed": bool(r.get("roster_changed")),
         "Roster_note": r.get("roster_note") or "",
         "New_teammates": r.get("new_teammates") or "",
+        "NBA_pocket": r.get("nba_pocket_tag") or "",
+        "NBA_pocket_highlight": r.get("nba_pocket_highlight") or "",
+        "NBA_pocket_level": int(r.get("nba_pocket_level") or 0),
+        "NBA_pocket_cell": r.get("nba_pocket_cell") or "",
+        "Minutes_tier": r.get("minutes_tier") or "",  # season role Min Tier
+        "Minutes_tier_L5": r.get("minutes_tier_l5") or "",  # pocket gate
+        "Min_last5_avg": r.get("min_last5_avg"),
+        "Minutes_flag": r.get("minutes_flag") or r.get("Minutes Flag") or "",
     }
 
 
@@ -1862,6 +1984,19 @@ def print_sport(sport: str, std_o, std_u, gob, n_o=None, n_u=None, n_g=None) -> 
         f"Diamond {n_dia}  Platinum {n_plat}  "
         f"Gold {n_gold}  Silver {n_sil}  Bronze {n_brz}"
     )
+    if str(sport or "").upper() in NBA_SPORTS:
+        n_lad = sum(1 for r in listed if r.get("nba_pocket_ladder"))
+        tags = Counter(
+            str(r.get("nba_pocket_highlight") or "")
+            for r in listed
+            if r.get("nba_pocket_highlight")
+        )
+        bits = ", ".join(f"{t} x{n}" for t, n in tags.most_common(8))
+        print(
+            f"  NBA pocket★ladder highlights: {n_lad}"
+            + (f"  ({bits})" if bits else "")
+            + "  (plain POCKET kept in xlsx NBA_pocket)"
+        )
     empty = (
         "  (none that clear L5 4+ / NFLP playing-time gate)"
         if sport == "NFL"
@@ -1936,7 +2071,7 @@ def main() -> int:
             print(step8_empty_reason(root, date, sport, folder, fname))
             by_sport[sport] = []
             continue
-        all_rows.extend(recs(df))
+        all_rows.extend(recs(df, as_of=date))
         so, su, gob = bucket(all_rows, sport)
         print_sport(sport, so, su, gob)
         by_sport[sport] = sport_rows_for_xlsx(sport, so, su, gob, all_rows)
@@ -1950,7 +2085,7 @@ def main() -> int:
         )
         by_sport["NFL"] = []
     else:
-        all_rows.extend(recs(df_nfl))
+        all_rows.extend(recs(df_nfl, as_of=date))
         so, su, gob = bucket(all_rows, "NFL")
         print_sport("NFL", so, su, gob)
         by_sport["NFL"] = sport_rows_for_xlsx("NFL", so, su, gob, all_rows)
@@ -1969,7 +2104,7 @@ def main() -> int:
             "  [WARN] NHL: re-check SOG/Blocks lines vs PrizePicks card "
             "(shots log historically drifted); L5 alignment not auto-verified."
         )
-        all_rows.extend(recs(df_nhl))
+        all_rows.extend(recs(df_nhl, as_of=date))
         so, su, gob = bucket(all_rows, "NHL")
         print_sport("NHL", so, su, gob)
         by_sport["NHL"] = sport_rows_for_xlsx("NHL", so, su, gob, all_rows)
@@ -1983,7 +2118,7 @@ def main() -> int:
         )
         by_sport["CFB"] = []
     else:
-        all_rows.extend(recs(df_cfb))
+        all_rows.extend(recs(df_cfb, as_of=date))
         so, su, gob = bucket(all_rows, "CFB")
         print_sport("CFB", so, su, gob, n_o=20, n_u=20, n_g=20)
         by_sport["CFB"] = sport_rows_for_xlsx("CFB", so, su, gob, all_rows)
@@ -1997,7 +2132,7 @@ def main() -> int:
         )
         by_sport["CFB1H"] = []
     else:
-        all_rows.extend(recs(df_cfb1h))
+        all_rows.extend(recs(df_cfb1h, as_of=date))
         so, su, gob = bucket(all_rows, "CFB1H")
         print_sport("CFB1H", so, su, gob, n_o=20, n_u=20, n_g=20)
         by_sport["CFB1H"] = sport_rows_for_xlsx("CFB1H", so, su, gob, all_rows)
@@ -2011,7 +2146,7 @@ def main() -> int:
         )
         by_sport["GOLF"] = []
     else:
-        all_rows.extend(recs(df_golf))
+        all_rows.extend(recs(df_golf, as_of=date))
         so, su, gob = bucket(all_rows, "GOLF")
         print_sport("GOLF", so, su, gob)
         by_sport["GOLF"] = sport_rows_for_xlsx("GOLF", so, su, gob, all_rows)
@@ -2051,7 +2186,7 @@ def main() -> int:
             )
             by_sport[sport] = []
             continue
-        all_rows.extend(recs(df_x))
+        all_rows.extend(recs(df_x, as_of=date))
         so, su, gob = bucket(all_rows, sport)
         print_sport(sport, so, su, gob)
         by_sport[sport] = sport_rows_for_xlsx(sport, so, su, gob, all_rows)
@@ -2062,6 +2197,19 @@ def main() -> int:
         xlsx_path = (root / xlsx_path).resolve()
     write_best_props_xlsx(xlsx_path, by_sport)
     print(f"\nExcel -> {xlsx_path}")
+    # Observe-only forward book for NBA pocket★ladder (not placed).
+    pocket_rows = [
+        r
+        for r in all_rows
+        if str(r.get("sport") or "").upper() in NBA_SPORTS and r.get("nba_pocket_ladder")
+    ]
+    if pocket_rows:
+        meta = record_nba_pocket_ladder_legs(pocket_rows, date=date)
+        cells = ", ".join(f"{k} x{v}" for k, v in sorted((meta.get("by_cell") or {}).items()))
+        print(
+            f"NBA pocket★ladder track: logged {meta.get('n', 0)} legs "
+            f"({cells}) -> {meta.get('path')}  [observe-only, ungraded]"
+        )
     return 0
 
 

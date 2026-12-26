@@ -1,0 +1,1679 @@
+{
+  "pulled_at": "2026-10-31T23:01:10Z",
+  "slate": "2026-10-31",
+  "rule": "Do NOT treat post-patch board-vs-log as a pass (circular). PRE-PATCH counts below are the real mismatch audit. Independent check = log L5 vs PrizePicks card last-5 (screenshots).",
+  "historical_pre_work": {
+    "TENNIS_early_aces_df_only": {
+      "source": "data/reports/wo_all_sports_readiness_2026-10-31.md",
+      "n_compared": 5,
+      "n_mismatch": 4,
+      "mismatch_rate": 0.8,
+      "note": "Only Aces/Double Faults were mapped; 4/5 failed before games_won existed in the log"
+    },
+    "NFL_before_espn_db_refresh": {
+      "source": "wo_all_sports_readiness_2026-10-31.md",
+      "n_compared": 3,
+      "n_mismatch": 3,
+      "mismatch_rate": 1.0,
+      "note": "Game log stuck at 2026-09-18 CSV"
+    },
+    "GOLF_before_patch": {
+      "source": "wo_all_sports_readiness_2026-10-31.md",
+      "n_compared": 31,
+      "n_mismatch": 24,
+      "mismatch_rate": 0.7741935483870968
+    },
+    "SOCCER_before_sh_map": {
+      "source": "readiness + mid-session audit",
+      "n_compared": 0,
+      "n_mismatch": 0,
+      "note": "0 comparable until ESPN sh\u2192shots mapped; then PRE-PATCH board audit below"
+    }
+  },
+  "pre_patch_board_vs_log": {
+    "NHL": {
+      "sport": "NHL",
+      "audit_kind": "PRE_PATCH_board_vs_game_log",
+      "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\nhl\\step8_nhl_pre_log_l5_2026-10-31.xlsx",
+      "ok": false,
+      "n_compared": 147,
+      "n_mismatch": 100,
+      "n_skip": 34,
+      "mismatch_rate": 0.6802721088435374,
+      "sample_mismatches": [
+        {
+          "player": "Jacob Trouba",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 3,
+          "log_l5": 5,
+          "log_values": [
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "player": "Filip Hronek",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 4,
+          "log_l5": 3,
+          "log_values": [
+            0.0,
+            0.0,
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        {
+          "player": "Ridly Greig",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 4,
+          "log_l5": 3,
+          "log_values": [
+            1.0,
+            2.0,
+            2.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "player": "Jake Sanderson",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 2.5,
+          "board_l5": 5,
+          "log_l5": 3,
+          "log_values": [
+            4.0,
+            2.0,
+            2.0,
+            4.0,
+            1.0
+          ]
+        },
+        {
+          "player": "Martin Necas",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 2.5,
+          "board_l5": 5,
+          "log_l5": 3,
+          "log_values": [
+            2.0,
+            3.0,
+            1.0,
+            0.0,
+            4.0
+          ]
+        },
+        {
+          "player": "Anton Frondell",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 3,
+          "log_l5": 4,
+          "log_values": [
+            1.0,
+            1.0,
+            2.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "player": "Easton Cowan",
+          "prop": "points",
+          "side": "OVER",
+          "line": 0.5,
+          "board_l5": 4,
+          "log_l5": 5,
+          "log_values": [
+            3.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "player": "Emil Heineman",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 3,
+          "log_l5": 2,
+          "log_values": [
+            0.0,
+            6.0,
+            0.0,
+            4.0,
+            2.0
+          ]
+        },
+        {
+          "player": "Brandt Clarke",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 2,
+          "log_l5": 4,
+          "log_values": [
+            2.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "player": "Alex Laferriere",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 2.5,
+          "board_l5": 4,
+          "log_l5": 3,
+          "log_values": [
+            2.0,
+            0.0,
+            2.0,
+            5.0,
+            7.0
+          ]
+        },
+        {
+          "player": "Adam Fantilli",
+          "prop": "hits",
+          "side": "UNDER",
+          "line": 2.5,
+          "board_l5": 4,
+          "log_l5": 2,
+          "log_values": [
+            0.0,
+            2.0,
+            3.0,
+            3.0,
+            5.0
+          ]
+        },
+        {
+          "player": "Valeri Nichushkin",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 3,
+          "log_l5": 4,
+          "log_values": [
+            1.0,
+            0.0,
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "player": "Nazem Kadri",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 2.5,
+          "board_l5": 2,
+          "log_l5": 4,
+          "log_values": [
+            1.0,
+            2.0,
+            1.0,
+            3.0,
+            2.0
+          ]
+        },
+        {
+          "player": "Anthony Cirelli",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 1.5,
+          "board_l5": 4,
+          "log_l5": 3,
+          "log_values": [
+            1.0,
+            2.0,
+            1.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "player": "David Pastrnak",
+          "prop": "shots_on_goal",
+          "side": "UNDER",
+          "line": 3.5,
+          "board_l5": 1,
+          "log_l5": 4,
+          "log_values": [
+            0.0,
+            3.0,
+            5.0,
+            1.0,
+            3.0
+          ]
+        }
+      ],
+      "note": "PRE-PATCH L5 mismatch 100/147 (68.0%) \u2014 this is the real check"
+    },
+    "NFL": {
+      "sport": "NFL",
+      "audit_kind": "PRE_PATCH_board_vs_game_log",
+      "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\nfl\\step8_nfl_pre_log_l5_2026-10-31.xlsx",
+      "ok": false,
+      "n_compared": 4,
+      "n_mismatch": 1,
+      "n_skip": 595,
+      "mismatch_rate": 0.25,
+      "sample_mismatches": [
+        {
+          "player": "Tucker Kraft",
+          "prop": "receptions",
+          "side": "OVER",
+          "line": 4.5,
+          "board_l5": 3,
+          "log_l5": 4,
+          "log_values": [
+            6.0,
+            5.0,
+            5.0,
+            4.0,
+            6.0
+          ]
+        }
+      ],
+      "note": "PRE-PATCH L5 mismatch 1/4 (25.0%) \u2014 this is the real check"
+    },
+    "TENNIS": {
+      "sport": "TENNIS",
+      "audit_kind": "PRE_PATCH_board_vs_game_log",
+      "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\tennis\\step8_tennis_pre_log_l5_2026-10-31.xlsx",
+      "ok": false,
+      "n_compared": 296,
+      "n_mismatch": 233,
+      "n_skip": 109,
+      "mismatch_rate": 0.7871621621621622,
+      "sample_mismatches": [
+        {
+          "player": "Storm Hunter",
+          "prop": "total games won",
+          "side": "OVER",
+          "line": 6.5,
+          "board_l5": 1,
+          "log_l5": 0,
+          "log_values": [
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "player": "Toby Samuel",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 39.5,
+          "board_l5": 1,
+          "log_l5": 0,
+          "log_values": [
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0
+          ]
+        },
+        {
+          "player": "Toby Samuel",
+          "prop": "total games won",
+          "side": "OVER",
+          "line": 20.5,
+          "board_l5": 1,
+          "log_l5": 0,
+          "log_values": [
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0
+          ]
+        },
+        {
+          "player": "Rei Sakamoto",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 39.5,
+          "board_l5": 1,
+          "log_l5": 0,
+          "log_values": [
+            18.0,
+            18.0,
+            18.0,
+            18.0,
+            18.0
+          ]
+        },
+        {
+          "player": "Rei Sakamoto",
+          "prop": "total games won",
+          "side": "OVER",
+          "line": 20.5,
+          "board_l5": 1,
+          "log_l5": 0,
+          "log_values": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ]
+        },
+        {
+          "player": "Juncheng Shang",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 38.5,
+          "board_l5": 5,
+          "log_l5": 1,
+          "log_values": [
+            20.0,
+            39.0,
+            30.0,
+            18.0,
+            16.0
+          ]
+        },
+        {
+          "player": "Juncheng Shang",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 38.5,
+          "board_l5": 5,
+          "log_l5": 1,
+          "log_values": [
+            20.0,
+            39.0,
+            30.0,
+            18.0,
+            16.0
+          ]
+        },
+        {
+          "player": "Dalibor Svrcina",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 38.5,
+          "board_l5": 2,
+          "log_l5": 0,
+          "log_values": [
+            17.0,
+            17.0,
+            17.0,
+            17.0,
+            17.0
+          ]
+        },
+        {
+          "player": "Xiyu Wang",
+          "prop": "total games won",
+          "side": "OVER",
+          "line": 6.5,
+          "board_l5": 5,
+          "log_l5": 4,
+          "log_values": [
+            12.0,
+            5.0,
+            12.0,
+            13.0,
+            9.0
+          ]
+        },
+        {
+          "player": "Yibing Wu",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 39.0,
+          "board_l5": 5,
+          "log_l5": 0,
+          "log_values": [
+            20.0,
+            21.0,
+            21.0,
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "player": "Dino Prizmic",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 37.5,
+          "board_l5": 4,
+          "log_l5": 0,
+          "log_values": [
+            29.0,
+            29.0,
+            29.0,
+            29.0,
+            29.0
+          ]
+        },
+        {
+          "player": "Tommy Paul",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 33.5,
+          "board_l5": 5,
+          "log_l5": 0,
+          "log_values": [
+            23.0,
+            23.0,
+            23.0,
+            23.0,
+            23.0
+          ]
+        },
+        {
+          "player": "Terence Atmane",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 39.5,
+          "board_l5": 4,
+          "log_l5": 0,
+          "log_values": [
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0
+          ]
+        },
+        {
+          "player": "Alexander Bublik",
+          "prop": "total games",
+          "side": "OVER",
+          "line": 38.5,
+          "board_l5": 2,
+          "log_l5": 0,
+          "log_values": [
+            36.0,
+            36.0,
+            36.0,
+            36.0,
+            36.0
+          ]
+        },
+        {
+          "player": "Alexander Bublik",
+          "prop": "total games won",
+          "side": "OVER",
+          "line": 20.5,
+          "board_l5": 2,
+          "log_l5": 0,
+          "log_values": [
+            18.0,
+            18.0,
+            18.0,
+            18.0,
+            18.0
+          ]
+        }
+      ],
+      "note": "PRE-PATCH L5 mismatch 233/296 (78.7%) \u2014 this is the real check"
+    },
+    "SOCCER": {
+      "sport": "SOCCER",
+      "audit_kind": "PRE_PATCH_board_vs_game_log",
+      "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\soccer\\step8_soccer_pre_log_l5_2026-10-31.xlsx",
+      "ok": false,
+      "n_compared": 30,
+      "n_mismatch": 23,
+      "n_skip": 107,
+      "mismatch_rate": 0.7666666666666667,
+      "sample_mismatches": [
+        {
+          "player": "\u00d3scar Jim\u00e9nez",
+          "prop": "goalie saves",
+          "side": "OVER",
+          "line": 3.0,
+          "board_l5": 2,
+          "log_l5": 1,
+          "log_values": [
+            5.0,
+            1.0,
+            1.0,
+            1.0,
+            3.0
+          ]
+        },
+        {
+          "player": "Orlando Mosquera",
+          "prop": "goalie saves",
+          "side": "OVER",
+          "line": 2.5,
+          "board_l5": 3,
+          "log_l5": 4,
+          "log_values": [
+            3.0,
+            1.0,
+            3.0,
+            5.0,
+            5.0
+          ]
+        },
+        {
+          "player": "Cristiano Ronaldo",
+          "prop": "shots",
+          "side": "UNDER",
+          "line": 5.0,
+          "board_l5": 5,
+          "log_l5": 3,
+          "log_values": [
+            2.0,
+            0.0,
+            6.0,
+            3.0,
+            6.0
+          ]
+        },
+        {
+          "player": "Alex Freeman",
+          "prop": "shots",
+          "side": "OVER",
+          "line": 0.5,
+          "board_l5": 3,
+          "log_l5": 2,
+          "log_values": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "player": "Berke \u00d6zer",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.5,
+          "board_l5": 5,
+          "log_l5": 4,
+          "log_values": [
+            3.0,
+            2.0,
+            1.0,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "player": "Jo\u00e3o F\u00e9lix",
+          "prop": "shots on target",
+          "side": "OVER",
+          "line": 1.5,
+          "board_l5": 3,
+          "log_l5": 1,
+          "log_values": [
+            1.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "player": "Luis Jim\u00e9nez",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.5,
+          "board_l5": 4,
+          "log_l5": 2,
+          "log_values": [
+            5.0,
+            5.0,
+            3.0,
+            4.0,
+            3.0
+          ]
+        },
+        {
+          "player": "Nicol\u00e1s Ib\u00e1\u00f1ez",
+          "prop": "shots",
+          "side": "UNDER",
+          "line": 3.5,
+          "board_l5": 4,
+          "log_l5": 5,
+          "log_values": [
+            2.0,
+            3.0,
+            3.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "player": "Manuel Neuer",
+          "prop": "goalie saves",
+          "side": "OVER",
+          "line": 2.0,
+          "board_l5": 2,
+          "log_l5": 3,
+          "log_values": [
+            3.0,
+            1.0,
+            2.0,
+            3.0,
+            3.0
+          ]
+        },
+        {
+          "player": "Julen Agirrezabala",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.0,
+          "board_l5": 4,
+          "log_l5": 2,
+          "log_values": [
+            3.0,
+            4.0,
+            0.0,
+            5.0,
+            0.0
+          ]
+        },
+        {
+          "player": "\u00d3scar Garc\u00eda",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.0,
+          "board_l5": 3,
+          "log_l5": 1,
+          "log_values": [
+            2.0,
+            3.0,
+            5.0,
+            6.0,
+            4.0
+          ]
+        },
+        {
+          "player": "Mat\u00edas Dituro",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.0,
+          "board_l5": 3,
+          "log_l5": 2,
+          "log_values": [
+            2.0,
+            4.0,
+            0.0,
+            6.0,
+            4.0
+          ]
+        },
+        {
+          "player": "Donovan L\u00e9on",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.0,
+          "board_l5": 2,
+          "log_l5": 4,
+          "log_values": [
+            4.0,
+            0.0,
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "player": "Kevin Mier",
+          "prop": "goalie saves",
+          "side": "UNDER",
+          "line": 3.0,
+          "board_l5": 3,
+          "log_l5": 2,
+          "log_values": [
+            3.0,
+            1.0,
+            7.0,
+            4.0,
+            2.0
+          ]
+        },
+        {
+          "player": "Olivier Giroud",
+          "prop": "shots on target",
+          "side": "UNDER",
+          "line": 0.5,
+          "board_l5": 3,
+          "log_l5": 2,
+          "log_values": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            2.0
+          ]
+        }
+      ],
+      "note": "PRE-PATCH L5 mismatch 23/30 (76.7%) \u2014 this is the real check"
+    },
+    "GOLF": {
+      "sport": "GOLF",
+      "audit_kind": "PRE_PATCH_board_vs_game_log",
+      "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\golf\\step8_golf_pre_log_l5_2026-10-31.xlsx",
+      "ok": false,
+      "n_compared": 30,
+      "n_mismatch": 24,
+      "n_skip": 71,
+      "mismatch_rate": 0.8,
+      "sample_mismatches": [
+        {
+          "player": "Corey Conners",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.0,
+          "board_l5": 2,
+          "log_l5": 1,
+          "log_values": [
+            70.0,
+            70.0,
+            69.0,
+            69.0,
+            64.0
+          ]
+        },
+        {
+          "player": "Brian Campbell",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 69.0,
+          "board_l5": 4,
+          "log_l5": 2,
+          "log_values": [
+            68.0,
+            70.0,
+            72.0,
+            70.0,
+            68.0
+          ]
+        },
+        {
+          "player": "Christiaan Bezuidenhout",
+          "prop": "strokes",
+          "side": "OVER",
+          "line": 68.0,
+          "board_l5": 3,
+          "log_l5": 1,
+          "log_values": [
+            68.0,
+            68.0,
+            68.0,
+            70.0,
+            68.0
+          ]
+        },
+        {
+          "player": "Tom Kim",
+          "prop": "strokes",
+          "side": "OVER",
+          "line": 67.5,
+          "board_l5": 3,
+          "log_l5": 4,
+          "log_values": [
+            68.0,
+            67.0,
+            68.0,
+            68.0,
+            68.0
+          ]
+        },
+        {
+          "player": "Chandler Phillips",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.5,
+          "board_l5": 2,
+          "log_l5": 0,
+          "log_values": [
+            70.0,
+            70.0,
+            71.0,
+            71.0,
+            69.0
+          ]
+        },
+        {
+          "player": "Trace Crowe",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.5,
+          "board_l5": 4,
+          "log_l5": 5,
+          "log_values": [
+            67.0,
+            66.0,
+            65.0,
+            64.0,
+            66.0
+          ]
+        },
+        {
+          "player": "Keita Nakajima",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.0,
+          "board_l5": 1,
+          "log_l5": 0,
+          "log_values": [
+            71.0,
+            69.0,
+            74.0,
+            69.0,
+            68.0
+          ]
+        },
+        {
+          "player": "Brice Garnett",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 69.0,
+          "board_l5": 4,
+          "log_l5": 1,
+          "log_values": [
+            73.0,
+            69.0,
+            65.0,
+            69.0,
+            69.0
+          ]
+        },
+        {
+          "player": "Max Homa",
+          "prop": "strokes",
+          "side": "OVER",
+          "line": 68.5,
+          "board_l5": 3,
+          "log_l5": 2,
+          "log_values": [
+            68.0,
+            65.0,
+            68.0,
+            70.0,
+            70.0
+          ]
+        },
+        {
+          "player": "Steven Fisk",
+          "prop": "strokes",
+          "side": "OVER",
+          "line": 68.5,
+          "board_l5": 2,
+          "log_l5": 3,
+          "log_values": [
+            67.0,
+            74.0,
+            76.0,
+            70.0,
+            67.0
+          ]
+        },
+        {
+          "player": "Zecheng Dou",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.5,
+          "board_l5": 3,
+          "log_l5": 2,
+          "log_values": [
+            65.0,
+            69.0,
+            65.0,
+            70.0,
+            73.0
+          ]
+        },
+        {
+          "player": "Jeffrey Kang",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 69.0,
+          "board_l5": 4,
+          "log_l5": 1,
+          "log_values": [
+            69.0,
+            70.0,
+            71.0,
+            69.0,
+            68.0
+          ]
+        },
+        {
+          "player": "Luke Clanton",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.5,
+          "board_l5": 5,
+          "log_l5": 3,
+          "log_values": [
+            75.0,
+            67.0,
+            69.0,
+            65.0,
+            62.0
+          ]
+        },
+        {
+          "player": "Jackson Suber",
+          "prop": "strokes",
+          "side": "UNDER",
+          "line": 68.0,
+          "board_l5": 4,
+          "log_l5": 1,
+          "log_values": [
+            70.0,
+            72.0,
+            70.0,
+            67.0,
+            70.0
+          ]
+        },
+        {
+          "player": "Doug Ghim",
+          "prop": "strokes",
+          "side": "OVER",
+          "line": 67.5,
+          "board_l5": 3,
+          "log_l5": 4,
+          "log_values": [
+            69.0,
+            69.0,
+            68.0,
+            70.0,
+            67.0
+          ]
+        }
+      ],
+      "note": "PRE-PATCH L5 mismatch 24/30 (80.0%) \u2014 this is the real check"
+    }
+  },
+  "prizepicks_card_check_pending": {
+    "NHL": [
+      {
+        "sport": "NHL",
+        "player": "Jacob Trouba",
+        "team": "SJ",
+        "side": "UNDER",
+        "prop": "shots_on_goal",
+        "line": 1.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 9,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NHL",
+        "player": "Easton Cowan",
+        "team": "TOR",
+        "side": "OVER",
+        "prop": "points",
+        "line": 0.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 8,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NHL",
+        "player": "Jake DeBrusk",
+        "team": "VAN",
+        "side": "UNDER",
+        "prop": "shots_on_goal",
+        "line": 2.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 8,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NHL",
+        "player": "Kirill Marchenko",
+        "team": "TOR",
+        "side": "OVER",
+        "prop": "points",
+        "line": 0.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 8,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NHL",
+        "player": "Matthew Knies",
+        "team": "CBJ",
+        "side": "UNDER",
+        "prop": "points",
+        "line": 0.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 8,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NHL",
+        "player": "Quinton Byfield",
+        "team": "LA",
+        "side": "UNDER",
+        "prop": "points",
+        "line": 0.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 8,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NHL",
+        "player": "Anton Frondell",
+        "team": "CHI",
+        "side": "UNDER",
+        "prop": "shots_on_goal",
+        "line": 1.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 7,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NHL",
+        "player": "Brandt Clarke",
+        "team": "LA",
+        "side": "UNDER",
+        "prop": "shots_on_goal",
+        "line": 1.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 7,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NHL",
+        "player": "Connor McDavid",
+        "team": "EDM",
+        "side": "OVER",
+        "prop": "points",
+        "line": 1.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 7,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NHL",
+        "player": "Jean-Gabriel Pageau",
+        "team": "NYI",
+        "side": "OVER",
+        "prop": "faceoffs_won",
+        "line": 10.0,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 7,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      }
+    ],
+    "NFL": [
+      {
+        "sport": "NFL",
+        "player": "John Metchie III",
+        "team": "CAR",
+        "side": "OVER",
+        "prop": "receptions",
+        "line": 1.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 8,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NFL",
+        "player": "Elic Ayomanor",
+        "team": "TEN",
+        "side": "UNDER",
+        "prop": "receptions",
+        "line": 1.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 7,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NFL",
+        "player": "Jahmyr Gibbs",
+        "team": "DET",
+        "side": "OVER",
+        "prop": "receptions",
+        "line": 4.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 6,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NFL",
+        "player": "Matthew Golden",
+        "team": "GB",
+        "side": "OVER",
+        "prop": "receptions",
+        "line": 4.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 6,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NFL",
+        "player": "Tucker Kraft",
+        "team": "GB",
+        "side": "OVER",
+        "prop": "receptions",
+        "line": 4.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 5,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "NFL",
+        "player": "Carnell Tate",
+        "team": "TEN",
+        "side": "OVER",
+        "prop": "receptions",
+        "line": 4.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 4,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      }
+    ],
+    "TENNIS": [
+      {
+        "sport": "TENNIS",
+        "player": "Adam Walton",
+        "team": "ADAM WALTON",
+        "side": "UNDER",
+        "prop": "Total Games Won",
+        "line": 20.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 10,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "TENNIS",
+        "player": "Adolfo Daniel Vallejo",
+        "team": "ADOLFO DANIEL VALLEJO",
+        "side": "UNDER",
+        "prop": "Total Games Won",
+        "line": 19.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 10,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "TENNIS",
+        "player": "Adrian Mannarino",
+        "team": "ADRIAN MANNARINO",
+        "side": "UNDER",
+        "prop": "Total Games Won",
+        "line": 18.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 10,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "TENNIS",
+        "player": "Aleksandar Vukic",
+        "team": "ALEKSANDAR VUKIC",
+        "side": "UNDER",
+        "prop": "Total Games Won",
+        "line": 19.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 10,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "TENNIS",
+        "player": "Alex Molcan",
+        "team": "ALEX MOLCAN",
+        "side": "UNDER",
+        "prop": "Total Games Won",
+        "line": 18.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 10,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "TENNIS",
+        "player": "Alexander Blockx",
+        "team": "ALEXANDER BLOCKX",
+        "side": "UNDER",
+        "prop": "Total Games Won",
+        "line": 19.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 10,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "TENNIS",
+        "player": "Alexander Zverev",
+        "team": "ALEXANDER ZVEREV",
+        "side": "UNDER",
+        "prop": "Total Games Won",
+        "line": 19.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 10,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "TENNIS",
+        "player": "Alexandra Eala",
+        "team": "ALEXANDRA EALA",
+        "side": "OVER",
+        "prop": "Total Games",
+        "line": 20.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 10,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "TENNIS",
+        "player": "Alina Korneeva",
+        "team": "ALINA KORNEEVA",
+        "side": "UNDER",
+        "prop": "Total Games Won",
+        "line": 9.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 10,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "TENNIS",
+        "player": "Amanda Anisimova",
+        "team": "AMANDA ANISIMOVA",
+        "side": "OVER",
+        "prop": "Total Games",
+        "line": 19.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 10,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      }
+    ],
+    "SOCCER": [
+      {
+        "sport": "SOCCER",
+        "player": "Nicol\u00e1s Ib\u00e1\u00f1ez",
+        "team": "CRUZ AZUL",
+        "side": "UNDER",
+        "prop": "Shots",
+        "line": 3.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 8,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "SOCCER",
+        "player": "Carlos Romero",
+        "team": "VILLARREAL",
+        "side": "OVER",
+        "prop": "Shots",
+        "line": 0.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 8,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "SOCCER",
+        "player": "R\u00faben Neves",
+        "team": "HILAL",
+        "side": "UNDER",
+        "prop": "Shots",
+        "line": 1.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 4,
+        "log_n5": 5,
+        "log_n10": 7,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      }
+    ],
+    "GOLF": [
+      {
+        "sport": "GOLF",
+        "player": "Ben Griffin",
+        "team": "PGA",
+        "side": "OVER",
+        "prop": "Strokes",
+        "line": 67.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 10,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "GOLF",
+        "player": "Trace Crowe",
+        "team": "PGA",
+        "side": "UNDER",
+        "prop": "Strokes",
+        "line": 68.5,
+        "list_l5": "5/5",
+        "log_l5_hits": 5,
+        "log_l10_hits": 9,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "GOLF",
+        "player": "Tom Kim",
+        "team": "PGA",
+        "side": "OVER",
+        "prop": "Strokes",
+        "line": 67.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 8,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "GOLF",
+        "player": "Neal Shipley",
+        "team": "PGA",
+        "side": "UNDER",
+        "prop": "Strokes",
+        "line": 68.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 7,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "GOLF",
+        "player": "Hayden Springer",
+        "team": "PGA",
+        "side": "UNDER",
+        "prop": "Strokes",
+        "line": 68.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 5,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "GOLF",
+        "player": "Kihei Akina",
+        "team": "PGA",
+        "side": "UNDER",
+        "prop": "Strokes",
+        "line": 68.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 5,
+        "log_n5": 5,
+        "log_n10": 8,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      },
+      {
+        "sport": "GOLF",
+        "player": "Doug Ghim",
+        "team": "PGA",
+        "side": "OVER",
+        "prop": "Strokes",
+        "line": 67.5,
+        "list_l5": "4/5",
+        "log_l5_hits": 4,
+        "log_l10_hits": 4,
+        "log_n5": 5,
+        "log_n10": 10,
+        "prizepicks_card_l5": null,
+        "prizepicks_card_values": null,
+        "match_log_vs_pp": null,
+        "screenshot": null,
+        "notes": "Awaiting PrizePicks card screenshot / last-5 values"
+      }
+    ]
+  },
+  "tickets": {
+    "other_sports": "off until independent PP card check passes",
+    "nhl": "only unstarted legs; no pair if filter leaves <2"
+  }
+}

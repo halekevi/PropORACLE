@@ -1411,6 +1411,7 @@ def _tickets_filter_pills_html(attr_rows: list[dict], *, slate_date: str = "") -
 
     chunks: list[str] = [
         '<div class="ticket-filter-bar" role="toolbar" aria-label="Filter ticket groups">',
+        '<div class="ticket-filter-row ticket-filter-row-pills">',
         _pill("all", "ALL", active=True),
     ]
     for sp in sports_sorted:
@@ -1418,10 +1419,6 @@ def _tickets_filter_pills_html(attr_rows: list[dict], *, slate_date: str = "") -
     chunks.append(_pill("pp", "PP", title_attr=' title="Any leg priced from PrizePicks row"'))
     chunks.append(_pill("ud", "UD", title_attr=' title="Any leg from Underdog-only ladder row"'))
     chunks.append(_pill("dk", "DK", title_attr=' title="Any leg from DraftKings-only ladder row"'))
-    if has_power:
-        chunks.append(_pill("power", "POWER"))
-    if has_flex:
-        chunks.append(_pill("flex", "FLEX"))
     if has_yolo:
         chunks.append(
             _pill(
@@ -1434,15 +1431,6 @@ def _tickets_filter_pills_html(attr_rows: list[dict], *, slate_date: str = "") -
         chunks.append(_pill("goblin", "GOBLIN"))
     if has_demon:
         chunks.append(_pill("demon", "DEMON"))
-    if has_strong:
-        chunks.append(_pill("strong", "⚡ STRONG"))
-    chunks.append(
-        _pill(
-            "top-payout",
-            "🏆 TOP PAYOUT",
-            title_attr=' title="Highest payout × win probability (top 3 groups)"',
-        )
-    )
     chunks.append(
         '<label class="ticket-filter-sort-wrap" for="ticket-sort-select" title="Sort groups. Payout uses N-correct board rate, not 1st-place.">'
         '<span class="ticket-filter-sort-label">Sort</span>'
@@ -1463,9 +1451,32 @@ def _tickets_filter_pills_html(attr_rows: list[dict], *, slate_date: str = "") -
         '<button type="button" class="ticket-filter-bar-action active" id="show-skip-toggle" '
         'style="border-radius:999px;" aria-pressed="true">SHOW SKIP</button>'
     )
+    chunks.append("</div>")
+    chunks.append(
+        '<div class="ticket-filter-row ticket-filter-row-actions" '
+        'aria-label="Power, Flex, Strong, top payout, expand, and collapse">'
+    )
+    if has_power:
+        chunks.append(_pill("power", "POWER"))
+    if has_flex:
+        chunks.append(_pill("flex", "FLEX"))
+    if has_strong:
+        chunks.append(_pill("strong", "⚡ STRONG"))
+    chunks.append(
+        _pill(
+            "top-payout",
+            "🏆 TOP PAYOUT",
+            title_attr=' title="Highest payout × win probability (top 3 groups)"',
+        )
+    )
     chunks.append('<button type="button" class="ticket-filter-bar-action" id="expand-all" style="border-radius:999px;">EXPAND ALL</button>')
     chunks.append('<button type="button" class="ticket-filter-bar-action" id="collapse-all" style="border-radius:999px;">COLLAPSE ALL</button>')
-    chunks.append("</div>")
+    chunks.append(
+        '<button type="button" class="ticket-filter-bar-action" id="toggle-books" '
+        'style="border-radius:999px;" aria-pressed="false" '
+        'title="Show ML, edge, and best-book columns">SHOW BOOKS</button>'
+    )
+    chunks.append("</div></div>")
     return "".join(chunks)
 
 
@@ -1936,7 +1947,7 @@ def render_tickets_body_html(
     page_title = f"PropOracle Tickets — {date_str}"
 
     parts: list[str] = []
-    parts.append(f'<div class="tickets-built shell tickets-hide-skip" data-slate-date="{_h(date_declared or date_str)}">')
+    parts.append(f'<div class="tickets-built shell tickets-hide-skip tickets-hide-books" data-slate-date="{_h(date_declared or date_str)}">')
     parts.append(_TICKETS_BUILT_PAYOUT_CSS)
 
     # ── Hero ──────────────────────────────────────────────────────────────────
@@ -2285,12 +2296,12 @@ def render_tickets_body_html(
             <th>Dir</th>
             <th>Pick</th>
             <th>HR</th>
-            <th>ML</th>
-            <th>Edge</th>
+            <th class="leg-book-col">ML</th>
+            <th class="leg-book-col">Edge</th>
             <th>Vs Def</th>
-            <th>Best Book</th>
-            <th>Best Line</th>
-            <th>Edge vs PP</th>
+            <th class="leg-book-col">Best Book</th>
+            <th class="leg-book-col">Best Line</th>
+            <th class="leg-book-col">Edge vs PP</th>
           </tr>
         </thead>
         <tbody>''')
@@ -2756,6 +2767,15 @@ def render_tickets_body_html(
       var h = s.querySelector('.collapsible-header');
       if(h) h.setAttribute('aria-expanded', 'false');
     });
+  });
+  var booksBtn = document.getElementById('toggle-books');
+  if(booksBtn) booksBtn.addEventListener('click', function(ev){
+    ev.preventDefault();
+    var shellBooks = document.querySelector('.tickets-built.shell');
+    if(!shellBooks) return;
+    var hidden = shellBooks.classList.toggle('tickets-hide-books');
+    booksBtn.setAttribute('aria-pressed', hidden ? 'false' : 'true');
+    booksBtn.textContent = hidden ? 'SHOW BOOKS' : 'HIDE BOOKS';
   });
 
   (function(){

@@ -1,0 +1,12 @@
+{
+  "sport": "CBB",
+  "source": "H:\\PropORACLE\\Sports\\CBB\\data\\cache\\cbb_boxscore_cache.csv",
+  "unit": "game (minutes)",
+  "note": "Drop n<5 from daily lists; flag starter vs bench later",
+  "pulled_at": "2026-10-31T19:40:02Z",
+  "date_min": "2025-12-16",
+  "date_max": "2026-04-05",
+  "n_thin": 62741,
+  "output_parquet": "H:\\PropORACLE\\data\\game_logs\\cbb_player_games.parquet",
+  "n_rows": 128153
+}

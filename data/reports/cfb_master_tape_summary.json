@@ -1,0 +1,870 @@
+{
+  "track": "cfb_master_tape",
+  "n_rows": 21028,
+  "n_decided": 14670,
+  "slate_dates": [
+    "2026-08-28",
+    "2026-08-29",
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-05",
+    "2026-09-12",
+    "2026-09-18",
+    "2026-09-19",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-10-10",
+    "2026-10-14",
+    "2026-10-17",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-28"
+  ],
+  "flag_counts": {
+    "flag_actuals_stat_absent": 4931,
+    "flag_no_player_match": 4443,
+    "flag_zero_fill": 2137,
+    "flag_stamp_dupe": 2114,
+    "flag_two_player_combo": 157,
+    "flag_same_player_multi_stat": 1207,
+    "flag_fantasy": 0,
+    "flag_stat_attach_invalid": 0,
+    "flag_face_unverified": 0,
+    "flag_blank_prop": 0,
+    "selection_clean": 12317,
+    "prop_recovered_from_step8": 1310,
+    "source_step8_fallback": 5157
+  },
+  "quote_policy": "Cite ungated_selection_clean and gate cuts on that mask only. Do NOT cite all-decided for Pass Attempts / Longest* \u2014 those rates are zero-fill artifacts when the actuals file lacks the stat.",
+  "ungated_selection_clean": {
+    "Receiving Yards | Goblin OVER": {
+      "h": 2024,
+      "n": 2864,
+      "rate": 0.7067
+    },
+    "Rush Yards | Goblin OVER": {
+      "h": 1181,
+      "n": 1865,
+      "rate": 0.6332
+    },
+    "Pass Yards | Goblin OVER": {
+      "h": 656,
+      "n": 924,
+      "rate": 0.71
+    },
+    "Receiving Yards | Standard OVER": {
+      "h": 436,
+      "n": 789,
+      "rate": 0.5526
+    },
+    "Receptions | Goblin OVER": {
+      "h": 530,
+      "n": 742,
+      "rate": 0.7143
+    },
+    "Receiving Yards | Standard UNDER": {
+      "h": 304,
+      "n": 614,
+      "rate": 0.4951
+    },
+    "Rush Yards | Standard OVER": {
+      "h": 195,
+      "n": 430,
+      "rate": 0.4535
+    },
+    "Rush Yards | Standard UNDER": {
+      "h": 237,
+      "n": 404,
+      "rate": 0.5866
+    },
+    "Pass TDs | Goblin OVER": {
+      "h": 239,
+      "n": 329,
+      "rate": 0.7264
+    },
+    "Pass Yards | Standard UNDER": {
+      "h": 138,
+      "n": 290,
+      "rate": 0.4759
+    },
+    "Rush Attempts | Standard UNDER": {
+      "h": 151,
+      "n": 278,
+      "rate": 0.5432
+    },
+    "Rush Attempts | Goblin OVER": {
+      "h": 113,
+      "n": 213,
+      "rate": 0.5305
+    },
+    "Pass Completions | Standard UNDER": {
+      "h": 101,
+      "n": 211,
+      "rate": 0.4787
+    },
+    "Anytime TDs | Goblin OVER": {
+      "h": 114,
+      "n": 198,
+      "rate": 0.5758
+    },
+    "Receptions | Standard UNDER": {
+      "h": 94,
+      "n": 187,
+      "rate": 0.5027
+    },
+    "Receptions | Standard OVER": {
+      "h": 91,
+      "n": 179,
+      "rate": 0.5084
+    },
+    "Pass Yards | Standard OVER": {
+      "h": 83,
+      "n": 155,
+      "rate": 0.5355
+    },
+    "Pass Completions | Goblin OVER": {
+      "h": 81,
+      "n": 137,
+      "rate": 0.5912
+    },
+    "Kicking Points | Standard OVER": {
+      "h": 62,
+      "n": 125,
+      "rate": 0.496
+    },
+    "Rush TDs | Goblin OVER": {
+      "h": 63,
+      "n": 121,
+      "rate": 0.5207
+    },
+    "Longest Rush | Standard UNDER": {
+      "h": 59,
+      "n": 118,
+      "rate": 0.5
+    },
+    "FG Made | Goblin OVER": {
+      "h": 58,
+      "n": 90,
+      "rate": 0.6444
+    },
+    "Player Touchdowns | Goblin OVER": {
+      "h": 43,
+      "n": 90,
+      "rate": 0.4778
+    },
+    "Kicking Points | Standard UNDER": {
+      "h": 38,
+      "n": 80,
+      "rate": 0.475
+    },
+    "INT | Goblin OVER": {
+      "h": 44,
+      "n": 77,
+      "rate": 0.5714
+    },
+    "Pass+Rush Yds | Goblin OVER": {
+      "h": 45,
+      "n": 72,
+      "rate": 0.625
+    },
+    "PAT Made | Standard UNDER": {
+      "h": 31,
+      "n": 63,
+      "rate": 0.4921
+    },
+    "Pass+Rush Yds | Standard UNDER": {
+      "h": 34,
+      "n": 59,
+      "rate": 0.5763
+    },
+    "Longest Rush | Standard OVER": {
+      "h": 27,
+      "n": 57,
+      "rate": 0.4737
+    },
+    "Pass Attempts | Goblin OVER": {
+      "h": 30,
+      "n": 55,
+      "rate": 0.5455
+    },
+    "PAT Made | Goblin OVER": {
+      "h": 30,
+      "n": 50,
+      "rate": 0.6
+    },
+    "Rush+Rec Yds | Standard UNDER": {
+      "h": 33,
+      "n": 50,
+      "rate": 0.66
+    },
+    "Pass TDs | Standard OVER": {
+      "h": 23,
+      "n": 42,
+      "rate": 0.5476
+    },
+    "Rush Attempts | Standard OVER": {
+      "h": 23,
+      "n": 39,
+      "rate": 0.5897
+    },
+    "Pass Attempts | Standard UNDER": {
+      "h": 18,
+      "n": 37,
+      "rate": 0.4865
+    },
+    "Pass Completions | Standard OVER": {
+      "h": 19,
+      "n": 30,
+      "rate": 0.6333
+    },
+    "INT | Standard OVER": {
+      "h": 15,
+      "n": 27,
+      "rate": 0.5556
+    },
+    "INT | Standard UNDER": {
+      "h": 13,
+      "n": 26,
+      "rate": 0.5
+    },
+    "Kicking Points | Goblin OVER": {
+      "h": 16,
+      "n": 25,
+      "rate": 0.64
+    },
+    "Rec TDs | Goblin OVER": {
+      "h": 17,
+      "n": 25,
+      "rate": 0.68
+    },
+    "Pass TDs | Standard UNDER": {
+      "h": 11,
+      "n": 24,
+      "rate": 0.4583
+    },
+    "Rush+Rec Yds | Standard OVER": {
+      "h": 8,
+      "n": 17,
+      "rate": 0.4706
+    },
+    "Pass Attempts | Standard OVER": {
+      "h": 7,
+      "n": 14,
+      "rate": 0.5
+    },
+    "Pass+Rush Yds | Standard OVER": {
+      "h": 7,
+      "n": 11,
+      "rate": 0.6364
+    },
+    "PAT Made | Standard OVER": {
+      "h": 6,
+      "n": 9,
+      "rate": 0.6667
+    },
+    "Anytime TDs | Standard UNDER": {
+      "h": 3,
+      "n": 8,
+      "rate": 0.375
+    },
+    "Rush+Rec Yds | Goblin OVER": {
+      "h": 6,
+      "n": 8,
+      "rate": 0.75
+    },
+    "FG Made | Standard UNDER": {
+      "h": 0,
+      "n": 5,
+      "rate": 0.0
+    },
+    "Player Touchdowns | Standard UNDER": {
+      "h": 2,
+      "n": 5,
+      "rate": 0.4
+    },
+    "Player Touchdowns | Standard OVER": {
+      "h": 3,
+      "n": 4,
+      "rate": 0.75
+    },
+    "Rush TDs | Standard UNDER": {
+      "h": 1,
+      "n": 2,
+      "rate": 0.5
+    },
+    "Longest Rush | Goblin OVER": {
+      "h": 0,
+      "n": 1,
+      "rate": 0.0
+    }
+  },
+  "l5eq5_selection_clean": {
+    "Receiving Yards | Goblin OVER": {
+      "h": 257,
+      "n": 335,
+      "rate": 0.7672
+    },
+    "Rush Yards | Goblin OVER": {
+      "h": 168,
+      "n": 216,
+      "rate": 0.7778
+    },
+    "Pass Yards | Goblin OVER": {
+      "h": 70,
+      "n": 89,
+      "rate": 0.7865
+    },
+    "Receptions | Goblin OVER": {
+      "h": 47,
+      "n": 58,
+      "rate": 0.8103
+    },
+    "Pass TDs | Goblin OVER": {
+      "h": 28,
+      "n": 37,
+      "rate": 0.7568
+    },
+    "Pass Yards | Standard UNDER": {
+      "h": 18,
+      "n": 23,
+      "rate": 0.7826
+    },
+    "Receiving Yards | Standard UNDER": {
+      "h": 14,
+      "n": 23,
+      "rate": 0.6087
+    },
+    "Rush Yards | Standard UNDER": {
+      "h": 13,
+      "n": 23,
+      "rate": 0.5652
+    },
+    "Receiving Yards | Standard OVER": {
+      "h": 11,
+      "n": 22,
+      "rate": 0.5
+    },
+    "Rush TDs | Goblin OVER": {
+      "h": 6,
+      "n": 9,
+      "rate": 0.6667
+    },
+    "Rush Yards | Standard OVER": {
+      "h": 5,
+      "n": 8,
+      "rate": 0.625
+    },
+    "Player Touchdowns | Goblin OVER": {
+      "h": 5,
+      "n": 7,
+      "rate": 0.7143
+    },
+    "Receptions | Standard UNDER": {
+      "h": 4,
+      "n": 7,
+      "rate": 0.5714
+    },
+    "Kicking Points | Standard OVER": {
+      "h": 1,
+      "n": 6,
+      "rate": 0.1667
+    },
+    "Rush Attempts | Standard UNDER": {
+      "h": 2,
+      "n": 6,
+      "rate": 0.3333
+    },
+    "Longest Rush | Standard OVER": {
+      "h": 3,
+      "n": 5,
+      "rate": 0.6
+    },
+    "Longest Rush | Standard UNDER": {
+      "h": 3,
+      "n": 5,
+      "rate": 0.6
+    },
+    "Pass Completions | Goblin OVER": {
+      "h": 3,
+      "n": 5,
+      "rate": 0.6
+    },
+    "Pass+Rush Yds | Goblin OVER": {
+      "h": 4,
+      "n": 5,
+      "rate": 0.8
+    },
+    "Pass+Rush Yds | Standard UNDER": {
+      "h": 4,
+      "n": 5,
+      "rate": 0.8
+    },
+    "INT | Standard UNDER": {
+      "h": 2,
+      "n": 4,
+      "rate": 0.5
+    },
+    "Pass Completions | Standard UNDER": {
+      "h": 1,
+      "n": 4,
+      "rate": 0.25
+    },
+    "Pass TDs | Standard OVER": {
+      "h": 3,
+      "n": 4,
+      "rate": 0.75
+    },
+    "Rush+Rec Yds | Standard UNDER": {
+      "h": 3,
+      "n": 4,
+      "rate": 0.75
+    },
+    "FG Made | Goblin OVER": {
+      "h": 2,
+      "n": 3,
+      "rate": 0.6667
+    },
+    "Pass Yards | Standard OVER": {
+      "h": 1,
+      "n": 3,
+      "rate": 0.3333
+    },
+    "Receptions | Standard OVER": {
+      "h": 2,
+      "n": 3,
+      "rate": 0.6667
+    },
+    "Rush Attempts | Standard OVER": {
+      "h": 2,
+      "n": 3,
+      "rate": 0.6667
+    },
+    "Kicking Points | Goblin OVER": {
+      "h": 0,
+      "n": 2,
+      "rate": 0.0
+    },
+    "Pass Attempts | Goblin OVER": {
+      "h": 0,
+      "n": 2,
+      "rate": 0.0
+    },
+    "Pass+Rush Yds | Standard OVER": {
+      "h": 2,
+      "n": 2,
+      "rate": 1.0
+    },
+    "Rush Attempts | Goblin OVER": {
+      "h": 2,
+      "n": 2,
+      "rate": 1.0
+    },
+    "Rush+Rec Yds | Standard OVER": {
+      "h": 0,
+      "n": 2,
+      "rate": 0.0
+    },
+    "Kicking Points | Standard UNDER": {
+      "h": 0,
+      "n": 1,
+      "rate": 0.0
+    },
+    "PAT Made | Standard UNDER": {
+      "h": 1,
+      "n": 1,
+      "rate": 1.0
+    },
+    "Pass Attempts | Standard OVER": {
+      "h": 0,
+      "n": 1,
+      "rate": 0.0
+    },
+    "Pass Attempts | Standard UNDER": {
+      "h": 1,
+      "n": 1,
+      "rate": 1.0
+    },
+    "Pass Completions | Standard OVER": {
+      "h": 1,
+      "n": 1,
+      "rate": 1.0
+    },
+    "Rush TDs | Standard UNDER": {
+      "h": 1,
+      "n": 1,
+      "rate": 1.0
+    },
+    "Rush+Rec Yds | Goblin OVER": {
+      "h": 1,
+      "n": 1,
+      "rate": 1.0
+    }
+  },
+  "gate_stack_selection_clean": {
+    "Receiving Yards | Goblin OVER": {
+      "h": 71,
+      "n": 95,
+      "rate": 0.7474
+    },
+    "Pass Yards | Goblin OVER": {
+      "h": 69,
+      "n": 88,
+      "rate": 0.7841
+    },
+    "Rush Yards | Goblin OVER": {
+      "h": 39,
+      "n": 46,
+      "rate": 0.8478
+    },
+    "Pass TDs | Goblin OVER": {
+      "h": 8,
+      "n": 10,
+      "rate": 0.8
+    },
+    "Receiving Yards | Standard OVER": {
+      "h": 3,
+      "n": 8,
+      "rate": 0.375
+    },
+    "Pass+Rush Yds | Goblin OVER": {
+      "h": 4,
+      "n": 4,
+      "rate": 1.0
+    },
+    "Player Touchdowns | Goblin OVER": {
+      "h": 2,
+      "n": 4,
+      "rate": 0.5
+    },
+    "Rush TDs | Goblin OVER": {
+      "h": 2,
+      "n": 4,
+      "rate": 0.5
+    },
+    "Rush Yards | Standard OVER": {
+      "h": 3,
+      "n": 4,
+      "rate": 0.75
+    },
+    "Pass TDs | Standard OVER": {
+      "h": 1,
+      "n": 2,
+      "rate": 0.5
+    },
+    "Pass+Rush Yds | Standard OVER": {
+      "h": 2,
+      "n": 2,
+      "rate": 1.0
+    },
+    "Kicking Points | Standard OVER": {
+      "h": 0,
+      "n": 1,
+      "rate": 0.0
+    },
+    "Pass Yards | Standard OVER": {
+      "h": 0,
+      "n": 1,
+      "rate": 0.0
+    }
+  },
+  "debug_all_decided_DO_NOT_CITE": {
+    "Receiving Yards | Goblin OVER": {
+      "h": 2152,
+      "n": 3082,
+      "rate": 0.6982
+    },
+    "Rush Yards | Goblin OVER": {
+      "h": 1252,
+      "n": 1974,
+      "rate": 0.6342
+    },
+    "Receptions | Goblin OVER": {
+      "h": 709,
+      "n": 1007,
+      "rate": 0.7041
+    },
+    "Pass Yards | Goblin OVER": {
+      "h": 688,
+      "n": 966,
+      "rate": 0.7122
+    },
+    "Receiving Yards | Standard OVER": {
+      "h": 478,
+      "n": 877,
+      "rate": 0.545
+    },
+    "Receiving Yards | Standard UNDER": {
+      "h": 377,
+      "n": 772,
+      "rate": 0.4883
+    },
+    "Anytime TDs | Goblin OVER": {
+      "h": 307,
+      "n": 569,
+      "rate": 0.5395
+    },
+    "Rush Yards | Standard UNDER": {
+      "h": 318,
+      "n": 522,
+      "rate": 0.6092
+    },
+    "Rush Yards | Standard OVER": {
+      "h": 220,
+      "n": 472,
+      "rate": 0.4661
+    },
+    "Pass TDs | Goblin OVER": {
+      "h": 274,
+      "n": 389,
+      "rate": 0.7044
+    },
+    "Rush Attempts | Standard UNDER": {
+      "h": 199,
+      "n": 357,
+      "rate": 0.5574
+    },
+    "Pass Yards | Standard UNDER": {
+      "h": 163,
+      "n": 346,
+      "rate": 0.4711
+    },
+    "Pass Completions | Standard UNDER": {
+      "h": 114,
+      "n": 238,
+      "rate": 0.479
+    },
+    "Rush Attempts | Goblin OVER": {
+      "h": 117,
+      "n": 225,
+      "rate": 0.52
+    },
+    "Receptions | Standard UNDER": {
+      "h": 111,
+      "n": 223,
+      "rate": 0.4978
+    },
+    "Receptions | Standard OVER": {
+      "h": 104,
+      "n": 201,
+      "rate": 0.5174
+    },
+    "Player Touchdowns | Goblin OVER": {
+      "h": 96,
+      "n": 186,
+      "rate": 0.5161
+    },
+    "Pass Yards | Standard OVER": {
+      "h": 86,
+      "n": 165,
+      "rate": 0.5212
+    },
+    "Rush TDs | Goblin OVER": {
+      "h": 82,
+      "n": 152,
+      "rate": 0.5395
+    },
+    "Pass Completions | Goblin OVER": {
+      "h": 88,
+      "n": 145,
+      "rate": 0.6069
+    },
+    "Kicking Points | Standard OVER": {
+      "h": 63,
+      "n": 128,
+      "rate": 0.4922
+    },
+    "FG Made | Goblin OVER": {
+      "h": 76,
+      "n": 120,
+      "rate": 0.6333
+    },
+    "Longest Rush | Standard UNDER": {
+      "h": 60,
+      "n": 119,
+      "rate": 0.5042
+    },
+    "Kicking Points | Standard UNDER": {
+      "h": 58,
+      "n": 118,
+      "rate": 0.4915
+    },
+    "Pass Attempts | Goblin OVER": {
+      "h": 31,
+      "n": 114,
+      "rate": 0.2719
+    },
+    "INT | Goblin OVER": {
+      "h": 49,
+      "n": 89,
+      "rate": 0.5506
+    },
+    "Longest Reception | Standard UNDER": {
+      "h": 52,
+      "n": 86,
+      "rate": 0.6047
+    },
+    "Longest Reception | Standard OVER": {
+      "h": 40,
+      "n": 85,
+      "rate": 0.4706
+    },
+    "Pass Attempts | Standard UNDER": {
+      "h": 65,
+      "n": 84,
+      "rate": 0.7738
+    },
+    "Pass+Rush Yds | Goblin OVER": {
+      "h": 46,
+      "n": 73,
+      "rate": 0.6301
+    },
+    "PAT Made | Standard UNDER": {
+      "h": 34,
+      "n": 71,
+      "rate": 0.4789
+    },
+    "Pass+Rush Yds | Standard UNDER": {
+      "h": 34,
+      "n": 59,
+      "rate": 0.5763
+    },
+    "Longest Rush | Standard OVER": {
+      "h": 27,
+      "n": 57,
+      "rate": 0.4737
+    },
+    "PAT Made | Goblin OVER": {
+      "h": 30,
+      "n": 52,
+      "rate": 0.5769
+    },
+    "Rush+Rec Yds | Standard UNDER": {
+      "h": 34,
+      "n": 51,
+      "rate": 0.6667
+    },
+    "Pass TDs | Standard OVER": {
+      "h": 25,
+      "n": 45,
+      "rate": 0.5556
+    },
+    "Longest Completion | Standard UNDER": {
+      "h": 24,
+      "n": 43,
+      "rate": 0.5581
+    },
+    "Rush Attempts | Standard OVER": {
+      "h": 23,
+      "n": 39,
+      "rate": 0.5897
+    },
+    "Kicking Points | Goblin OVER": {
+      "h": 19,
+      "n": 36,
+      "rate": 0.5278
+    },
+    "Pass TDs | Standard UNDER": {
+      "h": 16,
+      "n": 33,
+      "rate": 0.4848
+    },
+    "INT | Standard OVER": {
+      "h": 18,
+      "n": 31,
+      "rate": 0.5806
+    },
+    "Receiving Yards (Combo) | Standard UNDER": {
+      "h": 20,
+      "n": 31,
+      "rate": 0.6452
+    },
+    "INT | Standard UNDER": {
+      "h": 15,
+      "n": 30,
+      "rate": 0.5
+    },
+    "Pass Completions | Standard OVER": {
+      "h": 19,
+      "n": 30,
+      "rate": 0.6333
+    },
+    "Rush Yards (Combo) | Standard UNDER": {
+      "h": 17,
+      "n": 29,
+      "rate": 0.5862
+    },
+    "Rec TDs | Goblin OVER": {
+      "h": 18,
+      "n": 26,
+      "rate": 0.6923
+    },
+    "Anytime TDs | Standard UNDER": {
+      "h": 14,
+      "n": 23,
+      "rate": 0.6087
+    },
+    "Rush+Rec Yds | Standard OVER": {
+      "h": 8,
+      "n": 17,
+      "rate": 0.4706
+    },
+    "Pass Attempts | Standard OVER": {
+      "h": 7,
+      "n": 14,
+      "rate": 0.5
+    },
+    "Longest Completion | Standard OVER": {
+      "h": 6,
+      "n": 13,
+      "rate": 0.4615
+    },
+    "Pass+Rush Yds | Standard OVER": {
+      "h": 7,
+      "n": 11,
+      "rate": 0.6364
+    },
+    "PAT Made | Standard OVER": {
+      "h": 6,
+      "n": 9,
+      "rate": 0.6667
+    },
+    "Pass Yards (Combo) | Standard UNDER": {
+      "h": 7,
+      "n": 8,
+      "rate": 0.875
+    },
+    "Rush+Rec Yds | Goblin OVER": {
+      "h": 6,
+      "n": 8,
+      "rate": 0.75
+    },
+    "Player Touchdowns | Standard UNDER": {
+      "h": 2,
+      "n": 7,
+      "rate": 0.2857
+    },
+    "FG Made | Standard UNDER": {
+      "h": 0,
+      "n": 6,
+      "rate": 0.0
+    },
+    "Player Touchdowns | Standard OVER": {
+      "h": 3,
+      "n": 4,
+      "rate": 0.75
+    },
+    "Rush TDs | Standard UNDER": {
+      "h": 1,
+      "n": 2,
+      "rate": 0.5
+    },
+    "Longest Rush | Goblin OVER": {
+      "h": 0,
+      "n": 1,
+      "rate": 0.0
+    }
+  }
+}

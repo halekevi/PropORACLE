@@ -16,6 +16,7 @@ Props supported (same as NBA):
 Output adds (per row):
   stat_g1..stat_g10    — rolling game values (most recent = g1)
   stat_last5_avg       — average of g1..g5
+  stat_last5_median / stat_last10_median / stat_season_median — typical-level twins (kept beside means)
   stat_last10_avg      — average of g1..g10
   stat_season_avg      — season average from ESPN
   line_hit_rate_over_ou_5, line_hit_rate_under_ou_5
@@ -25,8 +26,6 @@ Output adds (per row):
 
 Rolling windows can include the previous WNBA season (e.g. 2025 rows when --season is 2026)
 so early-season L5/ L10 are not starved. Use --no-include-prior-season-stats to disable.
-Blank SEASON on cache/SQLite rows still counts as a played game when the box-score date
-is inside the lookback (July 2026 games were previously dropped, capping L5 at 1–3).
 
 Run:
   py -3.14 step4_fetch_player_stats.py \
@@ -88,7 +87,7 @@ ALLSTAR_BREAKS: List[Tuple[str,str]] = [
 ]
 
 WNBA_TEAM_KEY_MAP = {
-    # slate abbrev -> DB abbrev
+    # slate abbrev -> DB abbrev (proporacle_ref.db wnba.team)
     "LAS": "LA",     # Los Angeles Sparks
     "LVA": "LV",     # Las Vegas Aces
     "NYL": "NY",     # New York Liberty
@@ -102,7 +101,9 @@ WNBA_TEAM_KEY_MAP = {
     "MIN": "MIN",    # Minnesota Lynx
     "WSH": "WSH",    # Washington Mystics
     "POR": "POR",    # Portland (if present)
-    "GS": "GS",      # Golden State
+    "GS": "GS",      # Golden State Valkyries
+    "GSV": "GS",     # PrizePicks / ESPN slate abbrev for Valkyries
+    "TOR": "TOR",    # Toronto Tempo (when present)
 }
 
 
@@ -119,13 +120,14 @@ def _parse_slate_game_date(row: pd.Series) -> str:
     return ""
 
 
-def compute_rest_days(con, team: str, game_date: str, table: str = "wnba") -> int:
+def compute_rest_days(con, team: str, game_date: str, table: str = "wnba") -> float:
+    """Days since team's prior game. Returns NaN when unknown (never fake -1)."""
     team = str(team or "").strip().upper()
     game_date = str(game_date or "").strip()
     if len(game_date) >= 10:
         game_date = game_date[:10]
     if not team or len(game_date) < 10:
-        return -1
+        return float("nan")
     try:
         prev = con.execute(
             f"SELECT MAX(game_date) FROM {table} WHERE team = ? AND game_date < ?",
@@ -133,14 +135,14 @@ def compute_rest_days(con, team: str, game_date: str, table: str = "wnba") -> in
         ).fetchone()
         prev_date = prev[0] if prev and prev[0] else None
         if not prev_date:
-            return -1
+            return float("nan")
         days = (
             datetime.strptime(game_date, "%Y-%m-%d")
             - datetime.strptime(str(prev_date)[:10], "%Y-%m-%d")
         ).days
-        return int(days)
+        return float(int(days))
     except Exception:
-        return -1
+        return float("nan")
 
 
 def _wnba_team_keys_align(con, slate: pd.DataFrame) -> bool:
@@ -183,26 +185,28 @@ def attach_b2b_columns(
     df: pd.DataFrame, con, table: str = "wnba", sport_label: str = "WNBA", enabled: bool = True
 ) -> pd.DataFrame:
     out = df.copy()
-    out["days_rest"] = -1
+    out["days_rest"] = np.nan
     out["is_back_to_back"] = 0
-    out["opp_days_rest"] = -1
+    out["opp_days_rest"] = np.nan
     out["opp_b2b"] = 0
     if not enabled:
-        # TODO: WNBA team key mismatch — verify wnba DB table contains club-level rows matching slate abbreviations.
-        print(f"[B2B] {sport_label}: {len(out)} rows, 0 back-to-backs found (team key mismatch; days_rest=-1)")
+        print(
+            f"[B2B] {sport_label}: {len(out)} rows, team-key mismatch — "
+            "days_rest left blank (NaN), not -1"
+        )
         return out
     if "team" not in out.columns:
         print(f"[B2B] {sport_label}: 0 rows, 0 back-to-backs found (no team column)")
         return out
 
     game_dates = out.apply(_parse_slate_game_date, axis=1)
-    rest_cache: dict[tuple[str, str], int] = {}
+    rest_cache: dict[tuple[str, str], float] = {}
 
-    def _lookup(team_val: str, gd: str) -> int:
+    def _lookup(team_val: str, gd: str) -> float:
         raw_team = str(team_val or "").strip().upper()
         gd_s = str(gd or "").strip()[:10]
         if not raw_team or len(gd_s) < 10 or "/" in raw_team:
-            return -1
+            return float("nan")
         db_team = WNBA_TEAM_KEY_MAP.get(raw_team, raw_team)
         key = (db_team, gd_s)
         if key not in rest_cache:
@@ -215,7 +219,8 @@ def attach_b2b_columns(
         out["opp_days_rest"] = [_lookup(out.at[i, "opp_team"], game_dates.at[i]) for i in out.index]
         out["opp_b2b"] = (pd.to_numeric(out["opp_days_rest"], errors="coerce") == 1).astype(int)
     b2b_n = int((out["is_back_to_back"] == 1).sum())
-    print(f"[B2B] {sport_label}: {len(out)} rows, {b2b_n} back-to-backs found")
+    known = int(pd.to_numeric(out["days_rest"], errors="coerce").notna().sum())
+    print(f"[B2B] {sport_label}: {len(out)} rows, {b2b_n} back-to-backs, days_rest known={known}")
     return out
 
 
@@ -313,70 +318,6 @@ def _is_allstar(dt: datetime) -> bool:
         if start <= d <= end:
             return True
     return False
-
-
-def normalize_season_label(value: object) -> str:
-    """Coerce cache SEASON cells (2026, 2026.0, blank) to a comparable label."""
-    if value is None or (isinstance(value, float) and np.isnan(value)):
-        return ""
-    txt = str(value).strip()
-    if txt.lower() in {"", "nan", "none", "<na>", "nat"}:
-        return ""
-    if txt.endswith(".0") and txt[:-2].isdigit():
-        txt = txt[:-2]
-    return txt
-
-
-def filter_wnba_cache_for_rolling(
-    cache: pd.DataFrame,
-    *,
-    season_labels: set[str],
-    cutoff_stat,
-    stat_target,
-    allstar_breaks: List[Tuple[str, str]] | None = None,
-) -> pd.DataFrame:
-    """Keep last-played box scores for L5/L10.
-
-    Historical ``wnba_espn_cache`` / SQLite rows often have blank SEASON; only
-    recently fetched events are tagged (e.g. 2026). Requiring an exact season
-    label dropped July games and capped L5 at 1–3 after All-Star resume.
-    Blank season is included when ``game_date`` is inside the lookback window.
-    Explicit labels outside ``season_labels`` are still excluded.
-    """
-    if cache is None or cache.empty:
-        return cache.copy() if cache is not None else pd.DataFrame()
-    cache_dates = pd.to_datetime(cache["game_date"], errors="coerce")
-    date_ok = (cache_dates >= pd.Timestamp(cutoff_stat)) & (
-        cache_dates <= pd.Timestamp(stat_target)
-    )
-    allowed = {normalize_season_label(x) for x in season_labels if normalize_season_label(x)}
-    if "SEASON" not in cache.columns:
-        season_ok = pd.Series(True, index=cache.index)
-    else:
-        labels = cache["SEASON"].map(normalize_season_label)
-        season_ok = labels.eq("") | labels.isin(allowed)
-    cache_filt = cache.loc[date_ok & season_ok].copy()
-    breaks = allstar_breaks if allstar_breaks is not None else ALLSTAR_BREAKS
-    if not cache_filt.empty and breaks:
-        gd = pd.to_datetime(cache_filt["game_date"], errors="coerce")
-        as_mask = pd.Series(False, index=cache_filt.index)
-        for start, end in breaks:
-            as_mask |= (gd >= pd.Timestamp(start)) & (gd <= pd.Timestamp(end))
-        n_as = int(as_mask.sum())
-        if n_as:
-            cache_filt = cache_filt.loc[~as_mask].copy()
-            print(f"→ Excluded {n_as} All-Star row(s) from rolling L5/L10 window")
-    if "SEASON" in cache.columns and not cache.empty:
-        n_blank = int((cache.loc[date_ok, "SEASON"].map(normalize_season_label).eq("")).sum())
-        n_kept_blank = int(
-            (cache_filt["SEASON"].map(normalize_season_label).eq("")).sum()
-        ) if not cache_filt.empty and "SEASON" in cache_filt.columns else 0
-        if n_blank:
-            print(
-                f"→ Rolling window includes {n_kept_blank} unlabeled-SEASON box score(s) "
-                f"({n_blank} unlabeled in date window; blank SEASON counts as played games)"
-            )
-    return cache_filt.sort_values("game_date", ascending=False)
 
 
 # ── ESPN API ──────────────────────────────────────────────────────────────────
@@ -737,19 +678,6 @@ def _append_empty_stat_row(new_cols: Dict[str, List], *, reason: str = "") -> No
     new_cols["espn_athlete_id"][-1] = ""
 
 
-def _minutes_avgs_from_games(player_games: pd.DataFrame) -> Tuple[float, float]:
-    """Real ESPN MIN averages (newest-first games). Returns (last5, season)."""
-    if player_games is None or player_games.empty:
-        return (np.nan, np.nan)
-    mins = _minutes_series(player_games)
-    vals = [float(v) for v in mins.tolist() if pd.notna(v)]
-    if not vals:
-        return (np.nan, np.nan)
-    last5 = float(np.mean(vals[:5])) if vals[:5] else np.nan
-    season = float(np.mean(vals))
-    return (round(last5, 1) if pd.notna(last5) else np.nan, round(season, 1))
-
-
 def _append_stat_row(
     new_cols: Dict[str, List],
     vals_mr: List[float],
@@ -764,16 +692,22 @@ def _append_stat_row(
     valid_vals = [v for v in vals_mr if not (isinstance(v, float) and np.isnan(v))]
     new_cols["stat_last5_avg"].append(float(np.mean(valid_vals[:5])) if valid_vals[:5] else np.nan)
     new_cols["stat_last10_avg"].append(float(np.mean(valid_vals[:10])) if valid_vals[:10] else np.nan)
+    new_cols["stat_last5_median"].append(
+        float(np.median(valid_vals[:5])) if valid_vals[:5] else np.nan
+    )
+    new_cols["stat_last10_median"].append(
+        float(np.median(valid_vals[:10])) if valid_vals[:10] else np.nan
+    )
 
     if not player_games.empty and "SEASON_AVG" in player_games.columns:
         sv = pd.to_numeric(player_games["SEASON_AVG"], errors="coerce").dropna()
         new_cols["stat_season_avg"].append(float(sv.mean()) if len(sv) else np.nan)
+        new_cols["stat_season_median"].append(float(sv.median()) if len(sv) else np.nan)
     else:
         new_cols["stat_season_avg"].append(float(np.mean(valid_vals)) if valid_vals else np.nan)
-
-    min_l5, min_szn = _minutes_avgs_from_games(player_games)
-    new_cols["min_last5_avg"].append(min_l5)
-    new_cols["min_season_avg"].append(min_szn)
+        new_cols["stat_season_median"].append(
+            float(np.median(valid_vals)) if valid_vals else np.nan
+        )
 
     if not np.isnan(line_val):
         o5, u5, p5, hr5, hr5_ou, ur5_ou = calc_hit_context(vals_mr, line_val, 5)
@@ -869,8 +803,8 @@ def upsert_wnba_cache_to_db(con, cache: pd.DataFrame) -> int:
     return n
 
 
-_WNBA_CACHE_SOURCE = "csv"
-_WNBA_CACHE_SQL = """
+def _cache_from_wnba_db(con) -> pd.DataFrame:
+    q = """
     SELECT game_date, event_id,
            COALESCE(espn_athlete_id,'') AS ESPN_ATHLETE_ID,
            player AS PLAYER_NAME,
@@ -882,18 +816,8 @@ _WNBA_CACHE_SQL = """
            oreb AS OREB, dreb AS DREB,
            COALESCE(season,'') AS SEASON
     FROM wnba
-"""
-
-
-def _cache_from_wnba_db(con, since_date: str | None = None) -> pd.DataFrame:
-    q = _WNBA_CACHE_SQL
-    params: list[str] = []
-    if since_date:
-        q = _WNBA_CACHE_SQL + " WHERE game_date >= ?"
-        params = [str(since_date).strip()[:10]]
-    df = pd.read_sql_query(q, con, params=params)
-    if df.empty and since_date:
-        df = pd.read_sql_query(_WNBA_CACHE_SQL, con)
+    """
+    df = pd.read_sql_query(q, con)
     if df.empty:
         return df
     df["PLAYER_NORM"] = df["PLAYER_NAME"].map(_norm_name)
@@ -901,25 +825,8 @@ def _cache_from_wnba_db(con, since_date: str | None = None) -> pd.DataFrame:
     return df.fillna("")
 
 
-def load_wnba_cache(
-    path: Path,
-    con=None,
-    *,
-    since_date: str | None = None,
-    min_db_rows: int = 500,
-) -> pd.DataFrame:
-    """Prefer SQLite wnba table; only parse CSV when the DB is empty/thin."""
-    global _WNBA_CACHE_SOURCE
-    _WNBA_CACHE_SOURCE = "csv"
-    if con is not None:
-        ensure_wnba_schema(con)
-        db_n = wnba_rowcount(con)
-        if db_n >= min_db_rows:
-            db_df = _cache_from_wnba_db(con, since_date=since_date)
-            if not db_df.empty:
-                _WNBA_CACHE_SOURCE = "db"
-                return db_df
-
+def load_wnba_cache(path: Path, con=None) -> pd.DataFrame:
+    """Prefer SQLite wnba table; fall back to CSV and backfill the DB."""
     csv_df = pd.DataFrame()
     if path.exists():
         print(f"→ Loading cache: {path}")
@@ -936,10 +843,9 @@ def load_wnba_cache(
         print(f"  Upserted {n} CSV rows → wnba")
         db_n = wnba_rowcount(con)
 
-    if db_n >= min_db_rows and (csv_df.empty or db_n >= int(len(csv_df) * 0.8)):
-        db_df = _cache_from_wnba_db(con, since_date=since_date)
+    if db_n >= 500 and (csv_df.empty or db_n >= int(len(csv_df) * 0.8)):
+        db_df = _cache_from_wnba_db(con)
         if not db_df.empty:
-            _WNBA_CACHE_SOURCE = "db"
             return db_df
     return csv_df
 
@@ -1063,10 +969,7 @@ def main():
 
     # ── Load / update ESPN cache (SQLite first, CSV dump) ─────────────────────
     cache_path = Path(args.cache)
-    since = (
-        pd.Timestamp(stat_target).normalize() - pd.Timedelta(days=int(effective_stat_days) + 14)
-    ).strftime("%Y-%m-%d")
-    cache = load_wnba_cache(cache_path, con, since_date=since)
+    cache = load_wnba_cache(cache_path, con)
 
     # Determine date range to fetch
     fetch_dates: List[datetime] = []
@@ -1174,11 +1077,8 @@ def main():
         if refreshed_eids and not cache.empty:
             cache = cache[~cache["event_id"].astype(str).isin(refreshed_eids)].copy()
         cache  = pd.concat([cache, new_df], ignore_index=True) if not cache.empty else new_df
-        if _WNBA_CACHE_SOURCE != "db":
-            cache.to_csv(cache_path, index=False, encoding="utf-8-sig")
-            print(f"Cache updated → {cache_path}  ({len(cache)} rows)")
-        else:
-            print(f"Cache DB updated ({len(new_df)} new rows); skipped full CSV rewrite")
+        cache.to_csv(cache_path, index=False, encoding="utf-8-sig")
+        print(f"Cache updated → {cache_path}  ({len(cache)} rows)")
 
     # Hard guard: do not silently publish L5 from a multi-day-stale ESPN cache.
     if not cache.empty and "game_date" in cache.columns:
@@ -1224,21 +1124,35 @@ def main():
         )
         return
 
-    # Filter cache to date range for stat_g*/L5/L10. Blank SEASON is kept (see
-    # filter_wnba_cache_for_rolling); do not require a filled season tag.
+    # Filter cache to season + date range (for props / stat_g*), independent of fetch window when attach-* is set
+    cache_dates = pd.to_datetime(cache["game_date"], errors="coerce")
     cutoff_stat = stat_target - timedelta(days=int(effective_stat_days))
-    if "SEASON" not in cache.columns and attach_through:
-        raise RuntimeError(
-            "wnba_espn_cache.csv has no SEASON column. Run scripts/backfill_wnba_espn_range.py "
-            "for 2025 (or re-fetch with step4) before using --attach-stats-through."
-        )
-    cache_filt = filter_wnba_cache_for_rolling(
-        cache,
-        season_labels=merged_season_labels,
-        cutoff_stat=cutoff_stat,
-        stat_target=stat_target,
-        allstar_breaks=ALLSTAR_BREAKS,
-    )
+    if "SEASON" not in cache.columns:
+        if attach_through:
+            raise RuntimeError(
+                "wnba_espn_cache.csv has no SEASON column. Run scripts/backfill_wnba_espn_range.py "
+                "for 2025 (or re-fetch with step4) before using --attach-stats-through."
+            )
+        season_mask = pd.Series(True, index=cache.index)
+    else:
+        season_mask = cache["SEASON"].fillna("").astype(str).isin(merged_season_labels)
+    cache_filt = cache[
+        season_mask
+        & (cache_dates >= pd.Timestamp(cutoff_stat))
+        & (cache_dates < pd.Timestamp(stat_target))
+    ].copy()
+    # Purge All-Star game days from rolling L5/L10 (fetch skip alone is not enough if
+    # ASG rows are already in wnba_espn_cache.csv).
+    if not cache_filt.empty and ALLSTAR_BREAKS:
+        gd = pd.to_datetime(cache_filt["game_date"], errors="coerce")
+        as_mask = pd.Series(False, index=cache_filt.index)
+        for start, end in ALLSTAR_BREAKS:
+            as_mask |= (gd >= pd.Timestamp(start)) & (gd <= pd.Timestamp(end))
+        n_as = int(as_mask.sum())
+        if n_as:
+            cache_filt = cache_filt.loc[~as_mask].copy()
+            print(f"→ Excluded {n_as} All-Star row(s) from rolling L5/L10 window")
+    cache_filt = cache_filt.sort_values("game_date", ascending=False)
 
     # Build name→id map
     if not cache_filt.empty and "PLAYER_NORM" in cache_filt.columns:
@@ -1254,7 +1168,7 @@ def main():
     new_cols: Dict[str, List] = {
         **{f"stat_g{i}": [] for i in range(1, N+1)},
         "stat_last5_avg": [], "stat_last10_avg": [], "stat_season_avg": [],
-        "min_last5_avg": [], "min_season_avg": [],
+        "stat_last5_median": [], "stat_last10_median": [], "stat_season_median": [],
         "last5_over": [], "last5_under": [], "last5_push": [], "last5_hit_rate": [],
         "line_hit_rate_over_ou_5":  [], "line_hit_rate_under_ou_5":  [],
         "line_hit_rate_over_ou_10": [], "line_hit_rate_under_ou_10": [],

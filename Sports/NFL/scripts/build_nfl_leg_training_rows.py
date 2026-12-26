@@ -22,6 +22,7 @@ _REPO = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(_REPO)]
 
 from utils.defense_tiers import def_tier_from_overall_rank  # noqa: E402
+from utils.nfl_espn_context import canon_nfl_abbr  # noqa: E402
 from utils.nfl_prop_defense import (  # noqa: E402
     RECEIVING_PROPS,
     prop_def_axis,
@@ -29,6 +30,7 @@ from utils.nfl_prop_defense import (  # noqa: E402
 
 OUT_CSV = _REPO / "Sports" / "NFL" / "data" / "nfl_leg_training_rows.csv"
 SNAP_PATH = _REPO / "Sports" / "NFL" / "data" / "nfl_snap_pct_cache.json"
+UNIT_RANKS = _REPO / "Sports" / "NFL" / "data" / "nfl_team_unit_ranks.csv"
 WEEK1_THU = date(2026, 9, 3)  # 2026 RS week-1 Thursday
 
 
@@ -49,17 +51,84 @@ def nfl_week(d: date) -> int:
 
 
 def prop_family(prop: object) -> str:
+    """Explicit families — do not dump sacks/TDs/targets into pass."""
     p = _norm_prop(prop)
-    if p in RECEIVING_PROPS or "receiv" in p or p in {"rec", "receptions", "targets"} or "rec_yd" in p:
+    if p in {"sacks", "sack", "sacks_taken", "qb_sacks_taken"} or p.endswith("_sacks"):
+        return "sacks"
+    if (
+        p in {"anytime_tds", "player_touchdowns", "touchdowns", "tds"}
+        or p.endswith("_tds")
+        or p.endswith("_td")
+        or "touchdown" in p
+    ):
+        return "tds"
+    if (
+        p in RECEIVING_PROPS
+        or p in {"rec_targets", "targets", "longest_reception", "yards_on_first_reception"}
+        or "receiv" in p
+        or p.startswith("rec_")
+        or "reception" in p
+    ):
         return "receiving"
+    if p in {"fantasy_score", "fantasy"}:
+        return "fantasy"
+    if "punt" in p:
+        return "special_teams"
+    if p in {"int", "interceptions", "def_int"} or "intercept" in p:
+        return "turnovers"
     axis = prop_def_axis(prop)
-    if axis == "rush":
+    if axis == "rush" or "rush" in p:
         return "rush"
-    if axis == "kick":
+    if axis == "kick" or "kick" in p or p.startswith("fg"):
         return "kicking"
-    if axis == "opp_rush_off":
+    if axis == "opp_rush_off" or "tackle" in p:
         return "tackles"
-    return "pass"
+    if "pass" in p or p in {"completions", "completion_percentage"}:
+        return "pass"
+    return "other"
+
+
+# Boxscore column map for as-of L5 cover / min_m (games strictly before slate).
+_PROP_TO_BOX = {
+    "passing_yards": "PASS_YDS",
+    "pass_yards": "PASS_YDS",
+    "pass_yds": "PASS_YDS",
+    "passing_tds": "PASS_TD",
+    "pass_tds": "PASS_TD",
+    "pass_attempts": "PASS_ATT",
+    "passing_attempts": "PASS_ATT",
+    "pass_completions": "PASS_CMP",
+    "completions": "PASS_CMP",
+    "int": "PASS_INT",
+    "interceptions": "PASS_INT",
+    "rushing_yards": "RUSH_YDS",
+    "rush_yards": "RUSH_YDS",
+    "rush_yds": "RUSH_YDS",
+    "rushing_attempts": "RUSH_ATT",
+    "rush_attempts": "RUSH_ATT",
+    "rushing_tds": "RUSH_TD",
+    "rush_tds": "RUSH_TD",
+    "longest_rush": "RUSH_LONG",
+    "receiving_yards": "REC_YDS",
+    "rec_yards": "REC_YDS",
+    "rec_yds": "REC_YDS",
+    "receptions": "REC",
+    "rec": "REC",
+    "receiving_tds": "REC_TD",
+    "rec_tds": "REC_TD",
+    "rec_targets": "REC_TGT",
+    "targets": "REC_TGT",
+    "longest_reception": "REC_LONG",
+    "sacks": "SACK",
+    "sack": "SACK",
+    "tackles": "TACK_TOT",
+    "tackles_ast": "TACK_TOT",
+    "tackles_assists": "TACK_TOT",
+    "kicking_points": "KICK_PTS",
+    "kicking_pts": "KICK_PTS",
+    "fg_made": "KICK_FG",
+    "field_goals_made": "KICK_FG",
+}
 
 
 def _graded_roots() -> list[Path]:
@@ -157,9 +226,53 @@ def _load_snap() -> dict[str, float]:
             snap = float(v.get("snap_pct_L3"))
         except (TypeError, ValueError):
             continue
-        if name:
+        if name and math.isfinite(snap) and snap > 0:
+            # 0.0 in the cache is missing/inactive noise for most defensive rows.
             out[name] = snap
     return out
+
+
+def _load_box_by_player() -> dict[str, pd.DataFrame]:
+    """player_norm -> box rows sorted by game_date ascending."""
+    path = _REPO / "Sports" / "NFL" / "data" / "cache" / "nfl_boxscore_cache.csv"
+    if not path.exists():
+        return {}
+    df = pd.read_csv(path, low_memory=False)
+    if "player_norm" not in df.columns or "game_date" not in df.columns:
+        return {}
+    df = df.copy()
+    df["game_date"] = pd.to_datetime(df["game_date"], errors="coerce")
+    df = df.dropna(subset=["game_date"])
+    df["player_norm"] = df["player_norm"].astype(str).map(_fold_player)
+    out: dict[str, pd.DataFrame] = {}
+    for name, g in df.groupby("player_norm", sort=False):
+        out[str(name)] = g.sort_values("game_date")
+    print(f"box cache players={len(out)}")
+    return out
+
+
+def _box_l5_values(
+    box_by_player: dict[str, pd.DataFrame],
+    player: str,
+    prop_norm: str,
+    slate: str,
+) -> list[float]:
+    g = box_by_player.get(_fold_player(player))
+    if g is None or g.empty:
+        return []
+    col = _PROP_TO_BOX.get(_norm_prop(prop_norm))
+    if not col or col not in g.columns:
+        return []
+    try:
+        slate_d = pd.Timestamp(slate)
+    except Exception:
+        return []
+    prior = g[g["game_date"] < slate_d]
+    if prior.empty:
+        return []
+    vals = pd.to_numeric(prior[col], errors="coerce").dropna().tolist()
+    # newest last in sorted asc → take last 5
+    return [float(v) for v in vals[-5:]]
 
 
 def _load_pace_by_team_date() -> dict[tuple[str, str], str]:
@@ -268,13 +381,13 @@ def _pick_d_tier(row: pd.Series, family: str) -> str:
     if family == "rush":
         rank = row.get("Opp Rush Def Rank", row.get("opp_rush_def_rank"))
         return _tier_from_rank(rank) or def_tier
-    if family == "tackles":
+    if family in {"tackles", "sacks"}:
         rank = row.get("Opp Rush Off Rank", row.get("opp_rush_off_rank"))
         return _tier_from_rank(rank) or def_tier
     if family == "kicking":
         rank = row.get("Opp FG Def Rank", row.get("opp_fg_def_rank"))
         return _tier_from_rank(rank) or def_tier
-    # pass / receiving
+    # pass / receiving / tds / fantasy
     rank = row.get("Opp Pass Def Rank", row.get("opp_pass_def_rank"))
     t = _tier_from_rank(rank)
     return t or def_tier
@@ -294,6 +407,75 @@ def _not_elite_off(row: pd.Series, family: str) -> float:
             return 1.0
         return float("nan")
     return 0.0 if tier == "Elite" else 1.0
+
+
+def _load_unit_rank_map() -> dict[str, dict[str, float]]:
+    """team -> score O/D ranks from nfl_team_unit_ranks.csv (1=best).
+
+    Current file is a season snapshot (not as-of each slate). Odds API spreads
+    are preferred when credits return; this is the closest stand-in for script.
+    """
+    if not UNIT_RANKS.is_file():
+        return {}
+    df = pd.read_csv(UNIT_RANKS, encoding="utf-8-sig")
+    out: dict[str, dict[str, float]] = {}
+    for _, r in df.iterrows():
+        team = canon_nfl_abbr(r.get("team"))
+        if not team:
+            continue
+        try:
+            off = float(r.get("score_off_rank"))
+            deff = float(r.get("score_def_rank"))
+        except (TypeError, ValueError):
+            continue
+        if not (math.isfinite(off) and math.isfinite(deff)):
+            continue
+        out[team] = {"score_off_rank": off, "score_def_rank": deff}
+    return out
+
+
+def _team_strength_gap(
+    ranks: dict[str, dict[str, float]],
+    team: object,
+    opp: object,
+) -> dict[str, float]:
+    """Own vs opp scoring O/D ranks. Positive gap = own team weaker.
+
+    team_str_gap_off = own_off_rank − opp_off_rank
+    team_str_gap_def = own_def_rank − opp_def_rank
+    team_str_gap     = off + def (script stand-in for spread / implied total)
+    """
+    nan = float("nan")
+    blank = {
+        "team_score_off_rank": nan,
+        "team_score_def_rank": nan,
+        "opp_score_off_rank": nan,
+        "opp_score_def_rank": nan,
+        "team_str_gap_off": nan,
+        "team_str_gap_def": nan,
+        "team_str_gap": nan,
+    }
+    t = canon_nfl_abbr(team)
+    o = canon_nfl_abbr(opp)
+    tr = ranks.get(t)
+    or_ = ranks.get(o)
+    if not tr or not or_:
+        return blank
+    own_off = float(tr["score_off_rank"])
+    own_def = float(tr["score_def_rank"])
+    opp_off = float(or_["score_off_rank"])
+    opp_def = float(or_["score_def_rank"])
+    gap_off = own_off - opp_off
+    gap_def = own_def - opp_def
+    return {
+        "team_score_off_rank": own_off,
+        "team_score_def_rank": own_def,
+        "opp_score_off_rank": opp_off,
+        "opp_score_def_rank": opp_def,
+        "team_str_gap_off": gap_off,
+        "team_str_gap_def": gap_def,
+        "team_str_gap": gap_off + gap_def,
+    }
 
 
 def _merge_step8(graded: pd.DataFrame, step8_by_date: dict[str, pd.DataFrame]) -> pd.DataFrame:
@@ -323,15 +505,55 @@ def _merge_step8(graded: pd.DataFrame, step8_by_date: dict[str, pd.DataFrame]) -
             s["_side"] = s[dr].astype(str).str.upper().str.strip()
         if pt:
             s["_pick"] = s[pt].astype(str).str.strip()
-        # collapse duplicate step8 keys: keep first
-        s = s.drop_duplicates(subset=["_player_key", "_prop_key"], keep="first")
-        keep_cols = [c for c in s.columns if c not in g.columns or c.startswith("_")]
-        merged = g.merge(
-            s[["_player_key", "_prop_key"] + [c for c in keep_cols if c not in {"_player_key", "_prop_key"}]],
-            on=["_player_key", "_prop_key"],
-            how="left",
-            suffixes=("", "_s8"),
-        )
+        # Prefer player+prop+line+side when available, else player+prop.
+        if "_line" in s.columns and "_side" in s.columns and "line" in g.columns:
+            g = g.copy()
+            g["_line"] = pd.to_numeric(g["line"], errors="coerce")
+            g["_side"] = g["side"].astype(str).str.upper().str.strip() if "side" in g.columns else ""
+            s2 = s.drop_duplicates(subset=["_player_key", "_prop_key", "_line", "_side"], keep="first")
+            keep_cols = [
+                c
+                for c in s2.columns
+                if (c not in g.columns or c.startswith("_") or c in {"_line", "_side"})
+            ]
+            merged = g.merge(
+                s2[
+                    ["_player_key", "_prop_key", "_line", "_side"]
+                    + [c for c in keep_cols if c not in {"_player_key", "_prop_key", "_line", "_side"}]
+                ],
+                on=["_player_key", "_prop_key", "_line", "_side"],
+                how="left",
+                suffixes=("", "_s8"),
+            )
+            # fill remaining from player+prop
+            miss = merged.filter(like="Stat G").isna().all(axis=1) if any(
+                str(c).startswith("Stat G") for c in merged.columns
+            ) else pd.Series([True] * len(merged), index=merged.index)
+            if miss.any():
+                s3 = s.drop_duplicates(subset=["_player_key", "_prop_key"], keep="first")
+                fill_cols = [c for c in s3.columns if str(c).startswith("Stat G") or c in {
+                    "Snap L3", "Opp Pass Def Rank", "Opp Rush Def Rank", "Opp Rush Off Rank",
+                    "Opp FG Def Rank", "Team Pass Off Rank", "Team Rush Off Rank",
+                    "Off Identity", "Def Tier", "Def Axis", "Game Total", "Projection",
+                    "L5 Over", "L5 Under", "L10 Over", "L10 Under",
+                }]
+                fill_cols = [c for c in fill_cols if c in s3.columns]
+                extra = s3[["_player_key", "_prop_key"] + fill_cols]
+                merged = merged.merge(extra, on=["_player_key", "_prop_key"], how="left", suffixes=("", "_fill"))
+                for c in fill_cols:
+                    fill_c = f"{c}_fill"
+                    if fill_c in merged.columns:
+                        merged[c] = merged[c].combine_first(merged[fill_c]) if c in merged.columns else merged[fill_c]
+                        merged.drop(columns=[fill_c], inplace=True, errors="ignore")
+        else:
+            s = s.drop_duplicates(subset=["_player_key", "_prop_key"], keep="first")
+            keep_cols = [c for c in s.columns if c not in g.columns or c.startswith("_")]
+            merged = g.merge(
+                s[["_player_key", "_prop_key"] + [c for c in keep_cols if c not in {"_player_key", "_prop_key"}]],
+                on=["_player_key", "_prop_key"],
+                how="left",
+                suffixes=("", "_s8"),
+            )
         pieces.append(merged)
     return pd.concat(pieces, ignore_index=True)
 
@@ -378,6 +600,9 @@ def build(max_week: int = 8) -> pd.DataFrame:
     merged = _merge_step8(raw, step8)
     snaps = _load_snap()
     pace_map = _load_pace_by_team_date()
+    box_by_player = _load_box_by_player()
+    unit_ranks = _load_unit_rank_map()
+    print(f"unit ranks teams={len(unit_ranks)}")
 
     rows: list[dict[str, Any]] = []
     for _, r in merged.iterrows():
@@ -387,33 +612,35 @@ def build(max_week: int = 8) -> pd.DataFrame:
             line_f = float(line)
         except (TypeError, ValueError):
             continue
-        if not math.isfinite(line_f):
+        if not math.isfinite(line_f) or abs(line_f) < 1e-9:
             continue
-        family = prop_family(r.get("prop_norm") or r.get("prop_type_norm"))
+        prop_n = str(r.get("prop_norm") or r.get("prop_type_norm") or "")
+        family = prop_family(prop_n)
         l5 = _dir_hits(r, side, "l5")
         l10 = _dir_hits(r, side, "l10")
-        vals = _stat_window(r, 5)
-        cover_pct, min_m_pct = _cover_min_from_window(vals, line_f, side)
-        # if window missing but projection exists, approximate cover
-        if not math.isfinite(cover_pct) and abs(line_f) > 1e-9:
-            proj = r.get("projection", r.get("Projection"))
-            try:
-                proj_f = float(proj)
-                if side == "OVER":
-                    cover_pct = (proj_f - line_f) / line_f
-                else:
-                    cover_pct = (line_f - proj_f) / line_f
-            except (TypeError, ValueError):
-                pass
-
         player = str(r.get("player") or "")
+        slate = str(r.get("slate_date") or "")
+        vals = _stat_window(r, 5)
+        # Prefer real box L5 when step8 Stat G is thin/missing.
+        if len(vals) < 2:
+            vals = _box_l5_values(box_by_player, player, prop_n, slate)
+        # Only trust cover/min_m from a real L5 window — never projection fallback
+        # (that produced fake 0.0 covers when projection == line).
+        if len(vals) >= 2:
+            cover_pct, min_m_pct = _cover_min_from_window(vals, line_f, side)
+        else:
+            cover_pct, min_m_pct = float("nan"), float("nan")
+
         team = str(r.get("team") or r.get("Team") or "").strip().upper()
         snap = snaps.get(_fold_player(player))
-        if family == "kicking":
-            snap = None
-        pace = pace_map.get((team, str(r.get("slate_date"))))
+        # Kickers / tackles / sacks: offense snap% is the wrong series → null.
+        if family in {"kicking", "tackles", "sacks", "special_teams"} or snap is None:
+            snap_out = float("nan")
+        else:
+            snap_out = float(snap)
+
+        pace = pace_map.get((team, slate))
         if not pace:
-            # derive from Game Total if present
             gt = r.get("Game Total", r.get("game_total"))
             try:
                 gt_f = float(gt)
@@ -423,15 +650,17 @@ def build(max_week: int = 8) -> pd.DataFrame:
 
         d_tier = _pick_d_tier(r, family)
         not_elite = _not_elite_off(r, family)
+        opp = r.get("opp_team") or r.get("Opp")
+        str_gap = _team_strength_gap(unit_ranks, team, opp)
         hit = 1 if str(r.get("result_u")) == "HIT" else 0
         row = {
-            "slate_date": r.get("slate_date"),
+            "slate_date": slate,
             "week": int(r.get("week") or 0),
             "player": player,
             "team": team,
-            "opp_team": r.get("opp_team") or r.get("Opp"),
-            "prop": r.get("prop_type_norm") or r.get("prop_norm"),
-            "prop_norm": r.get("prop_norm"),
+            "opp_team": opp,
+            "prop": r.get("prop_type_norm") or prop_n,
+            "prop_norm": prop_n,
             "prop_family": family,
             "side": side,
             "pick_type": r.get("pick_type"),
@@ -443,11 +672,13 @@ def build(max_week: int = 8) -> pd.DataFrame:
             "l10_hits": l10,
             "min_m_pct": min_m_pct,
             "cover_pct": cover_pct,
-            "snap_l3": snap if snap is not None else float("nan"),
+            "snap_l3": snap_out,
             "opp_d_tier": d_tier,
-            "opp_d_axis": prop_def_axis(r.get("prop_norm")),
+            "opp_d_axis": prop_def_axis(prop_n),
             "not_elite_off": not_elite,
             "pace_tier": pace,
+            "l5_window_n": len(vals),
+            **str_gap,
         }
         row["gate70"] = _gate70_flag(row)
         rows.append(row)

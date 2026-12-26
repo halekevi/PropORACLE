@@ -1,0 +1,238 @@
+{
+  "sport": "NHL",
+  "audit_kind": "PRE_PATCH_board_vs_game_log",
+  "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\nhl\\step8_nhl_pre_log_l5_2026-10-31.xlsx",
+  "ok": false,
+  "n_compared": 147,
+  "n_mismatch": 100,
+  "n_skip": 34,
+  "mismatch_rate": 0.6802721088435374,
+  "sample_mismatches": [
+    {
+      "player": "Jacob Trouba",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board_l5": 3,
+      "log_l5": 5,
+      "log_values": [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "player": "Filip Hronek",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board_l5": 4,
+      "log_l5": 3,
+      "log_values": [
+        0.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "player": "Ridly Greig",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board_l5": 4,
+      "log_l5": 3,
+      "log_values": [
+        1.0,
+        2.0,
+        2.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "player": "Jake Sanderson",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 2.5,
+      "board_l5": 5,
+      "log_l5": 3,
+      "log_values": [
+        4.0,
+        2.0,
+        2.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "player": "Martin Necas",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 2.5,
+      "board_l5": 5,
+      "log_l5": 3,
+      "log_values": [
+        2.0,
+        3.0,
+        1.0,
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "player": "Anton Frondell",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board_l5": 3,
+      "log_l5": 4,
+      "log_values": [
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "player": "Easton Cowan",
+      "prop": "points",
+      "side": "OVER",
+      "line": 0.5,
+      "board_l5": 4,
+      "log_l5": 5,
+      "log_values": [
+        3.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "player": "Emil Heineman",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board_l5": 3,
+      "log_l5": 2,
+      "log_values": [
+        0.0,
+        6.0,
+        0.0,
+        4.0,
+        2.0
+      ]
+    },
+    {
+      "player": "Brandt Clarke",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board_l5": 2,
+      "log_l5": 4,
+      "log_values": [
+        2.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "player": "Alex Laferriere",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 2.5,
+      "board_l5": 4,
+      "log_l5": 3,
+      "log_values": [
+        2.0,
+        0.0,
+        2.0,
+        5.0,
+        7.0
+      ]
+    },
+    {
+      "player": "Adam Fantilli",
+      "prop": "hits",
+      "side": "UNDER",
+      "line": 2.5,
+      "board_l5": 4,
+      "log_l5": 2,
+      "log_values": [
+        0.0,
+        2.0,
+        3.0,
+        3.0,
+        5.0
+      ]
+    },
+    {
+      "player": "Valeri Nichushkin",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board_l5": 3,
+      "log_l5": 4,
+      "log_values": [
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "player": "Nazem Kadri",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 2.5,
+      "board_l5": 2,
+      "log_l5": 4,
+      "log_values": [
+        1.0,
+        2.0,
+        1.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "player": "Anthony Cirelli",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 1.5,
+      "board_l5": 4,
+      "log_l5": 3,
+      "log_values": [
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "player": "David Pastrnak",
+      "prop": "shots_on_goal",
+      "side": "UNDER",
+      "line": 3.5,
+      "board_l5": 1,
+      "log_l5": 4,
+      "log_values": [
+        0.0,
+        3.0,
+        5.0,
+        1.0,
+        3.0
+      ]
+    }
+  ],
+  "note": "PRE-PATCH L5 mismatch 100/147 (68.0%) \u2014 this is the real check"
+}

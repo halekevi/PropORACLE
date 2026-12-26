@@ -1,0 +1,10 @@
+{
+  "lookahead": {
+    "ok": true,
+    "n_checked": 3456,
+    "n_thin_with_l5": 0,
+    "n_value_mismatch": 0,
+    "rule": "L5/L10 use only prior card-window played (rounds>0) games"
+  },
+  "ok": true
+}

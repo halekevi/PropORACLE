@@ -68,6 +68,23 @@ def test_insufficient_and_ok():
 def test_l5_hits_without_games():
     assert l5_hits_without_games({"l5_over": 5, "stat_last5_avg": "", "games_used": ""})
     assert not l5_hits_without_games({"l5_over": 5, "stat_last5_avg": 22.2, "games_used": 8})
+    # CFB step8 clean columns (main_cp writer) — must not false-drop.
+    assert not l5_hits_without_games(
+        {"L5 Over": 5, "Last 5 Avg": 39.4, "Games Played": 20}
+    )
+    assert not l5_hits_without_games(
+        {"l5_over": 5, "Season Avg": 28.85, "Games Played": 10}
+    )
+    ok, why = row_qualifies_for_list(
+        {
+            "Prop": "Rush Yards",
+            "Line": 4.5,
+            "L5 Over": 5,
+            "Last 5 Avg": 18.2,
+            "Games Played": 12,
+        }
+    )
+    assert ok, why
 
 
 def test_list_gate():

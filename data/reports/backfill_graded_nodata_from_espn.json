@@ -1,0 +1,414 @@
+{
+  "pulled_at": "2026-10-31T20:28:24Z",
+  "window_days": 7,
+  "sports": {
+    "NHL": {
+      "index_players": 983,
+      "files": [
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-10-20\\graded_nhl_2026-10-20.xlsx",
+          "sheet": null,
+          "rows": 247,
+          "filled": 5,
+          "dnp_void_marked": 0,
+          "still_nodata": 33,
+          "void_before": 38,
+          "void_after": 33
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-10-24\\graded_nhl_2026-10-24.xlsx",
+          "sheet": null,
+          "rows": 247,
+          "filled": 7,
+          "dnp_void_marked": 0,
+          "still_nodata": 37,
+          "void_before": 44,
+          "void_after": 37
+        }
+      ],
+      "filled_total": 12,
+      "void_before": 82,
+      "void_after": 70
+    },
+    "SOCCER": {
+      "index_players": 13198,
+      "files": [
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-03\\graded_soccer_2026-08-03.xlsx",
+          "sheet": null,
+          "rows": 553,
+          "filled": 12,
+          "dnp_void_marked": 51,
+          "still_nodata": 187,
+          "void_before": 48,
+          "void_after": 51
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-16\\graded_soccer_2026-08-16.xlsx",
+          "sheet": null,
+          "rows": 6484,
+          "filled": 96,
+          "dnp_void_marked": 95,
+          "still_nodata": 2220,
+          "void_before": 0,
+          "void_after": 95
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-24\\graded_soccer_2026-08-24.xlsx",
+          "sheet": null,
+          "rows": 2191,
+          "filled": 33,
+          "dnp_void_marked": 8,
+          "still_nodata": 950,
+          "void_before": 11,
+          "void_after": 19
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-10-24\\graded_soccer_2026-10-24.xlsx",
+          "sheet": null,
+          "rows": 2411,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 2411,
+          "void_before": 0,
+          "void_after": 0
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-10-20\\graded_soccer_2026-10-20.xlsx",
+          "rows": 0,
+          "filled": 0,
+          "still_nodata": 0
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-27\\graded_soccer_2026-09-27.xlsx",
+          "rows": 0,
+          "filled": 0,
+          "still_nodata": 0
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-14\\graded_soccer_2026-09-14.xlsx",
+          "rows": 0,
+          "filled": 0,
+          "still_nodata": 0
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-13\\graded_soccer_2026-09-13.xlsx",
+          "rows": 0,
+          "filled": 0,
+          "still_nodata": 0
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-10\\graded_soccer_2026-09-10.xlsx",
+          "rows": 0,
+          "filled": 0,
+          "still_nodata": 0
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-09\\graded_soccer_2026-09-09.xlsx",
+          "rows": 0,
+          "filled": 0,
+          "still_nodata": 0
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-29\\graded_soccer_2026-08-29.xlsx",
+          "rows": 0,
+          "filled": 0,
+          "still_nodata": 0
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-17\\graded_soccer_2026-08-17.xlsx",
+          "rows": 0,
+          "filled": 0,
+          "still_nodata": 0
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-07-29\\graded_soccer_2026-07-29.xlsx",
+          "sheet": null,
+          "rows": 2121,
+          "filled": 57,
+          "dnp_void_marked": 49,
+          "still_nodata": 774,
+          "void_before": 25,
+          "void_after": 73
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-07-28\\graded_soccer_2026-07-28.xlsx",
+          "sheet": null,
+          "rows": 691,
+          "filled": 30,
+          "dnp_void_marked": 9,
+          "still_nodata": 233,
+          "void_before": 0,
+          "void_after": 9
+        }
+      ],
+      "filled_total": 228,
+      "void_before": 84,
+      "void_after": 247
+    },
+    "NFL": {
+      "index_players": 2899,
+      "files": [
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-23\\graded_nfl_2026-08-23.xlsx",
+          "sheet": "Box Raw",
+          "rows": 20,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 1,
+          "void_before": 1,
+          "void_after": 1
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-09\\graded_nfl_2026-09-09.xlsx",
+          "sheet": "Box Raw",
+          "rows": 464,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 20,
+          "void_before": 20,
+          "void_after": 20
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-10\\graded_nfl_2026-09-10.xlsx",
+          "sheet": "Box Raw",
+          "rows": 648,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 71,
+          "void_before": 71,
+          "void_after": 71
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-13\\graded_nfl_2026-09-13.xlsx",
+          "sheet": "Box Raw",
+          "rows": 597,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 52,
+          "void_before": 52,
+          "void_after": 52
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-14\\graded_nfl_2026-09-14.xlsx",
+          "sheet": "Box Raw",
+          "rows": 538,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 1,
+          "void_before": 1,
+          "void_after": 1
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-10-24\\graded_nfl_2026-10-24.xlsx",
+          "sheet": "Box Raw",
+          "rows": 5,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 0,
+          "void_before": 0,
+          "void_after": 0
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-27\\graded_nfl_2026-09-27.xlsx",
+          "sheet": "Box Raw",
+          "rows": 577,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 337,
+          "void_before": 337,
+          "void_after": 337
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-29\\graded_nfl_2026-08-29.xlsx",
+          "rows": 0,
+          "filled": 0,
+          "still_nodata": 0
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-24\\graded_nfl_2026-08-24.xlsx",
+          "rows": 0,
+          "filled": 0,
+          "still_nodata": 0
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-17\\graded_nfl_2026-08-17.xlsx",
+          "rows": 0,
+          "filled": 0,
+          "still_nodata": 0
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-16\\graded_nfl_2026-08-16.xlsx",
+          "rows": 0,
+          "filled": 0,
+          "still_nodata": 0
+        }
+      ],
+      "filled_total": 0,
+      "void_before": 482,
+      "void_after": 482
+    },
+    "TENNIS": {
+      "index_players": 1671,
+      "files": [
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-07-28\\graded_tennis_2026-07-28.xlsx",
+          "sheet": "Box Raw",
+          "rows": 874,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 2,
+          "void_before": 2,
+          "void_after": 2
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-07-29\\graded_tennis_2026-07-29.xlsx",
+          "sheet": "Box Raw",
+          "rows": 556,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 51,
+          "void_before": 51,
+          "void_after": 51
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-03\\graded_tennis_2026-08-03.xlsx",
+          "sheet": "Box Raw",
+          "rows": 212,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 15,
+          "void_before": 15,
+          "void_after": 15
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-16\\graded_tennis_2026-08-16.xlsx",
+          "sheet": "Box Raw",
+          "rows": 1184,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 29,
+          "void_before": 29,
+          "void_after": 29
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-17\\graded_tennis_2026-08-17.xlsx",
+          "sheet": "Box Raw",
+          "rows": 579,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 28,
+          "void_before": 28,
+          "void_after": 28
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-24\\graded_tennis_2026-08-24.xlsx",
+          "sheet": "Box Raw",
+          "rows": 498,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 23,
+          "void_before": 23,
+          "void_after": 23
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-29\\graded_tennis_2026-08-29.xlsx",
+          "sheet": "Box Raw",
+          "rows": 3510,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 2758,
+          "void_before": 2758,
+          "void_after": 2758
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-09\\graded_tennis_2026-09-09.xlsx",
+          "sheet": "Box Raw",
+          "rows": 347,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 23,
+          "void_before": 23,
+          "void_after": 23
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-10\\graded_tennis_2026-09-10.xlsx",
+          "sheet": "Box Raw",
+          "rows": 239,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 15,
+          "void_before": 15,
+          "void_after": 15
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-13\\graded_tennis_2026-09-13.xlsx",
+          "sheet": "Box Raw",
+          "rows": 511,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 254,
+          "void_before": 254,
+          "void_after": 254
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-14\\graded_tennis_2026-09-14.xlsx",
+          "sheet": "Box Raw",
+          "rows": 951,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 316,
+          "void_before": 316,
+          "void_after": 316
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-10-20\\graded_tennis_2026-10-20.xlsx",
+          "sheet": "Box Raw",
+          "rows": 3510,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 2389,
+          "void_before": 2389,
+          "void_after": 2389
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-09-27\\graded_tennis_2026-09-27.xlsx",
+          "sheet": null,
+          "rows": 148,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 26,
+          "void_before": 26,
+          "void_after": 26
+        },
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-10-24\\graded_tennis_2026-10-24.xlsx",
+          "rows": 0,
+          "filled": 0,
+          "still_nodata": 0
+        }
+      ],
+      "filled_total": 0,
+      "void_before": 5929,
+      "void_after": 5929
+    },
+    "GOLF": {
+      "index_players": 238,
+      "files": [
+        {
+          "file": "H:\\PropORACLE\\outputs\\2026-08-30\\graded_golf_2026-08-30.xlsx",
+          "sheet": "Box Raw",
+          "rows": 77,
+          "filled": 0,
+          "dnp_void_marked": 0,
+          "still_nodata": 21,
+          "void_before": 21,
+          "void_after": 21
+        }
+      ],
+      "filled_total": 0,
+      "void_before": 21,
+      "void_after": 21
+    }
+  }
+}

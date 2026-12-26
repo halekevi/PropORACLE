@@ -1004,9 +1004,12 @@ function Run-NBAPeriodPipeline {
             foreach ($line in $out) { Write-Host "        $line" -ForegroundColor DarkGray }
             if ($exit -ne 0) {
                 $joined = ($out | Out-String)
-                if ($joined -match "No projections returned") {
-                    Write-Host "      No live $tagLower board right now — clearing stale period files and skipping." -ForegroundColor DarkGray
-                    foreach ($stale in @($step2, $step3, $step4, $step5, $step6, $step7, $step8Csv, $step8Xlsx)) {
+                # Empty board OR BOARD_TOO_SMALL on a still-thin period slate = no_slate
+                # (soft success). Do not leave step1 without step8, and wipe dated roots
+                # so combined does not see a stale Sports/ undated repair.
+                if ($joined -match "No projections returned|BOARD_TOO_SMALL") {
+                    Write-Host "      No usable $tagLower board right now — clearing stale period files and skipping." -ForegroundColor DarkGray
+                    foreach ($stale in @($step1, $step2, $step3, $step4, $step5, $step6, $step7, $step8Csv, $step8Xlsx)) {
                         Remove-Item $stale -Force -ErrorAction SilentlyContinue
                     }
                     Remove-Item $datedOut -Force -ErrorAction SilentlyContinue

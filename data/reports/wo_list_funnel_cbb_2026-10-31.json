@@ -1,0 +1,22 @@
+{
+  "sport": "CBB",
+  "board": "H:\\PropORACLE_main_cp\\outputs\\2026-10-31\\cbb\\step8_cbb_direction_clean.xlsx",
+  "ok": true,
+  "n_5of5": 0,
+  "n_4of5": 0,
+  "n_goblin_5of5": 0,
+  "partial_shown": 0,
+  "dropped_thin": 0,
+  "funnel": {
+    "board_rows": 1,
+    "pick_type_missing_assumed_standard": 1,
+    "dropped_demon": 0,
+    "standard_rows": 1,
+    "goblin_rows": 0,
+    "dropped_no_l5": 1
+  },
+  "gates": {
+    "5of5": "Standard, L5=5, L10>=8, L10_n>=7, no Demon/Longest/Shortest/Combo/Fantasy",
+    "4of5": "Standard, L5>=4, same exclusions (may fail L10)"
+  }
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "source": "data\\reports\\l5eq5_all_picks_2026-11-01.csv",
+    "sport": "NFL",
+    "rows": 113,
+    "teams": 19,
+    "empty_ranks_before": 113,
+    "empty_ranks_after": 0,
+    "oldest_rank_as_of": "2026-11-01",
+    "unmatched_abbrevs": [],
+    "logged_at": "2026-10-31T13:08:07Z"
+  },
+  {
+    "source": "Sports\\NFL\\outputs\\step8_nfl_direction_clean.xlsx",
+    "sport": "NFL",
+    "rows": 3277,
+    "teams": 30,
+    "empty_ranks_before": 3277,
+    "empty_ranks_after": 15,
+    "oldest_rank_as_of": "2026-11-01",
+    "unmatched_abbrevs": [],
+    "logged_at": "2026-10-31T13:08:12Z"
+  }
+]

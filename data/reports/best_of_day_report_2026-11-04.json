@@ -1,0 +1,308 @@
+{
+  "built_at_et": "2026-11-04T07:02:34.273382-05:00",
+  "tip_buffer_min": 30,
+  "rule_1b": true,
+  "rule_1a_demons": true,
+  "preview": false,
+  "standard": {
+    "book": "Standard",
+    "qualifying": [
+      "CFB",
+      "NHL",
+      "TENNIS"
+    ],
+    "sport_meta": {
+      "NBA": {
+        "sport": "NBA",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CFB": {
+        "sport": "CFB",
+        "list_rows": 1,
+        "after_tip": 1,
+        "top3": 1,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Harold Mack OVER Receiving Yards 29.5 L10=9/10 tip=2026-11-04T19:30:00"
+        ]
+      },
+      "NHL": {
+        "sport": "NHL",
+        "list_rows": 4,
+        "after_tip": 4,
+        "top3": 3,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Aaron Ekblad UNDER plus/minus 0.5 L10=10/10 tip=2026-11-04 7:30 PM",
+          "Gustav Forsling UNDER plus/minus 0.5 L10=9/10 tip=2026-11-04 7:30 PM",
+          "Joel Farabee OVER points 0.5 L10=8/10 tip=2026-11-04 10:00 PM"
+        ]
+      },
+      "NFL": {
+        "sport": "NFL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "TENNIS": {
+        "sport": "TENNIS",
+        "list_rows": 5,
+        "after_tip": 2,
+        "top3": 2,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Despina Papamichail OVER Total Games Won 7.5 L10=10/10 tip=2026-11-04 12:10",
+          "Novak Djokovic OVER Total Games 22.5 L10=10/10 tip=2026-11-04 08:40"
+        ]
+      },
+      "SOCCER": {
+        "sport": "SOCCER",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "GOLF": {
+        "sport": "GOLF",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CBB": {
+        "sport": "CBB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      }
+    },
+    "pool": 6,
+    "tickets": [
+      "bestofday_standard_2leg",
+      "bestofday_standard_3leg",
+      "bestofday_standard_4leg",
+      "bestofday_standard_5leg",
+      "bestofday_standard_6leg"
+    ],
+    "skipped": {
+      "NBA": "empty 5/5 list",
+      "NFL": "empty 5/5 list",
+      "SOCCER": "empty 5/5 list",
+      "GOLF": "empty 5/5 list",
+      "CBB": "empty 5/5 list"
+    }
+  },
+  "goblin": {
+    "book": "Goblin",
+    "qualifying": [
+      "CFB",
+      "NHL",
+      "TENNIS",
+      "SOCCER"
+    ],
+    "sport_meta": {
+      "NBA": {
+        "sport": "NBA",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CFB": {
+        "sport": "CFB",
+        "list_rows": 12,
+        "after_tip": 12,
+        "top3": 3,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Donovan Hamilton OVER Receiving Yards 9.5 L10=10/10 tip=2026-11-04T19:00:00",
+          "Harold Mack OVER Receiving Yards 9.5 L10=10/10 tip=2026-11-04T19:30:00",
+          "Braydon Bennett OVER Rush Yards 9.5 L10=9/10 tip=2026-11-04T19:30:00"
+        ]
+      },
+      "NHL": {
+        "sport": "NHL",
+        "list_rows": 7,
+        "after_tip": 7,
+        "top3": 3,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Anton Frondell OVER shots_on_goal 0.5 L10=10/10 tip=2026-11-04 7:30 PM",
+          "Noah Ostlund OVER shots_on_goal 0.5 L10=10/10 tip=2026-11-04 7:30 PM",
+          "Berkly Catton OVER shots_on_goal 0.5 L10=9/10 tip=2026-11-04 10:00 PM"
+        ]
+      },
+      "TENNIS": {
+        "sport": "TENNIS",
+        "list_rows": 11,
+        "after_tip": 6,
+        "top3": 3,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Karen Khachanov OVER Total Games 19.5 L10=10/10 tip=2026-11-04 09:30",
+          "Novak Djokovic OVER Total Games 18.5 L10=10/10 tip=2026-11-04 08:40",
+          "Taylor Fritz OVER Total Games 18.5 L10=10/10 tip=2026-11-04 08:50"
+        ]
+      },
+      "SOCCER": {
+        "sport": "SOCCER",
+        "list_rows": 2,
+        "after_tip": 2,
+        "top3": 2,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Timothy Weah OVER Shots 0.5 L10=8/10 tip=2026-11-05T15:00:00",
+          "Neal Maupay OVER Shots 0.5 L10=7/7 tip=2026-11-05T15:00:00"
+        ]
+      },
+      "GOLF": {
+        "sport": "GOLF",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CBB": {
+        "sport": "CBB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      }
+    },
+    "pool": 11,
+    "tickets": [
+      "bestofday_goblin_2leg",
+      "bestofday_goblin_3leg",
+      "bestofday_goblin_4leg",
+      "bestofday_goblin_5leg",
+      "bestofday_goblin_6leg"
+    ],
+    "skipped": {
+      "NBA": "empty 5/5 list",
+      "GOLF": "empty 5/5 list",
+      "CBB": "empty 5/5 list"
+    }
+  },
+  "demon": {
+    "book": "Demon",
+    "qualifying": [
+      "TENNIS"
+    ],
+    "sport_meta": {
+      "NBA": {
+        "sport": "NBA",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CFB": {
+        "sport": "CFB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NHL": {
+        "sport": "NHL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "NFL": {
+        "sport": "NFL",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "TENNIS": {
+        "sport": "TENNIS",
+        "list_rows": 7,
+        "after_tip": 2,
+        "top3": 1,
+        "qualified": true,
+        "skip": null,
+        "players": [
+          "Novak Djokovic OVER Total Games 24.5 L10=10/10 tip=2026-11-04 08:40"
+        ]
+      },
+      "SOCCER": {
+        "sport": "SOCCER",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "GOLF": {
+        "sport": "GOLF",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      },
+      "CBB": {
+        "sport": "CBB",
+        "list_rows": 0,
+        "after_tip": 0,
+        "top3": 0,
+        "qualified": false,
+        "skip": "empty 5/5 list",
+        "players": []
+      }
+    },
+    "pool": 1,
+    "tickets": [],
+    "skipped": {
+      "NBA": "empty 5/5 list",
+      "CFB": "empty 5/5 list",
+      "NHL": "empty 5/5 list",
+      "NFL": "empty 5/5 list",
+      "SOCCER": "empty 5/5 list",
+      "GOLF": "empty 5/5 list",
+      "CBB": "empty 5/5 list"
+    }
+  }
+}

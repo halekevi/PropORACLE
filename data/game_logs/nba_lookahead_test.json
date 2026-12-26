@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "n_checked": 32981,
+  "n_mismatch": 0,
+  "n_same_day_pairs": 0,
+  "rule": "rest_days = (game_date - prior_game_date).days - 1; prior strictly earlier row after sort"
+}

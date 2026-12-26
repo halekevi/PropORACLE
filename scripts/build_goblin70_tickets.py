@@ -2462,6 +2462,41 @@ def main() -> int:
         except Exception as exc:
             print(f"WARN: NFL Demon rec-floor observe skipped ({exc})")
         try:
+            from utils.cfb_goblin_forward_shadow import (
+                grade_pending as grade_cfb_forward,
+                record_cfb_goblin_forward,
+            )
+
+            grade_cfb_forward()
+            cfb_f = record_cfb_goblin_forward(board or [], date=args.date)
+            payload["cfb_goblin_forward"] = {
+                "track": cfb_f["track"],
+                "placed": False,
+                "face_verified_board": cfb_f["face_verified_board"],
+                "n_legs": cfb_f["n_legs"],
+                "n_slips": cfb_f["n_slips"],
+                "by_arm": cfb_f["by_arm"],
+                "skipped": cfb_f["skipped"],
+                "incomplete": cfb_f.get("incomplete"),
+                "warnings": cfb_f.get("warnings") or [],
+                "check_detail": cfb_f.get("check_detail") or {},
+                "board_sha": cfb_f.get("board_sha"),
+                "legs": [
+                    f"{l.get('arm')} {l.get('player')} {l.get('prop_canon')} O{l.get('line')}"
+                    for l in cfb_f["legs"]
+                ],
+            }
+            status = "INCOMPLETE" if cfb_f.get("incomplete") else "ok"
+            print(
+                f"  [observe] CFB Goblin forward (prereg 2026-10-30): {cfb_f['n_legs']} legs, "
+                f"slips {cfb_f['n_slips']}, by_arm={cfb_f['by_arm']}, "
+                f"face_verified={cfb_f['face_verified_board']}, status={status}"
+            )
+            for w in cfb_f.get("warnings") or []:
+                print(f"  [observe] CFB Goblin forward WARN: {w}")
+        except Exception as exc:
+            print(f"WARN: CFB Goblin forward shadow skipped ({exc})")
+        try:
             from utils.volume_floor_role_tag import annotate_nfl_logs
 
             n_tag = annotate_nfl_logs(board or [], date=args.date)

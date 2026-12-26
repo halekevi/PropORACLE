@@ -197,9 +197,15 @@
     const list = players || [];
     if (view === "all") return list;
     if (view === "bottom") {
-      return list
+      const bot = list
         .filter((p) => leaderSlice(p) === "bottom")
         .sort((a, b) => (a.bottom_rank_on_team || 99) - (b.bottom_rank_on_team || 99))
+        .slice(0, LEADER_N);
+      if (bot.length) return bot;
+      // Small team lists (<= 5 players): show the lowest producers instead of an empty table.
+      return list
+        .slice()
+        .sort((a, b) => (a.season_avg == null ? 0 : a.season_avg) - (b.season_avg == null ? 0 : b.season_avg))
         .slice(0, LEADER_N);
     }
     return list

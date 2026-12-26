@@ -1,0 +1,30 @@
+{
+  "sport": "SOCCER",
+  "board": "H:\\PropORACLE\\outputs\\2026-10-31\\soccer\\step8_soccer_direction_clean.xlsx",
+  "ok": true,
+  "n_5of5": 1,
+  "n_4of5": 2,
+  "n_goblin_5of5": 10,
+  "partial_shown": 0,
+  "dropped_thin": 0,
+  "funnel": {
+    "board_rows": 5078,
+    "l5_source": "game_log",
+    "dropped_demon": 4218,
+    "standard_rows": 137,
+    "goblin_rows": 723,
+    "dropped_no_gamelog_l5": 102,
+    "dropped_saves_off_tickets": 24,
+    "kept_4of5": 2,
+    "dropped_l5_below_4": 8,
+    "kept_5of5": 1,
+    "goblin_dropped_l5": 665,
+    "goblin_dropped_saves": 36,
+    "goblin_kept_5of5": 10,
+    "goblin_dropped_l10": 12
+  },
+  "gates": {
+    "5of5": "Standard, L5=5, L10>=8, L10_n>=7, no Demon/Longest/Shortest/Combo/Fantasy",
+    "4of5": "Standard, L5>=4, same exclusions (may fail L10)"
+  }
+}

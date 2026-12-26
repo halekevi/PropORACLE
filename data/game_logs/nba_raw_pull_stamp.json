@@ -1,0 +1,8 @@
+{
+  "pulled_at": "2026-10-31T17:03:03Z",
+  "source_db": "H:\\PropORACLE\\data\\cache\\proporacle_ref.db",
+  "provider": "ESPN via build_boxscore_ref.py",
+  "n_raw": 33865,
+  "date_min": "2025-10-10",
+  "date_max": "2026-10-30"
+}

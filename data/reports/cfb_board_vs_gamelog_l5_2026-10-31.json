@@ -1,0 +1,10 @@
+{
+  "sport": "CFB",
+  "ok": false,
+  "n_compared": 0,
+  "n_mismatch": 0,
+  "n_skip": 979,
+  "mismatch_rate": null,
+  "sample_mismatches": [],
+  "note": "board present but 0 comparable Standard L5 rows (skipped=979); expand prop map / fill board L5"
+}

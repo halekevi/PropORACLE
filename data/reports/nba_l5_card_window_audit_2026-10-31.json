@@ -1,0 +1,233 @@
+{
+  "pulled_at": "2026-10-31T17:15:37Z",
+  "rule": "L5/L10 = last 5/10 played games in REGULAR+PLAYIN+PLAYOFF, newest first; exclude DNP (minutes<=0) and preseason; phase is display-only",
+  "game_log": "H:\\PropORACLE\\data\\game_logs\\nba_player_games.parquet",
+  "board": "H:\\PropORACLE_main_cp\\outputs\\2026-10-30\\step8_nba_direction_clean_2026-10-30.xlsx",
+  "board_standard_rows": 1274,
+  "hard_checks": {
+    "scoot_ptsasts_u17_5": {
+      "ok": true,
+      "col": "pa",
+      "vals_oldest_to_newest": [
+        5.0,
+        16.0,
+        6.0,
+        5.0,
+        9.0
+      ],
+      "vals_newest_first": [
+        9.0,
+        5.0,
+        6.0,
+        16.0,
+        5.0
+      ],
+      "dates_oldest_to_newest": [
+        "2026-04-28",
+        "2026-10-21",
+        "2026-10-23",
+        "2026-10-27",
+        "2026-10-29"
+      ],
+      "phases_oldest_to_newest": [
+        "PLAYOFF",
+        "REGULAR",
+        "REGULAR",
+        "REGULAR",
+        "REGULAR"
+      ],
+      "over": 0,
+      "under": 5,
+      "push": 0,
+      "n": 5,
+      "expect_under": 5,
+      "expect_vals_newest_first": [
+        9.0,
+        5.0,
+        6.0,
+        16.0,
+        5.0
+      ],
+      "pass": true
+    },
+    "camara_rebsasts_u6_5": {
+      "ok": true,
+      "col": "ra",
+      "vals_oldest_to_newest": [
+        10.0,
+        5.0,
+        3.0,
+        2.0,
+        3.0
+      ],
+      "vals_newest_first": [
+        3.0,
+        2.0,
+        3.0,
+        5.0,
+        10.0
+      ],
+      "dates_oldest_to_newest": [
+        "2026-04-28",
+        "2026-10-21",
+        "2026-10-23",
+        "2026-10-27",
+        "2026-10-29"
+      ],
+      "phases_oldest_to_newest": [
+        "PLAYOFF",
+        "REGULAR",
+        "REGULAR",
+        "REGULAR",
+        "REGULAR"
+      ],
+      "over": 1,
+      "under": 4,
+      "push": 0,
+      "n": 5,
+      "expect_under": 4,
+      "expect_vals_newest_first_wo": [
+        3.0,
+        2.0,
+        4.0,
+        5.0,
+        10.0
+      ],
+      "note": "WO listed a 4 in one slot; our ESPN boxes give 3 there. Directional 4/5 still holds.",
+      "pass": true
+    }
+  },
+  "mismatch": {
+    "n_compared": 1063,
+    "n_mismatch": 4,
+    "n_unmapped_prop": 18,
+    "n_thin_lt5": 184,
+    "mismatch_rate": 0.0038
+  },
+  "mismatch_sample": [
+    {
+      "player": "Kevin Durant",
+      "prop": "Pts+Rebs+Asts",
+      "line": 32.5,
+      "asof": "2026-10-30",
+      "board_over": 3,
+      "board_under": 2,
+      "ours_over": 2,
+      "ours_under": 3,
+      "vals_newest_first": [
+        27.0,
+        34.0,
+        28.0,
+        32.0,
+        39.0
+      ],
+      "dates": [
+        "2026-10-28",
+        "2026-10-26",
+        "2026-10-24",
+        "2026-10-23",
+        "2026-10-21"
+      ],
+      "phases": [
+        "REGULAR",
+        "REGULAR",
+        "REGULAR",
+        "REGULAR",
+        "REGULAR"
+      ]
+    },
+    {
+      "player": "Wendell Carter",
+      "prop": "Blks+Stls",
+      "line": 1.5,
+      "asof": "2026-10-30",
+      "board_over": 2,
+      "board_under": 3,
+      "ours_over": 3,
+      "ours_under": 2,
+      "vals_newest_first": [
+        1.0,
+        2.0,
+        2.0,
+        2.0,
+        1.0
+      ],
+      "dates": [
+        "2026-10-28",
+        "2026-10-25",
+        "2026-10-23",
+        "2026-10-21",
+        "2026-05-03"
+      ],
+      "phases": [
+        "REGULAR",
+        "REGULAR",
+        "REGULAR",
+        "REGULAR",
+        "PLAYOFF"
+      ]
+    },
+    {
+      "player": "Anthony Davis",
+      "prop": "Pts+Asts",
+      "line": 23.5,
+      "asof": "2026-10-30",
+      "board_over": 2,
+      "board_under": 3,
+      "ours_over": 3,
+      "ours_under": 2,
+      "vals_newest_first": [
+        21.0,
+        29.0,
+        24.0,
+        9.0,
+        38.0
+      ],
+      "dates": [
+        "2026-10-28",
+        "2026-10-26",
+        "2026-10-24",
+        "2026-10-23",
+        "2026-10-21"
+      ],
+      "phases": [
+        "REGULAR",
+        "REGULAR",
+        "REGULAR",
+        "REGULAR",
+        "REGULAR"
+      ]
+    },
+    {
+      "player": "Kyshawn George",
+      "prop": "Assists",
+      "line": 4.0,
+      "asof": "2026-10-30",
+      "board_over": 2,
+      "board_under": 3,
+      "ours_over": 1,
+      "ours_under": 3,
+      "vals_newest_first": [
+        11.0,
+        2.0,
+        4.0,
+        3.0,
+        3.0
+      ],
+      "dates": [
+        "2026-10-28",
+        "2026-10-26",
+        "2026-10-24",
+        "2026-10-23",
+        "2026-10-21"
+      ],
+      "phases": [
+        "REGULAR",
+        "REGULAR",
+        "REGULAR",
+        "REGULAR",
+        "REGULAR"
+      ]
+    }
+  ]
+}

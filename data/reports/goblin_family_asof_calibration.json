@@ -1,0 +1,310 @@
+{
+  "generated_at": "2026-10-30T21:37:50.925999+00:00",
+  "rules": {
+    "pick": "goblin",
+    "side": "OVER",
+    "l5": 5,
+    "unit": "player \u00d7 prop_family \u00d7 night",
+    "zero_fill": "kept in primary",
+    "excluded": [
+      "flag_no_player_match",
+      "flag_actuals_stat_absent",
+      "flag_stat_attach_invalid",
+      "flag_face_unverified",
+      "flag_two_player_combo",
+      "flag_blank_prop",
+      "VOID/UNKNOWN"
+    ]
+  },
+  "cells": [
+    {
+      "sport": "CFB",
+      "family": "pass_yds",
+      "raw_goblin_l5eq5_rows": 104,
+      "primary_before_ppn": 101,
+      "ppn": {
+        "n": 58,
+        "hits": 44,
+        "misses": 14,
+        "nights": 10,
+        "zero_fill_n": 0,
+        "rate": 0.7586206896551724,
+        "wilson_lo": 0.6346977437031315,
+        "wilson_hi": 0.8504126027303373
+      },
+      "ppn_hardest_line": {
+        "n": 58,
+        "hits": 44,
+        "misses": 14,
+        "nights": 10,
+        "zero_fill_n": 0,
+        "rate": 0.7586206896551724,
+        "wilson_lo": 0.6346977437031315,
+        "wilson_hi": 0.8504126027303373
+      },
+      "ppn_deepest_discount": {
+        "n": 58,
+        "hits": 45,
+        "misses": 13,
+        "nights": 10,
+        "zero_fill_n": 0,
+        "rate": 0.7758620689655172,
+        "wilson_lo": 0.6533863695244156,
+        "wilson_hi": 0.8640646666712842
+      },
+      "ppn_excluding_zero_fill": {
+        "n": 58,
+        "hits": 44,
+        "misses": 14,
+        "nights": 10,
+        "zero_fill_n": 0,
+        "rate": 0.7586206896551724,
+        "wilson_lo": 0.6346977437031315,
+        "wilson_hi": 0.8504126027303373
+      },
+      "ppn_zero_fill_only": {
+        "n": 0,
+        "hits": 0,
+        "misses": 0,
+        "nights": 0,
+        "zero_fill_n": 0,
+        "rate": null,
+        "wilson_lo": null,
+        "wilson_hi": null
+      },
+      "note": "Primary ppn = hardest L5=5 line per player\u00d7family\u00d7night (conservative). Deepest-discount ppn is ticket-shaped and inflates. Zero-fill kept."
+    },
+    {
+      "sport": "CFB",
+      "family": "rush_yds",
+      "raw_goblin_l5eq5_rows": 260,
+      "primary_before_ppn": 243,
+      "ppn": {
+        "n": 138,
+        "hits": 99,
+        "misses": 39,
+        "nights": 14,
+        "zero_fill_n": 0,
+        "rate": 0.717391304347826,
+        "wilson_lo": 0.637168824023688,
+        "wilson_hi": 0.7858382486545671
+      },
+      "ppn_hardest_line": {
+        "n": 138,
+        "hits": 99,
+        "misses": 39,
+        "nights": 14,
+        "zero_fill_n": 0,
+        "rate": 0.717391304347826,
+        "wilson_lo": 0.637168824023688,
+        "wilson_hi": 0.7858382486545671
+      },
+      "ppn_deepest_discount": {
+        "n": 138,
+        "hits": 108,
+        "misses": 30,
+        "nights": 14,
+        "zero_fill_n": 0,
+        "rate": 0.782608695652174,
+        "wilson_lo": 0.7066435171434168,
+        "wilson_hi": 0.843265677338315
+      },
+      "ppn_excluding_zero_fill": {
+        "n": 138,
+        "hits": 99,
+        "misses": 39,
+        "nights": 14,
+        "zero_fill_n": 0,
+        "rate": 0.717391304347826,
+        "wilson_lo": 0.637168824023688,
+        "wilson_hi": 0.7858382486545671
+      },
+      "ppn_zero_fill_only": {
+        "n": 0,
+        "hits": 0,
+        "misses": 0,
+        "nights": 0,
+        "zero_fill_n": 0,
+        "rate": null,
+        "wilson_lo": null,
+        "wilson_hi": null
+      },
+      "note": "Primary ppn = hardest L5=5 line per player\u00d7family\u00d7night (conservative). Deepest-discount ppn is ticket-shaped and inflates. Zero-fill kept."
+    },
+    {
+      "sport": "CFB",
+      "family": "rec_yds",
+      "raw_goblin_l5eq5_rows": 430,
+      "primary_before_ppn": 359,
+      "ppn": {
+        "n": 218,
+        "hits": 162,
+        "misses": 56,
+        "nights": 13,
+        "zero_fill_n": 0,
+        "rate": 0.7431192660550459,
+        "wilson_lo": 0.6812603317863631,
+        "wilson_hi": 0.796558075581777
+      },
+      "ppn_hardest_line": {
+        "n": 218,
+        "hits": 162,
+        "misses": 56,
+        "nights": 13,
+        "zero_fill_n": 0,
+        "rate": 0.7431192660550459,
+        "wilson_lo": 0.6812603317863631,
+        "wilson_hi": 0.796558075581777
+      },
+      "ppn_deepest_discount": {
+        "n": 218,
+        "hits": 182,
+        "misses": 36,
+        "nights": 13,
+        "zero_fill_n": 0,
+        "rate": 0.8348623853211009,
+        "wilson_lo": 0.7798594290259299,
+        "wilson_hi": 0.8782678113113199
+      },
+      "ppn_excluding_zero_fill": {
+        "n": 218,
+        "hits": 162,
+        "misses": 56,
+        "nights": 13,
+        "zero_fill_n": 0,
+        "rate": 0.7431192660550459,
+        "wilson_lo": 0.6812603317863631,
+        "wilson_hi": 0.796558075581777
+      },
+      "ppn_zero_fill_only": {
+        "n": 0,
+        "hits": 0,
+        "misses": 0,
+        "nights": 0,
+        "zero_fill_n": 0,
+        "rate": null,
+        "wilson_lo": null,
+        "wilson_hi": null
+      },
+      "note": "Primary ppn = hardest L5=5 line per player\u00d7family\u00d7night (conservative). Deepest-discount ppn is ticket-shaped and inflates. Zero-fill kept."
+    },
+    {
+      "sport": "NFL",
+      "family": "passing_yards",
+      "raw_goblin_l5eq5_rows": 6,
+      "primary_before_ppn": 6,
+      "ppn": {
+        "n": 2,
+        "hits": 2,
+        "misses": 0,
+        "nights": 1,
+        "zero_fill_n": 0,
+        "rate": 1.0,
+        "wilson_lo": 0.34237195288961925,
+        "wilson_hi": 1.0
+      },
+      "ppn_hardest_line": {
+        "n": 2,
+        "hits": 2,
+        "misses": 0,
+        "nights": 1,
+        "zero_fill_n": 0,
+        "rate": 1.0,
+        "wilson_lo": 0.34237195288961925,
+        "wilson_hi": 1.0
+      },
+      "ppn_deepest_discount": {
+        "n": 2,
+        "hits": 2,
+        "misses": 0,
+        "nights": 1,
+        "zero_fill_n": 0,
+        "rate": 1.0,
+        "wilson_lo": 0.34237195288961925,
+        "wilson_hi": 1.0
+      },
+      "ppn_excluding_zero_fill": {
+        "n": 2,
+        "hits": 2,
+        "misses": 0,
+        "nights": 1,
+        "zero_fill_n": 0,
+        "rate": 1.0,
+        "wilson_lo": 0.34237195288961925,
+        "wilson_hi": 1.0
+      },
+      "ppn_zero_fill_only": {
+        "n": 0,
+        "hits": 0,
+        "misses": 0,
+        "nights": 0,
+        "zero_fill_n": 0,
+        "rate": null,
+        "wilson_lo": null,
+        "wilson_hi": null
+      },
+      "note": "Primary ppn = hardest L5=5 line per player\u00d7family\u00d7night (conservative). Deepest-discount ppn is ticket-shaped and inflates. Zero-fill kept."
+    },
+    {
+      "sport": "NFL",
+      "family": "passing_yards_ungated",
+      "raw_goblin_l5eq5_rows": 6,
+      "primary_before_ppn": 56,
+      "ppn": {
+        "n": 14,
+        "hits": 10,
+        "misses": 4,
+        "nights": 1,
+        "zero_fill_n": 0,
+        "rate": 0.7142857142857143,
+        "wilson_lo": 0.4535045882751561,
+        "wilson_hi": 0.882788120898909
+      },
+      "ppn_hardest_line": {
+        "n": 14,
+        "hits": 10,
+        "misses": 4,
+        "nights": 1,
+        "zero_fill_n": 0,
+        "rate": 0.7142857142857143,
+        "wilson_lo": 0.4535045882751561,
+        "wilson_hi": 0.882788120898909
+      },
+      "ppn_deepest_discount": {
+        "n": 14,
+        "hits": 12,
+        "misses": 2,
+        "nights": 1,
+        "zero_fill_n": 0,
+        "rate": 0.8571428571428571,
+        "wilson_lo": 0.600580922361363,
+        "wilson_hi": 0.9599069262620787
+      },
+      "ppn_excluding_zero_fill": {
+        "n": 14,
+        "hits": 10,
+        "misses": 4,
+        "nights": 1,
+        "zero_fill_n": 0,
+        "rate": 0.7142857142857143,
+        "wilson_lo": 0.4535045882751561,
+        "wilson_hi": 0.882788120898909
+      },
+      "ppn_zero_fill_only": {
+        "n": 0,
+        "hits": 0,
+        "misses": 0,
+        "nights": 0,
+        "zero_fill_n": 0,
+        "rate": null,
+        "wilson_lo": null,
+        "wilson_hi": null
+      },
+      "note": "No L5 gate \u2014 context only vs blended NFL Goblin after zero-fill. Not a ticket cell."
+    }
+  ],
+  "sources": {
+    "cfb": "data\\reports\\cfb_master_tape_ledger.csv",
+    "nfl": "ui_runner/templates/graded_props_2026-*.json (RS only)"
+  }
+}

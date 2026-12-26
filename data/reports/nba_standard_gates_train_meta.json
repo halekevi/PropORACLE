@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-10-31T14:19:36Z",
+  "scope": "NBA Standard OVER/UNDER \u2014 points, rebounds, assists, combos",
+  "split": {
+    "train_frac": 0.6,
+    "train_nights": 49,
+    "train_faces": 16987,
+    "holdout_nights": 33,
+    "holdout_faces": 6199,
+    "holdout": "UNTOUCHED \u2014 not scored this run",
+    "train_night_min": "2026-02-26",
+    "train_night_max": "2026-04-27",
+    "hold_night_min": "2026-04-28",
+    "hold_night_max": "2026-10-25"
+  },
+  "join": "player_key + team + opponent; board_date \u00b11 vs ESPN game_date",
+  "minimums": {
+    "picks": 100,
+    "player_nights": 30,
+    "nights": 15
+  },
+  "break_even": {
+    "2pick": 0.577,
+    "3pick": 0.55
+  },
+  "n_gates_tried": 6606,
+  "n_atoms": 27,
+  "n_combos_1_2_3": 3303,
+  "n_meets_minimums": 3334,
+  "n_clears_be3_night_lo": 2,
+  "n_clears_be2_night_lo": 0,
+  "multiple_testing": {
+    "family_alpha": 0.05,
+    "bonferroni_alpha_per_test": 7.568876778686043e-06,
+    "expected_false_screens_if_5pct_of_sized": 166.7,
+    "note": "Bonferroni uses n_gates_tried (direction \u00d7 1\u20133 condition combos). Night-cluster 95% range is a descriptive interval, not a corrected p-value. With hundreds of tests, a handful of BE clears are expected by luck \u2014 candidates only until forward tracking."
+  },
+  "opp_rank_source": "H:\\PropORACLE\\Sports\\NBA\\data\\reference\\nba_team_unit_rankings.csv",
+  "opp_rank_note": "def_points_rank snapshot (1=stingiest). Also graded def_tier. Snapshot is not as-of each historical night \u2014 treat opp_rank gates cautiously.",
+  "spread_total": "deferred \u2014 no gates",
+  "verdict_policy": "CANDIDATES only; holdout untouched; no CONFIRMED"
+}

@@ -1,0 +1,50 @@
+{
+  "observe_only": true,
+  "slate_date": "2026-11-05",
+  "dates": [
+    "2026-11-05"
+  ],
+  "games_fetched": 2,
+  "rows_with_line": 72,
+  "rows_total": 72,
+  "source": "espn",
+  "default_blowout": 17.0,
+  "run_heavy": 0.58,
+  "pass_yards_goblin_d_veto": {
+    "n": 0,
+    "d_pass": 0,
+    "by_threshold": {},
+    "unique_players": [],
+    "unique_player_n": 0,
+    "unique_game_ids": [],
+    "unique_game_n": 0,
+    "kickoff_dates": []
+  },
+  "usage_share": {
+    "rush_share_rush_over": {
+      "n": 0,
+      "p25": null,
+      "p50": null,
+      "p75": null
+    },
+    "tgt_share_rec_over": {
+      "n": 0,
+      "p25": null,
+      "p50": null,
+      "p75": null
+    },
+    "pass_share_pass_over": {
+      "n": 0,
+      "p25": null,
+      "p50": null,
+      "p75": null
+    },
+    "proposed_floors_not_applied": {
+      "rush": 0.4,
+      "pass": 0.7,
+      "rec": 0.18,
+      "status": "provisional_unvalidated",
+      "note": "Asserted before share distributions existed. Do not live-gate until hit rate by bucket is derived."
+    }
+  }
+}

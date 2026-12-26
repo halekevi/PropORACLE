@@ -1,0 +1,46 @@
+{
+  "cfb_rank_file": {
+    "teams": 137,
+    "updated_at": "2026-10-31T13:10:12Z",
+    "games_min": 7.0,
+    "games_max": 9.0
+  },
+  "nfl_rank_file": {
+    "teams": 32,
+    "season": 2026,
+    "rank_as_of": "2026-11-01",
+    "has_conf_cols": [
+      "conf_score_off_rank",
+      "conf_score_def_rank",
+      "conf_pass_off_rank",
+      "conf_rush_off_rank",
+      "conf_pass_def_rank",
+      "conf_rush_def_rank",
+      "conf_size"
+    ]
+  },
+  "unmatched_by_sport": {
+    "NFL": [],
+    "CFB": [
+      "IW"
+    ]
+  },
+  "empty_ranks_before_after": {
+    "NFL:l5eq5_all_picks_2026-11-01.csv": {
+      "rows": 113,
+      "empty_before_no_cols": 113,
+      "empty_after": 0
+    },
+    "NFL:step8_nfl_direction_clean.xlsx": {
+      "rows": 3277,
+      "empty_before_no_cols": 3277,
+      "empty_after": 0
+    },
+    "CFB:l5eq5_all_picks_2026-10-31.csv": {
+      "rows": 357,
+      "empty_before_no_cols": 357,
+      "empty_after": 0
+    }
+  },
+  "sample_path": "data/reports/board_ranks_nfl_sunday_sample_2026-11-01.md"
+}

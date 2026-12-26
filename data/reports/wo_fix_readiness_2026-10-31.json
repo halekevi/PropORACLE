@@ -1,0 +1,216 @@
+{
+  "slate": "2026-10-31",
+  "steps": {
+    "NHL": {
+      "audit": {
+        "sport": "NHL",
+        "ok": true,
+        "n_compared": 148,
+        "n_mismatch": 0,
+        "n_skip": 33,
+        "mismatch_rate": 0.0,
+        "sample_mismatches": []
+      },
+      "lists": {
+        "ok": true,
+        "n_5of5": 2,
+        "n_4of5": 41,
+        "n_goblin_5of5": 15,
+        "dropped_thin": 1,
+        "partial_shown": 0
+      },
+      "regrade": {
+        "ok": true,
+        "void_before": 245,
+        "void_after": 245,
+        "flips": 0,
+        "pt_map_size": 136001
+      }
+    },
+    "NFL": {
+      "audit": {
+        "sport": "NFL",
+        "ok": false,
+        "n_compared": 3,
+        "n_mismatch": 3,
+        "n_skip": 596,
+        "mismatch_rate": 1.0,
+        "sample_mismatches": [
+          {
+            "player": "Christian Watson",
+            "prop": "receptions",
+            "side": "OVER",
+            "line": 4.5,
+            "board": 3,
+            "log": 2
+          },
+          {
+            "player": "Tucker Kraft",
+            "prop": "receptions",
+            "side": "OVER",
+            "line": 4.5,
+            "board": 3,
+            "log": 2
+          },
+          {
+            "player": "Elic Ayomanor",
+            "prop": "receptions",
+            "side": "UNDER",
+            "line": 1.5,
+            "board": 4,
+            "log": 2
+          }
+        ]
+      },
+      "lists": {
+        "ok": true,
+        "n_5of5": 5,
+        "n_4of5": 32,
+        "n_goblin_5of5": 13,
+        "dropped_thin": 9,
+        "partial_shown": 0
+      },
+      "regrade": {
+        "ok": true,
+        "void_before": 0,
+        "void_after": 0,
+        "flips": 0,
+        "pt_map_size": 18198
+      }
+    },
+    "TENNIS": {
+      "audit": {
+        "ok": false,
+        "reason": "board missing cols",
+        "n_compared": 0,
+        "n_mismatch": 0
+      },
+      "lists": {
+        "ok": true,
+        "n_5of5": 0,
+        "n_4of5": 0,
+        "n_goblin_5of5": 0,
+        "dropped_thin": 0,
+        "partial_shown": 0
+      },
+      "regrade": {
+        "ok": true,
+        "void_before": 7015,
+        "void_after": 7015,
+        "flips": 0,
+        "pt_map_size": 21092
+      }
+    },
+    "SOCCER": {
+      "audit": {
+        "ok": false,
+        "reason": "board missing cols",
+        "n_compared": 0,
+        "n_mismatch": 0
+      },
+      "lists": {
+        "ok": true,
+        "n_5of5": 0,
+        "n_4of5": 0,
+        "n_goblin_5of5": 0,
+        "dropped_thin": 0,
+        "partial_shown": 0
+      },
+      "regrade": {
+        "ok": true,
+        "void_before": 0,
+        "void_after": 0,
+        "flips": 0,
+        "pt_map_size": 67255
+      }
+    },
+    "MLB": {
+      "audit": {
+        "ok": false,
+        "reason": "missing board or log",
+        "n_compared": 0,
+        "n_mismatch": 0
+      },
+      "lists": {
+        "ok": false,
+        "reason": "no board",
+        "n_5of5": 0,
+        "n_4of5": 0
+      },
+      "regrade": {
+        "ok": true,
+        "void_before": 0,
+        "void_after": 0,
+        "flips": 0,
+        "pt_map_size": 57942
+      }
+    },
+    "CBB": {
+      "audit": {
+        "ok": false,
+        "reason": "board missing cols",
+        "n_compared": 0,
+        "n_mismatch": 0
+      },
+      "lists": {
+        "ok": true,
+        "n_5of5": 0,
+        "n_4of5": 0,
+        "n_goblin_5of5": 0,
+        "dropped_thin": 0,
+        "partial_shown": 0
+      },
+      "regrade": {
+        "ok": true,
+        "void_before": 0,
+        "void_after": 0,
+        "flips": 0,
+        "pt_map_size": 127218
+      }
+    },
+    "WCBB": {
+      "audit": {
+        "ok": false,
+        "reason": "missing board or log",
+        "n_compared": 0,
+        "n_mismatch": 0
+      },
+      "lists": {
+        "ok": false,
+        "reason": "no board",
+        "n_5of5": 0,
+        "n_4of5": 0
+      },
+      "regrade": {
+        "ok": true,
+        "void_before": 0,
+        "void_after": 0,
+        "flips": 0,
+        "pt_map_size": 7363
+      }
+    },
+    "GOLF": {
+      "audit": {
+        "ok": false,
+        "reason": "board missing cols",
+        "n_compared": 0,
+        "n_mismatch": 0
+      },
+      "lists": {
+        "ok": true,
+        "n_5of5": 0,
+        "n_4of5": 0,
+        "n_goblin_5of5": 0,
+        "dropped_thin": 0,
+        "partial_shown": 0
+      },
+      "regrade": {
+        "ok": true,
+        "void_before": 77,
+        "void_after": 77,
+        "flips": 0,
+        "pt_map_size": 2564
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "sport": "WCBB",
+  "source": "H:\\PropORACLE\\Sports\\CBB\\data\\cache\\wcbb_boxscore_cache.csv",
+  "unit": "game (minutes)",
+  "note": "Drop n<5 from daily lists; flag starter vs bench later",
+  "pulled_at": "2026-10-31T19:40:19Z",
+  "date_min": "2026-03-09",
+  "date_max": "2026-04-04",
+  "n_thin": 7370,
+  "output_parquet": "H:\\PropORACLE\\data\\game_logs\\wcbb_player_games.parquet",
+  "n_rows": 7404
+}

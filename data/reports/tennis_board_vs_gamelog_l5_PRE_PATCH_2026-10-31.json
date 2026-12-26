@@ -1,0 +1,238 @@
+{
+  "sport": "TENNIS",
+  "audit_kind": "PRE_PATCH_board_vs_game_log",
+  "board_source": "H:\\PropORACLE\\outputs\\2026-10-31\\tennis\\step8_tennis_pre_log_l5_2026-10-31.xlsx",
+  "ok": false,
+  "n_compared": 296,
+  "n_mismatch": 233,
+  "n_skip": 109,
+  "mismatch_rate": 0.7871621621621622,
+  "sample_mismatches": [
+    {
+      "player": "Storm Hunter",
+      "prop": "total games won",
+      "side": "OVER",
+      "line": 6.5,
+      "board_l5": 1,
+      "log_l5": 0,
+      "log_values": [
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "player": "Toby Samuel",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 39.5,
+      "board_l5": 1,
+      "log_l5": 0,
+      "log_values": [
+        22.0,
+        22.0,
+        22.0,
+        22.0,
+        22.0
+      ]
+    },
+    {
+      "player": "Toby Samuel",
+      "prop": "total games won",
+      "side": "OVER",
+      "line": 20.5,
+      "board_l5": 1,
+      "log_l5": 0,
+      "log_values": [
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0
+      ]
+    },
+    {
+      "player": "Rei Sakamoto",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 39.5,
+      "board_l5": 1,
+      "log_l5": 0,
+      "log_values": [
+        18.0,
+        18.0,
+        18.0,
+        18.0,
+        18.0
+      ]
+    },
+    {
+      "player": "Rei Sakamoto",
+      "prop": "total games won",
+      "side": "OVER",
+      "line": 20.5,
+      "board_l5": 1,
+      "log_l5": 0,
+      "log_values": [
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "player": "Juncheng Shang",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 38.5,
+      "board_l5": 5,
+      "log_l5": 1,
+      "log_values": [
+        20.0,
+        39.0,
+        30.0,
+        18.0,
+        16.0
+      ]
+    },
+    {
+      "player": "Juncheng Shang",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 38.5,
+      "board_l5": 5,
+      "log_l5": 1,
+      "log_values": [
+        20.0,
+        39.0,
+        30.0,
+        18.0,
+        16.0
+      ]
+    },
+    {
+      "player": "Dalibor Svrcina",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 38.5,
+      "board_l5": 2,
+      "log_l5": 0,
+      "log_values": [
+        17.0,
+        17.0,
+        17.0,
+        17.0,
+        17.0
+      ]
+    },
+    {
+      "player": "Xiyu Wang",
+      "prop": "total games won",
+      "side": "OVER",
+      "line": 6.5,
+      "board_l5": 5,
+      "log_l5": 4,
+      "log_values": [
+        12.0,
+        5.0,
+        12.0,
+        13.0,
+        9.0
+      ]
+    },
+    {
+      "player": "Yibing Wu",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 39.0,
+      "board_l5": 5,
+      "log_l5": 0,
+      "log_values": [
+        20.0,
+        21.0,
+        21.0,
+        30.0,
+        30.0
+      ]
+    },
+    {
+      "player": "Dino Prizmic",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 37.5,
+      "board_l5": 4,
+      "log_l5": 0,
+      "log_values": [
+        29.0,
+        29.0,
+        29.0,
+        29.0,
+        29.0
+      ]
+    },
+    {
+      "player": "Tommy Paul",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 33.5,
+      "board_l5": 5,
+      "log_l5": 0,
+      "log_values": [
+        23.0,
+        23.0,
+        23.0,
+        23.0,
+        23.0
+      ]
+    },
+    {
+      "player": "Terence Atmane",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 39.5,
+      "board_l5": 4,
+      "log_l5": 0,
+      "log_values": [
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "player": "Alexander Bublik",
+      "prop": "total games",
+      "side": "OVER",
+      "line": 38.5,
+      "board_l5": 2,
+      "log_l5": 0,
+      "log_values": [
+        36.0,
+        36.0,
+        36.0,
+        36.0,
+        36.0
+      ]
+    },
+    {
+      "player": "Alexander Bublik",
+      "prop": "total games won",
+      "side": "OVER",
+      "line": 20.5,
+      "board_l5": 2,
+      "log_l5": 0,
+      "log_values": [
+        18.0,
+        18.0,
+        18.0,
+        18.0,
+        18.0
+      ]
+    }
+  ],
+  "note": "PRE-PATCH L5 mismatch 233/296 (78.7%) \u2014 this is the real check"
+}

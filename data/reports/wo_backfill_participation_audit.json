@@ -1,0 +1,909 @@
+{
+  "pulled_at": "2026-11-04T12:01:57Z",
+  "rule": "fill only when ESPN shows played (TOI>0 / minutes>0 / match row); else VOID",
+  "sports": {
+    "NHL": {
+      "sport": "NHL",
+      "kept_with_pt": 163,
+      "reverted_no_pt": 0,
+      "found_and_reverted_zero_without_pt": 0,
+      "filled_actual_zero_with_pt": 98,
+      "filled_actual_zero_without_pt": 0,
+      "samples_10": [
+        {
+          "file": "outputs\\2026-10-20\\graded_nhl_2026-10-20.xlsx",
+          "sport": "NHL",
+          "player": "Clayton Keller",
+          "prop": "shots_on_goal",
+          "game_date": "2026-10-20",
+          "actual": 1.0,
+          "result": "MISS",
+          "pt_evidence": 19.05,
+          "espn": {
+            "toi": 19.05,
+            "shots_on_goal": 1.0,
+            "goals": 1.0,
+            "assists": 1.0,
+            "team": "UTA"
+          }
+        },
+        {
+          "file": "outputs\\2026-10-20\\graded_nhl_2026-10-20.xlsx",
+          "sport": "NHL",
+          "player": "Dylan Guenther",
+          "prop": "shots_on_goal",
+          "game_date": "2026-10-20",
+          "actual": 2.0,
+          "result": "MISS",
+          "pt_evidence": 15.8,
+          "espn": {
+            "toi": 15.8,
+            "shots_on_goal": 2.0,
+            "goals": 0.0,
+            "assists": 0.0,
+            "team": "UTA"
+          }
+        },
+        {
+          "file": "outputs\\2026-10-24\\graded_nhl_2026-10-24.xlsx",
+          "sport": "NHL",
+          "player": "Jason Robertson",
+          "prop": "shots_on_goal",
+          "game_date": "2026-10-24",
+          "actual": 3.0,
+          "result": "MISS",
+          "pt_evidence": 18.966666666666665,
+          "espn": {
+            "toi": 18.966666666666665,
+            "shots_on_goal": 3.0,
+            "goals": 2.0,
+            "assists": 0.0,
+            "team": "DAL"
+          }
+        },
+        {
+          "file": "outputs\\2026-10-20\\graded_nhl_2026-10-20.xlsx",
+          "sport": "NHL",
+          "player": "Erik Haula",
+          "prop": "goals",
+          "game_date": "2026-10-20",
+          "actual": 0.0,
+          "result": "MISS",
+          "pt_evidence": 16.816666666666666,
+          "espn": {
+            "toi": 16.816666666666666,
+            "shots_on_goal": 1.0,
+            "goals": 0.0,
+            "assists": 1.0,
+            "team": "LA"
+          }
+        },
+        {
+          "file": "outputs\\2026-10-24\\graded_nhl_2026-10-24.xlsx",
+          "sport": "NHL",
+          "player": "Justin Hryckowian",
+          "prop": "goals",
+          "game_date": "2026-10-24",
+          "actual": 1.0,
+          "result": "HIT",
+          "pt_evidence": 13.9,
+          "espn": {
+            "toi": 13.9,
+            "shots_on_goal": 2.0,
+            "goals": 1.0,
+            "assists": 0.0,
+            "team": "DAL"
+          }
+        },
+        {
+          "file": "outputs\\2026-10-20\\graded_nhl_2026-10-20.xlsx",
+          "sport": "NHL",
+          "player": "Steven Stamkos",
+          "prop": "goals",
+          "game_date": "2026-10-20",
+          "actual": 0.0,
+          "result": "MISS",
+          "pt_evidence": 14.066666666666666,
+          "espn": {
+            "toi": 14.066666666666666,
+            "shots_on_goal": 2.0,
+            "goals": 0.0,
+            "assists": 0.0,
+            "team": "NSH"
+          }
+        },
+        {
+          "file": "outputs\\2026-10-20\\graded_nhl_2026-10-20.xlsx",
+          "sport": "NHL",
+          "player": "Sam Bennett",
+          "prop": "goals",
+          "game_date": "2026-10-20",
+          "actual": 0.0,
+          "result": "MISS",
+          "pt_evidence": 16.916666666666668,
+          "espn": {
+            "toi": 16.916666666666668,
+            "shots_on_goal": 2.0,
+            "goals": 0.0,
+            "assists": 0.0,
+            "team": "FLA"
+          }
+        },
+        {
+          "file": "outputs\\2026-10-20\\graded_nhl_2026-10-20.xlsx",
+          "sport": "NHL",
+          "player": "J.T. Compher",
+          "prop": "goals",
+          "game_date": "2026-10-20",
+          "actual": 0.0,
+          "result": "MISS",
+          "pt_evidence": 13.333333333333334,
+          "espn": {
+            "toi": 13.333333333333334,
+            "shots_on_goal": 1.0,
+            "goals": 0.0,
+            "assists": 1.0,
+            "team": "DET"
+          }
+        },
+        {
+          "file": "outputs\\2026-10-24\\graded_nhl_2026-10-24.xlsx",
+          "sport": "NHL",
+          "player": "Wyatt Johnston",
+          "prop": "shots_on_goal",
+          "game_date": "2026-10-24",
+          "actual": 2.0,
+          "result": "MISS",
+          "pt_evidence": 20.25,
+          "espn": {
+            "toi": 20.25,
+            "shots_on_goal": 2.0,
+            "goals": 1.0,
+            "assists": 1.0,
+            "team": "DAL"
+          }
+        },
+        {
+          "file": "outputs\\2026-10-20\\graded_nhl_2026-10-20.xlsx",
+          "sport": "NHL",
+          "player": "Luke Evangelista",
+          "prop": "goals",
+          "game_date": "2026-10-20",
+          "actual": 1.0,
+          "result": "HIT",
+          "pt_evidence": 16.9,
+          "espn": {
+            "toi": 16.9,
+            "shots_on_goal": 6.0,
+            "goals": 1.0,
+            "assists": 1.0,
+            "team": "NJ"
+          }
+        }
+      ]
+    },
+    "SOCCER": {
+      "sport": "SOCCER",
+      "kept_with_pt": 305,
+      "reverted_no_pt": 0,
+      "found_and_reverted_zero_without_pt": 0,
+      "filled_actual_zero_with_pt": 168,
+      "filled_actual_zero_without_pt": 0,
+      "samples_10": [
+        {
+          "file": "outputs\\2026-08-03\\graded_soccer_2026-08-03.xlsx",
+          "sport": "SOCCER",
+          "player": "Luis Ingolotti",
+          "prop": "goalie saves",
+          "game_date": "2026-08-03",
+          "actual": 1.0,
+          "result": "HIT",
+          "pt_evidence": 90.0,
+          "espn": {
+            "minutes_played": 90.0,
+            "minutes": null,
+            "sh": 0.0,
+            "sog": 0.0,
+            "g": 0.0,
+            "a": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-03\\graded_soccer_2026-08-03.xlsx",
+          "sport": "SOCCER",
+          "player": "\u00d3scar Cort\u00e9s",
+          "prop": "shots on target",
+          "game_date": "2026-08-03",
+          "actual": 0.0,
+          "result": "MISS",
+          "pt_evidence": 90.0,
+          "espn": {
+            "minutes_played": 90.0,
+            "minutes": null,
+            "sh": 2.0,
+            "sog": 0.0,
+            "g": 0.0,
+            "a": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-03\\graded_soccer_2026-08-03.xlsx",
+          "sport": "SOCCER",
+          "player": "Juan Ignacio Saborido",
+          "prop": "shots",
+          "game_date": "2026-08-03",
+          "actual": 3.0,
+          "result": "HIT",
+          "pt_evidence": 90.0,
+          "espn": {
+            "minutes_played": 90.0,
+            "minutes": null,
+            "sh": 3.0,
+            "sog": 1.0,
+            "g": 0.0,
+            "a": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-07-29\\graded_soccer_2026-07-29.xlsx",
+          "sport": "SOCCER",
+          "player": "An\u00edbal Moreno",
+          "prop": "shots on target",
+          "game_date": "2026-07-29",
+          "actual": 1.0,
+          "result": "HIT",
+          "pt_evidence": 90.0,
+          "espn": {
+            "minutes_played": 90.0,
+            "minutes": null,
+            "sh": 1.0,
+            "sog": 1.0,
+            "g": 0.0,
+            "a": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-03\\graded_soccer_2026-08-03.xlsx",
+          "sport": "SOCCER",
+          "player": "Horacio Tijanovich",
+          "prop": "shots on target",
+          "game_date": "2026-08-03",
+          "actual": 0.0,
+          "result": "MISS",
+          "pt_evidence": 90.0,
+          "espn": {
+            "minutes_played": 90.0,
+            "minutes": null,
+            "sh": 1.0,
+            "sog": 0.0,
+            "g": 0.0,
+            "a": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-07-29\\graded_soccer_2026-07-29.xlsx",
+          "sport": "SOCCER",
+          "player": "Guilherme Arana",
+          "prop": "shots on target",
+          "game_date": "2026-07-29",
+          "actual": 0.0,
+          "result": "MISS",
+          "pt_evidence": 90.0,
+          "espn": {
+            "minutes_played": 90.0,
+            "minutes": null,
+            "sh": 0.0,
+            "sog": 0.0,
+            "g": 0.0,
+            "a": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-03\\graded_soccer_2026-08-03.xlsx",
+          "sport": "SOCCER",
+          "player": "Alexis Cuello",
+          "prop": "shots",
+          "game_date": "2026-08-03",
+          "actual": 3.0,
+          "result": "HIT",
+          "pt_evidence": 90.0,
+          "espn": {
+            "minutes_played": 90.0,
+            "minutes": null,
+            "sh": 3.0,
+            "sog": 0.0,
+            "g": 0.0,
+            "a": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-03\\graded_soccer_2026-08-03.xlsx",
+          "sport": "SOCCER",
+          "player": "Leandro D\u00edaz",
+          "prop": "shots",
+          "game_date": "2026-08-03",
+          "actual": 2.0,
+          "result": "MISS",
+          "pt_evidence": 90.0,
+          "espn": {
+            "minutes_played": 90.0,
+            "minutes": null,
+            "sh": 2.0,
+            "sog": 0.0,
+            "g": 0.0,
+            "a": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-03\\graded_soccer_2026-08-03.xlsx",
+          "sport": "SOCCER",
+          "player": "Iv\u00e1n Marcone",
+          "prop": "goals",
+          "game_date": "2026-08-03",
+          "actual": 0.0,
+          "result": "MISS",
+          "pt_evidence": 90.0,
+          "espn": {
+            "minutes_played": 90.0,
+            "minutes": null,
+            "sh": 0.0,
+            "sog": 0.0,
+            "g": 0.0,
+            "a": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-03\\graded_soccer_2026-08-03.xlsx",
+          "sport": "SOCCER",
+          "player": "Lucas Carrizo",
+          "prop": "shots on target",
+          "game_date": "2026-08-03",
+          "actual": 0.0,
+          "result": "MISS",
+          "pt_evidence": 90.0,
+          "espn": {
+            "minutes_played": 90.0,
+            "minutes": null,
+            "sh": 0.0,
+            "sog": 0.0,
+            "g": 0.0,
+            "a": 0.0
+          }
+        }
+      ]
+    },
+    "NFL": {
+      "sport": "NFL",
+      "kept_with_pt": 151,
+      "reverted_no_pt": 0,
+      "found_and_reverted_zero_without_pt": 0,
+      "filled_actual_zero_with_pt": 40,
+      "filled_actual_zero_without_pt": 0,
+      "samples_10": [
+        {
+          "file": "outputs\\2026-09-27\\graded_nfl_2026-09-27.xlsx",
+          "sport": "NFL",
+          "player": "RJ Harvey",
+          "prop": "rushing_yards",
+          "game_date": "2026-09-27",
+          "actual": 6.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "MIN": 1.0,
+            "REC": 6.0,
+            "REC_YDS": 41.0,
+            "PASS_YDS": 0.0,
+            "RUSH_YDS": 6.0
+          }
+        },
+        {
+          "file": "outputs\\2026-09-27\\graded_nfl_2026-09-27.xlsx",
+          "sport": "NFL",
+          "player": "Adam Trautman",
+          "prop": "receiving_yards",
+          "game_date": "2026-09-27",
+          "actual": 0.0,
+          "result": "HIT",
+          "pt_evidence": 1.0,
+          "espn": {
+            "MIN": 1.0,
+            "REC": 0.0,
+            "REC_YDS": 0.0,
+            "PASS_YDS": 0.0,
+            "RUSH_YDS": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-09-27\\graded_nfl_2026-09-27.xlsx",
+          "sport": "NFL",
+          "player": "Jaylen Waddle",
+          "prop": "receptions",
+          "game_date": "2026-09-27",
+          "actual": 2.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "MIN": 1.0,
+            "REC": 2.0,
+            "REC_YDS": 10.0,
+            "PASS_YDS": 0.0,
+            "RUSH_YDS": 14.0
+          }
+        },
+        {
+          "file": "outputs\\2026-09-27\\graded_nfl_2026-09-27.xlsx",
+          "sport": "NFL",
+          "player": "Jaylen Waddle",
+          "prop": "receiving_yards",
+          "game_date": "2026-09-27",
+          "actual": 10.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "MIN": 1.0,
+            "REC": 2.0,
+            "REC_YDS": 10.0,
+            "PASS_YDS": 0.0,
+            "RUSH_YDS": 14.0
+          }
+        },
+        {
+          "file": "outputs\\2026-09-27\\graded_nfl_2026-09-27.xlsx",
+          "sport": "NFL",
+          "player": "Adam Trautman",
+          "prop": "receptions",
+          "game_date": "2026-09-27",
+          "actual": 0.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "MIN": 1.0,
+            "REC": 0.0,
+            "REC_YDS": 0.0,
+            "PASS_YDS": 0.0,
+            "RUSH_YDS": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-09-27\\graded_nfl_2026-09-27.xlsx",
+          "sport": "NFL",
+          "player": "Davante Adams",
+          "prop": "receiving_yards",
+          "game_date": "2026-09-27",
+          "actual": 137.0,
+          "result": "HIT",
+          "pt_evidence": 1.0,
+          "espn": {
+            "MIN": 1.0,
+            "REC": 7.0,
+            "REC_YDS": 137.0,
+            "PASS_YDS": 0.0,
+            "RUSH_YDS": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-09-27\\graded_nfl_2026-09-27.xlsx",
+          "sport": "NFL",
+          "player": "Terrance Ferguson",
+          "prop": "receiving_yards",
+          "game_date": "2026-09-27",
+          "actual": 9.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "MIN": 1.0,
+            "REC": 1.0,
+            "REC_YDS": 9.0,
+            "PASS_YDS": 0.0,
+            "RUSH_YDS": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-09-27\\graded_nfl_2026-09-27.xlsx",
+          "sport": "NFL",
+          "player": "Colby Parkinson",
+          "prop": "receiving_yards",
+          "game_date": "2026-09-27",
+          "actual": 0.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "MIN": 1.0,
+            "REC": 0.0,
+            "REC_YDS": 0.0,
+            "PASS_YDS": 0.0,
+            "RUSH_YDS": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-09-27\\graded_nfl_2026-09-27.xlsx",
+          "sport": "NFL",
+          "player": "Evan Engram",
+          "prop": "receptions",
+          "game_date": "2026-09-27",
+          "actual": 0.0,
+          "result": "HIT",
+          "pt_evidence": 1.0,
+          "espn": {
+            "MIN": 1.0,
+            "REC": 0.0,
+            "REC_YDS": 0.0,
+            "PASS_YDS": 0.0,
+            "RUSH_YDS": 0.0
+          }
+        },
+        {
+          "file": "outputs\\2026-09-27\\graded_nfl_2026-09-27.xlsx",
+          "sport": "NFL",
+          "player": "Evan Engram",
+          "prop": "receiving_yards",
+          "game_date": "2026-09-27",
+          "actual": 0.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "MIN": 1.0,
+            "REC": 0.0,
+            "REC_YDS": 0.0,
+            "PASS_YDS": 0.0,
+            "RUSH_YDS": 0.0
+          }
+        }
+      ]
+    },
+    "TENNIS": {
+      "sport": "TENNIS",
+      "kept_with_pt": 798,
+      "reverted_no_pt": 0,
+      "found_and_reverted_zero_without_pt": 0,
+      "filled_actual_zero_with_pt": 10,
+      "filled_actual_zero_without_pt": 0,
+      "samples_10": [
+        {
+          "file": "outputs\\2026-10-20\\graded_tennis_2026-10-20.xlsx",
+          "sport": "TENNIS",
+          "player": "Alexander Bublik",
+          "prop": "total sets",
+          "game_date": "2026-10-20",
+          "actual": 2.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "matches": null,
+            "games_won": 18.0,
+            "match_total_games": 36.0,
+            "aces": null,
+            "double_faults": null,
+            "score": null
+          }
+        },
+        {
+          "file": "outputs\\2026-10-20\\graded_tennis_2026-10-20.xlsx",
+          "sport": "TENNIS",
+          "player": "Pablo Carreno Busta",
+          "prop": "total games won",
+          "game_date": "2026-10-20",
+          "actual": 13.0,
+          "result": "HIT",
+          "pt_evidence": 1.0,
+          "espn": {
+            "matches": null,
+            "games_won": 13.0,
+            "match_total_games": 28.0,
+            "aces": null,
+            "double_faults": null,
+            "score": null
+          }
+        },
+        {
+          "file": "outputs\\2026-10-20\\graded_tennis_2026-10-20.xlsx",
+          "sport": "TENNIS",
+          "player": "Thiago Agustin Tirante",
+          "prop": "total games",
+          "game_date": "2026-10-20",
+          "actual": 30.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "matches": null,
+            "games_won": 12.0,
+            "match_total_games": 30.0,
+            "aces": null,
+            "double_faults": null,
+            "score": null
+          }
+        },
+        {
+          "file": "outputs\\2026-10-20\\graded_tennis_2026-10-20.xlsx",
+          "sport": "TENNIS",
+          "player": "Jaume Munar",
+          "prop": "total games won",
+          "game_date": "2026-10-20",
+          "actual": 12.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "matches": null,
+            "games_won": 12.0,
+            "match_total_games": 19.0,
+            "aces": null,
+            "double_faults": null,
+            "score": null
+          }
+        },
+        {
+          "file": "outputs\\2026-10-20\\graded_tennis_2026-10-20.xlsx",
+          "sport": "TENNIS",
+          "player": "Liudmila Samsonova",
+          "prop": "total sets",
+          "game_date": "2026-10-20",
+          "actual": 0.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "matches": null,
+            "games_won": 6.0,
+            "match_total_games": 18.0,
+            "aces": null,
+            "double_faults": null,
+            "score": null
+          }
+        },
+        {
+          "file": "outputs\\2026-09-13\\graded_tennis_2026-09-13.xlsx",
+          "sport": "TENNIS",
+          "player": "Tatjana Maria",
+          "prop": "total games won",
+          "game_date": "2026-09-13",
+          "actual": 12.0,
+          "result": "HIT",
+          "pt_evidence": 1.0,
+          "espn": {
+            "matches": null,
+            "games_won": 12.0,
+            "match_total_games": 30.0,
+            "aces": null,
+            "double_faults": null,
+            "score": null
+          }
+        },
+        {
+          "file": "outputs\\2026-10-20\\graded_tennis_2026-10-20.xlsx",
+          "sport": "TENNIS",
+          "player": "Giovanni Mpetshi Perricard",
+          "prop": "total games won",
+          "game_date": "2026-10-20",
+          "actual": 15.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "matches": null,
+            "games_won": 15.0,
+            "match_total_games": 27.0,
+            "aces": null,
+            "double_faults": null,
+            "score": null
+          }
+        },
+        {
+          "file": "outputs\\2026-08-29\\graded_tennis_2026-08-29.xlsx",
+          "sport": "TENNIS",
+          "player": "Katie Volynets",
+          "prop": "total games won",
+          "game_date": "2026-08-29",
+          "actual": 13.0,
+          "result": "HIT",
+          "pt_evidence": 1.0,
+          "espn": {
+            "matches": null,
+            "games_won": 13.0,
+            "match_total_games": 21.0,
+            "aces": null,
+            "double_faults": null,
+            "score": null
+          }
+        },
+        {
+          "file": "outputs\\2026-10-20\\graded_tennis_2026-10-20.xlsx",
+          "sport": "TENNIS",
+          "player": "Adolfo Daniel Vallejo",
+          "prop": "total games",
+          "game_date": "2026-10-20",
+          "actual": 26.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "matches": null,
+            "games_won": 11.0,
+            "match_total_games": 26.0,
+            "aces": null,
+            "double_faults": null,
+            "score": null
+          }
+        },
+        {
+          "file": "outputs\\2026-10-20\\graded_tennis_2026-10-20.xlsx",
+          "sport": "TENNIS",
+          "player": "Flavio Cobolli",
+          "prop": "total games",
+          "game_date": "2026-10-20",
+          "actual": 18.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "matches": null,
+            "games_won": 12.0,
+            "match_total_games": 18.0,
+            "aces": null,
+            "double_faults": null,
+            "score": null
+          }
+        }
+      ]
+    },
+    "GOLF": {
+      "sport": "GOLF",
+      "kept_with_pt": 56,
+      "reverted_no_pt": 0,
+      "found_and_reverted_zero_without_pt": 0,
+      "filled_actual_zero_with_pt": 1,
+      "filled_actual_zero_without_pt": 0,
+      "samples_10": [
+        {
+          "file": "outputs\\2026-08-30\\graded_golf_2026-08-30.xlsx",
+          "sport": "GOLF",
+          "player": "Akshay Bhatia",
+          "prop": "strokes",
+          "game_date": "2026-08-30",
+          "actual": 68.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "rounds": 1.0,
+            "strokes": 68.0,
+            "birdies": 3.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-30\\graded_golf_2026-08-30.xlsx",
+          "sport": "GOLF",
+          "player": "Russell Henley",
+          "prop": "strokes",
+          "game_date": "2026-08-30",
+          "actual": 68.0,
+          "result": "HIT",
+          "pt_evidence": 1.0,
+          "espn": {
+            "rounds": 1.0,
+            "strokes": 68.0,
+            "birdies": 5.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-30\\graded_golf_2026-08-30.xlsx",
+          "sport": "GOLF",
+          "player": "Robert MacIntyre",
+          "prop": "birdies or better",
+          "game_date": "2026-08-30",
+          "actual": 2.0,
+          "result": "HIT",
+          "pt_evidence": 1.0,
+          "espn": {
+            "rounds": 1.0,
+            "strokes": 74.0,
+            "birdies": 2.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-30\\graded_golf_2026-08-30.xlsx",
+          "sport": "GOLF",
+          "player": "Min Woo Lee",
+          "prop": "birdies or better",
+          "game_date": "2026-08-30",
+          "actual": 3.0,
+          "result": "HIT",
+          "pt_evidence": 1.0,
+          "espn": {
+            "rounds": 1.0,
+            "strokes": 68.0,
+            "birdies": 3.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-30\\graded_golf_2026-08-30.xlsx",
+          "sport": "GOLF",
+          "player": "Min Woo Lee",
+          "prop": "strokes",
+          "game_date": "2026-08-30",
+          "actual": 68.0,
+          "result": "PUSH",
+          "pt_evidence": 1.0,
+          "espn": {
+            "rounds": 1.0,
+            "strokes": 68.0,
+            "birdies": 3.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-30\\graded_golf_2026-08-30.xlsx",
+          "sport": "GOLF",
+          "player": "Jacob Bridgeman",
+          "prop": "strokes",
+          "game_date": "2026-08-30",
+          "actual": 68.0,
+          "result": "PUSH",
+          "pt_evidence": 1.0,
+          "espn": {
+            "rounds": 1.0,
+            "strokes": 68.0,
+            "birdies": 6.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-30\\graded_golf_2026-08-30.xlsx",
+          "sport": "GOLF",
+          "player": "Wyndham Clark",
+          "prop": "strokes",
+          "game_date": "2026-08-30",
+          "actual": 72.0,
+          "result": "HIT",
+          "pt_evidence": 1.0,
+          "espn": {
+            "rounds": 1.0,
+            "strokes": 72.0,
+            "birdies": 3.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-30\\graded_golf_2026-08-30.xlsx",
+          "sport": "GOLF",
+          "player": "Tommy Fleetwood",
+          "prop": "birdies or better",
+          "game_date": "2026-08-30",
+          "actual": 5.0,
+          "result": "MISS",
+          "pt_evidence": 1.0,
+          "espn": {
+            "rounds": 1.0,
+            "strokes": 67.0,
+            "birdies": 5.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-30\\graded_golf_2026-08-30.xlsx",
+          "sport": "GOLF",
+          "player": "Wyndham Clark",
+          "prop": "birdies or better",
+          "game_date": "2026-08-30",
+          "actual": 3.0,
+          "result": "HIT",
+          "pt_evidence": 1.0,
+          "espn": {
+            "rounds": 1.0,
+            "strokes": 72.0,
+            "birdies": 3.0
+          }
+        },
+        {
+          "file": "outputs\\2026-08-30\\graded_golf_2026-08-30.xlsx",
+          "sport": "GOLF",
+          "player": "Sam Burns",
+          "prop": "birdies or better",
+          "game_date": "2026-08-30",
+          "actual": 3.0,
+          "result": "HIT",
+          "pt_evidence": 1.0,
+          "espn": {
+            "rounds": 1.0,
+            "strokes": 72.0,
+            "birdies": 3.0
+          }
+        }
+      ]
+    }
+  },
+  "found_and_reverted_zero_without_pt_total": 0,
+  "filled_zero_without_pt_remaining": 0,
+  "ok_zero_gate": true
+}

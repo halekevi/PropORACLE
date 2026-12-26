@@ -25,7 +25,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 import os
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -49,9 +49,10 @@ from utils.step8_edge_direction import reconcile_signed_edge_abs_dataframe
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
-from proporacle.data.table_io import copy_parquet_sidecar, write_parquet_sidecars, read_table_str, write_excel_sheets
+from proporacle.data.table_io import write_excel_sheets
 from scripts.l10_streak_utils import finalize_l10_ui_columns
 from utils.hit_tracking_columns import HIT_TRACKING_RENAME, attach_hit_tracking_columns
+from utils.nba_possession_share import OBSERVE_COLUMNS
 from utils.stack_context_cols import STACK_CONTEXT_COLS, STACK_CONTEXT_RENAME
 from nba_enrichment_carry import (
     ENRICHMENT_CARRY_COLS,
@@ -67,6 +68,13 @@ def _start_times_et(s: pd.Series) -> pd.Series:
     return pd.to_datetime(s, utc=True, errors="coerce").dt.tz_convert(_ET)
 
 
+def _drop_injury_out_rows(df: pd.DataFrame) -> pd.DataFrame:
+    """Hard-drop OUT / IR / suspended players from the step8 board. Logs the count."""
+    from utils.injury_gate import drop_injury_out_rows
+
+    return drop_injury_out_rows(df, log_prefix="NBA OUT dropped", sport="NBA")
+
+
 def _format_et_clock(et: pd.Series) -> pd.Series:
     clk = et.dt.strftime("%I:%M %p")
     return clk.str.replace(r"^0(\d:)", r"\1", regex=True)
@@ -80,11 +88,9 @@ def _copy_dated_step8_nba(output_xlsx_path: str, slate_date: str) -> None:
     src = Path(output_xlsx_path)
     if not src.is_file():
         return
-    from utils.slate_id import dated_copy_ymd
-
-    d = dated_copy_ymd(slate_date, context="NBA step8")
+    d = (slate_date or "").strip()
     if not d:
-        return
+        d = date.today().isoformat()
     repo_root = Path(__file__).resolve().parents[3]
     dated_dir = repo_root / "outputs" / d
     src_name = src.name.lower()
@@ -98,7 +104,6 @@ def _copy_dated_step8_nba(output_xlsx_path: str, slate_date: str) -> None:
         dated_dir.mkdir(parents=True, exist_ok=True)
         dated_path = dated_dir / dated_name
         shutil.copy2(src, dated_path)
-        copy_parquet_sidecar(src, dated_path)
         print(f"[NBA step8] Dated copy -> {dated_path}")
     except Exception as e:
         print(f"[NBA step8] WARN: dated copy failed: {e}")
@@ -163,6 +168,8 @@ def write_sheet(wb, name, data):
         'Prop': 16, 'Pick Type': 10, 'Line': 7, 'Standard Line': 12,
         'Direction': 9, 'Edge': 7, 'Abs Edge': 8, 'Projection': 10,
         'Hit Rate (5g)': 12, 'Last 5 Avg': 10, 'Season Avg': 10,
+        'Last 5 Median': 12, 'Last 10 Median': 12, 'Season Median': 12,
+        'Last 10 Avg': 10,
         'L5 Over': 8, 'L5 Under': 8,
         'Def Rank': 9, 'Def Tier': 10,
         'Min Tier': 9, 'Shot Role': 10, 'Usage Role': 10,
@@ -219,112 +226,29 @@ def build_clean_xlsx(
             keys = mt_num.loc[m_ok].round().astype("Int64")
             df2.loc[m_ok, "minutes_tier"] = keys.map(_min_tier_map).astype(str)
 
-    # RS / preseason mpg, Min Tier from role_mpg, team leaders ranks next to line.
+    # RS / preseason mpg, Min Tier from role_mpg. Do not share a try with
+    # L5 season counts — a stale-DB minutes skip used to blank both.
     try:
-        from utils.nba_minutes_role import (
-            _norm_team,
-            attach_minutes_role_columns,
-            build_team_leaders_sheet,
-            full_rotation_stat_ranks,
-        )
-        from utils.role_context import prop_to_leader_cat
-        import unicodedata
+        from utils.nba_minutes_role import attach_minutes_role_columns
 
-        def _pn(s: object) -> str:
-            t = unicodedata.normalize("NFKD", str(s or "").strip().lower())
-            return "".join(c for c in t if not unicodedata.combining(c))
-
-        df2 = attach_minutes_role_columns(df2, as_of=as_of)
-        teams = sorted(
-            {
-                _norm_team(t)
-                for t in df2.get("team", pd.Series(dtype=str)).dropna().astype(str)
-                if _norm_team(t)
-            }
-        )
-        leaders = build_team_leaders_sheet(teams, as_of=as_of)
-        ranks, team_ns = full_rotation_stat_ranks(teams, as_of=as_of)
-        df2["team_stat_rank"] = pd.NA
-        df2["team_stat_n"] = pd.NA
-        prop_col = "prop_type" if "prop_type" in df2.columns else "prop"
-        _cat_to_label = {
-            "pts": "Points",
-            "ast": "Assists",
-            "reb": "Rebounds",
-            "pra": "PRA",
-            "stl": "Steals",
-            "blk": "Blocks",
-            "stocks": "Blks+Stls",
-            "fg3m": "3PM",
-            "fga": "FGA",
-            "fgm": "FGM",
-        }
-        for idx, row in df2.iterrows():
-            cat = prop_to_leader_cat(row.get(prop_col) or row.get("prop_norm"))
-            prop_l = str(row.get(prop_col) or row.get("prop_norm") or "").lower()
-            if "pts+reb" in prop_l.replace(" ", "") or prop_l in {"pr", "pts+rebs"}:
-                label = "Pts+Rebs"
-            elif "pts+ast" in prop_l.replace(" ", "") or prop_l in {"pa", "pts+asts"}:
-                label = "Pts+Asts"
-            elif "reb+ast" in prop_l.replace(" ", "") or prop_l in {"ra"}:
-                label = "Rebs+Asts"
-            else:
-                label = _cat_to_label.get(cat, "")
-            if not label:
-                continue
-            tm = _norm_team(row.get("team"))
-            pn = _pn(row.get("player"))
-            rnk = ranks.get((tm, label, pn))
-            tn = team_ns.get((tm, label))
-            if rnk is not None:
-                df2.at[idx, "team_stat_rank"] = rnk
-            if tn is not None:
-                df2.at[idx, "team_stat_n"] = tn
-        if leaders is not None and len(leaders):
-            df2.attrs["team_leaders"] = leaders
-        print("→ step8 minutes/role + team ranks attached")
+        df2 = attach_minutes_role_columns(df2, as_of=as_of, require_fresh=True)
+        n_min = int(pd.to_numeric(df2.get("clean_minutes"), errors="coerce").notna().sum()) if "clean_minutes" in df2.columns else 0
+        n_flag = int(
+            df2["minutes_flag"].astype(str).str.strip().ne("").sum()
+        ) if "minutes_flag" in df2.columns else 0
+        print(f"→ step8 minutes/role attached clean_minutes={n_min}/{len(df2)} minutes_flag={n_flag}/{len(df2)}")
     except Exception as exc:
         print(f"⚠️  step8 minutes/role attach skipped: {exc}")
 
     try:
-        from utils.nba_slate_minutes import attach_slate_minutes_columns
+        from utils.nba_early_l5 import attach_nba_l5_season_counts
 
-        df2 = attach_slate_minutes_columns(df2, as_of=as_of)
-        vc = (
-            df2["tonight_starter"].astype(str).value_counts().to_dict()
-            if "tonight_starter" in df2.columns
-            else {}
-        )
-        print(f"→ step8 slate minutes/starters attached {vc}")
-        try:
-            _scripts = _repo / "scripts"
-            if _scripts.is_dir() and str(_scripts) not in sys.path:
-                sys.path.insert(0, str(_scripts))
-            from score_nba_stat_projections import score_and_freeze_live_board
-
-            pre = True
-            if "slate_pre_tip" in df2.columns:
-                pre = bool(pd.Series(df2["slate_pre_tip"]).fillna(False).astype(bool).any())
-            _, n_fr = score_and_freeze_live_board(df2, as_of, pre_tip=pre)
-            print(f"→ step8 pre-tip proj_edge freeze rows={n_fr}")
-        except Exception as exc:
-            print(f"⚠️  step8 proj_edge freeze skipped: {exc}")
+        df2 = attach_nba_l5_season_counts(df2, as_of=as_of, require_fresh=True)
+        n_rs = int(pd.to_numeric(df2.get("current_season_rs_n"), errors="coerce").notna().sum()) if "current_season_rs_n" in df2.columns else 0
+        n_l5 = int(pd.to_numeric(df2.get("l5_current_season_n"), errors="coerce").notna().sum()) if "l5_current_season_n" in df2.columns else 0
+        print(f"→ step8 L5 season counts attached current_season_rs_n={n_rs}/{len(df2)} l5_current_season_n={n_l5}/{len(df2)}")
     except Exception as exc:
-        print(f"⚠️  step8 slate minutes attach skipped: {exc}")
-
-    # primary_stats (team top-3 reb/ast/blk/2PA/3PA/FTA ∪ position) + role_fit
-    try:
-        from utils.nba_role_fit import attach_role_fit_columns
-
-        df2 = attach_role_fit_columns(df2, as_of=as_of)
-        vc = (
-            df2["role_fit"].astype(str).value_counts().to_dict()
-            if "role_fit" in df2.columns
-            else {}
-        )
-        print(f"→ step8 role_fit attached {vc}")
-    except Exception as exc:
-        print(f"⚠️  step8 role_fit attach skipped: {exc}")
+        print(f"⚠️  step8 L5 season counts skipped: {exc}")
 
     if "abs_edge" not in df2.columns and "edge" in df2.columns:
         df2["abs_edge"] = pd.to_numeric(df2["edge"], errors="coerce").abs()
@@ -522,18 +446,6 @@ def build_clean_xlsx(
         'tier', 'rank_score',
         'player', 'pos', 'team', 'opp_team', 'opp_days_rest', 'opp_b2b', 'game_date', 'game_time',
         'prop_type', 'pick_type', 'line', 'standard_line',
-        # Minutes / role — next to player-prop-line (not buried at col 95)
-        'minutes_tier', 'starter_flag', 'starter_flag_preseason', 'clean_minutes',
-        'tonight_starter', 'tonight_starter_source', 'player_injury_status',
-        'slate_minutes', 'slate_minutes_lo', 'slate_minutes_hi',
-        'minutes_vs_role', 'slate_minutes_note',
-        'slate_as_of', 'slate_pre_tip', 'game_window', 'tip_utc',
-        'team_stat_rank', 'team_stat_n',
-        'min_last5_avg', 'min_preseason_avg', 'min_season_avg', 'min_per_game',
-        'l5_minutes_gap', 'role_mpg', 'minutes_tier_l5', 'minutes_flag',
-        'shot_role', 'usage_role',
-        'league', 'league_id',
-        'pp_projection_id', 'projection_id',
         'final_bet_direction',
         'edge', 'abs_edge', 'projection',
         'ml_prob',
@@ -543,13 +455,17 @@ def build_clean_xlsx(
         'sport_signal_maturity', 'confidence_tier', 'confidence_score', 'confidence_note',
         'line_hit_rate_over_ou_5',
         'stat_last5_avg', 'stat_season_avg',
+        'stat_last5_median', 'stat_last10_median', 'stat_season_median',
         'last5_over', 'last5_under',
-        'l5_has_zero', 'l5_skipped_dnp', 'l5_zero_or_dnp',
-        'primary_stats', 'primary_source', 'position_bucket', 'role_fit',
         'l10_over', 'l10_under', 'l10_over_pct', 'l10_streak',
         'n_legs_sample',
         'OVERALL_DEF_RANK', 'DEF_TIER',
-        'stat_def_rank', 'stat_def_tier', 'stat_def_category',
+        'minutes_tier', 'minutes_tier_l5', 'min_last5_avg',
+        'clean_minutes', 'minutes_flag',
+        'current_season_rs_n', 'l5_current_season_n', 'is_early_season',
+        'shot_role', 'usage_role',
+        'league', 'league_id',
+        'pp_projection_id', 'projection_id',
         'void_reason',
         # ── Intel layer (step6e) ──────────────────────────────────────────
         'intel_season_avg', 'intel_l5_avg', 'intel_l10_avg',
@@ -580,9 +496,16 @@ def build_clean_xlsx(
         if c not in keep:
             keep.append(c)
 
-    for c in ENRICHMENT_CARRY_COLS:
+    # Possession share is observe-only. Keep it on the full-game board too.
+    for c in OBSERVE_COLUMNS:
         if c not in keep:
             keep.append(c)
+
+    # Remaining carry cols (pace, intel carry, etc.) — period slates only
+    if is_period_slate:
+        for c in ENRICHMENT_CARRY_COLS:
+            if c not in keep:
+                keep.append(c)
     # Force full schema so NBA1Q/NBA1H clean outputs match NBA Step 8 columns.
     for c in keep:
         if c not in df2.columns:
@@ -599,7 +522,10 @@ def build_clean_xlsx(
             clean[col] = pd.to_numeric(clean[col], errors='coerce').round(rnd)
     if 'standard_line' in clean.columns:
         clean['standard_line'] = pd.to_numeric(clean['standard_line'], errors='coerce').round(2)
-    for col in ['stat_last5_avg', 'stat_season_avg']:
+    for col in [
+        'stat_last5_avg', 'stat_season_avg', 'stat_last10_avg',
+        'stat_last5_median', 'stat_last10_median', 'stat_season_median',
+    ]:
         if col in clean.columns:
             clean[col] = pd.to_numeric(clean[col], errors='coerce').round(1)
     for col in ['last5_over', 'last5_under']:
@@ -620,49 +546,26 @@ def build_clean_xlsx(
         'game_date': 'Game Date', 'game_time': 'Game Time',
         'prop_type': 'Prop', 'pick_type': 'Pick Type', 'line': 'Line',
         'standard_line': 'Standard Line',
-        'league': 'League', 'league_id': 'league_id',
         'final_bet_direction': 'Direction',
         'edge': 'Edge', 'abs_edge': 'Abs Edge', 'projection': 'Projection',
         'ml_prob': 'ML Prob',
         'line_hit_rate_over_ou_5': 'Hit Rate (5g)',
         'stat_last5_avg': 'Last 5 Avg', 'stat_season_avg': 'Season Avg',
+        'stat_last5_median': 'Last 5 Median',
+        'stat_last10_median': 'Last 10 Median',
+        'stat_season_median': 'Season Median',
         'last5_over': 'L5 Over', 'last5_under': 'L5 Under',
-        'l5_has_zero': 'L5 Has Zero',
-        'l5_skipped_dnp': 'L5 Skipped DNP',
-        'l5_zero_or_dnp': 'L5 Zero Or DNP',
-        'primary_stats': 'Primary Stats',
-        'primary_source': 'Primary Source',
-        'position_bucket': 'Position Bucket',
-        'role_fit': 'Role Fit',
         'n_legs_sample': 'N Legs Sample',
         'OVERALL_DEF_RANK': 'Def Rank', 'DEF_TIER': 'Def Tier',
         'minutes_tier': 'Min Tier',
-        'starter_flag': 'Starter',
-        'starter_flag_preseason': 'Starter Pre',
-        'tonight_starter': 'Tonight Starter',
-        'tonight_starter_source': 'Tonight Source',
-        'player_injury_status': 'Injury Status',
-        'slate_minutes': 'Slate Min',
-        'slate_minutes_lo': 'Slate Min Lo',
-        'slate_minutes_hi': 'Slate Min Hi',
-        'minutes_vs_role': 'Min vs Role',
-        'slate_minutes_note': 'Slate Min Note',
-        'slate_as_of': 'Slate As Of',
-        'slate_pre_tip': 'Slate Pre Tip',
-        'game_window': 'Game Window',
-        'tip_utc': 'Tip UTC',
-        'clean_minutes': 'Clean Minutes',
-        'team_stat_rank': 'Team Rank',
-        'team_stat_n': 'Team N',
-        'min_last5_avg': 'Min L5',
-        'min_preseason_avg': 'Min Preseason',
-        'min_season_avg': 'Min Season',
-        'min_per_game': 'Min Per Game',
-        'l5_minutes_gap': 'L5 Min Gap',
-        'role_mpg': 'Role MPG',
         'minutes_tier_l5': 'Min Tier L5',
-        'minutes_flag': 'Minutes Flag',
+        'min_last5_avg': 'Min Last5 Avg',
         'shot_role': 'Shot Role', 'usage_role': 'Usage Role',
+        'clean_minutes': 'Clean Minutes',
+        'minutes_flag': 'Minutes Flag',
+        'current_season_rs_n': 'Current Season RS N',
+        'l5_current_season_n': 'L5 Current RS N',
+        'is_early_season': 'Is Early Season',
         'void_reason': 'Void Reason',
         'usage_vacuum': 'usage_vacuum',
         'team_star_out': 'team_star_out',
@@ -716,35 +619,22 @@ def build_clean_xlsx(
         subset = clean[clean["Tier"] == tier].copy()
         if len(subset):
             sheets[f"Tier {tier}"] = subset
-    # Team Leaders: top 3 / bottom 3 rotation players per team per stat
-    try:
-        leaders = df2.attrs.get("team_leaders")
-        if leaders is None:
-            from utils.nba_minutes_role import build_team_leaders_sheet
-
-            teams = (
-                clean["Team"].dropna().astype(str).str.upper().str.strip().unique().tolist()
-                if "Team" in clean.columns
-                else []
+    slate = ""
+    for col in ("Game Date", "game_date"):
+        if col in clean.columns and len(clean):
+            dates = (
+                clean[col]
+                .dropna()
+                .astype(str)
+                .str.strip()
+                .str[:10]
             )
-            leaders = build_team_leaders_sheet(teams)
-        if leaders is not None and len(leaders):
-            sheets["Team Leaders"] = leaders
-            n_teams = (
-                int(leaders["Team"].nunique()) if "Team" in leaders.columns else 0
-            )
-            print(f"→ Team Leaders sheet: {len(leaders)} rows across {n_teams} teams")
-        else:
-            print("→ Team Leaders sheet: empty (no rotation avgs)")
-    except Exception as exc:
-        print(f"⚠️  Team Leaders sheet skipped: {exc}")
-    try:
-        write_excel_sheets(xlsx_path, sheets)
-        print(f"📊 Clean XLSX saved → {xlsx_path}")
-    except Exception as exc:
-        # CSV already written; do not fail the slate on Excel dtype quirks
-        # (bool/mixed object columns). Ranker can read the CSV.
-        print(f"⚠️  Clean XLSX skipped ({type(exc).__name__}: {exc})")
+            dates = dates[dates.str.match(r"\d{4}-\d{2}-\d{2}", na=False)]
+            if len(dates):
+                slate = str(dates.mode().iloc[0])
+                break
+    write_excel_sheets(xlsx_path, sheets, slate_date=slate)
+    print(f"📊 Clean XLSX saved → {xlsx_path}")
 
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -756,7 +646,7 @@ def main() -> None:
     args = ap.parse_args()
 
     print(f"→ Loading: {args.input} (sheet={args.sheet})")
-    df = read_table_str(args.input, sheet=args.sheet, sheet_order=(args.sheet, "ALL"))
+    df = pd.read_excel(args.input, sheet_name=args.sheet, dtype=str).fillna("")
 
     carry_cols: list[str] = []
     carry_df = None
@@ -801,34 +691,29 @@ def main() -> None:
     # Keep only rows for target slate date when start_time is available.
     # This prevents stale historical slates from leaking into today's output.
     if "start_time" in out.columns:
-        from utils.slate_id import parse_pipeline_ymd
-
-        target_date = parse_pipeline_ymd(args.date)
-        if not target_date:
-            print("[DateFilter] WARN: no pipeline --date — keeping all NBA rows (not clock today)")
-        else:
-            start_dt_et = pd.to_datetime(out["start_time"], utc=True, errors="coerce").dt.tz_convert(_ET)
-            start_dates = start_dt_et.dt.strftime("%Y-%m-%d")
-            keep_mask = start_dates.eq(target_date)
-            kept = int(keep_mask.sum())
-            total = len(out)
-            if kept == 0:
-                # Fallback to latest available slate date so pipeline does not emit empty NBA outputs
-                available_dates = start_dates[start_dates.notna() & (start_dates != "NaT")]
-                if len(available_dates):
-                    fallback_date = available_dates.max()
-                    keep_mask = start_dates.eq(fallback_date)
-                    kept = int(keep_mask.sum())
-                    print(
-                        f"[DateFilter] No rows for {target_date}; "
-                        f"falling back to latest available date {fallback_date} ({kept} rows)"
-                    )
-                else:
-                    print(f"[DateFilter] No parseable start_time values; keeping all {total} rows")
-                    keep_mask = pd.Series(True, index=out.index)
+        target_date = (args.date or datetime.now(_ET).strftime("%Y-%m-%d")).strip()
+        start_dt_et = pd.to_datetime(out["start_time"], utc=True, errors="coerce").dt.tz_convert(_ET)
+        start_dates = start_dt_et.dt.strftime("%Y-%m-%d")
+        keep_mask = start_dates.eq(target_date)
+        kept = int(keep_mask.sum())
+        total = len(out)
+        if kept == 0:
+            # Fallback to latest available slate date so pipeline does not emit empty NBA outputs
+            available_dates = start_dates[start_dates.notna() & (start_dates != "NaT")]
+            if len(available_dates):
+                fallback_date = available_dates.max()
+                keep_mask = start_dates.eq(fallback_date)
+                kept = int(keep_mask.sum())
+                print(
+                    f"[DateFilter] No rows for {target_date}; "
+                    f"falling back to latest available date {fallback_date} ({kept} rows)"
+                )
             else:
-                print(f"[DateFilter] Kept {kept}/{total} rows for {target_date} (dropped {total - kept} rows)")
-            out = out.loc[keep_mask].copy()
+                print(f"[DateFilter] No parseable start_time values; keeping all {total} rows")
+                keep_mask = pd.Series(True, index=out.index)
+        else:
+            print(f"[DateFilter] Kept {kept}/{total} rows for {target_date} (dropped {total - kept} rows)")
+        out = out.loc[keep_mask].copy()
 
     if "start_time" in out.columns:
         et = _start_times_et(out["start_time"])
@@ -857,34 +742,7 @@ def main() -> None:
     if carry_df is not None:
         out = reattach_enrichment_carry(out, carry_df, carry_cols, label=args.input)
 
-    try:
-        from utils.roster_change import attach_roster_change_columns
-
-        slate_d = str(args.date or "").strip()[:10]
-        if not slate_d and "game_date" in out.columns:
-            slate_d = str(out["game_date"].iloc[0] or "")[:10]
-        out = attach_roster_change_columns(out, sport="NBA", slate_date=slate_d)
-        n_rc = int(pd.to_numeric(out.get("roster_changed"), errors="coerce").fillna(0).sum())
-        if n_rc:
-            print(f"[NBA step8] roster_changed flagged on {n_rc} rows")
-    except Exception as _rc_exc:
-        print(f"  [WARN] roster_change attach skipped: {_rc_exc}")
-
-    # PP chart DNP-as-zero holds (active when scrape cols or fixture legs exist).
-    try:
-        import sqlite3
-
-        from utils.pp_dnp_zero import apply_pp_dnp_zero_holds
-
-        db_path = _REPO_ROOT / "Sports" / "NBA" / "data" / "cache" / "proporacle_ref.db"
-        con = sqlite3.connect(db_path) if db_path.is_file() else None
-        try:
-            out = apply_pp_dnp_zero_holds(out, boxscore_con=con)
-        finally:
-            if con is not None:
-                con.close()
-    except Exception as _dnp_exc:
-        print(f"  [WARN] pp_dnp_zero attach skipped: {_dnp_exc}")
+    out = _drop_injury_out_rows(out)
 
     # Save full CSV
     out.to_csv(args.output, index=False, encoding="utf-8-sig")
@@ -895,14 +753,19 @@ def main() -> None:
         print("tier counts:")
         print(out["tier"].value_counts().to_string())
 
-    # Save clean XLSX (non-fatal — CSV is the recovery path for the ranker)
+    # Save clean XLSX (non-fatal — CSV is the recovery path)
     xlsx_path = args.xlsx if args.xlsx else args.output.replace(".csv", "_clean.xlsx")
     try:
-        build_clean_xlsx(out, xlsx_path, source_hint=args.input)
-        write_parquet_sidecars(out, args.output, xlsx_path)
+        as_of = None
+        if (args.date or "").strip():
+            try:
+                as_of = date.fromisoformat(args.date.strip()[:10])
+            except ValueError:
+                as_of = None
+        build_clean_xlsx(out, xlsx_path, source_hint=args.input, as_of=as_of)
         _copy_dated_step8_nba(xlsx_path, (args.date or "").strip())
     except Exception as exc:
-        print(f"⚠️  step8 xlsx/sidecar non-fatal: {type(exc).__name__}: {exc}")
+        print(f"⚠️  Clean XLSX skipped ({type(exc).__name__}: {exc})")
 
 if __name__ == "__main__":
     try:

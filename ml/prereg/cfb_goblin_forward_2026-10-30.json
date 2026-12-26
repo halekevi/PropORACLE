@@ -1,0 +1,160 @@
+{
+  "id": "cfb_goblin_forward",
+  "prereg_date": "2026-10-30",
+  "amendment": "2026-10-30f",
+  "amendment_f": {
+    "l5_sample_n_on_legs": true,
+    "season_l5_flag_on_legs": true,
+    "prior_season_fill_on_legs": true,
+    "prior_fill_flags": ["PRIOR_SEASON_FILL", "PRIOR_SEASON_L5"],
+    "prior_fill_means": "8-game L10 fill — not proof face L5 is padded",
+    "thin_face_l5": "l5_sample_n < 5",
+    "weekly_l5_sample_split": true,
+    "pass_rush_retro_box": {
+      "unique_pg_own_l5_eq5": {"h": 18, "n": 19},
+      "unique_pg_own_l5_cover": {"h": 16, "n": 17, "wilson_lo_approx": 0.73},
+      "replaces": {"h": 10, "n": 11, "reason": "actuals holes (e.g. 2026-10-03); box cache is authority"},
+      "note": "Still THIN; not a promotion. Best of ~20 categories; short of 84.5% BE."
+    },
+    "note": "Face L5=5 arms stay comparable to retro. Pass+Rush uses own current-season box L5. Store sample_n/flag at log time; weekly splits on l5_sample_n < 5."
+  },
+  "amendment_e": {
+    "completeness_guard_cover_arms": true,
+    "blank_edge_half_warn": true,
+    "slip_ids_continue_across_reruns": true,
+    "board_sha_on_legs": true,
+    "board_sha_prefers_freeze_pre_tip": true,
+    "logged_at_on_legs": true,
+    "canonical_log": "H:/PropORACLE/data/reports/track_comparison.jsonl",
+    "mirror_to_main_cp": true,
+    "backfill_2026_10_31": {
+      "board_sha": "d9cdfef472a951b54184a005a13554f52efd475dd546ec75fbc0a6b8b83c8f93",
+      "board_sha_source": "freeze_pre_tip_current_approximate",
+      "board_sha_note": "Receptions L5=5: freeze n=27 vs logged 29; inter=23; not exact selection board",
+      "logged_at": "2026-10-31T13:49:00+00:00",
+      "logged_at_source": "repair_rerun_approx_0949_ET"
+    },
+    "renumbered_dup_slips_2026_10_31": [
+      "CFBG2-receptions_l5eq5-2026-10-31-1→12",
+      "CFBG2-receptions_l5eq5-2026-10-31-2→13",
+      "CFBG2-receptions_l5eq5-2026-10-31-3→14"
+    ]
+  },
+  "amendment_d": {
+    "zero_fill_requires_player_on_board_team": true,
+    "own_l5_blank_team_refuses_name_only": true
+  },
+  "amendment_c": {
+    "team_scoped_grading": true,
+    "pass_rush_missing_component_zero": true,
+    "own_l5_current_season_only": true,
+    "futility_one_shot_checkpoints": [50, 70],
+    "retro_pass_rush_own_l5_cover_unique": {
+      "h": 16,
+      "n": 17,
+      "note": "box-cache recompute; supersedes 10/11 from actuals holes; treat as n≈17"
+    }
+  },
+  "sport": "CFB",
+  "face": "Goblin",
+  "side": "OVER",
+  "placed": false,
+  "track": "cfb_goblin_forward",
+  "logger": "utils/cfb_goblin_forward_shadow.py",
+  "weekly": "scripts/cfb_goblin_forward_weekly.py",
+  "clock": {
+    "game_date_after": "2026-10-30",
+    "seasons": ["2026_rs_remainder", "2027_rs"],
+    "bowls_excluded": true,
+    "note": "2026 alone cannot reach n=100. First possible promotion mid-2027. 2026 is a partial read; futility may still fire."
+  },
+  "bar": {
+    "min_decided": 100,
+    "wilson_lo_vs": "real_scraped_goblin_2leg_breakeven",
+    "flat_quote_fallback": 1.4,
+    "flat_breakeven": 0.8451542547285166,
+    "voids_count": false,
+    "likely_outcome_at_flat_1_40": "didnt_clear",
+    "hits_needed_for_wlo_at_100": 92,
+    "note": "An 80% true arm has Wlo~71% at n=100 under flat 1.40x. Honest negative is the expected end state unless scraped quotes lift well above 1.40x."
+  },
+  "futility": {
+    "checkpoints": [50, 70],
+    "rule": "wilson_hi < breakeven → kill arm, stop new legs",
+    "note": "At ~75% observed, triggers around n=70 vs 84.5%. At ~80% does not trigger inside n=100."
+  },
+  "cover_floors": {
+    "pass_yds": 15.0,
+    "rush_yds": 8.0,
+    "rec_yds": 8.0,
+    "receptions": 0.8,
+    "rec": 0.8,
+    "pass_rush_yds": 15.0
+  },
+  "arms": [
+    {
+      "id": "receptions_l5eq5",
+      "prop_canon": "rec",
+      "l5_source": "step8",
+      "gate": ["l5_eq5"],
+      "require_d": false,
+      "skip_d": false,
+      "retro": {"h": 48, "n": 59, "rate": 0.8136, "wilson_lo": 0.696},
+      "proj_unique_pg_per_week": 9,
+      "proj_by_2026_12_05": 54
+    },
+    {
+      "id": "rush_yds_stack",
+      "prop_canon": "rush_yds",
+      "l5_source": "step8",
+      "gate": ["l5_eq5", "cover", "d"],
+      "require_d": true,
+      "skip_d": false,
+      "retro": {"h": 19, "n": 23, "rate": 0.8261, "wilson_lo": 0.629},
+      "proj_unique_pg_per_week": 4,
+      "proj_by_2026_12_05": 26
+    },
+    {
+      "id": "pass_yds_l5_cover",
+      "prop_canon": "pass_yds",
+      "l5_source": "step8",
+      "gate": ["l5_eq5", "cover"],
+      "require_d": false,
+      "skip_d": true,
+      "retro": {"h": 44, "n": 58, "rate": 0.7586, "wilson_lo": 0.635},
+      "proj_unique_pg_per_week": 8,
+      "proj_by_2026_12_05": 47
+    },
+    {
+      "id": "pass_rush_own_l5_cover",
+      "prop_canon": "pass_rush_yds",
+      "l5_source": "own_l5",
+      "gate": ["own_l5_eq5", "own_l5_cover"],
+      "require_d": false,
+      "skip_d": false,
+      "own_l5_def": "5 newest box games strictly before game_date; value=PASS_YDS+RUSH_YDS; eq5=all > line; cover=min(prior-line)>=15",
+      "retro": {
+        "unique_pg_own_l5_eq5": {"h": 18, "n": 19},
+        "unique_pg_own_l5_cover": {"h": 16, "n": 17, "wilson_lo_approx": 0.73},
+        "step8_l5_eq5_cover_not_this_arm": {"h": 2, "n": 3},
+        "superseded_tape_cover": {"h": 10, "n": 11, "reason": "actuals holes"},
+        "note": "Box-cache definition matching the logger. Cover cell is n≈17 — not a priced result; short of 84.5%."
+      },
+      "renamed_from": "pass_rush_l5_cover",
+      "proj_unique_pg_per_week_note": "fires when own-L5 clears; not step8 blank L5"
+    }
+  ],
+  "excluded": [
+    {
+      "prop_canon": "rec_yds",
+      "reason": "Closed on retro: L5=5+cover 166/216; sandwich-9 bound 166/228 (72.8%, Wlo 66.7%)."
+    }
+  ],
+  "sandwich_reconcile": {
+    "void_pg_rows_sandwich": 10,
+    "unique_matchups_after_neighbor_collapse": 9,
+    "note": "Dakota Twitty 2026-08-28 and 2026-08-29 are one UVA@NCST matchup."
+  },
+  "source_retro": "data/reports/cfb_ledger_gate_test.json",
+  "source_own_l5": "H:/PropORACLE_main_cp/data/reports/cfb_master_tape_own_l5.csv"
+}

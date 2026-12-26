@@ -1257,6 +1257,77 @@ JOIN_SPORT_TO_ODDS_KEY: dict[str, str] = {
 }
 
 
+def _pp_open_line_from_history(
+    sport_label: str,
+    player: str,
+    prop: str,
+    pick_type: str,
+    game_date: str | None,
+    cache: dict[tuple[str, str, str, str], float | None],
+) -> float | None:
+    """First PrizePicks scrape line for this face (line_history.db)."""
+    key = (
+        str(sport_label or "").strip().upper(),
+        str(player or "").strip().lower(),
+        str(prop or "").strip().lower(),
+        str(pick_type or "").strip().lower(),
+    )
+    if key in cache:
+        return cache[key]
+    db = Path(__file__).resolve().parents[1] / "data" / "line_history.db"
+    if not db.is_file():
+        cache[key] = None
+        return None
+    try:
+        import sqlite3
+
+        con = sqlite3.connect(str(db))
+        try:
+            # Prefer projection scoped by game_date when present
+            gd = (game_date or "")[:10]
+            if gd and len(gd) == 10:
+                row = con.execute(
+                    """
+                    SELECT line FROM line_history
+                    WHERE UPPER(sport) = ?
+                      AND LOWER(player) = ?
+                      AND LOWER(prop_type) = ?
+                      AND LOWER(COALESCE(pick_type,'')) = ?
+                      AND (
+                        SUBSTR(COALESCE(start_time,''),1,10) = ?
+                        OR SUBSTR(COALESCE(game_date,''),1,10) = ?
+                      )
+                    ORDER BY fetched_at ASC
+                    LIMIT 1
+                    """,
+                    (*key, gd, gd),
+                ).fetchone()
+            else:
+                row = None
+            if not row:
+                row = con.execute(
+                    """
+                    SELECT line FROM line_history
+                    WHERE UPPER(sport) = ?
+                      AND LOWER(player) = ?
+                      AND LOWER(prop_type) = ?
+                      AND LOWER(COALESCE(pick_type,'')) = ?
+                    ORDER BY fetched_at ASC
+                    LIMIT 1
+                    """,
+                    key,
+                ).fetchone()
+        finally:
+            con.close()
+        if row and row[0] is not None:
+            cache[key] = float(row[0])
+            return cache[key]
+    except Exception:
+        pass
+    cache[key] = None
+    return None
+
+
 def enrich_with_line_movement(
     df: pd.DataFrame,
     sport_key: str,
@@ -1268,8 +1339,13 @@ def enrich_with_line_movement(
 ) -> pd.DataFrame:
     """
     Left-join open_line, line_movement, line_direction_shift, and market implied_prob onto df.
-    Unmatched rows: open_line falls back to current line; movement=0.0; direction='stable';
-    implied_prob columns are NaN when no book match.
+
+    Open Line freeze order:
+      1) first PrizePicks scrape in line_history.db
+      2) Odds API day-cache open_line
+      3) current Line (last resort — marks stable/no movement)
+
+    Never overwrite a frozen open with the current Line on rebuilds.
     """
     out = df.copy()
     snapshot = fetch_line_snapshot(
@@ -1289,10 +1365,27 @@ def enrich_with_line_movement(
         (c for c in ("prop_norm", "stat_norm", "prop_type") if c in out.columns),
         None,
     )
+    # Prefer display prop for PP history match; fall back to prop_norm
+    prop_hist_col = next(
+        (c for c in ("prop_type", "Prop", "prop", "prop_norm") if c in out.columns),
+        prop_col,
+    )
+    pick_col = next(
+        (c for c in ("pick_type", "Pick Type", "odds_type") if c in out.columns),
+        None,
+    )
     line_col = next(
         (c for c in ("line_score", "line", "Line") if c in out.columns),
         None,
     )
+    date_col = next(
+        (c for c in ("game_date", "Game Date", "start_time", "board_date") if c in out.columns),
+        None,
+    )
+    sport_label = _SPORT_KEY_LABEL.get(
+        str(sport_key or "").strip(), str(sport_key or "unknown").upper()
+    )
+    pp_open_cache: dict[tuple[str, str, str, str], float | None] = {}
 
     open_lines: list[Any] = []
     movements: list[float] = []
@@ -1321,20 +1414,48 @@ def enrich_with_line_movement(
             row.get(line_col),
         )
         cur_line = _current_line_value(row, line_col)
+        gd = None
+        if date_col:
+            gd = str(row.get(date_col) or "")[:10]
+        if not gd or len(gd) != 10:
+            gd = (cache_date or date or "")[:10] or None
+        pp_open = _pp_open_line_from_history(
+            sport_label,
+            str(row.get(player_col, "")),
+            str(row.get(prop_hist_col, "")),
+            str(row.get(pick_col, "") if pick_col else ""),
+            gd,
+            pp_open_cache,
+        )
         if hit:
             hit = _snapshot_row_defaults(hit)
-            ol = hit.get("open_line")
-            open_lines.append(ol if ol is not None else cur_line)
-            movements.append(float(hit.get("line_movement", 0.0) or 0.0))
-            directions.append(str(hit.get("line_direction_shift") or "stable"))
+            ol = pp_open if pp_open is not None else hit.get("open_line")
+            if ol is None:
+                ol = cur_line
+            open_lines.append(ol)
+            try:
+                mov = round(float(cur_line) - float(ol), 3) if cur_line is not None and ol is not None else 0.0
+            except (TypeError, ValueError):
+                mov = float(hit.get("line_movement", 0.0) or 0.0)
+            movements.append(mov)
+            directions.append(_line_direction(float(ol), float(cur_line)) if ol is not None and cur_line is not None else "stable")
             ip_o = _american_to_implied(hit.get("over_price"))
             ip_u = _american_to_implied(hit.get("under_price"))
             book = hit.get("implied_prob_book")
             implied_books.append(book if (ip_o is not None or ip_u is not None) else None)
         else:
-            open_lines.append(cur_line)
-            movements.append(0.0)
-            directions.append("stable")
+            ol = pp_open if pp_open is not None else cur_line
+            open_lines.append(ol)
+            try:
+                mov = round(float(cur_line) - float(ol), 3) if cur_line is not None and ol is not None else 0.0
+            except (TypeError, ValueError):
+                mov = 0.0
+            movements.append(mov)
+            directions.append(
+                _line_direction(float(ol), float(cur_line))
+                if ol is not None and cur_line is not None and mov != 0.0
+                else "stable"
+            )
             ip_o = None
             ip_u = None
             implied_books.append(None)
@@ -1356,7 +1477,10 @@ def enrich_with_line_movement(
     out["implied_prob_under"] = implied_under
     out["implied_prob"] = implied_sel
     out["implied_prob_book"] = implied_books
-    sport_label = _SPORT_KEY_LABEL.get(str(sport_key or "").strip(), str(sport_key or "unknown").upper())
     bm_dist = Counter(out["implied_prob_book"].dropna())
-    print(f"[LM] {sport_label} bookmaker distribution: {dict(bm_dist)}")
+    pp_hits = sum(1 for v in pp_open_cache.values() if v is not None)
+    print(
+        f"[LM] {sport_label} bookmaker distribution: {dict(bm_dist)}; "
+        f"pp_open_from_history={pp_hits}/{len(pp_open_cache)}"
+    )
     return out

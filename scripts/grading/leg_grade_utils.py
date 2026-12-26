@@ -273,7 +273,9 @@ def slate_grade_row(actual: float | None, row: dict[str, Any] | pd.Series) -> tu
             void_if_dnp_zero,
             void_if_nfl_under_zero_no_snaps,
             void_if_soccer_under_zero_no_minutes,
+            void_if_nhl_under_zero_no_toi,
             void_if_nhl_faceoff_pct_vs_count,
+            void_if_nhl_save_pct_vs_count,
         )
 
         row_map = row.to_dict() if hasattr(row, "to_dict") else dict(row)
@@ -281,7 +283,9 @@ def slate_grade_row(actual: float | None, row: dict[str, Any] | pd.Series) -> tu
             void_if_dnp_zero,
             void_if_nfl_under_zero_no_snaps,
             void_if_soccer_under_zero_no_minutes,
+            void_if_nhl_under_zero_no_toi,
             void_if_nhl_faceoff_pct_vs_count,
+            void_if_nhl_save_pct_vs_count,
         ):
             hit = fn(float(act), row_map)
             if hit is not None:
