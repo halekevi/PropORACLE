@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27 15:33:00 UTC",
+  "generated_at": "2026-12-27 16:22:05 UTC",
   "date": "2026-12-27",
   "tennis_date": "2026-12-27",
   "filters": {
@@ -24,164 +24,6 @@
       "tickets": [],
       "empty_pool": true,
       "note": "No Goblin-100 legs cleared gates tonight — mixer only below."
-    },
-    {
-      "group_name": "NFL Standard Power 3",
-      "n_legs": 3,
-      "power_payout": 6.0,
-      "flex_payout": null,
-      "tickets": [
-        {
-          "web_group_name": "NFL Standard Power 3",
-          "ticket_id": "2026-12-27|NFL Standard Power 3|1",
-          "ticket_no": 1,
-          "ticket_track": "standard_ev",
-          "mode": "goblin100",
-          "exclude_from_winrate": false,
-          "avg_hit_rate": 1.0,
-          "est_win_prob": 0.343,
-          "est_flex_cash_prob": null,
-          "base_power_payout": 6.0,
-          "ev_power": 1.058,
-          "core_build": true,
-          "core_recipe": "goblin100",
-          "core_label": "Goblin-100 (L5=5 + L10>=8 + D + cover; Platinum preferred)",
-          "pool_policy": "goblin100",
-          "strong_builder": false,
-          "legs": [
-            {
-              "ticket_id": "2026-12-27|NFL Standard Power 3|1",
-              "ticket_track": "standard_ev",
-              "sport": "NFL",
-              "player": "Keenan Allen",
-              "team": "SF",
-              "opp": "KC",
-              "prop_type": "receiving_yards",
-              "pick_type": "Standard",
-              "direction": "UNDER",
-              "line": 46.5,
-              "edge": -11.29,
-              "abs_edge": 11.29,
-              "pick_platform": "prizepicks",
-              "hit_rate": 1.0,
-              "ml_prob": null,
-              "standard_line": null,
-              "line_underdog": null,
-              "line_draftkings": null,
-              "line_vegas": null,
-              "best_cross_book": "PP",
-              "best_cross_line": 46.5,
-              "cross_edge_vs_pp": 0.0,
-              "tier": "D",
-              "def_tier": "Elite",
-              "l5_over": null,
-              "l5_under": 5.0,
-              "l5_side_hit_rate": 1.0,
-              "leg_prob_used": 0.7,
-              "leg_prob_source": "goblin100_hist",
-              "canonical_leg_id": "leg_8fe0f25f0e546100d17a",
-              "game_date": "2026-12-27",
-              "badge": "Platinum",
-              "cover": -11.29,
-              "matchup": "SF vs KC (NFL)"
-            },
-            {
-              "ticket_id": "2026-12-27|NFL Standard Power 3|1",
-              "ticket_track": "standard_ev",
-              "sport": "NFL",
-              "player": "Demarcus Robinson",
-              "team": "SF",
-              "opp": "KC",
-              "prop_type": "receiving_yards",
-              "pick_type": "Standard",
-              "direction": "UNDER",
-              "line": 18.5,
-              "edge": 0.39,
-              "abs_edge": 0.39,
-              "pick_platform": "prizepicks",
-              "hit_rate": 1.0,
-              "ml_prob": null,
-              "standard_line": null,
-              "line_underdog": null,
-              "line_draftkings": null,
-              "line_vegas": null,
-              "best_cross_book": "PP",
-              "best_cross_line": 18.5,
-              "cross_edge_vs_pp": 0.0,
-              "tier": "D",
-              "def_tier": "Elite",
-              "l5_over": null,
-              "l5_under": 5.0,
-              "l5_side_hit_rate": 1.0,
-              "leg_prob_used": 0.7,
-              "leg_prob_source": "goblin100_hist",
-              "canonical_leg_id": "leg_8496f8c79e130dc20993",
-              "game_date": "2026-12-27",
-              "badge": "Silver",
-              "cover": 0.39,
-              "matchup": "SF vs KC (NFL)"
-            },
-            {
-              "ticket_id": "2026-12-27|NFL Standard Power 3|1",
-              "ticket_track": "standard_ev",
-              "sport": "NFL",
-              "player": "Keenan Allen",
-              "team": "SF",
-              "opp": "KC",
-              "prop_type": "receptions",
-              "pick_type": "Standard",
-              "direction": "UNDER",
-              "line": 4.5,
-              "edge": -0.84,
-              "abs_edge": 0.84,
-              "pick_platform": "prizepicks",
-              "hit_rate": 1.0,
-              "ml_prob": null,
-              "standard_line": null,
-              "line_underdog": null,
-              "line_draftkings": null,
-              "line_vegas": null,
-              "best_cross_book": "PP",
-              "best_cross_line": 4.5,
-              "cross_edge_vs_pp": 0.0,
-              "tier": "D",
-              "def_tier": "Elite",
-              "l5_over": null,
-              "l5_under": 5.0,
-              "l5_side_hit_rate": 1.0,
-              "leg_prob_used": 0.7,
-              "leg_prob_source": "goblin100_hist",
-              "canonical_leg_id": "leg_4253274f5f5c77f08287",
-              "game_date": "2026-12-27",
-              "badge": "Platinum",
-              "cover": -0.84,
-              "matchup": "SF vs KC (NFL)"
-            }
-          ],
-          "n_legs": 3,
-          "play": "Power",
-          "payout": {
-            "ticket_type": "power",
-            "p_all_win": 0.343,
-            "p_miss_1": 0.0,
-            "ev": 1.058,
-            "recommendation": "OK",
-            "entry_10_to_win_guarantee": 60.0,
-            "entry_20_to_win_guarantee": 120.0,
-            "audit_all_hit_x": 6.0,
-            "payout_source": "pending_live",
-            "payout_note": "Power all-hit 6.0x from payout_rate_card. EV = expected N-correct multiple - 1.",
-            "n_correct": {
-              "3": 6.0
-            },
-            "ev_formula": "E[N-correct] - 1",
-            "captured_at": null
-          },
-          "empirical_recommendation": "OK"
-        }
-      ],
-      "board_date": "2026-12-27",
-      "board_fallback": false
     },
     {
       "group_name": "STRONG 3-Leg",
@@ -4840,8 +4682,8 @@
               "pick_type": "Goblin",
               "direction": "OVER",
               "line": 24.5,
-              "edge": 36.64,
-              "abs_edge": 36.64,
+              "edge": 39.7,
+              "abs_edge": 39.7,
               "standard_line": 52.5,
               "standard_edge": 19.900000000000006,
               "standard_projection": 72.4,
@@ -4934,7 +4776,7 @@
               "image_url": null,
               "initials": "GW",
               "recommended_stake_usd": null,
-              "cover": 36.64,
+              "cover": 39.7,
               "matchup": "NYJ vs NE (NFL)"
             }
           ],
@@ -5522,13 +5364,12 @@
   "allow_standard": true,
   "strong_builder_count": 21,
   "core_build_count": 7,
-  "slate_exposure_dropped": 3,
+  "slate_exposure_dropped": 2,
   "slate_exposure_reasons": [
-    "2026-12-27|NFL Standard Power 2|1:nonanchor_cap:demarcus robinson:1>=1",
     "2026-12-27|NBA Core Power 2 #2|1:nonanchor_cap:lamelo ball:1>=1",
     "2026-12-27|NBA1Q 2-Leg Goblin OVER|1:anchor_cap:josh hart:1>=1"
   ],
-  "player_slip_cap_dropped": 3,
+  "player_slip_cap_dropped": 2,
   "slate_exposure_snapshot": {
     "alperen sengun": {
       "anchor_tickets": 0,
@@ -5565,13 +5406,6 @@
         "collin sexton::pts+rebs::OVER"
       ]
     },
-    "demarcus robinson": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "demarcus robinson::receiving_yards::UNDER"
-      ]
-    },
     "dyson daniels": {
       "anchor_tickets": 0,
       "nonanchor_tickets": 1,
@@ -5585,11 +5419,6 @@
       "props": [
         "garrett wilson::receiving_yards::OVER"
       ]
-    },
-    "george kittle": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
     },
     "giannis antetokounmpo": {
       "anchor_tickets": 0,
@@ -5673,14 +5502,6 @@
       "nonanchor_tickets": 1,
       "props": [
         "karl-anthony towns::points::OVER"
-      ]
-    },
-    "keenan allen": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "keenan allen::receiving_yards::UNDER",
-        "keenan allen::receptions::UNDER"
       ]
     },
     "kevin durant": {
@@ -5803,10 +5624,10 @@
   "pool": {
     "goblin_100": 0,
     "goblin_100_raw": 0,
-    "standard_allowlist": 5,
-    "standard_allowlist_raw": 5,
-    "standard_yolo": 3,
-    "standard_yolo_raw": 5,
+    "standard_allowlist": 1,
+    "standard_allowlist_raw": 1,
+    "standard_yolo": 1,
+    "standard_yolo_raw": 1,
     "standard_power3": 0,
     "standard_power3_raw": 0,
     "nflp_goblin": 0,
