@@ -57,3 +57,6 @@ def test_nfl_sparkline_follows_season_tape():
     _stamp_sea_from_stat(row, stat, line=1.5)
     assert row["actual_series"] == [3.0, 2.0, 1.0]
     assert row["l5_over"] == 2
+    bare = {"sport": "NFL", "line": 1.5, "dir": "OVER"}
+    _stamp_sea_from_stat(bare, stat, line=1.5)
+    assert bare["actual_series"] == [3.0, 2.0, 1.0]
