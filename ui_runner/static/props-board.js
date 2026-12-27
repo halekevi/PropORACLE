@@ -118,6 +118,23 @@
       (meta ? `<span class="pb-spark-meta">${meta}</span>` : "");
   }
 
+  function gameTimeLabel(raw) {
+    const s = String(raw || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) return s;
+    const d = new Date(s);
+    if (isNaN(d.getTime())) return s;
+    return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
+  }
+
+  function roleLabel(r) {
+    const parts = [];
+    const snap = num(r.snap_pct_L3);
+    const tgt = num(r.target_share_L3);
+    if (snap != null) parts.push(`Snaps ${Math.round(snap)}%`);
+    if (tgt != null) parts.push(`Tgt ${Math.round(tgt * 100)}%`);
+    return parts.join(" · ");
+  }
+
   function defTierHtml(r) {
     const t = String(r.stat_def_tier || r.def_tier || "").trim();
     if (!t) return `<span class="pb-na">${NA}</span>`;
@@ -869,9 +886,10 @@
         const side = sideOf(r);
         const ptype = pickTypeOf(r);
         const ptypeLbl = ptype === "goblin" ? "Goblin" : ptype === "demon" ? "Demon" : ptype ? "Std" : "";
-        const matchup = [r.team ? esc(r.team) + (r.opp ? " vs " + esc(r.opp) : "") : "", r.game_time ? esc(r.game_time) : ""]
+        const matchup = [r.team ? esc(r.team) + (r.opp ? " vs " + esc(r.opp) : "") : "", r.game_time ? esc(gameTimeLabel(r.game_time)) : ""]
           .filter(Boolean)
           .join(" · ");
+        const role = roleLabel(r);
         const avatar = r.image_url
           ? `<img class="pb-av pb-rich-only" src="${esc(r.image_url)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`
           : `<span class="pb-av pb-rich-only"></span>`;
@@ -879,7 +897,7 @@
         return `<tr class="${cls}" data-pb-key="${key.replace(/"/g, "&quot;")}" data-pb-team="${teamAttr}" data-pb-prop="${propAttr}" data-pb-player="${playerName}">
         <td class="pb-check-cell"><input type="checkbox" class="pb-row-check" data-key="${key.replace(/"/g, "&quot;")}"${checked} aria-label="Select ${String(r.player || "prop").replace(/"/g, "&quot;")}"></td>
         <td class="pb-side-cell pb-dense-col">${side}</td>
-        <td class="pb-player"><span class="pb-who">${avatar}<span>${playerBtn}${chip}${matchup ? `<span class="pb-sub pb-rich-only">${matchup}</span>` : ""}</span></span></td>
+        <td class="pb-player"><span class="pb-who">${avatar}<span>${playerBtn}${chip}${matchup ? `<span class="pb-sub pb-rich-only">${matchup}</span>` : ""}${role ? `<span class="pb-sub pb-rich-only" title="Last 3 games: snap share and target share">${role}</span>` : ""}</span></span></td>
         <td class="pb-team pb-dense-col">${r.team || NA}</td>
         <td class="pb-prop pb-dense-col">${r.prop || r.prop_type || NA}</td>
         <td class="pb-prop pb-rich-col"><b>${esc(r.prop || r.prop_type || NA)}</b><span class="pb-pl-line" style="display:flex">` +

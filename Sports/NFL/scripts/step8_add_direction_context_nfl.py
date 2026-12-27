@@ -190,6 +190,28 @@ def main() -> None:
         }
     )
 
+    if "target_share_L3" in df.columns:
+        clean["Tgt Share L3"] = pd.to_numeric(df["target_share_L3"], errors="coerce")
+
+    # Display-only last-10 tape for the props board sparkline.
+    gcols = [f"stat_g{i}" for i in range(1, 11) if f"stat_g{i}" in df.columns]
+    if gcols and "stat_status" in df.columns:
+        from utils.stat_attach_guard import attach_status_blocks_l5
+
+        games = df[gcols].apply(pd.to_numeric, errors="coerce")
+        tapes = []
+        for status, vals in zip(df["stat_status"], games.itertuples(index=False)):
+            if attach_status_blocks_l5(status):
+                tapes.append("")
+                continue
+            tape = []
+            for v in vals:
+                if pd.isna(v):
+                    break
+                tape.append(f"{float(v):g}")
+            tapes.append(",".join(tape))
+        clean["Last 10 Tape"] = tapes
+
     pt_low = clean["Pick Type"].astype(str).str.strip().str.lower()
     forced_rows = pt_low.isin(("goblin", "demon"))
     ln = pd.to_numeric(clean["Line"], errors="coerce")

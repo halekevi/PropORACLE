@@ -104,6 +104,18 @@ def main() -> None:
     df["prop_score"] = rank_pts
     df["rank_score"] = rank_pts
 
+    try:
+        from utils.nflverse_participation import (
+            attach_nflverse_participation,
+            load_participation,
+            slate_date_of,
+        )
+
+        df = attach_nflverse_participation(df, load_participation(slate_date_of(df)))
+        print(f"[NFL step7] nflverse snap share on {int(df['snap_pct_L3'].notna().sum())}/{len(df)} rows")
+    except Exception as exc:
+        print(f"[NFL step7] WARN nflverse snap share skipped: {exc}")
+
     # Snap % → minutes_tier soft when step4c (or cache) populated; else UNKNOWN.
     snap = _col_series("snap_pct_L3", "snap_pct_season", "snap_pct")
     if "minutes_tier" not in df.columns or df["minutes_tier"].isna().all():

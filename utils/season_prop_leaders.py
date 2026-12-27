@@ -1266,6 +1266,15 @@ def _stamp_sea_from_stat(r: dict[str, Any], stat: PlayerSeasonStat, *, line: flo
     recent = list(stat.values)
     _stamp_window_hits(r, recent[-5:], line=line, prefix="l5", also_last=True)
     _stamp_window_hits(r, recent[-10:], line=line, prefix="l10", also_last=True)
+    # Keep the NFL sparkline on the same current-season tape as L5/L10 (newest first).
+    if (
+        str(r.get("sport") or "").strip().upper() == "NFL"
+        and isinstance(r.get("actual_series"), list)
+        and r.get("stat_g1") is None
+    ):
+        tape = [float(v) for v in reversed(recent[-10:])]
+        r["actual_series"] = tape
+        r["line_series"] = [float(line)] * len(tape)
     window = recent[-20:]
     w_n = len(window)
     if w_n:

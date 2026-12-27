@@ -12445,6 +12445,11 @@ def dataframe_to_slate_sport_rows(df: Optional[pd.DataFrame]) -> List[dict]:
         mt = g("minutes_tier") or g("min_tier")
         if mt:
             row["minutes_tier"] = mt
+        if sport_val.startswith("NFL"):
+            for rk in ("snap_pct_L3", "target_share_L3"):
+                rv = _safe_float(g(rk))
+                if rv is not None:
+                    row[rk] = rv
 
         img = g("image_url")
         if img and str(img).strip().lower() not in ("nan", "none"):
@@ -12489,6 +12494,14 @@ def dataframe_to_slate_sport_rows(df: Optional[pd.DataFrame]) -> List[dict]:
             row[f"g{_i}"] = av
             if lv is not None:
                 row[f"line_g{_i}"] = lv
+        if not actuals and sport_val == "NFL":
+            tape = g("last10_tape")
+            if tape is not None:
+                for part in str(tape).split(","):
+                    tv = _safe_float(part)
+                    if tv is not None:
+                        actuals.append(float(tv))
+                        line_hist.append(float(base_line) if base_line is not None else float(tv))
         if actuals:
             row["actual_series"] = actuals
             if base_line is not None:
@@ -15149,6 +15162,9 @@ def _load_step8_board_like(
         "minutes_tier_label": "min_tier",
         "Shot Role":        "shot_role",
         "Usage Role":       "usage_role",
+        "Snap L3":          "snap_pct_L3",
+        "Tgt Share L3":     "target_share_L3",
+        "Last 10 Tape":     "last10_tape",
         "H2H Avg":          "h2h_avg",
         "H2H Over%":        "h2h_over_rate",
         "H2H Games":        "h2h_games",
