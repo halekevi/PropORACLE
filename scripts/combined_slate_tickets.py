@@ -12330,7 +12330,7 @@ def dataframe_to_slate_sport_rows(df: Optional[pd.DataFrame]) -> List[dict]:
             "rank_score": g("rank_score"),
             "player":     g("player") or "",
             "team":       g("team") or "",
-            "pos":        g("pos") or g("Pos"),
+            "pos":        g("pos") or g("Pos") or g("position_group"),
             "opp":        str(g("opp") or g("opp_team") or "").strip(),
             "prop":       g("prop_type") or g("prop") or "",
             "pick_type":  g("pick_type") or "",

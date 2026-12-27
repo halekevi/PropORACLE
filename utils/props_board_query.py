@@ -64,6 +64,7 @@ BOARD_KEYS = (
     "pick_platform",
     "game_date",
     "game_time",
+    "pos",
     "snap_pct_L3",
     "target_share_L3",
     "actual_series",

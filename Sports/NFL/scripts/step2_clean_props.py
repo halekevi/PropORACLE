@@ -64,7 +64,11 @@ def _pos_bucket(pos_raw: str) -> str:
         return "TE"
     if p in ("WR",):
         return "WR"
-    if p in ("DST", "DEF", "D", "D/ST"):
+    if p in ("K", "PK"):
+        return "K"
+    if p == "P":
+        return "P"
+    if p in ("DST", "DEF", "D", "D/ST", "DL", "NT", "EDGE", "FS", "SS"):
         return "DEF"
     if "LB" in p or "DE" in p or "DT" in p or "CB" in p or "S" in p or "DB" in p:
         return "DEF"
@@ -136,7 +140,7 @@ def main() -> None:
 
     df = df.copy()
     df["prop_type_normalized"] = df[prop_col].map(_norm_prop)
-    pos_col = "pos" if "pos" in df.columns else None
+    pos_col = next((c for c in ("pos", "position") if c in df.columns), None)
     pos_series = df[pos_col] if pos_col else pd.Series([""] * len(df))
     df["position_group"] = [
         _position_group_from_row(p, str(pos_series.iloc[i]))

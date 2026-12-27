@@ -1538,6 +1538,7 @@ _SLATE_SPORT_UI_KEYS = frozenset(
         "image_url",
         "game_date",
         "game_time",
+        "pos",
         "snap_pct_L3",
         "target_share_L3",
         "sport",

@@ -106,6 +106,9 @@ def main() -> None:
     tier = col("tier").astype(str).str.upper().str.strip()
     rs = pd.to_numeric(col("rank_score", "prop_score"), errors="coerce")
     pos = col("position_group", "pos")
+    if "position" in df.columns:
+        listed = df["position"].fillna("").astype(str).str.strip().str.upper()
+        pos = listed.where(~listed.isin(["", "NAN", "NONE", "UNK"]), pos)
     team = col("team")
     opp = col("opp_team", "opponent", "opp")
     gt = col("start_time", "game_time")

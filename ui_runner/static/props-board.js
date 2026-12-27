@@ -126,6 +126,18 @@
     return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
   }
 
+  const POS_SHORT = { ATTACKER: "ATT", MIDFIELDER: "MID", DEFENDER: "DEF", GOALKEEPER: "GK" };
+  const POS_BLANK = new Set(["", "UNK", "UNKNOWN", "PLAYER", "NAN", "NONE", "N/A"]);
+
+  function posLabel(r) {
+    const sport = String(r.sport || "").toUpperCase();
+    if (sport === "TENNIS" || sport === "GOLF") return "";
+    if (String(r.player || "").includes("+")) return "";
+    const p = String(r.pos || "").trim().toUpperCase();
+    if (POS_BLANK.has(p)) return "";
+    return POS_SHORT[p] || p;
+  }
+
   function roleLabel(r) {
     const parts = [];
     const snap = num(r.snap_pct_L3);
@@ -886,7 +898,7 @@
         const side = sideOf(r);
         const ptype = pickTypeOf(r);
         const ptypeLbl = ptype === "goblin" ? "Goblin" : ptype === "demon" ? "Demon" : ptype ? "Std" : "";
-        const matchup = [r.team ? esc(r.team) + (r.opp ? " vs " + esc(r.opp) : "") : "", r.game_time ? esc(gameTimeLabel(r.game_time)) : ""]
+        const matchup = [esc(posLabel(r)), r.team ? esc(r.team) + (r.opp ? " vs " + esc(r.opp) : "") : "", r.game_time ? esc(gameTimeLabel(r.game_time)) : ""]
           .filter(Boolean)
           .join(" · ");
         const role = roleLabel(r);
@@ -898,7 +910,7 @@
         <td class="pb-check-cell"><input type="checkbox" class="pb-row-check" data-key="${key.replace(/"/g, "&quot;")}"${checked} aria-label="Select ${String(r.player || "prop").replace(/"/g, "&quot;")}"></td>
         <td class="pb-side-cell pb-dense-col">${side}</td>
         <td class="pb-player"><span class="pb-who">${avatar}<span>${playerBtn}${chip}${matchup ? `<span class="pb-sub pb-rich-only">${matchup}</span>` : ""}${role ? `<span class="pb-sub pb-rich-only" title="Last 3 games: snap share and target share">${role}</span>` : ""}</span></span></td>
-        <td class="pb-team pb-dense-col">${r.team || NA}</td>
+        <td class="pb-team pb-dense-col">${r.team || NA}${posLabel(r) ? ` <span class="pb-na" style="font-style:normal">${esc(posLabel(r))}</span>` : ""}</td>
         <td class="pb-prop pb-dense-col">${r.prop || r.prop_type || NA}</td>
         <td class="pb-prop pb-rich-col"><b>${esc(r.prop || r.prop_type || NA)}</b><span class="pb-pl-line" style="display:flex">` +
           `<span class="pb-arrow ${side === "UNDER" ? "down" : "up"}">${side === "UNDER" ? "▼" : "▲"}</span><b>${num(r.line) == null ? NA : num(r.line)}</b>` +
