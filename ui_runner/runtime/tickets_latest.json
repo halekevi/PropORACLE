@@ -165,7 +165,7 @@
             "p_all_win": 0.343,
             "p_miss_1": 0.0,
             "ev": 1.058,
-            "recommendation": "HOLD",
+            "recommendation": "OK",
             "entry_10_to_win_guarantee": 60.0,
             "entry_20_to_win_guarantee": 120.0,
             "audit_all_hit_x": 6.0,
@@ -176,7 +176,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "OK"
         }
       ],
       "board_date": "2026-12-27",
