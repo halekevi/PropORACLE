@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "generated_at": "2026-12-27T02:10:52-05:00",
+  "generated_at": "2026-12-27T04:11:48-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-12-21T09:10:37-05:00",
@@ -587,6 +587,84 @@
     {
       "fetched_at": "2026-12-27T01:19:52-05:00",
       "window": "1AM",
+      "n_props": 16,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-27T03:53:40-05:00",
+      "window": "03:53",
+      "n_props": 6156,
+      "n_moved": 126
+    },
+    {
+      "fetched_at": "2026-12-27T03:54:59-05:00",
+      "window": "03:54",
+      "n_props": 5141,
+      "n_moved": 219
+    },
+    {
+      "fetched_at": "2026-12-27T03:57:06-05:00",
+      "window": "03:57",
+      "n_props": 1475,
+      "n_moved": 18
+    },
+    {
+      "fetched_at": "2026-12-27T03:58:12-05:00",
+      "window": "03:58",
+      "n_props": 2559,
+      "n_moved": 6
+    },
+    {
+      "fetched_at": "2026-12-27T03:59:18-05:00",
+      "window": "03:59",
+      "n_props": 5,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-27T04:01:44-05:00",
+      "window": "04:01",
+      "n_props": 1284,
+      "n_moved": 12
+    },
+    {
+      "fetched_at": "2026-12-27T04:02:57-05:00",
+      "window": "04:02",
+      "n_props": 1243,
+      "n_moved": 26
+    },
+    {
+      "fetched_at": "2026-12-27T04:04:02-05:00",
+      "window": "04:04",
+      "n_props": 346,
+      "n_moved": 5
+    },
+    {
+      "fetched_at": "2026-12-27T04:05:08-05:00",
+      "window": "04:05",
+      "n_props": 73,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-27T04:07:22-05:00",
+      "window": "04:07",
+      "n_props": 873,
+      "n_moved": 13
+    },
+    {
+      "fetched_at": "2026-12-27T04:08:34-05:00",
+      "window": "04:08",
+      "n_props": 24,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-27T04:10:41-05:00",
+      "window": "5AM",
+      "n_props": 286,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-27T04:11:48-05:00",
+      "window": "5AM",
       "n_props": 16,
       "n_moved": 0
     }
