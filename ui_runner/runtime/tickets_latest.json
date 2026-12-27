@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27 19:28:42 UTC",
+  "generated_at": "2026-12-27 19:31:22 UTC",
   "date": "2026-12-27",
   "tennis_date": "2026-12-27",
   "filters": {
@@ -6080,15 +6080,13 @@
   "allow_standard": true,
   "strong_builder_count": 21,
   "core_build_count": 7,
-  "slate_exposure_dropped": 5,
+  "slate_exposure_dropped": 3,
   "slate_exposure_reasons": [
-    "2026-12-27|STRONG 3-Leg|9:nonanchor_cap:jared mccain:1>=1",
-    "2026-12-27|STRONG 2-Leg|12:nonanchor_cap:giannis antetokounmpo:1>=1",
     "2026-12-27|NBA Core Power 2 #2|1:nonanchor_cap:lamelo ball:1>=1",
     "2026-12-27|NBA1Q 2-Leg Goblin OVER|1:anchor_cap:josh hart:1>=1",
     "2026-12-27|NBA Core Flex 3 #1|1:nonanchor_cap:marcus smart:1>=1"
   ],
-  "player_slip_cap_dropped": 5,
+  "player_slip_cap_dropped": 3,
   "slate_exposure_snapshot": {
     "aaron nesmith": {
       "anchor_tickets": 1,
@@ -6194,11 +6192,6 @@
       "props": [
         "jared mccain::points::OVER"
       ]
-    },
-    "jarrett allen": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
     },
     "ji'ayir brown": {
       "anchor_tickets": 0,
