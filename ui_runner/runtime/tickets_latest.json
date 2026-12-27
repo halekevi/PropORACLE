@@ -1,445 +1,231 @@
 {
-  "generated_at": "2026-12-26 15:34:12 UTC",
-  "date": "2026-12-26",
-  "tennis_date": "2026-12-26",
-  "filters": {
-    "tiers": "A,B",
-    "min_hit_rate": 0.72,
-    "min_edge": -0.25,
-    "min_rank": null,
-    "pick_types": "Goblin,Standard",
-    "context_filter": true,
-    "context_min_score": 2,
-    "context_min_l5_sample": 5,
-    "high_conviction": false,
-    "prioritize_ticket_hit": true,
-    "ticket_candidate_sort": "l5_gap",
-    "ticket_gen_starts": 64,
-    "nba_structured_variants": 8,
-    "min_leg_hit_rate": null,
-    "structured_min_leg_hit_rate": null,
-    "tennis_structured_min_leg_hit_rate": 0.72,
-    "max_ticket_legs": 3,
-    "leg_min_hit_by_n": {
-      "2": 0.75,
-      "3": 0.77,
-      "4": 0.79,
-      "5": 0.81,
-      "6": 0.83
-    },
-    "main_min_leg_prob": 0.62,
-    "pool_mode": "high_prob_std_gob",
-    "goblin_only": false,
-    "main_default_legs": 3,
-    "allow_standard": true
-  },
-  "bankroll": null,
-  "ticket_track": "graded_main",
+  "generated_at": "2026-12-27 03:00:10 UTC",
+  "date": "2026-12-27",
+  "tennis_date": "2026-12-27",
+  "ticket_track": "",
   "mode": "graded_main",
-  "groups": [],
-  "hot_legs": 37,
-  "cold_legs": 0,
-  "tier_ev_thresholds": {
-    "strong": 0.4956549999999999,
-    "ok": 0.42594,
-    "marginal": 0.3543
-  },
-  "tier_ev_thresholds_by_legs": {
-    "2": {
-      "strong": 0.4956549999999999,
-      "ok": 0.42594,
-      "marginal": 0.3543
-    },
-    "3": {
-      "strong": 0.4898,
-      "ok": 0.4296,
-      "marginal": 0.36305
-    }
-  },
-  "tier_ev_percentiles": {
-    "strong": 85.0,
-    "ok": 60.0,
-    "marginal": 35.0
-  },
-  "strong_tier_gates": {
-    "max_legs": 3,
-    "min_p_win_2leg": 0.45,
-    "min_p_win_3leg": 0.35,
-    "min_p_win_4leg": 0.28,
-    "min_p_win_5leg": 0.18,
-    "min_p_win_6leg": 0.12,
-    "max_leg_prob_for_p_win": 0.76,
-    "allow_cross_sport": false,
-    "require_goblin": true,
-    "allow_standard_hot_on_mix": true,
-    "require_tier_ab": true,
-    "require_hot_streak": true
-  },
-  "strong_gate_stats": {
-    "legs_checked": 29,
-    "failed_goblin": 0,
-    "failed_tier": 1,
-    "failed_streak": 0
-  },
-  "max_legs": 3,
-  "sort": "p_win",
-  "main_source": "win_rate",
-  "main_allowed_sports": [
-    "*"
-  ],
-  "main_exclude_sports": [],
-  "main_exclude_sports_candidates": [
-    "CBB",
-    "CFB",
-    "NFL",
-    "WCBB"
-  ],
-  "main_season_resume": {
-    "CBB": "2026-10-20",
-    "CFB": "2026-08-27",
-    "NFL": "2026-09-09",
-    "WCBB": "2026-10-20"
-  },
-  "main_season_lead_days": 7,
-  "main_min_leg_prob": 0.62,
-  "main_min_ml_prob_leg": 0.58,
-  "pool_mode": "high_prob_std_gob",
-  "goblin_only": false,
-  "main_default_legs": 3,
-  "main_thin_pool_min_legs": 6,
+  "pool_mode": "goblin100",
   "allow_standard": true,
-  "strong_builder_count": 21,
-  "core_build_count": 10,
-  "slate_exposure_dropped": 20,
-  "slate_exposure_reasons": [
-    "2026-12-26|STRONG 2-Leg|1:anchor_cap:kevin huerter:1>=1",
-    "2026-12-26|STRONG 2-Leg|2:nonanchor_cap:jerami grant:1>=1",
-    "2026-12-26|STRONG 2-Leg|3:anchor_cap:daniss jenkins:1>=1",
-    "2026-12-26|STRONG 2-Leg|4:nonanchor_cap:ausar thompson:1>=1",
-    "2026-12-26|STRONG 2-Leg|5:nonanchor_cap:trey murphy:1>=1",
-    "2026-12-26|STRONG 2-Leg|6:nonanchor_cap:jrue holiday:1>=1",
-    "2026-12-26|STRONG 2-Leg|7:nonanchor_cap:jamison battle:1>=1",
-    "2026-12-26|STRONG 2-Leg|8:nonanchor_cap:jalen green:1>=1",
-    "2026-12-26|STRONG 2-Leg|10:nonanchor_cap:desmond bane:1>=1",
-    "2026-12-26|STRONG 2-Leg|11:anchor_cap:nickeil alexander-walker:1>=1",
-    "2026-12-26|STRONG 2-Leg|12:same_prop:trae young::points::OVER",
-    "2026-12-26|STRONG 2-Leg|13:nonanchor_cap:ace bailey:1>=1",
-    "2026-12-26|SOCCER Core Power 2 #1|1:same_prop:jack moylan::shots on target::OVER",
-    "2026-12-26|NBA Core Flex 3 #2|1:anchor_cap:cooper flagg:1>=1",
-    "2026-12-26|SOCCER Core Flex 3 #2|1:nonanchor_cap:finn azaz:1>=1",
-    "2026-12-26|NFL Core Flex 3 #2|1:nonanchor_cap:aaron jones:1>=1",
-    "2026-12-26|NFL Core Power 2 #2|1:anchor_cap:bryan cook:1>=1",
-    "2026-12-26|NBA1Q 3-Leg Goblin OVER|1:anchor_cap:day'ron sharpe:1>=1",
-    "2026-12-26|SOCCER 2-Leg Goblin OVER|1:nonanchor_cap:jack moylan:1>=1",
-    "2026-12-26|SOCCER 3-Leg Goblin OVER|1:nonanchor_cap:jack moylan:1>=1"
+  "filters": {
+    "pick_types": "Goblin OVER + Standard O/U",
+    "allow_standard": true,
+    "goblin_only": false,
+    "pool_mode": "goblin100",
+    "min_l5": 5,
+    "min_l10": 8,
+    "cover_floor": "per-prop unit (PRA 3.7, pass yds 15, else sport floor)",
+    "note": "Keep-file gates only; a sport with no rule is off. Leg p is the shrunk gate-cell hit rate. 2- or 3-leg, Power unless Flex N-correct EV is higher. Stop when the next slip EV is not positive or all-hit payout is under 2x. Goblin and Standard stay separate. Flat $10. N-correct / To Win only."
+  },
+  "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
+  "step8_root": "H:\\PropORACLE_main_cp",
+  "pool": {
+    "goblin_100": 0,
+    "goblin_100_raw": 0,
+    "standard_allowlist": 5,
+    "standard_allowlist_raw": 5,
+    "standard_yolo": 3,
+    "standard_yolo_raw": 5,
+    "standard_power3": 0,
+    "standard_power3_raw": 0,
+    "nflp_goblin": 0,
+    "nflp_goblin_raw": 0
+  },
+  "groups": [
+    {
+      "group_name": "NFL Standard Power 3",
+      "n_legs": 3,
+      "power_payout": 6.0,
+      "flex_payout": null,
+      "tickets": [
+        {
+          "web_group_name": "NFL Standard Power 3",
+          "ticket_id": "2026-12-27|NFL Standard Power 3|1",
+          "ticket_no": 1,
+          "ticket_track": "standard_ev",
+          "mode": "goblin100",
+          "exclude_from_winrate": false,
+          "avg_hit_rate": 1.0,
+          "est_win_prob": 0.343,
+          "est_flex_cash_prob": null,
+          "base_power_payout": 6.0,
+          "ev_power": 1.058,
+          "core_build": true,
+          "core_recipe": "goblin100",
+          "core_label": "Goblin-100 (L5=5 + L10>=8 + D + cover; Platinum preferred)",
+          "pool_policy": "goblin100",
+          "strong_builder": false,
+          "legs": [
+            {
+              "ticket_id": "2026-12-27|NFL Standard Power 3|1",
+              "ticket_track": "standard_ev",
+              "sport": "NFL",
+              "player": "Keenan Allen",
+              "team": "SF",
+              "opp": "KC",
+              "prop_type": "receiving_yards",
+              "pick_type": "Standard",
+              "direction": "UNDER",
+              "line": 43.5,
+              "edge": -8.29,
+              "abs_edge": 8.29,
+              "pick_platform": "prizepicks",
+              "hit_rate": 1.0,
+              "ml_prob": null,
+              "standard_line": null,
+              "line_underdog": null,
+              "line_draftkings": null,
+              "line_vegas": null,
+              "best_cross_book": "PP",
+              "best_cross_line": 43.5,
+              "cross_edge_vs_pp": 0.0,
+              "tier": "D",
+              "def_tier": "Elite",
+              "l5_over": null,
+              "l5_under": 5.0,
+              "l5_side_hit_rate": 1.0,
+              "leg_prob_used": 0.7,
+              "leg_prob_source": "goblin100_hist",
+              "canonical_leg_id": "leg_a4bbb5b95d9c36bde3f1",
+              "game_date": "2026-12-27",
+              "badge": "Platinum",
+              "cover": -8.29,
+              "matchup": "SF vs KC (NFL)"
+            },
+            {
+              "ticket_id": "2026-12-27|NFL Standard Power 3|1",
+              "ticket_track": "standard_ev",
+              "sport": "NFL",
+              "player": "Demarcus Robinson",
+              "team": "SF",
+              "opp": "KC",
+              "prop_type": "receiving_yards",
+              "pick_type": "Standard",
+              "direction": "UNDER",
+              "line": 19.5,
+              "edge": -0.61,
+              "abs_edge": 0.61,
+              "pick_platform": "prizepicks",
+              "hit_rate": 1.0,
+              "ml_prob": null,
+              "standard_line": null,
+              "line_underdog": null,
+              "line_draftkings": null,
+              "line_vegas": null,
+              "best_cross_book": "PP",
+              "best_cross_line": 19.5,
+              "cross_edge_vs_pp": 0.0,
+              "tier": "D",
+              "def_tier": "Elite",
+              "l5_over": null,
+              "l5_under": 5.0,
+              "l5_side_hit_rate": 1.0,
+              "leg_prob_used": 0.7,
+              "leg_prob_source": "goblin100_hist",
+              "canonical_leg_id": "leg_855d12b1d2215e26fea8",
+              "game_date": "2026-12-27",
+              "badge": "Platinum",
+              "cover": -0.61,
+              "matchup": "SF vs KC (NFL)"
+            },
+            {
+              "ticket_id": "2026-12-27|NFL Standard Power 3|1",
+              "ticket_track": "standard_ev",
+              "sport": "NFL",
+              "player": "Keenan Allen",
+              "team": "SF",
+              "opp": "KC",
+              "prop_type": "receptions",
+              "pick_type": "Standard",
+              "direction": "UNDER",
+              "line": 4.0,
+              "edge": -0.34,
+              "abs_edge": 0.34,
+              "pick_platform": "prizepicks",
+              "hit_rate": 1.0,
+              "ml_prob": null,
+              "standard_line": null,
+              "line_underdog": null,
+              "line_draftkings": null,
+              "line_vegas": null,
+              "best_cross_book": "PP",
+              "best_cross_line": 4.0,
+              "cross_edge_vs_pp": 0.0,
+              "tier": "D",
+              "def_tier": "Elite",
+              "l5_over": null,
+              "l5_under": 5.0,
+              "l5_side_hit_rate": 1.0,
+              "leg_prob_used": 0.7,
+              "leg_prob_source": "goblin100_hist",
+              "canonical_leg_id": "leg_a9f8dc6c3bb22ba5be75",
+              "game_date": "2026-12-27",
+              "badge": "Platinum",
+              "cover": -0.34,
+              "matchup": "SF vs KC (NFL)"
+            }
+          ],
+          "n_legs": 3,
+          "play": "Power",
+          "payout": {
+            "ticket_type": "power",
+            "p_all_win": 0.343,
+            "p_miss_1": 0.0,
+            "ev": 1.058,
+            "recommendation": "HOLD",
+            "entry_10_to_win_guarantee": 60.0,
+            "entry_20_to_win_guarantee": 120.0,
+            "audit_all_hit_x": 6.0,
+            "payout_source": "pending_live",
+            "payout_note": "Power all-hit 6.0x from payout_rate_card. EV = expected N-correct multiple - 1.",
+            "n_correct": {
+              "3": 6.0
+            },
+            "ev_formula": "E[N-correct] - 1",
+            "captured_at": null
+          }
+        }
+      ],
+      "board_date": "2026-12-27",
+      "board_fallback": false
+    }
   ],
-  "player_slip_cap_dropped": 20,
+  "tracks": [
+    "graded_main"
+  ],
+  "schedule_gate_blocked": 0,
+  "slate_exposure_dropped": 1,
+  "slate_exposure_reasons": [
+    "2026-12-27|NFL Standard Power 2|1:nonanchor_cap:demarcus robinson:1>=1"
+  ],
+  "player_slip_cap_dropped": 1,
   "slate_exposure_snapshot": {
-    "aaron jones": {
+    "demarcus robinson": {
       "anchor_tickets": 0,
       "nonanchor_tickets": 1,
       "props": [
-        "aaron jones::rushing_yards::OVER"
+        "demarcus robinson::receiving_yards::UNDER"
       ]
     },
-    "aaron nesmith": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "aaron nesmith::pts+rebs+asts::OVER"
-      ]
-    },
-    "ace bailey": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "ace bailey::pts+rebs+asts::OVER"
-      ]
-    },
-    "aj dybantsa": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "aj dybantsa::assists::OVER"
-      ]
-    },
-    "anthony davis": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "anthony davis::rebounds::OVER"
-      ]
-    },
-    "ausar thompson": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "ausar thompson::pts+rebs::OVER"
-      ]
-    },
-    "brook lopez": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "brook lopez::pts+rebs+asts::OVER"
-      ]
-    },
-    "bryan cook": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "bryan cook::tackles_ast::OVER"
-      ]
-    },
-    "cam spencer": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "cam spencer::pts+rebs+asts::OVER"
-      ]
-    },
-    "cameron boozer": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 1,
-      "props": [
-        "cameron boozer::pts+asts::OVER",
-        "cameron boozer::pts+rebs+asts::OVER"
-      ]
-    },
-    "cooper flagg": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 1,
-      "props": [
-        "cooper flagg::pts+asts::OVER",
-        "cooper flagg::rebounds::OVER"
-      ]
-    },
-    "daniss jenkins": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 1,
-      "props": [
-        "daniss jenkins::assists::OVER",
-        "daniss jenkins::points::OVER"
-      ]
-    },
-    "danny wolf": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "danny wolf::points::OVER"
-      ]
-    },
-    "day'ron sharpe": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "day'ron sharpe::rebounds::OVER"
-      ]
-    },
-    "demetrius knight": {
+    "george kittle": {
       "anchor_tickets": 0,
       "nonanchor_tickets": 0,
       "props": []
     },
-    "desmond bane": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "desmond bane::pts+rebs+asts::OVER"
-      ]
-    },
-    "devin booker": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "devin booker::pts+rebs::OVER"
-      ]
-    },
-    "egor demin": {
+    "keenan allen": {
       "anchor_tickets": 1,
       "nonanchor_tickets": 0,
       "props": [
-        "egor demin::points::OVER"
-      ]
-    },
-    "fer lopez": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
-    },
-    "finn azaz": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "finn azaz::shots::OVER"
-      ]
-    },
-    "jack moylan": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "jack moylan::shots on target::OVER"
-      ]
-    },
-    "jacob wright": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
-    },
-    "jalen green": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "jalen green::points::OVER"
-      ]
-    },
-    "jamison battle": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "jamison battle::points::OVER"
-      ]
-    },
-    "jerami grant": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "jerami grant::points::OVER"
-      ]
-    },
-    "jeremy reaves": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "jeremy reaves::tackles_ast::OVER"
-      ]
-    },
-    "john collins": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "john collins::points::OVER"
-      ]
-    },
-    "jordan goodwin": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "jordan goodwin::pts+rebs+asts::OVER"
-      ]
-    },
-    "jordan mason": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "jordan mason::rushing_yards::OVER"
-      ]
-    },
-    "jrue holiday": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "jrue holiday::pts+rebs+asts::OVER"
-      ]
-    },
-    "julius randle": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "julius randle::rebounds::OVER"
-      ]
-    },
-    "kevin huerter": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "kevin huerter::points::OVER"
-      ]
-    },
-    "matas buzelis": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
-    },
-    "mikel brown": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "mikel brown::points::OVER"
-      ]
-    },
-    "nickeil alexander-walker": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "nickeil alexander-walker::assists::OVER"
-      ]
-    },
-    "obi toppin": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "obi toppin::pts+rebs::OVER"
-      ]
-    },
-    "onyeka okongwu": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
-    },
-    "rabby nzingoula": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
-    },
-    "saddiq bey": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "saddiq bey::points::OVER"
-      ]
-    },
-    "stefon diggs": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "stefon diggs::receiving_yards::OVER"
-      ]
-    },
-    "toumani camara": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 1,
-      "props": [
-        "toumani camara::points::OVER",
-        "toumani camara::pts+rebs+asts::OVER"
-      ]
-    },
-    "trae young": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "trae young::points::OVER"
-      ]
-    },
-    "trey murphy": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "trey murphy::points::OVER"
-      ]
-    },
-    "viktor johansson": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "viktor johansson::goalie saves::OVER"
+        "keenan allen::receiving_yards::UNDER",
+        "keenan allen::receptions::UNDER"
       ]
     }
   },
   "player_slip_cap": 2,
-  "run_id": "20261226_153416_459781",
-  "schedule_gate_blocked": 1,
-  "preferred_min_payout_x": 1.5,
-  "short_floor_hard_x": 1.5,
-  "short_floor_high_p_win": 0.7
+  "sport_boards": [
+    {
+      "sport": "NFL",
+      "date": "2026-12-27",
+      "fallback": false
+    }
+  ]
 }
