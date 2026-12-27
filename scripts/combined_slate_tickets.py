@@ -12564,6 +12564,17 @@ def dataframe_to_slate_sport_rows(df: Optional[pd.DataFrame]) -> List[dict]:
 
         rows.append({k: v for k, v in row.items() if v is not None})
 
+    try:
+        from utils.player_headshots import fill_headshots
+
+        _hs_date = str(_COMBINED_SLATE_DATE or "").strip()[:10]
+        if len(_hs_date) != 10:
+            _hs_date = min((str(r.get("game_date"))[:10] for r in rows if r.get("game_date")), default="")
+        if len(_hs_date) == 10:
+            fill_headshots(rows, _hs_date)
+    except Exception as exc:
+        print(f"  [headshots] WARN skip: {exc}")
+
     # Current-season Sea / GP / L20 for Props Board (full-game sports with boxes).
     try:
         from utils.season_prop_leaders import stamp_board_sea
