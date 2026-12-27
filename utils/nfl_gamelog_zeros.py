@@ -7,10 +7,11 @@ and Over hit rates read too high. For each board athlete this pulls
 listed game missing from the cache, filled from the game log's own stat line (all zeros
 when he recorded nothing). Rows carry ``SOURCE=espn_gamelog``.
 
-Some 0-catch / 0-carry appearances are missing from *both* the box and the gamelog
+Some CFB 0-catch / 0-carry appearances are missing from *both* the box and the gamelog
 (ESPN drops the athlete; play-by-play still has the target). PrizePicks and FOX still
-show that game as 0 on the L5 card. ``team_game_zero_rows`` fills only those schedule
-gaps where the ESPN summary play-by-play mentions the athlete (``SOURCE=team_game_zero``).
+show that game as 0 on the L5 card. ``team_game_zero_rows`` fills only those CFB schedule
+gaps where the athlete threw, ran, or was targeted on his own team's drives
+(``SOURCE=pbp_confirmed_zero``). NFL never uses this fill.
 Blind team-schedule fills are wrong — inactive weeks PP skips must stay skipped.
 
 A game log is re-pulled only when the box cache has a completed game newer than the
@@ -39,6 +40,9 @@ SUMMARY_URL = (
 )
 EXTRA_COLS = {"cfb": {"longPassing": "PASS_LONG", "tacklesForLoss": "TFL"}}
 ET = ZoneInfo("America/New_York")
+LEGACY_SOURCE = "team_game_zero"
+PBP_SOURCE = "pbp_confirmed_zero"
+ZERO_FILL_SOURCES = ("espn_gamelog", PBP_SOURCE)
 _SUFFIXES = frozenset({"jr", "jr.", "sr", "sr.", "ii", "iii", "iv", "v"})
 
 STAT_COLS = (
@@ -227,12 +231,16 @@ def _ymd(game_date: object) -> str:
     return str(game_date or "").replace("-", "")[:8]
 
 
-def _last_name_needle(player_norm: str) -> str:
-    parts = [
-        p for p in re.sub(r"[^a-z0-9\s]", " ", str(player_norm or "").lower()).split()
-        if p and p not in _SUFFIXES
-    ]
-    return parts[-1] if parts else ""
+def _name_parts(player_norm: str) -> list[str]:
+    s = str(player_norm or "").lower().replace("'", "").replace("’", "")
+    return [p for p in re.sub(r"[^a-z0-9\s]", " ", s).split() if p and p not in _SUFFIXES]
+
+
+def _pbp_key(player_norm: str) -> tuple[str, str] | None:
+    parts = _name_parts(player_norm)
+    if len(parts) < 2:
+        return None
+    return parts[0][0], parts[-1]
 
 
 def _fetch_summary(league: str, eid: str, ctx: ssl.SSLContext) -> dict | None:
@@ -248,24 +256,103 @@ def _fetch_summary(league: str, eid: str, ctx: ssl.SSLContext) -> dict | None:
     return None
 
 
-def _summary_play_blob(data: dict) -> str:
-    chunks: list[str] = []
+def _plays_by_team(data: dict) -> dict[str, list[str]]:
+    """Play text grouped by the team that had the ball on that drive."""
+    out: dict[str, list[str]] = {}
     for drive in (data.get("drives") or {}).get("previous") or []:
+        tid = str((drive.get("team") or {}).get("id") or "").strip()
+        if not tid:
+            continue
+        bucket = out.setdefault(tid, [])
         for p in drive.get("plays") or []:
-            for key in ("text", "shortText", "description"):
-                val = p.get(key)
-                if val:
-                    chunks.append(str(val))
-    return "\n".join(chunks).lower()
+            val = p.get("text")
+            if val:
+                bucket.append(str(val).lower().replace("'", "").replace("’", ""))
+    return out
 
 
-def _athlete_mentioned(blob: str, raw_json: str, aid: str, player_norm: str) -> bool:
-    if aid and aid in raw_json:
-        return True
-    last = _last_name_needle(player_norm)
-    if not last or len(last) < 3 or not blob:
+_SUFFIX_RE = r"(?:,?\s+(?:jr|sr|ii|iii|iv|v)\.?)?"
+
+
+def _athlete_touched_ball(plays: list[str], player_norm: str) -> bool:
+    """True when this athlete threw, ran, was sacked, or was targeted on his team's drives.
+
+    Matches ``F.Last`` only, so an opponent or teammate with the same surname does not count.
+    """
+    parts = _name_parts(player_norm)
+    if len(parts) < 2 or not plays:
         return False
-    return re.search(rf"\b{re.escape(last)}\b", blob) is not None
+    lasts = [re.escape(parts[-1])]
+    if len(parts) >= 3:
+        lasts.insert(0, rf"{re.escape(parts[-2])}[\s\-]?{re.escape(parts[-1])}")
+    name = rf"(?<![a-z]){parts[0][0]}[a-z]{{0,2}}\.\s*(?:{'|'.join(lasts)})(?![a-z\-])"
+    actor = re.compile(rf"{name}{_SUFFIX_RE}\s+(?:rush|pass|sacked)\b")
+    target = re.compile(rf"\bpass\b[^#]*?\bto\s+(?:#\d+\s+)?{name}")
+    return any(actor.search(t) or target.search(t) for t in plays)
+
+
+def _ambiguous_keys(cached_rows: list[dict], season: int) -> set[tuple[str, str, str]]:
+    """(team_id, initial, surname) shared by two or more athletes on one team."""
+    seen: dict[tuple[str, str, str], set[str]] = {}
+    for r in cached_rows:
+        gd = _ymd(r.get("game_date"))
+        if len(gd) != 8 or not gd.isdigit() or _season_of(gd) != season:
+            continue
+        key = _pbp_key(str(r.get("player_norm", "") or ""))
+        aid = str(r.get("espn_athlete_id", "")).strip()
+        tid = str(r.get("team_id", "")).strip()
+        if key and aid and tid:
+            seen.setdefault((tid, *key), set()).add(aid)
+    return {k for k, v in seen.items() if len(v) > 1}
+
+
+def _fetch_plays(league: str, eids, workers: int) -> dict[str, dict[str, list[str]]]:
+    ctx = _ctx()
+
+    def probe(eid: str) -> tuple[str, dict[str, list[str]]]:
+        data = _fetch_summary(league, eid, ctx)
+        return eid, (_plays_by_team(data) if data else {})
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        return dict(ex.map(probe, sorted(eids)))
+
+
+def _confirmed(plays: dict[str, list[str]], tid: str, player_norm: str, ambiguous: set) -> bool:
+    key = _pbp_key(player_norm)
+    if not key or (tid, *key) in ambiguous:
+        return False
+    return _athlete_touched_ball(plays.get(tid) or [], player_norm)
+
+
+def purge_legacy_team_zeros(
+    cached_rows: list[dict], *, league: str, workers: int = 6
+) -> tuple[list[dict], int]:
+    """Remove rows written by the old surname matcher.
+
+    NFL drops them all. CFB re-checks each one and keeps only confirmed appearances.
+    Returns (rows, number of legacy rows handled).
+    """
+    legacy = [r for r in cached_rows if str(r.get("SOURCE", "")).strip().lower() == LEGACY_SOURCE]
+    if not legacy:
+        return cached_rows, 0
+    kept = [r for r in cached_rows if str(r.get("SOURCE", "")).strip().lower() != LEGACY_SOURCE]
+    if league != "cfb":
+        return kept, len(legacy)
+    plays = _fetch_plays(league, {str(r.get("event_id", "")).strip() for r in legacy}, workers)
+    ambiguous: dict[int, set] = {}
+    for r in legacy:
+        gd = _ymd(r.get("game_date"))
+        if len(gd) != 8 or not gd.isdigit():
+            continue
+        season = _season_of(gd)
+        if season not in ambiguous:
+            ambiguous[season] = _ambiguous_keys(cached_rows, season)
+        tid = str(r.get("team_id", "")).strip()
+        eid = str(r.get("event_id", "")).strip()
+        if _confirmed(plays.get(eid) or {}, tid, str(r.get("player_norm", "") or ""), ambiguous[season]):
+            r["SOURCE"] = PBP_SOURCE
+            kept.append(r)
+    return kept, len(legacy)
 
 
 def team_game_zero_rows(
@@ -276,14 +363,14 @@ def team_game_zero_rows(
     league: str = "cfb",
     workers: int = 6,
 ) -> list[dict]:
-    """Zero-fill ESPN-omitted appearances proven by play-by-play.
+    """Zero-fill ESPN-omitted CFB appearances proven by play-by-play.
 
     Candidate gaps: current-season team schedule games after the athlete's first
     box appearance for that team, missing from their history. Only emit a zero when
-    the ESPN game summary PBP mentions them (recorded target / carry ESPN dropped
-    from the box). Inactive team games PP skips stay skipped.
+    the athlete threw, ran, or was targeted on his own team's drives. NFL is off:
+    the ESPN NFL game log already lists appearances.
     """
-    if league not in LEAGUES:
+    if league != "cfb":
         return []
     aids = {str(a).strip() for a in board_aids if str(a).strip() not in ("", "nan", "None")}
     if not aids:
@@ -345,28 +432,17 @@ def team_game_zero_rows(
     if not by_event:
         return []
 
-    ctx = _ctx()
-
-    def probe(eid: str) -> tuple[str, str, str]:
-        data = _fetch_summary(league, eid, ctx)
-        if not data:
-            return eid, "", ""
-        blob = _summary_play_blob(data)
-        return eid, blob, json.dumps(data)
-
-    blobs: dict[str, tuple[str, str]] = {}
-    with ThreadPoolExecutor(max_workers=workers) as ex:
-        for eid, blob, raw in ex.map(probe, sorted(by_event)):
-            blobs[eid] = (blob, raw)
+    ambiguous = _ambiguous_keys(cached_rows, current)
+    plays = _fetch_plays(league, by_event, workers)
 
     out: list[dict] = []
     for eid, cands in by_event.items():
-        blob, raw = blobs.get(eid, ("", ""))
-        if not blob and not raw:
+        game = plays.get(eid) or {}
+        if not game:
             continue
         for aid, tid, meta in cands:
             pn = names.get(aid, "")
-            if not _athlete_mentioned(blob, raw, aid, pn):
+            if not _confirmed(game, tid, pn, ambiguous):
                 continue
             owned = have.setdefault(aid, set())
             if eid in owned:
@@ -382,7 +458,7 @@ def team_game_zero_rows(
                 "opp_team_id": meta.get("opp_team_id", ""),
                 "SEASON": str(current),
                 "MIN": 1.0,
-                "SOURCE": "team_game_zero",
+                "SOURCE": PBP_SOURCE,
             })
             owned.add(eid)
             out.append(row)

@@ -743,7 +743,7 @@ def _volume_mask(df: pd.DataFrame, family: str, prop_canon: str) -> pd.Series:
         # appearances on the PP/FOX card — count them in Sea even at 0 volume.
         confirmed_zero = (
             df["SOURCE"].astype(str).str.strip().str.lower().isin(
-                {"espn_gamelog", "team_game_zero"}
+                {"espn_gamelog", "pbp_confirmed_zero"}
             )
             if "SOURCE" in df.columns
             else pd.Series(False, index=df.index)

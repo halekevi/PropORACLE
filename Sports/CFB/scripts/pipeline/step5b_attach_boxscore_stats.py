@@ -427,7 +427,7 @@ def game_played_for_prop(g: dict, prop: str) -> bool:
             return True
     except (TypeError, ValueError):
         pass
-    if str(g.get("SOURCE", "")).strip().lower() in ("espn_gamelog", "team_game_zero"):
+    if str(g.get("SOURCE", "")).strip().lower() in ("espn_gamelog", "pbp_confirmed_zero"):
         return True
     if float(g.get("RET_APPEAR", 0) or 0) != 0:
         return True
@@ -1008,6 +1008,14 @@ def build_player_histories(
     gamelog_league = {"nfl": "nfl", "college-football": "cfb"}.get(ESPN_LEAGUE, "")
     if gamelog_league == "cfb" and os.path.basename(str(cache_path or "")) != "cfb_boxscore_cache.csv":
         gamelog_league = ""  # CFB1H keeps its own first-half cache
+    n_legacy_zeros = 0
+    if gamelog_league:
+        from utils.nfl_gamelog_zeros import purge_legacy_team_zeros
+
+        before = len(all_rows)
+        all_rows, n_legacy_zeros = purge_legacy_team_zeros(all_rows, league=gamelog_league)
+        if n_legacy_zeros:
+            print(f"  [TEAM ZERO] Dropped {before - len(all_rows)} of {n_legacy_zeros} legacy surname-matched 0s")
     if gamelog_league and (NFL_BOARD_AIDS or NFL_BOARD_KEYS):
         try:
             from utils.nfl_gamelog_zeros import zero_stat_rows
@@ -1042,7 +1050,7 @@ def build_player_histories(
             if not rr.get("opp_team_abbr"):
                 opp_id = str(rr.get("opp_team_id", "")).strip()
                 rr["opp_team_abbr"] = tid_to_abbr.get(opp_id, opp_id)
-    if cache_path and (new_rows or filled_opp or replaced_eids or zero_rows):
+    if cache_path and (new_rows or filled_opp or replaced_eids or zero_rows or n_legacy_zeros):
         try:
             pd.DataFrame(all_rows).to_csv(cache_path, index=False)
             print(f"  [CACHE] Saved {len(all_rows)} rows -> {cache_path}")

@@ -67,6 +67,9 @@ def main() -> int:
     c = pd.read_csv(args.cache, dtype=str, low_memory=False).fillna("")
     aid = c["espn_athlete_id"].str.strip()
     c = c[aid.str.fullmatch(r"\d+")].copy()
+    if "SOURCE" in c.columns:
+        # Legacy surname-matched fills are unverified until step5 re-checks them.
+        c = c[c["SOURCE"].str.strip().str.lower() != "team_game_zero"].copy()
     c["gd"] = pd.to_datetime(c["game_date"].str.replace("-", "").str[:8], format="%Y%m%d", errors="coerce")
     c = c[c["gd"].notna() & (c["gd"].dt.date < today_et)]
     c = c.drop_duplicates(["espn_athlete_id", "event_id"], keep="last")

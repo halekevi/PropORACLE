@@ -52,6 +52,9 @@ def main() -> int:
 
     c = pd.read_csv(args.cache, dtype=str, low_memory=False).fillna("")
     c = c[c["espn_athlete_id"].str.strip() != ""].copy()
+    if "SOURCE" in c.columns:
+        # Legacy surname-matched fills invented games the player never played.
+        c = c[c["SOURCE"].str.strip().str.lower() != "team_game_zero"].copy()
     c["game_date"] = pd.to_datetime(c["game_date"].str.replace("-", "").str[:8], format="%Y%m%d", errors="coerce")
     c = c[c["game_date"].notna()]
     c = c.drop_duplicates(["espn_athlete_id", "event_id"], keep="last")
