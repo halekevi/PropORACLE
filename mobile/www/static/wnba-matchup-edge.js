@@ -63,10 +63,6 @@
       '<div class="wnba-me-field"><label>Team</label><select id="wnba-me-team"></select></div>' +
       '<div class="wnba-me-field"><label>Category</label><select id="wnba-me-cat"></select></div>' +
       '<div class="wnba-me-field"><label>Opponent</label><select id="wnba-me-opp" disabled></select></div>' +
-      '<div class="wnba-me-find-row">' +
-      '<button type="button" class="wnba-me-find wnba-me-find-over" id="wnba-me-find-over">Find overs ↗</button>' +
-      '<button type="button" class="wnba-me-find wnba-me-find-under" id="wnba-me-find-under">Find unders ↗</button>' +
-      "</div>" +
       "</div>" +
       '<div class="wnba-me-cards" id="wnba-me-cards"></div>' +
       '<div class="wnba-me-table-wrap">' +
@@ -86,8 +82,6 @@
   function bindPanelEvents() {
     const teamSel = document.getElementById("wnba-me-team");
     const catSel = document.getElementById("wnba-me-cat");
-    const findOverBtn = document.getElementById("wnba-me-find-over");
-    const findUnderBtn = document.getElementById("wnba-me-find-under");
     if (teamSel && !teamSel.dataset.bound) {
       teamSel.dataset.bound = "1";
       teamSel.addEventListener("change", onTeamChange);
@@ -95,14 +89,6 @@
     if (catSel && !catSel.dataset.bound) {
       catSel.dataset.bound = "1";
       catSel.addEventListener("change", render);
-    }
-    if (findOverBtn && !findOverBtn.dataset.bound) {
-      findOverBtn.dataset.bound = "1";
-      findOverBtn.addEventListener("click", () => findProps("OVER"));
-    }
-    if (findUnderBtn && !findUnderBtn.dataset.bound) {
-      findUnderBtn.dataset.bound = "1";
-      findUnderBtn.addEventListener("click", () => findProps("UNDER"));
     }
   }
 

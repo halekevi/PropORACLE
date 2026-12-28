@@ -394,14 +394,6 @@
       '<div class="me-field me-field-cat"><label>Category</label><select id="' +
       pid(sport, "cat") +
       '"></select></div>' +
-      '<div class="me-find-row">' +
-      '<button type="button" class="me-find me-find-over" id="' +
-      pid(sport, "find-over") +
-      '">Find overs ↗</button>' +
-      '<button type="button" class="me-find me-find-under" id="' +
-      pid(sport, "find-under") +
-      '">Find unders ↗</button>' +
-      "</div>" +
       '<div class="me-slice-row">' +
       '<span class="me-slice-label">Leaders</span>' +
       '<button type="button" class="me-slice-btn me-slice-on" data-slice="top">Top 5</button>' +
@@ -438,8 +430,6 @@
   function bindEvents(sport) {
     const teamSel = document.getElementById(pid(sport, "team"));
     const catSel = document.getElementById(pid(sport, "cat"));
-    const findOverBtn = document.getElementById(pid(sport, "find-over"));
-    const findUnderBtn = document.getElementById(pid(sport, "find-under"));
     if (teamSel && !teamSel.dataset.meBound) {
       teamSel.dataset.meBound = "1";
       teamSel.addEventListener("change", () => onTeamChange(sport));
@@ -447,14 +437,6 @@
     if (catSel && !catSel.dataset.meBound) {
       catSel.dataset.meBound = "1";
       catSel.addEventListener("change", () => render(sport));
-    }
-    if (findOverBtn && !findOverBtn.dataset.meBound) {
-      findOverBtn.dataset.meBound = "1";
-      findOverBtn.addEventListener("click", () => findProps(sport, "OVER"));
-    }
-    if (findUnderBtn && !findUnderBtn.dataset.meBound) {
-      findUnderBtn.dataset.meBound = "1";
-      findUnderBtn.addEventListener("click", () => findProps(sport, "UNDER"));
     }
     const panel = document.getElementById(panelId(sport));
     if (panel && !panel.dataset.meSliceBound) {
