@@ -2,7 +2,7 @@
   "sport": "nfl",
   "display_name": "NFL",
   "matchup_mode": "team",
-  "generated_at": "2026-12-28T06:50:52.724819+00:00",
+  "generated_at": "2026-12-28T09:49:14.399304+00:00",
   "slate_note": "",
   "n_teams": 32,
   "elite_rank_cut": 4,
@@ -42,14 +42,6 @@
     }
   ],
   "matchups": {
-    "NYG": {
-      "opponent_slate": "DET",
-      "opponent_name": "DET",
-      "opponent_def_rank": 31,
-      "opponent_def_tier": "",
-      "team_def_rank": 7,
-      "team_def_tier": ""
-    },
     "DET": {
       "opponent_slate": "NYG",
       "opponent_name": "NYG",
@@ -57,89 +49,17 @@
       "opponent_def_tier": "",
       "team_def_rank": 31,
       "team_def_tier": ""
+    },
+    "NYG": {
+      "opponent_slate": "DET",
+      "opponent_name": "DET",
+      "opponent_def_rank": 31,
+      "opponent_def_tier": "",
+      "team_def_rank": 7,
+      "team_def_tier": ""
     }
   },
   "players_by_team_cat": {
-    "NYG|rush_yds": {
-      "team_slate": "NYG",
-      "category": "rush_yds",
-      "category_label": "Rush yards",
-      "threshold": 60.0,
-      "opponent": {
-        "slate_abbr": "DET",
-        "name": "DET",
-        "def_rank": 15,
-        "def_tier": "Avg",
-        "overall_def_rank": 31,
-        "overall_def_tier": "",
-        "stat_def_category": "rush",
-        "stat_def_rank": 15,
-        "stat_def_tier": "MID"
-      },
-      "players": [
-        {
-          "player": "Cam Skattebo",
-          "player_norm": "cam skattebo",
-          "pos": "",
-          "rank_on_team": 1,
-          "leader_slice": "top",
-          "season_avg": 62.08,
-          "game_score": 62.1,
-          "edge": "TOP_EDGE",
-          "notes": "PP edge +40.9 on board tonight vs #15 defense.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "pp_line": 24.5,
-          "pp_edge": 40.9,
-          "opp_def_rank": 15,
-          "category_rank_label": "L#1 \u00b7 T1 \u00b7 vs #15 rush D",
-          "league_rank": 1,
-          "league_n": 4,
-          "league_rank_label": "L#1"
-        },
-        {
-          "player": "Tyrone Tracy Jr.",
-          "player_norm": "tyrone tracy",
-          "pos": "",
-          "bottom_rank_on_team": 2,
-          "leader_slice": "bottom",
-          "bottom3_on_team": true,
-          "season_avg": 12.44,
-          "game_score": 12.4,
-          "edge": "TOP_EDGE",
-          "notes": "PP edge +9.7 on board tonight vs #15 defense.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "pp_line": 9.5,
-          "pp_edge": 9.7,
-          "opp_def_rank": 15,
-          "category_rank_label": "L#3 \u00b7 vs #15 rush D",
-          "league_rank": 3,
-          "league_n": 4,
-          "league_rank_label": "L#3"
-        },
-        {
-          "player": "J.J. McCarthy",
-          "player_norm": "j.j. mccarthy",
-          "pos": "QB",
-          "season_avg": 14.9,
-          "game_score": 14.9,
-          "pp_line": 4.5,
-          "pp_edge": 8.3,
-          "rank_on_team": 3,
-          "leader_slice": "top",
-          "edge": "TOP_EDGE",
-          "notes": "PP edge +8.3 on board tonight vs #15 defense.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "opp_def_rank": 15,
-          "category_rank_label": "L#2 \u00b7 T3 \u00b7 vs #15 rush D",
-          "league_rank": 2,
-          "league_n": 4,
-          "league_rank_label": "L#2"
-        }
-      ]
-    },
     "NYG|rec_yds": {
       "team_slate": "NYG",
       "category": "rec_yds",
@@ -208,11 +128,11 @@
           "season_avg": 6.2,
           "game_score": 6.2,
           "edge": "TOP_EDGE",
-          "notes": "PP edge +3.7 on board tonight vs #32 defense.",
+          "notes": "PP edge +1.7 on board tonight.",
           "overperform_vs_weak": false,
           "def_boost": null,
-          "pp_line": 2.5,
-          "pp_edge": 3.7,
+          "pp_line": 4.5,
+          "pp_edge": 1.7,
           "opp_def_rank": 32,
           "category_rank_label": "L#6 \u00b7 vs #32 rec_ D",
           "league_rank": 6,
@@ -301,45 +221,6 @@
         }
       ]
     },
-    "NYG|pass_yds": {
-      "team_slate": "NYG",
-      "category": "pass_yds",
-      "category_label": "Pass yards",
-      "threshold": 200.0,
-      "opponent": {
-        "slate_abbr": "DET",
-        "name": "DET",
-        "def_rank": 32,
-        "def_tier": "Weak",
-        "overall_def_rank": 31,
-        "overall_def_tier": "",
-        "stat_def_category": "pass",
-        "stat_def_rank": 32,
-        "stat_def_tier": "EASY"
-      },
-      "players": [
-        {
-          "player": "J.J. McCarthy",
-          "player_norm": "j.j. mccarthy",
-          "pos": "",
-          "rank_on_team": 1,
-          "leader_slice": "top",
-          "season_avg": 189.3,
-          "game_score": 189.3,
-          "edge": "TOP_EDGE",
-          "notes": "PP edge +36.1 on board tonight vs #32 defense.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "pp_line": 159.5,
-          "pp_edge": 36.1,
-          "opp_def_rank": 32,
-          "category_rank_label": "L#1 \u00b7 T1 \u00b7 vs #32 pass D",
-          "league_rank": 1,
-          "league_n": 1,
-          "league_rank_label": "L#1"
-        }
-      ]
-    },
     "DET|rec_yds": {
       "team_slate": "DET",
       "category": "rec_yds",
@@ -366,11 +247,11 @@
           "season_avg": 6.14,
           "game_score": 6.1,
           "edge": "TOP_EDGE",
-          "notes": "PP edge +5.3 on board tonight vs #4 defense.",
+          "notes": "PP edge +8.3 on board tonight vs #4 defense.",
           "overperform_vs_weak": false,
           "def_boost": null,
-          "pp_line": 3.5,
-          "pp_edge": 5.3,
+          "pp_line": 0.5,
+          "pp_edge": 8.3,
           "opp_def_rank": 4,
           "category_rank_label": "L#7 \u00b7 T1 \u00b7 vs #4 rec_ D",
           "league_rank": 7,
@@ -415,6 +296,125 @@
           "league_rank": 4,
           "league_n": 4,
           "league_rank_label": "L#4"
+        }
+      ]
+    },
+    "NYG|rush_yds": {
+      "team_slate": "NYG",
+      "category": "rush_yds",
+      "category_label": "Rush yards",
+      "threshold": 60.0,
+      "opponent": {
+        "slate_abbr": "DET",
+        "name": "DET",
+        "def_rank": 15,
+        "def_tier": "Avg",
+        "overall_def_rank": 31,
+        "overall_def_tier": "",
+        "stat_def_category": "rush",
+        "stat_def_rank": 15,
+        "stat_def_tier": "MID"
+      },
+      "players": [
+        {
+          "player": "Cam Skattebo",
+          "player_norm": "cam skattebo",
+          "pos": "",
+          "rank_on_team": 1,
+          "leader_slice": "top",
+          "season_avg": 62.08,
+          "game_score": 62.1,
+          "edge": "TOP_EDGE",
+          "notes": "PP edge +40.9 on board tonight vs #15 defense.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "pp_line": 24.5,
+          "pp_edge": 40.9,
+          "opp_def_rank": 15,
+          "category_rank_label": "L#1 \u00b7 T1 \u00b7 vs #15 rush D",
+          "league_rank": 1,
+          "league_n": 4,
+          "league_rank_label": "L#1"
+        },
+        {
+          "player": "Tyrone Tracy Jr.",
+          "player_norm": "tyrone tracy",
+          "pos": "",
+          "bottom_rank_on_team": 2,
+          "leader_slice": "bottom",
+          "bottom3_on_team": true,
+          "season_avg": 12.44,
+          "game_score": 12.4,
+          "edge": "TOP_EDGE",
+          "notes": "PP edge +9.7 on board tonight vs #15 defense.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "pp_line": 9.5,
+          "pp_edge": 9.7,
+          "opp_def_rank": 15,
+          "category_rank_label": "L#3 \u00b7 vs #15 rush D",
+          "league_rank": 3,
+          "league_n": 4,
+          "league_rank_label": "L#3"
+        },
+        {
+          "player": "J.J. McCarthy",
+          "player_norm": "j.j. mccarthy",
+          "pos": "QB",
+          "season_avg": 14.9,
+          "game_score": 14.9,
+          "pp_line": 4.5,
+          "pp_edge": 8.3,
+          "rank_on_team": 3,
+          "leader_slice": "top",
+          "edge": "TOP_EDGE",
+          "notes": "PP edge +8.3 on board tonight vs #15 defense.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "opp_def_rank": 15,
+          "category_rank_label": "L#2 \u00b7 T3 \u00b7 vs #15 rush D",
+          "league_rank": 2,
+          "league_n": 4,
+          "league_rank_label": "L#2"
+        }
+      ]
+    },
+    "NYG|pass_yds": {
+      "team_slate": "NYG",
+      "category": "pass_yds",
+      "category_label": "Pass yards",
+      "threshold": 200.0,
+      "opponent": {
+        "slate_abbr": "DET",
+        "name": "DET",
+        "def_rank": 32,
+        "def_tier": "Weak",
+        "overall_def_rank": 31,
+        "overall_def_tier": "",
+        "stat_def_category": "pass",
+        "stat_def_rank": 32,
+        "stat_def_tier": "EASY"
+      },
+      "players": [
+        {
+          "player": "J.J. McCarthy",
+          "player_norm": "j.j. mccarthy",
+          "pos": "",
+          "rank_on_team": 1,
+          "leader_slice": "top",
+          "season_avg": 189.3,
+          "game_score": 189.3,
+          "edge": "TOP_EDGE",
+          "notes": "PP edge +36.1 on board tonight vs #32 defense.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "pp_line": 159.5,
+          "pp_edge": 36.1,
+          "opp_def_rank": 32,
+          "category_rank_label": "L#1 \u00b7 T1 \u00b7 vs #32 pass D",
+          "league_rank": 1,
+          "league_n": 1,
+          "league_rank_label": "L#1"
         }
       ]
     }
