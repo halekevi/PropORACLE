@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28 15:22:30 UTC",
+  "generated_at": "2026-12-28 15:24:18 UTC",
   "date": "2026-12-28",
   "tennis_date": "2026-12-28",
   "filters": {
@@ -5708,14 +5708,13 @@
   "main_rank_mode": "floor_ev",
   "strong_builder_count": 16,
   "core_build_count": 7,
-  "slate_exposure_dropped": 4,
+  "slate_exposure_dropped": 3,
   "slate_exposure_reasons": [
-    "2026-12-28|STRONG 3-Leg|8:same_prop:jalen green::points::OVER",
     "2026-12-28|STRONG 2-Leg|7:nonanchor_cap:gui santos:1>=1",
     "2026-12-28|NBA Core Flex 3 #1|1:nonanchor_cap:devin booker:1>=1",
     "2026-12-28|NBA Core Power 2 #2|1:nonanchor_cap:collin gillespie:1>=1"
   ],
-  "player_slip_cap_dropped": 4,
+  "player_slip_cap_dropped": 3,
   "slate_exposure_snapshot": {
     "allen graves": {
       "anchor_tickets": 1,
@@ -5884,11 +5883,6 @@
       "props": [
         "jordan goodwin::pts+rebs+asts::OVER"
       ]
-    },
-    "jordan walsh": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
     },
     "khaman maluach": {
       "anchor_tickets": 1,
