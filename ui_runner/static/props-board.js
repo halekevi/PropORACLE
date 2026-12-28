@@ -467,6 +467,10 @@
     if (document.getElementById("pb-l5-4")?.checked) params.set("l5_4", "1");
     if (document.getElementById("pb-l10-8")?.checked) params.set("l10_8", "1");
     if (document.getElementById("pb-l10-10")?.checked) params.set("l10_10", "1");
+    if (document.getElementById("pb-lowest-goblin")?.checked) {
+      params.set("tab", "Goblin");
+      params.set("lowest_goblin", "1");
+    }
     params.set("sort", state.sortKey || "gap");
     params.set("sort_dir", state.sortDir || "desc");
     params.set("page", String(state.page || 1));
@@ -1255,6 +1259,10 @@
         });
         btn.classList.add("active", "on");
         state.tab = btn.getAttribute("data-tab") || "Goblin";
+        if (String(state.tab).toLowerCase() !== "goblin") {
+          const lowest = document.getElementById("pb-lowest-goblin");
+          if (lowest) lowest.checked = false;
+        }
         state.page = 1;
         state.selected.clear();
         state.selectedRows = {};
@@ -1269,13 +1277,19 @@
         reloadBoard();
       });
     });
-    ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-l10-10", "pb-flag-thin", "pb-flag-multi"].forEach((id) => {
+    ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-l10-10", "pb-flag-thin", "pb-flag-multi", "pb-lowest-goblin"].forEach((id) => {
       document.getElementById(id)?.addEventListener("change", () => {
         if (id === "pb-flag-thin" || id === "pb-flag-multi") {
           render();
           return;
         }
+        if (id === "pb-lowest-goblin" && document.getElementById(id)?.checked) {
+          state.tab = "Goblin";
+          syncTabButtons();
+        }
         state.page = 1;
+        state.selected.clear();
+        state.selectedRows = {};
         reloadBoard();
       });
     });

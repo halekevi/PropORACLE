@@ -426,6 +426,32 @@
       const keyed = { ...r, sport: r.sport || state.sport };
       out.push(keyed);
     }
+    if (document.getElementById("pb-lowest-goblin")?.checked && tab === "goblin") {
+      const best = new Map();
+      const kept = [];
+      for (const r of out) {
+        const line = num(r.line);
+        if (line == null) {
+          kept.push(r);
+          continue;
+        }
+        const key = `${String(r.player || "")}|${String(r.prop || r.prop_type || "").toLowerCase()}|${sideOf(r)}`;
+        const prev = best.get(key);
+        if (!prev) {
+          best.set(key, r);
+          continue;
+        }
+        const prevLine = num(prev.line);
+        const gap = gapOf(r);
+        const prevGap = gapOf(prev);
+        if (prevLine == null || line < prevLine || (line === prevLine && (gap == null ? -Infinity : gap) > (prevGap == null ? -Infinity : prevGap))) {
+          best.set(key, r);
+        }
+      }
+      out.length = 0;
+      for (const r of best.values()) out.push(r);
+      for (const r of kept) out.push(r);
+    }
     const multi = new Set();
     const byPlayer = {};
     for (const r of out) {
@@ -1024,6 +1050,10 @@
         });
         btn.classList.add("active", "on");
         state.tab = btn.getAttribute("data-tab") || "Goblin";
+        if (String(state.tab).toLowerCase() !== "goblin") {
+          const lowest = document.getElementById("pb-lowest-goblin");
+          if (lowest) lowest.checked = false;
+        }
         state.selected.clear();
         render();
       });
@@ -1035,8 +1065,18 @@
         render();
       });
     });
-    ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-l10-10", "pb-flag-thin", "pb-flag-multi"].forEach((id) => {
-      document.getElementById(id)?.addEventListener("change", render);
+    ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-l10-10", "pb-flag-thin", "pb-flag-multi", "pb-lowest-goblin"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("change", () => {
+        if (id === "pb-lowest-goblin" && document.getElementById(id)?.checked) {
+          state.tab = "Goblin";
+          document.querySelectorAll("#props-board .pb-tab").forEach((btn) => {
+            const on = String(btn.getAttribute("data-tab") || "").toLowerCase() === "goblin";
+            btn.classList.toggle("active", on);
+            btn.classList.toggle("on", on);
+          });
+        }
+        render();
+      });
     });
     document.getElementById("pb-export")?.addEventListener("click", exportCsv);
     document.getElementById("pb-add-slip")?.addEventListener("click", addSelectedToSlip);

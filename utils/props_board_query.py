@@ -322,6 +322,39 @@ def _groups(cfg: dict, sport: str) -> list[dict]:
     return [{"name": "All props", "props": sport_cfg.get("props_catalog") or []}]
 
 
+def _keep_lowest_lines(rows: list[dict]) -> list[dict]:
+    """Keep one Goblin row per player, prop, and side: the lowest line.
+
+    A tie keeps the row with the larger gap.
+    """
+    best: dict[tuple[str, str, str], dict] = {}
+    order: list[tuple[str, str, str]] = []
+    extras: list[dict] = []
+    for row in rows:
+        line = _num(row.get("line"))
+        if line is None:
+            extras.append(row)
+            continue
+        key = (str(row.get("player") or ""), _prop(row).strip().lower(), _side(row))
+        prev = best.get(key)
+        if prev is None:
+            best[key] = row
+            order.append(key)
+            continue
+        prev_line = _num(prev.get("line"))
+        if prev_line is None or line < prev_line:
+            best[key] = row
+            continue
+        if line == prev_line:
+            gap = gap_of(row)
+            prev_gap = gap_of(prev)
+            if (gap if gap is not None else float("-inf")) > (
+                prev_gap if prev_gap is not None else float("-inf")
+            ):
+                best[key] = row
+    return [best[key] for key in order] + extras
+
+
 def _prop_allowed(prop: str, group: dict | None) -> bool:
     if not group or not isinstance(group.get("props"), list) or not group.get("props"):
         return True
@@ -346,6 +379,7 @@ def query_board(rows: list, sport: str, cfg: dict, args: dict) -> dict:
     want4 = _truthy(args.get("l5_4"))
     want_l10_8 = _truthy(args.get("l10_8"))
     want_l10_10 = _truthy(args.get("l10_10"))
+    want_lowest_goblin = _truthy(args.get("lowest_goblin"))
     sort_key = str(args.get("sort") or "gap").strip() or "gap"
     sort_dir = str(args.get("sort_dir") or "desc").strip().lower()
     if sort_dir not in {"asc", "desc"}:
@@ -403,6 +437,9 @@ def query_board(rows: list, sport: str, cfg: dict, args: dict) -> dict:
             if not ok_l10:
                 continue
         matched.append(r)
+
+    if want_lowest_goblin and tab == "goblin":
+        matched = _keep_lowest_lines(matched)
 
     counts: dict[str, int] = {}
     for r in matched:

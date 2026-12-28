@@ -52,3 +52,33 @@ def test_query_filters_pages_and_marks_multi():
     assert out["rows"][0]["pb_multi"] is True
     assert out["facets"]["tabs"]["standard"] == 1
     assert "stat_g1" not in out["rows"][0]
+
+
+def test_lowest_goblin_keeps_one_line_per_player_prop():
+    rows = [
+        _row(player="A", prop="Points", line=18.5, l5_avg=22),
+        _row(player="A", prop="Points", line=12.5, l5_avg=22),
+        _row(player="A", prop="Rebounds", line=6.5, l5_avg=9),
+        _row(player="A", prop="Rebounds", line=4.5, l5_avg=9),
+        _row(player="B", prop="Points", line=20.5, l5_avg=24),
+        _row(player="C", prop="Points", pick_type="Standard", line=15.5, l5_avg=18),
+    ]
+    cfg = {"sports": {"nba": {"groups": [{"name": "Scoring", "props": ["Points", "Rebounds"]}]}}}
+    out = query_board(
+        rows,
+        "nba",
+        cfg,
+        {
+            "tab": "Goblin",
+            "group": "0",
+            "lowest_goblin": "1",
+            "page": "1",
+            "page_size": "75",
+            "sort": "player",
+            "sort_dir": "asc",
+        },
+    )
+    got = {(r["player"], r["prop"], r["line"]) for r in out["rows"]}
+    assert got == {("A", "Points", 12.5), ("A", "Rebounds", 4.5), ("B", "Points", 20.5)}
+    assert out["total"] == 3
+    assert all(r["pb_multi"] is (r["player"] == "A") for r in out["rows"])
