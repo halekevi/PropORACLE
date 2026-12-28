@@ -2,50 +2,50 @@
   "nba": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-27 19:34:18",
+      "modified": "2026-12-28 02:52:27",
       "no_slate": false
     }
   },
   "nba1h": {
     "slate": {
-      "exists": true,
-      "modified": "2026-12-27 19:34:18",
-      "no_slate": false
+      "exists": false,
+      "modified": "",
+      "no_slate": true
     }
   },
   "nba1q": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-27 19:34:18",
+      "modified": "2026-12-28 02:52:27",
       "no_slate": false
     }
   },
   "cbb": {
     "slate": {
-      "exists": false,
-      "modified": "",
-      "no_slate": true
+      "exists": true,
+      "modified": "2026-12-28 02:52:27",
+      "no_slate": false
     }
   },
   "cfb": {
     "slate": {
-      "exists": false,
-      "modified": "",
-      "no_slate": true
+      "exists": true,
+      "modified": "2026-12-28 02:52:27",
+      "no_slate": false
     }
   },
   "nhl": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-27 19:34:18",
+      "modified": "2026-12-28 02:52:27",
       "no_slate": false
     }
   },
   "soccer": {
     "slate": {
-      "exists": false,
-      "modified": "",
-      "no_slate": true
+      "exists": true,
+      "modified": "2026-12-28 02:52:27",
+      "no_slate": false
     }
   },
   "mlb": {
@@ -58,15 +58,15 @@
   "nfl": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-27 19:34:18",
+      "modified": "2026-12-28 02:52:27",
       "no_slate": false
     }
   },
   "tennis": {
     "slate": {
-      "exists": true,
-      "modified": "2026-12-28 02:41:57",
-      "no_slate": false
+      "exists": false,
+      "modified": "",
+      "no_slate": true
     }
   },
   "golf": {
@@ -100,12 +100,8 @@
   "combined": {
     "slate": {
       "exists": true,
-      "modified": "2026-12-27 19:34:18",
+      "modified": "2026-12-28 02:52:27",
       "no_slate": false
     }
-  },
-  "tennis_match_day": "2026-12-28",
-  "game_day": {
-    "tennis": true
   }
 }
