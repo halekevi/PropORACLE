@@ -4,7 +4,7 @@ const config = {
   webDir: "www",
   server: {
     androidScheme: "https",
-    url: "https://web-production-f280f.up.railway.app"
+    url: "https://proporacle.up.railway.app"
   },
 };
 module.exports = config;

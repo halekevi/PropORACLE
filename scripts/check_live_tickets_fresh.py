@@ -42,7 +42,7 @@ if str(_REPO) not in sys.path:
 from utils.pipeline_alerts import emit_pipeline_alert  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
-DEFAULT_BASE = "https://web-production-f280f.up.railway.app"
+DEFAULT_BASE = "https://proporacle.up.railway.app"
 STATUS_PATH = _REPO / "logs" / "LAST_LIVE_FRESHNESS.json"
 REALERT_MINUTES = 60
 
