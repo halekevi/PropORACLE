@@ -32,6 +32,15 @@ CREATE TABLE IF NOT EXISTS placed_slips (
   placed_at TEXT NOT NULL,
   PRIMARY KEY (user_id, slate_date, fingerprint)
 );
+CREATE TABLE IF NOT EXISTS placed_settlements (
+  user_id INTEGER NOT NULL,
+  slate_date TEXT NOT NULL,
+  fingerprint TEXT NOT NULL,
+  sig TEXT NOT NULL,
+  result TEXT NOT NULL,
+  settled_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, slate_date, fingerprint)
+);
 """
 
 
@@ -278,6 +287,53 @@ def list_placed_rows(user_id: int, *, limit: int = 80) -> list[dict[str, Any]]:
             conn.close()
 
 
+def load_settlements(user_id: int) -> dict[tuple[str, str], tuple[str, dict[str, Any]]]:
+    """Stored settled results, keyed (slate_date, fingerprint) -> (sig, result)."""
+    with _LOCK:
+        conn = _connect()
+        try:
+            rows = conn.execute(
+                "SELECT slate_date, fingerprint, sig, result FROM placed_settlements WHERE user_id = ?",
+                (int(user_id),),
+            ).fetchall()
+        finally:
+            conn.close()
+    out: dict[tuple[str, str], tuple[str, dict[str, Any]]] = {}
+    for r in rows:
+        try:
+            parsed = json.loads(r["result"])
+        except (TypeError, json.JSONDecodeError):
+            continue
+        if isinstance(parsed, dict):
+            out[(str(r["slate_date"] or "")[:10], str(r["fingerprint"] or ""))] = (str(r["sig"] or ""), parsed)
+    return out
+
+
+def save_settlements(user_id: int, rows: list[tuple[str, str, str, dict[str, Any]]]) -> None:
+    """Store settled results. Each row is (slate_date, fingerprint, sig, result)."""
+    if not rows:
+        return
+    now = _now()
+    payload = [
+        (int(user_id), str(day)[:10], str(fp), str(sig), json.dumps(result), now)
+        for day, fp, sig, result in rows
+    ]
+    with _LOCK:
+        conn = _connect()
+        try:
+            conn.executemany(
+                "INSERT INTO placed_settlements "
+                "(user_id, slate_date, fingerprint, sig, result, settled_at) "
+                "VALUES (?, ?, ?, ?, ?, ?) "
+                "ON CONFLICT(user_id, slate_date, fingerprint) DO UPDATE SET "
+                "sig=excluded.sig, result=excluded.result, settled_at=excluded.settled_at",
+                payload,
+            )
+            conn.commit()
+        finally:
+            conn.close()
+
+
 def replace_placed(
     user_id: int,
     old_slate: str,
@@ -302,6 +358,10 @@ def replace_placed(
             if old_day and old_fp and (old_day != day or old_fp != fp):
                 conn.execute(
                     "DELETE FROM placed_slips WHERE user_id = ? AND slate_date = ? AND fingerprint = ?",
+                    (int(user_id), old_day, old_fp),
+                )
+                conn.execute(
+                    "DELETE FROM placed_settlements WHERE user_id = ? AND slate_date = ? AND fingerprint = ?",
                     (int(user_id), old_day, old_fp),
                 )
             conn.execute(
@@ -347,6 +407,10 @@ def set_placed(
             else:
                 conn.execute(
                     "DELETE FROM placed_slips WHERE user_id = ? AND slate_date = ? AND fingerprint = ?",
+                    (int(user_id), day, fp),
+                )
+                conn.execute(
+                    "DELETE FROM placed_settlements WHERE user_id = ? AND slate_date = ? AND fingerprint = ?",
                     (int(user_id), day, fp),
                 )
             conn.commit()

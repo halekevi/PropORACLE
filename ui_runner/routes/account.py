@@ -135,21 +135,85 @@ def _pnl_mod():
     return pnl
 
 
+# A decided slip this many days past its slate keeps its stored result instead of
+# being regraded on every page load. Newer slips are regraded each time, so late
+# actuals and DNP fixes still land. ?refresh=1 regrades everything.
+_SETTLE_KEEP_AFTER_DAYS = 3
+
+
+def _et_today():
+    from datetime import datetime, timedelta, timezone
+
+    try:
+        from zoneinfo import ZoneInfo
+
+        return datetime.now(ZoneInfo("America/New_York")).date()
+    except Exception:
+        return (datetime.now(timezone.utc) - timedelta(hours=5)).date()
+
+
+def _settle_rows(user: dict, rows: list[dict], *, refresh: bool = False) -> list[dict]:
+    """Settle placed rows in order, grading each slate date's files once.
+
+    Regrading every slip on every load took over a minute at 112 slips, so the
+    Income Manual tab never finished loading.
+    """
+    from datetime import timedelta
+
+    pnl = _pnl_mod()
+    store = _store()
+    uid = int(user["id"])
+    keep_through = (_et_today() - timedelta(days=_SETTLE_KEEP_AFTER_DAYS)).isoformat()
+    stored: dict = {}
+    if not refresh:
+        try:
+            stored = store.load_settlements(uid)
+        except Exception:
+            stored = {}
+    out: list[dict | None] = [None] * len(rows)
+    todo: dict[str, list[tuple[int, dict, object, str]]] = {}
+    for i, r in enumerate(rows):
+        sd = str(r.get("slate_date") or "")[:10]
+        fp = str(r.get("fingerprint") or "")
+        stake = r.get("stake") if r.get("stake") is not None else user.get("default_stake")
+        sig = pnl.settle_sig(r.get("snapshot"), stake)
+        hit = stored.get((sd, fp))
+        if hit and hit[0] == sig and len(sd) == 10 and sd <= keep_through:
+            out[i] = hit[1]
+            continue
+        todo.setdefault(sd, []).append((i, r, stake, sig))
+    grades = pnl.GradeCache()
+    # Newest date first: the D-1 fallback then reuses the next date's grades.
+    for sd in sorted(todo, reverse=True):
+        fresh: list[tuple[str, str, str, dict]] = []
+        for i, r, stake, sig in todo[sd]:
+            fp = str(r.get("fingerprint") or "")
+            res = pnl.settle_snapshot(
+                r.get("snapshot"),
+                fingerprint=fp,
+                slate_date=sd,
+                stake=stake,
+                loader=grades,
+            )
+            out[i] = res
+            if str(res.get("status") or "").lower() == "pending":
+                continue
+            if stored.get((sd, fp)) != (sig, res):
+                fresh.append((sd, fp, sig, res))
+        # Saved per date so a request that times out still keeps its progress.
+        try:
+            store.save_settlements(uid, fresh)
+        except Exception:
+            pass
+    return [r for r in out if r is not None]
+
+
 def _pnl_for_user(user: dict | None):
     if not user:
         return None
     pnl = _pnl_mod()
     raw_rows = _store().list_placed_rows(int(user["id"]))
-    settled = [
-        pnl.settle_snapshot(
-            r.get("snapshot"),
-            fingerprint=str(r.get("fingerprint") or ""),
-            slate_date=str(r.get("slate_date") or ""),
-            stake=r.get("stake") if r.get("stake") is not None else user.get("default_stake"),
-        )
-        for r in raw_rows
-    ]
-    return pnl.summarize(settled)
+    return pnl.summarize(_settle_rows(user, raw_rows))
 
 
 def _account_page(*, error: str = "", message: str = "", status: int = 200):
@@ -700,10 +764,11 @@ def _is_manual_snapshot(snap: dict | None) -> bool:
     return g.startswith("MANUAL") or g.startswith("MY SLIP")
 
 
-def _settle_manual_tickets(user: dict, *, slate: str | None = None) -> list[dict]:
-    pnl = _pnl_mod()
+def _settle_manual_tickets(
+    user: dict, *, slate: str | None = None, refresh: bool = False
+) -> list[dict]:
     day = str(slate or "").strip()[:10]
-    settled: list[dict] = []
+    rows: list[dict] = []
     for r in _store().list_placed_rows(int(user["id"]), limit=500):
         sd = str(r.get("slate_date") or "")[:10]
         if day and sd != day:
@@ -711,15 +776,8 @@ def _settle_manual_tickets(user: dict, *, slate: str | None = None) -> list[dict
         snap = r.get("snapshot") if isinstance(r.get("snapshot"), dict) else None
         if not _is_manual_snapshot(snap):
             continue
-        settled.append(
-            pnl.settle_snapshot(
-                snap,
-                fingerprint=str(r.get("fingerprint") or ""),
-                slate_date=sd,
-                stake=r.get("stake") if r.get("stake") is not None else user.get("default_stake"),
-            )
-        )
-    return settled
+        rows.append(r)
+    return _settle_rows(user, rows, refresh=refresh)
 
 
 def _manual_income_daily_rows(settled: list[dict]) -> list[dict]:
@@ -820,7 +878,8 @@ def api_manual_tickets():
     want_all = str(request.args.get("all") or "").strip().lower() in {"1", "true", "yes"}
     if len(slate) != 10 and not want_all:
         return jsonify({"ok": False, "error": "Missing slate date.", "tickets": [], "daily_rows": []}), 400
-    settled = _settle_manual_tickets(user, slate=None if want_all else slate)
+    refresh = str(request.args.get("refresh") or "").strip().lower() in {"1", "true", "yes"}
+    settled = _settle_manual_tickets(user, slate=None if want_all else slate, refresh=refresh)
     pnl = _pnl_mod()
     summary = (
         pnl.summarize(settled)

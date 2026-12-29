@@ -2,6 +2,17 @@
 
 from __future__ import annotations
 
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _no_repo_log_writes(monkeypatch):
+    """Test slips must not land in the repo's real-ticket and Goblin-delta logs."""
+    from ui_runner.routes import account as account_routes
+
+    monkeypatch.setattr(account_routes, "_record_manual_delta_quote", lambda **_: None)
+    monkeypatch.setattr(account_routes, "_record_real_ticket_log", lambda **_: None)
+
 
 def test_account_http_flow(tmp_path, monkeypatch):
     monkeypatch.setenv("PROPORACLE_ACCOUNTS_DB", str(tmp_path / "acct.db"))
@@ -182,3 +193,135 @@ def test_account_http_flow(tmp_path, monkeypatch):
     hit = next(r for r in pnl2["rows"] if "A" in (r.get("label") or "") and "C" in (r.get("label") or ""))
     assert "1.9" in (hit.get("payout_text") or "")
     assert any(p.get("direction") == "UNDER" for p in hit.get("picks") or [])
+
+
+def test_manual_tickets_settle_once_per_date_then_keep_result(tmp_path, monkeypatch):
+    """Income Manual: one grade read per slate date, and old decided slips are not regraded."""
+    monkeypatch.setenv("PROPORACLE_ACCOUNTS_DB", str(tmp_path / "acct.db"))
+    monkeypatch.setenv("PROPORACLE_SIGNUP_CODE", "letmein")
+    monkeypatch.setenv("PROPORACLE_SECRET_KEY", "test-secret-key-not-for-prod")
+    monkeypatch.delenv("RAILWAY_ENVIRONMENT", raising=False)
+    monkeypatch.delenv("SECRET_KEY", raising=False)
+
+    from ui_runner import placed_pnl
+    from ui_runner.app import app
+
+    app.config["PROPORACLE_ACCOUNTS_ENABLED"] = True
+    app.config["TESTING"] = True
+    client = app.test_client()
+    client.post(
+        "/account",
+        data={"action": "signup", "email": "slips@x.com", "password": "password123", "signup_code": "letmein"},
+    )
+
+    old_day = "2026-08-27"
+
+    def _slip(players):
+        resp = client.post(
+            "/api/account/custom-slip",
+            json={
+                "slate_date": old_day,
+                "product": "Power",
+                "stake": 20,
+                "n_correct": {"2": 3.0},
+                "legs": [
+                    {"player": p, "prop": "Points", "line": 10.5, "dir": "OVER", "pick_type": "Standard"}
+                    for p in players
+                ],
+            },
+        )
+        assert resp.status_code == 200
+        return resp.get_json()["fingerprint"]
+
+    _slip(["A", "B"])
+    fp_loss = _slip(["A", "C"])
+
+    book = placed_pnl.GradeBook()
+    book[("a", "points", "10.50", "OVER")] = "HIT"
+    book[("b", "points", "10.50", "OVER")] = "HIT"
+    book[("c", "points", "10.50", "OVER")] = "MISS"
+    loads = []
+
+    def _fake_load(day, *, root=None):
+        loads.append(day)
+        return book if day == old_day else placed_pnl.GradeBook()
+
+    monkeypatch.setattr(placed_pnl, "load_grades", _fake_load)
+
+    first = client.get("/api/account/manual-tickets?all=1").get_json()
+    assert first["ok"] is True
+    assert sorted(t["result"] for t in first["tickets"]) == ["LOSS", "WIN"]
+    assert first["daily_rows"][0]["net_dollars"] == 20.0
+    assert loads == [old_day]  # two slips, one read
+
+    again = client.get("/api/account/manual-tickets?all=1").get_json()
+    assert again["tickets"] == first["tickets"]
+    assert loads == [old_day]  # stored results, no read
+
+    book[("c", "points", "10.50", "OVER")] = "HIT"
+    kept = client.get("/api/account/manual-tickets?all=1").get_json()
+    assert sorted(t["result"] for t in kept["tickets"]) == ["LOSS", "WIN"]
+    forced = client.get("/api/account/manual-tickets?all=1&refresh=1").get_json()
+    assert sorted(t["result"] for t in forced["tickets"]) == ["WIN", "WIN"]
+    assert loads == [old_day, old_day]
+
+    # Editing a slip regrades that slip.
+    book[("c", "points", "10.50", "OVER")] = "MISS"
+    fixed = client.post(
+        "/api/account/placed-fix",
+        json={"slate_date": old_day, "fingerprint": fp_loss, "to_win": 2.5},
+    )
+    assert fixed.status_code == 200
+    after = client.get("/api/account/manual-tickets?all=1").get_json()
+    assert sorted(t["result"] for t in after["tickets"]) == ["LOSS", "WIN"]
+    assert loads == [old_day, old_day, old_day]
+
+
+def test_recent_manual_slip_is_regraded_each_load(tmp_path, monkeypatch):
+    """A slip inside the regrade window picks up late grades without a refresh."""
+    monkeypatch.setenv("PROPORACLE_ACCOUNTS_DB", str(tmp_path / "acct.db"))
+    monkeypatch.setenv("PROPORACLE_SIGNUP_CODE", "letmein")
+    monkeypatch.setenv("PROPORACLE_SECRET_KEY", "test-secret-key-not-for-prod")
+    monkeypatch.delenv("RAILWAY_ENVIRONMENT", raising=False)
+    monkeypatch.delenv("SECRET_KEY", raising=False)
+
+    from ui_runner import placed_pnl
+    from ui_runner.app import app
+    from ui_runner.routes import account as account_routes
+
+    app.config["PROPORACLE_ACCOUNTS_ENABLED"] = True
+    app.config["TESTING"] = True
+    client = app.test_client()
+    client.post(
+        "/account",
+        data={"action": "signup", "email": "recent@x.com", "password": "password123", "signup_code": "letmein"},
+    )
+    day = account_routes._et_today().isoformat()
+    resp = client.post(
+        "/api/account/custom-slip",
+        json={
+            "slate_date": day,
+            "product": "Power",
+            "stake": 20,
+            "n_correct": {"2": 3.0},
+            "legs": [
+                {"player": "A", "prop": "Points", "line": 10.5, "dir": "OVER", "pick_type": "Standard"},
+                {"player": "B", "prop": "Points", "line": 10.5, "dir": "OVER", "pick_type": "Standard"},
+            ],
+        },
+    )
+    assert resp.status_code == 200
+
+    book = placed_pnl.GradeBook()
+    book[("a", "points", "10.50", "OVER")] = "HIT"
+    book[("b", "points", "10.50", "OVER")] = "MISS"
+    monkeypatch.setattr(
+        placed_pnl,
+        "load_grades",
+        lambda d, *, root=None: book if d == day else placed_pnl.GradeBook(),
+    )
+    first = client.get(f"/api/account/manual-tickets?date={day}").get_json()
+    assert first["tickets"][0]["result"] == "LOSS"
+    book[("b", "points", "10.50", "OVER")] = "HIT"
+    second = client.get(f"/api/account/manual-tickets?date={day}").get_json()
+    assert second["tickets"][0]["result"] == "WIN"

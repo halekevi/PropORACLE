@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
+import threading
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 _VOID = {"void", "push", "no contest", "no_contest", "dnp"}
 _HIT = {"hit", "win", "1", "true"}
@@ -388,12 +390,26 @@ def _sport_from_actuals_name(path: Path, date: str) -> str:
     return ""
 
 
-def _merge_box_actuals(book: GradeBook, root: Path, date: str) -> None:
+def _paths_sig(paths: list[Path]) -> tuple:
+    """Changes when any file in the list is added, removed, or rewritten."""
+    out = []
+    for path in paths:
+        try:
+            st = path.stat()
+        except OSError:
+            continue
+        out.append((str(path), st.st_mtime_ns, st.st_size))
+    return tuple(out)
+
+
+def _merge_box_actuals(
+    book: GradeBook, root: Path, date: str, paths: list[Path] | None = None
+) -> None:
     """Off-board manual legs still have a box score even when graded_props skipped them."""
     import csv
     import gzip
 
-    paths = _box_actual_paths(root, date)
+    paths = list(paths) if paths is not None else _box_actual_paths(root, date)
     # Full-game files first so a quarter/half actual cannot become the default.
     paths.sort(key=lambda p: (_is_period_sport(_sport_from_actuals_name(p, date)), str(p)))
     for path in paths:
@@ -435,6 +451,8 @@ class GradeBook(dict):
         super().__init__()
         self.actuals: dict[tuple[str, str, str], float] = {}
         self.voids: set[tuple[str, str, str]] = set()
+        # Which box-actual files are already merged in (see load_grades).
+        self.box_sig: tuple | None = None
 
 
 @lru_cache(maxsize=16)
@@ -527,7 +545,7 @@ def load_grades(date: str, *, root: Path | None = None) -> GradeBook:
     if not day:
         return GradeBook()
     base = root or _repo_root()
-    book = GradeBook()
+    book: GradeBook | None = None
     for path in _graded_paths(base, day):
         if not path.is_file():
             continue
@@ -539,8 +557,58 @@ def load_grades(date: str, *, root: Path | None = None) -> GradeBook:
         if idx:
             book = idx
             break
-    _merge_box_actuals(book, base, day)
+    # Reading every box file again cost about half a second per call. Skip it
+    # while the same files are already merged into this book.
+    box_paths = _box_actual_paths(base, day)
+    sig = (str(base), _paths_sig(box_paths))
+    if book is None:
+        key = (str(base), day)
+        with _BOX_BOOKS_LOCK:
+            cached = _BOX_BOOKS.get(key)
+        if cached is not None and cached.box_sig == sig:
+            return cached
+        book = GradeBook()
+        _merge_box_actuals(book, base, day, box_paths)
+        book.box_sig = sig
+        with _BOX_BOOKS_LOCK:
+            _BOX_BOOKS[key] = book
+            while len(_BOX_BOOKS) > _BOX_BOOKS_MAX:
+                _BOX_BOOKS.pop(next(iter(_BOX_BOOKS)))
+        return book
+    if book.box_sig != sig:
+        _merge_box_actuals(book, base, day, box_paths)
+        book.box_sig = sig
     return book
+
+
+# Dates with box actuals and no graded_props file (newest entries kept).
+_BOX_BOOKS: dict[tuple[str, str], GradeBook] = {}
+_BOX_BOOKS_MAX = 8
+_BOX_BOOKS_LOCK = threading.Lock()
+
+
+class GradeCache:
+    """Load each slate date's grades once while settling many slips.
+
+    Keeps only the last few dates so a long history does not hold every
+    date's grades in memory. Settle newest date first so the D-1 fallback
+    reuses the next date.
+    """
+
+    def __init__(self, *, root: Path | None = None, keep: int = 3) -> None:
+        self.root = root
+        self.keep = max(1, int(keep))
+        self._books: dict[str, GradeBook] = {}
+
+    def __call__(self, date: str) -> GradeBook:
+        day = str(date or "").strip()[:10]
+        book = self._books.pop(day, None)
+        if book is None:
+            book = load_grades(day, root=self.root)
+        self._books[day] = book
+        while len(self._books) > self.keep:
+            self._books.pop(next(iter(self._books)))
+        return book
 
 
 def _grade_from_actual(actual: float, line: Any, direction: str) -> str:
@@ -567,6 +635,10 @@ def _player_aliases(
 ) -> list[str]:
     """PrizePicks often stores J. Holiday for Jrue Holiday. Use it only when unique."""
     names = [player]
+    parts = player.replace(".", " ").split()
+    if not (len(parts) >= 2 and len(parts[0]) == 1):
+        # Only an initialed name (J. Holiday) needs the name pool scan below.
+        return names
     actuals = getattr(grades, "actuals", None)
     pool: set[str] = set()
     sport_n = _norm(sport)
@@ -590,27 +662,25 @@ def _player_aliases(
             if len(key) > 2 and not _sport_ok(str(key[2])):
                 continue
             pool.add(str(key[0]))
-    parts = player.replace(".", " ").split()
-    if len(parts) >= 2 and len(parts[0]) == 1:
-        initial, last = parts[0], parts[-1]
+    initial, last = parts[0], parts[-1]
+    hits = [
+        name
+        for name in pool
+        if name.endswith(" " + last) and name[:1] == initial and name != player
+    ]
+    if prop_names and isinstance(actuals, dict):
         hits = [
             name
-            for name in pool
-            if name.endswith(" " + last) and name[:1] == initial and name != player
+            for name in hits
+            if any(
+                (name, prop_name, key_sport) in actuals
+                for prop_name in prop_names
+                for key_sport in ((sport_n,) if sport_n else {key[2] for key in actuals if isinstance(key, tuple) and len(key) > 2})
+            )
         ]
-        if prop_names and isinstance(actuals, dict):
-            hits = [
-                name
-                for name in hits
-                if any(
-                    (name, prop_name, key_sport) in actuals
-                    for prop_name in prop_names
-                    for key_sport in ((sport_n,) if sport_n else {key[2] for key in actuals if isinstance(key, tuple) and len(key) > 2})
-                )
-            ]
-        hits = sorted(set(hits))
-        if len(hits) == 1:
-            names.append(hits[0])
+    hits = sorted(set(hits))
+    if len(hits) == 1:
+        names.append(hits[0])
     return names
 
 
@@ -809,6 +879,20 @@ def _realized_settlement(
     }
 
 
+# Bump when settle_snapshot's rules change so stored settlements are rebuilt.
+SETTLE_VERSION = "1"
+
+
+def settle_sig(snapshot: dict[str, Any] | None, stake: Any) -> str:
+    """Identity of a slip for the stored-settlement check (legs, payout, stake)."""
+    raw = json.dumps(
+        {"v": SETTLE_VERSION, "snap": snapshot or {}, "stake": stake},
+        sort_keys=True,
+        default=str,
+    )
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()
+
+
 def settle_snapshot(
     snapshot: dict[str, Any] | None,
     *,
@@ -817,7 +901,13 @@ def settle_snapshot(
     stake: float | None,
     grades: dict[tuple[str, str, str, str], str] | None = None,
     root: Path | None = None,
+    loader: Callable[[str], dict] | None = None,
 ) -> dict[str, Any]:
+    """Grade one placed slip.
+
+    ``loader`` returns the grades for a date (a :class:`GradeCache` when many
+    slips settle in one request). Without it each call reads the date itself.
+    """
     try:
         stake_f = float(stake if stake is not None else (snapshot or {}).get("stake") or 20)
     except (TypeError, ValueError):
@@ -844,7 +934,19 @@ def settle_snapshot(
                 continue
     fallback = _settlement_fallback_x(snap, product)
 
-    grade_map = grades if grades is not None else load_grades(slate_date, root=root)
+    def _grades_for(day: str) -> dict:
+        if loader is not None:
+            return loader(day)
+        return load_grades(day, root=root)
+
+    # A slip whose legs are all hand-graded never needs the grade files.
+    needs_grades = any(isinstance(leg, dict) and not manual_leg_mark(leg) for leg in legs)
+    if grades is not None:
+        grade_map = grades
+    elif needs_grades:
+        grade_map = _grades_for(slate_date)
+    else:
+        grade_map = GradeBook()
 
     def _mark_legs(gmap: dict[tuple[str, str, str, str], str]) -> tuple[list[str], bool]:
         out: list[str] = []
@@ -863,6 +965,8 @@ def settle_snapshot(
     marks, pending = _mark_legs(grade_map)
     # Manual slips often keep "today" as slate_date after midnight while legs are
     # still yesterday's board. If this date has no grades for those legs, try D-1.
+    # D-1 must grade every leg. A player who also played the night before would
+    # otherwise mark tonight's leg HIT or MISS from yesterday's box score.
     if grades is None and pending and marks and all(m == "PENDING" for m in marks):
         try:
             from datetime import date as _date
@@ -870,10 +974,10 @@ def settle_snapshot(
 
             d0 = _date.fromisoformat(str(slate_date)[:10])
             alt = (d0 - timedelta(days=1)).isoformat()
-            alt_map = load_grades(alt, root=root)
+            alt_map = _grades_for(alt)
             if alt_map:
                 alt_marks, alt_pending = _mark_legs(alt_map)
-                if alt_marks and not all(m == "PENDING" for m in alt_marks):
+                if alt_marks and not alt_pending:
                     marks, pending = alt_marks, alt_pending
                     grade_map = alt_map
         except Exception:

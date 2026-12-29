@@ -392,3 +392,99 @@ def test_manual_slip_matches_snake_case_and_dnp_void(tmp_path):
     assert row["legs"] == ["HIT", "HIT", "VOID"]
     assert row["result"] == "WIN"
     assert row["status"] != "pending"
+
+
+def _two_leg_snap():
+    return snapshot_from_custom(
+        [
+            {"player": "A", "prop_type": "Points", "line": 10.5, "direction": "OVER"},
+            {"player": "B", "prop_type": "Rebounds", "line": 1.5, "direction": "OVER"},
+        ],
+        product="Power",
+        n_correct={"2": 3.0},
+        stake=20,
+    )
+
+
+def test_day_before_grades_need_every_leg():
+    """Tonight's slip must not take a HIT from a player's game the night before."""
+    snap = _two_leg_snap()
+    books = {
+        "2026-12-28": {},
+        "2026-12-27": {("a", "points", "10.50", "OVER"): "HIT"},
+    }
+    row = settle_snapshot(
+        snap, fingerprint=snap["fingerprint"], slate_date="2026-12-28", stake=20, loader=lambda d: books[d]
+    )
+    assert row["legs"] == ["PENDING", "PENDING"]
+    assert row["status"] == "pending"
+
+    # A slip dated after midnight whose legs are all on yesterday's board still settles.
+    books["2026-12-27"][("b", "rebounds", "1.50", "OVER")] = "HIT"
+    row = settle_snapshot(
+        snap, fingerprint=snap["fingerprint"], slate_date="2026-12-28", stake=20, loader=lambda d: books[d]
+    )
+    assert row["legs"] == ["HIT", "HIT"]
+    assert row["result"] == "WIN"
+
+
+def test_hand_graded_slip_reads_no_grade_files():
+    snap = _two_leg_snap()
+    for leg in snap["legs"]:
+        leg["manual_result"] = "HIT"
+
+    def _no_load(day):
+        raise AssertionError(f"grades loaded for {day}")
+
+    row = settle_snapshot(snap, fingerprint=snap["fingerprint"], slate_date="2026-12-20", stake=20, loader=_no_load)
+    assert row["result"] == "WIN"
+    assert row["net"] == 40.0
+
+
+def test_grade_cache_reads_each_date_once(tmp_path, monkeypatch):
+    from ui_runner import placed_pnl
+
+    calls = []
+
+    def _fake_load(day, *, root=None):
+        calls.append(day)
+        return placed_pnl.GradeBook()
+
+    monkeypatch.setattr(placed_pnl, "load_grades", _fake_load)
+    cache = placed_pnl.GradeCache(root=tmp_path, keep=2)
+    for day in ("2026-12-27", "2026-12-27", "2026-12-26", "2026-12-27"):
+        cache(day)
+    assert calls == ["2026-12-27", "2026-12-26"]
+    cache("2026-12-25")  # third date pushes out the oldest-used one
+    cache("2026-12-26")
+    assert calls == ["2026-12-27", "2026-12-26", "2026-12-25", "2026-12-26"]
+
+
+def test_load_grades_skips_box_files_already_merged(tmp_path, monkeypatch):
+    from ui_runner import placed_pnl
+
+    day = "2026-12-19"
+    folder = tmp_path / "data" / "box_actuals" / day
+    folder.mkdir(parents=True)
+    box = folder / f"actuals_nba_{day}.csv"
+    box.write_text("player,prop_type,actual\nTre Jones,Points,23\n", encoding="utf-8")
+
+    merges = []
+    real_merge = placed_pnl._merge_box_actuals
+
+    def _counted(book, root, date, paths=None):
+        merges.append(date)
+        return real_merge(book, root, date, paths)
+
+    monkeypatch.setattr(placed_pnl, "_merge_box_actuals", _counted)
+    first = load_grades(day, root=tmp_path)
+    second = load_grades(day, root=tmp_path)
+    assert merges == [day]
+    assert second.actuals[("tre jones", "points", "nba")] == 23.0
+    assert first is second
+
+    # A rewritten box file is read again.
+    box.write_text("player,prop_type,actual\nTre Jones,Points,31\nTre Jones,Assists,9\n", encoding="utf-8")
+    third = load_grades(day, root=tmp_path)
+    assert merges == [day, day]
+    assert third.actuals[("tre jones", "points", "nba")] == 31.0
