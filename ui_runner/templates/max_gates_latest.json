@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T06:22:52.805213-05:00",
+ "generated_at": "2026-12-29T10:09:12.021163-05:00",
  "legs": [
   {
    "sport": "NHL",
@@ -140,6 +140,40 @@
   {
    "sport": "NHL",
    "date": "2026-12-29",
+   "player": "Darnell Nurse",
+   "prop": "Shots On Goal",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 81.0,
+   "hold_n": 232,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp not strong vs stat",
+   "season_avg": 1.585,
+   "l5": 5,
+   "l5_vals": "1/1/1/3/1",
+   "own_off_rank": 22,
+   "opp_def_rank": 31
+  },
+  {
+   "sport": "NHL",
+   "date": "2026-12-29",
+   "player": "Jacob Trouba",
+   "prop": "Shots On Goal",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 81.0,
+   "hold_n": 232,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp not strong vs stat",
+   "season_avg": 1.474,
+   "l5": 5,
+   "l5_vals": "2/1/2/1/1",
+   "own_off_rank": 22,
+   "opp_def_rank": 31
+  },
+  {
+   "sport": "NHL",
+   "date": "2026-12-29",
    "player": "Cale Makar",
    "prop": "Shots On Goal",
    "pick_type": "Goblin",
@@ -170,6 +204,23 @@
    "l5_vals": "2/2/2/2/4",
    "own_off_rank": 2,
    "opp_def_rank": 26
+  },
+  {
+   "sport": "NHL",
+   "date": "2026-12-29",
+   "player": "Jamie Drysdale",
+   "prop": "Shots On Goal",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 81.0,
+   "hold_n": 232,
+   "gate": "L5 5/5 \u00b7 L10 9+ \u00b7 opp not strong vs stat",
+   "season_avg": 1.359,
+   "l5": 5,
+   "l5_vals": "1/2/1/1/2",
+   "own_off_rank": 30,
+   "opp_def_rank": 30
   },
   {
    "sport": "NHL",
@@ -272,23 +323,6 @@
    "l5_vals": "2/2/3/2/3",
    "own_off_rank": 10,
    "opp_def_rank": 14
-  },
-  {
-   "sport": "NHL",
-   "date": "2026-12-29",
-   "player": "Noah Juulsen",
-   "prop": "Hits",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 3.5,
-   "hold_hit": 62.0,
-   "hold_n": 50,
-   "gate": "season avg 10%+ past line",
-   "season_avg": 2.875,
-   "l5": 1,
-   "l5_vals": "4/4/4/5/1",
-   "own_off_rank": 29,
-   "opp_def_rank": 10
   },
   {
    "sport": "NHL",
@@ -633,23 +667,6 @@
   {
    "sport": "NFL",
    "date": "2027-01-03",
-   "player": "Konata Mumpfield",
-   "prop": "receiving_yards",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 19.5,
-   "hold_hit": 76.2,
-   "hold_n": 185,
-   "gate": "L5 5/5",
-   "season_avg": 34.0,
-   "l5": 5,
-   "l5_vals": "73/45/47/33/69",
-   "own_off_rank": 11,
-   "opp_def_rank": 24
-  },
-  {
-   "sport": "NFL",
-   "date": "2027-01-03",
    "player": "Jordyn Tyson",
    "prop": "receiving_yards",
    "pick_type": "Goblin",
@@ -662,7 +679,7 @@
    "l5": 5,
    "l5_vals": "86/38/26/38/38",
    "own_off_rank": 2,
-   "opp_def_rank": 15
+   "opp_def_rank": 14
   },
   {
    "sport": "NFL",
@@ -684,23 +701,6 @@
   {
    "sport": "NFL",
    "date": "2027-01-03",
-   "player": "Pat Bryant",
-   "prop": "receiving_yards",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 39.5,
-   "hold_hit": 76.2,
-   "hold_n": 185,
-   "gate": "L5 5/5",
-   "season_avg": 61.091,
-   "l5": 5,
-   "l5_vals": "131/84/79/115/42",
-   "own_off_rank": 19,
-   "opp_def_rank": 10
-  },
-  {
-   "sport": "NFL",
-   "date": "2027-01-03",
    "player": "RJ Harvey",
    "prop": "receiving_yards",
    "pick_type": "Goblin",
@@ -713,7 +713,7 @@
    "l5": 5,
    "l5_vals": "49/39/66/49/54",
    "own_off_rank": 19,
-   "opp_def_rank": 10
+   "opp_def_rank": 9
   },
   {
    "sport": "NFL",
@@ -730,7 +730,7 @@
    "l5": 5,
    "l5_vals": "131/84/79/115/42",
    "own_off_rank": 19,
-   "opp_def_rank": 10
+   "opp_def_rank": 9
   },
   {
    "sport": "NFL",
@@ -747,7 +747,7 @@
    "l5": 5,
    "l5_vals": "49/39/66/49/54",
    "own_off_rank": 19,
-   "opp_def_rank": 10
+   "opp_def_rank": 9
   },
   {
    "sport": "NFL",
@@ -764,24 +764,7 @@
    "l5": 5,
    "l5_vals": "49/39/66/49/54",
    "own_off_rank": 19,
-   "opp_def_rank": 10
-  },
-  {
-   "sport": "NFL",
-   "date": "2027-01-03",
-   "player": "Hunter Henry",
-   "prop": "receiving_yards",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 14.5,
-   "hold_hit": 76.2,
-   "hold_n": 185,
-   "gate": "L5 5/5",
-   "season_avg": 36.933,
-   "l5": 5,
-   "l5_vals": "17/40/43/33/38",
-   "own_off_rank": 13,
-   "opp_def_rank": 14
+   "opp_def_rank": 9
   },
   {
    "sport": "NFL",
@@ -798,7 +781,7 @@
    "l5": 5,
    "l5_vals": "17/40/43/33/38",
    "own_off_rank": 13,
-   "opp_def_rank": 14
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -815,7 +798,7 @@
    "l5": 5,
    "l5_vals": "57/56/48/103/65",
    "own_off_rank": 17,
-   "opp_def_rank": 13
+   "opp_def_rank": 12
   },
   {
    "sport": "NFL",
@@ -933,7 +916,7 @@
    "season_avg": 2.769,
    "l5": 5,
    "l5_vals": "2/3/4/3/2",
-   "own_off_rank": 7,
+   "own_off_rank": 8,
    "opp_def_rank": 1
   },
   {
@@ -950,7 +933,7 @@
    "season_avg": 2.467,
    "l5": 5,
    "l5_vals": "4/4/2/2/3",
-   "own_off_rank": 7,
+   "own_off_rank": 8,
    "opp_def_rank": 1
   },
   {
@@ -968,7 +951,7 @@
    "l5": 5,
    "l5_vals": "3/4/3/2/3",
    "own_off_rank": 26,
-   "opp_def_rank": 28
+   "opp_def_rank": 27
   },
   {
    "sport": "NFL",
@@ -990,6 +973,23 @@
   {
    "sport": "NFL",
    "date": "2027-01-03",
+   "player": "Kalif Raymond",
+   "prop": "receptions",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 1.5,
+   "hold_hit": 76.8,
+   "hold_n": 82,
+   "gate": "L5 5/5 \u00b7 season avg 10%+ past line",
+   "season_avg": 3.133,
+   "l5": 5,
+   "l5_vals": "2/3/4/2/3",
+   "own_off_rank": 22,
+   "opp_def_rank": 28
+  },
+  {
+   "sport": "NFL",
+   "date": "2027-01-03",
    "player": "Pat Bryant",
    "prop": "receptions",
    "pick_type": "Goblin",
@@ -1002,7 +1002,7 @@
    "l5": 5,
    "l5_vals": "10/7/4/8/4",
    "own_off_rank": 12,
-   "opp_def_rank": 14
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -1019,7 +1019,7 @@
    "l5": 5,
    "l5_vals": "5/3/4/5/5",
    "own_off_rank": 12,
-   "opp_def_rank": 14
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -1054,6 +1054,23 @@
    "l5_vals": "2/5/3/2/5",
    "own_off_rank": 19,
    "opp_def_rank": 15
+  },
+  {
+   "sport": "NFL",
+   "date": "2027-01-03",
+   "player": "Jonah Coleman",
+   "prop": "receptions",
+   "pick_type": "Goblin",
+   "side": "OVER",
+   "line": 0.5,
+   "hold_hit": 76.8,
+   "hold_n": 82,
+   "gate": "L5 5/5 \u00b7 season avg 10%+ past line",
+   "season_avg": 3.091,
+   "l5": 5,
+   "l5_vals": "3/4/1/1/8",
+   "own_off_rank": 12,
+   "opp_def_rank": 13
   },
   {
    "sport": "NFL",
@@ -1194,23 +1211,6 @@
   {
    "sport": "NFL",
    "date": "2027-01-03",
-   "player": "Braelon Allen",
-   "prop": "rush_attempts",
-   "pick_type": "Goblin",
-   "side": "OVER",
-   "line": 9.5,
-   "hold_hit": 84.0,
-   "hold_n": 25,
-   "gate": "L5 5/5 \u00b7 season avg 10%+ past line \u00b7 team not weak at stat",
-   "season_avg": 14.467,
-   "l5": 5,
-   "l5_vals": "20/24/16/13/16",
-   "own_off_rank": 3,
-   "opp_def_rank": 22
-  },
-  {
-   "sport": "NFL",
-   "date": "2027-01-03",
    "player": "Travis Etienne Jr.",
    "prop": "rush_attempts",
    "pick_type": "Goblin",
@@ -1283,7 +1283,7 @@
    "prop": "rushing_yards",
    "pick_type": "Standard",
    "side": "UNDER",
-   "line": 19.5,
+   "line": 20.5,
    "hold_hit": 60.0,
    "hold_n": 15,
    "gate": "L5 4+ \u00b7 season avg 5%+ past line \u00b7 opp weak vs stat",
@@ -1291,24 +1291,7 @@
    "l5": 4,
    "l5_vals": "33/18/15/17/6",
    "own_off_rank": 26,
-   "opp_def_rank": 12
-  },
-  {
-   "sport": "NFL",
-   "date": "2027-01-03",
-   "player": "Tommy DeVito",
-   "prop": "rushing_yards",
-   "pick_type": "Standard",
-   "side": "UNDER",
-   "line": 12.5,
-   "hold_hit": 60.0,
-   "hold_n": 15,
-   "gate": "L5 4+ \u00b7 season avg 5%+ past line \u00b7 opp weak vs stat",
-   "season_avg": 7.667,
-   "l5": 4,
-   "l5_vals": "0/2/3/31/12",
-   "own_off_rank": 19,
-   "opp_def_rank": 13
+   "opp_def_rank": 11
   },
   {
    "sport": "CFB",
