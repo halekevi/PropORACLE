@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "generated_at": "2026-12-28T22:38:54-05:00",
+  "generated_at": "2026-12-29T01:19:34-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-12-27T21:23:51-05:00",
@@ -67,6 +67,66 @@
       "window": "9PM",
       "n_props": 4549,
       "n_moved": 4
+    },
+    {
+      "fetched_at": "2026-12-29T01:05:00-05:00",
+      "window": "1AM",
+      "n_props": 3892,
+      "n_moved": 67
+    },
+    {
+      "fetched_at": "2026-12-29T01:06:14-05:00",
+      "window": "1AM",
+      "n_props": 5128,
+      "n_moved": 338
+    },
+    {
+      "fetched_at": "2026-12-29T01:07:21-05:00",
+      "window": "1AM",
+      "n_props": 1051,
+      "n_moved": 27
+    },
+    {
+      "fetched_at": "2026-12-29T01:08:27-05:00",
+      "window": "1AM",
+      "n_props": 2010,
+      "n_moved": 24
+    },
+    {
+      "fetched_at": "2026-12-29T01:09:34-05:00",
+      "window": "1AM",
+      "n_props": 3196,
+      "n_moved": 46
+    },
+    {
+      "fetched_at": "2026-12-29T01:12:57-05:00",
+      "window": "1AM",
+      "n_props": 998,
+      "n_moved": 9
+    },
+    {
+      "fetched_at": "2026-12-29T01:14:12-05:00",
+      "window": "1AM",
+      "n_props": 1444,
+      "n_moved": 9
+    },
+    {
+      "fetched_at": "2026-12-29T01:15:18-05:00",
+      "window": "1AM",
+      "n_props": 400,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-29T01:16:24-05:00",
+      "window": "1AM",
+      "n_props": 83,
+      "n_moved": 7
+    },
+    {
+      "fetched_at": "2026-12-29T01:19:33-05:00",
+      "window": "1AM",
+      "n_props": 4373,
+      "n_moved": 17
     }
   ],
   "payout_scrapes": [],
