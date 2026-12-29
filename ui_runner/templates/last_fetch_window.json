@@ -1,91 +1,19 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "window": "9PM",
-  "generated_at": "2026-12-27T21:52:20-05:00",
-  "n_pulls_this_window": 25,
-  "n_moved_this_window": 133,
-  "n_moved_from_initial": 331,
-  "is_initial_stamp": false,
+  "generated_at": "2026-12-28T21:56:13-05:00",
+  "n_pulls_this_window": 6,
+  "n_moved_this_window": 130,
+  "n_moved_from_initial": 0,
+  "is_initial_stamp": true,
   "force_payout": true,
   "rebuild_tickets": true,
-  "new_by_sport": {
-    "NFL": {
-      "new_rows": 40,
-      "new_prop_types": []
-    },
-    "NBA": {
-      "new_rows": 115,
-      "new_prop_types": [
-        "3-PT Made",
-        "Blks+Stls",
-        "Blocked Shots",
-        "Double-Double",
-        "Points",
-        "Pts+Asts",
-        "Pts+Rebs",
-        "Pts+Rebs+Asts",
-        "Rebounds",
-        "Rebs+Asts",
-        "Steals"
-      ]
-    },
-    "NHL": {
-      "new_rows": 964,
-      "new_prop_types": [
-        "Assists",
-        "Goals",
-        "Points",
-        "Shots On Goal"
-      ]
-    },
-    "NFL1Q": {
-      "new_rows": 41,
-      "new_prop_types": []
-    },
-    "NFL1H": {
-      "new_rows": 70,
-      "new_prop_types": [
-        "receptions"
-      ]
-    },
-    "NHL1P": {
-      "new_rows": 326,
-      "new_prop_types": [
-        "Goals",
-        "Points",
-        "Shots On Goal"
-      ]
-    },
-    "NBA1Q": {
-      "new_rows": 52,
-      "new_prop_types": [
-        "Points",
-        "Rebounds"
-      ]
-    },
-    "SOCCER": {
-      "new_rows": 2,
-      "new_prop_types": []
-    },
-    "NFLP": {
-      "new_rows": 40,
-      "new_prop_types": []
-    }
-  },
-  "sport_rebuild_triggered": [
-    "NBA",
-    "NBA1Q",
-    "NFL",
-    "NFL1H",
-    "NFL1Q",
-    "NFLP",
-    "NHL",
-    "NHL1P"
-  ],
+  "new_by_sport": {},
+  "sport_rebuild_triggered": [],
   "sport_rebuild_enabled": [
     "TENNIS"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-12-27T21:23:51-05:00",
-  "initial_fetched_at": "2026-12-21T09:10:37-05:00"
+  "latest_fetched_at": "2026-12-28T21:22:59-05:00",
+  "initial_fetched_at": "2026-12-27T21:23:51-05:00"
 }
