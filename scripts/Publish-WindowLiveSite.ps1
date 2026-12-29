@@ -52,4 +52,21 @@ if ($publishExit -ne 0) {
     exit $publishExit
 }
 Write-Host "[PUBLISH $label] Live site updated" -ForegroundColor Green
+
+# Next date's NBA board for the Props Board Tomorrow section. Runs after the main
+# publish so today's board is never delayed, and only republishes when it changed.
+$nextDay = Join-Path $Root "scripts\build_nba_next_day.ps1"
+if (Test-Path -LiteralPath $nextDay) {
+    & pwsh -NoProfile -File $nextDay -Date $Date -RepoRoot $Root
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[PUBLISH $label] WARN: next-day NBA board failed (exit $LASTEXITCODE); Tomorrow section unchanged" -ForegroundColor Yellow
+    }
+    elseif (git -C $Root status --porcelain -- "ui_runner/templates/slate_next_day.json") {
+        Write-Host "[PUBLISH $label] Publishing next-day NBA board..." -ForegroundColor Cyan
+        & pwsh -NoProfile -File $publish -RepoRoot $Root -CommitMessage "chore: next-day NBA board after $Date $label"
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "[PUBLISH $label] WARN: next-day NBA publish failed (exit $LASTEXITCODE)" -ForegroundColor Yellow
+        }
+    }
+}
 exit 0

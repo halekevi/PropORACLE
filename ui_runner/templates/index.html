@@ -2177,6 +2177,10 @@ body > nav.snav.glass-card {
         #props-board table.pb-table tr.pb-max-gate > td.pb-player{background:rgba(18,28,24,.98);}
         #props-board table.pb-table tr.pb-max-gate > td:first-child{box-shadow:inset 3px 0 0 var(--green);}
         #props-board table.pb-table tr.pb-flag-multi td.pb-player::after{content:" · multi";opacity:.55;font-size:9px;}
+        #props-board .pb-nextday{margin-top:22px;padding-top:14px;border-top:1px solid rgba(240,165,0,.25);}
+        #props-board .pb-nextday-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+        #props-board .pb-nextday-title{margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f0a500;}
+        #props-board .pb-nextday-empty{padding:14px 10px;color:rgba(255,255,255,.55);font-size:12px;}
         #props-board .pb-na{opacity:.45;font-style:italic;}
         #props-board .pb-player-link{
           -webkit-appearance:none;appearance:none;background:none;border:0;padding:0;margin:0;
@@ -2362,6 +2366,19 @@ body > nav.snav.glass-card {
         </table>
       </div>
       <div class="pb-pager" id="pb-pager"></div>
+      <section class="pb-nextday" id="pb-nextday" hidden aria-labelledby="pb-nextday-title">
+        <div class="pb-nextday-head">
+          <h3 class="pb-nextday-title" id="pb-nextday-title">Tomorrow</h3>
+          <span class="pb-meta" id="pb-nextday-count"></span>
+        </div>
+        <div class="pb-table-wrap">
+          <table class="pb-table pb-rich" id="pb-nextday-table">
+            <thead></thead>
+            <tbody id="pb-nextday-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pb-pager" id="pb-nextday-pager"></div>
+      </section>
     </div>
 
   </div><!-- /slate-panel-wrap -->

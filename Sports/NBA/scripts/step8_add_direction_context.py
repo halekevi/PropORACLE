@@ -83,7 +83,10 @@ def _copy_dated_step8_nba(output_xlsx_path: str, slate_date: str) -> None:
     """Copy clean XLSX to outputs/<slate>/step8_*_direction_clean_<slate>.xlsx.
 
     slate_date must be YYYY-MM-DD (pipeline -Date). Falls back to today only when empty.
+    Skipped when PROPORACLE_NO_DATED_COPY=1 (next-day side build).
     """
+    if os.environ.get("PROPORACLE_NO_DATED_COPY") == "1":
+        return
     src = Path(output_xlsx_path)
     if not src.is_file():
         return

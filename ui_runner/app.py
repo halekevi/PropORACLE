@@ -690,10 +690,12 @@ if not os.environ.get("DISABLE_AUTO_GITHUB_JSON", "").strip() and _running_on_ra
     _NBA_MAX_GATES_JSON_URL = f"{_base}/nba_max_gates_latest.json"
     _SPORTS_MAX_GATES_JSON_URL = f"{_base}/max_gates_latest.json"
     _GAME_LINES_JSON_URL = f"{_base}/game_lines_latest.json"
+    _SLATE_NEXT_DAY_JSON_URL = f"{_base}/slate_next_day.json"
 else:
     _NBA_MAX_GATES_JSON_URL = ""
     _SPORTS_MAX_GATES_JSON_URL = ""
     _GAME_LINES_JSON_URL = ""
+    _SLATE_NEXT_DAY_JSON_URL = ""
 
 _GRADES_HTML_RAW_BASE = ""
 if not os.environ.get("DISABLE_AUTO_GITHUB_JSON", "").strip() and _running_on_railway():
@@ -716,6 +718,8 @@ if _SPORTS_MAX_GATES_JSON_URL:
     _DATA_FILE_URL_MAP["max_gates_latest.json"] = _SPORTS_MAX_GATES_JSON_URL
 if _GAME_LINES_JSON_URL:
     _DATA_FILE_URL_MAP["game_lines_latest.json"] = _GAME_LINES_JSON_URL
+if _SLATE_NEXT_DAY_JSON_URL:
+    _DATA_FILE_URL_MAP["slate_next_day.json"] = _SLATE_NEXT_DAY_JSON_URL
 if _GRADES_HTML_RAW_BASE:
     _DATA_FILE_URL_MAP["grades_report_dates.json"] = (
         f"{_GRADES_HTML_RAW_BASE}/grades_report_dates.json"
@@ -1462,6 +1466,32 @@ def _selected_slate_sport_payload() -> dict:
     if sl:
         return _apply_disabled_sports(sl)
     raise ValueError("no slate json available")
+
+
+def _next_day_slate_payload() -> dict | None:
+    """Next date's board for the Props Board Tomorrow section.
+
+    None unless its date is after the live slate's date: once day-ahead flips the
+    site to that date, the same board must not show twice.
+    """
+    name = "slate_next_day.json"
+    if not _template_json_available(name):
+        return None
+    try:
+        nxt = read_json_cached(TEMPLATES_DIR / name)
+    except Exception:
+        return None
+    if not isinstance(nxt, dict) or not nxt.get("sports"):
+        return None
+    try:
+        live_date = str((_selected_slate_sport_payload() or {}).get("date") or "")[:10]
+    except ValueError:
+        live_date = ""
+    if str(nxt.get("date") or "")[:10] <= live_date:
+        return None
+    nxt = dict(nxt)
+    nxt["sports"] = {str(k).strip().lower(): v for k, v in (nxt.get("sports") or {}).items()}
+    return nxt
 
 
 # Home slate explorer table + detail modal charts (see templates/index.html).
@@ -7200,10 +7230,15 @@ def api_slate_sport_single(sport: str):
     except ValueError as e:
         return jsonify({"error": str(e), "sport": sport_key, "rows": []}), 404
 
+    next_day = str(request.args.get("day") or "").strip().lower() == "next"
+
     def _build():
-        payload = _selected_slate_sport_payload()
+        if next_day:
+            payload = _next_day_slate_payload() or {"date": None, "generated_at": None, "sports": {}}
+        else:
+            payload = _selected_slate_sport_payload()
         sports = (payload or {}).get("sports") or {}
-        if sport_key == "combined":
+        if sport_key == "combined" and not next_day:
             slim_rows = _merged_combined_slim_rows(payload)
             _stamp_max_gates(slim_rows)
             return {
@@ -7258,7 +7293,7 @@ def api_slate_sport_single(sport: str):
             if not rr.get("sport"):
                 rr["sport"] = str(sport_key).upper()
             slim_rows.append(_slim_slate_sport_row(rr))
-        if not slim_rows and sport_key == "wnba":
+        if not slim_rows and sport_key == "wnba" and not next_day:
             slim_rows = _wnba_slate_rows_from_step8_fallback()
         slim_rows = _filter_slate_explorer_rows(slim_rows)
         _stamp_max_gates(slim_rows)
@@ -7282,7 +7317,7 @@ def api_slate_sport_single(sport: str):
 
     try:
         board_view = str(request.args.get("view") or "").strip().lower() == "board"
-        cache_key = f"slate-sport-single-v10:{sport_key}:{_explorer_json_gz_bust_token()}"
+        cache_key = f"slate-sport-single-v10:{sport_key}:{'next:' if next_day else ''}{_explorer_json_gz_bust_token()}"
         if board_view:
             q = "&".join(f"{k}={request.args.get(k)}" for k in sorted(request.args.keys()))
             cache_key = f"{cache_key}:board:{q}"

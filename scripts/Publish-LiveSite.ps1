@@ -395,6 +395,8 @@ $liveRel = @(
     "ui_runner/templates/tickets_latest.json",
     "ui_runner/runtime/slate_latest.json",
     "ui_runner/templates/slate_latest.json",
+    "ui_runner/runtime/slate_next_day.json",
+    "ui_runner/templates/slate_next_day.json",
     "ui_runner/runtime/slate_display_date.json",
     "ui_runner/templates/slate_display_date.json",
     "ui_runner/runtime/pipeline_status.json",

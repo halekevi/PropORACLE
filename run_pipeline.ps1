@@ -3039,6 +3039,7 @@ if ($NBAOnly) {
 
     $ok = $true
     $nbaStep1Solo = Join-Path $NBARunOutDir "step1_pp_props_today.csv"
+    $nbaNextDayStep1 = Join-Path $Root ("outputs\{0}\nba_next\step1_pp_props_today.csv" -f ([datetime]::ParseExact($Date, 'yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture)).AddDays(1).ToString('yyyy-MM-dd'))
     $nbaSkipFetch = Get-SoftPullSkipFetch "NBA"
     if (-not $nbaSkipFetch) {
         if ($ok) {
@@ -3046,7 +3047,7 @@ if ($NBAOnly) {
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_api.py" `
                 -OutputPath $nbaStep1Solo `
                 -PipelineDate $Date `
-                -HttpArgs @("--league_id", "7", "--no-preseason", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--replace", "--output", $nbaStep1Solo, "--date", $Date)
+                -HttpArgs @("--league_id", "7", "--no-preseason", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--replace", "--output", $nbaStep1Solo, "--date", $Date, "--next-day-output", $nbaNextDayStep1)
         }
     } else {
         Write-Host "  [NBA] Skipping step1 fetch -- using existing $nbaStep1Solo" -ForegroundColor DarkGray
@@ -3444,12 +3445,13 @@ $NBAJob = Start-Job -ScriptBlock {
     }
     $ok = $true
     $nbaStep1 = Join-Path $NBARunOutDir "step1_pp_props_today.csv"
+    $nbaNextDayStep1 = Join-Path $RepoRoot ("outputs\{0}\nba_next\step1_pp_props_today.csv" -f ([datetime]::ParseExact($Date, 'yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture)).AddDays(1).ToString('yyyy-MM-dd'))
     if (-not $SkipFetch) {
         if ($ok) {
             $cascadeOut = @(Invoke-PrizePicksStep1Cascade -AsJobOutput -SportLabel "NBA" -WorkDir $NBADir `
                 -ScriptRel ".\scripts\step1_fetch_prizepicks_api.py" `
                 -OutputPath $nbaStep1 -PipelineDate $Date `
-                -HttpArgs @("--league_id", "7", "--no-preseason", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--replace", "--output", $nbaStep1, "--date", $Date))
+                -HttpArgs @("--league_id", "7", "--no-preseason", "--game_mode", "pickem", "--per_page", "250", "--max_pages", "20", "--retries", "2", "--replace", "--output", $nbaStep1, "--date", $Date, "--next-day-output", $nbaNextDayStep1))
             Write-PrizePicksCascadeJobLines -CascadeOutput $cascadeOut
             $ok = Get-PrizePicksCascadeJobOk -CascadeOutput $cascadeOut
         }

@@ -48,7 +48,7 @@ import random
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 from zoneinfo import ZoneInfo
@@ -891,6 +891,32 @@ def collapse_append_projection_ids(df: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([kept, blank], ignore_index=True)
 
 
+def _write_next_day_board(df: pd.DataFrame, args: argparse.Namespace, cols: List[str]) -> None:
+    """Save the next game date's rows from this fetch. Never affects the main output."""
+    out = Path(str(args.next_day_output).strip())
+    try:
+        next_date = (
+            datetime.strptime(str(args.date).strip()[:10], "%Y-%m-%d") + timedelta(days=1)
+        ).strftime("%Y-%m-%d")
+        nxt, _ = apply_game_date_filter(
+            df,
+            target_date=next_date,
+            tz_name=str(args.tz).strip() or DEFAULT_TZ,
+            allow_nearest_future=False,
+            include_tomorrow=False,
+            board_date=str(getattr(args, "board_date", None) or "").strip()[:10] or eastern_today_ymd(),
+        )
+        nxt, _ = drop_allstar_props(nxt, sport="NBA")
+        for c in cols:
+            if c not in nxt.columns:
+                nxt[c] = ""
+        out.parent.mkdir(parents=True, exist_ok=True)
+        nxt.to_csv(out, index=False, encoding="utf-8-sig")
+        print(f"[NBA step1] next-day {next_date}: {len(nxt)} props -> {out}")
+    except Exception as exc:
+        print(f"  [WARN] next-day board write skipped: {exc}")
+
+
 # ── main ──────────────────────────────────────────────────────────────────────
 
 def main() -> None:
@@ -930,6 +956,12 @@ def main() -> None:
         "--board-date",
         default="",
         help="Fetch calendar YYYY-MM-DD for board_date/line_asof (default: Eastern today).",
+    )
+    ap.add_argument(
+        "--next-day-output",
+        default="",
+        help="Also write the next game date's props from this same fetch to this CSV "
+        "(Props Board Tomorrow section). Empty file when none are posted.",
     )
     ap.add_argument(
         "--merge-existing",
@@ -1197,6 +1229,9 @@ def main() -> None:
         print(f"[INFO] NBA step1 filtered_game_dates={board_dates}")
     if fallback_date:
         print(f"[WARNING] NBA step1 allow-nearest-future: skipping date filter")
+
+    if str(getattr(args, "next_day_output", "") or "").strip():
+        _write_next_day_board(df, args, EMPTY_COLS)
 
     df = filtered_df
     df, n_allstar = drop_allstar_props(df, sport="NBA")

@@ -1,31 +1,53 @@
 # Rebuild NBA full-game step2→step8 for a slate date (step1 must already exist).
+# -NextDay: build a board for the Props Board Tomorrow section entirely inside -OutDir.
+# It never writes Sports/NBA legacy files, the dated root step8, or the shared
+# step6b/6c caches, so the day-ahead run for that date starts clean.
 param(
     [Parameter(Mandatory = $true)][string]$Date,
-    [string]$Step1 = ""
+    [string]$Step1 = "",
+    [string]$OutDir = "",
+    [switch]$NextDay
 )
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $NBADir = Join-Path $Root "Sports\NBA"
-$OutDated = Join-Path $Root "outputs\$Date\nba"
+$OutDated = if ($OutDir) { $OutDir } else { Join-Path $Root "outputs\$Date\nba" }
+if ($NextDay -and -not $OutDir) {
+    throw "-NextDay needs -OutDir"
+}
+if ($NextDay) {
+    # Step helpers otherwise copy into outputs\<date>\, clobbering live-slate files.
+    $env:PROPORACLE_NO_DATED_COPY = "1"
+}
 if (-not $Step1) {
     $Step1 = Join-Path $OutDated "step1_pp_props_today.csv"
 }
 $mainCp = Join-Path (Split-Path $Root -Parent) "PropORACLE_main_cp\outputs\$Date\nba\step1_pp_props_today.csv"
-if (-not (Test-Path -LiteralPath $Step1) -and (Test-Path -LiteralPath $mainCp)) {
+if (-not $NextDay -and -not (Test-Path -LiteralPath $Step1) -and (Test-Path -LiteralPath $mainCp)) {
     $Step1 = $mainCp
 }
 if (-not (Test-Path -LiteralPath $Step1)) {
     throw "Missing step1: $Step1"
 }
 New-Item -ItemType Directory -Force -Path $OutDated | Out-Null
-New-Item -ItemType Directory -Force -Path (Join-Path $NBADir "data\outputs") | Out-Null
-New-Item -ItemType Directory -Force -Path (Join-Path $NBADir "data\inputs") | Out-Null
-
-$legacyIn = Join-Path $NBADir "data\inputs\step1_pp_props_today.csv"
-Copy-Item -LiteralPath $Step1 -Destination $legacyIn -Force
-$datedStep1 = Join-Path $OutDated "step1_pp_props_today.csv"
-if ([IO.Path]::GetFullPath($Step1) -ne [IO.Path]::GetFullPath($datedStep1)) {
-    Copy-Item -LiteralPath $Step1 -Destination $datedStep1 -Force
+if ($NextDay) {
+    $legacyIn = $Step1
+}
+else {
+    New-Item -ItemType Directory -Force -Path (Join-Path $NBADir "data\outputs") | Out-Null
+    New-Item -ItemType Directory -Force -Path (Join-Path $NBADir "data\inputs") | Out-Null
+    $legacyIn = Join-Path $NBADir "data\inputs\step1_pp_props_today.csv"
+    Copy-Item -LiteralPath $Step1 -Destination $legacyIn -Force
+    $datedStep1 = Join-Path $OutDated "step1_pp_props_today.csv"
+    if ([IO.Path]::GetFullPath($Step1) -ne [IO.Path]::GetFullPath($datedStep1)) {
+        Copy-Item -LiteralPath $Step1 -Destination $datedStep1 -Force
+    }
+}
+$ctxArgs = @()
+$schedArgs = @()
+if ($NextDay) {
+    $ctxArgs = @("--date", $Date, "--cache", (Join-Path $OutDated "game_context_cache_$Date.csv"))
+    $schedArgs = @("--date", $Date, "--cache", (Join-Path $OutDated "schedule_cache_$Date.csv"))
 }
 
 function Run-Step {
@@ -76,8 +98,8 @@ Run-Step "step6" ".\scripts\step6_team_role_context.py" @("--input", $s5, "--out
 # Optional enrichments — continue if a helper is missing
 foreach ($pair in @(
     @("step6a", ".\scripts\step6a_attach_opponent_stats_NBA.py", @("--input", $s6, "--output", $s6a)),
-    @("step6b", ".\scripts\step6b_attach_game_context.py", @("--input", $s6a, "--output", $s6b)),
-    @("step6c", ".\scripts\step6c_schedule_flags.py", @("--input", $s6b, "--output", $s6c)),
+    @("step6b", ".\scripts\step6b_attach_game_context.py", (@("--input", $s6a, "--output", $s6b) + $ctxArgs)),
+    @("step6c", ".\scripts\step6c_schedule_flags.py", (@("--input", $s6b, "--output", $s6c) + $schedArgs)),
     @("step6d", ".\scripts\step6d_attach_h2h_matchups.py", @("--input", $s6c, "--output", $s6d))
 )) {
     $label = $pair[0]; $script = $pair[1]; $a = $pair[2]
@@ -116,6 +138,10 @@ try {
     )
 } catch {
     Write-Host "  WARN step8b tracking failed; step8 csv left without trk_* columns" -ForegroundColor Yellow
+}
+if ($NextDay) {
+    Write-Host "OK NBA next-day step8 -> $s8xlsx" -ForegroundColor Green
+    exit 0
 }
 
 # Mirror into Sports/NBA/data/outputs and main_cp (skip locked Excel targets)

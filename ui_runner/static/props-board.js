@@ -22,7 +22,10 @@
     facets: null,
     periodPending: false,
     loadError: null,
+    nextDay: { date: "", rows: [], total: 0, page: 1, pages: 1, qkey: "" },
   };
+  // Sports whose next date's board (slate_next_day.json) shows as a Tomorrow section.
+  const NEXT_DAY_SPORTS = new Set(["nba"]);
 
   const SORT_LABELS = {
     side: "Side",
@@ -164,7 +167,7 @@
   }
 
   function rowKey(r) {
-    return [
+    const key = [
       String(r.player || "").trim().toLowerCase(),
       String(r.prop || r.prop_type || "").trim().toLowerCase(),
       String(r.line ?? ""),
@@ -172,6 +175,7 @@
       pickTypeOf(r),
       String(r.sport || state.sport || "").toLowerCase(),
     ].join("|");
+    return r.pb_day ? key + "|" + r.pb_day : key;
   }
 
   function hitsFrac(r, window) {
@@ -498,6 +502,7 @@
       rows = sports[sport] || [];
     }
     return {
+      date: payload.date || "",
       rows: Array.isArray(rows) ? rows : [],
       total: Number(payload.total),
       page: Number(payload.page),
@@ -561,6 +566,28 @@
     state.facets = pageInfo.facets || state.facets;
     state.periodPending = !!pageInfo.periodPending;
     state.loadError = loadError ? String(loadError.message || loadError) : null;
+    await loadNextDay();
+  }
+
+  async function loadNextDay() {
+    const nd = state.nextDay;
+    if (!NEXT_DAY_SPORTS.has(state.sport)) {
+      Object.assign(nd, { date: "", rows: [], total: 0, page: 1, pages: 1, qkey: "" });
+      return;
+    }
+    const qkey = state.sport + "|" + boardQuery({ page: "1" });
+    if (qkey !== nd.qkey) nd.page = 1;
+    nd.qkey = qkey;
+    try {
+      const p = await fetchSportRows(state.sport, { day: "next", page: String(nd.page || 1) });
+      nd.date = p.date || "";
+      nd.rows = (p.rows || []).map((r) => ({ ...r, sport: r.sport || state.sport, pb_day: "next" }));
+      nd.total = Number.isFinite(p.total) ? p.total : nd.rows.length;
+      nd.pages = Number.isFinite(p.pages) && p.pages > 0 ? p.pages : 1;
+      nd.page = Number.isFinite(p.page) && p.page > 0 ? p.page : nd.page;
+    } catch (_e) {
+      Object.assign(nd, { date: "", rows: [], total: 0, pages: 1 });
+    }
   }
 
   function filtered() {
@@ -861,10 +888,26 @@
     }
     syncSideButtons();
     updateSortHeaders();
-    const maxGap = rows.length ? Math.max(0, ...rows.map((r) => gapOf(r) || 0)) : 0;
+    const rowCtx = { flagThin, flagMulti, multi, maxGap: maxGapOf(rows) };
     try {
-    tbody.innerHTML = rows
-      .map((r) => {
+      tbody.innerHTML = rows.map((r) => rowHtml(r, rowCtx)).join("");
+    } catch (err) {
+      console.warn("Props Board render failed", err);
+      tbody.innerHTML = "";
+      if (countEl) countEl.textContent = "Props Board render failed — hard-refresh the page";
+      return;
+    }
+    bindRowChecks(tbody, rows);
+    updateActionBar(rows);
+    renderNextDay(rowCtx, rows);
+  }
+
+  function maxGapOf(rows) {
+    return rows.length ? Math.max(0, ...rows.map((r) => gapOf(r) || 0)) : 0;
+  }
+
+  function rowHtml(r, ctx) {
+    const { flagThin, flagMulti, multi, maxGap } = ctx;
         const key = rowKey(r);
         const gp = gamesPlayed(r);
         const thin = thinCurrent(r) || (flagThin && gp != null && gp < 15);
@@ -929,15 +972,9 @@
         <td class="pb-rich-col">${defTierHtml(r)}</td>
         <td class="pb-num pb-col-gp">${gp != null ? Math.round(gp) : cell(NA, true)}</td>
       </tr>`;
-      })
-      .join("");
-    } catch (err) {
-      console.warn("Props Board render failed", err);
-      tbody.innerHTML = "";
-      if (countEl) countEl.textContent = "Props Board render failed — hard-refresh the page";
-      return;
-    }
+  }
 
+  function bindRowChecks(tbody, masterRows) {
     tbody.querySelectorAll(".pb-row-check").forEach((box) => {
       box.addEventListener("change", () => {
         const k = box.getAttribute("data-key") || "";
@@ -951,10 +988,67 @@
         }
         const tr = box.closest("tr");
         if (tr) tr.classList.toggle("pb-selected", box.checked);
-        updateActionBar(rows);
+        updateActionBar(masterRows);
       });
     });
-    updateActionBar(rows);
+  }
+
+  function nextDayTitle(ymd) {
+    const d = new Date(String(ymd || "").slice(0, 10) + "T12:00:00");
+    if (Number.isNaN(d.getTime())) return "Tomorrow";
+    return "Tomorrow · " + d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+  }
+
+  function ensureNextDayHead(host) {
+    const thead = host.querySelector("thead");
+    const src = document.querySelector("#pb-table thead tr");
+    if (!thead || !src || thead.children.length) return;
+    const tr = src.cloneNode(true);
+    const master = tr.querySelector("#pb-check-all");
+    if (master) master.remove();
+    tr.querySelectorAll("th[data-sort]").forEach(bindSortHeader);
+    thead.appendChild(tr);
+  }
+
+  function renderNextDay(ctx, masterRows) {
+    const host = document.getElementById("pb-nextday");
+    const tbody = document.getElementById("pb-nextday-tbody");
+    if (!host || !tbody) return;
+    const nd = state.nextDay;
+    if (!NEXT_DAY_SPORTS.has(state.sport) || !nd.date) {
+      host.hidden = true;
+      tbody.innerHTML = "";
+      return;
+    }
+    host.hidden = false;
+    ensureNextDayHead(host);
+    const title = document.getElementById("pb-nextday-title");
+    if (title) title.textContent = nextDayTitle(nd.date);
+    const countEl = document.getElementById("pb-nextday-count");
+    if (countEl) countEl.textContent = `${nd.total || nd.rows.length} rows · page ${nd.page}/${nd.pages} · ${state.sport.toUpperCase()}`;
+    for (const r of nd.rows) state.rowByKey[rowKey(r)] = r;
+    const cols = document.querySelectorAll("#pb-table thead th").length || 1;
+    tbody.innerHTML = nd.rows.length
+      ? nd.rows.map((r) => rowHtml(r, { ...ctx, maxGap: maxGapOf(nd.rows), multi: new Set() })).join("")
+      : `<tr><td colspan="${cols}" class="pb-nextday-empty">No tomorrow props match these filters.</td></tr>`;
+    bindRowChecks(tbody, masterRows);
+    updateSortHeaders();
+    const pager = document.getElementById("pb-nextday-pager");
+    if (!pager) return;
+    pager.innerHTML =
+      `<button type="button" class="hero-btn hero-btn-ghost" data-nd-step="-1" ${nd.page <= 1 ? "disabled" : ""}>Previous</button>` +
+      `<span class="pb-meta">Page ${nd.page} of ${nd.pages}</span>` +
+      `<button type="button" class="hero-btn hero-btn-ghost" data-nd-step="1" ${nd.page >= nd.pages ? "disabled" : ""}>Next</button>`;
+    pager.querySelectorAll("[data-nd-step]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const step = Number(btn.getAttribute("data-nd-step")) || 0;
+        const target = nd.page + step;
+        if (target < 1 || target > nd.pages) return;
+        nd.page = target;
+        await loadNextDay();
+        render();
+      });
+    });
   }
 
   async function openMatchupFromRow(payload) {
@@ -1059,23 +1153,25 @@
     URL.revokeObjectURL(a.href);
   }
 
-  function bindSortHeaders() {
-    document.querySelectorAll("#props-board th[data-sort]").forEach((th) => {
-      th.addEventListener("click", () => {
-        const key = th.getAttribute("data-sort");
-        if (!key) return;
-        if (state.sortKey === key) {
-          state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
-        } else {
-          state.sortKey = key;
-          // Text / rate columns default largest-first; names A→Z.
-          const textKeys = new Set(["side", "player", "team", "prop"]);
-          state.sortDir = textKeys.has(key) ? "asc" : "desc";
-        }
-        state.page = 1;
-        reloadBoard();
-      });
+  function bindSortHeader(th) {
+    th.addEventListener("click", () => {
+      const key = th.getAttribute("data-sort");
+      if (!key) return;
+      if (state.sortKey === key) {
+        state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+      } else {
+        state.sortKey = key;
+        // Text / rate columns default largest-first; names A→Z.
+        const textKeys = new Set(["side", "player", "team", "prop"]);
+        state.sortDir = textKeys.has(key) ? "asc" : "desc";
+      }
+      state.page = 1;
+      reloadBoard();
     });
+  }
+
+  function bindSortHeaders() {
+    document.querySelectorAll("#pb-table th[data-sort]").forEach(bindSortHeader);
   }
 
   function renderPager() {

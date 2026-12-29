@@ -8,6 +8,7 @@ is now root outputs only.
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 from pathlib import Path
@@ -63,7 +64,13 @@ def copy_pipeline_output_to_dated_dirs(
     sport_dir_name: str,
     repo_root: Path,
 ) -> None:
-    """After writing ``output_path``, copy the file into {repo_root}/outputs/{date}/{basename}."""
+    """After writing ``output_path``, copy the file into {repo_root}/outputs/{date}/{basename}.
+
+    Skipped when PROPORACLE_NO_DATED_COPY=1 (next-day side builds must not overwrite
+    the live slate's dated files).
+    """
+    if os.environ.get("PROPORACLE_NO_DATED_COPY") == "1":
+        return
     src = Path(output_path).resolve()
     if not src.is_file():
         return
