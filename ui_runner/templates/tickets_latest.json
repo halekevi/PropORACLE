@@ -120,7 +120,7 @@
             "p_all_win": 0.535,
             "p_miss_1": 0.0,
             "ev": 0.068,
-            "recommendation": "HOLD",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 20.0,
             "entry_20_to_win_guarantee": 40.0,
             "audit_all_hit_x": 2.0,
@@ -131,7 +131,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "SKIP"
         }
       ],
       "board_date": "2026-12-28",
@@ -1033,25 +1034,29 @@
           "cold_legs": 0,
           "payout": {
             "ticket_type": "power",
-            "payout": 1.6,
-            "min_guarantee": 1.6,
-            "min_payout_x": 1.6,
+            "payout": 1.5,
+            "min_guarantee": 1.5,
+            "min_payout_x": 1.5,
             "min_guarantee_adjustment": 0.2667,
             "payout_adjustment": 1.0,
             "p_all_win": 0.7671,
             "p_miss_1": 0.2161,
-            "ev": 0.2274,
+            "ev": 0.1506,
             "recommendation": "STRONG",
-            "entry_10_to_win_guarantee": 16.0,
-            "entry_20_to_win_guarantee": 32.0,
-            "sweep_payout": 1.6,
-            "sweep_payout_x": 1.6,
+            "entry_10_to_win_guarantee": 15.0,
+            "entry_20_to_win_guarantee": 30.0,
+            "sweep_payout": 1.5,
+            "sweep_payout_x": 1.5,
             "audit_all_hit_x": 6.0,
-            "entry_10_to_win_sweep": 16.0,
+            "entry_10_to_win_sweep": 15.0,
             "payout_confidence_score": 1.2274,
-            "payout_source": "pending_live",
-            "ev_formula": "EV = P(all)*1.60 - 1.0",
-            "model_min_payout_x": 1.6
+            "payout_source": "live_cdp",
+            "ev_formula": "EV = P(all)*1.50 - 1.0",
+            "model_min_payout_x": 1.6,
+            "power_min_x": 1.5,
+            "display_min_x": 1.5,
+            "power_first_x": 6.0,
+            "captured_at": "2026-12-28T15:35:19-05:00"
           },
           "p_win": 0.373248,
           "expected_wins_per_100": 37.3,
@@ -1059,7 +1064,8 @@
           "run_id": "20261228_065010_315062",
           "first_seen_run_id": "20261228_065010_315062",
           "run_archived_at": "2026-12-28T06:50:10.318445+00:00",
-          "playable": true
+          "playable": true,
+          "display_min_x": 1.5
         },
         {
           "web_group_name": "STRONG 3-Leg",
@@ -1512,9 +1518,13 @@
             "audit_all_hit_x": 6.0,
             "entry_10_to_win_sweep": 16.0,
             "payout_confidence_score": 1.2038,
-            "payout_source": "pending_live",
+            "payout_source": "live_cdp",
             "ev_formula": "EV = P(all)*1.60 - 1.0",
-            "model_min_payout_x": 1.6
+            "model_min_payout_x": 1.6,
+            "power_min_x": 1.6,
+            "display_min_x": 1.6,
+            "power_first_x": 6.0,
+            "captured_at": "2026-12-28T15:16:06-05:00"
           },
           "p_win": 0.373248,
           "expected_wins_per_100": 37.3,
@@ -1522,7 +1532,8 @@
           "run_id": "20261228_065010_315062",
           "first_seen_run_id": "20261228_065010_315062",
           "run_archived_at": "2026-12-28T06:50:10.318445+00:00",
-          "playable": true
+          "playable": true,
+          "display_min_x": 1.6
         },
         {
           "web_group_name": "STRONG 3-Leg",
@@ -1963,7 +1974,7 @@
             "payout_adjustment": 1.0,
             "p_all_win": 0.8122,
             "p_miss_1": 0.1758,
-            "ev": 0.2996,
+            "ev": 0.2995,
             "recommendation": "STRONG",
             "entry_10_to_win_guarantee": 16.0,
             "entry_20_to_win_guarantee": 32.0,
@@ -1972,9 +1983,13 @@
             "audit_all_hit_x": 6.0,
             "entry_10_to_win_sweep": 16.0,
             "payout_confidence_score": 1.2995,
-            "payout_source": "pending_live",
+            "payout_source": "live_cdp",
             "ev_formula": "EV = P(all)*1.60 - 1.0",
-            "model_min_payout_x": 1.6
+            "model_min_payout_x": 1.6,
+            "power_min_x": 1.6,
+            "display_min_x": 1.6,
+            "power_first_x": 6.0,
+            "captured_at": "2026-12-28T15:17:47-05:00"
           },
           "p_win": 0.373248,
           "expected_wins_per_100": 37.3,
@@ -1982,7 +1997,8 @@
           "run_id": "20261228_065010_315062",
           "first_seen_run_id": "20261228_065010_315062",
           "run_archived_at": "2026-12-28T06:50:10.318445+00:00",
-          "playable": true
+          "playable": true,
+          "display_min_x": 1.6
         },
         {
           "web_group_name": "STRONG 3-Leg",
@@ -2419,25 +2435,29 @@
           "cold_legs": 0,
           "payout": {
             "ticket_type": "power",
-            "payout": 1.6,
-            "min_guarantee": 1.6,
-            "min_payout_x": 1.6,
+            "payout": 1.7,
+            "min_guarantee": 1.7,
+            "min_payout_x": 1.7,
             "min_guarantee_adjustment": 0.2667,
             "payout_adjustment": 1.0,
             "p_all_win": 0.7054,
             "p_miss_1": 0.2794,
-            "ev": 0.1286,
+            "ev": 0.1992,
             "recommendation": "STRONG",
-            "entry_10_to_win_guarantee": 16.0,
-            "entry_20_to_win_guarantee": 32.0,
-            "sweep_payout": 1.6,
-            "sweep_payout_x": 1.6,
+            "entry_10_to_win_guarantee": 17.0,
+            "entry_20_to_win_guarantee": 34.0,
+            "sweep_payout": 1.7,
+            "sweep_payout_x": 1.7,
             "audit_all_hit_x": 6.0,
-            "entry_10_to_win_sweep": 16.0,
+            "entry_10_to_win_sweep": 17.0,
             "payout_confidence_score": 1.1286,
-            "payout_source": "pending_live",
-            "ev_formula": "EV = P(all)*1.60 - 1.0",
-            "model_min_payout_x": 1.6
+            "payout_source": "live_cdp",
+            "ev_formula": "EV = P(all)*1.70 - 1.0",
+            "model_min_payout_x": 1.6,
+            "power_min_x": 1.7,
+            "display_min_x": 1.7,
+            "power_first_x": 6.0,
+            "captured_at": "2026-12-28T15:19:23-05:00"
           },
           "p_win": 0.373248,
           "expected_wins_per_100": 37.3,
@@ -2445,7 +2465,8 @@
           "run_id": "20261228_065010_315062",
           "first_seen_run_id": "20261228_065010_315062",
           "run_archived_at": "2026-12-28T06:50:10.318445+00:00",
-          "playable": true
+          "playable": true,
+          "display_min_x": 1.7
         },
         {
           "web_group_name": "STRONG 3-Leg",
@@ -4172,7 +4193,7 @@
             "p_all_win": 0.675,
             "p_miss_1": 0.3,
             "ev": 0.0125,
-            "recommendation": "MARGINAL",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 15.0,
             "entry_20_to_win_guarantee": 30.0,
             "sweep_payout": 1.5,
@@ -4190,7 +4211,7 @@
           },
           "p_win": 0.5184,
           "expected_wins_per_100": 51.8,
-          "empirical_recommendation": "MARGINAL",
+          "empirical_recommendation": "SKIP",
           "run_id": "20261228_065010_315062",
           "first_seen_run_id": "20261228_065010_315062",
           "run_archived_at": "2026-12-28T06:50:10.318445+00:00",
@@ -5303,7 +5324,7 @@
             "p_all_win": 0.855,
             "p_miss_1": 0.14,
             "ev": 0.6069,
-            "recommendation": "SKIP",
+            "recommendation": "STRONG",
             "entry_10_to_win_guarantee": 18.79,
             "entry_20_to_win_guarantee": 37.59,
             "sweep_payout": 1.8794,
@@ -5319,7 +5340,7 @@
           "expected_wins_per_100": 51.8,
           "win_rate_score": 0.276463,
           "floor_ev": -0.723537,
-          "empirical_recommendation": "SKIP",
+          "empirical_recommendation": "STRONG",
           "run_id": "20261228_094257_982780",
           "first_seen_run_id": "20261228_094257_982780",
           "run_archived_at": "2026-12-28T09:42:57.987437+00:00",
@@ -5339,35 +5360,20 @@
   "hot_legs": 33,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 0.6161000000000001,
-    "ok": 0.2194,
-    "marginal": -0.12545
+    "strong": 0.40481999999999985,
+    "ok": 0.22293999999999994,
+    "marginal": 0.08451999999999994
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 0.52885,
-      "ok": 0.228,
-      "marginal": 0.14017999999999997
+      "strong": 0.40481999999999985,
+      "ok": 0.22293999999999994,
+      "marginal": 0.08451999999999994
     },
     "3": {
-      "strong": 0.26358999999999977,
-      "ok": -0.12628,
-      "marginal": -0.2818
-    },
-    "4": {
-      "strong": 0.791625,
-      "ok": 0.5306,
-      "marginal": 0.1855349999999999
-    },
-    "5": {
-      "strong": 0.6161000000000001,
-      "ok": 0.2194,
-      "marginal": -0.12545
-    },
-    "6": {
-      "strong": 0.6161000000000001,
-      "ok": 0.2194,
-      "marginal": -0.12545
+      "strong": 0.34336,
+      "ok": 0.28036,
+      "marginal": 0.18947999999999998
     }
   },
   "tier_ev_percentiles": {
@@ -5390,10 +5396,10 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 45,
+    "legs_checked": 29,
     "failed_goblin": 0,
-    "failed_tier": 2,
-    "failed_streak": 2
+    "failed_tier": 1,
+    "failed_streak": 1
   },
   "main_min_p_win_floor": 0.33,
   "main_max_slips": 15,
