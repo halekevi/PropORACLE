@@ -36,6 +36,7 @@ if str(_PROPORACLE_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROPORACLE_ROOT))
 
 from scripts.db_utils import log_pipeline_health
+from utils.cfb_opponent import single_opponent
 from utils.fantasy_prop_filter import drop_fantasy_props
 
 PROP_NORM_MAP = {
@@ -172,6 +173,18 @@ def main():
     # team_abbr / opp_team_abbr
     df["team_abbr"]     = df.get("pp_team",     pd.Series([""] * len(df))).astype(str).apply(norm_team)
     df["opp_team_abbr"] = df.get("pp_opp_team", pd.Series([""] * len(df))).astype(str).apply(norm_team)
+    # Step1 files fetched before the combo-label fix can still carry "MIA/UTAH" as an opponent.
+    combo_opp = df["opp_team_abbr"].str.contains("/", regex=False)
+    spans_game = df["team_abbr"].str.contains("/", regex=False)
+    if "pp_game_id" in df.columns and bool((combo_opp | spans_game).any()):
+        game_teams = df.groupby("pp_game_id")["team_abbr"].agg(set).to_dict()
+        fix = combo_opp | spans_game
+        df.loc[fix, "opp_team_abbr"] = [
+            single_opponent(t, game_teams.get(g, set()))
+            for t, g in zip(df.loc[fix, "team_abbr"], df.loc[fix, "pp_game_id"])
+        ]
+        df.loc[fix, "pp_opp_team"] = df.loc[fix, "opp_team_abbr"]
+        print(f"  opponent set from the game's teams: {int(fix.sum())} combo-label rows")
 
     # prop_norm — prefer stat_type, fallback to prop_type
     stat_col = "stat_type" if "stat_type" in df.columns else ("prop_type" if "prop_type" in df.columns else "")
