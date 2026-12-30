@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T05:59:10-05:00",
+  "generated_at": "2026-12-30T06:14:28-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-12-29T13:27:14-05:00",
@@ -175,6 +175,12 @@
       "window": "5AM",
       "n_props": 62,
       "n_moved": 0
+    },
+    {
+      "fetched_at": "2026-12-30T06:14:27-05:00",
+      "window": "06:14",
+      "n_props": 4468,
+      "n_moved": 226
     }
   ],
   "payout_scrapes": [],
