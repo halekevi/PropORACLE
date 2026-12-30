@@ -65,3 +65,19 @@ def test_final_file_keeps_last_ten_games(tmp_path, monkeypatch):
     got = pd.read_excel(out).iloc[0]
     assert [got[f"G{i}"] for i in range(1, 11)] == games
     assert got["Opp"] == "UTAH"
+
+
+def test_cfb_scores_do_not_use_the_basketball_model():
+    from utils.group_rank_tier import assign_tier_column
+
+    step6 = _load("step6_rank_props_cfb")
+    n = 40
+    out = pd.DataFrame({
+        "pick_type": ["Standard"] * n, "bet_direction": ["OVER", "UNDER"] * (n // 2),
+        "line": [20.5] * n, "standard_line": [20.5] * n, "prop_type": ["Rush Yards"] * n,
+        "rank_score": [i / n for i in range(n)],
+    })
+    out["ml_prob"], out["ml_edge"], out["final_score"] = step6._no_football_model(out, out["rank_score"])
+    assert out["ml_prob"].isna().all() and out["final_score"].equals(out["rank_score"])
+    tiers = assign_tier_column(out, sport="cfb")
+    assert set(tiers) == {"A", "B", "C", "D"} and tiers.iloc[-1] == "A" and tiers.iloc[0] == "D"

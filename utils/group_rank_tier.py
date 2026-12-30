@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 # Saturated / unusable ml_prob — do not drive A–D from the model until recalibrated.
-ML_PROB_TIER_DISABLED_SPORTS = frozenset({"soccer", "soc", "nhl"})
+ML_PROB_TIER_DISABLED_SPORTS = frozenset({"soccer", "soc", "nhl", "cfb", "cfb1h"})
 
 # Default A/B/C thresholds on ml_prob (sports without overrides).
 DEFAULT_ML_PROB_CUTS: tuple[float, float, float] = (0.71, 0.65, 0.58)

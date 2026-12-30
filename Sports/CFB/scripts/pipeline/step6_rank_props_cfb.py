@@ -10,7 +10,7 @@ Ranks CFB props using the same signal set as NBA step7:
   - Prop-type weight  (same table as NBA)
   - Bayesian prop hit-rate prior  (same table as NBA)
   - Reliability multiplier  (consistent with NBA)
-  - Tier A–D via shared assign_tier_column (play-side ml_prob for Standard)
+  - Tier A–D via shared assign_tier_column (rank_score for Standard; CFB has no model)
 
 Input : step5b_with_stats_cfb.csv
 Output: step6_ranked_cfb.xlsx + optional CSV
@@ -26,7 +26,6 @@ from typing import Dict, Optional
 from datetime import datetime
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
 
@@ -40,7 +39,6 @@ from utils.group_rank_tier import (
     report_goblin_demon_standard_line_fill,
 )
 from utils.hit_tracking_columns import attach_hit_tracking_columns, resolve_sport_code
-from utils.optional_ml_context import optional_context_features
 from utils.cfb_playoff_metadata import (
     CFB_AP_TOP25_2026,
     CFB_PLAYOFF_CHAMP_EXTRA_MULT,
@@ -51,8 +49,6 @@ from utils.cfb_playoff_metadata import (
     cfb_row_in_playoff,
 )
 
-# CFB ML cap (same rationale as CBB — avoid 0.99x overconfidence).
-CFB_ML_PROB_MAX = 0.80
 
 
 try:
@@ -480,196 +476,14 @@ def _tier(score: float, eligible_scores=None) -> str:
     return "D"
 
 
-def _repo_root_ml_cbb() -> Path:
-    return Path(__file__).resolve().parents[4]
+def _no_football_model(out: pd.DataFrame, existing_score: pd.Series) -> tuple[pd.Series, pd.Series, pd.Series]:
+    """CFB has no win-probability model, so ml_prob stays blank and the score is the stat score.
 
-
-_sd_ml_cbb = str(_repo_root_ml_cbb() / "scripts")
-if _sd_ml_cbb not in sys.path:
-    sys.path.insert(0, _sd_ml_cbb)
-try:
-    from ml_blend_weight import load_ml_blend_weight  # noqa: E402
-
-    ML_BLEND_WEIGHT = float(load_ml_blend_weight(_repo_root_ml_cbb(), "cbb"))
-except Exception:
-    ML_BLEND_WEIGHT = 0.30
-try:
-    from ml_play_side_edge import play_side_edge  # noqa: E402
-except ImportError:
-    play_side_edge = None  # type: ignore[misc, assignment]
-
-
-def _ml_defense_tier_series(out: pd.DataFrame, n_teams: float) -> pd.Series:
-    """Numeric defense toughness for ML features — always from rank quartiles, not CSV tier text."""
-    col = next(
-        (c for c in ["OVERALL_DEF_RANK", "OPP_OVERALL_DEF_RANK", "opp_def_rank"] if c in out.columns),
-        None,
-    )
-    if not col:
-        return pd.Series(1, index=out.index)
-
-    def _to_ml_tier(r):
-        if pd.isna(r):
-            return 1.0
-        lbl = def_tier_from_overall_rank(float(r), int(max(float(n_teams), 1.0)))
-        return _cbb_def_tier_ml_ordinal(lbl)
-
-    return _to_num(out[col]).apply(_to_ml_tier)
-
-
-def _cbb_meta_adjust_ml_prob(
-    out: pd.DataFrame,
-    base_ml_prob: pd.Series,
-    model_key_used: str,
-    root: Path,
-) -> pd.Series:
-    mp = root / "models" / f"{model_key_used}_meta_model.pkl"
-    if not mp.is_file():
-        return base_ml_prob
-    try:
-        bundle = joblib.load(mp)
-        clf = bundle["model"]
-        uniques = list(bundle.get("prop_uniques") or [])
-        pmap = {str(p): float(i) for i, p in enumerate(uniques)}
-    except Exception:
-        return base_ml_prob
-    idx = out.index
-    _bd_ml = out.get("bet_direction", pd.Series("OVER", index=idx)).astype(str).str.upper().str.strip()
-    dir_num = pd.Series(np.where(_bd_ml.eq("OVER"), 1, 0), index=idx)
-    edge_raw_ml = _to_num(out.get("edge", pd.Series(np.nan, index=idx))).fillna(0.0)
-    if play_side_edge is not None:
-        edge_ml = play_side_edge(edge_raw_ml, dir_num)
-    else:
-        edge_ml = edge_raw_ml.where(~_bd_ml.eq("UNDER"), -edge_raw_ml)
-    def_s = (
-        _to_num(_ml_defense_tier_series(out, _infer_cbb_n_teams(out)))
-        .fillna(1.0)
-        .to_numpy(dtype=float)
-    )
-    prop_norm = (
-        out.get("prop_norm", out.get("prop_type", pd.Series("unknown", index=idx)))
-        .astype(str)
-        .str.lower()
-        .str.strip()
-    )
-    pcodes = prop_norm.map(lambda x: pmap.get(str(x), 0.0)).to_numpy(dtype=float)
-    Xmeta = np.column_stack(
-        [
-            base_ml_prob.to_numpy(dtype=float),
-            edge_ml.to_numpy(dtype=float),
-            def_s,
-            pcodes,
-        ]
-    )
-    try:
-        adj = clf.predict_proba(Xmeta)[:, 1]
-        return pd.Series(adj, index=idx, dtype=float).clip(0.001, 0.999)
-    except Exception:
-        return base_ml_prob
-
-
-def _apply_ml_blend(out: pd.DataFrame, existing_score: pd.Series, source_hint: str = "") -> tuple[pd.Series, pd.Series, pd.Series]:
-    root = Path(__file__).resolve().parents[4]
-    try:
-        from prop_model_runtime import skip_prop_model_inference, skip_prop_model_log
-
-        if skip_prop_model_inference():
-            skip_prop_model_log("CFB")
-            return pd.Series(np.nan, index=out.index), pd.Series(np.nan, index=out.index), existing_score.copy()
-    except Exception:
-        pass
-    source_key = str(source_hint).lower()
-    model_keys = ["cbb"]
-    if "wcbb" in source_key:
-        model_keys = ["wcbb", "cbb"]
-
-    model_path = None
-    feat_path = None
-    model_key_used = "cbb"
-    for mk in model_keys:
-        mp = root / "models" / f"prop_model_{mk}.pkl"
-        fp = root / "models" / f"prop_model_{mk}_features.json"
-        if mp.exists() and fp.exists():
-            model_path = mp
-            feat_path = fp
-            model_key_used = mk
-            break
-
-    if model_path is None or feat_path is None:
-        print(f"⚠️  CBB/WCBB ML model missing for keys {model_keys} — skipping ML blend")
-        return pd.Series(np.nan, index=out.index), pd.Series(np.nan, index=out.index), existing_score.copy()
-
-    try:
-        model = joblib.load(model_path)
-        model_features = json.loads(feat_path.read_text(encoding="utf-8"))
-    except Exception as e:
-        print(f"⚠️  Failed loading CBB ML model: {e} — skipping ML blend")
-        return pd.Series(np.nan, index=out.index), pd.Series(np.nan, index=out.index), existing_score.copy()
-
-    calibrator = None
-    calib_path = root / "models" / f"prop_model_{model_key_used}_calibrator.pkl"
-    try:
-        if calib_path.exists():
-            calibrator = joblib.load(calib_path)
-    except Exception:
-        calibrator = None
-
-    try:
-        from ml_blend_weight import load_ml_blend_weight as _load_cbb_blend
-
-        blend_w = float(_load_cbb_blend(root, model_key_used))
-    except Exception:
-        blend_w = float(ML_BLEND_WEIGHT)
-
-    pick = out.get("pick_type", pd.Series("Standard", index=out.index)).astype(str).str.lower()
-    tier_num = pd.Series(np.where(pick.str.contains("gob"), 2, np.where(pick.str.contains("dem"), 0, 1)), index=out.index)
-    _bd_ml = out.get("bet_direction", pd.Series("OVER", index=out.index)).astype(str).str.upper().str.strip()
-    dir_num = pd.Series(np.where(_bd_ml.eq("OVER"), 1, 0), index=out.index)
-    edge_raw_ml = _to_num(out.get("edge", pd.Series(np.nan, index=out.index))).fillna(0.0)
-    if play_side_edge is not None:
-        edge_ml_cbb = play_side_edge(edge_raw_ml, dir_num)
-    else:
-        edge_ml_cbb = edge_raw_ml.where(~_bd_ml.eq("UNDER"), -edge_raw_ml)
-    prop_norm = out.get("prop_norm", out.get("prop_type", pd.Series("unknown", index=out.index))).astype(str).str.lower().str.strip()
-    prop_dummies = pd.get_dummies(prop_norm, prefix="prop", dtype=float)
-    X_base = pd.DataFrame(
-        {
-            "edge": edge_ml_cbb,
-            "hit_rate_l10": _to_num(out.get("line_hit_rate", pd.Series(np.nan, index=out.index))).fillna(0.5),
-            "defense_tier": _to_num(
-                _ml_defense_tier_series(out, _infer_cbb_n_teams(out))
-            ).fillna(1.0),
-            "tier": _to_num(tier_num).fillna(1.0),
-            "intel_shr_z": _to_num(out.get("intel_shr_z", pd.Series(np.nan, index=out.index))).fillna(0.0),
-            "direction": _to_num(dir_num).fillna(0.0),
-        },
-        index=out.index,
-    )
-    X_base = pd.concat([X_base, optional_context_features(out)], axis=1)
-    X = pd.concat([X_base, prop_dummies], axis=1).reindex(columns=model_features, fill_value=0.0)
-    try:
-        raw_prob = pd.Series(model.predict_proba(X)[:, 1], index=out.index, dtype=float)
-        if calibrator is not None:
-            try:
-                if hasattr(calibrator, "predict_proba"):
-                    cal_vals = calibrator.predict_proba(raw_prob.values.reshape(-1, 1))[:, 1]
-                else:
-                    cal_vals = calibrator.predict(raw_prob.values)
-                ml_prob = pd.Series(cal_vals, index=out.index, dtype=float).clip(0.001, 0.999)
-            except Exception:
-                ml_prob = raw_prob
-        else:
-            ml_prob = raw_prob
-    except Exception as e:
-        print(f"⚠️  CBB ML inference failed: {e} — skipping ML blend")
-        return pd.Series(np.nan, index=out.index), pd.Series(np.nan, index=out.index), existing_score.copy()
-
-    ml_prob = _cbb_meta_adjust_ml_prob(out, ml_prob, model_key_used, root)
-    ml_prob = pd.to_numeric(ml_prob, errors="coerce").clip(lower=0.001, upper=CFB_ML_PROB_MAX)
-    ml_edge = ml_prob - 0.5
-    final_score = (1.0 - blend_w) * existing_score + blend_w * ml_edge
-    print(f"✅ CBB ML blend applied (model={model_key_used}, weight={blend_w:.2f})")
-    return ml_prob, ml_edge, final_score
+    This used to blend in the college basketball model. Standard tiers come from rank_score
+    (ML_PROB_TIER_DISABLED_SPORTS in utils/group_rank_tier.py).
+    """
+    blank = pd.Series(np.nan, index=out.index, dtype=float)
+    return blank, blank.copy(), existing_score.copy()
 
 
 def _pick_cfb_boxscore_cache(explicit: str, input_csv: str) -> str:
@@ -1144,7 +958,7 @@ def main():
     score = raw_score.where(elig_mask & _edge_ok, other=np.nan)
 
     out["rank_score"] = score
-    out["ml_prob"], out["ml_edge"], out["final_score"] = _apply_ml_blend(out, out["rank_score"], args.input)
+    out["ml_prob"], out["ml_edge"], out["final_score"] = _no_football_model(out, out["rank_score"])
     _apply_consistency_grade_scores_cbb(out, "CFB")
 
     # Game script risk adjustment
@@ -1179,7 +993,7 @@ def main():
     ).values
 
     out["rank_score"] = out["final_score"]
-    # Tier from shared play-side ml_prob assigner (after final_bet_direction below).
+    # Tier from the shared assigner (after final_bet_direction below).
 
     # Canonical fields for cross-sport quality checks and combined tooling.
     if "opp" not in out.columns:
@@ -1205,7 +1019,7 @@ def main():
     out["bet_direction"] = final_dir
     out["recommended_side"] = final_dir
 
-    # Shared Standard/Goblin/Demon tiering (play-side ml_prob for Standard OVER/UNDER).
+    # Shared Standard/Goblin/Demon tiering (rank_score for Standard; no CFB model).
     out["tier"] = assign_tier_column(out, sport="cfb")
     report_goblin_demon_standard_line_fill(out, "[CFB step6]")
     print_tier_distribution_by_pick_direction_group(out, label="[CFB step6]")

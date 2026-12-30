@@ -85,4 +85,3 @@ def test_assign_tier_column_cbb_standard_under():
     )
     assert list(assign_tier_column(df, sport="cbb")) == ["A", "A"]
     assert list(assign_tier_column(df, sport="wcbb")) == ["A", "A"]
-    assert list(assign_tier_column(df, sport="cfb")) == ["A", "A"]
