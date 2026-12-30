@@ -2,7 +2,7 @@
   "sport": "nhl",
   "display_name": "NHL",
   "matchup_mode": "team",
-  "generated_at": "2026-12-30T15:20:28.479198+00:00",
+  "generated_at": "2026-12-30T19:03:09.461883+00:00",
   "season": 2026,
   "n_teams": 32,
   "elite_rank_cut": 6,
@@ -9077,8 +9077,8 @@
           "player_norm": "ben hutton",
           "pos": "D",
           "rank_on_team": 12,
-          "bottom_rank_on_team": null,
-          "leader_slice": "mid",
+          "bottom_rank_on_team": 5,
+          "leader_slice": "bottom",
           "team_rank_label": "",
           "bottom3_on_team": false,
           "season_avg": 0.06,
@@ -9102,7 +9102,7 @@
           "player_norm": "adam pelech",
           "pos": "D",
           "rank_on_team": 13,
-          "bottom_rank_on_team": 5,
+          "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
           "team_rank_label": "",
           "bottom3_on_team": false,
@@ -9127,10 +9127,10 @@
           "player_norm": "matthew kessel",
           "pos": "D",
           "rank_on_team": 14,
-          "bottom_rank_on_team": 4,
+          "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
-          "team_rank_label": "",
-          "bottom3_on_team": false,
+          "team_rank_label": "B3",
+          "bottom3_on_team": true,
           "season_avg": 0.03,
           "game_score": 0.24,
           "pp_line": 0.5,
@@ -9152,9 +9152,9 @@
           "player_norm": "scott mayfield",
           "pos": "D",
           "rank_on_team": 15,
-          "bottom_rank_on_team": 3,
+          "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
-          "team_rank_label": "B3",
+          "team_rank_label": "B2",
           "bottom3_on_team": true,
           "season_avg": 0.02,
           "game_score": 0.2,
@@ -9177,9 +9177,9 @@
           "player_norm": "logan stanley",
           "pos": "D",
           "rank_on_team": 16,
-          "bottom_rank_on_team": 2,
+          "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
-          "team_rank_label": "B2",
+          "team_rank_label": "B1",
           "bottom3_on_team": true,
           "season_avg": 0.02,
           "game_score": 0.28,
@@ -9196,31 +9196,6 @@
           "league_rank_label": "L#715",
           "opp_def_rank": 8,
           "category_rank_label": "L#715 \u00b7 T16 \u00b7 vs #8 goal D"
-        },
-        {
-          "player": "Ryan Pulock",
-          "player_norm": "ryan pulock",
-          "pos": "D",
-          "rank_on_team": 17,
-          "bottom_rank_on_team": 1,
-          "leader_slice": "bottom",
-          "team_rank_label": "B1",
-          "bottom3_on_team": true,
-          "season_avg": 0.0,
-          "game_score": 0.22,
-          "pp_line": 0.5,
-          "pp_edge": -0.5,
-          "edge": "AVOID",
-          "notes": "PP edge -0.5 on board \u2014 skip OVER.",
-          "overperform_vs_weak": false,
-          "fades_vs_elite": false,
-          "def_boost": 0.0,
-          "avg_delta_vs_elite": 0.0,
-          "league_rank": 759,
-          "league_n": 791,
-          "league_rank_label": "L#759",
-          "opp_def_rank": 8,
-          "category_rank_label": "L#759 \u00b7 T17 \u00b7 vs #8 goal D"
         }
       ]
     },
@@ -11364,10 +11339,10 @@
           "bottom3_on_team": true,
           "season_avg": 0.02,
           "game_score": 0.27,
-          "pp_line": 0.5,
-          "pp_edge": -0.5,
-          "edge": "TOP_UNDER",
-          "notes": "Bottom-2 producer; PP edge -0.5 vs #4. Team bottom-2 in category.",
+          "pp_line": null,
+          "pp_edge": null,
+          "edge": "OK_UNDER",
+          "notes": "Bottom-3 producer vs elite defense \u2014 lean UNDER. Team bottom-2 in category.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": 0.1112241266911125,
@@ -16738,10 +16713,35 @@
           "category_rank_label": "L#153 \u00b7 T5 \u00b7 vs #17 goal D"
         },
         {
+          "player": "Jason Zucker",
+          "player_norm": "jason zucker",
+          "pos": "F",
+          "rank_on_team": 6,
+          "bottom_rank_on_team": null,
+          "leader_slice": "mid",
+          "team_rank_label": "",
+          "bottom3_on_team": false,
+          "season_avg": 0.24,
+          "game_score": 0.46,
+          "pp_line": 0.5,
+          "pp_edge": -0.1,
+          "edge": "AVOID",
+          "notes": "PP edge -0.1 on board \u2014 skip OVER.",
+          "overperform_vs_weak": false,
+          "fades_vs_elite": false,
+          "def_boost": null,
+          "avg_delta_vs_elite": null,
+          "league_rank": 187,
+          "league_n": 791,
+          "league_rank_label": "L#187",
+          "opp_def_rank": 17,
+          "category_rank_label": "L#187 \u00b7 T6 \u00b7 vs #17 goal D"
+        },
+        {
           "player": "Konsta Helenius",
           "player_norm": "konsta helenius",
           "pos": "F",
-          "rank_on_team": 6,
+          "rank_on_team": 7,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -16760,13 +16760,13 @@
           "league_n": 791,
           "league_rank_label": "L#226",
           "opp_def_rank": 17,
-          "category_rank_label": "L#226 \u00b7 T6 \u00b7 vs #17 goal D"
+          "category_rank_label": "L#226 \u00b7 T7 \u00b7 vs #17 goal D"
         },
         {
           "player": "Jiri Kulich",
           "player_norm": "jiri kulich",
           "pos": "F",
-          "rank_on_team": 7,
+          "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -16785,13 +16785,13 @@
           "league_n": 791,
           "league_rank_label": "L#246",
           "opp_def_rank": 17,
-          "category_rank_label": "L#246 \u00b7 T7 \u00b7 vs #17 goal D"
+          "category_rank_label": "L#246 \u00b7 T8 \u00b7 vs #17 goal D"
         },
         {
           "player": "Sam Carrick",
           "player_norm": "sam carrick",
           "pos": "F",
-          "rank_on_team": 8,
+          "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -16810,32 +16810,7 @@
           "league_n": 791,
           "league_rank_label": "L#389",
           "opp_def_rank": 17,
-          "category_rank_label": "L#389 \u00b7 T8 \u00b7 vs #17 goal D"
-        },
-        {
-          "player": "Owen Power",
-          "player_norm": "owen power",
-          "pos": "D",
-          "rank_on_team": 9,
-          "bottom_rank_on_team": null,
-          "leader_slice": "mid",
-          "team_rank_label": "",
-          "bottom3_on_team": false,
-          "season_avg": 0.12,
-          "game_score": 0.55,
-          "pp_line": 0.5,
-          "pp_edge": -0.5,
-          "edge": "AVOID",
-          "notes": "PP edge -0.5 on board \u2014 skip OVER.",
-          "overperform_vs_weak": false,
-          "fades_vs_elite": false,
-          "def_boost": null,
-          "avg_delta_vs_elite": null,
-          "league_rank": 432,
-          "league_n": 791,
-          "league_rank_label": "L#432",
-          "opp_def_rank": 17,
-          "category_rank_label": "L#432 \u00b7 T9 \u00b7 vs #17 goal D"
+          "category_rank_label": "L#389 \u00b7 T9 \u00b7 vs #17 goal D"
         },
         {
           "player": "Peyton Krebs",
@@ -16863,10 +16838,35 @@
           "category_rank_label": "L#431 \u00b7 T10 \u00b7 vs #17 goal D"
         },
         {
+          "player": "Owen Power",
+          "player_norm": "owen power",
+          "pos": "D",
+          "rank_on_team": 11,
+          "bottom_rank_on_team": null,
+          "leader_slice": "mid",
+          "team_rank_label": "",
+          "bottom3_on_team": false,
+          "season_avg": 0.12,
+          "game_score": 0.55,
+          "pp_line": 0.5,
+          "pp_edge": -0.5,
+          "edge": "AVOID",
+          "notes": "PP edge -0.5 on board \u2014 skip OVER.",
+          "overperform_vs_weak": false,
+          "fades_vs_elite": false,
+          "def_boost": null,
+          "avg_delta_vs_elite": null,
+          "league_rank": 432,
+          "league_n": 791,
+          "league_rank_label": "L#432",
+          "opp_def_rank": 17,
+          "category_rank_label": "L#432 \u00b7 T11 \u00b7 vs #17 goal D"
+        },
+        {
           "player": "Olen Zellweger",
           "player_norm": "olen zellweger",
           "pos": "D",
-          "rank_on_team": 11,
+          "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -16885,13 +16885,13 @@
           "league_n": 791,
           "league_rank_label": "L#473",
           "opp_def_rank": 17,
-          "category_rank_label": "L#473 \u00b7 T11 \u00b7 vs #17 goal D"
+          "category_rank_label": "L#473 \u00b7 T12 \u00b7 vs #17 goal D"
         },
         {
           "player": "Beck Malenstyn",
           "player_norm": "beck malenstyn",
           "pos": "F",
-          "rank_on_team": 12,
+          "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -16910,15 +16910,15 @@
           "league_n": 791,
           "league_rank_label": "L#484",
           "opp_def_rank": 17,
-          "category_rank_label": "L#484 \u00b7 T12 \u00b7 vs #17 goal D"
+          "category_rank_label": "L#484 \u00b7 T13 \u00b7 vs #17 goal D"
         },
         {
           "player": "Zach Metsa",
           "player_norm": "zach metsa",
           "pos": "D",
-          "rank_on_team": 13,
-          "bottom_rank_on_team": 5,
-          "leader_slice": "bottom",
+          "rank_on_team": 14,
+          "bottom_rank_on_team": null,
+          "leader_slice": "mid",
           "team_rank_label": "",
           "bottom3_on_team": false,
           "season_avg": 0.07,
@@ -16935,13 +16935,38 @@
           "league_n": 791,
           "league_rank_label": "L#571",
           "opp_def_rank": 17,
-          "category_rank_label": "L#571 \u00b7 T13 \u00b7 vs #17 goal D"
+          "category_rank_label": "L#571 \u00b7 T14 \u00b7 vs #17 goal D"
+        },
+        {
+          "player": "Louis Crevier",
+          "player_norm": "louis crevier",
+          "pos": "D",
+          "rank_on_team": 15,
+          "bottom_rank_on_team": 5,
+          "leader_slice": "bottom",
+          "team_rank_label": "",
+          "bottom3_on_team": false,
+          "season_avg": 0.06,
+          "game_score": 0.23,
+          "pp_line": 0.5,
+          "pp_edge": -0.5,
+          "edge": "AVOID",
+          "notes": "PP edge -0.5 on board \u2014 skip OVER.",
+          "overperform_vs_weak": false,
+          "fades_vs_elite": false,
+          "def_boost": null,
+          "avg_delta_vs_elite": null,
+          "league_rank": 602,
+          "league_n": 791,
+          "league_rank_label": "L#602",
+          "opp_def_rank": 17,
+          "category_rank_label": "L#602 \u00b7 T15 \u00b7 vs #17 goal D"
         },
         {
           "player": "Tyson Kozak",
           "player_norm": "tyson kozak",
           "pos": "F",
-          "rank_on_team": 14,
+          "rank_on_team": 16,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
           "team_rank_label": "",
@@ -16960,38 +16985,38 @@
           "league_n": 791,
           "league_rank_label": "L#695",
           "opp_def_rank": 17,
-          "category_rank_label": "L#695 \u00b7 T14 \u00b7 vs #17 goal D"
+          "category_rank_label": "L#695 \u00b7 T16 \u00b7 vs #17 goal D"
         },
         {
-          "player": "Justin Danforth",
-          "player_norm": "justin danforth",
-          "pos": "F",
-          "rank_on_team": 15,
+          "player": "Braden Schneider",
+          "player_norm": "braden schneider",
+          "pos": "D",
+          "rank_on_team": 17,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
           "team_rank_label": "B3",
           "bottom3_on_team": true,
           "season_avg": 0.0,
-          "game_score": 0.17,
-          "pp_line": 0.5,
-          "pp_edge": -0.5,
-          "edge": "AVOID",
-          "notes": "PP edge -0.5 on board \u2014 skip OVER.",
+          "game_score": 0.19,
+          "pp_line": null,
+          "pp_edge": null,
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 722,
+          "league_rank": 766,
           "league_n": 791,
-          "league_rank_label": "L#722",
+          "league_rank_label": "L#766",
           "opp_def_rank": 17,
-          "category_rank_label": "L#722 \u00b7 T15 \u00b7 vs #17 goal D"
+          "category_rank_label": "L#766 \u00b7 T17 \u00b7 vs #17 goal D"
         },
         {
           "player": "Conor Timmins",
           "player_norm": "conor timmins",
           "pos": "D",
-          "rank_on_team": 16,
+          "rank_on_team": 18,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
           "team_rank_label": "B2",
@@ -17010,32 +17035,32 @@
           "league_n": 791,
           "league_rank_label": "L#755",
           "opp_def_rank": 17,
-          "category_rank_label": "L#755 \u00b7 T16 \u00b7 vs #17 goal D"
+          "category_rank_label": "L#755 \u00b7 T18 \u00b7 vs #17 goal D"
         },
         {
-          "player": "Braden Schneider",
-          "player_norm": "braden schneider",
-          "pos": "D",
-          "rank_on_team": 17,
+          "player": "Justin Danforth",
+          "player_norm": "justin danforth",
+          "pos": "F",
+          "rank_on_team": 19,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
           "team_rank_label": "B1",
           "bottom3_on_team": true,
           "season_avg": 0.0,
-          "game_score": 0.19,
-          "pp_line": null,
-          "pp_edge": null,
-          "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
+          "game_score": 0.17,
+          "pp_line": 0.5,
+          "pp_edge": -0.5,
+          "edge": "AVOID",
+          "notes": "PP edge -0.5 on board \u2014 skip OVER.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 766,
+          "league_rank": 722,
           "league_n": 791,
-          "league_rank_label": "L#766",
+          "league_rank_label": "L#722",
           "opp_def_rank": 17,
-          "category_rank_label": "L#766 \u00b7 T17 \u00b7 vs #17 goal D"
+          "category_rank_label": "L#722 \u00b7 T19 \u00b7 vs #17 goal D"
         }
       ]
     },
@@ -18588,10 +18613,10 @@
           "bottom3_on_team": true,
           "season_avg": 0.02,
           "game_score": 0.13,
-          "pp_line": 0.5,
-          "pp_edge": -0.5,
-          "edge": "AVOID",
-          "notes": "PP edge -0.5 on board \u2014 skip OVER.",
+          "pp_line": null,
+          "pp_edge": null,
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": -0.0064293029105059,
@@ -27023,35 +27048,10 @@
           "category_rank_label": "L#320 \u00b7 T8 \u00b7 vs #8 assi D"
         },
         {
-          "player": "Ryan Pulock",
-          "player_norm": "ryan pulock",
-          "pos": "D",
-          "rank_on_team": 9,
-          "bottom_rank_on_team": null,
-          "leader_slice": "mid",
-          "team_rank_label": "",
-          "bottom3_on_team": false,
-          "season_avg": 0.22,
-          "game_score": 0.22,
-          "pp_line": null,
-          "pp_edge": null,
-          "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
-          "overperform_vs_weak": false,
-          "fades_vs_elite": false,
-          "def_boost": null,
-          "avg_delta_vs_elite": null,
-          "league_rank": 391,
-          "league_n": 791,
-          "league_rank_label": "L#391",
-          "opp_def_rank": 8,
-          "category_rank_label": "L#391 \u00b7 T9 \u00b7 vs #8 assi D"
-        },
-        {
           "player": "Matthew Kessel",
           "player_norm": "matthew kessel",
           "pos": "D",
-          "rank_on_team": 10,
+          "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -27070,13 +27070,13 @@
           "league_n": 791,
           "league_rank_label": "L#430",
           "opp_def_rank": 8,
-          "category_rank_label": "L#430 \u00b7 T10 \u00b7 vs #8 assi D"
+          "category_rank_label": "L#430 \u00b7 T9 \u00b7 vs #8 assi D"
         },
         {
           "player": "Emil Heineman",
           "player_norm": "emil heineman",
           "pos": "F",
-          "rank_on_team": 11,
+          "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -27095,13 +27095,13 @@
           "league_n": 791,
           "league_rank_label": "L#498",
           "opp_def_rank": 8,
-          "category_rank_label": "L#498 \u00b7 T11 \u00b7 vs #8 assi D"
+          "category_rank_label": "L#498 \u00b7 T10 \u00b7 vs #8 assi D"
         },
         {
           "player": "Scott Mayfield",
           "player_norm": "scott mayfield",
           "pos": "D",
-          "rank_on_team": 12,
+          "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -27120,13 +27120,13 @@
           "league_n": 791,
           "league_rank_label": "L#509",
           "opp_def_rank": 8,
-          "category_rank_label": "L#509 \u00b7 T12 \u00b7 vs #8 assi D"
+          "category_rank_label": "L#509 \u00b7 T11 \u00b7 vs #8 assi D"
         },
         {
           "player": "Ben Hutton",
           "player_norm": "ben hutton",
           "pos": "D",
-          "rank_on_team": 13,
+          "rank_on_team": 12,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
           "team_rank_label": "",
@@ -27145,13 +27145,13 @@
           "league_n": 791,
           "league_rank_label": "L#519",
           "opp_def_rank": 8,
-          "category_rank_label": "L#519 \u00b7 T13 \u00b7 vs #8 assi D"
+          "category_rank_label": "L#519 \u00b7 T12 \u00b7 vs #8 assi D"
         },
         {
           "player": "Ondrej Palat",
           "player_norm": "ondrej palat",
           "pos": "F",
-          "rank_on_team": 14,
+          "rank_on_team": 13,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
           "team_rank_label": "",
@@ -27170,13 +27170,13 @@
           "league_n": 791,
           "league_rank_label": "L#560",
           "opp_def_rank": 8,
-          "category_rank_label": "L#560 \u00b7 T14 \u00b7 vs #8 assi D"
+          "category_rank_label": "L#560 \u00b7 T13 \u00b7 vs #8 assi D"
         },
         {
           "player": "Adam Pelech",
           "player_norm": "adam pelech",
           "pos": "D",
-          "rank_on_team": 15,
+          "rank_on_team": 14,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
           "team_rank_label": "B3",
@@ -27195,13 +27195,13 @@
           "league_n": 791,
           "league_rank_label": "L#573",
           "opp_def_rank": 8,
-          "category_rank_label": "L#573 \u00b7 T15 \u00b7 vs #8 assi D"
+          "category_rank_label": "L#573 \u00b7 T14 \u00b7 vs #8 assi D"
         },
         {
           "player": "Casey Cizikas",
           "player_norm": "casey cizikas",
           "pos": "F",
-          "rank_on_team": 16,
+          "rank_on_team": 15,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
           "team_rank_label": "B2",
@@ -27220,13 +27220,13 @@
           "league_n": 791,
           "league_rank_label": "L#687",
           "opp_def_rank": 8,
-          "category_rank_label": "L#687 \u00b7 T16 \u00b7 vs #8 assi D"
+          "category_rank_label": "L#687 \u00b7 T15 \u00b7 vs #8 assi D"
         },
         {
           "player": "Kyle MacLean",
           "player_norm": "kyle maclean",
           "pos": "F",
-          "rank_on_team": 17,
+          "rank_on_team": 16,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
           "team_rank_label": "B1",
@@ -27245,7 +27245,7 @@
           "league_n": 791,
           "league_rank_label": "L#770",
           "opp_def_rank": 8,
-          "category_rank_label": "L#770 \u00b7 T17 \u00b7 vs #8 assi D"
+          "category_rank_label": "L#770 \u00b7 T16 \u00b7 vs #8 assi D"
         }
       ]
     },
@@ -33681,9 +33681,9 @@
           "season_avg": 0.56,
           "game_score": 0.86,
           "pp_line": 0.5,
-          "pp_edge": 0.3,
-          "edge": "TOP_EDGE",
-          "notes": "Strong avg vs soft defense tier.",
+          "pp_edge": -0.3,
+          "edge": "AVOID",
+          "notes": "PP edge -0.3 on board \u2014 skip OVER.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": -0.0306878990214727,
@@ -33706,9 +33706,9 @@
           "season_avg": 0.53,
           "game_score": 0.62,
           "pp_line": 0.5,
-          "pp_edge": 0.5,
-          "edge": "TOP_EDGE",
-          "notes": "Strong avg vs soft defense tier.",
+          "pp_edge": -0.5,
+          "edge": "AVOID",
+          "notes": "PP edge -0.5 on board \u2014 skip OVER.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": 0.0676449492871474,
@@ -34863,10 +34863,35 @@
           "category_rank_label": "L#380 \u00b7 T9 \u00b7 vs #17 assi D"
         },
         {
+          "player": "Jason Zucker",
+          "player_norm": "jason zucker",
+          "pos": "F",
+          "rank_on_team": 10,
+          "bottom_rank_on_team": null,
+          "leader_slice": "mid",
+          "team_rank_label": "",
+          "bottom3_on_team": false,
+          "season_avg": 0.22,
+          "game_score": 0.46,
+          "pp_line": 0.5,
+          "pp_edge": -0.3,
+          "edge": "AVOID",
+          "notes": "PP edge -0.3 on board \u2014 skip OVER.",
+          "overperform_vs_weak": false,
+          "fades_vs_elite": false,
+          "def_boost": null,
+          "avg_delta_vs_elite": null,
+          "league_rank": 393,
+          "league_n": 791,
+          "league_rank_label": "L#393",
+          "opp_def_rank": 17,
+          "category_rank_label": "L#393 \u00b7 T10 \u00b7 vs #17 assi D"
+        },
+        {
           "player": "Konsta Helenius",
           "player_norm": "konsta helenius",
           "pos": "F",
-          "rank_on_team": 10,
+          "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -34885,13 +34910,13 @@
           "league_n": 791,
           "league_rank_label": "L#416",
           "opp_def_rank": 17,
-          "category_rank_label": "L#416 \u00b7 T10 \u00b7 vs #17 assi D"
+          "category_rank_label": "L#416 \u00b7 T11 \u00b7 vs #17 assi D"
         },
         {
           "player": "Braden Schneider",
           "player_norm": "braden schneider",
           "pos": "D",
-          "rank_on_team": 11,
+          "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -34910,13 +34935,13 @@
           "league_n": 791,
           "league_rank_label": "L#475",
           "opp_def_rank": 17,
-          "category_rank_label": "L#475 \u00b7 T11 \u00b7 vs #17 assi D"
+          "category_rank_label": "L#475 \u00b7 T12 \u00b7 vs #17 assi D"
         },
         {
           "player": "Conor Timmins",
           "player_norm": "conor timmins",
           "pos": "D",
-          "rank_on_team": 12,
+          "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -34935,13 +34960,38 @@
           "league_n": 791,
           "league_rank_label": "L#479",
           "opp_def_rank": 17,
-          "category_rank_label": "L#479 \u00b7 T12 \u00b7 vs #17 assi D"
+          "category_rank_label": "L#479 \u00b7 T13 \u00b7 vs #17 assi D"
+        },
+        {
+          "player": "Louis Crevier",
+          "player_norm": "louis crevier",
+          "pos": "D",
+          "rank_on_team": 14,
+          "bottom_rank_on_team": null,
+          "leader_slice": "mid",
+          "team_rank_label": "",
+          "bottom3_on_team": false,
+          "season_avg": 0.17,
+          "game_score": 0.23,
+          "pp_line": null,
+          "pp_edge": null,
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
+          "overperform_vs_weak": false,
+          "fades_vs_elite": true,
+          "def_boost": 0.2204400484469954,
+          "avg_delta_vs_elite": -0.2316780912907168,
+          "league_rank": 506,
+          "league_n": 791,
+          "league_rank_label": "L#506",
+          "opp_def_rank": 17,
+          "category_rank_label": "L#506 \u00b7 T14 \u00b7 vs #17 assi D"
         },
         {
           "player": "Justin Danforth",
           "player_norm": "justin danforth",
           "pos": "F",
-          "rank_on_team": 13,
+          "rank_on_team": 15,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
           "team_rank_label": "",
@@ -34960,13 +35010,13 @@
           "league_n": 791,
           "league_rank_label": "L#515",
           "opp_def_rank": 17,
-          "category_rank_label": "L#515 \u00b7 T13 \u00b7 vs #17 assi D"
+          "category_rank_label": "L#515 \u00b7 T15 \u00b7 vs #17 assi D"
         },
         {
           "player": "Zach Metsa",
           "player_norm": "zach metsa",
           "pos": "D",
-          "rank_on_team": 14,
+          "rank_on_team": 16,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
           "team_rank_label": "",
@@ -34985,13 +35035,13 @@
           "league_n": 791,
           "league_rank_label": "L#542",
           "opp_def_rank": 17,
-          "category_rank_label": "L#542 \u00b7 T14 \u00b7 vs #17 assi D"
+          "category_rank_label": "L#542 \u00b7 T16 \u00b7 vs #17 assi D"
         },
         {
           "player": "Tyson Kozak",
           "player_norm": "tyson kozak",
           "pos": "F",
-          "rank_on_team": 15,
+          "rank_on_team": 17,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
           "team_rank_label": "B3",
@@ -35010,13 +35060,13 @@
           "league_n": 791,
           "league_rank_label": "L#559",
           "opp_def_rank": 17,
-          "category_rank_label": "L#559 \u00b7 T15 \u00b7 vs #17 assi D"
+          "category_rank_label": "L#559 \u00b7 T17 \u00b7 vs #17 assi D"
         },
         {
           "player": "Sam Carrick",
           "player_norm": "sam carrick",
           "pos": "F",
-          "rank_on_team": 16,
+          "rank_on_team": 18,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
           "team_rank_label": "B2",
@@ -35035,13 +35085,13 @@
           "league_n": 791,
           "league_rank_label": "L#650",
           "opp_def_rank": 17,
-          "category_rank_label": "L#650 \u00b7 T16 \u00b7 vs #17 assi D"
+          "category_rank_label": "L#650 \u00b7 T18 \u00b7 vs #17 assi D"
         },
         {
           "player": "Beck Malenstyn",
           "player_norm": "beck malenstyn",
           "pos": "F",
-          "rank_on_team": 17,
+          "rank_on_team": 19,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
           "team_rank_label": "B1",
@@ -35060,7 +35110,7 @@
           "league_n": 791,
           "league_rank_label": "L#662",
           "opp_def_rank": 17,
-          "category_rank_label": "L#662 \u00b7 T17 \u00b7 vs #17 assi D"
+          "category_rank_label": "L#662 \u00b7 T19 \u00b7 vs #17 assi D"
         }
       ]
     },
@@ -45123,35 +45173,10 @@
           "category_rank_label": "L#581 \u00b7 T11 \u00b7 vs #8 poin D"
         },
         {
-          "player": "Ryan Pulock",
-          "player_norm": "ryan pulock",
-          "pos": "D",
-          "rank_on_team": 12,
-          "bottom_rank_on_team": null,
-          "leader_slice": "mid",
-          "team_rank_label": "",
-          "bottom3_on_team": false,
-          "season_avg": 0.22,
-          "game_score": 0.22,
-          "pp_line": null,
-          "pp_edge": null,
-          "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
-          "overperform_vs_weak": false,
-          "fades_vs_elite": false,
-          "def_boost": null,
-          "avg_delta_vs_elite": null,
-          "league_rank": 587,
-          "league_n": 791,
-          "league_rank_label": "L#587",
-          "opp_def_rank": 8,
-          "category_rank_label": "L#587 \u00b7 T12 \u00b7 vs #8 poin D"
-        },
-        {
           "player": "Ben Hutton",
           "player_norm": "ben hutton",
           "pos": "D",
-          "rank_on_team": 13,
+          "rank_on_team": 12,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
           "team_rank_label": "",
@@ -45170,13 +45195,13 @@
           "league_n": 791,
           "league_rank_label": "L#585",
           "opp_def_rank": 8,
-          "category_rank_label": "L#585 \u00b7 T13 \u00b7 vs #8 poin D"
+          "category_rank_label": "L#585 \u00b7 T12 \u00b7 vs #8 poin D"
         },
         {
           "player": "Scott Mayfield",
           "player_norm": "scott mayfield",
           "pos": "D",
-          "rank_on_team": 14,
+          "rank_on_team": 13,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
           "team_rank_label": "",
@@ -45195,13 +45220,13 @@
           "league_n": 791,
           "league_rank_label": "L#630",
           "opp_def_rank": 8,
-          "category_rank_label": "L#630 \u00b7 T14 \u00b7 vs #8 poin D"
+          "category_rank_label": "L#630 \u00b7 T13 \u00b7 vs #8 poin D"
         },
         {
           "player": "Adam Pelech",
           "player_norm": "adam pelech",
           "pos": "D",
-          "rank_on_team": 15,
+          "rank_on_team": 14,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
           "team_rank_label": "B3",
@@ -45220,13 +45245,13 @@
           "league_n": 791,
           "league_rank_label": "L#639",
           "opp_def_rank": 8,
-          "category_rank_label": "L#639 \u00b7 T15 \u00b7 vs #8 poin D"
+          "category_rank_label": "L#639 \u00b7 T14 \u00b7 vs #8 poin D"
         },
         {
           "player": "Casey Cizikas",
           "player_norm": "casey cizikas",
           "pos": "F",
-          "rank_on_team": 16,
+          "rank_on_team": 15,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
           "team_rank_label": "B2",
@@ -45245,13 +45270,13 @@
           "league_n": 791,
           "league_rank_label": "L#661",
           "opp_def_rank": 8,
-          "category_rank_label": "L#661 \u00b7 T16 \u00b7 vs #8 poin D"
+          "category_rank_label": "L#661 \u00b7 T15 \u00b7 vs #8 poin D"
         },
         {
           "player": "Kyle MacLean",
           "player_norm": "kyle maclean",
           "pos": "F",
-          "rank_on_team": 17,
+          "rank_on_team": 16,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
           "team_rank_label": "B1",
@@ -45270,7 +45295,7 @@
           "league_n": 791,
           "league_rank_label": "L#740",
           "opp_def_rank": 8,
-          "category_rank_label": "L#740 \u00b7 T17 \u00b7 vs #8 poin D"
+          "category_rank_label": "L#740 \u00b7 T16 \u00b7 vs #8 poin D"
         }
       ]
     },
@@ -52813,10 +52838,35 @@
           "category_rank_label": "L#217 \u00b7 T6 \u00b7 vs #17 poin D"
         },
         {
+          "player": "Jason Zucker",
+          "player_norm": "jason zucker",
+          "pos": "F",
+          "rank_on_team": 7,
+          "bottom_rank_on_team": null,
+          "leader_slice": "mid",
+          "team_rank_label": "",
+          "bottom3_on_team": false,
+          "season_avg": 0.46,
+          "game_score": 0.46,
+          "pp_line": null,
+          "pp_edge": null,
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
+          "overperform_vs_weak": false,
+          "fades_vs_elite": false,
+          "def_boost": null,
+          "avg_delta_vs_elite": null,
+          "league_rank": 281,
+          "league_n": 791,
+          "league_rank_label": "L#281",
+          "opp_def_rank": 17,
+          "category_rank_label": "L#281 \u00b7 T7 \u00b7 vs #17 poin D"
+        },
+        {
           "player": "Peyton Krebs",
           "player_norm": "peyton krebs",
           "pos": "F",
-          "rank_on_team": 7,
+          "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -52835,13 +52885,13 @@
           "league_n": 791,
           "league_rank_label": "L#286",
           "opp_def_rank": 17,
-          "category_rank_label": "L#286 \u00b7 T7 \u00b7 vs #17 poin D"
+          "category_rank_label": "L#286 \u00b7 T8 \u00b7 vs #17 poin D"
         },
         {
           "player": "Jiri Kulich",
           "player_norm": "jiri kulich",
           "pos": "F",
-          "rank_on_team": 8,
+          "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -52860,13 +52910,13 @@
           "league_n": 791,
           "league_rank_label": "L#291",
           "opp_def_rank": 17,
-          "category_rank_label": "L#291 \u00b7 T8 \u00b7 vs #17 poin D"
+          "category_rank_label": "L#291 \u00b7 T9 \u00b7 vs #17 poin D"
         },
         {
           "player": "Konsta Helenius",
           "player_norm": "konsta helenius",
           "pos": "F",
-          "rank_on_team": 9,
+          "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -52885,13 +52935,13 @@
           "league_n": 791,
           "league_rank_label": "L#302",
           "opp_def_rank": 17,
-          "category_rank_label": "L#302 \u00b7 T9 \u00b7 vs #17 poin D"
+          "category_rank_label": "L#302 \u00b7 T10 \u00b7 vs #17 poin D"
         },
         {
           "player": "Olen Zellweger",
           "player_norm": "olen zellweger",
           "pos": "D",
-          "rank_on_team": 10,
+          "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -52910,13 +52960,13 @@
           "league_n": 791,
           "league_rank_label": "L#424",
           "opp_def_rank": 17,
-          "category_rank_label": "L#424 \u00b7 T10 \u00b7 vs #17 poin D"
+          "category_rank_label": "L#424 \u00b7 T11 \u00b7 vs #17 poin D"
         },
         {
           "player": "Sam Carrick",
           "player_norm": "sam carrick",
           "pos": "F",
-          "rank_on_team": 11,
+          "rank_on_team": 12,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -52935,13 +52985,38 @@
           "league_n": 791,
           "league_rank_label": "L#539",
           "opp_def_rank": 17,
-          "category_rank_label": "L#539 \u00b7 T11 \u00b7 vs #17 poin D"
+          "category_rank_label": "L#539 \u00b7 T12 \u00b7 vs #17 poin D"
+        },
+        {
+          "player": "Louis Crevier",
+          "player_norm": "louis crevier",
+          "pos": "D",
+          "rank_on_team": 13,
+          "bottom_rank_on_team": null,
+          "leader_slice": "mid",
+          "team_rank_label": "",
+          "bottom3_on_team": false,
+          "season_avg": 0.23,
+          "game_score": 0.23,
+          "pp_line": null,
+          "pp_edge": null,
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
+          "overperform_vs_weak": false,
+          "fades_vs_elite": true,
+          "def_boost": 0.2289494950774933,
+          "avg_delta_vs_elite": -0.3185573755247357,
+          "league_rank": 567,
+          "league_n": 791,
+          "league_rank_label": "L#567",
+          "opp_def_rank": 17,
+          "category_rank_label": "L#567 \u00b7 T13 \u00b7 vs #17 poin D"
         },
         {
           "player": "Zach Metsa",
           "player_norm": "zach metsa",
           "pos": "D",
-          "rank_on_team": 12,
+          "rank_on_team": 14,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -52960,13 +53035,13 @@
           "league_n": 791,
           "league_rank_label": "L#584",
           "opp_def_rank": 17,
-          "category_rank_label": "L#584 \u00b7 T12 \u00b7 vs #17 poin D"
+          "category_rank_label": "L#584 \u00b7 T14 \u00b7 vs #17 poin D"
         },
         {
           "player": "Beck Malenstyn",
           "player_norm": "beck malenstyn",
           "pos": "F",
-          "rank_on_team": 13,
+          "rank_on_team": 15,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
           "team_rank_label": "",
@@ -52985,13 +53060,13 @@
           "league_n": 791,
           "league_rank_label": "L#631",
           "opp_def_rank": 17,
-          "category_rank_label": "L#631 \u00b7 T13 \u00b7 vs #17 poin D"
+          "category_rank_label": "L#631 \u00b7 T15 \u00b7 vs #17 poin D"
         },
         {
           "player": "Braden Schneider",
           "player_norm": "braden schneider",
           "pos": "D",
-          "rank_on_team": 14,
+          "rank_on_team": 16,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
           "team_rank_label": "",
@@ -53010,13 +53085,13 @@
           "league_n": 791,
           "league_rank_label": "L#644",
           "opp_def_rank": 17,
-          "category_rank_label": "L#644 \u00b7 T14 \u00b7 vs #17 poin D"
+          "category_rank_label": "L#644 \u00b7 T16 \u00b7 vs #17 poin D"
         },
         {
           "player": "Conor Timmins",
           "player_norm": "conor timmins",
           "pos": "D",
-          "rank_on_team": 15,
+          "rank_on_team": 17,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
           "team_rank_label": "B3",
@@ -53035,13 +53110,13 @@
           "league_n": 791,
           "league_rank_label": "L#647",
           "opp_def_rank": 17,
-          "category_rank_label": "L#647 \u00b7 T15 \u00b7 vs #17 poin D"
+          "category_rank_label": "L#647 \u00b7 T17 \u00b7 vs #17 poin D"
         },
         {
           "player": "Tyson Kozak",
           "player_norm": "tyson kozak",
           "pos": "F",
-          "rank_on_team": 16,
+          "rank_on_team": 18,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
           "team_rank_label": "B2",
@@ -53060,13 +53135,13 @@
           "league_n": 791,
           "league_rank_label": "L#665",
           "opp_def_rank": 17,
-          "category_rank_label": "L#665 \u00b7 T16 \u00b7 vs #17 poin D"
+          "category_rank_label": "L#665 \u00b7 T18 \u00b7 vs #17 poin D"
         },
         {
           "player": "Justin Danforth",
           "player_norm": "justin danforth",
           "pos": "F",
-          "rank_on_team": 17,
+          "rank_on_team": 19,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
           "team_rank_label": "B1",
@@ -53085,7 +53160,7 @@
           "league_n": 791,
           "league_rank_label": "L#674",
           "opp_def_rank": 17,
-          "category_rank_label": "L#674 \u00b7 T17 \u00b7 vs #17 poin D"
+          "category_rank_label": "L#674 \u00b7 T19 \u00b7 vs #17 poin D"
         }
       ]
     },
@@ -55027,10 +55102,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 410,
+          "league_rank": 411,
           "league_n": 791,
-          "league_rank_label": "L#410",
-          "category_rank_label": "L#410 \u00b7 T15"
+          "league_rank_label": "L#411",
+          "category_rank_label": "L#411 \u00b7 T15"
         },
         {
           "player": "Jeff Malott",
@@ -55051,10 +55126,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 418,
+          "league_rank": 419,
           "league_n": 791,
-          "league_rank_label": "L#418",
-          "category_rank_label": "L#418 \u00b7 T16"
+          "league_rank_label": "L#419",
+          "category_rank_label": "L#419 \u00b7 T16"
         },
         {
           "player": "Pavel Mintyukov",
@@ -55075,10 +55150,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 421,
+          "league_rank": 422,
           "league_n": 791,
-          "league_rank_label": "L#421",
-          "category_rank_label": "L#421 \u00b7 T17"
+          "league_rank_label": "L#422",
+          "category_rank_label": "L#422 \u00b7 T17"
         },
         {
           "player": "Tyson Hinds",
@@ -55460,11 +55535,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 118,
+          "league_rank": 119,
           "league_n": 791,
-          "league_rank_label": "L#118",
+          "league_rank_label": "L#119",
           "opp_def_rank": 7,
-          "category_rank_label": "L#118 \u00b7 T6 \u00b7 vs #7 shot D"
+          "category_rank_label": "L#119 \u00b7 T6 \u00b7 vs #7 shot D"
         },
         {
           "player": "Brad Marchand",
@@ -55527,10 +55602,10 @@
           "bottom3_on_team": false,
           "season_avg": 1.92,
           "game_score": 0.9,
-          "pp_line": 0.5,
-          "pp_edge": 2.1,
-          "edge": "TOP_EDGE",
-          "notes": "PP edge +2.1 on board tonight vs #7 defense.",
+          "pp_line": 1.5,
+          "pp_edge": 1.1,
+          "edge": "OK_EDGE",
+          "notes": "PP edge +1.1 on board tonight.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -55897,10 +55972,10 @@
           "bottom3_on_team": false,
           "season_avg": 2.14,
           "game_score": 0.77,
-          "pp_line": 1.5,
-          "pp_edge": 0.9,
-          "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
+          "pp_line": 0.5,
+          "pp_edge": 1.9,
+          "edge": "TOP_EDGE",
+          "notes": "PP edge +1.9 on board tonight.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -56030,11 +56105,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 417,
+          "league_rank": 418,
           "league_n": 791,
-          "league_rank_label": "L#417",
+          "league_rank_label": "L#418",
           "opp_def_rank": 12,
-          "category_rank_label": "L#417 \u00b7 T10 \u00b7 vs #12 shot D"
+          "category_rank_label": "L#418 \u00b7 T10 \u00b7 vs #12 shot D"
         },
         {
           "player": "Teddy Blueger",
@@ -57690,8 +57765,8 @@
           "category_rank_label": "L#292 \u00b7 T9"
         },
         {
-          "player": "Jamie Benn",
-          "player_norm": "jamie benn",
+          "player": "David Perron",
+          "player_norm": "david perron",
           "pos": "",
           "rank_on_team": 10,
           "bottom_rank_on_team": null,
@@ -57699,7 +57774,7 @@
           "team_rank_label": "",
           "bottom3_on_team": false,
           "season_avg": 1.26,
-          "game_score": 0.45,
+          "game_score": 0.13,
           "pp_line": null,
           "pp_edge": null,
           "edge": "NEUTRAL",
@@ -57714,16 +57789,16 @@
           "category_rank_label": "L#409 \u00b7 T10"
         },
         {
-          "player": "David Perron",
-          "player_norm": "david perron",
+          "player": "Jamie Benn",
+          "player_norm": "jamie benn",
           "pos": "",
           "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
           "bottom3_on_team": false,
-          "season_avg": 1.24,
-          "game_score": 0.13,
+          "season_avg": 1.26,
+          "game_score": 0.45,
           "pp_line": null,
           "pp_edge": null,
           "edge": "NEUTRAL",
@@ -57732,10 +57807,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 423,
+          "league_rank": 410,
           "league_n": 791,
-          "league_rank_label": "L#423",
-          "category_rank_label": "L#423 \u00b7 T11"
+          "league_rank_label": "L#410",
+          "category_rank_label": "L#410 \u00b7 T11"
         },
         {
           "player": "Adam Erne",
@@ -58406,34 +58481,10 @@
           "category_rank_label": "L#439 \u00b7 T13"
         },
         {
-          "player": "Jack Williams",
-          "player_norm": "jack williams",
-          "pos": "",
-          "rank_on_team": 14,
-          "bottom_rank_on_team": null,
-          "leader_slice": "mid",
-          "team_rank_label": "",
-          "bottom3_on_team": false,
-          "season_avg": 1.08,
-          "game_score": 0.16,
-          "pp_line": null,
-          "pp_edge": null,
-          "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
-          "overperform_vs_weak": false,
-          "fades_vs_elite": false,
-          "def_boost": null,
-          "avg_delta_vs_elite": null,
-          "league_rank": 504,
-          "league_n": 791,
-          "league_rank_label": "L#504",
-          "category_rank_label": "L#504 \u00b7 T14"
-        },
-        {
           "player": "Miles Wood",
           "player_norm": "miles wood",
           "pos": "",
-          "rank_on_team": 15,
+          "rank_on_team": 14,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -58448,10 +58499,34 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 513,
+          "league_rank": 512,
           "league_n": 791,
-          "league_rank_label": "L#513",
-          "category_rank_label": "L#513 \u00b7 T15"
+          "league_rank_label": "L#512",
+          "category_rank_label": "L#512 \u00b7 T14"
+        },
+        {
+          "player": "Jack Williams",
+          "player_norm": "jack williams",
+          "pos": "",
+          "rank_on_team": 15,
+          "bottom_rank_on_team": null,
+          "leader_slice": "mid",
+          "team_rank_label": "",
+          "bottom3_on_team": false,
+          "season_avg": 1.04,
+          "game_score": 0.16,
+          "pp_line": null,
+          "pp_edge": null,
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
+          "overperform_vs_weak": false,
+          "fades_vs_elite": false,
+          "def_boost": null,
+          "avg_delta_vs_elite": null,
+          "league_rank": 524,
+          "league_n": 791,
+          "league_rank_label": "L#524",
+          "category_rank_label": "L#524 \u00b7 T15"
         },
         {
           "player": "Jake Christiansen",
@@ -59164,10 +59239,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 518,
+          "league_rank": 516,
           "league_n": 791,
-          "league_rank_label": "L#518",
-          "category_rank_label": "L#518 \u00b7 T16"
+          "league_rank_label": "L#516",
+          "category_rank_label": "L#516 \u00b7 T16"
         },
         {
           "player": "Ryan McLeod",
@@ -59188,10 +59263,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 524,
+          "league_rank": 523,
           "league_n": 791,
-          "league_rank_label": "L#524",
-          "category_rank_label": "L#524 \u00b7 T17"
+          "league_rank_label": "L#523",
+          "category_rank_label": "L#523 \u00b7 T17"
         },
         {
           "player": "Max Sasson",
@@ -59832,10 +59907,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 521,
+          "league_rank": 520,
           "league_n": 791,
-          "league_rank_label": "L#521",
-          "category_rank_label": "L#521 \u00b7 T18"
+          "league_rank_label": "L#520",
+          "category_rank_label": "L#520 \u00b7 T18"
         },
         {
           "player": "Nolan Allan",
@@ -60036,10 +60111,10 @@
           "bottom3_on_team": false,
           "season_avg": 3.29,
           "game_score": 1.77,
-          "pp_line": 1.5,
-          "pp_edge": 2.7,
+          "pp_line": 2.5,
+          "pp_edge": 1.7,
           "edge": "TOP_EDGE",
-          "notes": "PP edge +2.7 on board tonight vs #18 defense.",
+          "notes": "PP edge +1.7 on board tonight.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": 0.5254493632984363,
@@ -60294,11 +60369,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 515,
+          "league_rank": 514,
           "league_n": 791,
-          "league_rank_label": "L#515",
+          "league_rank_label": "L#514",
           "opp_def_rank": 18,
-          "category_rank_label": "L#515 \u00b7 T11 \u00b7 vs #18 shot D"
+          "category_rank_label": "L#514 \u00b7 T11 \u00b7 vs #18 shot D"
         },
         {
           "player": "Connor Murphy",
@@ -60946,10 +61021,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 514,
+          "league_rank": 513,
           "league_n": 791,
-          "league_rank_label": "L#514",
-          "category_rank_label": "L#514 \u00b7 T19"
+          "league_rank_label": "L#513",
+          "category_rank_label": "L#513 \u00b7 T19"
         },
         {
           "player": "Otto Stenberg",
@@ -62078,11 +62153,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 510,
+          "league_rank": 508,
           "league_n": 791,
-          "league_rank_label": "L#510",
+          "league_rank_label": "L#508",
           "opp_def_rank": 32,
-          "category_rank_label": "L#510 \u00b7 T13 \u00b7 vs #32 shot D"
+          "category_rank_label": "L#508 \u00b7 T13 \u00b7 vs #32 shot D"
         },
         {
           "player": "Ben Meyers",
@@ -62271,10 +62346,10 @@
           "fades_vs_elite": false,
           "def_boost": 0.2390316071097612,
           "avg_delta_vs_elite": -0.0575206010609103,
-          "league_rank": 115,
+          "league_rank": 116,
           "league_n": 791,
-          "league_rank_label": "L#115",
-          "category_rank_label": "L#115 \u00b7 T3"
+          "league_rank_label": "L#116",
+          "category_rank_label": "L#116 \u00b7 T3"
         },
         {
           "player": "Josh Morrissey",
@@ -63033,8 +63108,8 @@
           "bottom3_on_team": false,
           "season_avg": 1.4,
           "game_score": 0.56,
-          "pp_line": null,
-          "pp_edge": null,
+          "pp_line": 1.5,
+          "pp_edge": 0.1,
           "edge": "NEUTRAL",
           "notes": "No strong matchup edge either way.",
           "overperform_vs_weak": false,
@@ -63148,35 +63223,10 @@
           "category_rank_label": "L#427 \u00b7 T11 \u00b7 vs #8 shot D"
         },
         {
-          "player": "Ryan Pulock",
-          "player_norm": "ryan pulock",
-          "pos": "D",
-          "rank_on_team": 12,
-          "bottom_rank_on_team": null,
-          "leader_slice": "mid",
-          "team_rank_label": "",
-          "bottom3_on_team": false,
-          "season_avg": 1.11,
-          "game_score": 0.22,
-          "pp_line": null,
-          "pp_edge": null,
-          "edge": "NEUTRAL",
-          "notes": "No strong matchup edge either way.",
-          "overperform_vs_weak": false,
-          "fades_vs_elite": false,
-          "def_boost": null,
-          "avg_delta_vs_elite": null,
-          "league_rank": 493,
-          "league_n": 791,
-          "league_rank_label": "L#493",
-          "opp_def_rank": 8,
-          "category_rank_label": "L#493 \u00b7 T12 \u00b7 vs #8 shot D"
-        },
-        {
           "player": "Ondrej Palat",
           "player_norm": "ondrej palat",
           "pos": "F",
-          "rank_on_team": 13,
+          "rank_on_team": 12,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
           "team_rank_label": "",
@@ -63191,17 +63241,17 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 519,
+          "league_rank": 518,
           "league_n": 791,
-          "league_rank_label": "L#519",
+          "league_rank_label": "L#518",
           "opp_def_rank": 8,
-          "category_rank_label": "L#519 \u00b7 T13 \u00b7 vs #8 shot D"
+          "category_rank_label": "L#518 \u00b7 T12 \u00b7 vs #8 shot D"
         },
         {
           "player": "Matthew Kessel",
           "player_norm": "matthew kessel",
           "pos": "D",
-          "rank_on_team": 14,
+          "rank_on_team": 13,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
           "team_rank_label": "",
@@ -63220,13 +63270,13 @@
           "league_n": 791,
           "league_rank_label": "L#552",
           "opp_def_rank": 8,
-          "category_rank_label": "L#552 \u00b7 T14 \u00b7 vs #8 shot D"
+          "category_rank_label": "L#552 \u00b7 T13 \u00b7 vs #8 shot D"
         },
         {
           "player": "Casey Cizikas",
           "player_norm": "casey cizikas",
           "pos": "F",
-          "rank_on_team": 15,
+          "rank_on_team": 14,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
           "team_rank_label": "B3",
@@ -63245,13 +63295,13 @@
           "league_n": 791,
           "league_rank_label": "L#628",
           "opp_def_rank": 8,
-          "category_rank_label": "L#628 \u00b7 T15 \u00b7 vs #8 shot D"
+          "category_rank_label": "L#628 \u00b7 T14 \u00b7 vs #8 shot D"
         },
         {
           "player": "Scott Mayfield",
           "player_norm": "scott mayfield",
           "pos": "D",
-          "rank_on_team": 16,
+          "rank_on_team": 15,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
           "team_rank_label": "B2",
@@ -63270,13 +63320,13 @@
           "league_n": 791,
           "league_rank_label": "L#639",
           "opp_def_rank": 8,
-          "category_rank_label": "L#639 \u00b7 T16 \u00b7 vs #8 shot D"
+          "category_rank_label": "L#639 \u00b7 T15 \u00b7 vs #8 shot D"
         },
         {
           "player": "Kyle MacLean",
           "player_norm": "kyle maclean",
           "pos": "F",
-          "rank_on_team": 17,
+          "rank_on_team": 16,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
           "team_rank_label": "B1",
@@ -63295,7 +63345,7 @@
           "league_n": 791,
           "league_rank_label": "L#771",
           "opp_def_rank": 8,
-          "category_rank_label": "L#771 \u00b7 T17 \u00b7 vs #8 shot D"
+          "category_rank_label": "L#771 \u00b7 T16 \u00b7 vs #8 shot D"
         }
       ]
     },
@@ -63636,11 +63686,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 506,
+          "league_rank": 505,
           "league_n": 791,
-          "league_rank_label": "L#506",
+          "league_rank_label": "L#505",
           "opp_def_rank": 29,
-          "category_rank_label": "L#506 \u00b7 T13 \u00b7 vs #29 shot D"
+          "category_rank_label": "L#505 \u00b7 T13 \u00b7 vs #29 shot D"
         },
         {
           "player": "Joel Edmundson",
@@ -64143,10 +64193,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 505,
+          "league_rank": 504,
           "league_n": 791,
-          "league_rank_label": "L#505",
-          "category_rank_label": "L#505 \u00b7 T14"
+          "league_rank_label": "L#504",
+          "category_rank_label": "L#504 \u00b7 T14"
         },
         {
           "player": "William Wallinder",
@@ -64167,10 +64217,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 523,
+          "league_rank": 522,
           "league_n": 791,
-          "league_rank_label": "L#523",
-          "category_rank_label": "L#523 \u00b7 T15"
+          "league_rank_label": "L#522",
+          "category_rank_label": "L#522 \u00b7 T15"
         },
         {
           "player": "Albert Johansson",
@@ -64883,10 +64933,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 512,
+          "league_rank": 511,
           "league_n": 791,
-          "league_rank_label": "L#512",
-          "category_rank_label": "L#512 \u00b7 T19"
+          "league_rank_label": "L#511",
+          "category_rank_label": "L#511 \u00b7 T19"
         },
         {
           "player": "Simon Benoit",
@@ -65147,11 +65197,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 114,
+          "league_rank": 115,
           "league_n": 791,
-          "league_rank_label": "L#114",
+          "league_rank_label": "L#115",
           "opp_def_rank": 5,
-          "category_rank_label": "L#114 \u00b7 T5 \u00b7 vs #5 shot D"
+          "category_rank_label": "L#115 \u00b7 T5 \u00b7 vs #5 shot D"
         },
         {
           "player": "Aliaksei Protas",
@@ -65189,7 +65239,7 @@
           "bottom3_on_team": false,
           "season_avg": 1.79,
           "game_score": 0.47,
-          "pp_line": 1.5,
+          "pp_line": 0.5,
           "pp_edge": 0.5,
           "edge": "NEUTRAL",
           "notes": "Elite opponent defense \u2014 no clear OVER edge on volume.",
@@ -66271,7 +66321,7 @@
           "leader_slice": "mid",
           "team_rank_label": "",
           "bottom3_on_team": false,
-          "season_avg": 2.15,
+          "season_avg": 2.17,
           "game_score": 0.88,
           "pp_line": null,
           "pp_edge": null,
@@ -66281,10 +66331,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 120,
+          "league_rank": 118,
           "league_n": 791,
-          "league_rank_label": "L#120",
-          "category_rank_label": "L#120 \u00b7 T7"
+          "league_rank_label": "L#118",
+          "category_rank_label": "L#118 \u00b7 T7"
         },
         {
           "player": "Sean Walker",
@@ -67641,10 +67691,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 516,
+          "league_rank": 515,
           "league_n": 791,
-          "league_rank_label": "L#516",
-          "category_rank_label": "L#516 \u00b7 T18"
+          "league_rank_label": "L#515",
+          "category_rank_label": "L#515 \u00b7 T18"
         },
         {
           "player": "Andrew Peeke",
@@ -67867,7 +67917,7 @@
           "leader_slice": "top",
           "team_rank_label": "T2",
           "bottom3_on_team": false,
-          "season_avg": 2.18,
+          "season_avg": 2.19,
           "game_score": 1.0,
           "pp_line": null,
           "pp_edge": null,
@@ -67875,12 +67925,12 @@
           "notes": "No strong matchup edge either way.",
           "overperform_vs_weak": true,
           "fades_vs_elite": false,
-          "def_boost": 0.6631186461137712,
-          "avg_delta_vs_elite": 0.1910213558812805,
-          "league_rank": 116,
+          "def_boost": 0.6196403852442061,
+          "avg_delta_vs_elite": 0.2344996167508457,
+          "league_rank": 112,
           "league_n": 791,
-          "league_rank_label": "L#116",
-          "category_rank_label": "L#116 \u00b7 T2"
+          "league_rank_label": "L#112",
+          "category_rank_label": "L#112 \u00b7 T2"
         },
         {
           "player": "Drake Batherson",
@@ -67925,10 +67975,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 119,
+          "league_rank": 120,
           "league_n": 791,
-          "league_rank_label": "L#119",
-          "category_rank_label": "L#119 \u00b7 T4"
+          "league_rank_label": "L#120",
+          "category_rank_label": "L#120 \u00b7 T4"
         },
         {
           "player": "Jake Sanderson",
@@ -68141,10 +68191,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 411,
+          "league_rank": 412,
           "league_n": 791,
-          "league_rank_label": "L#411",
-          "category_rank_label": "L#411 \u00b7 T13"
+          "league_rank_label": "L#412",
+          "category_rank_label": "L#412 \u00b7 T13"
         },
         {
           "player": "Jordan Spence",
@@ -68237,10 +68287,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 511,
+          "league_rank": 510,
           "league_n": 791,
-          "league_rank_label": "L#511",
-          "category_rank_label": "L#511 \u00b7 T17"
+          "league_rank_label": "L#510",
+          "category_rank_label": "L#510 \u00b7 T17"
         },
         {
           "player": "Lassi Thomson",
@@ -69405,10 +69455,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 419,
+          "league_rank": 420,
           "league_n": 791,
-          "league_rank_label": "L#419",
-          "category_rank_label": "L#419 \u00b7 T16"
+          "league_rank_label": "L#420",
+          "category_rank_label": "L#420 \u00b7 T16"
         },
         {
           "player": "Victor Hedman",
@@ -69429,10 +69479,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 422,
+          "league_rank": 423,
           "league_n": 791,
-          "league_rank_label": "L#422",
-          "category_rank_label": "L#422 \u00b7 T17"
+          "league_rank_label": "L#423",
+          "category_rank_label": "L#423 \u00b7 T17"
         },
         {
           "player": "Zemgus Girgensons",
@@ -69881,9 +69931,9 @@
           "season_avg": 1.47,
           "game_score": 0.64,
           "pp_line": 2.0,
-          "pp_edge": 1.2,
-          "edge": "OK_EDGE",
-          "notes": "PP edge +1.2 on board tonight.",
+          "pp_edge": -1.2,
+          "edge": "AVOID",
+          "notes": "PP edge -1.2 on board \u2014 skip OVER.",
           "overperform_vs_weak": false,
           "fades_vs_elite": false,
           "def_boost": null,
@@ -69938,11 +69988,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 508,
+          "league_rank": 506,
           "league_n": 791,
-          "league_rank_label": "L#508",
+          "league_rank_label": "L#506",
           "opp_def_rank": 28,
-          "category_rank_label": "L#508 \u00b7 T10 \u00b7 vs #28 shot D"
+          "category_rank_label": "L#506 \u00b7 T10 \u00b7 vs #28 shot D"
         },
         {
           "player": "Jamie Oleksiak",
@@ -70781,11 +70831,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 113,
+          "league_rank": 114,
           "league_n": 791,
-          "league_rank_label": "L#113",
+          "league_rank_label": "L#114",
           "opp_def_rank": 22,
-          "category_rank_label": "L#113 \u00b7 T4 \u00b7 vs #22 shot D"
+          "category_rank_label": "L#114 \u00b7 T4 \u00b7 vs #22 shot D"
         },
         {
           "player": "Zach Benson",
@@ -70823,8 +70873,8 @@
           "bottom3_on_team": false,
           "season_avg": 1.72,
           "game_score": 0.45,
-          "pp_line": 1.5,
-          "pp_edge": 0.7,
+          "pp_line": 0.5,
+          "pp_edge": 0.3,
           "edge": "TOP_EDGE",
           "notes": "Strong avg vs soft defense tier.",
           "overperform_vs_weak": false,
@@ -70838,10 +70888,35 @@
           "category_rank_label": "L#218 \u00b7 T6 \u00b7 vs #22 shot D"
         },
         {
+          "player": "Jason Zucker",
+          "player_norm": "jason zucker",
+          "pos": "F",
+          "rank_on_team": 7,
+          "bottom_rank_on_team": null,
+          "leader_slice": "mid",
+          "team_rank_label": "",
+          "bottom3_on_team": false,
+          "season_avg": 1.65,
+          "game_score": 0.46,
+          "pp_line": 0.5,
+          "pp_edge": 1.3,
+          "edge": "OK_EDGE",
+          "notes": "PP edge +1.3 on board tonight.",
+          "overperform_vs_weak": false,
+          "fades_vs_elite": false,
+          "def_boost": null,
+          "avg_delta_vs_elite": null,
+          "league_rank": 243,
+          "league_n": 791,
+          "league_rank_label": "L#243",
+          "opp_def_rank": 22,
+          "category_rank_label": "L#243 \u00b7 T7 \u00b7 vs #22 shot D"
+        },
+        {
           "player": "Olen Zellweger",
           "player_norm": "olen zellweger",
           "pos": "D",
-          "rank_on_team": 7,
+          "rank_on_team": 8,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -70860,13 +70935,13 @@
           "league_n": 791,
           "league_rank_label": "L#338",
           "opp_def_rank": 22,
-          "category_rank_label": "L#338 \u00b7 T7 \u00b7 vs #22 shot D"
+          "category_rank_label": "L#338 \u00b7 T8 \u00b7 vs #22 shot D"
         },
         {
           "player": "Konsta Helenius",
           "player_norm": "konsta helenius",
           "pos": "F",
-          "rank_on_team": 8,
+          "rank_on_team": 9,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -70885,13 +70960,13 @@
           "league_n": 791,
           "league_rank_label": "L#380",
           "opp_def_rank": 22,
-          "category_rank_label": "L#380 \u00b7 T8 \u00b7 vs #22 shot D"
+          "category_rank_label": "L#380 \u00b7 T9 \u00b7 vs #22 shot D"
         },
         {
           "player": "Braden Schneider",
           "player_norm": "braden schneider",
           "pos": "D",
-          "rank_on_team": 9,
+          "rank_on_team": 10,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -70910,13 +70985,13 @@
           "league_n": 791,
           "league_rank_label": "L#433",
           "opp_def_rank": 22,
-          "category_rank_label": "L#433 \u00b7 T9 \u00b7 vs #22 shot D"
+          "category_rank_label": "L#433 \u00b7 T10 \u00b7 vs #22 shot D"
         },
         {
           "player": "Owen Power",
           "player_norm": "owen power",
           "pos": "D",
-          "rank_on_team": 10,
+          "rank_on_team": 11,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -70935,13 +71010,38 @@
           "league_n": 791,
           "league_rank_label": "L#455",
           "opp_def_rank": 22,
-          "category_rank_label": "L#455 \u00b7 T10 \u00b7 vs #22 shot D"
+          "category_rank_label": "L#455 \u00b7 T11 \u00b7 vs #22 shot D"
+        },
+        {
+          "player": "Louis Crevier",
+          "player_norm": "louis crevier",
+          "pos": "D",
+          "rank_on_team": 12,
+          "bottom_rank_on_team": null,
+          "leader_slice": "mid",
+          "team_rank_label": "",
+          "bottom3_on_team": false,
+          "season_avg": 1.15,
+          "game_score": 0.23,
+          "pp_line": null,
+          "pp_edge": null,
+          "edge": "OK_EDGE",
+          "notes": "Solid vs average-or-softer opponent defense.",
+          "overperform_vs_weak": false,
+          "fades_vs_elite": false,
+          "def_boost": null,
+          "avg_delta_vs_elite": null,
+          "league_rank": 468,
+          "league_n": 791,
+          "league_rank_label": "L#468",
+          "opp_def_rank": 22,
+          "category_rank_label": "L#468 \u00b7 T12 \u00b7 vs #22 shot D"
         },
         {
           "player": "Conor Timmins",
           "player_norm": "conor timmins",
           "pos": "D",
-          "rank_on_team": 11,
+          "rank_on_team": 13,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -70960,13 +71060,13 @@
           "league_n": 791,
           "league_rank_label": "L#589",
           "opp_def_rank": 22,
-          "category_rank_label": "L#589 \u00b7 T11 \u00b7 vs #22 shot D"
+          "category_rank_label": "L#589 \u00b7 T13 \u00b7 vs #22 shot D"
         },
         {
           "player": "Sam Carrick",
           "player_norm": "sam carrick",
           "pos": "F",
-          "rank_on_team": 12,
+          "rank_on_team": 14,
           "bottom_rank_on_team": null,
           "leader_slice": "mid",
           "team_rank_label": "",
@@ -70985,13 +71085,13 @@
           "league_n": 791,
           "league_rank_label": "L#597",
           "opp_def_rank": 22,
-          "category_rank_label": "L#597 \u00b7 T12 \u00b7 vs #22 shot D"
+          "category_rank_label": "L#597 \u00b7 T14 \u00b7 vs #22 shot D"
         },
         {
           "player": "Peyton Krebs",
           "player_norm": "peyton krebs",
           "pos": "F",
-          "rank_on_team": 13,
+          "rank_on_team": 15,
           "bottom_rank_on_team": 5,
           "leader_slice": "bottom",
           "team_rank_label": "",
@@ -71010,13 +71110,13 @@
           "league_n": 791,
           "league_rank_label": "L#645",
           "opp_def_rank": 22,
-          "category_rank_label": "L#645 \u00b7 T13 \u00b7 vs #22 shot D"
+          "category_rank_label": "L#645 \u00b7 T15 \u00b7 vs #22 shot D"
         },
         {
           "player": "Zach Metsa",
           "player_norm": "zach metsa",
           "pos": "D",
-          "rank_on_team": 14,
+          "rank_on_team": 16,
           "bottom_rank_on_team": 4,
           "leader_slice": "bottom",
           "team_rank_label": "",
@@ -71035,13 +71135,13 @@
           "league_n": 791,
           "league_rank_label": "L#674",
           "opp_def_rank": 22,
-          "category_rank_label": "L#674 \u00b7 T14 \u00b7 vs #22 shot D"
+          "category_rank_label": "L#674 \u00b7 T16 \u00b7 vs #22 shot D"
         },
         {
           "player": "Beck Malenstyn",
           "player_norm": "beck malenstyn",
           "pos": "F",
-          "rank_on_team": 15,
+          "rank_on_team": 17,
           "bottom_rank_on_team": 3,
           "leader_slice": "bottom",
           "team_rank_label": "B3",
@@ -71060,13 +71160,13 @@
           "league_n": 791,
           "league_rank_label": "L#706",
           "opp_def_rank": 22,
-          "category_rank_label": "L#706 \u00b7 T15 \u00b7 vs #22 shot D"
+          "category_rank_label": "L#706 \u00b7 T17 \u00b7 vs #22 shot D"
         },
         {
           "player": "Tyson Kozak",
           "player_norm": "tyson kozak",
           "pos": "F",
-          "rank_on_team": 16,
+          "rank_on_team": 18,
           "bottom_rank_on_team": 2,
           "leader_slice": "bottom",
           "team_rank_label": "B2",
@@ -71085,13 +71185,13 @@
           "league_n": 791,
           "league_rank_label": "L#732",
           "opp_def_rank": 22,
-          "category_rank_label": "L#732 \u00b7 T16 \u00b7 vs #22 shot D"
+          "category_rank_label": "L#732 \u00b7 T18 \u00b7 vs #22 shot D"
         },
         {
           "player": "Justin Danforth",
           "player_norm": "justin danforth",
           "pos": "F",
-          "rank_on_team": 17,
+          "rank_on_team": 19,
           "bottom_rank_on_team": 1,
           "leader_slice": "bottom",
           "team_rank_label": "B1",
@@ -71110,7 +71210,7 @@
           "league_n": 791,
           "league_rank_label": "L#779",
           "opp_def_rank": 22,
-          "category_rank_label": "L#779 \u00b7 T17 \u00b7 vs #22 shot D"
+          "category_rank_label": "L#779 \u00b7 T19 \u00b7 vs #22 shot D"
         }
       ]
     },
@@ -71295,10 +71395,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 112,
+          "league_rank": 113,
           "league_n": 791,
-          "league_rank_label": "L#112",
-          "category_rank_label": "L#112 \u00b7 T7"
+          "league_rank_label": "L#113",
+          "category_rank_label": "L#113 \u00b7 T7"
         },
         {
           "player": "Michael McCarron",
@@ -71463,10 +71563,10 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 520,
+          "league_rank": 519,
           "league_n": 791,
-          "league_rank_label": "L#520",
-          "category_rank_label": "L#520 \u00b7 T14"
+          "league_rank_label": "L#519",
+          "category_rank_label": "L#519 \u00b7 T14"
         },
         {
           "player": "Matt Kiersted",
@@ -72388,8 +72488,8 @@
           "bottom3_on_team": false,
           "season_avg": 1.68,
           "game_score": 0.88,
-          "pp_line": 2.0,
-          "pp_edge": 0.8,
+          "pp_line": 0.5,
+          "pp_edge": 0.7,
           "edge": "TOP_EDGE",
           "notes": "Strong avg vs soft defense tier.",
           "overperform_vs_weak": false,
@@ -72413,7 +72513,7 @@
           "bottom3_on_team": false,
           "season_avg": 1.6,
           "game_score": 0.4,
-          "pp_line": 1.5,
+          "pp_line": 0.5,
           "pp_edge": 0.5,
           "edge": "TOP_EDGE",
           "notes": "Strong avg vs soft defense tier.",
@@ -72546,11 +72646,11 @@
           "fades_vs_elite": false,
           "def_boost": null,
           "avg_delta_vs_elite": null,
-          "league_rank": 522,
+          "league_rank": 521,
           "league_n": 791,
-          "league_rank_label": "L#522",
+          "league_rank_label": "L#521",
           "opp_def_rank": 25,
-          "category_rank_label": "L#522 \u00b7 T12 \u00b7 vs #25 shot D"
+          "category_rank_label": "L#521 \u00b7 T12 \u00b7 vs #25 shot D"
         },
         {
           "player": "Marat Khusnutdinov",
