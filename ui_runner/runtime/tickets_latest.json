@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30 10:01:56 UTC",
+  "generated_at": "2026-12-30 15:25:43 UTC",
   "date": "2026-12-30",
   "tennis_date": "2026-12-30",
   "filters": {
@@ -4660,15 +4660,20 @@
   "hot_legs": 8,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 0.5525,
-    "ok": 0.45367999999999997,
-    "marginal": 0.293005
+    "strong": 1.4,
+    "ok": 1.15,
+    "marginal": 1.0
   },
   "tier_ev_thresholds_by_legs": {
+    "2": {
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
+    },
     "3": {
-      "strong": 0.5525,
-      "ok": 0.45367999999999997,
-      "marginal": 0.293005
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     }
   },
   "tier_ev_percentiles": {
@@ -4691,9 +4696,9 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 30,
+    "legs_checked": 0,
     "failed_goblin": 0,
-    "failed_tier": 1,
+    "failed_tier": 0,
     "failed_streak": 0
   },
   "max_legs": 3,
@@ -4725,12 +4730,13 @@
   "allow_standard": true,
   "strong_builder_count": 21,
   "core_build_count": 7,
-  "slate_exposure_dropped": 2,
+  "slate_exposure_dropped": 3,
   "slate_exposure_reasons": [
     "2026-12-30|NBA Core Power 2 #1|1:nonanchor_cap:baylor scheierman:1>=1",
-    "2026-12-30|NBA1Q 2-Leg Goblin OVER|1:anchor_cap:daniss jenkins:1>=1"
+    "2026-12-30|NBA1Q 2-Leg Goblin OVER|1:anchor_cap:daniss jenkins:1>=1",
+    "2026-12-30|STRONG 2-Leg|8:same_prop:derik queen::rebounds::OVER"
   ],
-  "player_slip_cap_dropped": 2,
+  "player_slip_cap_dropped": 3,
   "slate_exposure_snapshot": {
     "ace bailey": {
       "anchor_tickets": 1,
@@ -4950,9 +4956,10 @@
   "grade_pool": true,
   "run_ids": [
     "20261230_071159_901903",
-    "20261230_094757_431161"
+    "20261230_094757_431161",
+    "20261230_151247_954316"
   ],
-  "latest_run_id": "20261230_094757_431161",
+  "latest_run_id": "20261230_151247_954316",
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "step8_root": "H:\\PropORACLE_main_cp",
   "pool": {
