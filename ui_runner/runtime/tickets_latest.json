@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30 07:19:44 UTC",
+  "generated_at": "2026-12-30 09:55:14 UTC",
   "date": "2026-12-30",
   "tennis_date": "2026-12-30",
   "filters": {
@@ -14,166 +14,8 @@
   },
   "bankroll": null,
   "ticket_track": "goblin100",
-  "mode": "goblin100+graded_main",
+  "mode": "graded_main",
   "groups": [
-    {
-      "group_name": "X-Sport Goblin-100 Power 3",
-      "n_legs": 3,
-      "power_payout": 2.3,
-      "flex_payout": null,
-      "tickets": [
-        {
-          "web_group_name": "X-Sport Goblin-100 Power 3",
-          "ticket_id": "2026-12-30|X-Sport Goblin-100 Power 3|1",
-          "ticket_no": 1,
-          "ticket_track": "goblin100",
-          "mode": "goblin100",
-          "exclude_from_winrate": false,
-          "avg_hit_rate": 0.9333,
-          "est_win_prob": 0.444,
-          "est_flex_cash_prob": null,
-          "base_power_payout": 2.3,
-          "ev_power": 0.022,
-          "core_build": true,
-          "core_recipe": "goblin100",
-          "core_label": "Goblin-100 (L5=5 + L10>=8 + D + cover; Platinum preferred)",
-          "pool_policy": "goblin100",
-          "strong_builder": false,
-          "legs": [
-            {
-              "ticket_id": "2026-12-30|X-Sport Goblin-100 Power 3|1",
-              "ticket_track": "goblin100",
-              "sport": "CFB",
-              "player": "Rocco Becht",
-              "team": "PSU",
-              "opp": "UK",
-              "prop_type": "Pass Yards",
-              "pick_type": "Goblin",
-              "direction": "OVER",
-              "line": 169.5,
-              "edge": 50.08,
-              "abs_edge": 50.08,
-              "pick_platform": "prizepicks",
-              "hit_rate": 0.8,
-              "ml_prob": null,
-              "standard_line": null,
-              "line_underdog": null,
-              "line_draftkings": null,
-              "line_vegas": null,
-              "best_cross_book": "PP",
-              "best_cross_line": 169.5,
-              "cross_edge_vs_pp": 0.0,
-              "tier": "C",
-              "def_tier": "Below Avg",
-              "l5_over": 4.0,
-              "l5_under": null,
-              "l5_side_hit_rate": 0.8,
-              "leg_prob_used": 0.763,
-              "leg_prob_source": "goblin100_hist",
-              "canonical_leg_id": "leg_1a53e1fea887f4bbd3d3",
-              "game_date": "2026-12-30",
-              "badge": "Diamond",
-              "cover": 50.08,
-              "matchup": "PSU vs UK"
-            },
-            {
-              "ticket_id": "2026-12-30|X-Sport Goblin-100 Power 3|1",
-              "ticket_track": "goblin100",
-              "sport": "CBB",
-              "player": "Quinn Ellis",
-              "team": "SJU",
-              "opp": "PROV",
-              "prop_type": "Pts+Rebs+Asts",
-              "pick_type": "Goblin",
-              "direction": "OVER",
-              "line": 19.5,
-              "edge": 3.07,
-              "abs_edge": 3.07,
-              "pick_platform": "prizepicks",
-              "hit_rate": 1.0,
-              "ml_prob": 0.7193138599395752,
-              "standard_line": null,
-              "line_underdog": null,
-              "line_draftkings": null,
-              "line_vegas": null,
-              "best_cross_book": "PP",
-              "best_cross_line": 19.5,
-              "cross_edge_vs_pp": 0.0,
-              "tier": "C",
-              "def_tier": "Weak",
-              "l5_over": 5.0,
-              "l5_under": null,
-              "l5_side_hit_rate": 1.0,
-              "leg_prob_used": 0.763,
-              "leg_prob_source": "goblin100_hist",
-              "canonical_leg_id": "leg_a4eb1ceb93e3270abd07",
-              "game_date": "2026-12-30",
-              "badge": "Diamond",
-              "cover": 3.07,
-              "matchup": "SJU vs PROV"
-            },
-            {
-              "ticket_id": "2026-12-30|X-Sport Goblin-100 Power 3|1",
-              "ticket_track": "goblin100",
-              "sport": "CBB",
-              "player": "Quinn Ellis",
-              "team": "SJU",
-              "opp": "PROV",
-              "prop_type": "Rebounds",
-              "pick_type": "Goblin",
-              "direction": "OVER",
-              "line": 4.5,
-              "edge": 0.93,
-              "abs_edge": 0.93,
-              "pick_platform": "prizepicks",
-              "hit_rate": 1.0,
-              "ml_prob": 0.8,
-              "standard_line": null,
-              "line_underdog": null,
-              "line_draftkings": null,
-              "line_vegas": null,
-              "best_cross_book": "PP",
-              "best_cross_line": 4.5,
-              "cross_edge_vs_pp": 0.0,
-              "tier": "C",
-              "def_tier": "Weak",
-              "l5_over": 5.0,
-              "l5_under": null,
-              "l5_side_hit_rate": 1.0,
-              "leg_prob_used": 0.763,
-              "leg_prob_source": "goblin100_hist",
-              "canonical_leg_id": "leg_4be1dfb879fdbb894233",
-              "game_date": "2026-12-30",
-              "badge": "Diamond",
-              "cover": 0.93,
-              "matchup": "SJU vs PROV"
-            }
-          ],
-          "n_legs": 3,
-          "play": "Power",
-          "payout": {
-            "ticket_type": "power",
-            "p_all_win": 0.444,
-            "p_miss_1": 0.0,
-            "ev": 0.022,
-            "recommendation": "SKIP",
-            "entry_10_to_win_guarantee": 23.0,
-            "entry_20_to_win_guarantee": 46.0,
-            "audit_all_hit_x": 2.3,
-            "payout_source": "pending_live",
-            "payout_note": "Power all-hit 2.3x from goblin_3. EV = expected N-correct multiple - 1.",
-            "n_correct": {
-              "3": 2.3
-            },
-            "ev_formula": "E[N-correct] - 1",
-            "captured_at": null
-          },
-          "empirical_recommendation": "SKIP"
-        }
-      ],
-      "board_date": "2026-12-30",
-      "board_fallback": false
-    },
     {
       "group_name": "STRONG 3-Leg",
       "n_legs": 3,
@@ -4818,15 +4660,20 @@
   "hot_legs": 8,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 0.5525,
-    "ok": 0.4296,
-    "marginal": 0.15255000000000002
+    "strong": 1.4,
+    "ok": 1.15,
+    "marginal": 1.0
   },
   "tier_ev_thresholds_by_legs": {
+    "2": {
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
+    },
     "3": {
-      "strong": 0.5525,
-      "ok": 0.4296,
-      "marginal": 0.15255000000000002
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     }
   },
   "tier_ev_percentiles": {
@@ -4849,9 +4696,9 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 30,
+    "legs_checked": 0,
     "failed_goblin": 0,
-    "failed_tier": 1,
+    "failed_tier": 0,
     "failed_streak": 0
   },
   "max_legs": 3,
@@ -4883,30 +4730,12 @@
   "allow_standard": true,
   "strong_builder_count": 21,
   "core_build_count": 7,
-  "slate_exposure_dropped": 20,
+  "slate_exposure_dropped": 2,
   "slate_exposure_reasons": [
-    "2026-12-30|STRONG 2-Leg|1:anchor_cap:kevin huerter:1>=1",
-    "2026-12-30|STRONG 2-Leg|2:anchor_cap:landry shamet:1>=1",
-    "2026-12-30|STRONG 2-Leg|3:anchor_cap:daniss jenkins:1>=1",
-    "2026-12-30|STRONG 2-Leg|4:nonanchor_cap:jakob poeltl:1>=1",
-    "2026-12-30|STRONG 2-Leg|5:nonanchor_cap:derrick white:1>=1",
-    "2026-12-30|STRONG 2-Leg|6:nonanchor_cap:jalen brunson:1>=1",
-    "2026-12-30|STRONG 2-Leg|7:nonanchor_cap:saddiq bey:1>=1",
-    "2026-12-30|STRONG 2-Leg|8:anchor_cap:mitchell robinson:1>=1",
-    "2026-12-30|STRONG 2-Leg|9:anchor_cap:derik queen:1>=1",
-    "2026-12-30|STRONG 2-Leg|10:nonanchor_cap:jeremiah fears:1>=1",
-    "2026-12-30|STRONG 2-Leg|11:nonanchor_cap:jalen green:1>=1",
-    "2026-12-30|STRONG 2-Leg|12:nonanchor_cap:matas buzelis:1>=1",
-    "2026-12-30|NBA Core Power 2 #1|1:same_prop:baylor scheierman::pts+rebs::OVER",
-    "2026-12-30|NBA Core Flex 3 #2|1:nonanchor_cap:alperen sengun:1>=1",
-    "2026-12-30|CBB Core Flex 3 #2|1:nonanchor_cap:isaiah elohim:1>=1",
-    "2026-12-30|CBB Core Power 2 #2|1:nonanchor_cap:terrence brown:1>=1",
-    "2026-12-30|NBA1Q 2-Leg Goblin OVER|1:nonanchor_cap:paul george:1>=1",
-    "2026-12-30|NBA1Q 2-Leg Goblin OVER|1:anchor_cap:daniss jenkins:1>=1",
-    "2026-12-30|NBA1Q 3-Leg Goblin OVER|1:nonanchor_cap:paul george:1>=1",
-    "2026-12-30|NBA1Q 3-Leg Goblin OVER|1:anchor_cap:daniss jenkins:1>=1"
+    "2026-12-30|NBA Core Power 2 #1|1:nonanchor_cap:baylor scheierman:1>=1",
+    "2026-12-30|NBA1Q 2-Leg Goblin OVER|1:anchor_cap:daniss jenkins:1>=1"
   ],
-  "player_slip_cap_dropped": 20,
+  "player_slip_cap_dropped": 2,
   "slate_exposure_snapshot": {
     "ace bailey": {
       "anchor_tickets": 1,
@@ -5104,21 +4933,6 @@
         "payton pritchard::points::OVER"
       ]
     },
-    "quinn ellis": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 1,
-      "props": [
-        "quinn ellis::pts+rebs+asts::OVER",
-        "quinn ellis::rebounds::OVER"
-      ]
-    },
-    "rocco becht": {
-      "anchor_tickets": 1,
-      "nonanchor_tickets": 0,
-      "props": [
-        "rocco becht::pass yards::OVER"
-      ]
-    },
     "saddiq bey": {
       "anchor_tickets": 0,
       "nonanchor_tickets": 1,
@@ -5140,39 +4954,29 @@
   "run_archived_at": "2026-12-30T07:11:59.905843+00:00",
   "grade_pool": true,
   "run_ids": [
-    "20261230_071159_901903"
+    "20261230_071159_901903",
+    "20261230_094757_431161"
   ],
-  "latest_run_id": "20261230_071159_901903",
+  "latest_run_id": "20261230_094757_431161",
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "step8_root": "H:\\PropORACLE_main_cp",
   "pool": {
-    "goblin_100": 5,
-    "goblin_100_raw": 5,
-    "standard_allowlist": 0,
-    "standard_allowlist_raw": 0,
-    "standard_yolo": 0,
-    "standard_yolo_raw": 0,
+    "goblin_100": 10,
+    "goblin_100_raw": 10,
+    "standard_allowlist": 1,
+    "standard_allowlist_raw": 1,
+    "standard_yolo": 1,
+    "standard_yolo_raw": 1,
     "standard_power3": 0,
     "standard_power3_raw": 0,
     "nflp_goblin": 0,
     "nflp_goblin_raw": 0
   },
   "tracks": [
-    "goblin100",
     "graded_main"
   ],
-  "schedule_gate_blocked": 2,
+  "schedule_gate_blocked": 5,
   "sport_boards": [
-    {
-      "sport": "CBB",
-      "date": "2026-12-30",
-      "fallback": false
-    },
-    {
-      "sport": "CFB",
-      "date": "2026-12-30",
-      "fallback": false
-    },
     {
       "sport": "NBA",
       "date": "2026-12-30",
