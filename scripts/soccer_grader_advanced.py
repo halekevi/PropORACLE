@@ -57,7 +57,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 import argparse
 import re
 import unicodedata
-import warnings
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -368,33 +368,34 @@ def normalize_soccer_slate_columns(slate: pd.DataFrame) -> pd.DataFrame:
 
 def filter_soccer_slate_by_date(slate: pd.DataFrame, date_str: str) -> pd.DataFrame:
     """Keep rows for grade date so slate matches fetch_actuals day (PP can include future games)."""
-    if not date_str or slate.empty or "game_time" not in slate.columns:
+    if not date_str or slate.empty:
         return slate
-    try:
-        year = int(str(date_str).strip()[:4])
-    except Exception:
-        return slate
+    target = date.fromisoformat(date_str)
+    col = next((k for k in ("game_date", "Game Date", "start_time", "game_time") if k in slate), None)
+    if col is None:
+        return slate.iloc[0:0].copy()
     # PrizePicks exports often use "MM/DD h:mm AM" without year — anchor to grade year.
-    gt = slate["game_time"].astype(str).str.strip()
+    gt = slate[col].astype(str).str.strip()
     anchored = gt.where(
         ~gt.str.match(r"^\d{1,2}/\d{1,2}\s", na=False),
-        gt + f" {year}",
+        gt + f" {target.year}",
     )
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", UserWarning)
+
+    def eastern_day(raw):
+        if not re.match(r"^(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}\s)", raw):
+            return None
         try:
-            ts = pd.to_datetime(anchored, errors="coerce", format="mixed")
+            ts = pd.Timestamp(raw)
+            if ts.tzinfo is not None:
+                ts = ts.tz_convert("America/New_York")
+            return ts.date()
         except (TypeError, ValueError):
-            ts = pd.to_datetime(anchored, errors="coerce")
-    try:
-        target = pd.to_datetime(date_str).date()
-    except Exception:
-        return slate
-    mask = ts.dt.date == target
+            return None
+
+    # Parse each kickoff once. Bare clock times must never inherit today's date.
+    ts = anchored.map({v: eastern_day(v) for v in anchored.unique()})
+    mask = ts == target
     if not mask.any():
-        if ts.notna().sum() == 0:
-            print("[Soccer Grader] No parseable Game Time — using full slate.")
-            return slate
         # Do not grade tomorrow's PP slate under today's date (caused Jul-14
         # Messi combos / FRA-ESP props to appear on Jul-13 Grades).
         print(
@@ -405,6 +406,34 @@ def filter_soccer_slate_by_date(slate: pd.DataFrame, date_str: str) -> pd.DataFr
         return slate.iloc[0:0].copy()
     print(f"[Soccer Grader] Date filter {date_str}: {int(mask.sum())}/{len(slate)} rows")
     return slate.loc[mask].copy()
+
+
+def load_soccer_grade_slate(path: Path, date_str: str, date_dir: Path) -> pd.DataFrame:
+    """Use one matching snapshot. Late publishes can replace the dated file with tomorrow."""
+    candidates = [path]
+    if date_dir.name == date_str:
+        yesterday = (date.fromisoformat(date_str) - timedelta(days=1)).isoformat()
+        for folder in (date_dir, date_dir.parent / yesterday):
+            candidates.extend([
+                folder / "soccer" / "step8_soccer_direction_clean.xlsx",
+                folder / f"step8_soccer_direction_clean_{folder.name}.xlsx",
+            ])
+    empty = None
+    for candidate in dict.fromkeys(candidates):
+        if not candidate.is_file():
+            continue
+        with pd.ExcelFile(candidate, engine="openpyxl") as book:
+            sheet = "ALL" if "ALL" in book.sheet_names else book.sheet_names[0]
+            frame = normalize_soccer_slate_columns(book.parse(sheet))
+        matched = filter_soccer_slate_by_date(frame, date_str)
+        if not matched.empty:
+            print(f"[Soccer Grader] {date_str}: selected {len(matched)} rows from {candidate}")
+            return matched
+        if empty is None:
+            empty = matched
+    if empty is None:
+        raise FileNotFoundError(path)
+    return empty
 
 
 def build_soccer_actuals_lookup(actuals: pd.DataFrame) -> dict[tuple[str, str, str], float]:
@@ -888,15 +917,11 @@ def main() -> None:
     print("[Soccer Grader] Loading data...")
     try:
         actuals = pd.read_csv(args.actuals, encoding="utf-8")
-        xls = pd.ExcelFile(args.slate, engine="openpyxl")
-        sheet = "ALL" if "ALL" in xls.sheet_names else xls.sheet_names[0]
-        slate = pd.read_excel(args.slate, sheet_name=sheet, engine="openpyxl")
+        slate = load_soccer_grade_slate(Path(args.slate), args.date, Path(args.actuals).parent)
     except Exception as e:
         print(f"❌ Failed: {e}")
         sys.exit(1)
 
-    slate = normalize_soccer_slate_columns(slate)
-    slate = filter_soccer_slate_by_date(slate, args.date)
     try:
         scripts_dir = _REPO_ROOT / "scripts"
         if str(scripts_dir) not in sys.path:
