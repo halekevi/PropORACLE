@@ -475,6 +475,7 @@
       params.set("tab", "Goblin");
       params.set("lowest_goblin", "1");
     }
+    if (document.getElementById("pb-line-moved")?.checked) params.set("line_moved", "1");
     params.set("sort", state.sortKey || "gap");
     params.set("sort_dir", state.sortDir || "desc");
     params.set("page", String(state.page || 1));
@@ -906,6 +907,29 @@
     return rows.length ? Math.max(0, ...rows.map((r) => gapOf(r) || 0)) : 0;
   }
 
+  function clockLabel(iso) {
+    const m = String(iso || "").match(/T(\d{2}):(\d{2})/);
+    if (!m) return "";
+    const h = Number(m[1]);
+    return ((h % 12) || 12) + ":" + m[2] + (h < 12 ? " AM" : " PM");
+  }
+
+  /** "was 12.5, now 11.5 at 9:11 AM", plus a warning when the move broke a 5 of 5. */
+  function lineMoveHtml(r) {
+    const pending = r.score_pending
+      ? `<span class="pb-sub" title="The line is current. Tier and model score return with the next full update.">scores updating</span>`
+      : "";
+    const m = r.line_move;
+    if (!m || num(m.from) == null || num(m.to) == null) return pending;
+    const at = clockLabel(m.at);
+    const text = (m.standard ? "Std was " : "was ") + num(m.from) + ", now " + num(m.to) + (at ? " at " + at : "");
+    const broke = m.broke
+      ? `<span class="pb-move-broke">${m.broke.side === "UNDER" ? "Under" : "Over"} was 5/5, now ${Number(m.broke.hits)}/5</span>`
+      : "";
+    const behind = m.behind ? `<span class="pb-move-broke">this row shows an older line</span>` : "";
+    return `<span class="pb-move" title="First posted Standard line vs our latest fetch">${esc(text)}</span>${broke}${behind}${pending}`;
+  }
+
   function rowHtml(r, ctx) {
     const { flagThin, flagMulti, multi, maxGap } = ctx;
         const key = rowKey(r);
@@ -961,8 +985,8 @@
         <td class="pb-prop pb-dense-col">${r.prop || r.prop_type || NA}</td>
         <td class="pb-prop pb-rich-col"><b>${esc(r.prop || r.prop_type || NA)}</b><span class="pb-pl-line" style="display:flex">` +
           `<span class="pb-arrow ${side === "UNDER" ? "down" : "up"}">${side === "UNDER" ? "▼" : "▲"}</span><b>${num(r.line) == null ? NA : num(r.line)}</b>` +
-          (ptypeLbl ? `<span class="pb-ptype ${ptype}">${ptypeLbl}</span>` : "") + `</span></td>
-        <td class="pb-num pb-dense-col">${fmt2(r.line)}</td>
+          (ptypeLbl ? `<span class="pb-ptype ${ptype}">${ptypeLbl}</span>` : "") + `</span>${lineMoveHtml(r)}</td>
+        <td class="pb-num pb-dense-col">${fmt2(r.line)}${lineMoveHtml(r)}</td>
         <td class="pb-num pb-dense-col pb-col-proj">${cell(fmt2(proj), proj == null)}</td>
         <td class="pb-num pb-dense-col">${cell(fmt2(r.l5_avg), num(r.l5_avg) == null)}</td>
         <td class="pb-num">${gapCell}</td>
@@ -1373,7 +1397,7 @@
         reloadBoard();
       });
     });
-    ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-l10-10", "pb-flag-thin", "pb-flag-multi", "pb-lowest-goblin"].forEach((id) => {
+    ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-l10-10", "pb-flag-thin", "pb-flag-multi", "pb-lowest-goblin", "pb-line-moved"].forEach((id) => {
       document.getElementById(id)?.addEventListener("change", () => {
         if (id === "pb-flag-thin" || id === "pb-flag-multi") {
           render();
@@ -1381,6 +1405,14 @@
         }
         if (id === "pb-lowest-goblin" && document.getElementById(id)?.checked) {
           state.tab = "Goblin";
+          syncTabButtons();
+        }
+        if (id === "pb-line-moved" && document.getElementById(id)?.checked) {
+          // A broken 5 of 5 would be hidden by the hit filters, so show every moved line.
+          clearStickyHitFilters();
+          const lowest = document.getElementById("pb-lowest-goblin");
+          if (lowest) lowest.checked = false;
+          state.tab = "Standard";
           syncTabButtons();
         }
         state.page = 1;

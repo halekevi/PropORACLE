@@ -58,6 +58,8 @@ BOARD_KEYS = (
     "intel_season_hit_rate",
     "avg_vs_line",
     "max_gate",
+    "line_move",
+    "score_pending",
     "sport",
     "projection_id",
     "pp_projection_id",
@@ -380,6 +382,7 @@ def query_board(rows: list, sport: str, cfg: dict, args: dict) -> dict:
     want_l10_8 = _truthy(args.get("l10_8"))
     want_l10_10 = _truthy(args.get("l10_10"))
     want_lowest_goblin = _truthy(args.get("lowest_goblin"))
+    want_moved = _truthy(args.get("line_moved"))
     sort_key = str(args.get("sort") or "gap").strip() or "gap"
     sort_dir = str(args.get("sort_dir") or "desc").strip().lower()
     if sort_dir not in {"asc", "desc"}:
@@ -417,6 +420,8 @@ def query_board(rows: list, sport: str, cfg: dict, args: dict) -> dict:
         if not _prop_allowed(_prop(r), group):
             continue
         if side and _side(r) != side:
+            continue
+        if want_moved and not r.get("line_move"):
             continue
         l5 = l5_hits(r)
         if want5 or want4:

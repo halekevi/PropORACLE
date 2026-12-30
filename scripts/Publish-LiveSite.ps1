@@ -378,6 +378,11 @@ if (Test-Path -LiteralPath $maxGatesPy) {
     & py -3.14 $maxGatesPy 2>&1 | Select-String -Pattern 'Slate |No NBA step4|Saved .*nba_max_gates_latest' | ForEach-Object { Write-Host ("  " + $_.Line) }
     if ($LASTEXITCODE -ne 0) { Write-Host '[PUBLISH] max-gate highlights failed (non-fatal); publishing without refresh' -ForegroundColor Yellow }
 }
+$fastLinesPy = Join-Path $Root "scripts\fast_line_update.py"
+if (Test-Path -LiteralPath $fastLinesPy) {
+    Write-Host '[PUBLISH] line moves since first posted' -ForegroundColor DarkGray
+    & py -3.14 -X utf8 $fastLinesPy --date $nbaCoverDate --root $Root --moves-only 2>&1 | ForEach-Object { Write-Host ("  " + $_) }
+}
 $sportsMaxGatesPy = Join-Path $Root "scripts\_max_gates_sports.py"
 if (Test-Path -LiteralPath $sportsMaxGatesPy) {
     Write-Host '[PUBLISH] NHL/CBB/NFL/CFB/Soccer/Tennis max-gate highlights (observe-only)' -ForegroundColor DarkGray
@@ -390,6 +395,7 @@ if (Test-Path -LiteralPath $sportsMaxGatesPy) {
 $liveRel = @(
     "ui_runner/templates/nba_max_gates_latest.json",
     "ui_runner/templates/max_gates_latest.json",
+    "ui_runner/templates/line_moves_latest.json",
     "ui_runner/templates/game_lines_latest.json",
     "ui_runner/runtime/tickets_latest.json",
     "ui_runner/templates/tickets_latest.json",

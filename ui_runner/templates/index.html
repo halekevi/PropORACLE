@@ -2208,6 +2208,8 @@ body > nav.snav.glass-card {
           border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:0 4px;color:var(--muted);}
         #props-board .pb-ptype.goblin{color:#b9a2ff;border-color:rgba(185,162,255,.35);}
         #props-board .pb-ptype.demon{color:#f06a6a;border-color:rgba(240,106,106,.35);}
+        #props-board .pb-move{display:block;font-size:.85em;font-weight:600;color:#f0a500;margin-top:2px;white-space:nowrap;}
+        #props-board .pb-move-broke{display:block;font-size:.85em;font-weight:700;color:#f06a6a;margin-top:1px;white-space:nowrap;}
         #props-board .pb-stack{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px;}
         #props-board .pb-gap-pos{color:var(--green,#4fd18b);font-weight:700;}
         #props-board .pb-gap-neg{color:#f06a6a;font-weight:700;}
@@ -2325,6 +2327,7 @@ body > nav.snav.glass-card {
           <label title="Flag &lt;5 current-season games, and &lt;15"><input type="checkbox" id="pb-flag-thin"> Flag thin sample</label>
           <label><input type="checkbox" id="pb-flag-multi"> Flag multi-line</label>
           <label title="Keep each player's lowest Goblin line for a prop"><input type="checkbox" id="pb-lowest-goblin"> Lowest Goblin lines</label>
+          <label title="Standard lines that differ from the first line we fetched for this game"><input type="checkbox" id="pb-line-moved"> Line moved</label>
           <label title="One-line rows without photos or last-10 bars"><input type="checkbox" id="pb-dense"> Dense rows</label>
         </div>
       </div>

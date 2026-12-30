@@ -205,6 +205,12 @@ foreach ($board in $boards) {
             Write-Step1FetchStatus -OutputPath $spec.OutputPath -Status ok -SportLabel $name -Reason "http_ok" -PipelineDate $Date
         }
         Write-Host "[PP-HTTP] $name OK rows=$rows" -ForegroundColor Green
+        # Moved NBA lines go live now instead of after every sport is fetched and scored.
+        # No PrizePicks traffic, and the 60s gap before the next board still applies.
+        $fastLines = Join-Path $PSScriptRoot "Publish-FastLines.ps1"
+        if ($name -eq "NBA" -and (Test-Path -LiteralPath $fastLines)) {
+            & pwsh -NoProfile -File $fastLines -Date $Date -RepoRoot $Root
+        }
         continue
     }
     if ($finished -and $exit -eq 0 -and $rows -le 0) {

@@ -689,11 +689,13 @@ if not os.environ.get("DISABLE_AUTO_GITHUB_JSON", "").strip() and _running_on_ra
         _TICKET_EV_JSON_URL = f"{_root_base}/outputs/ticket_ev_latest.json"
     _NBA_MAX_GATES_JSON_URL = f"{_base}/nba_max_gates_latest.json"
     _SPORTS_MAX_GATES_JSON_URL = f"{_base}/max_gates_latest.json"
+    _LINE_MOVES_JSON_URL = f"{_base}/line_moves_latest.json"
     _GAME_LINES_JSON_URL = f"{_base}/game_lines_latest.json"
     _SLATE_NEXT_DAY_JSON_URL = f"{_base}/slate_next_day.json"
 else:
     _NBA_MAX_GATES_JSON_URL = ""
     _SPORTS_MAX_GATES_JSON_URL = ""
+    _LINE_MOVES_JSON_URL = ""
     _GAME_LINES_JSON_URL = ""
     _SLATE_NEXT_DAY_JSON_URL = ""
 
@@ -716,6 +718,8 @@ if _NBA_MAX_GATES_JSON_URL:
     _DATA_FILE_URL_MAP["nba_max_gates_latest.json"] = _NBA_MAX_GATES_JSON_URL
 if _SPORTS_MAX_GATES_JSON_URL:
     _DATA_FILE_URL_MAP["max_gates_latest.json"] = _SPORTS_MAX_GATES_JSON_URL
+if _LINE_MOVES_JSON_URL:
+    _DATA_FILE_URL_MAP["line_moves_latest.json"] = _LINE_MOVES_JSON_URL
 if _GAME_LINES_JSON_URL:
     _DATA_FILE_URL_MAP["game_lines_latest.json"] = _GAME_LINES_JSON_URL
 if _SLATE_NEXT_DAY_JSON_URL:
@@ -1554,6 +1558,7 @@ _SLATE_SPORT_UI_KEYS = frozenset(
         "standard_projection",
         "projection_id",
         "pp_projection_id",
+        "score_pending",
         "opponent_def_rank",
         "opponent_rank",
         "last5_over",
@@ -1956,6 +1961,21 @@ def _stamp_max_gates(rows: list[Any]) -> None:
         hit = idx.get(k)
         if hit:
             r["max_gate"] = hit
+
+
+def _stamp_line_moves(rows: list[Any]) -> None:
+    """Join line_moves_latest.json (scripts/fast_line_update.py) -> row['line_move']."""
+    if not _template_json_available("line_moves_latest.json"):
+        return
+    try:
+        from utils.line_moves import stamp_line_moves
+
+        payload = read_json_cached(TEMPLATES_DIR / "line_moves_latest.json")
+        moves = payload.get("moves") if isinstance(payload, dict) else None
+        if isinstance(moves, dict):
+            stamp_line_moves(rows, moves)
+    except Exception:
+        return  # the board still loads without move tags
 
 
 def _filter_invalid_demon_slate_rows(rows: list[Any]) -> list[Any]:
@@ -7297,6 +7317,7 @@ def api_slate_sport_single(sport: str):
             slim_rows = _wnba_slate_rows_from_step8_fallback()
         slim_rows = _filter_slate_explorer_rows(slim_rows)
         _stamp_max_gates(slim_rows)
+        _stamp_line_moves(slim_rows)
         built = {
             "date": payload.get("date"),
             "generated_at": payload.get("generated_at"),
@@ -7317,7 +7338,7 @@ def api_slate_sport_single(sport: str):
 
     try:
         board_view = str(request.args.get("view") or "").strip().lower() == "board"
-        cache_key = f"slate-sport-single-v10:{sport_key}:{'next:' if next_day else ''}{_explorer_json_gz_bust_token()}"
+        cache_key = f"slate-sport-single-v11:{sport_key}:{'next:' if next_day else ''}{_explorer_json_gz_bust_token()}"
         if board_view:
             q = "&".join(f"{k}={request.args.get(k)}" for k in sorted(request.args.keys()))
             cache_key = f"{cache_key}:board:{q}"
