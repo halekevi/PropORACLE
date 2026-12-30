@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30 15:25:43 UTC",
+  "generated_at": "2026-12-30 19:35:17 UTC",
   "date": "2026-12-30",
   "tennis_date": "2026-12-30",
   "filters": {
@@ -4660,15 +4660,20 @@
   "hot_legs": 8,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 0.5525,
-    "ok": 0.45367999999999997,
-    "marginal": 0.293005
+    "strong": 1.4,
+    "ok": 1.15,
+    "marginal": 1.0
   },
   "tier_ev_thresholds_by_legs": {
+    "2": {
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
+    },
     "3": {
-      "strong": 0.5525,
-      "ok": 0.45367999999999997,
-      "marginal": 0.293005
+      "strong": 1.4,
+      "ok": 1.15,
+      "marginal": 1.0
     }
   },
   "tier_ev_percentiles": {
@@ -4691,9 +4696,9 @@
     "require_hot_streak": true
   },
   "strong_gate_stats": {
-    "legs_checked": 30,
+    "legs_checked": 0,
     "failed_goblin": 0,
-    "failed_tier": 1,
+    "failed_tier": 0,
     "failed_streak": 0
   },
   "max_legs": 3,
@@ -4952,18 +4957,19 @@
   "run_ids": [
     "20261230_071159_901903",
     "20261230_094757_431161",
-    "20261230_151247_954316"
+    "20261230_151247_954316",
+    "20261230_192630_929453"
   ],
-  "latest_run_id": "20261230_151247_954316",
+  "latest_run_id": "20261230_192630_929453",
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "step8_root": "H:\\PropORACLE_main_cp",
   "pool": {
-    "goblin_100": 10,
-    "goblin_100_raw": 10,
-    "standard_allowlist": 1,
-    "standard_allowlist_raw": 1,
-    "standard_yolo": 1,
-    "standard_yolo_raw": 1,
+    "goblin_100": 4,
+    "goblin_100_raw": 4,
+    "standard_allowlist": 0,
+    "standard_allowlist_raw": 0,
+    "standard_yolo": 0,
+    "standard_yolo_raw": 0,
     "standard_power3": 0,
     "standard_power3_raw": 0,
     "nflp_goblin": 0,
@@ -4972,7 +4978,7 @@
   "tracks": [
     "graded_main"
   ],
-  "schedule_gate_blocked": 5,
+  "schedule_gate_blocked": 3,
   "sport_boards": [
     {
       "sport": "NBA",
