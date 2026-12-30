@@ -153,6 +153,10 @@ def main() -> None:
             "Def Tier": _col(work, "def_tier", "opp_def_tier"),
         }
     )
+    # Newest first. The board's last-10 chart needs the games, not only the hit counts.
+    for i in range(1, 11):
+        if f"stat_g{i}" in work.columns:
+            clean[f"G{i}"] = pd.to_numeric(work[f"stat_g{i}"], errors="coerce")
 
     pt_low = clean["Pick Type"].astype(str).str.strip().str.lower()
     forced = pt_low.isin(("goblin", "demon"))

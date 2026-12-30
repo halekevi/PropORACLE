@@ -36,6 +36,7 @@ if str(_PROPORACLE_ROOT) not in sys.path:
 
 from scripts.db_utils import log_pipeline_health
 from scripts.line_history_archive import try_archive_lines
+from utils.cfb_opponent import single_opponent
 from utils.pp_fetch_stamp import extract_pp_updated_at, now_et_iso, stamp_fetched_at
 
 
@@ -102,9 +103,7 @@ def _backfill_opponents(rows: list, game_teams: dict) -> list:
         gid = str(r.get("pp_game_id", "")).strip()
         team = r.get("pp_team", "")
         if gid and team:
-            others = game_teams.get(gid, set()) - {team}
-            if others:
-                r["pp_opp_team"] = next(iter(others))
+            r["pp_opp_team"] = single_opponent(team, game_teams.get(gid, set()))
     return rows
 
 
@@ -199,9 +198,7 @@ def rows_from_api_payload(
         game_rel = (rel.get("game") or rel.get("new_game") or {}).get("data") or {}
         if isinstance(game_rel, dict):
             gid = str(game_rel.get("id", ""))
-            others = game_teams.get(gid, set()) - {pp_team}
-            if others:
-                pp_opp_team = next(iter(others))
+            pp_opp_team = single_opponent(pp_team, game_teams.get(gid, set()))
             if not pp_opp_team:
                 home, away = extract_home_away(games.get(gid, {}))
                 if pp_team and home and away:
