@@ -680,12 +680,35 @@ def load_nba(path: str, sport_code: str = "NBA") -> pd.DataFrame:
     "Deviation Level": "deviation_level",
     "deviation_level": "deviation_level",
 })
+    # Parquet sidecars keep both line_hits_*_10 and l10_*; rename then collides.
+    if df.columns.duplicated().any():
+        df = df.loc[:, ~df.columns.duplicated()].copy()
     # fallback compatibility
     if "prop_type_norm" not in df.columns:
-        df["prop_type_norm"] = df.get("prop_type", "")
+        if "prop_norm" in df.columns:
+            df["prop_type_norm"] = df["prop_norm"]
+        else:
+            df["prop_type_norm"] = df.get("prop_type", "")
+    else:
+        blank = (
+            df["prop_type_norm"].isna()
+            | df["prop_type_norm"].astype(str).str.strip().isin(("", "—", "-", "nan", "None"))
+        )
+        if blank.any():
+            for src in ("prop_norm", "prop_type", "Prop", "prop"):
+                if src in df.columns:
+                    df.loc[blank, "prop_type_norm"] = df.loc[blank, src]
+                    blank = (
+                        df["prop_type_norm"].isna()
+                        | df["prop_type_norm"].astype(str).str.strip().isin(("", "—", "-", "nan", "None"))
+                    )
+                    if not blank.any():
+                        break
 
     if "bet_direction" not in df.columns and "final_bet_direction" in df.columns:
         df["bet_direction"] = df["final_bet_direction"]
+    if "bet_direction" not in df.columns and "direction" in df.columns:
+        df["bet_direction"] = df["direction"]
 
     if "ml_prob" in df.columns:
         df["ml_prob"] = pd.to_numeric(df["ml_prob"], errors="coerce")

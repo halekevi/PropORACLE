@@ -159,7 +159,10 @@ def add_l10_ui_columns(
         if col not in out.columns:
             out[col] = np.nan
         else:
-            out[col] = pd.to_numeric(out[col], errors="coerce")
+            series = out[col]
+            if isinstance(series, pd.DataFrame):
+                series = series.iloc[:, 0]
+            out[col] = pd.to_numeric(series, errors="coerce")
     if "l10_streak" not in out.columns:
         out["l10_streak"] = pd.Series([None] * len(out), dtype=object)
     else:

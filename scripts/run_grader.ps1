@@ -710,11 +710,12 @@ else {
 # =============================
 $NBAStep8Dated = Join-Path $DateDir "step8_nba_direction_clean_$Date.xlsx"
 $NBAStep8Canonical = Join-Path $DateDir "nba\step8_all_direction_clean.xlsx"
+$NBAStep7 = Join-Path $DateDir "nba\step7_ranked_props.xlsx"
 $NBAExtractOut = Join-Path $DateDir "nba_slate_extracted_$Date.xlsx"
 $NBAStep8Static = Join-Path $SportsRoot "NBA\data\outputs\step8_all_direction_clean.xlsx"
 $NBAStep8Static2 = Join-Path $SportsRoot "NBA\step8_all_direction_clean.xlsx"
 $ExtractNbaSlateScript = Join-Path $Root "scripts\extract_nba_slate_for_grade_date.py"
-$NBAFullForExtract = Resolve-FirstExisting @($NBAStep8Static, $NBAStep8Static2)
+$NBAFullForExtract = Resolve-FirstExisting @($NBAStep8Canonical, $NBAStep7, $NBAStep8Static, $NBAStep8Static2)
 if (-not (Test-GraderSportDisabled 'nba') -and (Test-Path $ExtractNbaSlateScript) -and (Test-Path $DateDir)) {
     if (-not (Test-Path $NBAStep8Dated) -and -not (Test-Path $NBAExtractOut) -and $NBAFullForExtract) {
         Run-Py "Extract NBA slate rows for $Date" $Root $ExtractNbaSlateScript @(
@@ -744,9 +745,19 @@ $NBASlateFile = Resolve-FirstExisting @(
     $NBAExtractOut,
     $NBAStep8Dated,
     $NBAStep8Canonical,
+    $NBAStep7,
     $NBAStep8Static,
     $NBAStep8Static2
 )
+if ($NBASlateFile -and (@($NBAStep8Static, $NBAStep8Static2) -contains $NBASlateFile)) {
+    if (Test-Path $NBAExtractOut) {
+        $NBASlateFile = $NBAExtractOut
+    }
+    else {
+        Write-Host "[GRADER] ERROR: NBA dated slate missing for $Date and static step8 is a different day. Skipping NBA grade so an empty workbook is not written." -ForegroundColor Red
+        $NBASlateFile = $null
+    }
+}
 if ($NBASlateFile) {
     Write-Host "[GRADER] NBA slate: $(Split-Path $NBASlateFile -Leaf)" -ForegroundColor Cyan
     Warn-IfSlateFilenameMissingGradeDate -ResolvedPath $NBASlateFile -GradeDate $Date -SportLabel "NBA"
@@ -849,6 +860,9 @@ elseif ((Test-Path $NBAActuals) -and (Test-Path $NBASlateFile) -and (Test-Path $
         "--output", $NBAGradedFile,
         "--date", $Date
     )
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path $NBAGradedFile)) {
+        Write-Host "[GRADER] ERROR: NBA grade failed for $Date (exit $LASTEXITCODE). graded_nba workbook was not written." -ForegroundColor Red
+    }
 
     if (Test-Path $NBABacktestScript) {
         Run-Py "Backtest NBA (Daily)" $Root $NBABacktestScript @(
