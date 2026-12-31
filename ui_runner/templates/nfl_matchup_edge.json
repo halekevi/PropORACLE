@@ -2,7 +2,7 @@
   "sport": "nfl",
   "display_name": "NFL",
   "matchup_mode": "team",
-  "generated_at": "2026-12-31T07:07:21.498886+00:00",
+  "generated_at": "2026-12-31T10:05:43.694918+00:00",
   "slate_note": "",
   "n_teams": 32,
   "elite_rank_cut": 4,
@@ -60,102 +60,42 @@
     }
   },
   "players_by_team_cat": {
-    "CIN|pass_yds": {
-      "team_slate": "CIN",
+    "BAL|pass_yds": {
+      "team_slate": "BAL",
       "category": "pass_yds",
       "category_label": "Pass yards",
       "threshold": 200.0,
       "opponent": {
-        "slate_abbr": "BAL",
-        "name": "BAL",
-        "def_rank": 10,
-        "def_tier": "Elite",
-        "overall_def_rank": 24,
-        "overall_def_tier": "",
-        "stat_def_category": "pass",
-        "stat_def_rank": 10,
-        "stat_def_tier": "HARD"
-      },
-      "players": [
-        {
-          "player": "Joe Burrow",
-          "player_norm": "joe burrow",
-          "pos": "",
-          "rank_on_team": 1,
-          "leader_slice": "top",
-          "season_avg": 275.53,
-          "game_score": 275.5,
-          "edge": "TOP_EDGE",
-          "notes": "PP edge +71.9 on board tonight vs #10 defense.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "pp_line": 279.5,
-          "pp_edge": 71.9,
-          "opp_def_rank": 10,
-          "category_rank_label": "L#1 \u00b7 T1 \u00b7 vs #10 pass D",
-          "league_rank": 1,
-          "league_n": 2,
-          "league_rank_label": "L#1"
-        }
-      ]
-    },
-    "BAL|rush_yds": {
-      "team_slate": "BAL",
-      "category": "rush_yds",
-      "category_label": "Rush yards",
-      "threshold": 60.0,
-      "opponent": {
         "slate_abbr": "CIN",
         "name": "CIN",
-        "def_rank": 23,
+        "def_rank": 22,
         "def_tier": "Weak",
         "overall_def_rank": 25,
         "overall_def_tier": "",
-        "stat_def_category": "rush",
-        "stat_def_rank": 23,
+        "stat_def_category": "pass",
+        "stat_def_rank": 22,
         "stat_def_tier": "EASY"
       },
       "players": [
         {
-          "player": "Justice Hill",
-          "player_norm": "justice hill",
-          "pos": "",
-          "rank_on_team": 1,
-          "leader_slice": "top",
-          "season_avg": 38.07,
-          "game_score": 38.1,
-          "edge": "TOP_EDGE",
-          "notes": "PP edge +45.9 on board tonight vs #23 defense.",
-          "overperform_vs_weak": false,
-          "def_boost": null,
-          "pp_line": 19.5,
-          "pp_edge": 45.9,
-          "opp_def_rank": 23,
-          "category_rank_label": "L#1 \u00b7 T1 \u00b7 vs #23 rush D",
-          "league_rank": 1,
-          "league_n": 4,
-          "league_rank_label": "L#1"
-        },
-        {
           "player": "Jacoby Brissett",
           "player_norm": "jacoby brissett",
           "pos": "",
-          "bottom_rank_on_team": 1,
-          "leader_slice": "bottom",
-          "bottom3_on_team": true,
-          "season_avg": 7.71,
-          "game_score": 7.7,
+          "rank_on_team": 1,
+          "leader_slice": "top",
+          "season_avg": 234.79,
+          "game_score": 234.8,
           "edge": "TOP_EDGE",
-          "notes": "PP edge +3.7 on board tonight vs #23 defense.",
+          "notes": "PP edge +71.1 on board tonight vs #22 defense.",
           "overperform_vs_weak": false,
           "def_boost": null,
-          "pp_line": 7.5,
-          "pp_edge": 3.7,
-          "opp_def_rank": 23,
-          "category_rank_label": "L#4 \u00b7 vs #23 rush D",
-          "league_rank": 4,
-          "league_n": 4,
-          "league_rank_label": "L#4"
+          "pp_line": 174.5,
+          "pp_edge": 71.1,
+          "opp_def_rank": 22,
+          "category_rank_label": "L#2 \u00b7 T1 \u00b7 vs #22 pass D",
+          "league_rank": 2,
+          "league_n": 2,
+          "league_rank_label": "L#2"
         }
       ]
     },
@@ -216,6 +156,66 @@
           "league_rank": 3,
           "league_n": 4,
           "league_rank_label": "L#3"
+        }
+      ]
+    },
+    "BAL|rush_yds": {
+      "team_slate": "BAL",
+      "category": "rush_yds",
+      "category_label": "Rush yards",
+      "threshold": 60.0,
+      "opponent": {
+        "slate_abbr": "CIN",
+        "name": "CIN",
+        "def_rank": 23,
+        "def_tier": "Weak",
+        "overall_def_rank": 25,
+        "overall_def_tier": "",
+        "stat_def_category": "rush",
+        "stat_def_rank": 23,
+        "stat_def_tier": "EASY"
+      },
+      "players": [
+        {
+          "player": "Justice Hill",
+          "player_norm": "justice hill",
+          "pos": "",
+          "rank_on_team": 1,
+          "leader_slice": "top",
+          "season_avg": 38.07,
+          "game_score": 38.1,
+          "edge": "TOP_EDGE",
+          "notes": "PP edge +45.9 on board tonight vs #23 defense.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "pp_line": 19.5,
+          "pp_edge": 45.9,
+          "opp_def_rank": 23,
+          "category_rank_label": "L#1 \u00b7 T1 \u00b7 vs #23 rush D",
+          "league_rank": 1,
+          "league_n": 4,
+          "league_rank_label": "L#1"
+        },
+        {
+          "player": "Jacoby Brissett",
+          "player_norm": "jacoby brissett",
+          "pos": "",
+          "bottom_rank_on_team": 1,
+          "leader_slice": "bottom",
+          "bottom3_on_team": true,
+          "season_avg": 7.71,
+          "game_score": 7.7,
+          "edge": "TOP_EDGE",
+          "notes": "PP edge +3.7 on board tonight vs #23 defense.",
+          "overperform_vs_weak": false,
+          "def_boost": null,
+          "pp_line": 7.5,
+          "pp_edge": 3.7,
+          "opp_def_rank": 23,
+          "category_rank_label": "L#4 \u00b7 vs #23 rush D",
+          "league_rank": 4,
+          "league_n": 4,
+          "league_rank_label": "L#4"
         }
       ]
     },
@@ -339,42 +339,42 @@
         }
       ]
     },
-    "BAL|pass_yds": {
-      "team_slate": "BAL",
+    "CIN|pass_yds": {
+      "team_slate": "CIN",
       "category": "pass_yds",
       "category_label": "Pass yards",
       "threshold": 200.0,
       "opponent": {
-        "slate_abbr": "CIN",
-        "name": "CIN",
-        "def_rank": 22,
-        "def_tier": "Weak",
-        "overall_def_rank": 25,
+        "slate_abbr": "BAL",
+        "name": "BAL",
+        "def_rank": 10,
+        "def_tier": "Elite",
+        "overall_def_rank": 24,
         "overall_def_tier": "",
         "stat_def_category": "pass",
-        "stat_def_rank": 22,
-        "stat_def_tier": "EASY"
+        "stat_def_rank": 10,
+        "stat_def_tier": "HARD"
       },
       "players": [
         {
-          "player": "Jacoby Brissett",
-          "player_norm": "jacoby brissett",
+          "player": "Joe Burrow",
+          "player_norm": "joe burrow",
           "pos": "",
           "rank_on_team": 1,
           "leader_slice": "top",
-          "season_avg": 234.79,
-          "game_score": 234.8,
+          "season_avg": 275.53,
+          "game_score": 275.5,
           "edge": "TOP_EDGE",
-          "notes": "PP edge +71.1 on board tonight vs #22 defense.",
+          "notes": "PP edge +71.9 on board tonight vs #10 defense.",
           "overperform_vs_weak": false,
           "def_boost": null,
-          "pp_line": 174.5,
-          "pp_edge": 71.1,
-          "opp_def_rank": 22,
-          "category_rank_label": "L#2 \u00b7 T1 \u00b7 vs #22 pass D",
-          "league_rank": 2,
+          "pp_line": 279.5,
+          "pp_edge": 71.9,
+          "opp_def_rank": 10,
+          "category_rank_label": "L#1 \u00b7 T1 \u00b7 vs #10 pass D",
+          "league_rank": 1,
           "league_n": 2,
-          "league_rank_label": "L#2"
+          "league_rank_label": "L#1"
         }
       ]
     },
