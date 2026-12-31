@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31 10:13:28 UTC",
+  "generated_at": "2026-12-31 14:02:35 UTC",
   "date": "2026-12-31",
   "tennis_date": "2026-12-31",
   "filters": {
@@ -156,7 +156,7 @@
             "p_all_win": 0.375,
             "p_miss_1": 0.0,
             "ev": 0.215,
-            "recommendation": "SKIP",
+            "recommendation": "HOLD",
             "entry_10_to_win_guarantee": 32.5,
             "entry_20_to_win_guarantee": 65.0,
             "audit_all_hit_x": 3.25,
@@ -167,8 +167,7 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          },
-          "empirical_recommendation": "SKIP"
+          }
         }
       ],
       "board_date": "2026-12-31",
