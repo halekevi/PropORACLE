@@ -1,16 +1,29 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "window": "9PM",
-  "generated_at": "2026-12-29T22:09:30-05:00",
-  "n_pulls_this_window": 5,
-  "n_moved_this_window": 3,
-  "n_moved_from_initial": 3,
+  "generated_at": "2026-12-30T22:15:34-05:00",
+  "n_pulls_this_window": 15,
+  "n_moved_this_window": 248,
+  "n_moved_from_initial": 702,
   "is_initial_stamp": false,
   "force_payout": true,
   "rebuild_tickets": true,
   "new_by_sport": {
+    "NFL": {
+      "new_rows": 134,
+      "new_prop_types": [
+        "consecutive_pass_completions",
+        "halves_with_100_pass_yards",
+        "halves_with_25_receiving_yards",
+        "halves_with_25_rush_yards",
+        "quarters_with_10_receiving_yards",
+        "quarters_with_1_reception",
+        "quarters_with_25_pass_yards",
+        "quarters_with_5_rush_yards"
+      ]
+    },
     "NBA": {
-      "new_rows": 830,
+      "new_rows": 3059,
       "new_prop_types": [
         "3-PT Made",
         "Assists",
@@ -24,30 +37,41 @@
         "Rebounds",
         "Rebs+Asts",
         "Steals",
-        "Triple-Double"
+        "Triple-Double",
+        "Turnovers"
       ]
     },
     "NHL": {
-      "new_rows": 862,
+      "new_rows": 1296,
       "new_prop_types": [
         "Assists",
+        "Faceoffs Won",
         "Goals",
-        "Plus/Minus",
         "Points",
         "Power Play Points",
-        "Shots On Goal"
+        "Shots On Goal",
+        "Time On Ice"
       ]
     },
+    "NFL1Q": {
+      "new_rows": 13,
+      "new_prop_types": []
+    },
+    "NFL1H": {
+      "new_rows": 20,
+      "new_prop_types": []
+    },
     "NHL1P": {
-      "new_rows": 239,
+      "new_rows": 379,
       "new_prop_types": [
+        "Assists",
         "Goals",
         "Points",
         "Shots On Goal"
       ]
     },
     "NBA1Q": {
-      "new_rows": 210,
+      "new_rows": 671,
       "new_prop_types": [
         "Assists",
         "Points",
@@ -55,20 +79,36 @@
       ]
     },
     "SOCCER": {
-      "new_rows": 3,
+      "new_rows": 46,
       "new_prop_types": []
+    },
+    "NFLP": {
+      "new_rows": 134,
+      "new_prop_types": [
+        "consecutive_pass_completions",
+        "halves_with_100_pass_yards",
+        "halves_with_25_receiving_yards",
+        "halves_with_25_rush_yards",
+        "quarters_with_10_receiving_yards",
+        "quarters_with_1_reception",
+        "quarters_with_25_pass_yards",
+        "quarters_with_5_rush_yards"
+      ]
     }
   },
   "sport_rebuild_triggered": [
     "NBA",
     "NBA1Q",
+    "NFL",
+    "NFLP",
     "NHL",
-    "NHL1P"
+    "NHL1P",
+    "SOCCER"
   ],
   "sport_rebuild_enabled": [
     "TENNIS"
   ],
   "rebuild_sports": [],
-  "latest_fetched_at": "2026-12-29T21:31:24-05:00",
-  "initial_fetched_at": "2026-12-29T13:27:14-05:00"
+  "latest_fetched_at": "2026-12-30T21:35:12-05:00",
+  "initial_fetched_at": "2026-12-28T01:04:31-05:00"
 }

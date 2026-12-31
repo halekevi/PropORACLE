@@ -483,7 +483,17 @@ try {
     $msg = if ($CommitMessage) { $CommitMessage } else { "chore: live tickets/slate $(Get-Date -Format 'yyyy-MM-dd HH:mm')" }
     # Pathspec: commit ONLY the live JSON staged above. A bare commit sweeps in anything another
     # process has staged in this checkout (that is how Invoke-LoggedPwsh.ps1 got deleted on 2026-09-10).
-    git commit -m $msg -- $toPublish 2>&1 | Out-Null
+    # 500 box_actuals paths on argv exceeds the Windows CreateProcess limit ("filename or extension
+    # is too long"), which blocked the 2026-12-31 9PM ticket publish. Feed the pathspec from a file.
+    $msgFile = Join-Path ([IO.Path]::GetTempPath()) ("proporacle_publish_msg_{0}.txt" -f [guid]::NewGuid().ToString("N"))
+    $pathFile = Join-Path ([IO.Path]::GetTempPath()) ("proporacle_publish_paths_{0}.txt" -f [guid]::NewGuid().ToString("N"))
+    try {
+        [IO.File]::WriteAllText($msgFile, $msg.TrimEnd() + "`n")
+        [IO.File]::WriteAllLines($pathFile, [string[]]$toPublish)
+        git commit -F $msgFile --pathspec-from-file=$pathFile 2>&1 | Out-Null
+    } finally {
+        Remove-Item -LiteralPath $msgFile, $pathFile -Force -ErrorAction SilentlyContinue
+    }
     if ($LASTEXITCODE -eq 0) {
         $pushOut = git push origin main 2>&1
         foreach ($line in $pushOut) { Write-Host "    $line" -ForegroundColor DarkGray }
