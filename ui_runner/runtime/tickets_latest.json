@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31 10:06:22 UTC",
+  "generated_at": "2026-12-31 10:08:27 UTC",
   "date": "2026-12-31",
   "tennis_date": "2026-12-31",
   "filters": {
@@ -5892,13 +5892,12 @@
   "allow_standard": true,
   "strong_builder_count": 22,
   "core_build_count": 5,
-  "slate_exposure_dropped": 3,
+  "slate_exposure_dropped": 2,
   "slate_exposure_reasons": [
     "2026-12-31|CFB Goblin-100 Power 3|1:anchor_cap:kevin jennings:1>=1",
-    "2026-12-31|YOLO Standard Power 3|1:same_prop:duke clark::rush yards::UNDER",
-    "2026-12-31|STRONG 3-Leg|10:same_prop:evan mobley::pts+rebs::OVER"
+    "2026-12-31|YOLO Standard Power 3|1:same_prop:duke clark::rush yards::UNDER"
   ],
-  "player_slip_cap_dropped": 3,
+  "player_slip_cap_dropped": 2,
   "slate_exposure_snapshot": {
     "aaron nesmith": {
       "anchor_tickets": 0,
@@ -5913,11 +5912,6 @@
       "props": [
         "aday mara::points::OVER"
       ]
-    },
-    "baba miller": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
     },
     "brandon miller": {
       "anchor_tickets": 0,
