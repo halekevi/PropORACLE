@@ -3,10 +3,10 @@
   "rows": [
     {
       "sport": "NBA",
-      "decided": 188736,
-      "paid": 106968,
-      "win_rate": 0.5667599186164801,
-      "net_dollars": 252000.0
+      "decided": 188310,
+      "paid": 106723,
+      "win_rate": 0.5667410121607986,
+      "net_dollars": 251360.0
     },
     {
       "sport": "NBA1Q",
@@ -80,10 +80,10 @@
     },
     {
       "sport": "TENNIS",
-      "decided": 33770,
-      "paid": 9707,
-      "win_rate": 0.2874444773467575,
-      "net_dollars": -143560.0
+      "decided": 33702,
+      "paid": 9665,
+      "win_rate": 0.2867782327458311,
+      "net_dollars": -143720.0
     },
     {
       "sport": "NHL",
@@ -134,10 +134,10 @@
     {
       "sport": "NBA",
       "month": "2026-10",
-      "decided": 31522,
-      "paid": 17701,
-      "win_rate": 0.5615443182539179,
-      "net_dollars": 38800.0
+      "decided": 31096,
+      "paid": 17456,
+      "win_rate": 0.5613583740674042,
+      "net_dollars": 38160.0
     },
     {
       "sport": "NBA1Q",
@@ -358,10 +358,10 @@
     {
       "sport": "TENNIS",
       "month": "2026-10",
-      "decided": 2234,
-      "paid": 1145,
-      "win_rate": 0.5125335720680394,
-      "net_dollars": 560.0
+      "decided": 2166,
+      "paid": 1103,
+      "win_rate": 0.5092336103416436,
+      "net_dollars": 400.0
     },
     {
       "sport": "TENNIS",
@@ -453,6 +453,6 @@
     }
   ],
   "source": "graded_props_json",
-  "signature": "n=181:mt=1798653634813195700",
-  "updated_at": "2026-12-30T18:04:40Z"
+  "signature": "n=181:mt=1798686800329475500",
+  "updated_at": "2026-12-31T06:01:57Z"
 }
