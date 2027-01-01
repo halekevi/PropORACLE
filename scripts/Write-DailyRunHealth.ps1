@@ -40,7 +40,13 @@ function Read-JsonFile([string]$path) {
     }
 }
 
-$displayPath = Join-Path $RepoRoot "mobile\www\slate_display_date.json"
+$displayCandidates = @(
+    (Join-Path $RepoRoot "ui_runner\templates\slate_display_date.json"),
+    (Join-Path $RepoRoot "ui_runner\runtime\slate_display_date.json"),
+    (Join-Path $RepoRoot "mobile\www\slate_display_date.json")
+)
+$displayPath = $displayCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+if (-not $displayPath) { $displayPath = $displayCandidates[0] }
 $pipePath = Join-Path $RepoRoot "outputs\$ExpectDate\pipeline_slate_status.json"
 $ticketCandidates = @(
     (Join-Path $RepoRoot "ui_runner\templates\tickets_latest.json"),

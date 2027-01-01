@@ -165,16 +165,7 @@ if (Test-Path -LiteralPath $stampPy) {
     & py -3.14 -X utf8 $stampPy --date $Today --window "1AM" --archive-missing | Out-Null
 }
 
-$Health = Join-Path $Root "scripts\Write-DailyRunHealth.ps1"
-$healthExit = 0
-if (Test-Path -LiteralPath $Health) {
-    Write-Host "[1AM DAILY] Writing health stamp..." -ForegroundColor Cyan
-    & pwsh -NoProfile -File $Health -RepoRoot $Root -Label "1AM" -RequireTickets
-    $healthExit = $LASTEXITCODE
-}
-else {
-    Write-Host "[1AM DAILY] WARN: Write-DailyRunHealth.ps1 missing" -ForegroundColor Yellow
-}
+# LAST_5AM_STATUS.json is written only by the 5AM job.
 
 $publishWindow = Join-Path $Root "scripts\Publish-WindowLiveSite.ps1"
 $boardPublishExit = 1
@@ -208,13 +199,6 @@ if ($dailyExit -ne 0) {
         exit $failExit
     }
 }
-if ($healthExit -ne 0) {
-    Write-Host "[1AM DAILY] HEALTH CHECK FAILED (exit $healthExit) -- Task Scheduler will show non-zero LastTaskResult" -ForegroundColor Red
-    Write-OneAmRunReport -Note "health_check_failed" -ExitCode ([int]$healthExit) -Slate $Today
-    try { Stop-Transcript | Out-Null } catch { }
-    exit $healthExit
-}
-
 $goblin100 = Join-Path $Root "scripts\build_goblin100_tickets.py"
 if (Test-Path -LiteralPath $goblin100) {
     Write-Host "[1AM DAILY] Goblin-100 + mixer dual card for $Today..." -ForegroundColor Cyan
@@ -269,5 +253,10 @@ $doneNote = "complete"
 if ($staleBoards.Count -gt 0) { $doneNote = "published_with_stale_boards" }
 Write-Host "[1AM DAILY] $doneNote" -ForegroundColor Green
 Write-OneAmRunReport -Note $doneNote -ExitCode 0 -Slate $Today
+$scorecard = Join-Path $Root "scripts\run_job_scorecard.py"
+if (Test-Path -LiteralPath $scorecard) {
+    & py -3.14 -X utf8 $scorecard --root $Root --date $Today --job "1AM"
+    Write-Host "[1AM DAILY] scorecard exit $LASTEXITCODE" -ForegroundColor DarkGray
+}
 try { Stop-Transcript | Out-Null } catch { }
 exit 0

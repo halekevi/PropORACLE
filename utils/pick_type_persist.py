@@ -30,7 +30,8 @@ _BLANK = {"", "nan", "none", "null", "<na>", "nat"}
 
 # Sports whose boards can legitimately post with no Goblin / Demon rung.
 # Keep empty until a real board proves it; use allow_standard_only per call.
-STANDARD_ONLY_OK: frozenset[str] = frozenset()
+# CBB / WCBB boards can post Standard-only before Goblin/Demon rungs land.
+STANDARD_ONLY_OK: frozenset[str] = frozenset({"CBB", "WCBB"})
 
 
 def norm_pick_type(raw: object) -> str:

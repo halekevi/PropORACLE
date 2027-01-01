@@ -163,8 +163,9 @@ def extra_match_dates_for_sport(sport: str, args) -> list[str]:
             extras.append(extra)
     # Tennis US Open rest days (and night-before boards) post tomorrow's matches.
     if su in {"TENNIS"} and target:
-        nxt = default_day_ahead_match_date(target)
-        if nxt and nxt != target and nxt not in extras:
+        tennis_target = str(getattr(args, "tennis_date", None) or target).strip()[:10] or target
+        nxt = default_day_ahead_match_date(tennis_target)
+        if nxt and nxt != tennis_target and nxt not in extras:
             extras.append(nxt)
     # NFL and CFB boards are fetched a few days ahead (Thu/Sun/Mon, Fri/Sat).
     # The ticket pool for --date keeps that calendar day only. Day-ahead
@@ -9112,11 +9113,19 @@ def _load_audit_row(sport: str, path: str, df: pd.DataFrame) -> None:
     print(f"  [audit {sport}] file_exists={'Y' if pe else 'N'} rows={len(df)} missing_core_cols={miss_s}")
 
 
-def _extract_game_dates(game_time: pd.Series, target_year: int) -> pd.Series:
+def _extract_game_dates(
+    game_time: pd.Series,
+    target_year: int,
+    target_ymd: str | None = None,
+) -> pd.Series:
     """
     Build canonical YYYY-MM-DD game dates from mixed game_time formats:
     - ISO timestamps (e.g. 2026-03-23T19:00:00-04:00)
     - MM/DD HH:MMAM/PM (e.g. 03/23 07:00PM)
+
+    MM/DD strings have no year. On a Dec 31 / Jan 1 boundary, stamping the
+    target year can put a Jan 1 tip in the previous January. When a target
+    date is known, pick the year whose calendar day is closest to it.
     """
     s = game_time.astype(str).fillna("").str.strip()
     out = pd.Series(pd.NA, index=s.index, dtype="object")
@@ -9138,6 +9147,22 @@ def _extract_game_dates(game_time: pd.Series, target_year: int) -> pd.Series:
             {"year": target_year, "month": m, "day": d},
             errors="coerce",
         )
+        target_raw = str(target_ymd or "").strip()[:10]
+        if target_raw and re.fullmatch(r"\d{4}-\d{2}-\d{2}", target_raw):
+            target = pd.Timestamp(target_raw)
+            best = built
+            best_dist = (built - target).abs()
+            for yr in (int(target_year) - 1, int(target_year) + 1):
+                alt = pd.to_datetime(
+                    {"year": yr, "month": m, "day": d},
+                    errors="coerce",
+                )
+                dist = (alt - target).abs()
+                take = alt.notna() & (best.isna() | (dist < best_dist))
+                if take.any():
+                    best = best.where(~take, alt)
+                    best_dist = best_dist.where(~take, dist)
+            built = best
         ok = built.notna()
         if ok.any():
             out.loc[mm_mask[mm_mask].index[ok]] = built.loc[ok].dt.strftime("%Y-%m-%d")
@@ -9174,7 +9199,7 @@ def enforce_target_date(
 
     target_year = int(str(target_date)[:4])
     if "game_time" in out.columns:
-        parsed = _extract_game_dates(out["game_time"], target_year)
+        parsed = _extract_game_dates(out["game_time"], target_year, str(target_date).strip()[:10])
     else:
         parsed = pd.Series(pd.NA, index=out.index, dtype="object")
 
@@ -10607,6 +10632,47 @@ def _write_winrate_mlb_goblin_shadow_snapshot(payload: dict, date_str: str) -> N
         f"  [OK] Win-rate MLB Goblin shadow -> {dated} ({n_slips} slips; "
         "production main unchanged)"
     )
+
+
+def _refresh_standard_player_shrink_latest_pointer() -> None:
+    """Point standard_player_shrink_shadow_latest.json at the newest dated file."""
+    data_dir = os.path.join(REPO_ROOT, "ui_runner", "data")
+    latest = os.path.join(data_dir, "standard_player_shrink_shadow_latest.json")
+    newest_date = ""
+    newest_path = ""
+    try:
+        names = os.listdir(data_dir)
+    except OSError:
+        return
+    prefix = "standard_player_shrink_shadow_"
+    for name in names:
+        if not name.startswith(prefix) or not name.endswith(".json"):
+            continue
+        stamp = name[len(prefix) : -5]
+        if len(stamp) == 10 and stamp[4] == "-" and stamp[7] == "-" and stamp > newest_date:
+            newest_date = stamp
+            newest_path = os.path.join(data_dir, name)
+    if not newest_path:
+        return
+    latest_date = ""
+    if os.path.isfile(latest):
+        try:
+            with open(latest, encoding="utf-8") as fh:
+                payload = json.load(fh)
+            latest_date = str((payload or {}).get("date") or "")[:10]
+        except (OSError, ValueError, TypeError):
+            latest_date = ""
+    if latest_date >= newest_date and os.path.isfile(latest):
+        return
+    try:
+        with open(newest_path, encoding="utf-8") as fh:
+            payload = json.load(fh)
+        _write_json_file(latest, payload)
+        print(
+            f"  [shadow-std-shrink] latest pointer {latest_date or 'missing'} -> {newest_date}"
+        )
+    except (OSError, ValueError, TypeError) as exc:
+        print(f"  [shadow-std-shrink] latest pointer refresh skipped: {exc}")
 
 
 def _write_standard_player_shrink_shadow_snapshot(report: dict, date_str: str) -> None:
@@ -22217,6 +22283,15 @@ def main():
         help="Bulk-write slate sheets even without --write-web (skip per-cell ticket Excel tabs).",
     )
     ap.add_argument(
+        "--shadow-sidecars-only",
+        action="store_true",
+        dest="shadow_sidecars_only",
+        help=(
+            "Load boards and write STRONG Standard + Goblin opt3 shadow cards, "
+            "then refresh the player-shrink latest pointer. Does not rewrite /tickets."
+        ),
+    )
+    ap.add_argument(
         "--write-slate-web-only",
         action="store_true",
         dest="write_slate_web_only",
@@ -22928,7 +23003,7 @@ def main():
                 return df.iloc[0:0].copy()
             tmp = df.copy()
             gt = tmp["game_time"] if "game_time" in tmp.columns else tmp["Game Time"]
-            tmp["game_date"] = _extract_game_dates(gt, target_year)
+            tmp["game_date"] = _extract_game_dates(gt, target_year, td)
             df = tmp
         else:
             # Fill blanks from game_time ISO/MM-DD when the board only has tip strings.
@@ -22937,7 +23012,7 @@ def main():
             if need.any() and ("game_time" in df.columns or "Game Time" in df.columns):
                 tmp = df.copy()
                 gt = tmp["game_time"] if "game_time" in tmp.columns else tmp["Game Time"]
-                filled = _extract_game_dates(gt, target_year)
+                filled = _extract_game_dates(gt, target_year, td)
                 tmp.loc[need, "game_date"] = filled.loc[need]
                 df = tmp
         gd_ts = pd.to_datetime(df["game_date"], errors="coerce")
@@ -23778,6 +23853,30 @@ def main():
             if demon_example:
                 print(f"         demon sample pass: {demon_example}")
         return pooled
+
+    if bool(getattr(args, "shadow_sidecars_only", False)):
+        _emit_winrate_goblin_opt3_shadow_payload(
+            nba1q=nba1q,
+            nba=nba,
+            nba1h=nba1h,
+            wnba=wnba,
+            date_str=str(args.date),
+            thresholds=thresholds,
+            bankroll=max(0.0, float(args.bankroll)),
+            curve_stake_usd=float(args.curve_stake_usd),
+            pool_fn=lambda f: pool(f, for_win_rate=True),
+            graded_analysis=_load_graded_analysis(),
+        )
+        _emit_strong_standard_shadow_payload(
+            frames=[nba1q, nba, nba1h, wnba, mlb, soccer, tennis, nhl],
+            date_str=str(args.date),
+            thresholds=thresholds,
+            bankroll=max(0.0, float(args.bankroll)),
+            curve_stake_usd=float(args.curve_stake_usd),
+        )
+        _refresh_standard_player_shrink_latest_pointer()
+        print("[OK] Shadow sidecars only (STRONG Standard + Goblin opt3). Tickets unchanged.")
+        return
 
     def print_nhl_trace(nhl_df: pd.DataFrame | None):
         if nhl_df is None or nhl_df.empty:

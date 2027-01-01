@@ -239,17 +239,11 @@ if (Test-Path -LiteralPath $stampPy) {
     & py @stampArgs
 }
 
-$Health = Join-Path $Root "scripts\Write-DailyRunHealth.ps1"
-if (Test-Path -LiteralPath $Health) {
-    Write-Host "[DAY-AHEAD] Writing health stamp for $SlateDate..." -ForegroundColor Cyan
-    & pwsh -NoProfile -File $Health -RepoRoot $Root -Label "9PM" -ExpectDate $SlateDate
-}
-
 $publishWindow = Join-Path $Root "scripts\Publish-WindowLiveSite.ps1"
 $publishExit = 1
 if (Test-Path -LiteralPath $publishWindow) {
     Write-Host "[DAY-AHEAD] Publishing live site JSON to origin/main..." -ForegroundColor Cyan
-    & pwsh -NoProfile -File $publishWindow -Date $SlateDate -TennisDate $TodayEt -Window "9PM" -RepoRoot $Root `
+    & pwsh -NoProfile -File $publishWindow -Date $SlateDate -TennisDate $SlateDate -Window "9PM" -RepoRoot $Root `
         -CommitMessage "chore: live tickets/slate $SlateDate 9PM day-ahead"
     $publishExit = $LASTEXITCODE
     if ($publishExit -ne 0) {
@@ -293,5 +287,10 @@ if ($publishExit -ne 0) {
     if ($daExit -eq 0) { $daExit = [int]$publishExit }
 }
 Write-DayAheadRunReport -Note $daNote -ExitCode $daExit -Slate $SlateDate
+$scorecard = Join-Path $Root "scripts\run_job_scorecard.py"
+if (Test-Path -LiteralPath $scorecard) {
+    & py -3.14 -X utf8 $scorecard --root $Root --date $SlateDate --job "9PM"
+    Write-Host "[DAY-AHEAD] scorecard exit $LASTEXITCODE" -ForegroundColor DarkGray
+}
 try { Stop-Transcript | Out-Null } catch { }
 exit $daExit

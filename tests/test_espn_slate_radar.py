@@ -121,6 +121,15 @@ def test_classify_espn_present_empty_board_is_failed_not_off_slate():
     )[1]
     assert classify_status(espn_games=11, pp_games=9, board_present=True)[0] == "partial"
     assert classify_status(espn_games=5, pp_games=5, board_present=True)[0] == "complete"
+    assert (
+        classify_status(
+            espn_games=13,
+            pp_games=0,
+            board_present=False,
+            pp_games_other_dates=13,
+        )[0]
+        == "not_posted_yet"
+    )
 
 
 def test_cfb_day_ahead_board_under_d_is_off_slate_not_partial(tmp_path: Path):

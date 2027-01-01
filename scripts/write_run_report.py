@@ -312,6 +312,11 @@ def _run_espn_radar(
             for r in rows
             if str(r.get("status") or "").lower() == "partial"
         ]
+        not_posted = [
+            str(r.get("sport") or "").upper()
+            for r in rows
+            if str(r.get("status") or "").lower() == "not_posted_yet"
+        ]
         # Official: only failed (ESPN games, empty board) auto-refills next window.
         refill = list(dict.fromkeys(failed))
         out = {
@@ -320,6 +325,7 @@ def _run_espn_radar(
             "rows": rows,
             "failed": failed,
             "partial": partial,
+            "not_posted_yet": not_posted,
             "refill": refill,
             "espn_http_calls": int(payload.get("espn_http_calls_total") or 0),
             "prizepicks_calls": int(payload.get("prizepicks_calls") or 0),
@@ -542,7 +548,7 @@ def build_report(
         or (r[1] == "failed")
     ]
     attn_lines: list[str] = ["attention:"]
-    if not attn and not radar.get("failed") and not radar.get("partial"):
+    if not attn and not radar.get("failed") and not radar.get("partial") and not radar.get("not_posted_yet"):
         attn_lines.append("  (none — no failed/blocked/timeout/radar gaps)")
     else:
         for sport, status, rows, secs_s, method, code in attn:
@@ -553,6 +559,8 @@ def build_report(
             attn_lines.append(f"  {sp}: radar_failed (refill next window)")
         for sp in radar.get("partial") or []:
             attn_lines.append(f"  {sp}: radar_partial (look only — no auto-refetch)")
+        for sp in radar.get("not_posted_yet") or []:
+            attn_lines.append(f"  {sp}: not posted yet (board rows are on another date)")
 
     # Attention block at the top (after header metadata), then again before radar.
     top_at = 0

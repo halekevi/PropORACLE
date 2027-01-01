@@ -21,6 +21,9 @@ $ErrorActionPreference = "Continue"
 $Root = if ($RepoRoot) { $RepoRoot } else { Split-Path $PSScriptRoot -Parent }
 Set-Location $Root
 if (-not $TennisDate) { $TennisDate = $Date }
+# Day-ahead used to pass calendar today. Tennis MM/DD tips then take today's
+# year, miss the slate date, and the publish rewrite empties the tennis board.
+if ($TennisDate -lt $Date) { $TennisDate = $Date }
 $label = if ($Window) { $Window } else { "window" }
 
 $slatePy = Join-Path $Root "scripts\combined_slate_tickets.py"

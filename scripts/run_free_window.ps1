@@ -53,11 +53,18 @@ function Test-PastHardStop {
 }
 
 $tag = "FREE $Window"
-Write-Host "[$tag] start" -ForegroundColor Cyan
+$logDir = Join-Path $Root "logs"
+if (-not (Test-Path -LiteralPath $logDir)) {
+    New-Item -ItemType Directory -Path $logDir -Force | Out-Null
+}
+$freeLog = Join-Path $logDir ("free_window_{0}_{1:yyyy-MM-dd_HHmmss}.log" -f $Window, (Get-Date))
+try { Start-Transcript -LiteralPath $freeLog -Force | Out-Null } catch { }
+Write-Host "[$tag] start log=$freeLog" -ForegroundColor Cyan
 
 while ($true) {
     if (Test-PastHardStop) {
         Write-Host "[$tag] hard stop $($stopAt[$Window]) -- skip remaining free-window work" -ForegroundColor Yellow
+        try { Stop-Transcript | Out-Null } catch { }
         exit 0
     }
     $core = Get-ScheduledTask -TaskName $coreTask[$Window] -ErrorAction SilentlyContinue
@@ -146,5 +153,24 @@ if (Test-Path -LiteralPath $publish) {
     Write-Host "[$tag] publish exit $LASTEXITCODE" -ForegroundColor DarkGray
 }
 
+# After the card: restart STRONG Standard and Goblin opt3 only. Other shadows stay off.
+$shadow = Join-Path $Root "scripts\combined_slate_tickets.py"
+if ((Test-Path -LiteralPath $shadow) -and -not (Test-PastHardStop)) {
+    $prevSkip = $env:SKIP_TICKET_SIDECARS
+    $env:SKIP_TICKET_SIDECARS = "0"
+    Write-Host "[$tag] shadow sidecars STRONG Standard + Goblin opt3 for $slate" -ForegroundColor Cyan
+    & py -3.14 -X utf8 $shadow --date $slate --tennis-date $slate --soccer-date $slate --shadow-sidecars-only
+    Write-Host "[$tag] shadow sidecars exit $LASTEXITCODE" -ForegroundColor DarkGray
+    if ($null -eq $prevSkip) { Remove-Item Env:SKIP_TICKET_SIDECARS -ErrorAction SilentlyContinue }
+    else { $env:SKIP_TICKET_SIDECARS = $prevSkip }
+}
+
+$scorecard = Join-Path $Root "scripts\run_job_scorecard.py"
+if (Test-Path -LiteralPath $scorecard) {
+    & py -3.14 -X utf8 $scorecard --root $Root --date $slate --job "free-$Window"
+    Write-Host "[$tag] scorecard exit $LASTEXITCODE" -ForegroundColor DarkGray
+}
+
 Write-Host "[$tag] done" -ForegroundColor Green
+try { Stop-Transcript | Out-Null } catch { }
 exit 0

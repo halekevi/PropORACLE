@@ -189,5 +189,10 @@ $doneNote = "complete"
 if ($staleBoards.Count -gt 0) { $doneNote = "published_with_stale_boards" }
 Write-Host "[$tag] $doneNote" -ForegroundColor Green
 Write-WindowRunReport -Note $doneNote -ExitCode 0 -Slate $Today
+$scorecard = Join-Path $Root "scripts\run_job_scorecard.py"
+if (Test-Path -LiteralPath $scorecard) {
+    & py -3.14 -X utf8 $scorecard --root $Root --date $Today --job $Window
+    Write-Host "[$tag] scorecard exit $LASTEXITCODE" -ForegroundColor DarkGray
+}
 try { Stop-Transcript | Out-Null } catch { }
 exit 0

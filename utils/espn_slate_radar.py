@@ -384,6 +384,13 @@ def classify_status(
         return "off_slate", "espn=0 board_empty"
     if espn_games <= 0 and pp_games > 0:
         return "partial", f"espn=0 vs board={pp_games}"
+    # Board rows exist, but every tip is on another date. Those games are not
+    # posted for this slate yet — not a failed fetch and not a refill.
+    if espn_games > 0 and pp_games <= 0 and pp_games_other_dates > 0:
+        return (
+            "not_posted_yet",
+            f"espn={espn_games} vs board=0 other_dates={pp_games_other_dates}",
+        )
     # Official rule: ESPN has games + empty/absent board = failed (soft miss).
     if espn_games > 0 and not board_present:
         return "failed", f"espn={espn_games} vs board=absent"

@@ -39,20 +39,23 @@
 
   async function applyHeroSlateDate() {
     const el = document.getElementById("slate-date");
-    // Always show a sensible top line immediately (critical for bundled/mobile where API may be unavailable).
-    if (el) el.textContent = formatSlateDateDisplay("");
+    // Do not paint the phone's calendar day. The banner is the card slate date.
+    if (el && (!el.textContent || el.textContent === "—" || el.textContent === "-")) {
+      el.textContent = "—";
+    }
     try {
       let j = null;
       try {
+        const fb = await fetch("slate_display_date.json", { cache: "no-store" });
+        if (fb.ok) j = await fb.json();
+      } catch (e2) {}
+      try {
         const res = await fetch("/api/slate-display-date", { cache: "no-store" });
-        if (res.ok) j = await res.json();
+        if (res.ok) {
+          const api = await res.json();
+          if (api && api.date) j = api;
+        }
       } catch (e) {}
-      if (!j || !j.date) {
-        try {
-          const fb = await fetch("slate_display_date.json", { cache: "no-store" });
-          if (fb.ok) j = await fb.json();
-        } catch (e2) {}
-      }
       if (!j || !j.date) return;
       if (el) el.textContent = formatSlateDateDisplay(j.date);
     } catch (e) {}
