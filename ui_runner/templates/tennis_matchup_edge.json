@@ -2,10 +2,10 @@
   "sport": "tennis",
   "display_name": "Tennis",
   "matchup_mode": "player",
-  "generated_at": "2027-01-01T07:42:33.385325+00:00",
+  "generated_at": "2027-01-01T10:23:03.493760+00:00",
   "slate_note": "Tennis match day 2027-01-01 ET (rows after date filter; source=step6_tennis_role_context.csv)",
   "tennis_match_date": "2027-01-01",
-  "n_teams": 300,
+  "n_teams": 128,
   "elite_rank_cut": 25,
   "weak_rank_cut": 100,
   "opp_metric_label": "Opponent ATP rank",
@@ -2446,8 +2446,8 @@
     "adam walton": {
       "opponent_slate": "yibing wu",
       "opponent_name": "YIBING WU",
-      "opponent_def_rank": 107,
-      "opponent_def_tier": "Weak",
+      "opponent_def_rank": null,
+      "opponent_def_tier": "",
       "team_def_rank": 93,
       "team_def_tier": "Below Avg"
     },
@@ -9133,8 +9133,8 @@
       "opponent": {
         "slate_abbr": "yibing wu",
         "name": "YIBING WU",
-        "def_rank": 107,
-        "def_tier": "Weak"
+        "def_rank": null,
+        "def_tier": ""
       },
       "players": [
         {
@@ -9144,8 +9144,8 @@
           "rank_on_team": 1,
           "season_avg": 12.9,
           "game_score": 12.9,
-          "edge": "TOP_EDGE",
-          "notes": "Strong avg vs weak opponent (#107).",
+          "edge": "NEUTRAL",
+          "notes": "No strong matchup edge either way.",
           "overperform_vs_weak": false,
           "def_boost": null,
           "pp_line": 20.5,
