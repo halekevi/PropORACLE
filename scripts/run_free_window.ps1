@@ -6,7 +6,7 @@
 #>
 param(
     [Parameter(Mandatory)]
-    [ValidateSet("9PM", "1AM", "5AM", "9AM", "1PM")]
+    [ValidateSet("9PM", "1AM", "5AM", "9AM", "1PM", "4AM", "12PM")]
     [string]$Window
 )
 
@@ -33,6 +33,8 @@ $stopAt = @{
     "5AM" = "08:45"
     "9AM" = "12:45"
     "1PM" = "15:45"
+    "4AM" = "05:45"
+    "12PM" = "15:45"
 }
 $coreTask = @{
     "9PM" = "PropOracle - DayAhead 9PM"
@@ -40,6 +42,8 @@ $coreTask = @{
     "5AM" = "PropOracle - Daily 5AM"
     "9AM" = "PropOracle - Daily 9AM"
     "1PM" = "PropOracle - Daily 1PM"
+    "4AM" = "PropOracle - Fetch 4AM"
+    "12PM" = "PropOracle - Daily 12PM"
 }
 
 function Test-PastHardStop {

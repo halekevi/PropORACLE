@@ -22,6 +22,8 @@ def test_window_label_maps_refresh_slots():
     assert window_label("2026-08-27T21:04:00-04:00") == "9PM"
     assert window_label("2026-08-27T05:03:00-04:00") == "5AM"
     assert window_label("2026-08-27T17:04:00-04:00") == "5PM"
+    assert window_label("2026-08-27T02:04:00-04:00") == "2AM"
+    assert window_label("2026-08-27T16:02:00-04:00") == "4PM"
 
 
 def test_job_window_uses_1am_and_8am_labels(monkeypatch):

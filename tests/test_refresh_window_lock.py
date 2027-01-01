@@ -38,14 +38,16 @@ def test_late_fetch_parent_keeps_lock_for_payout():
 
 
 def test_register_full_runs_every_four_hours():
-    assert '-At "05:00"' in REGISTER
-    assert '-At "09:00"' in REGISTER
-    assert '-At "13:00"' in REGISTER
-    assert '-At "17:00"' not in REGISTER
-    assert "PropOracle - Daily 9AM" in REGISTER
-    assert "PropOracle - Daily 1PM" in REGISTER
-    assert "PropOracle - Daily 5PM" in REGISTER
+    assert '-At "02:00"' in REGISTER
+    assert '-At "06:00"' in REGISTER
+    assert '-At "10:00"' in REGISTER
+    assert '-At "12:00"' in REGISTER
+    assert '-At "21:00"' in REGISTER
+    assert "PropOracle - Daily 2AM" in REGISTER
+    assert "PropOracle - Daily 12PM" in REGISTER
+    assert "PropOracle - Fetch 4AM" in REGISTER
     assert "run_daily_window.ps1" in REGISTER
+    assert "run_fetch_only.ps1" in REGISTER
     assert 'Disable-ScheduledTask -TaskName "PropOracle - Refresh 945AM"' in REGISTER
     assert "PropOracle - Injury Refresh 11PM" in REGISTER
     assert 'Win = "11PM"' not in REGISTER

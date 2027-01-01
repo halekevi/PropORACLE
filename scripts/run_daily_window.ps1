@@ -5,12 +5,12 @@
   score, tickets, payout, publish. Same fetch commands as the manual pulls.
 
 .NOTES
-  Windows: 9AM and 1PM. 5PM is not scheduled. Slate date is Eastern today.
-  9PM stays day-ahead (tomorrow). 1AM skips NBA period boards. Grader stays at 3AM.
+  Windows: 2AM, 6AM, 10AM, 12PM. Old 9AM and 1PM labels still run if a leftover task fires.
+  Slate date is Eastern today. 9PM stays day-ahead (tomorrow).
 #>
 param(
     [Parameter(Mandatory)]
-    [ValidateSet("9AM", "1PM", "5PM")]
+    [ValidateSet("2AM", "6AM", "10AM", "12PM", "9AM", "1PM", "5PM")]
     [string]$Window
 )
 

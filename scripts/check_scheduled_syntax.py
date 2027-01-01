@@ -51,6 +51,8 @@ SCHEDULED_PS1 = (
     "scripts/run_injuries.ps1",
     "scripts/run_injury_refresh.ps1",
     "scripts/run_free_window.ps1",
+    "scripts/run_fetch_only.ps1",
+    "scripts/run_closing_odds_snapshot.ps1",
     "scripts/run_ladder_fill.ps1",
     "scripts/run_promo_watcher.ps1",
 )

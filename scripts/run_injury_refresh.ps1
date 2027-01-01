@@ -38,7 +38,7 @@ Set-Location $Root
 $Py = "py"
 $PyArgs = @("-3.14", "-X", "utf8")
 
-# 6PM and 11PM injury passes are retired. Nothing new starts from 10PM until 1AM.
+# 6PM and 11PM injury passes are retired. Morning and midday injury use 6AM and 12PM.
 $injuryWin = "$Window".Trim().ToUpper()
 if ($injuryWin -eq "6PM" -or $injuryWin -eq "11PM") {
     Write-Host "[injury] $injuryWin window retired -- skipping (exit 0)"

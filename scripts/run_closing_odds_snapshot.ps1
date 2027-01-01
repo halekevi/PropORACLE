@@ -1,7 +1,7 @@
 # Pre-tip closing-odds snapshot: FanDuel + DraftKings only. Zero PrizePicks calls.
 # Feeds the CLV report (scripts/report_clv_closing.py). Never touches tickets or gates.
 #
-# Meant for a 30-60 min schedule from 4 PM to 10 PM ET so evening tips get a closing price.
+# Scheduled every 30 minutes from 4:35 PM to 10 PM ET so evening tips get a closing price.
 # Fetchers skip games that have already started, so in-game odds never land in the tape.
 #
 #   .\scripts\run_closing_odds_snapshot.ps1
