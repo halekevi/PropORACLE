@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T05:48:40.105786-05:00",
+ "generated_at": "2027-01-01T11:43:25.257484-05:00",
  "legs": [
   {
    "sport": "CBB",
@@ -1887,6 +1887,91 @@
    "l5_vals": "33/18/15/17/6",
    "own_off_rank": 25,
    "opp_def_rank": 11
+  },
+  {
+   "sport": "CFB",
+   "date": "2027-01-01",
+   "player": "Gio Lopez",
+   "prop": "Pass Attempts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 28.5,
+   "hold_hit": 74.4,
+   "hold_n": 39,
+   "gate": "team strong at stat",
+   "season_avg": 26.333,
+   "l5": 5,
+   "l5_vals": "19/22/22/25/21",
+   "own_off_rank": 189,
+   "opp_def_rank": 216
+  },
+  {
+   "sport": "CFB",
+   "date": "2027-01-01",
+   "player": "Gio Lopez",
+   "prop": "Pass Attempts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 29.0,
+   "hold_hit": 74.4,
+   "hold_n": 39,
+   "gate": "team strong at stat",
+   "season_avg": 26.333,
+   "l5": 5,
+   "l5_vals": "19/22/22/25/21",
+   "own_off_rank": 189,
+   "opp_def_rank": 216
+  },
+  {
+   "sport": "CFB",
+   "date": "2027-01-01",
+   "player": "Gunner Stockton",
+   "prop": "Pass Attempts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 24.5,
+   "hold_hit": 74.4,
+   "hold_n": 39,
+   "gate": "team strong at stat",
+   "season_avg": 22.615,
+   "l5": 3,
+   "l5_vals": "25/26/23/24/15",
+   "own_off_rank": 160,
+   "opp_def_rank": 170
+  },
+  {
+   "sport": "CFB",
+   "date": "2027-01-01",
+   "player": "Gio Lopez",
+   "prop": "Pass Attempts",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 27.5,
+   "hold_hit": 74.4,
+   "hold_n": 39,
+   "gate": "team strong at stat",
+   "season_avg": 26.333,
+   "l5": 5,
+   "l5_vals": "19/22/22/25/21",
+   "own_off_rank": 189,
+   "opp_def_rank": 216
+  },
+  {
+   "sport": "CFB",
+   "date": "2027-01-01",
+   "player": "CJ Carr",
+   "prop": "Pass TDs",
+   "pick_type": "Standard",
+   "side": "UNDER",
+   "line": 1.5,
+   "hold_hit": 60.0,
+   "hold_n": 45,
+   "gate": "opp not strong vs stat",
+   "season_avg": 2.25,
+   "l5": 1,
+   "l5_vals": "3/1/2/3/2",
+   "own_off_rank": 32,
+   "opp_def_rank": 25
   }
  ]
 }
