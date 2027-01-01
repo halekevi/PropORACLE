@@ -1,5 +1,5 @@
 {
-  "built_at": "2027-01-01T07:30:32.462186Z",
+  "built_at": "2027-01-01T09:46:02.149719Z",
   "source": "grade_history",
   "stake_per_ticket": 10.0,
   "g100_start": "2026-08-26",
@@ -13,14 +13,14 @@
       "label": "Card",
       "available": true,
       "headline": {
-        "net_dollars": 7646.7,
-        "win_rate_pct": 23.81,
-        "tickets": 20123,
-        "decided": 20122,
-        "paid": 4792,
-        "roi_pct": 3.8,
+        "net_dollars": 7610.55,
+        "win_rate_pct": 23.84,
+        "tickets": 20138,
+        "decided": 20137,
+        "paid": 4801,
+        "roi_pct": 3.78,
         "date_min": "2026-04-09",
-        "date_max": "2026-12-30"
+        "date_max": "2026-12-31"
       },
       "daily": [
         {
@@ -2596,6 +2596,19 @@
           "net_dollars": -24.24,
           "roi_pct": -20.2,
           "win_rate": 66.67
+        },
+        {
+          "date": "2026-12-31",
+          "tickets": 15,
+          "wins": 9,
+          "losses": 6,
+          "guarantees": 0,
+          "void_loss_ct": 0,
+          "decided": 15,
+          "paid": 9,
+          "net_dollars": -36.15,
+          "roi_pct": -24.1,
+          "win_rate": 60.0
         }
       ],
       "pick_blocks": {
@@ -2884,5 +2897,5 @@
       }
     }
   },
-  "history_rows": 441
+  "history_rows": 443
 }
