@@ -2045,7 +2045,7 @@ function Run-Combined {
     # --allow-cross-date-fallback -- that pulled prior-day NFL/CBB/CFB onto /tickets.
     $CombinedArgs += " --date $Date --tennis-date $TennisDate --soccer-date $Date --wnba-date $WnbaMlbExtraDate --mlb-date $WnbaMlbExtraDate --output `"$CombinedOut`" --tiers A,B --min-hit-rate 0.65 --min-edge -0.25 --max-tickets 15 --max-ticket-legs 4 --ticket-gen-starts $ticketStarts --nba-structured-variants 8 --ticket-candidate-sort l5_gap --prioritize-ticket-hit --write-web --merge-web-latest --web-outdir `"$WebOutDir`" --max-legs 4 --min-leg-prob 0.62"
     $middayRebuild = ($TicketGenStarts -gt 0 -and $TicketGenStarts -le 32)
-    $skipWinRate = $middayRebuild -or ("$($env:SKIP_TICKET_SIDECARS)".Trim() -in @("1", "true", "yes"))
+    $skipWinRate = $middayRebuild -or ("$($env:SKIP_TICKET_SIDECARS)".Trim() -in @("1", "true", "yes")) -or ("$($env:PROPORACLE_CORE_PATH)".Trim() -eq "1")
     if ($skipWinRate) {
         Write-Host "  [combined] skipping --also-win-rate (mid-day TicketGenStarts or SKIP_TICKET_SIDECARS)" -ForegroundColor DarkGray
     } else {
@@ -2085,7 +2085,7 @@ function Run-Combined {
         if ($env:PROPORACLE_MATCHUP_EDGE_TIMEOUT_SEC -match '^\d+$' -and [int]$env:PROPORACLE_MATCHUP_EDGE_TIMEOUT_SEC -gt 0) {
             $matchupEdgeTimeoutSec = [int]$env:PROPORACLE_MATCHUP_EDGE_TIMEOUT_SEC
         }
-        $skipMatchupEdge = $SkipFetch.IsPresent -or $middayRebuild -or ("$($env:SKIP_MATCHUP_EDGE)".Trim() -in @("1", "true", "yes"))
+        $skipMatchupEdge = $SkipFetch.IsPresent -or $middayRebuild -or ("$($env:SKIP_MATCHUP_EDGE)".Trim() -in @("1", "true", "yes")) -or ("$($env:PROPORACLE_CORE_PATH)".Trim() -eq "1")
         if ($skipMatchupEdge) {
             Write-Host "  [matchup-edge] skipped (SkipFetch / mid-day TicketGenStarts; 1AM still rebuilds)" -ForegroundColor DarkGray
         } else {
@@ -2157,11 +2157,9 @@ function Run-Combined {
                 Write-Host "  Saved -> $uiDst" -ForegroundColor Green
             }
         }
-        # Mobile bundle: must follow combined + template writes so slate_latest / tickets_latest match.
-        $bundleOk = Invoke-PropOracleMobileBundle
-        if (-not $bundleOk) {
-            Write-Host "  [mobile] WARN: generate_mobile_bundle.py failed -- mobile/www may be stale." -ForegroundColor Yellow
-        }
+        # Mobile bundle: skip inside Combined. STEP D-MOBILE runs it right after the card.
+        Write-Host "  [mobile] skipped inside Combined -- STEP D-MOBILE runs after the card." -ForegroundColor DarkGray
+        $bundleOk = $true
         # Canonical mobile app snapshots (bundled mobile/www artifacts).
         foreach ($mobileName in @(
             "index.html",

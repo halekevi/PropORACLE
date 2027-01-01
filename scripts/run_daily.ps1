@@ -76,6 +76,8 @@ $script:PpCooldownActive = [bool]$ppCooldown.Active
 # matchup-edge, and the mobile bundle run in the free-window job after publish.
 $env:PROPORACLE_CORE_PATH = "1"
 $env:PROPORACLE_SKIP_ALT_BOOKS = "1"
+$env:SKIP_TICKET_SIDECARS = "1"
+$env:SKIP_MATCHUP_EDGE = "1"
 $SkipLivePayout = $true
 if ($script:PpCooldownActive) {
     Write-Host $ppCooldown.Message -ForegroundColor Yellow
@@ -1857,6 +1859,18 @@ if ($script:PipelineFailed) {
         # SkipLivePayoutCapture: live CDP is PropOracle - Payout CDP @ 11:00 (not Combined).
         # grading handled by STEP A (run_grader.ps1) -- not the post-pipeline grader here
         $ticketStarted = Get-Date
+        $ticketsLive = Join-Path $Root "ui_runner\templates\tickets_latest.json"
+        $ticketsKeep = Join-Path $todayOutDir "tickets_latest_keep.json"
+        if (Test-Path -LiteralPath $ticketsLive) {
+            try {
+                $liveCard = Get-Content -LiteralPath $ticketsLive -Raw -Encoding utf8 | ConvertFrom-Json
+                $liveN = 0
+                foreach ($g in @($liveCard.groups)) { $liveN += @($g.tickets).Count }
+                if ($liveN -gt 0 -and ([string]$liveCard.date).Substring(0, [Math]::Min(10, ([string]$liveCard.date).Length)) -eq $Today) {
+                    Copy-Item -LiteralPath $ticketsLive -Destination $ticketsKeep -Force
+                }
+            } catch { }
+        }
         $ce = Invoke-DailyPwshTimed -ArgumentList @(
             "-NoProfile", "-File", $pipeScript, "-Date", $Today, "-TennisDate", $TennisDate,
             "-CombinedOnly", "-DQWarnOnly", "-SkipDailyGrader", "-SkipLivePayoutCapture", "-SkipAltBooks"
@@ -1878,6 +1892,17 @@ if ($script:PipelineFailed) {
             # Combined can race / load a thinner Sports/NBA copy than dated step8.
             # Force NBA section back to full step1 team coverage before G100/publish.
             $nbaSlatePub = Join-Path $Root "scripts\_publish_nba_slate_only.py"
+            try {
+                $afterCard = Get-Content -LiteralPath $ticketsLive -Raw -Encoding utf8 | ConvertFrom-Json
+                $afterN = 0
+                foreach ($g in @($afterCard.groups)) { $afterN += @($g.tickets).Count }
+                if ($afterN -le 0 -and (Test-Path -LiteralPath $ticketsKeep)) {
+                    Copy-Item -LiteralPath $ticketsKeep -Destination $ticketsLive -Force
+                    Write-Host "Restored last non-empty tickets_latest.json after an empty write" -ForegroundColor Yellow
+                    Write-Log "STEP D - Combined slate: restored last non-empty card after empty write"
+                    $script:KeepLastTickets = $true
+                }
+            } catch { }
             if (Test-Path -LiteralPath $nbaSlatePub) {
                 Write-Log "STEP D-NBA slate coverage: START"
                 & py -3.14 $nbaSlatePub $Today
@@ -1892,7 +1917,12 @@ if ($script:PipelineFailed) {
             $lastTickets = Join-Path $Root "ui_runner\templates\tickets_latest.json"
             Write-Log "STEP D - Combined slate: FAILED (pwsh exit $ce, fresh output missing)"
             Write-Warning "Combined slate failed (exit $ce)"
-            if (Test-Path -LiteralPath $lastTickets) {
+            if (Test-Path -LiteralPath $ticketsKeep) {
+                Copy-Item -LiteralPath $ticketsKeep -Destination $lastTickets -Force -ErrorAction SilentlyContinue
+                Write-Host "Keeping last non-empty tickets_latest.json" -ForegroundColor Yellow
+                Write-Log "STEP D - Combined slate: restored last non-empty card"
+                $script:KeepLastTickets = $true
+            } elseif (Test-Path -LiteralPath $lastTickets) {
                 Write-Host "Keeping last good tickets_latest.json" -ForegroundColor Yellow
                 Write-Log "STEP D - Combined slate: kept last good card"
                 $script:KeepLastTickets = $true
@@ -2535,10 +2565,7 @@ else {
 # template writes / grader-only paths can leave mobile/www behind. Always rebuild so
 # STEP E commits a fresh tickets/slate/grades bundle.
 $mobileBundleScript = Join-Path $Root "scripts\generate_mobile_bundle.py"
-if ("$($env:PROPORACLE_CORE_PATH)".Trim() -eq "1") {
-    Write-Log "STEP D-MOBILE - Generate mobile bundle: SKIP (core path; free window rebuilds)"
-}
-elseif (Test-Path -LiteralPath $mobileBundleScript) {
+if (Test-Path -LiteralPath $mobileBundleScript) {
     Write-Log "STEP D-MOBILE - Generate mobile bundle: START"
     Push-Location $Root
     try {
