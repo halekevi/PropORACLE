@@ -4747,8 +4747,10 @@ foreach ($job in $failedJobs) {
 # -- Results ------------------------------------------------------------------
 $NBASuccess    = if ($NBAOffSeason) { $true } else { Test-Path (Join-Path $NBARunOutDir "step8_all_direction_clean.xlsx") }
 $nbaDeferredLast = ("$($env:PROPORACLE_NBA_FETCH_LAST)".Trim() -eq "1") -and ("$($env:PROPORACLE_SKIP_NBA_JOB)".Trim().ToLower() -in @("1", "true", "yes", "on"))
-if ($nbaDeferredLast -and -not $NBAOffSeason -and -not $NBASuccess) {
-    Write-Host "  [NBA] deferred until after other sports -- missing step8 is not a failure on this pass." -ForegroundColor DarkGray
+if ($nbaDeferredLast -and -not $NBAOffSeason) {
+    # Pending, not success. The sequential NBA pass owns the real publish check
+    # and the exit code after this other-sports pass.
+    Write-Host "  [NBA] pending until the sequential pass -- publish check waits." -ForegroundColor DarkGray
     $NBASuccess = $true
 }
 $CBBSuccess    = if (-not $CBB_PARALLEL_ACTIVE) { $true } else { Test-Path (Join-Path $CBBRunOutDir "step6_ranked_cbb.xlsx") }
@@ -4902,6 +4904,11 @@ $NBA1QSuccess = $false
 # skip a second period rebuild here (~9 min of duplicate nba1q/nba1h step4+).
 $skipNbaPeriod = Test-SkipNbaPeriodRequested
 if ($NBAOffSeason) {
+    $NBASuccess = $true
+    $NBA1HSuccess = $true
+    $NBA1QSuccess = $true
+} elseif ($nbaDeferredLast) {
+    Write-Host "  [NBA] pending -- skip step8 publish check until after the sequential pass." -ForegroundColor DarkGray
     $NBASuccess = $true
     $NBA1HSuccess = $true
     $NBA1QSuccess = $true

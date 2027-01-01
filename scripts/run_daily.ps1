@@ -1716,6 +1716,8 @@ if (-not $SkipPipeline) {
         if ($nbaSeq -ne 0) {
             Write-Host "NBA full-game score did not finish (exit $nbaSeq) -- last good card kept" -ForegroundColor Yellow
             Write-Log "STEP C-NBA sequential last: STALE (exit $nbaSeq)"
+            $script:PipelineFailed = $true
+            Write-Log "STEP C-NBA publish check: FAILED (sequential exit $nbaSeq)"
         } else {
             Write-Log "STEP C-NBA sequential last: OK"
             $nbaSlatePub = Join-Path $Root "scripts\_publish_nba_slate_only.py"
@@ -1728,6 +1730,18 @@ if (-not $SkipPipeline) {
                 } else {
                     Write-Log "STEP C-NBA slate publish: OK"
                 }
+            }
+            # Real publish check after the sequential pass. The other-sports pass
+            # left NBA pending, so this is the first time missing NBA step8 fails.
+            $nbaDated = Join-Path $Root "outputs\$Today\step8_nba_direction_clean_$Today.xlsx"
+            $nbaRunStep8 = Join-Path $Root "outputs\$Today\nba\step8_all_direction_clean.xlsx"
+            $nbaPublishOk = (Test-Path -LiteralPath $nbaDated) -or (Test-Path -LiteralPath $nbaRunStep8)
+            if (-not $nbaPublishOk) {
+                $script:PipelineFailed = $true
+                Write-Host "NBA publish check failed -- dated and run step8 are both missing." -ForegroundColor Red
+                Write-Log "STEP C-NBA publish check: FAILED (step8 missing after sequential pass)"
+            } else {
+                Write-Log "STEP C-NBA publish check: OK"
             }
         }
         foreach ($tailSport in @("SOCCER", "TENNIS")) {
