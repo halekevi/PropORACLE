@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01 07:15:03 UTC",
+  "generated_at": "2027-01-01 07:18:24 UTC",
   "date": "2027-01-01",
   "tennis_date": "2027-01-01",
   "filters": {
@@ -4550,13 +4550,11 @@
   "allow_standard": true,
   "strong_builder_count": 11,
   "core_build_count": 5,
-  "slate_exposure_dropped": 3,
+  "slate_exposure_dropped": 1,
   "slate_exposure_reasons": [
-    "2027-01-01|X-Sport Goblin-100 Power 3|2:anchor_cap:arch manning:1>=1",
-    "2027-01-01|STRONG 3-Leg|5:nonanchor_cap:lauri markkanen:1>=1",
-    "2027-01-01|STRONG 3-Leg|7:nonanchor_cap:kevin durant:1>=1"
+    "2027-01-01|X-Sport Goblin-100 Power 3|2:anchor_cap:arch manning:1>=1"
   ],
-  "player_slip_cap_dropped": 3,
+  "player_slip_cap_dropped": 1,
   "slate_exposure_snapshot": {
     "alperen sengun": {
       "anchor_tickets": 0,
@@ -4691,11 +4689,6 @@
       "props": [
         "kevin durant::points::OVER"
       ]
-    },
-    "kevin huerter": {
-      "anchor_tickets": 0,
-      "nonanchor_tickets": 0,
-      "props": []
     },
     "keyonte george": {
       "anchor_tickets": 1,
