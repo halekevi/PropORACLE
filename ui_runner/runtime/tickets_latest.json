@@ -120,7 +120,7 @@
             "p_all_win": 0.535,
             "p_miss_1": 0.0,
             "ev": 0.068,
-            "recommendation": "HOLD",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 20.0,
             "entry_20_to_win_guarantee": 40.0,
             "audit_all_hit_x": 2.0,
@@ -131,7 +131,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "SKIP"
         }
       ],
       "board_date": "2027-01-02",
@@ -277,7 +278,7 @@
             "p_all_win": 0.444,
             "p_miss_1": 0.0,
             "ev": 0.022,
-            "recommendation": "HOLD",
+            "recommendation": "SKIP",
             "entry_10_to_win_guarantee": 23.0,
             "entry_20_to_win_guarantee": 46.0,
             "audit_all_hit_x": 2.3,
@@ -288,7 +289,8 @@
             },
             "ev_formula": "E[N-correct] - 1",
             "captured_at": null
-          }
+          },
+          "empirical_recommendation": "SKIP"
         }
       ],
       "board_date": "2027-01-02",
@@ -5092,20 +5094,20 @@
   "hot_legs": 7,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 0.4597,
-    "ok": 0.3543,
-    "marginal": 0.09805
+    "strong": 0.4416399999999999,
+    "ok": 0.18325999999999987,
+    "marginal": 0.08057999999999998
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 0.4597,
-      "ok": 0.3543,
-      "marginal": 0.09805
+      "strong": 0.4416399999999999,
+      "ok": 0.18325999999999987,
+      "marginal": 0.08057999999999998
     },
     "3": {
-      "strong": 0.47776,
-      "ok": 0.31154,
-      "marginal": 0.10017999999999999
+      "strong": 0.46873,
+      "ok": 0.2260199999999999,
+      "marginal": 0.095565
     }
   },
   "tier_ev_percentiles": {
