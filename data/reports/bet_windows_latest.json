@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T03:34:39-05:00",
+  "generated_at": "2027-01-02T04:32:12-05:00",
   "line_pulls": [
     {
       "fetched_at": "2026-12-28T09:10:51-05:00",
@@ -577,6 +577,84 @@
       "window": "2AM",
       "n_props": 372,
       "n_moved": 6
+    },
+    {
+      "fetched_at": "2027-01-02T04:00:19-05:00",
+      "window": "4AM",
+      "n_props": 17210,
+      "n_moved": 60
+    },
+    {
+      "fetched_at": "2027-01-02T04:02:38-05:00",
+      "window": "4AM",
+      "n_props": 6534,
+      "n_moved": 178
+    },
+    {
+      "fetched_at": "2027-01-02T04:06:00-05:00",
+      "window": "4AM",
+      "n_props": 7207,
+      "n_moved": 9
+    },
+    {
+      "fetched_at": "2027-01-02T04:08:05-05:00",
+      "window": "4AM",
+      "n_props": 3159,
+      "n_moved": 37
+    },
+    {
+      "fetched_at": "2027-01-02T04:10:08-05:00",
+      "window": "4AM",
+      "n_props": 1204,
+      "n_moved": 2
+    },
+    {
+      "fetched_at": "2027-01-02T04:14:28-05:00",
+      "window": "4AM",
+      "n_props": 2094,
+      "n_moved": 6
+    },
+    {
+      "fetched_at": "2027-01-02T04:16:37-05:00",
+      "window": "4AM",
+      "n_props": 2727,
+      "n_moved": 18
+    },
+    {
+      "fetched_at": "2027-01-02T04:18:35-05:00",
+      "window": "4AM",
+      "n_props": 982,
+      "n_moved": 19
+    },
+    {
+      "fetched_at": "2027-01-02T04:20:32-05:00",
+      "window": "4AM",
+      "n_props": 70,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2027-01-02T04:23:49-05:00",
+      "window": "4AM",
+      "n_props": 1201,
+      "n_moved": 38
+    },
+    {
+      "fetched_at": "2027-01-02T04:25:55-05:00",
+      "window": "4AM",
+      "n_props": 127,
+      "n_moved": 0
+    },
+    {
+      "fetched_at": "2027-01-02T04:28:54-05:00",
+      "window": "4AM",
+      "n_props": 365,
+      "n_moved": 2
+    },
+    {
+      "fetched_at": "2027-01-02T04:31:13-05:00",
+      "window": "5AM",
+      "n_props": 366,
+      "n_moved": 2
     }
   ],
   "payout_scrapes": [],
