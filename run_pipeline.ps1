@@ -885,6 +885,84 @@ function Resolve-PropOracleRefDb {
     }
 }
 
+function Test-RefreshLockHeldByThisRun {
+    param([int]$LockPid)
+    $owner = 0
+    if ("$($env:PROPORACLE_REFRESH_LOCK_OWNER_PID)" -match '^\d+$') {
+        $owner = [int]$env:PROPORACLE_REFRESH_LOCK_OWNER_PID
+    }
+    if ($owner -gt 0 -and $LockPid -eq $owner) { return $true }
+    $cur = $PID
+    for ($i = 0; $i -lt 8; $i++) {
+        $proc = Get-CimInstance -ClassName Win32_Process -Filter "ProcessId=$cur" -ErrorAction SilentlyContinue
+        if (-not $proc) { break }
+        $cur = [int]$proc.ParentProcessId
+        if ($cur -eq $LockPid) { return $true }
+        if ($cur -le 4) { break }
+    }
+    return $false
+}
+
+function Invoke-ScoreReusePy {
+    param([Parameter(Mandatory)][string[]]$PyArgs)
+    $scriptPath = Join-Path $Root "utils\incremental_score.py"
+    if (-not (Test-Path -LiteralPath $scriptPath)) { return 1 }
+    & py -3.14 -X utf8 $scriptPath @PyArgs | ForEach-Object { Write-Host $_ }
+    return [int]$LASTEXITCODE
+}
+
+function Get-NbaBoxFingerprint {
+    $db = Join-Path $Root "data\cache\proporacle_ref.db"
+    $scriptPath = Join-Path $Root "utils\incremental_score.py"
+    if (-not (Test-Path -LiteralPath $scriptPath)) { return "" }
+    $fp = & py -3.14 -X utf8 $scriptPath box-fp --db $db --sport nba
+    return "$fp".Trim()
+}
+
+function Save-NbaScoreSnapshot {
+    param(
+        [Parameter(Mandatory)][string]$Sport,
+        [Parameter(Mandatory)][string]$OutDir,
+        [Parameter(Mandatory)][string]$Step1,
+        [Parameter(Mandatory)][string]$Step4,
+        [Parameter(Mandatory)][string]$Scored,
+        [string]$ScoredName = "step6e.csv"
+    )
+    $reuse = Join-Path $OutDir "score_reuse"
+    $fp = Get-NbaBoxFingerprint
+    $null = Invoke-ScoreReusePy -PyArgs @(
+        "snapshot", "--reuse-dir", $reuse, "--step1", $Step1, "--box-fp", $fp,
+        "--file", "step4.csv=$Step4", "--file", "$ScoredName=$Scored"
+    )
+    $gate = Join-Path $Root "utils\board_rebuild_gate.py"
+    if (Test-Path -LiteralPath $gate) {
+        & py -3.14 $gate --sport $Sport --date $Date --step1 $Step1 --repo $Root --commit | Out-Null
+    }
+}
+
+function Get-NbaReusePlan {
+    param(
+        [Parameter(Mandatory)][string]$Step1,
+        [Parameter(Mandatory)][string]$ReuseDir,
+        [string]$ScoredName = "step6e.csv"
+    )
+    $fp = Get-NbaBoxFingerprint
+    $planJson = & py -3.14 -X utf8 (Join-Path $Root "utils\incremental_score.py") plan --step1 $Step1 --reuse-dir $ReuseDir --scored-name $ScoredName --box-fp $fp
+    $code = $LASTEXITCODE
+    $plan = $null
+    try { $plan = "$planJson".Trim() | ConvertFrom-Json } catch { $plan = $null }
+    return @{ Code = $code; Plan = $plan; Text = "$planJson".Trim() }
+}
+
+function Test-SoccerDefenseReuseToday {
+    $cache = Join-Path $Root "Sports\Soccer\cache\soccer_defense_summary.csv"
+    if (-not (Test-Path -LiteralPath $cache)) { return $false }
+    $window = "$($env:PROPORACLE_BET_WINDOW)".Trim().ToUpperInvariant()
+    if ($window -notin @("10AM", "12PM")) { return $false }
+    $written = (Get-Item -LiteralPath $cache).LastWriteTime
+    return ($written.Date -eq (Get-Date).Date)
+}
+
 function Wait-RefreshLockForBoxfill {
     $lockFile = Join-Path $Root "data\cache\refresh.lock"
     $deadline = (Get-Date).AddMinutes(2)
@@ -894,6 +972,7 @@ function Wait-RefreshLockForBoxfill {
         $lockPid = $null
         if ("$line" -match 'PID\s+(\d+)') { $lockPid = [int]$Matches[1] }
         if (-not $lockPid -or $lockPid -eq $PID) { return }
+        if (Test-RefreshLockHeldByThisRun -LockPid $lockPid) { return }
         if (-not (Get-Process -Id $lockPid -ErrorAction SilentlyContinue)) { return }
         Write-Host "  waiting for refresh.lock ($line) before box backfill..." -ForegroundColor DarkGray
         Start-Sleep -Seconds 5
@@ -1216,7 +1295,35 @@ function Run-NBAPeriodPipeline {
     if ($ok) { $ok = Run-Step "${tagLower} Step 3 - Attach Defense"         $NBADir ".\scripts\step3_attach_defense.py"                 "--input $step2 --defense data\cache\defense_team_summary.csv --output $step3" }
     $periodSeg = if ($tagLower -eq "nba1q") { "1Q" } else { "1H" }
     if ($ok) { $ok = Run-Step "${tagLower} Step 4 - Player Stats (ESPN)"    $NBADir ".\scripts\step4_attach_player_stats_espn_cache.py" "--slate $step3 --out $step4 --date $Date --segment $periodSeg" }
+    $periodReuse = $false
+    $periodDirtyRows = 0
+    $periodReuseDir = Join-Path $periodOutDir "score_reuse"
+    $periodStep4Fresh = Join-Path $periodOutDir "step4_fresh_full.csv"
+    $periodStep4Full = Join-Path $periodOutDir "step4_full.csv"
     if ($ok) {
+        Copy-Item -LiteralPath $step4 -Destination $periodStep4Fresh -Force
+        $periodPlan = Get-NbaReusePlan -Step1 $step1 -ReuseDir $periodReuseDir -ScoredName "step6.csv"
+        if ($periodPlan.Code -eq 0 -and $periodPlan.Plan -and $periodPlan.Plan.action -eq "reuse" -and (Test-Path -LiteralPath (Join-Path $periodReuseDir "step4.csv"))) {
+            $periodReuse = $true
+            $periodDirtyRows = [int]$periodPlan.Plan.dirty
+            Write-Host ("  [{0}] Reusing {1} unchanged rows; rescoring {2}" -f $tagLower, $periodPlan.Plan.clean, $periodDirtyRows) -ForegroundColor Cyan
+        }
+    }
+    if ($ok -and $periodReuse) {
+        $null = Invoke-ScoreReusePy -PyArgs @("split", "--scored", $periodStep4Fresh, "--dirty-keys", (Join-Path $periodReuseDir "dirty_keys.json"), "--out", $step4)
+        if ($periodDirtyRows -gt 0) {
+            $ok = Run-Step "${tagLower} Step 4b - Usage/Pace Context" $NBADir ".\scripts\step4b_attach_nba_context.py" "--input `"$step4`" --output `"$step4`" --season $NbaStatsSeason"
+        }
+        if ($ok) {
+            $mergeCode = Invoke-ScoreReusePy -PyArgs @("merge", "--previous", (Join-Path $periodReuseDir "step4.csv"), "--fresh", $step4, "--board", $periodStep4Fresh, "--out", $step4)
+            if ($mergeCode -ne 0) {
+                Write-Host "  [$tagLower] Reuse merge failed -- falling back to full score" -ForegroundColor Yellow
+                Copy-Item -LiteralPath $periodStep4Fresh -Destination $step4 -Force
+                $periodReuse = $false
+            }
+        }
+    }
+    if ($ok -and -not $periodReuse) {
         $ok = Run-Step "${tagLower} Step 4b - Usage/Pace Context" $NBADir ".\scripts\step4b_attach_nba_context.py" "--input `"$step4`" --output `"$step4`" --season $NbaStatsSeason"
     }
     # Step 4d -- Injury context (team_star_out, usage_vacuum, boost flags); non-fatal
@@ -1238,8 +1345,28 @@ function Run-NBAPeriodPipeline {
     if ($ok -and $tagLower -eq "nba1h") {
         $ok = Run-Step "${tagLower} Step 4e - NBA1H context" $NBADir ".\scripts\step4e_attach_nba1h_context.py" "--input `"$step4`" --output `"$step4`""
     }
-    if ($ok) { $ok = Run-Step "${tagLower} Step 5 - Line Hit Rates"         $NBADir ".\scripts\step5_add_line_hit_rates.py"             "--input $step4 --output $step5 --compute10" }
-    if ($ok) { $ok = Run-Step "${tagLower} Step 6 - Team Role Context"      $NBADir ".\scripts\step6_team_role_context.py"              "--input $step5 --output $step6" }
+    if ($ok -and $periodReuse) {
+        Copy-Item -LiteralPath $step4 -Destination $periodStep4Full -Force
+        if ($periodDirtyRows -gt 0) {
+            $null = Invoke-ScoreReusePy -PyArgs @("split", "--scored", $periodStep4Full, "--dirty-keys", (Join-Path $periodReuseDir "dirty_keys.json"), "--out", $step4)
+        } else {
+            Get-Content -LiteralPath (Join-Path $periodReuseDir "step6.csv") -TotalCount 1 | Set-Content -LiteralPath $step6 -Encoding utf8
+        }
+    }
+    if ($ok -and (-not $periodReuse -or $periodDirtyRows -gt 0)) { $ok = Run-Step "${tagLower} Step 5 - Line Hit Rates"         $NBADir ".\scripts\step5_add_line_hit_rates.py"             "--input $step4 --output $step5 --compute10" }
+    if ($ok -and (-not $periodReuse -or $periodDirtyRows -gt 0)) { $ok = Run-Step "${tagLower} Step 6 - Team Role Context"      $NBADir ".\scripts\step6_team_role_context.py"              "--input $step5 --output $step6" }
+    if ($ok -and $periodReuse) {
+        $fresh6 = Join-Path $periodOutDir "step6_dirty.csv"
+        Copy-Item -LiteralPath $step6 -Destination $fresh6 -Force
+        $mergeCode = Invoke-ScoreReusePy -PyArgs @("merge", "--previous", (Join-Path $periodReuseDir "step6.csv"), "--fresh", $fresh6, "--board", $periodStep4Full, "--out", $step6)
+        if ($mergeCode -ne 0) {
+            Write-Host "  [$tagLower] Step6 reuse merge failed" -ForegroundColor Red
+            $ok = $false
+        } else {
+            $null = Invoke-ScoreReusePy -PyArgs @("overlay-injuries", "--scored", $step6, "--stats", $periodStep4Full, "--out", $step6)
+            Copy-Item -LiteralPath $periodStep4Full -Destination $step4 -Force
+        }
+    }
     if ($ok) { $ok = Run-Step "${tagLower} Step 7 - Rank Props"             $NBADir ".\scripts\step7_rank_props.py"                     "--input $step6 --output $step7" }
     if ($ok -and -not (Test-Path -LiteralPath $step7)) {
         Write-Host "  FAILED: [${tagLower}] step7 xlsx missing after step7: $step7" -ForegroundColor Red
@@ -1257,6 +1384,9 @@ function Run-NBAPeriodPipeline {
         catch {
             Write-Host "  [$tagLower] WARN: could not copy dated slate to $datedOut : $_" -ForegroundColor Yellow
         }
+    }
+    if ($ok) {
+        Save-NbaScoreSnapshot -Sport $tagLower.ToUpperInvariant() -OutDir $periodOutDir -Step1 $step1 -Step4 $step4 -Scored $step6 -ScoredName "step6.csv"
     }
     if ($ok) { Write-Host "  $tagLower complete." -ForegroundColor Green } else { Write-Host "  $tagLower FAILED." -ForegroundColor Red }
     return $ok
@@ -2626,6 +2756,8 @@ if ($SoccerOnly) {
     if ($ok) {
         if ($SkipDefenseRefresh) {
             Write-Host "  [Soccer] Skipping defense refresh (-SkipDefenseRefresh) -- using cache\\soccer_defense_summary.csv" -ForegroundColor DarkGray
+        } elseif (Test-SoccerDefenseReuseToday) {
+            Write-Host "  [Soccer] Reusing today's defense summary -- skipping ESPN refresh" -ForegroundColor DarkGray
         } else {
             $ok = Run-Step "Soccer Defense Refresh"             $SoccerDir ".\scripts\soccer_defense_report.py"               "--out cache\soccer_defense_summary.csv"
         }
@@ -3114,7 +3246,38 @@ if ($NBAOnly) {
     if (-not $ok) { Write-Host "  [NBA] STOPPED after step 3 -- steps 4-8 will not run" -ForegroundColor Red; }
     if ($ok) { $ok = Run-Step "NBA Step 4 - Player Stats (ESPN)"     $NBADir ".\scripts\step4_attach_player_stats_espn_cache.py" "--slate `"$NBARunOutDir\step3_with_defense.csv`" --out `"$NBARunOutDir\step4_with_stats.csv`"" }
     if (-not $ok) { Write-Host "  [NBA] STOPPED after step 4 -- steps 4b-8 will not run" -ForegroundColor Red; }
-    if ($ok) { $ok = Run-Step "NBA Step 4b - Usage/Pace Context"      $NBADir ".\scripts\step4b_attach_nba_context.py"              "--input `"$NBARunOutDir\step4_with_stats.csv`" --output `"$NBARunOutDir\step4_with_stats.csv`" --season $NbaStatsSeason" }
+    $nbaReuse = $false
+    $nbaDirtyRows = 0
+    $nbaReuseDir = Join-Path $NBARunOutDir "score_reuse"
+    $nbaStep4Fresh = Join-Path $NBARunOutDir "step4_fresh_full.csv"
+    $nbaStep4Full = Join-Path $NBARunOutDir "step4_with_stats_full.csv"
+    if ($ok) {
+        Copy-Item -LiteralPath "$NBARunOutDir\step4_with_stats.csv" -Destination $nbaStep4Fresh -Force
+        $planInfo = Get-NbaReusePlan -Step1 $nbaStep1Solo -ReuseDir $nbaReuseDir -ScoredName "step6e.csv"
+        if ($planInfo.Code -eq 0 -and $planInfo.Plan -and $planInfo.Plan.action -eq "reuse" -and (Test-Path -LiteralPath (Join-Path $nbaReuseDir "step4.csv"))) {
+            $nbaReuse = $true
+            $nbaDirtyRows = [int]$planInfo.Plan.dirty
+            Write-Host ("  [NBA] Reusing {0} unchanged rows; rescoring {1}" -f $planInfo.Plan.clean, $nbaDirtyRows) -ForegroundColor Cyan
+        } else {
+            Write-Host ("  [NBA] Full score ({0})" -f $(if ($planInfo.Text) { $planInfo.Text } else { "no reuse plan" })) -ForegroundColor DarkGray
+        }
+    }
+    if ($ok -and $nbaReuse) {
+        $dirtyKeys = Join-Path $nbaReuseDir "dirty_keys.json"
+        $null = Invoke-ScoreReusePy -PyArgs @("split", "--scored", $nbaStep4Fresh, "--dirty-keys", $dirtyKeys, "--out", "$NBARunOutDir\step4_with_stats.csv")
+        if ($nbaDirtyRows -gt 0) {
+            $ok = Run-Step "NBA Step 4b - Usage/Pace Context" $NBADir ".\scripts\step4b_attach_nba_context.py" "--input `"$NBARunOutDir\step4_with_stats.csv`" --output `"$NBARunOutDir\step4_with_stats.csv`" --season $NbaStatsSeason"
+        }
+        if ($ok) {
+            $mergeCode = Invoke-ScoreReusePy -PyArgs @("merge", "--previous", (Join-Path $nbaReuseDir "step4.csv"), "--fresh", "$NBARunOutDir\step4_with_stats.csv", "--board", $nbaStep4Fresh, "--out", "$NBARunOutDir\step4_with_stats.csv")
+            if ($mergeCode -ne 0) {
+                Write-Host "  [NBA] Reuse merge failed -- falling back to full score" -ForegroundColor Yellow
+                Copy-Item -LiteralPath $nbaStep4Fresh -Destination "$NBARunOutDir\step4_with_stats.csv" -Force
+                $nbaReuse = $false
+            }
+        }
+    }
+    if ($ok -and -not $nbaReuse) { $ok = Run-Step "NBA Step 4b - Usage/Pace Context"      $NBADir ".\scripts\step4b_attach_nba_context.py"              "--input `"$NBARunOutDir\step4_with_stats.csv`" --output `"$NBARunOutDir\step4_with_stats.csv`" --season $NbaStatsSeason" }
     if (-not $ok) { Write-Host "  [NBA] STOPPED after step 4b -- steps 4d-8 will not run" -ForegroundColor Red; }
     if ($ok) {
         $nbaStep4Csv = "$NBARunOutDir\step4_with_stats.csv"
@@ -3142,13 +3305,35 @@ if ($NBAOnly) {
             }
         }
     }
-    if ($ok) { $ok = Run-Step "NBA Step 5 - Line Hit Rates"          $NBADir ".\scripts\step5_add_line_hit_rates.py"             "--input `"$NBARunOutDir\step4_with_stats.csv`" --output `"$NBARunOutDir\step5_with_hit_rates.csv`" --compute10" }
-    if ($ok) { $ok = Run-Step "NBA Step 6 - Team Role Context"       $NBADir ".\scripts\step6_team_role_context.py"              "--input `"$NBARunOutDir\step5_with_hit_rates.csv`" --output `"$NBARunOutDir\step6_with_team_role_context.csv`"" }
-    if ($ok) { $ok = Run-Step "NBA Step 6a - Opponent H2H Stats"     $NBADir ".\scripts\step6a_attach_opponent_stats_NBA.py"     "--input `"$NBARunOutDir\step6_with_team_role_context.csv`" --output `"$NBARunOutDir\step6a_with_opp_stats.csv`"" }
-    if ($ok) { $ok = Run-Step "NBA Step 6b - Game Context (Vegas)"   $NBADir ".\scripts\step6b_attach_game_context.py"          "--input `"$NBARunOutDir\step6a_with_opp_stats.csv`" --output `"$NBARunOutDir\step6b_with_game_context.csv`" --api_key `"$OddsApiKey`" --date $Date --cache `"game_context_cache_$Date.csv`"" }
-    if ($ok) { $ok = Run-Step "NBA Step 6c - Schedule Flags (B2B)"   $NBADir ".\scripts\step6c_schedule_flags.py"               "--input `"$NBARunOutDir\step6b_with_game_context.csv`" --output `"$NBARunOutDir\step6c_with_schedule_flags.csv`" --date $Date --cache `"schedule_cache_$Date.csv`"" }
-    if ($ok) { $ok = Run-Step "NBA Step 6d - H2H Matchup Stats"      $NBADir ".\scripts\step6d_attach_h2h_matchups.py"          "--input `"$NBARunOutDir\step6c_with_schedule_flags.csv`" --output `"$NBARunOutDir\step6d_with_h2h.csv`"" }
-    if ($ok) { $ok = Run-Step "NBA Step 6e - Attach Intel"           $NBADir ".\scripts\step6e_attach_intel.py"                 "--input `"$NBARunOutDir\step6d_with_h2h.csv`" --output `"$NBARunOutDir\step6e_with_intel.csv`"" }
+    if ($ok -and $nbaReuse) {
+        Copy-Item -LiteralPath "$NBARunOutDir\step4_with_stats.csv" -Destination $nbaStep4Full -Force
+        $dirtyKeys = Join-Path $nbaReuseDir "dirty_keys.json"
+        if ($nbaDirtyRows -gt 0) {
+            $null = Invoke-ScoreReusePy -PyArgs @("split", "--scored", $nbaStep4Full, "--dirty-keys", $dirtyKeys, "--out", "$NBARunOutDir\step4_with_stats.csv")
+        } else {
+            # No dirty rows: keep a header-only fresh file so merge copies the previous scores.
+            Get-Content -LiteralPath (Join-Path $nbaReuseDir "step6e.csv") -TotalCount 1 | Set-Content -LiteralPath "$NBARunOutDir\step6e_with_intel.csv" -Encoding utf8
+        }
+    }
+    if ($ok -and (-not $nbaReuse -or $nbaDirtyRows -gt 0)) { $ok = Run-Step "NBA Step 5 - Line Hit Rates"          $NBADir ".\scripts\step5_add_line_hit_rates.py"             "--input `"$NBARunOutDir\step4_with_stats.csv`" --output `"$NBARunOutDir\step5_with_hit_rates.csv`" --compute10" }
+    if ($ok -and (-not $nbaReuse -or $nbaDirtyRows -gt 0)) { $ok = Run-Step "NBA Step 6 - Team Role Context"       $NBADir ".\scripts\step6_team_role_context.py"              "--input `"$NBARunOutDir\step5_with_hit_rates.csv`" --output `"$NBARunOutDir\step6_with_team_role_context.csv`"" }
+    if ($ok -and (-not $nbaReuse -or $nbaDirtyRows -gt 0)) { $ok = Run-Step "NBA Step 6a - Opponent H2H Stats"     $NBADir ".\scripts\step6a_attach_opponent_stats_NBA.py"     "--input `"$NBARunOutDir\step6_with_team_role_context.csv`" --output `"$NBARunOutDir\step6a_with_opp_stats.csv`"" }
+    if ($ok -and (-not $nbaReuse -or $nbaDirtyRows -gt 0)) { $ok = Run-Step "NBA Step 6b - Game Context (Vegas)"   $NBADir ".\scripts\step6b_attach_game_context.py"          "--input `"$NBARunOutDir\step6a_with_opp_stats.csv`" --output `"$NBARunOutDir\step6b_with_game_context.csv`" --api_key `"$OddsApiKey`" --date $Date --cache `"game_context_cache_$Date.csv`"" }
+    if ($ok -and (-not $nbaReuse -or $nbaDirtyRows -gt 0)) { $ok = Run-Step "NBA Step 6c - Schedule Flags (B2B)"   $NBADir ".\scripts\step6c_schedule_flags.py"               "--input `"$NBARunOutDir\step6b_with_game_context.csv`" --output `"$NBARunOutDir\step6c_with_schedule_flags.csv`" --date $Date --cache `"schedule_cache_$Date.csv`"" }
+    if ($ok -and (-not $nbaReuse -or $nbaDirtyRows -gt 0)) { $ok = Run-Step "NBA Step 6d - H2H Matchup Stats"      $NBADir ".\scripts\step6d_attach_h2h_matchups.py"          "--input `"$NBARunOutDir\step6c_with_schedule_flags.csv`" --output `"$NBARunOutDir\step6d_with_h2h.csv`"" }
+    if ($ok -and (-not $nbaReuse -or $nbaDirtyRows -gt 0)) { $ok = Run-Step "NBA Step 6e - Attach Intel"           $NBADir ".\scripts\step6e_attach_intel.py"                 "--input `"$NBARunOutDir\step6d_with_h2h.csv`" --output `"$NBARunOutDir\step6e_with_intel.csv`"" }
+    if ($ok -and $nbaReuse) {
+        $fresh6e = "$NBARunOutDir\step6e_dirty.csv"
+        Copy-Item -LiteralPath "$NBARunOutDir\step6e_with_intel.csv" -Destination $fresh6e -Force
+        $mergeCode = Invoke-ScoreReusePy -PyArgs @("merge", "--previous", (Join-Path $nbaReuseDir "step6e.csv"), "--fresh", $fresh6e, "--board", $nbaStep4Full, "--out", "$NBARunOutDir\step6e_with_intel.csv")
+        if ($mergeCode -ne 0) {
+            Write-Host "  [NBA] Step6e reuse merge failed" -ForegroundColor Red
+            $ok = $false
+        } else {
+            $null = Invoke-ScoreReusePy -PyArgs @("overlay-injuries", "--scored", "$NBARunOutDir\step6e_with_intel.csv", "--stats", $nbaStep4Full, "--out", "$NBARunOutDir\step6e_with_intel.csv")
+            Copy-Item -LiteralPath $nbaStep4Full -Destination "$NBARunOutDir\step4_with_stats.csv" -Force
+        }
+    }
     # Top/bottom-3 team leaders vs opponent defense (feeds step7 top3_def_context / top3_under_context)
     if ($ok) {
         $NbaTop3Script = Join-Path $NBADir "scripts\analyze_top_players_vs_defense.py"
@@ -3178,6 +3363,9 @@ if ($NBAOnly) {
             Write-Host "  FAILED: [NBA] same-day sport-root / dated step8 publish" -ForegroundColor Red
             $ok = $false
         }
+    }
+    if ($ok) {
+        Save-NbaScoreSnapshot -Sport "NBA" -OutDir $NBARunOutDir -Step1 $nbaStep1Solo -Step4 "$NBARunOutDir\step4_with_stats.csv" -Scored "$NBARunOutDir\step6e_with_intel.csv" -ScoredName "step6e.csv"
     }
     # Matchup edge JSON -- dedicated NBA builder (top/bottom-3, UNDER edges). Run after step8.
     if ($ok) {
@@ -4066,7 +4254,17 @@ $SoccerJob = Start-Job -ScriptBlock {
         if ($SkipDefenseRefresh) {
             Write-Output "[Soccer] Skipping defense refresh (-SkipDefenseRefresh)"
         } else {
-            $ok = Run-Step-Job "Soccer Defense Refresh"             $SoccerDir ".\scripts\soccer_defense_report.py"               "--out cache\soccer_defense_summary.csv"
+            $soccerDefCache = Join-Path $RepoRoot "Sports\Soccer\cache\soccer_defense_summary.csv"
+            $soccerWindow = "$($env:PROPORACLE_BET_WINDOW)".Trim().ToUpperInvariant()
+            $reuseSoccerDef = $false
+            if (($soccerWindow -in @("10AM", "12PM")) -and (Test-Path -LiteralPath $soccerDefCache)) {
+                $reuseSoccerDef = ((Get-Item -LiteralPath $soccerDefCache).LastWriteTime.Date -eq (Get-Date).Date)
+            }
+            if ($reuseSoccerDef) {
+                Write-Output "[Soccer] Reusing today's defense summary -- skipping ESPN refresh"
+            } else {
+                $ok = Run-Step-Job "Soccer Defense Refresh"             $SoccerDir ".\scripts\soccer_defense_report.py"               "--out cache\soccer_defense_summary.csv"
+            }
         }
     }
     if ($ok) { $ok = Run-Step-Job "Soccer Step 3 - Attach Defense"     $SoccerDir ".\scripts\step3_attach_defense_soccer.py"         "--input `"$SoccerRunOutDir\step2_soccer_picktypes.csv`" --defense cache\soccer_defense_summary.csv --output `"$SoccerRunOutDir\step3_soccer_with_defense.csv`"" }

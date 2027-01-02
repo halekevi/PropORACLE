@@ -104,6 +104,7 @@ $lockContent = "{0} | PID {1} | {2}" -f $tag, $PID, (Get-Date -Format "yyyy-MM-d
 Set-Content -LiteralPath $lockFile -Value $lockContent -Encoding utf8
 $script:lockHeld = $true
 Write-Host "[$tag] refresh.lock acquired: $lockContent" -ForegroundColor DarkGray
+$env:PROPORACLE_REFRESH_LOCK_OWNER_PID = "$PID"
 
 $exitCode = 0
 try {

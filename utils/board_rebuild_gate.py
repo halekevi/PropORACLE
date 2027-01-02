@@ -143,8 +143,8 @@ def decide_rebuild(
             prev_hash=prev,
             step8_present=True,
         )
-    if persist:
-        write_hash(root, sport_u, slate, digest, row_count=n)
+    # Persist the hash only after a successful score. Writing it here let a
+    # killed rebuild look unchanged on the next window.
     reason = "new_or_changed_board" if (not prev or prev != digest) else "missing_step8"
     return RebuildDecision(
         "rebuild",
@@ -166,8 +166,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--step8", default="")
     ap.add_argument("--repo", default=str(_REPO))
     ap.add_argument("--persist", action="store_true")
+    ap.add_argument("--commit", action="store_true", help="Write the current step1 hash after a successful score")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
+    if args.commit:
+        rows = iter_step1_rows(Path(args.step1))
+        digest, n = board_content_hash(rows)
+        write_hash(Path(args.repo), args.sport, args.date, digest, row_count=n)
+        print(f"commit\trows={n}\thash={digest[:12]}")
+        return 0
     d = decide_rebuild(
         args.sport,
         args.date,

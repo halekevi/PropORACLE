@@ -1024,10 +1024,29 @@ if ($SkipConsistency) {
 else {
     Write-Log "STEP A2 - Player consistency build: START"
     $consistencyScript = Join-Path $Root "scripts\build_player_consistency.py"
+    $consistencyDb = Join-Path $Root "data\cache\player_consistency.db"
+    $consistencyStamp = Join-Path $Root "data\cache\player_consistency_stamp.json"
+    $reuseConsistency = $false
+    if ((Test-Path -LiteralPath $consistencyDb) -and (Test-Path -LiteralPath $consistencyStamp)) {
+        try {
+            $stamp = Get-Content -LiteralPath $consistencyStamp -Raw | ConvertFrom-Json
+            $built = [datetime]::Parse("$($stamp.built_at)", $null, [System.Globalization.DateTimeStyles]::RoundtripKind)
+            $builtEt = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId($built.ToUniversalTime(), "Eastern Standard Time")
+            if ($builtEt.ToString("yyyy-MM-dd") -eq $Today -and $builtEt.Hour -ge 4) {
+                $reuseConsistency = $true
+            }
+        } catch { $reuseConsistency = $false }
+    }
     Push-Location $Root
     try {
-        & py -3.14 $consistencyScript
-        $ce = $LASTEXITCODE
+        if ($reuseConsistency) {
+            Write-Host "[consistency] Reusing today's post-grader player consistency build" -ForegroundColor DarkGray
+            Write-Log "STEP A2 - Player consistency build: REUSE (built after 4 AM ET)"
+            $ce = 0
+        } else {
+            & py -3.14 $consistencyScript
+            $ce = $LASTEXITCODE
+        }
         if ($ce -ne 0) {
             Write-Warning "Player consistency build failed -- grades may be stale"
             Write-Log "STEP A2 - Player consistency build: FAILED (py exit $ce)"
@@ -1211,6 +1230,7 @@ function Acquire-DailyRefreshLock {
     $script:DailyRefreshLockHeld = $true
     Write-Host "[DAILY] refresh.lock acquired: $lockContent" -ForegroundColor DarkGray
     Write-Log "STEP C - refresh.lock ACQUIRED: $lockContent"
+    $env:PROPORACLE_REFRESH_LOCK_OWNER_PID = "$PID"
     return $true
 }
 function Release-DailyRefreshLock {
@@ -1421,6 +1441,11 @@ if (-not $SkipPipeline) {
                     }
                     $synced++
                 }
+                $periodDb = Join-Path $Root "Sports\NBA\data\cache\proporacle_ref_nba1q.db"
+                if ($synced -le 0 -and (Test-Path -LiteralPath $periodDb)) {
+                    Write-Host "  [C0b] No missing period days -- keeping existing nba1q history DB" -ForegroundColor DarkGray
+                    Write-Log "STEP C0b - NBA period history sync: OK (filled gaps for 0 day(s); history DB reused)"
+                } else {
                 Write-Host "  [C0b] Rebuilding nba1q history DB ($synced day(s) had fetches)..." -ForegroundColor DarkCyan
                 & py -3.14 $buildHist
                 if ($LASTEXITCODE -ne 0) {
@@ -1429,6 +1454,7 @@ if (-not $SkipPipeline) {
                 }
                 else {
                     Write-Log "STEP C0b - NBA period history sync: OK (filled gaps for $synced day(s))"
+                }
                 }
             }
             catch {
