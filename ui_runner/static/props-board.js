@@ -469,6 +469,7 @@
     if (state.side) params.set("side", state.side);
     if (document.getElementById("pb-l5-5")?.checked) params.set("l5_5", "1");
     if (document.getElementById("pb-l5-4")?.checked) params.set("l5_4", "1");
+    if (document.getElementById("pb-bar-clear")?.checked) params.set("bar_clear", "1");
     if (document.getElementById("pb-l10-8")?.checked) params.set("l10_8", "1");
     if (document.getElementById("pb-l10-10")?.checked) params.set("l10_10", "1");
     if (document.getElementById("pb-lowest-goblin")?.checked) {
@@ -1233,7 +1234,7 @@
   }
 
   function clearStickyHitFilters() {
-    for (const id of ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-l10-10"]) {
+    for (const id of ["pb-l5-5", "pb-l5-4", "pb-bar-clear", "pb-l10-8", "pb-l10-10"]) {
       const el = document.getElementById(id);
       if (el) el.checked = false;
     }
@@ -1397,7 +1398,7 @@
         reloadBoard();
       });
     });
-    ["pb-l5-5", "pb-l5-4", "pb-l10-8", "pb-l10-10", "pb-flag-thin", "pb-flag-multi", "pb-lowest-goblin", "pb-line-moved"].forEach((id) => {
+    ["pb-l5-5", "pb-l5-4", "pb-bar-clear", "pb-l10-8", "pb-l10-10", "pb-flag-thin", "pb-flag-multi", "pb-lowest-goblin", "pb-line-moved"].forEach((id) => {
       document.getElementById(id)?.addEventListener("change", () => {
         if (id === "pb-flag-thin" || id === "pb-flag-multi") {
           render();

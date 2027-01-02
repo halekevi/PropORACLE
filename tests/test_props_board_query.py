@@ -54,6 +54,68 @@ def test_query_filters_pages_and_marks_multi():
     assert "stat_g1" not in out["rows"][0]
 
 
+def test_bar_clear_keeps_only_games_four_past_the_line():
+    rows = [
+        _row(
+            player="Flagg",
+            prop="Pts+Rebs+Asts",
+            line=34.5,
+            l5_avg=58.2,
+            actual_series=[60, 63, 61, 44, 63, 45],
+        ),
+        _row(
+            player="Holiday",
+            prop="Pts+Rebs+Asts",
+            line=14.5,
+            l5_avg=23.4,
+            actual_series=[30, 21, 21, 22, 23],
+        ),
+        _row(
+            player="Merrill",
+            prop="Pts+Rebs+Asts",
+            line=9.5,
+            l5_avg=20.6,
+            actual_series=[17, 24, 20, 12, 30],
+        ),
+        _row(
+            player="Mitchell",
+            prop="Points",
+            line=17.5,
+            l5_avg=27.8,
+            actual_series=[42, 24, 34, 21, 18],
+        ),
+        _row(
+            player="UnderFar",
+            prop="Points",
+            dir="UNDER",
+            line=20.5,
+            l5_avg=12,
+            l5_over=0,
+            l5_under=5,
+            actual_series=[14, 12, 11, 15, 10],
+        ),
+        _row(
+            player="UnderClose",
+            prop="Points",
+            dir="UNDER",
+            line=20.5,
+            l5_avg=16,
+            l5_over=0,
+            l5_under=5,
+            actual_series=[18, 15, 14, 16, 17],
+        ),
+    ]
+    cfg = {"sports": {"nba": {"groups": [{"name": "Scoring", "props": ["Points", "Pts+Rebs+Asts"]}]}}}
+    out = query_board(
+        rows,
+        "nba",
+        cfg,
+        {"tab": "Goblin", "group": "0", "bar_clear": "1", "page": "1", "page_size": "75", "sort": "player", "sort_dir": "asc"},
+    )
+    assert [r["player"] for r in out["rows"]] == ["Flagg", "Holiday", "UnderFar"]
+    assert out["total"] == 3
+
+
 def test_lowest_goblin_keeps_one_line_per_player_prop():
     rows = [
         _row(player="A", prop="Points", line=18.5, l5_avg=22),

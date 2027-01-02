@@ -114,6 +114,46 @@ def trim_board_row(r: dict) -> dict:
     return out
 
 
+BAR_CUSHION = 4.0
+
+
+def l5_games(r: dict) -> list[float] | None:
+    """Last 5 actuals, newest first. Prefer the board series, then stat_g1..g5."""
+    series = r.get("actual_series")
+    vals: list[float] = []
+    if isinstance(series, list):
+        for raw in series:
+            n = _num(raw)
+            if n is None:
+                break
+            vals.append(n)
+            if len(vals) == 5:
+                return vals
+    vals = []
+    for i in range(1, 6):
+        n = _num(r.get(f"stat_g{i}"))
+        if n is None:
+            n = _num(r.get(f"g{i}"))
+        if n is None:
+            return None
+        vals.append(n)
+    return vals
+
+
+def l5_bars_clear(r: dict, cushion: float = BAR_CUSHION) -> bool:
+    """True when every one of the last 5 games clears tonight's line by ``cushion``."""
+    line = _num(r.get("line"))
+    games = l5_games(r)
+    if line is None or games is None or len(games) < 5:
+        return False
+    side = _side(r)
+    if side == "UNDER":
+        return all(line - game >= cushion for game in games)
+    if side == "OVER":
+        return all(game - line >= cushion for game in games)
+    return False
+
+
 def l5_hits(r: dict) -> float | None:
     side = _side(r)
     over = _num(r["l5_over"] if r.get("l5_over") is not None else r.get("last5_over"))
@@ -383,6 +423,7 @@ def query_board(rows: list, sport: str, cfg: dict, args: dict) -> dict:
     want_l10_10 = _truthy(args.get("l10_10"))
     want_lowest_goblin = _truthy(args.get("lowest_goblin"))
     want_moved = _truthy(args.get("line_moved"))
+    want_bar_clear = _truthy(args.get("bar_clear"))
     sort_key = str(args.get("sort") or "gap").strip() or "gap"
     sort_dir = str(args.get("sort_dir") or "desc").strip().lower()
     if sort_dir not in {"asc", "desc"}:
@@ -441,6 +482,8 @@ def query_board(rows: list, sport: str, cfg: dict, args: dict) -> dict:
                 ok_l10 = True
             if not ok_l10:
                 continue
+        if want_bar_clear and not l5_bars_clear(r):
+            continue
         matched.append(r)
 
     if want_lowest_goblin and tab == "goblin":
