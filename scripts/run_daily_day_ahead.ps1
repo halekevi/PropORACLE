@@ -253,6 +253,11 @@ if (Test-Path -LiteralPath $publishWindow) {
 else {
     Write-Host "[DAY-AHEAD] WARN: Publish-WindowLiveSite.ps1 missing" -ForegroundColor Yellow
 }
+$scorecardEarly = Join-Path $Root "scripts\run_job_scorecard.py"
+if (Test-Path -LiteralPath $scorecardEarly) {
+    & py -3.14 -X utf8 $scorecardEarly --root $Root --date $SlateDate --job "9PM"
+    Write-Host "[DAY-AHEAD] scorecard after publish exit $LASTEXITCODE" -ForegroundColor DarkGray
+}
 
 $flagDir = Join-Path $Root "data\cache"
 if (-not (Test-Path -LiteralPath $flagDir)) {

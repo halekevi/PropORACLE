@@ -229,6 +229,16 @@ function Write-Log([string]$Message) {
     Write-Host $line
 }
 
+function Write-DailyScorecard {
+    $scorecard = Join-Path $Root "scripts\run_job_scorecard.py"
+    if (-not (Test-Path -LiteralPath $scorecard)) { return }
+    $job = "$($env:PROPORACLE_BET_WINDOW)".Trim()
+    if (-not $job) { $job = "daily" }
+    Write-Log "STEP D-scorecard: START job=$job"
+    & py -3.14 -X utf8 $scorecard --root $Root --date $Today --job $job
+    Write-Log "STEP D-scorecard: exit $LASTEXITCODE"
+}
+
 function Get-DriveFreeGb([string]$Name) {
     try {
         $d = Get-PSDrive -Name $Name -ErrorAction Stop
@@ -1553,6 +1563,7 @@ if (-not $SkipPipeline) {
             $ppWindow = "$($env:PROPORACLE_BET_WINDOW)".Trim()
             Write-Host "STEP C - sequential PrizePicks HTTP (same commands as the manual fetches)" -ForegroundColor Cyan
             Write-Log "STEP C - sequential PP HTTP: START"
+            $script:PullStartedAt = Get-Date
             & pwsh -NoProfile -File $ppHttp -Date $Today -Window $ppWindow -TennisDate $TennisDate
             $ppHttpExit = $LASTEXITCODE
             if ($ppHttpExit -eq 0 -or $ppHttpExit -eq 2) {
@@ -1566,6 +1577,7 @@ if (-not $SkipPipeline) {
             } else {
                 Write-Log "STEP C - sequential PP HTTP: OK"
             }
+            $script:PullEndedAt = Get-Date
         } else {
             Write-Log "STEP C - sequential PP HTTP: SKIP (missing $ppHttp)"
         }
@@ -1836,6 +1848,15 @@ else {
     }
 }
 
+if ($script:PullEndedAt) {
+    $scoreMin = [math]::Round(((Get-Date) - $script:PullEndedAt).TotalMinutes, 1)
+    $pullMin = ""
+    if ($script:PullStartedAt) {
+        $pullMin = [math]::Round(($script:PullEndedAt - $script:PullStartedAt).TotalMinutes, 1)
+    }
+    Write-Log ("STEP C score timing: pull_min={0} score_min={1} pull_end={2} step_d={3}" -f $pullMin, $scoreMin, $script:PullEndedAt.ToString("HH:mm:ss"), (Get-Date).ToString("HH:mm:ss"))
+}
+
 # =============================================================================
 # STEP D -- Combined slate for today (explicit; ensures outputs + web)
 # =============================================================================
@@ -1988,6 +2009,10 @@ else {
         Write-Log "STEP D-G100 - Goblin-100 dual card: SKIP (build_goblin100_tickets.py missing)"
     }
 }
+
+# Write the scorecard as soon as the dual card exists. The 2-hour task cap can
+# kill the wrapper before its final scorecard, and a hard kill skips finally.
+Write-DailyScorecard
 
 # =============================================================================
 # STEP D-payout -- deferred until AFTER STEP E publish (tickets live first).

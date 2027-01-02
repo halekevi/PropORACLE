@@ -143,6 +143,12 @@ if (Test-Path -LiteralPath $stalePath) {
     } catch { }
 }
 
+$scorecardEarly = Join-Path $Root "scripts\run_job_scorecard.py"
+if (Test-Path -LiteralPath $scorecardEarly) {
+    & py -3.14 -X utf8 $scorecardEarly --root $Root --date $Today --job $Window
+    Write-Host "[$tag] scorecard after daily exit $LASTEXITCODE" -ForegroundColor DarkGray
+}
+
 if ($dailyExit -ne 0) {
     if ($publishExit -eq 0 -and $staleBoards.Count -gt 0) {
         Write-Host "[$tag] score left stale boards ($($staleBoards -join ', ')); card already published, continuing" -ForegroundColor Yellow
