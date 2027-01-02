@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02 08:45:07 UTC",
+  "generated_at": "2027-01-02 10:52:32 UTC",
   "date": "2027-01-02",
   "tennis_date": "2027-01-02",
   "filters": {
@@ -14,8 +14,288 @@
   },
   "bankroll": null,
   "ticket_track": "goblin100",
-  "mode": "graded_main",
+  "mode": "goblin100+graded_main",
   "groups": [
+    {
+      "group_name": "CFB Goblin-100 Mix Power 2",
+      "n_legs": 2,
+      "power_payout": 2.0,
+      "flex_payout": null,
+      "tickets": [
+        {
+          "web_group_name": "CFB Goblin-100 Mix Power 2",
+          "ticket_id": "2027-01-02|CFB Goblin-100 Mix Power 2|1",
+          "ticket_no": 1,
+          "ticket_track": "mixed_ev",
+          "mode": "goblin100",
+          "exclude_from_winrate": false,
+          "avg_hit_rate": 0.9,
+          "est_win_prob": 0.535,
+          "est_flex_cash_prob": null,
+          "base_power_payout": 2.0,
+          "ev_power": 0.068,
+          "core_build": true,
+          "core_recipe": "goblin100",
+          "core_label": "Goblin-100 (L5=5 + L10>=8 + D + cover; Platinum preferred)",
+          "pool_policy": "goblin100",
+          "strong_builder": false,
+          "legs": [
+            {
+              "ticket_id": "2027-01-02|CFB Goblin-100 Mix Power 2|1",
+              "ticket_track": "mixed_ev",
+              "sport": "CFB",
+              "player": "John Mateer",
+              "team": "OKLA",
+              "opp": "WIS",
+              "prop_type": "Pass Yards",
+              "pick_type": "Goblin",
+              "direction": "OVER",
+              "line": 199.5,
+              "edge": 23.83,
+              "abs_edge": 23.83,
+              "pick_platform": "prizepicks",
+              "hit_rate": 0.8,
+              "ml_prob": null,
+              "standard_line": null,
+              "line_underdog": null,
+              "line_draftkings": null,
+              "line_vegas": null,
+              "best_cross_book": "PP",
+              "best_cross_line": 199.5,
+              "cross_edge_vs_pp": 0.0,
+              "tier": "C",
+              "def_tier": "Elite",
+              "l5_over": 4.0,
+              "l5_under": null,
+              "l5_side_hit_rate": 0.8,
+              "leg_prob_used": 0.763,
+              "leg_prob_source": "goblin100_hist",
+              "canonical_leg_id": "leg_f3f1361eceb35a58c848",
+              "game_date": "2027-01-02",
+              "badge": "Diamond",
+              "cover": 23.83,
+              "matchup": "OKLA vs WIS"
+            },
+            {
+              "ticket_id": "2027-01-02|CFB Goblin-100 Mix Power 2|1",
+              "ticket_track": "mixed_ev",
+              "sport": "CFB",
+              "player": "Gio Lopez",
+              "team": "WAKE",
+              "opp": "TEX",
+              "prop_type": "Pass Attempts",
+              "pick_type": "Standard",
+              "direction": "UNDER",
+              "line": 30.5,
+              "edge": -4.17,
+              "abs_edge": 4.17,
+              "pick_platform": "prizepicks",
+              "hit_rate": 1.0,
+              "ml_prob": null,
+              "standard_line": null,
+              "line_underdog": null,
+              "line_draftkings": null,
+              "line_vegas": null,
+              "best_cross_book": "PP",
+              "best_cross_line": 30.5,
+              "cross_edge_vs_pp": 0.0,
+              "tier": "D",
+              "def_tier": "Above Avg",
+              "l5_over": null,
+              "l5_under": 5.0,
+              "l5_side_hit_rate": 1.0,
+              "leg_prob_used": 0.7,
+              "leg_prob_source": "goblin100_hist",
+              "canonical_leg_id": "leg_b0bb5bacb631c27c4044",
+              "game_date": "2027-01-02",
+              "badge": "Diamond",
+              "cover": -4.17,
+              "matchup": "WAKE vs TEX"
+            }
+          ],
+          "n_legs": 2,
+          "play": "Power",
+          "payout": {
+            "ticket_type": "power",
+            "p_all_win": 0.535,
+            "p_miss_1": 0.0,
+            "ev": 0.068,
+            "recommendation": "SKIP",
+            "entry_10_to_win_guarantee": 20.0,
+            "entry_20_to_win_guarantee": 40.0,
+            "audit_all_hit_x": 2.0,
+            "payout_source": "pending_live",
+            "payout_note": "Power all-hit 2.0x from mix_floor. EV = expected N-correct multiple - 1.",
+            "n_correct": {
+              "2": 2.0
+            },
+            "ev_formula": "E[N-correct] - 1",
+            "captured_at": null
+          },
+          "empirical_recommendation": "SKIP"
+        }
+      ],
+      "board_date": "2027-01-02",
+      "board_fallback": false
+    },
+    {
+      "group_name": "X-Sport Goblin-100 Power 3",
+      "n_legs": 3,
+      "power_payout": 2.3,
+      "flex_payout": null,
+      "tickets": [
+        {
+          "web_group_name": "X-Sport Goblin-100 Power 3",
+          "ticket_id": "2027-01-02|X-Sport Goblin-100 Power 3|2",
+          "ticket_no": 2,
+          "ticket_track": "goblin100",
+          "mode": "goblin100",
+          "exclude_from_winrate": false,
+          "avg_hit_rate": 1.0,
+          "est_win_prob": 0.444,
+          "est_flex_cash_prob": null,
+          "base_power_payout": 2.3,
+          "ev_power": 0.022,
+          "core_build": true,
+          "core_recipe": "goblin100",
+          "core_label": "Goblin-100 (L5=5 + L10>=8 + D + cover; Platinum preferred)",
+          "pool_policy": "goblin100",
+          "strong_builder": false,
+          "legs": [
+            {
+              "ticket_id": "2027-01-02|X-Sport Goblin-100 Power 3|2",
+              "ticket_track": "goblin100",
+              "sport": "CBB",
+              "player": "Trent Perry",
+              "team": "UCLA",
+              "opp": "MD",
+              "prop_type": "3-PT Made",
+              "pick_type": "Goblin",
+              "direction": "OVER",
+              "line": 0.5,
+              "edge": 0.01,
+              "abs_edge": 0.01,
+              "pick_platform": "prizepicks",
+              "hit_rate": 1.0,
+              "ml_prob": 0.8,
+              "standard_line": null,
+              "line_underdog": null,
+              "line_draftkings": null,
+              "line_vegas": null,
+              "best_cross_book": "PP",
+              "best_cross_line": 0.5,
+              "cross_edge_vs_pp": 0.0,
+              "tier": "C",
+              "def_tier": "Below Avg",
+              "l5_over": 5.0,
+              "l5_under": null,
+              "l5_side_hit_rate": 1.0,
+              "leg_prob_used": 0.763,
+              "leg_prob_source": "goblin100_hist",
+              "canonical_leg_id": "leg_df0ee7e4e575e6bee387",
+              "game_date": "2027-01-02",
+              "badge": "Diamond",
+              "cover": 0.01,
+              "matchup": "UCLA vs MD"
+            },
+            {
+              "ticket_id": "2027-01-02|X-Sport Goblin-100 Power 3|2",
+              "ticket_track": "goblin100",
+              "sport": "CFB",
+              "player": "Jermaine Bishop Jr.",
+              "team": "TEX",
+              "opp": "WAKE",
+              "prop_type": "Receptions",
+              "pick_type": "Goblin",
+              "direction": "OVER",
+              "line": 1.5,
+              "edge": 0.93,
+              "abs_edge": 0.93,
+              "pick_platform": "prizepicks",
+              "hit_rate": 1.0,
+              "ml_prob": null,
+              "standard_line": null,
+              "line_underdog": null,
+              "line_draftkings": null,
+              "line_vegas": null,
+              "best_cross_book": "PP",
+              "best_cross_line": 1.5,
+              "cross_edge_vs_pp": 0.0,
+              "tier": "C",
+              "def_tier": "Below Avg",
+              "l5_over": 5.0,
+              "l5_under": null,
+              "l5_side_hit_rate": 1.0,
+              "leg_prob_used": 0.763,
+              "leg_prob_source": "goblin100_hist",
+              "canonical_leg_id": "leg_984d7ff98df98c32ecfc",
+              "game_date": "2027-01-02",
+              "badge": "Diamond",
+              "cover": 0.93,
+              "matchup": "TEX vs WAKE"
+            },
+            {
+              "ticket_id": "2027-01-02|X-Sport Goblin-100 Power 3|2",
+              "ticket_track": "goblin100",
+              "sport": "CBB",
+              "player": "Thijs De Ridder",
+              "team": "UVA",
+              "opp": "SMU",
+              "prop_type": "Assists",
+              "pick_type": "Goblin",
+              "direction": "OVER",
+              "line": 1.5,
+              "edge": 0.4,
+              "abs_edge": 0.4,
+              "pick_platform": "prizepicks",
+              "hit_rate": 1.0,
+              "ml_prob": 0.8,
+              "standard_line": null,
+              "line_underdog": null,
+              "line_draftkings": null,
+              "line_vegas": null,
+              "best_cross_book": "PP",
+              "best_cross_line": 1.5,
+              "cross_edge_vs_pp": 0.0,
+              "tier": "C",
+              "def_tier": "Below Avg",
+              "l5_over": 5.0,
+              "l5_under": null,
+              "l5_side_hit_rate": 1.0,
+              "leg_prob_used": 0.763,
+              "leg_prob_source": "goblin100_hist",
+              "canonical_leg_id": "leg_8faa7b091a0ff0e213d4",
+              "game_date": "2027-01-02",
+              "badge": "Diamond",
+              "cover": 0.4,
+              "matchup": "UVA vs SMU"
+            }
+          ],
+          "n_legs": 3,
+          "play": "Power",
+          "payout": {
+            "ticket_type": "power",
+            "p_all_win": 0.444,
+            "p_miss_1": 0.0,
+            "ev": 0.022,
+            "recommendation": "SKIP",
+            "entry_10_to_win_guarantee": 23.0,
+            "entry_20_to_win_guarantee": 46.0,
+            "audit_all_hit_x": 2.3,
+            "payout_source": "pending_live",
+            "payout_note": "Power all-hit 2.3x from goblin_3. EV = expected N-correct multiple - 1.",
+            "n_correct": {
+              "3": 2.3
+            },
+            "ev_formula": "E[N-correct] - 1",
+            "captured_at": null
+          },
+          "empirical_recommendation": "SKIP"
+        }
+      ],
+      "board_date": "2027-01-02",
+      "board_fallback": false
+    },
     {
       "group_name": "STRONG 3-Leg",
       "n_legs": 3,
@@ -4814,20 +5094,20 @@
   "hot_legs": 7,
   "cold_legs": 0,
   "tier_ev_thresholds": {
-    "strong": 0.4597,
-    "ok": 0.3543,
-    "marginal": 0.09805
+    "strong": 0.4416399999999999,
+    "ok": 0.18325999999999987,
+    "marginal": 0.08057999999999998
   },
   "tier_ev_thresholds_by_legs": {
     "2": {
-      "strong": 0.4597,
-      "ok": 0.3543,
-      "marginal": 0.09805
+      "strong": 0.4416399999999999,
+      "ok": 0.18325999999999987,
+      "marginal": 0.08057999999999998
     },
     "3": {
-      "strong": 0.47776,
-      "ok": 0.31154,
-      "marginal": 0.10017999999999999
+      "strong": 0.46873,
+      "ok": 0.2260199999999999,
+      "marginal": 0.095565
     }
   },
   "tier_ev_percentiles": {
@@ -4985,6 +5265,13 @@
         "evan mobley::rebounds::OVER"
       ]
     },
+    "gio lopez": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "gio lopez::pass attempts::UNDER"
+      ]
+    },
     "grayson allen": {
       "anchor_tickets": 0,
       "nonanchor_tickets": 1,
@@ -5039,6 +5326,20 @@
       "nonanchor_tickets": 0,
       "props": [
         "jeremy reaves::tackles_ast::OVER"
+      ]
+    },
+    "jermaine bishop": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "jermaine bishop::receptions::OVER"
+      ]
+    },
+    "john mateer": {
+      "anchor_tickets": 1,
+      "nonanchor_tickets": 0,
+      "props": [
+        "john mateer::pass yards::OVER"
       ]
     },
     "josh hines-allen": {
@@ -5124,6 +5425,20 @@
       "props": [
         "sam merrill::pts+rebs+asts::OVER"
       ]
+    },
+    "thijs de ridder": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "thijs de ridder::assists::OVER"
+      ]
+    },
+    "trent perry": {
+      "anchor_tickets": 0,
+      "nonanchor_tickets": 1,
+      "props": [
+        "trent perry::3 pt made::OVER"
+      ]
     }
   },
   "player_slip_cap": 2,
@@ -5138,8 +5453,8 @@
   "payout_note": "N-correct / To Win only. Ignore 1st place. Rates from PrizePicks CDP scrapes (Goblin-Δ), then mix_by_delta.",
   "step8_root": "H:\\PropORACLE_main_cp",
   "pool": {
-    "goblin_100": 45,
-    "goblin_100_raw": 45,
+    "goblin_100": 44,
+    "goblin_100_raw": 44,
     "standard_allowlist": 5,
     "standard_allowlist_raw": 5,
     "standard_yolo": 6,
@@ -5150,10 +5465,21 @@
     "nflp_goblin_raw": 0
   },
   "tracks": [
+    "goblin100",
     "graded_main"
   ],
-  "schedule_gate_blocked": 20,
+  "schedule_gate_blocked": 17,
   "sport_boards": [
+    {
+      "sport": "CBB",
+      "date": "2027-01-02",
+      "fallback": false
+    },
+    {
+      "sport": "CFB",
+      "date": "2027-01-02",
+      "fallback": false
+    },
     {
       "sport": "NBA",
       "date": "2027-01-02",
